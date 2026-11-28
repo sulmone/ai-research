@@ -1,0 +1,20 @@
+# lean4lean bundled with Lean v4.37.0-rc1 (binary identical to v4.35.0's), `lean4lean --verbose [flags] --import <export>`
+# leanprover-community/riemann-hypothesis main 8c828edadfd659acdec2107f13ecf010284f919a; Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8; TauCeti 2a9233e5be32675476ae438bef6f6dd4ba93eb64.
+# cap: systemd MemoryMax in GiB, no swap. peak: GNU time max RSS (KiB x 1024, GB = 1e9 B); for killed runs the last 30-s cgroup sample. THP: on unless "THP off" (scripts/nothp.py).
+run	export	tiltTheory	settings	cap	result	wall	peak
+m-before	targeted: New.Variety.tiltTheory + deps (640,022,186 B)	unchanged (have h_supp)	THP on	32 GiB	OOM-killed at cap, no verdict	20 min 40 s	reached cap; last sample 34.36 GB
+m-before-interrupted	same	unchanged	THP on	32 GiB	cut off by host restart at 13 min	13 min	17.0 GB at cut-off (sample)
+m-before-aux	unchanged: tiltTheory_supp + tiltTheory._proof_1..15, without tiltTheory (639,904,395 B)	unchanged	THP off	16 GiB	pass, checked 77923 declarations	2 min 46 s	1.85 GB (1,804,368 KiB)
+m-before-aux2	unchanged: everything in m-before except def tiltTheory (adds Theory, TorsionCoeff, TorsionCoeff.functor to m-before-aux) (638,636,717 B)	unchanged	THP on	32 GiB	pass, checked 77926 declarations	2 min 35 s	1.85 GB (1,804,768 KiB)
+m-after	targeted: New.Variety.tiltTheory + deps (639,785,833 B)	with the change (round-0 docstring)	THP on	32 GiB	pass, checked 77924 declarations	3 min 39 s	1.85 GB (1,811,272 KiB)
+m-after-r1	same, with the round-1 docstring (639,785,833 B)	with the change	THP off	32 GiB	pass, checked 77924 declarations (export sha256 8c7f0662316ef5d94098e80836c1db76e6c77ed348170308f637e2764e3d5558)	2 min 50 s	1.84 GB (1,795,344 KiB)
+m-full-stack8m	solution export of Main (4,364,612,096 B)	with the change	THP on	32 GiB	exit 1 on the 137,296th declaration: (kernel) deep recursion detected at New.Data.quotientPair._proof_8; tiltTheory not reached	11 min 9 s	6.45 GB (6,301,740 KiB)
+m-full	same; ulimit -s unlimited (no effect on the worker thread)	with the change	THP on	32 GiB	exit 1, same declaration and message	23 min 3 s (heavy host load)	6.46 GB (6,307,628 KiB)
+m-full-unpatched	solution export of Main (4,364,693,674 B)	unchanged	THP off	32 GiB	exit 1 on the 137,296th declaration, the same one and message; tiltTheory not reached	9 min 5 s	6.46 GB (6,304,432 KiB)
+qp-default	targeted: New.Data.quotientPair + deps (1,303,304,458 B)	with the change	THP off	16 GiB	exit 1, deep recursion at quotientPair._proof_8	8 min 27 s	2.28 GB (2,229,600 KiB)
+qp-stack1g	same	with the change	THP off, LEAN_STACK_SIZE_KB=1048576	16 GiB	same	8 min 29 s	2.28 GB (2,224,840 KiB)
+qp-stack4g	same	with the change	THP off, LEAN_STACK_SIZE_KB=4194304	16 GiB	same	9 min 20 s	2.28 GB (2,229,768 KiB)
+qp-rd500k	same	with the change	THP off, --config:recDepth=500000	16 GiB	same	10 min 31 s	3.52 GB (3,438,124 KiB)
+qp-rd500k-stack1g	same	with the change	THP off, --config:recDepth=500000, LEAN_STACK_SIZE_KB=1048576	16 GiB	same	10 min 35 s	3.52 GB (3,436,692 KiB)
+qp-rd2m-stack1g	same	with the change	THP off, --config:recDepth=2000000, LEAN_STACK_SIZE_KB=1048576	24 GiB	Stack overflow detected. Aborting. (signal 6)	8 min 21 s	9.06 GB (8,846,580 KiB)
+qp-rd5m-stack4g	same	with the change	THP off, --config:recDepth=5000000, LEAN_STACK_SIZE_KB=4194304	32 GiB	exit 1, deep recursion at quotientPair._proof_8	10 min 49 s	27.17 GB (26,534,792 KiB)

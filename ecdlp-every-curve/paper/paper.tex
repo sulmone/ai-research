@@ -1,0 +1,690 @@
+% paper.tex: LaTeX version of the reviewed note (version 1.2, 27 November 2026).
+% The reviewed Markdown text is ../review/note.md; FIDELITY.md records the conversion check.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Contract}{\operatorname{Contract}}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\cnt}{\operatorname{cnt}}
+\newcommand{\tr}{^{\mathsf{T}}}
+
+% Statements keep the note's numbering (one counter per section, shared by all kinds),
+% and the note's status label in brackets after the number.
+\newtheoremstyle{note}{\medskipamount}{\medskipamount}{\normalfont}{}{\bfseries}{.}{.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont\ #3}}
+\theoremstyle{note}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% The sentence that opens the note's reference list is printed below the heading "References".
+\makeatletter
+\patchcmd{\thebibliography}{\list}{\bibpreamble\par\medskip\list}{}{}
+\makeatother
+\urlstyle{same}
+\sloppy
+
+\begin{document}
+\nocite{ANT,AMM,BAC90,BAC97,BAR,BOC,GRH,KAA,LLS,LP,LZR,OAI,RR,SCH,SHO,VV}
+
+\title{Discrete logarithms on every elliptic curve over $\F_p$ ($p>3$), conditional on counting-engine hypotheses: parity counts, every cofactor, and a deterministic anchored reduction}
+\author{Diana Sulmone\thanks{Author: Diana Sulmone. Produced by AI systems under her direction, coordinated by her self-hosted home AI system, and reviewed by an AI committee (GPT-6.2 Astra, Gemini 4 Carbon, Claude Fable 5.2). See ``Provenance and AI disclosure'' (Section~\ref{sec:13}).}}
+\date{Version 1.3, 27 November 2026 (version 1.2 revised after two pre-publication review rounds; see \texttt{review/DEFENSE-R1.md} and \texttt{review/DEFENSE-R2.md}. Version 1.3 adds a wire-level test and Lean proofs of selected group-theoretic statements of Section~\ref{sec:7}; see ``Version 1.3 additions'' in Section~\ref{sec:13}). License: Apache 2.0.}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Status in one paragraph.} The main running-time bounds (Theorems~\ref{thm:3.1} and~\ref{thm:7.1}) are \emph{conditional}. Each one assumes an unrefereed counting engine. Part~I (Theorem~\ref{thm:3.1}) assumes one of three alternatives: OpenAI's Theorem D.1 (Appendix D of \cite{OAI}), a parity form of it, or Anthropic's engine statements (E) \cite{ANT}. Part~II (Theorem~\ref{thm:7.1}) assumes OpenAI's Appendix D and the correctness of ePrint 2026/3020 \cite{LZR}, which itself rests on Appendix D. The finite group-theoretic statements (the identities of Lemmas~\ref{lem:4.4}--\ref{lem:4.7}, Propositions~\ref{prop:7.2}--\ref{prop:7.3}, Theorem~\ref{thm:7.5} and Corollary~\ref{cor:7.6}) need no engine; they carry their own stated hypotheses. The bounds of Section~\ref{sec:8} rest on different hypotheses (GRH for Dirichlet $L$-functions, and for one remark D.1), stated there. The proofs in this note are paper proofs. Some finite algebraic steps also have Lean proofs in the companion Lean repository (Section~\ref{sec:11}), and the group theory of Section~\ref{sec:7} has Lean proofs in this package's \texttt{code/lean/} (Section~\ref{sec:7.2}; added in version 1.3). No human referee has checked the paper-only parts. The results are asymptotic, with enormous and inexplicit constants. They demonstrate no concrete speed-up at any specified key size.
+\end{abstract}
+
+\setcounter{section}{-1}
+\section{Results and what is new}\label{sec:0}
+
+Let $p>3$ be prime, $b=\lceil\log_2 p\rceil$, $E/\F_p$ a nonsingular curve, $G=E(\F_p)$, $M=|G|$, $P\in G$ and $r=\ord(P)$.
+
+\textbf{Part I (randomized, Theorem~\ref{thm:3.1}).} For every $E$, every $P$ and every $Q\in\langle P\rangle$, a Las Vegas algorithm returns $d$ with $dP=Q$. Its expected time and its space are $2^{O(b/(\log b)^{1/4})}$. It needs only the \textbf{parity} of tensor-network counts (hypothesis (H-par), Section~\ref{sec:2}). Each of these engine statements is enough on its own:
+\begin{itemize}
+\item{} (a) (H-par), which OpenAI's D.1 implies (Lemma~\ref{lem:2.1});
+\item{} (b) Anthropic's (E) with its Theorem B rate ($\rho=1/\sqrt2$); this route uses neither Kaarelson's network nor his hypothesis (N);
+\item{} (c) the full D.1, with one exact count per attempted target; counts modulo $2^k$ suffice, $k=b+O(m)$.
+\end{itemize}
+The algorithm needs $|E(\F_p)|$ (Schoof). It does not need a factorization of $M$, $\ord(P)$, a generator of $G$, or a subgroup-membership gadget.
+
+\textbf{Part II (deterministic, Theorem~\ref{thm:7.1}).} We modify Stage II of ePrint 2026/3020 \cite{LZR} in a few local places: the label modulus becomes $M$, an \emph{anchor} $c=M/r$ replaces the right-hand side 1, the filter is shifted accordingly, and the termination test reads only the coordinate of $Q$. The modified algorithm is deterministic and keeps the paper's worst-case time bound $2^{O(b/\sqrt{\log\log b})}$. It works for every curve, cyclic or not, every $P$ and every $Q\in G$, and it also decides whether $Q\in\langle P\rangle$. We also prove (Theorem~\ref{thm:7.5}, which needs no engine) that, with dense factor bases ($|F_1+\dots+F_m|\ge 7|G|/8$, as Stage I of \cite{LZR} provides), the paper's \emph{unmodified} Stage II congruences (modulus $r$, right-hand side 1) are feasible \textbf{exactly when $\langle P\rangle$ is a direct summand} of $G$. So, with such factor bases, some change to those congruences is needed exactly when $\langle P\rangle$ does not split off. The termination test can need a change even when $\langle P\rangle$ splits off. The anchor is one change that always works; it is not the only one. A prime shared by $r$ and the cofactor $c=M/r$ is \textbf{not} the criterion for splitting (Corollary~\ref{cor:7.6}; $C_2\times C_2$ is a counterexample).
+
+\textbf{Exponents.} No exponent improves. Part I matches Bochum's rate \cite{BOC}, and Part II matches \cite{LZR}'s rate.
+
+\textbf{What is new, and what is not} (details in \texttt{NOVELTY.md}).
+\begin{itemize}
+\item{} \emph{Already known, randomized, every curve.} Kaarelson's Theorem 1 \cite[v2]{KAA} already gives, for every fixed $m$, a Las Vegas algorithm for every curve, of any group order and structure, in expected time $p^{2/m+o(1)}$; it uses his Lean-proved decomposition oracle and does not assume (E). His Theorem 7 lets $m$ grow: for every curve, every $P$ and every $Q\in\langle P\rangle$, expected time $2^{O(b(\log b)^{-\alpha'/2})}$, the same rate as ours at $\alpha'=1/2$. Theorem 7 assumes (E) and (N); (N) is a network proposition that Kaarelson proves on paper. In the randomized setting, then, ``every curve and every cofactor'' is \textbf{not new} on Anthropic's engine, and the growing-$m$ rate is where (E) enters. Our case (b) is a different proof of the same statement. It is not a gain in formal status (Section~\ref{sec:5.3}).
+\item{} \emph{Already known, randomized, fixed cofactor.} Bochum \cite[v0.2, Section~3]{BOC} proves prime order on D.1. It sketches a \emph{fixed} cofactor $c$, with $P$ generating the subgroup of prime order $r>c$. Their sketch certifies factor-base points as $[c]S$ inside the network, and the cost of that grows with $c$.
+\item{} \emph{New in Part I (to our knowledge).} (i) The every-curve, every-$P$, unbounded-cofactor statement \textbf{on OpenAI's D.1}, with Bochum's network, with no factorization of $M$. (ii) Parity counts suffice. This is the weaker hypothesis (H-par). D.1 implies it, and we claim no separation and no faster parity engine. (iii) One exact count per attempted target, with counts modulo $2^k$. The ingredients are standard: pairwise-independent hashing and isolation in the style of Valiant--Vazirani \cite{VV}, search from parity, an integer kernel vector, and Bézout. We claim only their combination here.
+\item{} \emph{New in Part II (to our knowledge).} The deterministic every-curve, every-$P$, every-cofactor extension of \cite{LZR}, with the membership decision, and the characterization, for dense factor bases ($|F_1+\dots+F_m|\ge 7|G|/8$), of when the paper's unmodified congruences are feasible (exactly for direct summands). Our searches found no other treatment of composite-order curves in the deterministic setting (\texttt{NOVELTY.md}).
+\end{itemize}
+
+\textbf{Labels.} Every statement carries one label.
+\begin{itemize}
+\item{} \textbf{[P]} proved in this note (a paper proof) from the cited statements.
+\item{} \textbf{[C]} cited from a source, with its location. We did not re-prove it.
+\item{} \textbf{[A]} assumed: an engine statement.
+\item{} \textbf{[L]} also proved in Lean 4: in the companion Lean repository (Section~\ref{sec:11}), or, where marked ``[L, \texttt{code/lean/}]'', in this package's own Lean project (Section~\ref{sec:7.2}; added in version 1.3). The label says which part.
+\item{} \textbf{[X]} computed: a finite check under \texttt{code/} (Section~\ref{sec:10}).
+\item{} \textbf{[O]} open.
+\end{itemize}
+
+\section{Setting and notation}\label{sec:1}
+
+\begin{itemize}
+\item{} $p>3$ is prime and $b=\lceil\log_2 p\rceil$. $E\colon y^2=x^3+a_E x+b_E$ over $\F_p$, with $4a_E^3+27b_E^2\ne0$.
+\item{} $G=E(\F_p)$ is written additively, with identity $O$. $M=|G|$ and $n=M-1$. By Hasse, $|M-p-1|\le2\sqrt p$. As an abstract group, $G\cong\Z/n_1\times\Z/n_2$ with $n_1\mid n_2$.
+\item{} $P\in G$ and $r=\ord(P)$. In Part I, $Q\in\langle P\rangle$, and $d_0$ is any integer with $Q=d_0P$; the algorithm does not know it.
+\item{} Points are words $(\iota,x,y)$. For $O$, $\iota=1$ and $x=y=0$. Otherwise $\iota=0$ and $(x,y)$ is affine, with canonical $0\le x,y<p$ \cite[\S3.1]{BOC}.
+\item{} Logarithms are base 2 unless written $\ln$. In Part I, $m\ge2$ throughout.
+\item{} In Part I, $s$ is the hash prime of Section~\ref{sec:3.1} \cite{BOC}. The size of a tensor network is its number of edges, written $e$.
+\item{} A Boolean tensor network (BTN) is as in \cite[Definition~1]{BOC}: a multigraph with one bit per edge and a 0/1 predicate per vertex. $\Contract(\mathrm{BTN})$ is its number of satisfying assignments. ``Encodes'', ``interface edges'' and ``parsimonious'' are as in \cite[Definition~2]{BOC}.
+\end{itemize}
+
+\section{The engine hypotheses}\label{sec:2}
+
+\textbf{(H-par)} [A] \emph{Parity engine.} There is a deterministic algorithm with this property. Its input is a BTN with $e\ge2$ edges, maximum degree $O(e^{9/10})$, $\poly(e)$ vertices and description length, and predicates computable uniformly in $\poly(e)$ time. Its output is $\Contract(\mathrm{BTN})\bmod 2$. Its running time is $2^{O(e/\sqrt{\log e})}$.
+
+\textbf{(H-D.1)} [A] OpenAI's Theorem D.1 \cite[Appendix~D, p.~53]{OAI}, in Bochum's simplified form \cite[Theorem~2]{BOC}: the same as (H-par), but the output is $\Contract(\mathrm{BTN})$ exactly.
+
+\textbf{(H-E)} [A] Anthropic's engine statement (E), as Kaarelson states it \cite[v2, \S2 and \S7]{KAA}: the Engine Lemma and parts (a) and (b) of the Engine Theorem, together with Anthropic's Theorem B (Appendix B of \cite{ANT}), which gives pieces with $\rho=1/\sqrt2$ and so $\alpha'=1/2$. Bare (E) promises only some $\rho<1$. Kaarelson notes that $\alpha'=\log_2(12/11)$ is the only value fully proved in the main text of \cite{ANT} \cite[v2, \S7]{KAA}. With a smaller $\alpha'$, every bound below holds with $(\log b)^{\alpha'/2}$ in place of $(\log b)^{1/4}$. Section~\ref{sec:5} states what (E) needs from a network.
+
+\begin{lemma}[{[P from C]}]\label{lem:2.1}
+(H-D.1) implies (H-par).
+\end{lemma}
+\begin{proof}
+D.1 (whose size parameter $s$ is our $e$) allows entries in $B_{P_0,\ell}=(\Z/2^{P_0}\Z)[V]/(V^\ell)$ with $1\le P_0,\ell\le Cs$, and the text says ``In particular, $\ell=1$ is permitted'' \cite[Theorem~D.1]{OAI}. Take $P_0=\ell=1$, so that the ring is $\Z/2$. Make the network bipartite by subdividing every edge with an equality vertex \cite[Remark~1]{BOC}. This doubles the edges, keeps the degree below $\max\{2,\deg\}$, and keeps the count. The contraction over $\Z/2$ is $\Contract(\mathrm{BTN})\bmod 2$.
+\end{proof}
+
+We claim no separation between (H-par) and (H-D.1). (H-par) is a natural target for a future engine that controls only parity. The published proof of D.1 does not become shorter at $P_0=1$, because its Lemma D.5 still lifts the precisions of the children. Whether a faster parity engine exists is open (Section~\ref{sec:12}).
+
+\textbf{Rate parameter.} Suppose an engine has rate $2^{O(e/(\log e)^\alpha)}$. Then every bound in Part I holds with $(\log b)^{\alpha/2}$ in place of $(\log b)^{1/4}$, and with $m=\lceil(\log b)^{\alpha/2}\rceil$ (the balance of \cite[Remark~2]{BOC}).
+
+\part*{Part I. The randomized algorithm}
+
+\section{The main theorem}\label{sec:3}
+
+\begin{theorem}[{[P, conditional on the stated engine]}]\label{thm:3.1}
+There is a randomized algorithm with the following properties. Its input is a prime $p>3$, a nonsingular $E/\F_p$, a point $P\in E(\F_p)$ and a point $Q\in\langle P\rangle$. It outputs an integer $d$ with $dP=Q$, and it never outputs a wrong value. Its expected running time, over its own coins and for the worst input, is $2^{O(b/(\log b)^{1/4})}$. Its space is $2^{O(b/(\log b)^{1/4})}$ in the worst case, charging each engine call its time bound as space. This holds in each of three cases:
+\begin{itemize}
+\item{} (a) under (H-par), with $O(mb)$ parity calls per attempted target;
+\item{} (b) under (H-E) alone (Section~\ref{sec:5}), with no use of Kaarelson's (N);
+\item{} (c) under (H-D.1), with one exact count per attempted target (Section~\ref{sec:6}).
+\end{itemize}
+\end{theorem}
+
+The algorithm returns one integer $d$ in $[0,M)$ with $dP=Q$. When $r<M$, several residues modulo $M$ have this property. The canonical one, $d\bmod r$, needs $r$. One sufficient way to get $r$ is to factor $M$: randomized in $2^{O(\sqrt{b\log b})}$ \cite{LP}, or deterministically and unconditionally in $p^{o(1)}$ by \cite{RR} (whose smallest-prime-factor theorem is proved in Lean; complete factorization by repeated division is a paper corollary). We do not claim that this cost is necessary.
+
+\textbf{Trivial inputs.} If $Q=O$, return 0. If $P=O$, then $Q=O$. Below a fixed constant $b_0$, use exhaustive search.
+
+\subsection{The algorithm (case (a))}\label{sec:3.1}
+
+\textbf{Parameters.} $m=\lceil(\log b)^{1/4}\rceil$. (Any $2\le m\le\lceil(\log b)^{1/4}\rceil$ works for the network bounds.) $L^*=(n/2)^{1/m}$.
+
+\begin{enumerate}[start=0]
+\item \textbf{Once.} Compute $M$ with Schoof's algorithm, deterministically in $\poly(b)$ \cite{SCH} [C]. Choose a prime $s$ with $2p\le s\le4p$, by random candidates and a primality test, in expected $\poly(b)$ \cite[Lemma~13]{BOC} [C]. Put $\tau=\lfloor s\cdot L^*/n\rfloor$. Compute it exactly as the largest integer $t$ with $2t^m n^{m-1}\le s^m$.
+\item \textbf{Trial.} Sample a seed $S=(\alpha_i,\beta_i)_{i=1..m}\in(\F_s^*\times\F_s)^m$ uniformly. It defines the hashes $H_i(z)=\alpha_i z+\beta_i\bmod s$ and the factor bases $F_i=\{A\in G\setminus\{O\}:H_i(\enc(A))<\tau\}$, where $\enc(x,y)=2x+(y\bmod2)$ \cite[\S3.2]{BOC}. The $F_i$ range over \textbf{all} of $G\setminus\{O\}$, not over a subgroup.
+Enumerate the $F_i$ by inverse hashing \cite[Lemma~13]{BOC}. For each $t<\tau$, put $z=\alpha_i^{-1}(t-\beta_i)\bmod s$ and keep $z$ only if $z<2p$. Put $x=\lfloor z/2\rfloor$. Then take the square root of $x^3+a_E x+b_E$ whose parity is $z\bmod2$, if one exists. This step takes one modular square root per hash value. Index the $N=\sum|F_i|\le m\tau$ columns by pairs $(i,A)$.
+\item \textbf{Attempts.} Repeat at most $T=40(N+1)$ times, and stop once $N+1$ rows are accepted. In each attempt:
+\begin{itemize}
+\item{} draw $u$ and $v$ uniformly modulo $M$, independently, and put $R=uP+vQ$;
+\item{} build the network $\cN(S,R)$ of Lemma~\ref{lem:4.3} and ask (H-par) for the parity of its root count;
+\item{} if the parity is even, discard the attempt (one call); if it is odd, run the odd descent of Lemma~\ref{lem:4.4} ($k$ further calls);
+\item{} if the descent returns a tuple $(A_1,\dots,A_m)$, check directly that $A_i\in F_i$ and $\sum A_i=R$. If the check passes, accept the row (the 0/1 incidence vector of the tuple) and store $(u,v)$.
+\end{itemize}
+If fewer than $N+1$ rows are accepted, the trial fails.
+\item \textbf{Integer dependency.} Let $A$ be the $(N+1)\times N$ matrix of accepted incidence rows. Compute a primitive integer vector $w\ne0$ with $w\tr A=0$ (Lemma~\ref{lem:4.5}). Put $U=w\tr u\bmod M$ and $V=w\tr v\bmod M$, and store the pair $(U,V)$. Then $UP+VQ=O$.
+\item \textbf{Combine.} Keep a running value $g_0$, which starts at $M$, and a list of pairs. Add a new pair $(U,V)$ to the list only if $\gcd(g_0,V)<g_0$, and then set $g_0=\gcd(g_0,V)$. Each kept pair at least halves $g_0$, so the list never has more than $\lceil\log_2 M\rceil$ pairs. When $g_0=1$, compute integers $c_j$ and $e$ with $\sum c_j V_j+eM=1$ over the kept pairs (extended Euclid, pair by pair). Put $d=-\sum c_j U_j\bmod M$, check that $dP=Q$, and return $d$. Otherwise go back to step 1 with a fresh seed.
+\end{enumerate}
+
+The acceptance decision, the stopping rule and $w$ are functions of $S$ and of the targets $R$ only. In particular, $w$ and its sign are fixed before $V$ is looked at. Choosing the sign after inspecting $V$ would break Lemma~\ref{lem:4.6}. The descent also sees only $S$ and $R$. Lemma~\ref{lem:4.6} uses exactly this property.
+
+\section{Proofs for Part I}\label{sec:4}
+
+\subsection{Hashed factor bases on the whole group}\label{sec:4.1}
+
+\begin{lemma}[{[C, Bochum Lemma 9; the proof does not use prime order]}]\label{lem:4.1}
+Let $\rho=\tau/s$. For every $i$ and every $A\in G\setminus\{O\}$, $\Pr[A\in F_i]=\rho$. For distinct $A,B\in G\setminus\{O\}$, $\Pr[A,B\in F_i]=\tau(\tau-1)/(s(s-1))\le\rho^2$. Also $|F_i|\le\tau$, and the $F_i$ are independent.
+\end{lemma}
+\noindent\emph{Scope check} [P]. Bochum's proof uses only two facts: $\enc$ is injective with values below $2p\le s$, and $(\alpha_i,\beta_i)$ is uniform in $\F_s^*\times\F_s$. Both hold for every curve point. $\enc$ is injective because the two ordinates for one $x$ are $y$ and $p-y$, which have opposite parity, and $y=0$ occurs once \cite[\S3.2]{BOC}. [X] check g confirms injectivity on all 3,190 curves with $5\le p\le31$.
+
+\subsection{Pointwise isolation}\label{sec:4.2}
+
+For a target $R\in G$ and a seed $S$, let $X_R$ be the number of ordered tuples $(A_1,\dots,A_m)\in F_1\times\dots\times F_m$ with $\sum A_i=R$. Put $L=n\tau/s$, so $L=n\rho$.
+
+\begin{lemma}[{[P; the two moment bounds are inside the proof of Bochum Lemma 10; finite form [L]]}]\label{lem:4.2}
+Let $m\ge2$. For every $R\in G$,
+\[
+\mu\coloneqq E[X_R]\text{ satisfies }(1-1/n)L^m/n\le\mu\le L^m/n,\text{ and }E[X_R(X_R-1)]\le\mu\cdot((L+1)^m-1)/n.
+\]
+Consequently $\Pr[X_R=1]\ge\mu(1-(L+1)^m/n)$. With the threshold $\tau$ of step 0, if $L^*\ge10m+1$ and $n\ge99$, then $\boldsymbol{\Pr_S[X_R=1]\ge1/5}$ \textbf{for every $R\in G$}. If $m=m(b)$ is chosen with $m/L^*\to0$ (for example $m=\lceil(\log b)^{1/4}\rceil$, for which $L^*=(n/2)^{1/m}$ grows much faster than $m$), this lower bound tends to $1/4$ as $b\to\infty$, so the $\liminf$ of $\min_R\Pr_S[X_R=1]$ is at least $1/4$. (This is a bound on the $\liminf$, not the limit of the probability; the hypothesis $m\ge2$ alone does not give it.)
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}
+\item \emph{Tuples.} Let $\cT_R$ be the set of $m$-tuples of nonidentity points with sum $R$. Choose $A_1,\dots,A_{m-2}$ freely ($n^{m-2}$ ways). Of the $n$ choices of $A_{m-1}$, at most one makes $A_m=O$. So $n^{m-2}(n-1)\le|\cT_R|\le n^{m-1}$. This uses only that $G$ is a group of order $n+1$.
+\item \emph{First moment.} By Lemma~\ref{lem:4.1} each tuple survives with probability $\rho^m$, because the slots are independent. So $\mu=|\cT_R|\rho^m$, which gives both bounds on $\mu$.
+\item \emph{Second factorial moment.} $E[X(X-1)]$ is the sum, over ordered pairs $(T,T')$ of distinct tuples in $\cT_R$, of the probability that both survive. Fix $T$ and the set $J$ of slots where $T'$ agrees with $T$, with $|J|=j<m$. Then $T'$ has at most $n^{m-j-1}$ choices: choose all but one of the $m-j$ other entries, and the sum forces the last. In a slot in $J$ both tuples need one point, with probability $\rho$. In a slot outside $J$ they need two distinct points, with probability $\le\rho^2$ (Lemma~\ref{lem:4.1}). The slots are independent. So the pair survives with probability $\le\rho^m\cdot\rho^{m-j}$. Summing over $T$ gives the factor $\mu$, and summing over $J$ gives
+\[
+E[X(X-1)]\le\mu\sum_{j=0}^{m-1}C(m,j)\,n^{m-j-1}\rho^{m-j}=\mu((n\rho+1)^m-1)/n=\mu((L+1)^m-1)/n.
+\]
+\item \emph{Isolation.} For every nonnegative integer $x$, $1[x=1]\ge x-x(x-1)$. (Equality holds at $x=0$ and $x=1$. For $x\ge2$ the right side is $-x(x-2)\le0$.) Taking expectations gives $\Pr[X=1]\ge\mu-E[X(X-1)]\ge\mu(1-(L+1)^m/n)$.
+\item \emph{Constants.} $n/s<1$, because $n\le p+2\sqrt p<2p\le s$ for $p>4$. Since $\tau>sL^*/n-1$, we get $L=n\tau/s>L^*-n/s>L^*-1$, so $L^*-1<L\le L^*$. Put $\theta=L^m/n\le1/2$. Then $\theta\ge(1/2)(1-1/L^*)^m\ge(1/2)(1-m/L^*)\ge0.45$ when $L^*\ge10m+1$. Also $(L+1)^m/n=\theta(1+1/L)^m\le\theta\cdot e^{m/L}\le\theta\cdot e^{0.1}$, since $L>L^*-1\ge10m$. So $\Pr[X=1]\ge(1-1/n)\cdot\theta\cdot(1-\theta\cdot e^{0.1})$. This is concave in $\theta$ and increasing in $n$, so on $\theta\in[0.45,0.5]$ and $n\ge99$ its minimum is at $n=99$ and an endpoint: 0.2239 at $\theta=0.45$ and 0.2214 at $\theta=0.5$, both $>1/5$. If $m/L^*\to0$, then $\theta\to1/2$, so the lower bound tends to $(1/2)(1/2)=1/4$.\qedhere
+\end{enumerate}
+\end{proof}
+
+These constants are checked by hand and by exact rational arithmetic ([X] \texttt{constants\_check.py}); they are not formalized.
+
+\emph{Lean.} The companion repository proves, for every target $R$, the finite inequality $\Pr[X_R=1]\ge(1-1/n)(L^m/n)-(L^m/n)((L+1)^m/n)$ (\texttt{Eprint3020.SecondMoment.main\_B}). Its hypotheses are product seeds, $\Omega=G\setminus\{0\}$, $m\ge2$, and the inclusion bounds of Lemma~\ref{lem:4.1} (\texttt{main\_A}, \texttt{sol\_ge\_nonzero}). This is \textbf{weaker} than step 4's bound $\mu(1-(L+1)^m/n)$: at $\mu=L^m/n$, which occurs (for example $m=2$ and $R=O$), step 4 gives more by $(L^m/n)/n$. So the Lean theorem does not imply step 4; step 4 is a paper step. The Lean inequality does suffice for the constant $1/5$ on its own: with $(L+1)^m/n\le\theta e^{0.1}$ it gives $\Pr[X=1]\ge(1-1/n)\theta-\theta^2e^{0.1}$, which is again concave in $\theta$, and is 0.2217 at $\theta=0.45$ and 0.2187 at $\theta=0.5$ for $n=99$ ([X] \texttt{constants\_check.py}). The constants, the bound $(1+1/L)^m\le e^{0.1}$ and the concrete affine hash are not in Lean.
+
+\emph{$m\ge2$ is needed.} At $m=1$, $X_O=0$ for every seed, because $F_1$ excludes $O$.
+
+\emph{Small inputs are outside the lemma.} Take $y^2=x^3-x$ over $\F_5$ ($n=7$), with $m=2$, $s=11$ and $\tau=2$. Over all 12,100 seed pairs, a given nonidentity target is isolated 2,280 times ($0.188<1/5$), and $O$ is isolated 2,632 times (a reviewer's computation). The example shows that the isolation conclusion can fail for small inputs. When $m\ge2$ and $L^*=(n/2)^{1/m}\ge10m+1$, the stated bound $n\ge99$ follows from $n\ge2\cdot21^2$. The algorithm handles $b<b_0$ by exhaustive search.
+
+\emph{Remarks.} (i) The bound holds \textbf{for each fixed $R$}. So any average over $R$ is valid, including an average over a small subgroup $\langle P\rangle$. No ``blinding'' of the target by random ambient points is needed: each slot compares at most two points, one from each tuple, so pairwise independence within a slot suffices. (ii) The value $3/16$ that appears in earlier discussions corresponds to $\theta=1/4$. The choice $\theta=1/2$ maximizes $\theta(1-\theta)$ and gives $1/4$.
+(iii) Bochum's published conclusion, $\Pr[X>0]\ge2/5$, uses a larger threshold and does not give isolation. We use only the two moment bounds from its proof.
+
+\subsection{The parsimonious decomposition network}\label{sec:4.3}
+
+\begin{lemma}[{[P from C: Bochum Lemma 2, Lemma 8, Corollaries 1--2, Lemma 11]}]\label{lem:4.3}
+Fix $S$ and $R$. There is a BTN $\cN(S,R)$ with the following properties. It has $O(mb)$ edges and maximum degree $O(b^{3/4})$. It can be constructed in $\poly(mb)$ time. Its interface edges carry the words $(x_i,y_i)$, $i=1..m$. It encodes \textbf{parsimoniously} the language of tuples $(A_1,\dots,A_m)$ with $A_i\in F_i$ and $\sum A_i=R$. In particular $\Contract(\cN(S,R))=X_R$. The implied constants do not depend on $m$, $S$, $R$ or $E$.
+\end{lemma}
+
+\begin{proof}
+Build the chain $S_1=A_1$, $S_j=S_{j-1}+A_j$, $S_m=R$ with the point-addition gadget of \cite[Corollary~2]{BOC} (parsimonious, $O(b)$ edges, degree $O(b^{3/4})$). For each $A_i$, pin $\iota_i=0$ and impose the curve equation (the example after Corollary 1). Pin the target word $R$ as a public constant. For each slot, copy the bits of $\enc(A_i)$, that is the bit $y_i\bmod2$ and the bits of $x_i$. Compute $H_i(\enc(A_i))\bmod s$ with Lemma 8 (parsimonious, with $\alpha_i$ and $\beta_i$ hard-coded), and check that it is $<\tau$ with Lemma 2 (parsimonious). Compose the pieces by shared words (\cite{BOC}, ``Composing gadgets'').
+
+Every auxiliary word is an intermediate result determined by the interface words: the partial sums $S_j$, the selector bits and inverses of Corollary 2, the quotients of Lemma 8, and the carries of Lemma 2. Corollary 2's proof evaluates the switched expressions unconditionally and forces $\lambda=0$ in the inactive cases, so these words are determined too. Hence each valid tuple has exactly one satisfying extension, and an invalid tuple has none. Bochum's Lemma 11 states the size and degree bounds for the same network. It says there that ``uniqueness of auxiliary values is not needed'', because it only searches; we need uniqueness, and the components supply it. The full group needs no extra check: Lemma 11 relies on prime order only to skip subgroup checks, and here every factor-base point lies in $G$ by definition.
+\end{proof}
+
+\textbf{Wire-level test (added in version 1.3; a named gap in version 1.2)} [X]. Lemma~\ref{lem:4.3} is a paper composition of paper gadgets. Two reviewers traced the zero tests, selectors and quotients and found it sound. We have now built the actual gadget network $\cN(S,R)$ edge by edge, with a schoolbook multiplier in place of Bochum's Theorem~3 multiplier, and contracted it exactly (\texttt{code/wire\_test/}; counts are kept in 64-bit integers with an overflow guard after each row merge, and an exact-integer replay on 3 of the configurations found no merges). $\Contract(\cN(S,R))=X_R$ holds on all 132 configurations tested, for every target $R\in E(\F_p)$. They cover 38 curves with $p=5,\dots,31$, 20 of them with a non-cyclic group (including $\Z/2\times\Z/2$), and $m=2,3,4,5$ ($m=3$ only for $p\le13$, $m\ge4$ only for $p\le7$). On 94 configurations the count was compared for all seeds, and on the other 38 for a stated sample of seeds. On every configuration the block tensors were also compared, entry by entry over all assignments of the interface words, with the intended relations, and they are equal. So on these instances each valid tuple has exactly one satisfying extension and every other assignment has none. \textbf{Scope.} Bochum's Theorem~3 multiplier was not built. The schoolbook multiplier stands in for it; it is also a parsimonious encoding of $a\cdot b=z$ on the same interface words. The test therefore checks the composition of Bochum's Lemma 2, Lemma 8 and Corollaries 1--2 with Lemma~\ref{lem:4.3}, for a parsimonious multiplier. It does not test Theorem~3 itself, and it does not test the $O(mb)$ edge and $O(b^{3/4})$ degree bounds: the schoolbook network's edge count grows like $mb^2$, and its maximum degree is 5. The asymptotic statement of Lemma~\ref{lem:4.3} stays a paper proof.
+
+\subsection{Witness recovery from parity}\label{sec:4.4}
+
+\begin{lemma}[{[P; the combinatorial core is [L]]}]\label{lem:4.4}
+Let $\cN$ be any BTN with interface edges $e_1,\dots,e_k$. Let $C(u)$ be the count with the first $|u|$ interface bits pinned to $u$ \cite[Lemma~1]{BOC}. If $C(\varepsilon)$ is odd, the following procedure finds an interface word $w$ with $C(w)$ odd, using $k$ parity calls. For $i=1..k$, with current prefix $u$, compute $C(u0)\bmod2$; move to $u0$ if it is odd, and to $u1$ otherwise. Any such $w$ is in the encoded language.
+\end{lemma}
+\begin{proof}
+The pinned satisfying assignments of $u$ split by the next bit, so $C(u)=C(u0)+C(u1)$ \cite[(2)]{BOC}. If $C(u)$ is odd, exactly one child is odd, and the rule picks it: if $C(u0)$ is even, then $C(u1)\equiv C(u)-C(u0)\equiv1$. By induction $C(w)$ is odd for the final $w$. So $C(w)\ge1$, $w$ extends to a satisfying assignment, and $w$ is in the language. Pinning changes one predicate per bit and keeps the edges and the degree \cite[Lemma~1]{BOC}.
+\end{proof}
+
+\emph{Lean.} \texttt{Eprint3020.ParityDescent.descend\_mem} proves the core: a greedy descent that queries only child parities ends inside any finite set of bit-vectors of odd size. Gadget parsimony and engine cost are not in Lean.
+
+Parsimony is not needed for the descent itself. It is needed only to make the root count equal to $X_R$, so that $X_R=1$ gives an odd root. With Lemma~\ref{lem:4.3}, the descent succeeds on every target with $X_R$ odd, and in particular on every target with $X_R=1$. Free auxiliary bits would break this: one free bit doubles every count and makes every root even.
+
+The pinned networks have $e=\Theta(mb)$ edges. The $2mb$ coordinate interface edges give the lower bound, which the degree condition $O(e^{9/10})$ needs. Their degree is $O(b^{3/4})=O(e^{9/10})$. So each (H-par) call costs $2^{O(mb/\sqrt{\log b})}$, since $\log(mb)=\Theta(\log b)$ for $m\le\lceil(\log b)^{1/4}\rceil$. An attempt uses 1 call when the root is even and $k+1$ calls when it is odd, with $k=2mb$ coordinate bits. That is $O(mb)$ calls.
+
+\subsection{Integer dependency: ambient points cancel exactly}\label{sec:4.5}
+
+\begin{lemma}[{[P; the cancellation identity is [L]]}]\label{lem:4.5}
+Let $A$ be an $(N+1)\times N$ matrix with entries in $\{0,1\}$ and exactly $m$ ones per row. There is a nonzero integer vector $w$ with $w\tr A=0$ and gcd of entries 1, whose entries have $O(N\log m)$ bits. It can be computed in $\poly(N,b)$ bit operations. For the accepted rows of step 2, $\sum_j w_j R_j=O$, and hence $UP+VQ=O$ with $U=\sum w_j u_j$ and $V=\sum w_j v_j$.
+\end{lemma}
+\begin{proof}
+The rows are $N+1$ vectors in $\Q^N$, so they are linearly dependent. Choose a minimal dependent set of $k$ rows; its rank is $k-1$. A kernel vector of the transpose of that $k$-row submatrix is given by signed $(k-1)$-minors (Cramer). Each row has Euclidean norm $\sqrt m$, so by Hadamard's inequality each minor has absolute value $\le m^{(k-1)/2}$. Divide by the gcd of the entries. Fraction-free elimination \cite{BAR} finds such a vector with $O(N^3)$ arithmetic operations on integers of $O(N\log m)$ bits. That is $N^{O(1)}$ bit operations even with schoolbook arithmetic.
+For the cancellation: $R_j=\sum_i A_{j,i}\cdot(\text{column point }i)$ in $G$, so $\sum_j w_j R_j=\sum_{(i,B)}(w\tr A)_{(i,B)}\cdot B=O$. This is a sum over factor-base columns whose integer coefficients are all zero. Also $\sum_j w_j R_j=\sum_j w_j(u_j P+v_j Q)=UP+VQ$. Reducing $U$ and $V$ modulo $M$ is harmless, because $MG=O$.
+\end{proof}
+
+\emph{Lean.} \texttt{Eprint3020.Bezout.dependency\_cancels} proves the cancellation in any additive commutative group. The factor-base points need not lie in $\langle P\rangle$.
+
+\emph{Why integers.} A dependency computed over $\F_r$ for $r=\ord(P)$, as in \cite[\S3.4]{BOC}, cancels only the $\langle P\rangle$-component of each column. Factor-base points outside $\langle P\rangle$ can then leave a residue. This is the ``ambient cancellation'' issue of \cite[v2, \S6.1]{KAA}. An exact integer dependency cancels every column in $G$. A dependency modulo $M$ would also cancel, since $MB=O$ for every $B$; the integer route avoids linear algebra over the unfactored ring $\Z/M$. Small example: in $\Z/12\times\Z/2$ with $P=(2,0)$ and $Q=5P$, four rows with summands outside $\langle P\rangle$ give the dependency $(1,-1,-1,1)$, then $(U,V)=(2,2)$ and $(3,3)$, and finally $d\equiv5\bmod6$ [X, check e].
+
+\emph{Cost.} $N^{O(1)}\poly(b)=2^{O(b/m)+O(\log b)}$. Sparse or modular methods reduce the constant; the rate does not need them.
+
+\subsection{The coefficient \texorpdfstring{$V$}{V} is uniform}\label{sec:4.6}
+
+\begin{lemma}[{[P; the last step is [L]]}]\label{lem:4.6}
+Condition on the seed and on the full sequence of targets $R_1,R_2,\dots$ of a trial. Then the scalars $v_j$ are independent and uniform modulo $M$. On a successful trial, $V=w\tr v\bmod M$ is uniform modulo $M$.
+\end{lemma}
+\begin{proof}
+For one attempt, $R=uP+vQ=(u+d_0v)P$. Fix $v_0$ and $k$. Then the number of $u\bmod M$ with $u+d_0v_0\equiv k\pmod r$ is $M/r$. So $\Pr[R=kP,v=v_0]=(1/r)(1/M)$, which means that $R$ and $v$ are independent and $v$ is uniform. Attempts are independent. The acceptance decisions, the stopping time, the accepted index set and $w$ are functions of $S$ and of the targets only (Section~\ref{sec:3.1}). So, conditional on these, the accepted $v_j$ are still independent and uniform. The map $(\Z/M)^{N+1}\to\Z/M$, $v\mapsto w\tr v$, is a surjective homomorphism, because $\gcd(w_1,\dots,w_{N+1},M)=1$ ($w$ is primitive). The image of the uniform distribution under a surjective homomorphism is uniform.
+\end{proof}
+
+\emph{Lean.} \texttt{Eprint3020.Bezout.primitive\_form\_surjective} and \texttt{primitive\_form\_fiber\_card} prove the last step: for primitive $w$, $v\mapsto w\tr v$ is onto $\Z/M$ and all fibres have size $M^n/M$. The conditional independence after row acceptance is paper-only.
+
+This replaces Bochum's Lemma 12, which proves $V\ne0$ with probability $1-1/r$ over $\F_r$.
+
+\subsection{Bézout combination}\label{sec:4.7}
+
+\begin{lemma}[{[P; the combination identity is [L]]}]\label{lem:4.7}
+Let $V_1$ and $V_2$ be independent and uniform modulo $M$. Then $\Pr[\gcd(V_1,V_2,M)=1]=\prod_{\ell\mid M\text{ prime}}(1-\ell^{-2})\ge\prod_\ell(1-\ell^{-2})=6/\pi^2$. If $\sum c_j V_j+eM=1$ and $U_j P+V_j Q=O$ for each $j$, then $d=-\sum c_j U_j$ satisfies $dP=Q$.
+\end{lemma}
+\begin{proof}
+By the Chinese remainder theorem, the residues of $(V_1,V_2)$ modulo the prime powers $\ell^{v_\ell(M)}$ are independent and uniform. For each prime $\ell\mid M$, $\ell$ divides both $V_1$ and $V_2$ with probability $\ell^{-2}$, independently across $\ell$. This gives the product, and $\prod_{\text{all }\ell}(1-\ell^{-2})=1/\zeta(2)=6/\pi^2$. For the second part: $\sum c_j(U_j P+V_j Q)=O$, and $(\sum c_j V_j)Q=(1-eM)Q=Q$, since $MQ=O$. So $(\sum c_j U_j)P+Q=O$.
+\end{proof}
+
+\emph{Lean.} \texttt{Eprint3020.Bezout.bezout\_combine} proves the two-relation form with explicit Bézout coefficients. The probability $6/\pi^2$ is paper-only.
+
+\emph{Number of successful trials.} Successful trials give independent uniform $V_j$ (Lemma~\ref{lem:4.6}, with fresh coins per trial). Let $t_0$ be the number of successful trials until $\gcd(V_1,\dots,V_t,M)=1$. For $t\ge2$, $\Pr[t_0>t]\le\sum_{\ell\mid M}\ell^{-t}\le2^{-(t-2)}\sum_\ell\ell^{-2}<0.4523\cdot2^{-(t-2)}$, using the prime zeta value $\sum_\ell\ell^{-2}=0.45224\dots$. So $E[t_0]\le2+2(0.4523)<3$.
+
+\subsection{Cost and success probability}\label{sec:4.8}
+
+\begin{lemma}[{[P]}]\label{lem:4.8}
+Let $b\ge b_0$ and fix the prime $s$ of step 0 (any prime in $[2p,4p]$). Then, conditional on $s$:
+\begin{itemize}
+\item{} (i) a trial succeeds with probability $\ge3/40$;
+\item{} (ii) in the worst case over its coins, a trial makes at most $T=40(N+1)$ attempts and at most $T(2mb+1)$ engine calls, with $N\le m\tau=2^{b/m+O(\log b)}$;
+\item{} (iii) the \emph{expected} number of bit operations of a trial, excluding engine calls, is $2^{O(b/m)+O(\log b)}$ (the integer elimination of Lemma~\ref{lem:4.5} dominates), and each engine call costs $2^{O(mb/\sqrt{\log b})}$.
+\end{itemize}
+The bounds in (ii) and (iii) do not depend on $s$. Bit operations are bounded only in expectation, because the modular square roots and the rejection samplers can repeat any number of times.
+\end{lemma}
+\begin{proof}
+\begin{itemize}
+\item{} \emph{Good seeds.} For a fixed seed, let $f$ be the fraction of $R\in\langle P\rangle$ with $X_R=1$. Lemma~\ref{lem:4.2} holds for every $R$, so $E_S[f]\ge\gamma\coloneqq1/5$. Call the seed good if $f\ge\gamma/2$. Since $f\le1$, $\gamma\le\gamma/2+\Pr[\text{good}]$, so $\Pr[\text{good}]\ge\gamma/2=1/10$.
+\item{} \emph{Targets.} $R$ is uniform in $\langle P\rangle$ (proof of Lemma~\ref{lem:4.6}). For a good seed, each attempt is accepted with probability $\ge1/10$: every $R$ with $X_R=1$ is accepted by Lemma~\ref{lem:4.4}, and the direct check passes on a valid tuple. The expected number of attempts for $N+1$ acceptances is $\le10(N+1)$. By Markov's inequality, $T=40(N+1)$ attempts suffice with probability $\ge3/4$.
+\item{} \emph{Trial success.} $\Pr[\text{the trial yields a pair }(U,V)]\ge(1/10)(3/4)=3/40$. A pair always exists once $N+1$ rows are accepted (Lemma~\ref{lem:4.5}), so there is no further loss.
+\item{} \emph{Uniformity in $s$.} The bounds above use only $s\ge2p$ (so $L\le L^*$ and $n/s<1$, Lemma~\ref{lem:4.2}) and $s\le4p$ (so $N\le m\tau\le m(s/n)L^*+m\le m(4p/n)L^*+m=2^{b/m+O(\log b)}$). Both hold for every admissible $s$.
+\item{} \emph{Cost of a trial.} The number of attempts is at most $T$ and the number of engine calls at most $T(2mb+1)$, surely. Enumeration takes $m\tau$ modular square roots, each in expected $\poly(b)$ bit operations (deterministic under GRH; Section~\ref{sec:8.1}). Each attempt draws $u$ and $v$ by rejection sampling (expected $O(1)$ draws) and costs expected $\poly(b)$ plus at most $2mb+1$ engine calls of cost $2^{O(mb/\sqrt{\log b})}$ each. The dependency costs $2^{O(b/m)+O(\log b)}$ bit operations, surely.
+\item{} \emph{Total.} Condition on $s$. Given $s$, the trials are independent and identically distributed, and whether trial $i+1$ runs is decided by trials $1..i$ only. So Wald's identity gives $E[\text{total trial cost}\mid s]=E[\text{number of trials}\mid s]\cdot E[\text{cost of one trial}\mid s]$, even though a trial's cost and its $V$ may be correlated. The expected number of trials given $s$ is $\le(40/3)\cdot E[t_0]<40$ (Lemma~\ref{lem:4.7}, with the success bound (i)). Since the per-trial bounds are uniform in $s$, averaging over $s$ gives the same bound. The one-time cost (Schoof, and the prime $s$ by rejection sampling) is expected $\poly(b)$. So the expected time is $2^{O(b/m+mb/\sqrt{\log b}+\log b)}$, which is $2^{O(b/(\log b)^{1/4})}$ at $m=\lceil(\log b)^{1/4}\rceil$. There is no worst-case bound on the number of trials or on the total bit operations: the algorithm is Las Vegas.
+\item{} \emph{Space.} The matrix has $N+1$ rows with $m$ nonzeros each, $w$ has $N+1$ entries of $O(N\log m)$ bits, and step 4 keeps at most $\lceil\log_2 M\rceil$ pairs: $2^{O(b/m)}$ bits in all, reused across trials. (H-par) promises time only, so we charge each engine call its time bound as a space bound, $2^{O(mb/\sqrt{\log b})}$. Both are $2^{O(b/(\log b)^{1/4})}$, in the worst case.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3.1}(a)]
+Step 4 checks $dP=Q$ before returning, so a returned $d$ is always correct. Lemmas~\ref{lem:4.2}--\ref{lem:4.8} give termination within the stated expected time.
+\end{proof}
+
+\section{Anthropic's engine alone (Theorem~\ref{thm:3.1}(b))}\label{sec:5}
+
+\subsection{What (E) asks of a network}\label{sec:5.1}
+
+\emph{Notation.} In this section $\hat{P}$ is Anthropic's capacity parameter (written $P$ in \cite{ANT}), not a curve point, and $\tau$ is Anthropic's evaluation cost, not the hash threshold of Section~\ref{sec:3.1}.
+
+[C] Anthropic \cite{ANT}, Definition 2: a \emph{network on $J$ with parameters $\hat{P},B,\tau$} has three parts. Each node $a$ has a set $S_a$ of settings, encoded as bit strings of one length $\hat{P}_a\le\hat{P}$, and a weight $W_a\colon S_a\to\Z$. Each pair $\{a,b\}$ has a function $\Psi_{a,b}$ that factors through $c_{a,b}$ bits. These must satisfy: (i) $\sum_b c_{a,b}\le\hat{P}$ for every $a$; (ii) all values are below $2^B$ in absolute value; (iii) every value can be computed in $\tau$ operations. The value of the network is $Z=\sum_z\prod_a W_a(z_a)\prod_{a,b}\Psi_{a,b}(z_a,z_b)$, and its total is $U=2\sum c_{a,b}$. An equality test of $c$-bit strings factors through $c$ bits (Definition 1, Observation (b)).
+
+[C] Kaarelson \cite[v2]{KAA} calls Anthropic's Lemma 8 the \emph{Engine Lemma} and its Theorem A (a), (b) the \emph{Engine Theorem}. His Hypothesis (E) reads: ``The Engine Lemma and parts (a) and (b) of the Engine Theorem hold as stated, and pieces with some fixed parameters $(\rho,c)$, $\rho<1$, exist''. The engine returns the value $Z$ as an exact integer.
+
+[C] Kaarelson's Proposition 7.2 turns (E) into a cost for one count. From (N), its proof uses only this: for every $g\ge1$ with $g^4\le L$, a network on $[g]$ whose value is the wanted count, with $U\le c_1mL$, $g\hat{P}\le c_2mL$, $B=1$ and $\log_2\tau\le L^{1-\delta}$, all output in time $2^{L^{1-\delta}}$, with constants independent of $m$. It takes $K=K_\ell$, the largest Engine-Theorem level with $K_\ell\le(L/81)^{1/32}$, and $g=3K^8$ (Lemma 8, case (i)). It concludes $\log_2 T_{\mathrm{eng}}\le(a^\star+\varepsilon)\,mL\,(\log_2 L)^{-\alpha'}$, uniformly for $2\le m\le L$. (Kaarelson's $L$ is $\lceil\log_2 p\rceil$, our $b$.)
+
+\subsection{Compiling a BTN into (E)'s model}\label{sec:5.2}
+
+\begin{lemma}[{[P; the balancing rule is Kaarelson's Proposition 3.6]}]\label{lem:5.1}
+Let $\cN$ be a BTN from a uniform family with polynomial description (as in Lemma~\ref{lem:4.3}), with $e\ge1$ edges, maximum degree $\Delta$, $\poly(e)$ vertices, and 0/1 predicates computable in time $t=\poly(e)$. Evaluate the isolated vertices (scalar predicates) in preprocessing, at cost $\poly(e)\cdot t$: if one of them is 0, the count is 0; otherwise drop them. Then for every $1\le g\le\poly(e)$ there is a network on $[g]$ (Anthropic's Definition 2) with value $\Contract(\cN)$, $U\le2e$, the integer $\hat{P}=\lfloor2e/g\rfloor+\Delta\ge1$ (so $g\hat{P}\le2e+g\Delta$), $B=1$ and $\tau=O(e\cdot t+e)$. It can be constructed in $\poly(e)$ time.
+\end{lemma}
+\begin{proof}
+Order the vertices of $\cN$. Give vertex $v$ the weight $\deg(v)$, so the total weight is $2e$. Put $v$ in cluster $\min\{\lfloor g\cdot\mathrm{acc}(v)/(2e)\rfloor,g-1\}$, where $\mathrm{acc}(v)$ is the total weight of the vertices before $v$. (Empty clusters are allowed in \cite{ANT}.) Then each cluster has weight $<2e/g+\Delta$.
+The settings of cluster $a$ consist of one bit for each edge with both ends in $a$ and one bit for each port of an edge that leaves $a$. So $\hat{P}_a\le\mathrm{weight}(a)$. Put $W_a(z_a)=$ the product of the predicates of the vertices in $a$, read from these bits. For $a\ne b$, $\Psi_{a,b}$ tests equality of the two copies of each edge between $a$ and $b$. Definition 2 also asks for evaluators of the factor functions. Take $f_{a,b}(z_a,\theta)=[\mathrm{ports}_{a,b}(z_a)=\theta]$: the indicator that the bits of $z_a$ on the edges to $b$, in a fixed edge order shared by both ends, equal $\theta\in\{0,1\}^{c_{a,b}}$. Then $\Psi_{a,b}(z_a,z_b)=\sum_\theta f_{a,b}(z_a,\theta)f_{b,a}(z_b,\theta)$. So $\Psi_{a,b}$ factors through $c_{a,b}$ bits, where $c_{a,b}$ is the number of edges between $a$ and $b$. (For $c_{a,b}=0$, $\theta$ is the empty string and $\Psi=1$.)
+Then $\sum_b c_{a,b}\le\mathrm{weight}(a)\le\hat{P}$, and $U=2\cdot(\text{number of crossing edges})\le2e$. All values are 0 or 1, so $B=1$. A setting is any bit string of length $\hat{P}_a$, so membership is trivial. Each value needs at most $e$ predicate evaluations. In the sum over settings, the $\Psi$'s force the copies to be equal. So the settings that contribute correspond one-to-one to edge assignments of $\cN$, and the product of the $W$'s is 1 exactly on satisfying assignments. Hence $Z=\Contract(\cN)$.
+\end{proof}
+
+Pinning interface bits (Lemma~\ref{lem:4.4}) changes only predicates, so the pinned networks compile in the same way.
+
+\subsection{Theorem~\ref{thm:3.1}(b)}\label{sec:5.3}
+
+\begin{proposition}[{[P, given (H-E)]}]\label{prop:5.2}
+Let $2\le m\le\lceil(\log b)^{1/4}\rceil$ and $b\ge b_0$. Then the count $\Contract(\cN(S,R))$, pinned at any prefix, can be computed under (E) in time $2^{O(mb(\log b)^{-\alpha'})}$, which is $2^{O(mb/\sqrt{\log b})}$ at $\alpha'=1/2$. The constants do not depend on $m$, $S$, $R$ or $E$.
+\end{proposition}
+\begin{proof}
+$\cN$ has $e=O(mb)$ edges and $\Delta=O(b^{3/4})$ (Lemma~\ref{lem:4.3}), and its predicates are polynomial-time. Apply Lemma~\ref{lem:5.1} with $g=3K^8$, where $K$ is the largest level $K_\ell$ with $K_\ell\le(b/81)^{1/32}$. Then $g^4\le b$, so $g\Delta=O(b^{1/4}\cdot b^{3/4})=O(b)$, and $g\hat{P}\le2e+g\Delta=O(mb)$. Also $U\le2e=O(mb)$, $B=1$ and $\log_2\tau=O(\log b)$. These are the inputs that the proof of Kaarelson's Proposition 7.2 takes from (N), with $mL$ replaced by $mb$ and with other absolute constants. Anthropic's Lemma 8, case (i) ($g=3K^8$, $\zeta=1/(2K)$), has no pairwise restriction on $c_{a,b}$; that restriction belongs to case (ii), which we do not use. That proof then gives $\log_2 T\le(a+\varepsilon)\,mb\,(\log_2 b)^{-\alpha'}$ for an absolute $a$. The engine counts word operations on words of $O(\log T)$ bits (Anthropic's Conventions). Converting to bit operations costs a $\poly(mb)$ factor, which the bound absorbs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3.1}(b)]
+Run the algorithm of Section~\ref{sec:3.1}. Answer each parity call with one (E) count reduced mod 2, or use the one-call decoder of Section~\ref{sec:6}, since (E) returns exact integers. Proposition~\ref{prop:5.2} replaces the (H-par) cost in Lemma~\ref{lem:4.8}. Every other step is unchanged.
+\end{proof}
+
+\textbf{What ``does not use (N)'' means, and does not mean.} Kaarelson's (N) is his Proposition N with Lemma 7.1. He proves (N) on paper and lists it as a hypothesis of Theorem 7 to keep his paper proofs apart from his Lean proofs \cite[v2, \S7]{KAA}. Route 5.3 does not use his network, so it does not use (N). In place of (N) it uses Bochum's gadget lemmas and Lemma~\ref{lem:5.1}, and these are paper proofs too. So route 5.3 is a different, self-contained network argument for the same statement. \textbf{It is not a gain in formal status.} Kaarelson's $x$-prefix network has Lean proofs of its value and size for each fixed $m$; Bochum's gadgets have none. Route 5.3 uses neither Kaarelson's coverage theorem (his Theorem 3) nor a factorization of $M$: coverage comes from Lemma~\ref{lem:4.2}, and extraction from Lemmas~\ref{lem:4.5}--\ref{lem:4.7}.
+
+\subsection{The Kaarelson route}\label{sec:5.4}
+
+One can instead keep Kaarelson's Theorem 7 and its random-isomorphic-model and relation-lattice wrapper, and discharge (N) by building his network from $m$ series copies of a fixed addition tile. Three repairs are needed. [O] We record them; we have not written the tile out gate by gate.
+\begin{enumerate}
+\item \textbf{Count the right objects} [C: KAA v2, Definition 3.1]. Kaarelson's oracle counts \emph{generic} decompositions $G(R,\pi)$. In these, $S_1=A_1$; every $S_{k-1}$ is affine with $x(S_{k-1})\ne x(A_k)$; the $x$-coordinates lie in $[0,B_x)$ with $B_x=\lceil p^{1/m}\rceil$; and the labels are $\sigma=x_1s_1\parallel\dots\parallel x_m s_m\parallel y_1\parallel\dots\parallel y_m$ with sign bits $s_i=[y_i>(p-1)/2]$. A full addition gadget also counts other tuples (doublings, partial sums at $O$). So the tile must add the genericity, range and sign checks, each with $O(b)$ edges of parsimonious arithmetic.
+\item \textbf{Bound $g\hat{P}$ by clustering} [P: Lemma~\ref{lem:5.1}]. With $e=O(mb)$ and $\Delta=O(b^{3/4})$, every $g$ with $g^4\le b$ gives $g\hat{P}\le2e+g\Delta=O(mb)$, $U\le2e$, $B=1$ and $\log\tau=O(\log b)$.
+\item \textbf{Use Proposition 7.2's parameters} [C]. Then Theorem 7's accounting applies as written.
+\end{enumerate}
+
+\emph{Why independent slot hashes matter for parity} [P]. Suppose all slots share one box. Swapping two summands then pairs up the ordered decompositions with distinct summands. For $m=2$, every generic ordered decomposition has $A_1\ne A_2$, because genericity excludes doubling. So the unpinned count is always even, and a parity engine sees nothing. Bochum's independent slot hashes break this symmetry, which is why Lemma~\ref{lem:4.2} can give an odd count.
+
+\section{Exact counts: one exact count per attempted target (Theorem~\ref{thm:3.1}(c))}\label{sec:6}
+
+\begin{lemma}[{[P]}]\label{lem:6.1}
+Let $\kappa=\lceil\log_2\tau\rceil$ and $k=m\kappa$. For a tuple in $F_1\times\dots\times F_m$, let $I$ be the integer whose $i$-th $\kappa$-bit field is $t_i=H_i(\enc(A_i))<\tau$. The fields of $I$ are the low $\kappa$ bits of the existing hash words; the check $t_i<\tau$ forces their high bits to 0. Add to $\cN(S,R)$ a free $k$-bit word $z\in\{0,1\}^k$ and a parsimonious comparison $z\le I$, built on $(k+1)$-bit words as follows. Extend $z$ and $I$ by a top bit pinned to 0, giving $(0,z)$ and $(0,I)$. Compute $I'=(0,I)+1$ with the $(k+1)$-bit addition of \cite[Lemma~2]{BOC}; it cannot overflow, since $I\le2^k-1$ gives $I'\le2^k$. Check $(0,z)<I'$ with the comparison of \cite[Lemma~2]{BOC}. (Lemma 2 lists $x<y$ and addition; $O(k)$ edges, constant degree; both are parsimonious, so the carries are determined.) Call the result $\cN^+(S,R)$. Then $\Contract(\cN^+)=\sum_{T\in\cT_R\cap\prod F_i}(I(T)+1)$. In particular, if $X_R=1$ with tuple $T$, then $\Contract(\cN^+)-1=I(T)$.
+\end{lemma}
+\begin{proof}
+$\cN$ is parsimonious (Lemma~\ref{lem:4.3}). For a fixed tuple, the word $z$ has exactly $I(T)+1$ values with $z\le I(T)$, and each has one comparison extension.
+\end{proof}
+
+\textbf{Decoding} [P]. Given $C=\Contract(\cN^+)$, or only $C\bmod2^k$, put $I=(C-1)\bmod2^k$. Split $I$ into fields $t_i$ and check $t_i<\tau$. Recover $\enc(A_i)=\alpha_i^{-1}(t_i-\beta_i)\bmod s$ ($H_i$ is injective on $[0,2p)$) and check $\enc<2p$. Recover $x$ and $y$, with one square root each. Check $A_i\in E(\F_p)$ and $\sum A_i=R$. Accept only if all checks pass. If $X_R=1$, the checks pass. If $X_R\ge2$, the decoded word may be anything. It can even be a valid decomposition, which is then accepted: in the toy run of Section~\ref{sec:10}, 45,448 of the 361,552 multi-witness cases decode to a valid tuple. An accepted tuple is always a valid decomposition, so correctness is never at risk. Acceptance is a function of $(S,R)$, so Lemmas~\ref{lem:4.6}--\ref{lem:4.8} apply unchanged, and Lemma~\ref{lem:4.2} still gives acceptance probability $\ge1/10$ on good seeds.
+
+\textbf{Precision needed} [P]. When $X_R=1$, $C=I+1$ with $0\le I<2^k$, so $(C-1)\bmod2^k=I$. The count \textbf{modulo $2^k$} therefore suffices; for example, $I=2^k-1$ gives $C\equiv0$ and still decodes. In D.1's terms this is root precision $P_0=k$, well inside D.1's range $P_0\le Cs$. The full exact count is not needed. Here $k=m\kappa=m\lceil\log_2\tau\rceil=b+O(m)$ for the chosen $\tau$.
+
+\textbf{The trade-off} [P]. With answers modulo $2^j$, $\lceil k/j\rceil$ calls per attempted target suffice. For the $q$-th call, replace $z\le I$ by $z\le\lfloor I/2^{jq}\rfloor$; the shifted word is a set of existing wires. Under isolation the count is $\lfloor I/2^{jq}\rfloor+1$. Take it modulo $2^j$ and subtract 1 modulo $2^j$: this is the $q$-th $j$-bit block of $I$. Assemble the blocks and verify as above. At $j=1$ this is a non-adaptive parity decoder with $k=\Theta(b)$ calls per attempted target. That is fewer than the $\Theta(mb)$ of Lemma~\ref{lem:4.4}, because the hash code has $b+O(m)$ bits while the coordinate descent runs over $2mb$ coordinate bits.
+
+\textbf{A query lower bound, in a stated model} [P]. In this model, the decoder fixes the networks it queries in advance (or adaptively from earlier answers), and its output tuple is a function of the answers alone, not of $R$ or of other local computation. Summing Lemma~\ref{lem:4.2} over all $R\in G$ gives $E_S[\#\{R:X_R=1\}]\ge M/5$, so some seed isolates at least $M/5$ targets. Their tuples are distinct, because a tuple determines its sum. So a decoder in this model must distinguish at least $M/5$ outputs. With $t$ answers of $j$ bits it has at most $2^{tj}$ transcripts, so $t\ge\log_2(M/5)/j=(b-O(1))/j$. For a decoder that also uses $R$, the network, or unrestricted local computation, this remark proves nothing.
+
+\textbf{Cost} [P]. The comparator adds $O(k)=O(b+m)$ edges, so each call still costs $2^{O(mb/\sqrt{\log b})}$. The number of calls per attempted target falls from $O(mb)$ to 1. Enumeration and elimination are unchanged, so the exponent is unchanged. This saves engine calls. We do not claim a wall-clock speed-up of the single, larger contraction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:3.1}(c)]
+Use the decoder in place of Lemma~\ref{lem:4.4}. The rest is Section~\ref{sec:4}.
+\end{proof}
+
+\part*{Part II. A deterministic reduction for every curve and every cofactor}
+
+\section{The anchored extension of ePrint 2026/3020}\label{sec:7}
+
+ePrint 2026/3020 \cite{LZR} proves, assuming the Cauchy--Hermite contraction construction of \cite[Appendix~D]{OAI}, a deterministic algorithm with worst-case time $2^{O(b/\sqrt{\log\log b})}$ for two problems: discrete logarithms on prime-order curves with a generator $P$, and discrete logarithms in $\F_p^*$. Its Stage I (Theorem 3.1 of \cite{LZR}) builds deterministic factor bases $F_1,\dots,F_m$ with $|F_1+\dots+F_m|\ge(7/8)|G|$, and it finds a $2m$-term decomposition of any target. Its Stage II (Section 4 of \cite{LZR}) solves for labels $y\in(\Z/M_{\mathrm{lab}})^N$ of the factor-base elements by fixed-shift congruences, a nonnegative filter polynomial, counted violations, and lattice-coset cuts. We describe only what changes.
+
+\textbf{Notation from \cite[\S4]{LZR}.} The list $A_1,\dots,A_N$ ($N=N_0+2$) concatenates $F_1,\dots,F_m$ as disjoint coordinate blocks ($N_0$ coordinates), followed by coordinate $N_0+1$ holding $P$ and $N_0+2$ holding $Q$. A \emph{tuple} $X=(X_{1,1},X_{1,2},\dots,X_{m,1},X_{m,2})\in\prod_i(F_i\times F_i)$ has the multiplicity vector $\cnt(X)\in\Z^N_{\ge0}$ (support in the first $N_0$ coordinates, $\lVert\cnt(X)\rVert_1=w=2m$) and the value $\val(X)=\sum_i(X_{i,1}+X_{i,2})\in G$. For labels $y$, each $y_j$ is lifted to $\{0,\dots,M_{\mathrm{lab}}-1\}$, and $\Lambda_y(X)=\sum_j\cnt(X)_j y_j\in\Z$. $U(j)$ is a fixed tuple with value $A_j$. For a filter polynomial $Q$ with $Q\ge0$ on the range of $\Lambda_y(Y)-\Lambda_y(X)$, the \emph{violation count} is $Z_Q=\sum Q(\Lambda_y(Y)-\Lambda_y(X))$ over all pairs $(X,Y)$ with $\val(Y)=\val(X)+P$.
+
+\textbf{Stage I on the ambient group} [C + P]. Section 3 of \cite{LZR} is stated for ``$G$ \dots\ either $E(\F_p)$ \dots\ or $\F_p^*$'', with $g_{\mathrm{ord}}$ from Schoof, and its Proposition 3.3 already applies it to a group of composite order. We checked that no step of Lemma 3.2 or of the $7/8$ coverage uses prime order or cyclicity. Parity-class injectivity holds for every curve, (3.4) uses only the group law, and the coverage step is a pigeonhole argument valid in any finite abelian group. The only prime-order statement in Section 3 is Remark 3.4, which the paper calls optional. So Stage I, run on $G=E(\F_p)$, gives $D=F_1+\dots+F_m$ with $|D|\ge(7/8)|G|$, hence $D+D=G$, and writes every point as the value of a tuple. [L] for the finite core: \texttt{Eprint3020.Coverage.coverage\_tuples} and \texttt{lemma\_3\_2} prove the $373/336$ moment bound, strict $7/8$ coverage and the $2m$-term decomposition, from the hash hypotheses. The concrete affine hash and the deterministic seed search (which uses the engine) are not in Lean.
+
+\textbf{What breaks in Stage II when $\langle P\rangle\ne G$} [P]. The paper sets $G=\langle P\rangle$ with $M_{\mathrm{lab}}=r$ and seeks $\lambda$ with $[\lambda_j]P=A_j$. If $\langle P\rangle\ne E(\F_p)$, then $\lambda_j$ does not exist for $A_j\notin\langle P\rangle$. The paper's termination test ($[x_{0,j}]P=A_j$ for \textbf{all} $j$) can then never pass, and its argument ``$x_0\ne\lambda$, so $Z_Q>0$'' (p.~18) loses its basis. Two naive choices fail. $M_{\mathrm{lab}}=M$ with right-hand side 1 is infeasible whenever $r<M$, since a solution would give $f([r]P)=f(O)+r\not\equiv f(O)$. $M_{\mathrm{lab}}=r$ with right-hand side 1 needs a homomorphism $\psi\colon G\to\Z/r$ with $\psi(P)=1$, which exists exactly when $\langle P\rangle$ is a direct summand (Theorem~\ref{thm:7.5}).
+
+\subsection{The modified algorithm}\label{sec:7.1}
+
+The input is a prime $p>3$, a curve in short Weierstrass form (as in Section~\ref{sec:1}; \cite[proof of Theorem~1.1]{LZR} converts general Weierstrass input), $P$ and $Q$.
+
+\begin{enumerate}[start=0]
+\item \textbf{Small inputs.} If $b<b_0$ (the constant of Remark~\ref{rem:7.8}, below which \cite{LZR}'s own proof sums the original network directly), solve the instance by exhaustive deterministic search. This costs a constant depending only on $b_0$. That constant is astronomically large ($b_0$ itself is beyond any physical scale; see Remark~\ref{rem:7.8}), so step 0 is a valid $O$-constant and not a practical algorithm for small $b$.
+\item \textbf{Order and anchor.} Compute $M=|E(\F_p)|$ by Schoof \cite{SCH}. Factor $M$ deterministically by Proposition 2.6 of \cite{LZR} (from D.1), in $2^{O(b/\sqrt{\log b})}$. (See Remark~\ref{rem:8.2} for factoring comparisons independent of D.1.) Compute $r=\ord(P)$ from the factorization and set $c=M/r$. (We call $c$ the cofactor of $\langle P\rangle$.)
+\item \textbf{Stage I} unchanged, on the ambient group $G=E(\F_p)$.
+\item \textbf{Stage II} with these changes:
+\begin{itemize}
+\item{} \textbf{Modulus:} $M_{\mathrm{lab}}=M$.
+\item{} \textbf{(4.1$'$):} $y_{N_0+1}\equiv c$, and $y_j\equiv\Lambda_y(U(j))$ for $1\le j\le N$. Together these pin $\Lambda_y(U(N_0+1))\equiv c$, so $P$ never needs to be a factor-base element.
+\item{} \textbf{(4.2$'$):} $\Lambda_y(Y)-\Lambda_y(X)\equiv c\pmod M$ for all tuples $X,Y$ with $\val(Y)=\val(X)+P$.
+\item{} \textbf{Filter:} $Q_c(X)=\prod_{j=-w}^{w}(X-c-jM)^2$ with $w=2m$, of degree $d_{\mathrm{filt}}=4w+2=8m+2$ as in the paper, with its Newton coefficients recomputed (Lemma~\ref{lem:7.4}).
+\item{} Lemma 4.4 of \cite{LZR} (the coset update) is unchanged. It already allows any right-hand side and composite moduli; the paper uses it with $M_{\mathrm{lab}}=p-1$.
+\end{itemize}
+\item \textbf{Loop.} For the current representative $y$, let $\bar{y}=y_{N_0+2}\bmod M\in\{0,\dots,M-1\}$. If $c\mid\bar{y}$ and $[\bar{y}/c]P=Q$, return $\bar{y}/c\bmod r$. Otherwise, if $Z_{Q_c}=0$, output ``$Q\notin\langle P\rangle$''. Otherwise, extract a violated pair $(X^*,Y^*)$ by pinning coordinate bits with \cite[Theorem~4.3]{LZR}, and cut with the congruence $(\cnt(Y^*)-\cnt(X^*))\tr y\equiv c\pmod M$ by \cite[Lemma~4.4(b)]{LZR}. The termination test reads \textbf{only} the coordinate of $Q$.
+\end{enumerate}
+
+With $c=1$ and $M=r$, and with the paper's all-coordinate termination test, this is exactly the paper's algorithm.
+
+\begin{theorem}[{[P, conditional on the premise of [LZR, Theorem 1.1] and on the correctness of [LZR]'s own proofs]}]\label{thm:7.1}
+For every prime $p>3$, every nonsingular $E/\F_p$, every $P\in E(\F_p)$ and every $Q\in E(\F_p)$, the modified algorithm decides deterministically whether $Q\in\langle P\rangle$. If $Q\in\langle P\rangle$, it outputs the unique $x\in\{0,\dots,r-1\}$ with $xP=Q$. It uses no random bits, and its worst-case time is $2^{O(b/\sqrt{\log\log b})}$, as in \cite{LZR}. The bound is asymptotic: the implied constant is inexplicit and enormous, and for $b<b_0$ it covers the constant cost of step 0 (Remark~\ref{rem:7.8}).
+\end{theorem}
+
+The proof is Propositions~\ref{prop:7.2}--\ref{prop:7.3} and Lemma~\ref{lem:7.4} below, plus the cost accounting: the loop takes at most $\lceil N\log_2 M\rceil=O(Nb)$ rounds, as on p.~18 of \cite{LZR}, and Lemma~\ref{lem:7.4} shows that each round meets the hypotheses of \cite[Theorem~4.3]{LZR} with the same graph and the same parameters up to constants.
+
+\begin{proposition}[{(a fixed solution always exists) [P; no engine; L, \texttt{code/lean/}]}]\label{prop:7.2}
+For any finite abelian $G$ and any $P\in G$ there is $y^*$ that satisfies every (4.1$'$) and every (4.2$'$). Hence $y^*$ also satisfies every cut derived from a violated instance of (4.2$'$).
+\end{proposition}
+\begin{proof}
+Extend the character $P\mapsto1/r+\Z$ of $\langle P\rangle$ to a character $\chi\colon G\to\Q/\Z$; the extension exists because $\Q/\Z$ is divisible. Since $MG=0$, $\chi$ takes values in $(1/M)\Z/\Z$. Set $\psi(g)=k\bmod M$ when $\chi(g)=k/M+\Z$. Then $\psi\colon G\to\Z/M$ is a homomorphism with $\psi(P)=(M/r)\cdot1=c$. Put $y^*_j=\psi(A_j)$. Then $\Lambda_{y^*}(X)\equiv\psi(\val(X))$ for every tuple $X$. So (4.1$'$) holds, because $\psi(P)=c$, and (4.2$'$) holds, because $\psi(\val(X)+P)-\psi(\val(X))=c$.
+\end{proof}
+
+\begin{proposition}[{(every solution gives the logarithm) [P; no engine; the paper's cyclic form is [L]; the anchored form is [L, \texttt{code/lean/}]]}]\label{prop:7.3}
+Assume every $g\in G$ is the value of some tuple (true after Stage I). Let $y$ satisfy all of (4.1$'$) and (4.2$'$). Then for every $t$, $\Lambda_y$ of any tuple with value $tP$ is $\equiv tc\pmod M$. In particular, if $Q=tP$, then $\bar{y}=y_{N_0+2}\bmod M$ satisfies $\bar{y}\equiv tc\pmod M$, so $c\mid\bar{y}$ and $\bar{y}/c\equiv t\pmod r$.
+\end{proposition}
+\begin{proof}
+If $\val(X)=\val(X')=g$, choose a tuple $Y$ with $\val(Y)=g+P$. Then (4.2$'$) gives $\Lambda_y(X)\equiv\Lambda_y(Y)-c\equiv\Lambda_y(X')\pmod M$. So $f(g)\coloneqq\Lambda_y(X)\bmod M$ is well defined on $G$, and $f(g+P)\equiv f(g)+c$. Since $U(N_0+1)$ has value $P$, (4.1$'$) gives $f(P)\equiv c$. As $f(P)=f(O+P)\equiv f(O)+c$, we get $f(O)\equiv0$, and by induction $f(tP)\equiv tc\pmod M$ for all $t\ge0$. These are $r$ distinct residues, all multiples of $c$. Finally, (4.1$'$) gives $y_{N_0+2}\equiv\Lambda_y(U(N_0+2))=f(Q)$. Since $c\mid M$, $c\mid\bar{y}$ exactly when $\bar{y}\equiv0\pmod c$, and $\bar{y}/c\equiv t\pmod r$.
+\end{proof}
+
+\emph{Lean.} \texttt{Eprint3020.FixedShift.prop\_4\_1} and \texttt{abstract\_soundness} prove the paper's cyclic form ($G=\langle P\rangle$, $\ord P=M$, right-hand side 1, coverage as a hypothesis). The anchored form above, with $M_{\mathrm{lab}}=M$ and right-hand side $c$ on an ambient group, is proved in Lean in \texttt{code/lean/} over an abstract tuple type with a surjective value map (Section~\ref{sec:7.2}; added in version 1.3).
+
+\emph{Correctness of the loop.} By Proposition~\ref{prop:7.2}, $y^*$ survives every cut, so the candidate coset is never empty. By \cite[Lemma~4.4(b)]{LZR} every cut at least halves the coset, which starts with at most $M^N$ elements, so the loop ends within $\lceil N\log_2 M\rceil$ cuts. If $Q\in\langle P\rangle$ and $Z_{Q_c}=0$, the current representative satisfies all of (4.2$'$) (Lemma~\ref{lem:7.4}), and by Proposition~\ref{prop:7.3} the verification passes. So a failed verification together with $Z_{Q_c}=0$ certifies $Q\notin\langle P\rangle$. \emph{Lean} for the coset algebra: \texttt{Eprint3020.CosetUpdate.lemma\_4\_4\_a}, \texttt{lemma\_4\_4\_b} and \texttt{update\_eq\_coset} prove the cardinality formula, the halving and the kernel-coset form for any modulus $M$. The HNF computation and its bit cost are not in Lean.
+
+\begin{lemma}[{(filter and precision) [P; X]}]\label{lem:7.4}
+Let $w=2m$ and $d_{\mathrm{filt}}=4w+2$.
+\begin{itemize}
+\item{} (a) \emph{Roots.} Let $d=\Lambda_y(Y)-\Lambda_y(X)$, so $d\in[-w(M-1),w(M-1)]$. Then $Q_c(d)\ge0$, and $Q_c(d)=0$ exactly when $d\equiv c\pmod M$.
+\item{} (b) \emph{Precision.} Let $k$ be the lookup-address width of \cite[(4.6)]{LZR} and put $P_0'=2+4mk+\lceil d_{\mathrm{filt}}\cdot\log_2((2w+1)M)\rceil$. Then $0\le Z_{Q_c}(\pi)\le Z_{Q_c}\le2^{P_0'-2}<2^{P_0'}$ for every pinned prefix $\pi$, so $Z_{Q_c}$ (and every prefix sum) is recovered exactly from its residue modulo $2^{P_0'}$.
+\item{} (c) \emph{Theorem 4.3 applies.} Run \cite{LZR}'s separator network $N_y$ with modulus $M$, labels $y$ lifted to $[0,M)$, ring $B_{P_0',\ell}$ with $\ell=d_{\mathrm{filt}}+1=8m+3$, and the Newton coefficients of $Q_c$, $c_j=\sum_{t=0}^{j}(-1)^{j-t}C(j,t)\,Q_c(t)$, in place of those of $Q$. The graph, the $4m$ lookup vertices and their arities, the boundary vertices and the core degree are those of \cite[\S4.2]{LZR} unchanged. $P_0'=\Theta(mb)$. Since \cite[Theorem~4.3]{LZR} \emph{defines} its budget as $S=e_{\mathrm{net}}+P_0+4m(b+1)$, taking $P_0=P_0'$ gives $P_0'\le S$ exactly, and $S=\Theta(mb)$. The lookup entries (4.7) are binomial coefficients $C(\pm y,j)$ with $0\le y<M$ and $j\le d_{\mathrm{filt}}$, and the $c_j$ are integers of $\poly(mb)$ bits, so primitive entries evaluate in $\poly(S+\mathcal{L})$ time and space. The filter $\sum_j c_j Z_j\bmod2^{P_0'}$ is evaluated after the contraction, in $\poly(S)$ bit operations. So each contraction meets the hypotheses of \cite[Theorem~4.3]{LZR}, and \cite[Lemma~4.2]{LZR}'s argument gives $\sum_j c_j Z_j\bmod2^{P_0'}=Z_{Q_c}$ (or $Z_{Q_c}(\pi)$).
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) $Q_c$ is a product of squares, so $Q_c\ge0$. Suppose $d\equiv c$, so $d=c+jM$ with $1\le c\le M$. From below, $jM\ge-w(M-1)-c\ge-(w+1)M+w>-(w+1)M$, so $j\ge-w$. From above, $jM\le w(M-1)-c<wM$, so $j\le w$. So $d$ is a root, and roots are $\equiv c$ by construction.
+(b) Each $|F_i|\le2^k$, so there are at most $2^{4mk}$ pairs $(X,Y)$. Each of the $d_{\mathrm{filt}}$ linear factors satisfies $|d-c-jM|\le w(M-1)+c+wM\le(2w+1)M$. So each term is at most $((2w+1)M)^{d_{\mathrm{filt}}}$, and $Z_{Q_c}\le2^{4mk}\cdot((2w+1)M)^{d_{\mathrm{filt}}}\le2^{P_0'-2}$. Prefix sums are sub-sums of nonnegative terms.
+(c) The Newton expansion $Q_c(X)=\sum_j c_j C(X,j)$ holds identically in $\Q[X]$, hence at all integers, exactly as \cite[(4.4)]{LZR}. \cite[Lemma~4.2]{LZR}'s proof uses only parsimony of the core, the product of the $4m$ lookup series $(1+z)^{\pm y}=\sum_j C(\pm y,j)z^j$ modulo $(2^{P_0'},z^\ell)$, the Newton identity and the range bound of (b). None of these depends on the modulus being prime or on the right-hand side being 1. The size claims follow from $4mk=\Theta(b)$ and $d_{\mathrm{filt}}\log_2((2w+1)M)=(8m+2)(b+O(\log m))$.
+\end{proof}
+
+The extra precision over the paper's (4.6) is at most $\lceil d_{\mathrm{filt}}\cdot\log_2((2w+1)/(2w))\rceil+1=O(1)$ bits at the same modulus. [X] \texttt{filter\_check.py} checks (a) for $m=2,3,4$, every $M\le60$ and every $c\mid M$: 780 cases, 0 failures, with every factor $\le(2w+1)M$.
+
+\subsection{When is the paper's system feasible unchanged?}\label{sec:7.2}
+
+\begin{theorem}[{[P; no engine; proof due to a reviewer (GPT-6.2 Astra), checked step by step; L, \texttt{code/lean/}]}]\label{thm:7.5}
+Let $G$ be a finite abelian group, $P\in G$ of order $r$, and $F_1,\dots,F_m\subseteq G$ factor bases with $D=F_1+\dots+F_m$ of size $|D|\ge(7/8)|G|$ (Stage I of \cite{LZR} provides such bases for $G=E(\F_p)$). Form the paper's Stage II system on these bases with $M_{\mathrm{lab}}=r$ and right-hand side 1, that is (4.1) and (4.2) of \cite{LZR}. Then this system is feasible \textbf{if and only if} $\langle P\rangle$ is a direct summand of $G$.
+\end{theorem}
+\begin{proof}
+\emph{If.} Let $\pi\colon G\to\langle P\rangle\cong\Z/r$ be the projection, normalized by $\pi(P)=1$. Then $y^*_j=\pi(A_j)$ is a solution, as in Proposition~\ref{prop:7.2}.
+
+\emph{Only if.} Let $y$ be a solution. Since $|D|>|G|/2$, $D+D=G$, so every element is the value of a tuple. Each tuple consists of $m$ blockwise pairs $(X_{i,1},X_{i,2})\in F_i\times F_i$. Split it into two half-tuples, $(X_{1,1},\dots,X_{m,1})$ and $(X_{1,2},\dots,X_{m,2})$, each with one element per block. $\Lambda_y$ is additive over the two halves. As in Proposition~\ref{prop:7.3}, $f(g)\coloneqq\Lambda_y(X)\bmod r$ is well defined on $G$ and satisfies $f(g+P)=f(g)+1$.
+\begin{itemize}
+\item{} Fix a half-tuple $H_0$. If two half-tuples $H,H'$ have the same sum $a$, then the full tuples $(H,H_0)$ and $(H',H_0)$ have the same value, hence the same $\Lambda_y\bmod r$. So $h(a)\coloneqq\Lambda_y(H)\bmod r$ is well defined on $D$, and $f(a+b)=h(a)+h(b)$ for $a,b\in D$.
+\item{} For $t\in G$, set $\delta(t)=h(a+t)-h(a)$ for any $a$ with $a,a+t\in D$. Such an $a$ exists, because $|D\cap(D-t)|\ge(3/4)|G|$.
+\item{} $\delta$ does not depend on $a$: if $a,a+t,a',a'+t\in D$, then $h(a+t)+h(a')=f(a+t+a')=h(a)+h(a'+t)$.
+\item{} $\delta$ is additive: three translates of a set of density $\ge7/8$ intersect, so some $a$ has $a,a+s,a+s+t\in D$. Then $\delta(s+t)=[h(a+s+t)-h(a+s)]+[h(a+s)-h(a)]=\delta(t)+\delta(s)$.
+\item{} $\delta(P)=1$: choose $a\in D\cap(D-P)$, which is nonempty by the density bound, and any $b\in D$. Then $h(a+P)+h(b)=f(a+b+P)=f(a+b)+1=h(a)+h(b)+1$, so $\delta(P)=h(a+P)-h(a)=1$.
+\end{itemize}
+So $g\mapsto[\delta(g)]P$ is a homomorphism $G\to\langle P\rangle$ that fixes $P$, that is, a retraction. Hence $\langle P\rangle$ is a direct summand. The argument does not need $O$ to be a factor-base element; in the general regime it is not one ($\Omega=E(\F_p)\setminus\{O\}$, \cite[p.~12]{LZR}).
+\end{proof}
+
+The theorem is about \textbf{feasibility of the congruences}. Even when $\langle P\rangle$ is a direct summand, the paper's all-coordinate termination test ($[x_{0,j}]P=A_j$ for every $j$) can fail for factor-base points outside $\langle P\rangle$. In that case the paper's algorithm must also replace its termination test by the test on the coordinate of $Q$ alone, as in step 4 of Section~\ref{sec:7.1}.
+
+\begin{corollary}[{(when a change is needed) [P; no engine; X; the coprime implication and the listed instances are L, \texttt{code/lean/}]}]\label{cor:7.6}
+Write $c=M/r$ for the cofactor of $\langle P\rangle$.
+\begin{itemize}
+\item{} With the dense factor bases of Theorem~\ref{thm:7.5} ($|F_1+\dots+F_m|\ge 7|G|/8$), some change to the paper's congruences (modulus $r$, right-hand side 1) is needed \textbf{exactly} when $\langle P\rangle$ is not a direct summand of $G$.
+\item{} The anchored change ($M_{\mathrm{lab}}=M$, right-hand side $c$) always works (Propositions~\ref{prop:7.2}--\ref{prop:7.3}). It is sufficient, not the unique repair. For example, in $\Z/4\times\Z/2$ with $P=(2,0)$, projection to the first factor gives a solution with modulus 4 and right-hand side 2. More generally, the exponent $e$ of $G$ with right-hand side $e/r$ works by the argument of Proposition~\ref{prop:7.2}.
+\item{} If $\gcd(c,r)=1$, then $\langle P\rangle$ is a direct summand: it is the Sylow part of $G$ for the primes dividing $r$. So the paper's congruences are feasible, and only the termination test must change.
+\item{} The converse is \textbf{false}: a prime shared by $c$ and $r$ does \textbf{not} prevent splitting. In $C_2\times C_2$ every element $P$ of order 2 has $c=r=2$, and $\langle P\rangle$ still splits off. This occurs on curves: $y^2=x^3+x$ over $\F_5$ has $E(\F_5)\cong\Z/2\times\Z/2$, and for $P=(0,0)$ we have $c=r=2$ with $\langle P\rangle$ a direct summand. [X] \texttt{summand\_criterion.py} finds 1,100 such (group, $P$) cases among all groups $\Z/n_1\times\Z/n_2$ ($n_1\mid n_2$, order $\le72$), and 9,805 such (curve, $P$) cases over $\F_p$ with $5\le p\le31$. In every case it also confirms that $\gcd(c,r)=1$ implies a direct summand.
+\item{} A change is genuinely needed, for example, for $G=\Z/r^2$ with $P=r\cdot(\text{generator})$, where $\langle P\rangle$ does not split. [X] \texttt{toy\_stage2.py} finds the unmodified congruences infeasible in exactly its 4 non-summand cases ($\Z/4$ with $P=2$, $\Z/8$ with $P=4$, $\Z/4\times\Z/2$ with $P=(2,0)$, $\Z/9$ with $P=3$). They are feasible, and every solution gives the right logarithm of $Q$, in its 4 summand cases. These include $\Z/2\times\Z/2$, $\Z/4\times\Z/2$ with $P=(0,1)$, and $\Z/3\times\Z/3$, which are summands although $c$ and $r$ share a prime. The anchored system is feasible in all 8 cases, every solution recovers $t$, and no solution passes verification for $Q\notin\langle P\rangle$. The toy draws small random factor bases until $D+D=G$; that is weaker than Theorem~\ref{thm:7.5}'s hypothesis $|D|\ge(7/8)|G|$ (in the $\Z/8$ case two bases of size 2 give $|D|\le4$), so the toy illustrates the theorem outside its stated hypothesis as well.
+\end{itemize}
+\end{corollary}
+
+\textbf{Machine-checked (added in version 1.3)} [L, in \texttt{code/lean/}]. Propositions~\ref{prop:7.2}--\ref{prop:7.3} (Proposition~\ref{prop:7.3} over an abstract tuple type with a surjective value map), Theorem~\ref{thm:7.5} (the abstract necessity argument, and both directions for a model of the paper's system (4.1)--(4.2) with factor-base blocks), the implication ``$\gcd(c,r)=1$ $\Rightarrow$ direct summand'' of Corollary~\ref{cor:7.6}, and that corollary's instances $C_2\times C_2$ with $P=(1,0)$, $\Z/4$ with $P=2$, and $\Z/4\times\Z/2$ with $P=(2,0)$ and with $P=(0,1)$ have Lean 4 proofs in \texttt{code/lean/} (Lean v4.35.0, Mathlib 56a00585; \texttt{\#print axioms} shows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; no engine hypothesis). \texttt{code/lean/README.md} has a table from each Lean name to the statement here. The differences: the implication of Corollary~\ref{cor:7.6} has a different proof (reduce the $\psi$ of Proposition~\ref{prop:7.2} modulo $r$ and multiply by $c^{-1}$, instead of the Sylow argument); the label identity behind Proposition~\ref{prop:7.2} is proved for every count vector, not only for tuples (a stronger statement); the Lean form of Theorem~\ref{thm:7.5} lets the anchor tuples of (4.1) ignore the blocks (slightly more general); the counterexamples and non-summand cases of Corollary~\ref{cor:7.6} are proved only as the listed instances ($C_2\times C_2$, $\Z/4$ with $P=2$, $\Z/4\times\Z/2$), not for the family $\Z/r^2$ or the exponent-$e$ repair. The Lean (4.1) is our reading of \cite{LZR}'s (4.1), since this note quotes only (4.1$'$).
+
+The anchored version needs no decision about splitting, no basis of $G$ and no generator.
+
+\textbf{Example: Ed25519} [X; one input taken as public]. For Curve25519 the Legendre symbol of $A^2-4$ is $-1$, so the curve has a single rational 2-torsion point. Also $[\ell](u=9)=O$ for the prime $\ell=2^{252}+27742317777372353535851937790883648493$, and $\gcd(8,\ell)=1$ (\texttt{ed25519\_check.py}). Taking $\#E=8\ell$ as a public fact (not recomputed by Schoof), $G\cong\Z/8\ell$ is cyclic, $\gcd(c,r)=1$ for the subgroup of order $\ell$, and the paper's congruences apply with only the termination test changed. To use Theorem~\ref{thm:7.1} on Ed25519 itself, first map the twisted Edwards form $-x^2+y^2=1+dx^2y^2$ to short Weierstrass form. Here $a=-1$ is a square and $d=-121665/121666$ is a non-square mod $p$ (checked by the same script), so the Edwards addition law is complete and the birational map Edwards $\to$ Montgomery $\to$ Weierstrass is a group isomorphism on rational points, computable in $\poly(b)$. This is an asymptotic statement only; it demonstrates no speed-up for Ed25519 at its real size.
+
+\begin{remark}[{(Pohlig--Hellman)}]\label{rem:7.7}
+Reducing to prime-order subgroups does not by itself avoid the issue. A point of prime order $\ell$ need not generate a direct summand ($\Z/\ell^2$ with $P=\ell$), and \cite{LZR}'s Stage II with $G=\langle P\rangle$ would need factor bases inside a proper subgroup. Bochum's fixed-cofactor sketch handles this by certifying points as $[c]S$ inside the network. Dividing points by a prime instead would need deterministic root finding over $\F_p$, for which we know of no general deterministic $p^{o(1)}$ method. The anchor avoids both.
+\end{remark}
+
+\begin{remark}[{(the size threshold)}]\label{rem:7.8}
+Theorem~\ref{thm:7.1}, like \cite[Theorem~1.1]{LZR}, is an asymptotic $O$-bound. \cite{LZR} proves its Theorem 4.3 by summing the original network directly for $b<b_0$, a constant the paper does not give, and its scalar Lemma 5.2 has a separate direct-summation branch for small $\rho$ ($\rho<\rho_0$). For $b<b_0$ the cost is therefore a constant, which the $O$-bound absorbs; step 0 of Section~\ref{sec:7.1} makes this explicit. \textbf{We give no value for $b_0$.} (An earlier draft attributed a numerical scale to $b_0$; we withdraw it, because not all of \cite{LZR}'s conditions for $b_0$ are bounded.) For orientation only, one ingredient: the displayed estimate $u_d\ge x^{4/5}$ that controls the recursive branch of Lemma 5.2 ($x=\rho\ge\rho_0$) and the core expansion of Lemma 5.3 for $b\ge b_0$ ($x=\lambda=\lceil\log_2 S\rceil$) must hold at every active depth $d$, where $u_d=\lfloor\varepsilon x/2^d\rfloor$ with $\varepsilon=2^{-17}$, and $d$ is active when $8^d<\lfloor\sqrt x\rfloor$. The set of $x$ where it holds is \textbf{not} an interval, and the condition $\log_2 x\ge85+5d$ does not make it hold for all larger $x$. For example, at $x=2^{505}+1$, depth 84 is active ($8^{84}=2^{252}<\lfloor\sqrt x\rfloor$) and $\log_2 x>85+5\cdot84$, but $u_{84}=2^{404}$ and $u_{84}^5=2^{2020}<x^4$. So this estimate alone already needs $x$ beyond $2^{505}$.
+\end{remark}
+
+\section{Two GRH remarks}\label{sec:8}
+
+``GRH'' here means the statement proved in Lean by the grh-lean repository \cite{GRH} (commit 72fead102f663d5c7a407964a13dc0cf9d977207, Lean v4.35.0): for every Dirichlet character $\chi$, $L(\chi,s)\ne0$ for $\operatorname{Re}s>1/2$, apart from the pole of the trivial character at $s=1$. The machine checks are as reported by that repository's checkers. No human referee has read the proof, and we did not rebuild it for this note. The explicit bounds below are paper consequences of that statement; their derivation from the Lean statement is not formalized. GRH for the $L$-function of $E$, and for Hecke characters, is \textbf{not} covered.
+
+\subsection{Deterministic point recovery}\label{sec:8.1}
+
+\begin{remark}[{[C + P]}]\label{rem:8.1}
+\begin{itemize}
+\item{} [C] Under GRH for characters mod $q$, the least quadratic nonresidue mod a prime $q\ge5$ is below $(\ln q)^2$ \cite[Corollary~1.1]{LLS}. Bach \cite[Theorem~2]{BAC90}: a proper subgroup of $(\Z/m)^*$ omits a number below $2\log^2m$; Theorem 3 gives $3\log^2m$ for an omitted number that is also coprime to the modulus $m$ (constants read from a text layer). Bach's ERH is stated for all Hecke $L$-functions, but his \S6, which contains these two theorems, ``deals with Dirichlet characters exclusively''. The principal character mod $q$ enters only through $\zeta$, whose extra Euler factor has no zeros in $\operatorname{Re}s>1/2$.
+\item{} [C] Given a nonresidue, Tonelli--Shanks computes square roots mod $p$ deterministically with $O(\log p)$ exponentiations. Adleman--Manders--Miller \cite[Theorem~I]{AMM} state deterministic polynomial-time square roots mod $p$ under ERH. Their ERH enters through Ankeny's nonresidue bound, so Dirichlet characters mod $p$ suffice; this is our inference from the proof, not a sentence of \cite{AMM}. The conclusion below uses \cite{LLS} and Tonelli--Shanks, not \cite{AMM}, so it does not depend on that inference.
+\item{} [P] So, given GRH, the map $(x,\text{parity of }y)\mapsto\text{point}$ is computable deterministically in $\poly(b)$: find the least nonresidue by trial (at most $(\ln p)^2$ candidates, one Euler test each), then run Tonelli--Shanks. One nonresidue serves the whole computation. For $p\equiv3\bmod4$ no nonresidue is needed.
+\end{itemize}
+\end{remark}
+
+\textbf{Where it applies.} Bochum's inverse-hash enumeration (step 1 of Section~\ref{sec:3.1}) takes one square root per hash value: ``Quadratic-residuosity testing and square-root extraction take expected polynomial time in $b$'' \cite[Lemma~13]{BOC}. Under GRH this enumeration is deterministic given the seed. The membership tests inside the network need no square root; the column enumeration does. The decoder of Section~\ref{sec:6} takes $m$ square roots per target. Kaarelson's recovery of points from $x$-and-sign labels \cite[v2, Remark~4.1]{KAA} also becomes deterministic.
+
+\textbf{What it does not change.} The seed, the prime $s$, the scalars $u$ and $v$, and the trials stay random. The algorithm stays Las Vegas with the same exponent.
+
+[X] Check g: on 3,190 curves with $5\le p\le31$ (78,770 (curve, $x$) tests), Tonelli--Shanks with the least nonresidue reproduces direct enumeration, and the least nonresidue is below $(\ln p)^2$ for all nine primes. This tests the procedure on small inputs, not GRH or any asymptotic bound.
+
+\subsection{Deterministic primitive roots mod \texorpdfstring{$p$}{p} (for comparison with [LZR])}\label{sec:8.2}
+
+This remark concerns $\F_p^*$, not the curve algorithm. It enters the comparison with \cite[Proposition~3.3]{LZR}.
+
+\begin{remark}[{[C + P]}]\label{rem:8.2}
+\begin{itemize}
+\item{} [C] Shoup \cite[Theorem~3]{SHO}: ``Assuming the ERH, the least primitive root mod $p$ is $O(r^4(\log r+1)^4(\log p)^2)$, where $r=\omega(p-1)$.'' Its proof (\S6) uses Proposition 9, which concerns Dirichlet characters mod $m$. That only characters mod $p$ are needed is our inference from \S6, not a sentence of \cite{SHO}; but grh-lean covers every Dirichlet character, so this conclusion does not depend on that inference. The product of the first $r$ primes is at most the product of the $r$ distinct primes dividing $p-1$, hence at most $p-1$ (it need not divide $p-1$: for $p=11$, $6\nmid10$). So $r(1+\log r)=O(\log p)$, and the
+bound is $O((\log p)^6)$. Shoup's Theorem 2 ($\mathrm{GF}(p^2)$) uses ray class characters and is \textbf{not} covered.
+\item{} [C] Bach \cite[Lemma~2.5]{BAC97}: if $q\mid p-1$, the least $q$-th power nonresidue mod $p$ is prime and $\le2(\log p)^2$. Bach 1997 defines ERH for Dirichlet $L$-functions.
+\item{} [C] Rudich--Rousseau \cite[Theorem~1, in Lean]{RR}: one deterministic machine outputs the smallest prime factor of $N$ within $C_k2^{n/k}$ steps, for every $k$. Their complete factorization by repeated division is a paper corollary.
+\item{} [P] Algorithm: factor $p-1$ by \cite{RR} (at most $b$ calls on inputs of at most $b$ bits). Then either scan $g=2,3,\dots$ and accept the first $g$ with $g^{(p-1)/q}\ne1$ for every prime $q\mid p-1$ (Shoup bounds the scan by $O(b^6)$ candidates), or, for each $\ell^e\parallel p-1$, find the least $\ell$-th power nonresidue $a_\ell$ (Bach) and multiply the elements $a_\ell^{(p-1)/\ell^e}$. Each factor has order exactly $\ell^e$ and the orders are coprime, so the product has order $p-1$. With a supplied factorization the time is $\poly(b)$. The qualitative bound from \cite{RR}'s stated Theorem 1 gives deterministic $p^{o(1)}$. Cinna Davis's pinned formal appendix \cite{RRRATE} (by its README; not rebuilt here) combines Rudich--Rousseau's reduction with Anthropic's Appendix~B clique evaluator to prove the hypothesis-free Lean statement \texttt{sqrtLogLog\_factoring}, with deterministic smallest-factor time $2^{O(b/\sqrt{\log b})}$ on its stated machine model. Repeated division followed by Shoup's scan gives the same rate assuming Dirichlet GRH, without D.1. Cogentic's later preprint \cite[Theorem~1.1]{COGFACT} claims a nontrivial divisor in $O(\exp(3(\ln N)^{3/4}))$ deterministic bit operations. If that result holds, recursive splitting with polynomial-time primality testing and the same GRH scan yields $2^{O(b^{3/4})}$ time for finding a primitive root. These comparisons concern preprocessing in $\F_p^*$ and leave the ECDLP contraction bound unchanged. With D.1 for the factoring step only, \cite[Proposition~2.6]{LZR} factors $p-1$ in $2^{O(b/\sqrt{\log b})}$, and the scan, which still uses GRH, adds $\poly(b)$. As a standalone bound this beats \cite[Proposition~3.3]{LZR}'s $2^{O(b/(\log b)^{1/4})}$. \cite{LZR}'s own proof avoids zero-free regions, and that remains true.
+\end{itemize}
+\end{remark}
+
+\section{What is proved, computed, and assumed}\label{sec:9}
+
+{\small
+\begin{longtable}{L{0.38\linewidth}L{0.41\linewidth}L{0.11\linewidth}}
+\toprule
+Item & Status & Where \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+OpenAI's Theorem D.1 (and hence (H-par)) & [A] unrefereed; not in Lean & \S\ref{sec:2} \\
+Cauchy--Hermite construction of \cite[App.~D]{OAI} (premise of \cite{LZR}) & [A] unrefereed; not in Lean & \S\ref{sec:7} \\
+Anthropic's (E) with $\alpha'=1/2$ (Theorem B) & [A] unrefereed. Main engine lemmas have Lean proofs in Anthropic's development (read, not rebuilt, by Kaarelson); Appendix B is a longer paper proof; $\alpha'=\log_2(12/11)$ is the value fully proved in the main text & \S\ref{sec:2}, \S\ref{sec:5} \\
+Correctness of \cite{LZR} Stages I--II, Lemma 4.4, Theorem 4.3, Prop.~2.6 & [C] unrefereed preprint & \S\ref{sec:7} \\
+Schoof, Hasse, Hadamard, Bareiss, Lenstra--Pomerance & [C] standard & --- \\
+(H-D.1) $\Rightarrow$ (H-par); no separation claimed & [P] & Lemma~\ref{lem:2.1} \\
+Hash properties on all of $G$ & [C] Bochum Lemma 9; scope check [P]; enc injective [X] & \S\ref{sec:4.1} \\
+Pointwise isolation $\Pr[X_R=1]\ge1/5$ ($\liminf\ge1/4$ when $m/L^*\to0$) & [P]; a slightly weaker finite inequality [L] (also enough for $1/5$); constants checked by exact arithmetic [X], not formalized & \S\ref{sec:4.2} \\
+Parsimonious decomposition network & [P] composition of [C] gadgets; wire-level test at small sizes with a schoolbook multiplier [X] (version 1.3); Bochum's Theorem 3 multiplier and the size and degree bounds untested & \S\ref{sec:4.3} \\
+Odd-descent witness recovery & [P]; combinatorial core [L]; gadget parsimony and cost paper-only & \S\ref{sec:4.4} \\
+Integer dependency and exact ambient cancellation & [P]; cancellation [L]; [X] & \S\ref{sec:4.5} \\
+$V$ uniform modulo $M$ & [P]; primitive-form step [L]; conditional independence paper-only & \S\ref{sec:4.6} \\
+Bézout combination; $\ge6/\pi^2$ & [P]; combination identity [L]; probability paper-only; [X] & \S\ref{sec:4.7} \\
+Cost (worst-case attempts and calls per trial; expected bit operations), success probability, space (engine time charged as space) & [P] & \S\ref{sec:4.8} \\
+Compilation of a BTN into (E)'s model (uniform polynomial families, $e\ge1$, $g\le\poly(e)$) & [P] & \S\ref{sec:5.2} \\
+Reuse of the proof of Kaarelson's Prop.~7.2 with our network & [P from C] & \S\ref{sec:5.3} \\
+``Does not use (N)'' & [P]; \textbf{not} a gain in formal status & \S\ref{sec:5.3} \\
+Kaarelson route with three repairs & repairs 1, 3 [C]; repair 2 [P]; tile not written gate by gate [O] & \S\ref{sec:5.4} \\
+One-call decoding (zero-padded comparator); counts mod $2^k$; $j$-bit trade-off; $\Theta(b)$ parity calls & [P]; decoding identity and the specified decoder [X] on one curve & \S\ref{sec:6} \\
+Query lower bound $(b-O(1))/j$ & [P] only in the answers-only decoder model & \S\ref{sec:6} \\
+Stage I of \cite{LZR} on the ambient group & [C + P] scope check; finite core [L] & \S\ref{sec:7} \\
+Anchored Stage II: fixed solution, soundness, loop & [P], no engine; paper's cyclic form and coset algebra [L]; anchored existence and soundness (Props 7.2--7.3) [L, \texttt{code/lean/}]; loop and cost paper-only; [X] toy cases & \S\ref{sec:7.1} \\
+Filter roots with anchor; precision $P_0'$; hypotheses of \cite{LZR} Thm 4.3 met & [P] (Lemma~\ref{lem:7.4}); roots [X] 780 cases & Lemma~\ref{lem:7.4} \\
+With dense factor bases ($|F_1+\dots+F_m|\ge 7|G|/8$): feasibility of the unmodified congruences $\Leftrightarrow$ $\langle P\rangle$ a direct summand & [P], no engine (reviewer's proof); [L, \texttt{code/lean/}]; [X] toy cases & Thm~\ref{thm:7.5} \\
+With such bases, a change to the congruences is needed exactly for non-summands; the anchor is one sufficient change; a shared prime is not the criterion & [P], no engine; coprime implication and listed instances [L, \texttt{code/lean/}]; $\Z/r^2$ family and exponent-$e$ repair paper-only; [X] & Cor.~\ref{cor:7.6} \\
+$\#E(\text{Ed25519})=8\ell$ & [C] public fact, not recomputed & \S\ref{sec:7.2} \\
+Size threshold $b_0$ of \cite{LZR} & no value given; the $O$-bound absorbs $b<b_0$ & Rem.~\ref{rem:7.8} \\
+Dirichlet GRH & [C] Lean theorem (grh-lean), machine-checked as reported, not refereed, not rebuilt here & \S\ref{sec:8} \\
+Least nonresidue, Tonelli--Shanks, Shoup Thm 3, Bach Lemma 2.5, AMM & [C] paper theorems & \S\ref{sec:8} \\
+``Only characters mod $p$ are needed'' for Shoup Thm 3 and AMM & inference from the proofs; not needed for the conclusions, since grh-lean covers every Dirichlet character & \S\ref{sec:8} \\
+Parity contraction faster than exact contraction & [O] & \S\ref{sec:12} \\
+\end{longtable}
+}
+
+\section{Finite checks (computed; small groups only)}\label{sec:10}
+
+All scripts are under \texttt{code/}; \texttt{code/run\_all.sh} runs them with pinned versions, fails if any check fails, and compares the outputs with \texttt{code/recorded/} (\texttt{CHECKS.md}). Tables of the scripts that existed before this release are byte-identical to the earlier records; the outputs of new or extended checks have no archive, and their key numbers are asserted inside the scripts. They test the finite counting and algebra. They do \textbf{not} test gadget wires, any engine, or any asymptotic cost. (Added in version 1.3.) The wire-level test of Lemma~\ref{lem:4.3} is separate: \texttt{code/wire\_test/}, with its own records in \texttt{code/wire\_test/recorded/}, also run by \texttt{code/run\_all.sh} (\S\ref{sec:4.3}).
+
+{\small
+\begin{longtable}{L{0.13\linewidth}L{0.32\linewidth}L{0.45\linewidth}}
+\toprule
+Note item & Script & Result \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:4.2}, Lemma~\ref{lem:4.4} & \texttt{d\_parity.py}: 50 rows (curve, $m=2$ or 3, target class); cofactors 1, 4, 8; $p\le103$; targets inside and outside $\langle P\rangle$; 30,000 seeds per row & The empirical $\Pr[X=1]$ is at least the finite bound $\mu-E[X(X-1)]$ on all 50 rows (within 3 standard errors). The script uses $L^m/n\approx1/4$ (the older $3/16$ regime); some $m=3$ rows sit below $3/16$, for example 0.160 at $L^m/n=0.205$, but above the finite bound. Odd descent: 9,546,000 targets; every odd root gave a valid decomposition, including multi-witness roots; 0 violations of ``exactly one child is odd''. The interface is modelled as hash-code bits, not wires. \\
+Lemmas~\ref{lem:4.5}--\ref{lem:4.7} & \texttt{e\_cofactor\_bezout.py}: 23 (curve, $P$) rows, 5,000 trials and 10,000 relations each; random 12-point factor base, $m=3$ & 0 relations with $UP+VQ\ne O$; 0 wrong $d$. The success rate matches $\prod_{\ell\mid M}(1-\ell^{-2})$ (about 1.00 for prime $M$, 0.75 for $M=4q$ or $8q$), always $\ge6/\pi^2$. The empirical distribution of $V\bmod M$ is consistent with uniformity (chi-square); Lemma~\ref{lem:4.6} supplies the proof. Negative control: a dependency computed only modulo $\ord(P)$ left ambient points uncancelled in 33--37\% of relations on every row where $\langle P\rangle\cap\ord(P)\cdot G\ne\{O\}$ (which implies that $\langle P\rangle$ is not a direct summand), and in none of the other rows. The $\Z/12\times\Z/2$ example of \S\ref{sec:4.5} is rebuilt. \\
+Section~\ref{sec:6} & \texttt{f\_free\_word.py}: all 1,774,224 ordered seed pairs on $y^2=x^3+2x+2$ over $\F_{17}$, $m=2$, $s=37$, $\tau=4$ & Unique-decomposition counts are 313,896 for target $(5,1)$ and 331,576 for $O$. $C-1=I$ in all 5,988,904 unique cases over all 19 targets. \textbf{Specified decoder} ($(C-1)\bmod16$): it decodes all unique cases correctly; among the 361,552 multi-witness cases it accepts 45,448, all valid decompositions (a reviewer's independent enumeration gives the same count; worked example: seeds $(1,2)$, $(1,22)$, target $(6,14)$, two witnesses, $C=25$, accepted $(0,6)+(7,11)$); it accepts nothing when $X=0$; no invalid tuple is ever accepted. An earlier version of this check used a range-restricted variant (discard $C-1\ge16$), which accepts no multi-witness case; it is still reported, and an earlier draft wrongly described its result as that of the specified decoder. \\
+\S\ref{sec:4.1}, Remark~\ref{rem:8.1} & \texttt{g\_point\_recovery.py}: 3,190 curves, $p=5..31$, 78,770 (curve, $x$) tests & Tonelli--Shanks with the least nonresidue reproduces direct enumeration; $1+\#$affine points equals PARI's \texttt{ellcard}; enc is injective; the least nonresidue is below $(\ln p)^2$ for all nine primes. \\
+Prop.~\ref{prop:7.2}--\ref{prop:7.3}, Thm~\ref{thm:7.5} & \texttt{toy\_stage2.py}: brute force over the full solution set of the Stage II congruences, $m=2$, 8 (group, $P$) cases of order $\le9$, every $Q\in\langle P\rangle$, one $Q\notin\langle P\rangle$; factor bases drawn until $D+D=G$ (weaker than $|D|\ge(7/8)|G|$) & Unmodified congruences: infeasible in exactly the 4 non-summand cases; feasible, with every solution giving the right logarithm of $Q$, in the 4 summand cases. $M_{\mathrm{lab}}=M$ with right-hand side 1: infeasible in all 8. Anchored system: feasible in all 8, every solution recovers $t$, no false verification for $Q\notin\langle P\rangle$. The script now asserts these outcomes and exits nonzero otherwise. \\
+Lemma~\ref{lem:7.4} & \texttt{filter\_check.py}: $m=2,3,4$; $M\le60$; every $c\mid M$ & 780 cases, 0 failures; every factor $\le(2w+1)M$. \\
+Cor.~\ref{cor:7.6} & \texttt{summand\_criterion.py}: all $\Z/n_1\times\Z/n_2$ ($n_1\mid n_2$, order $\le72$), every $P\ne0$; all curves over $\F_p$, $5\le p\le31$, every $P\ne O$ & $\gcd(c,r)=1$ always gives a direct summand (0 exceptions). A shared prime with $\langle P\rangle$ a summand occurs in 1,100 abstract cases and 9,805 curve cases. Smallest curve example: $y^2=x^3+x$ over $\F_5$, $E\cong\Z/2\times\Z/2$, $P=(0,0)$. \\
+\S\ref{sec:7.2} Ed25519 & \texttt{ed25519\_check.py} & $\mathrm{Legendre}(A^2-4)=-1$; $[\ell](u=9)=O$; $\gcd(8,\ell)=1$; $\mathrm{Legendre}(d)=-1$ and $\mathrm{Legendre}(-1)=1$ (complete Edwards law). \\
+Lemma~\ref{lem:4.2} step 5 & \texttt{constants\_check.py} (exact rationals) & $e^{0.1}<1.10518$; at $n=99$ the paper form is 0.2239 ($\theta=0.45$) and 0.2214 ($\theta=0.5$), the Lean form 0.2217 and 0.2187; all $>1/5$; by concavity in $\theta$ and monotonicity in $n$ these endpoints are the minima. \\
+\end{longtable}
+}
+
+\section{Lean proofs (companion repository)}\label{sec:11}
+
+The companion Lean proofs are in the sibling folder \href{https://github.com/sulmone/ai-research/tree/main/grh-lean-consequences}{\texttt{../grh-lean-consequences/}} of the same monorepo release as this note; the release commit pins both folders together.
+Its \texttt{code/GrhConsequences/Eprint3020/} modules prove the finite algebraic cores used here. They are checked with Lean v4.35.0 and Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679. \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (some theorems use a subset). The files contain no \texttt{sorry}, \texttt{axiom}, \texttt{admit} or \texttt{native\_decide}. See that repository's README and CHECKS for the build record. (Added in version 1.3.) The column ``What is not in Lean'' below refers to that repository only; the anchored Propositions~\ref{prop:7.2}--\ref{prop:7.3}, Theorem~\ref{thm:7.5} and Corollary~\ref{cor:7.6} are proved separately in this package's \texttt{code/lean/} (Section~\ref{sec:7.2}).
+
+{\small
+\begin{longtable}{L{0.29\linewidth}L{0.33\linewidth}L{0.28\linewidth}}
+\toprule
+Note item & Lean declaration (namespace \texttt{Eprint3020}) & What is not in Lean \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:4.2} (a finite inequality slightly weaker than step 4, still enough for $1/5$) & \texttt{SecondMoment.main\_A}, \texttt{sol\_ge\_nonzero}, \texttt{main\_B}, \texttt{main\_B\_corollary} & step 4's sharper bound; the bound $(1+1/L)^m\le e^{0.1}$; the constants $1/5$ and $1/4$; the concrete affine hash \\
+Lemma~\ref{lem:4.4} (core) & \texttt{ParityDescent.descend\_mem} & gadget parsimony; engine cost \\
+Lemma~\ref{lem:4.5} (cancellation) & \texttt{Bezout.dependency\_cancels} & the kernel computation and its cost \\
+Lemma~\ref{lem:4.6} (primitive $w$) & \texttt{Bezout.primitive\_form\allowbreak\_surjective}, \texttt{primitive\_form\_fiber\_card} & independence after row acceptance \\
+Lemma~\ref{lem:4.7} (combination) & \texttt{Bezout.bezout\_combine} & the $6/\pi^2$ probability \\
+\S\ref{sec:7}: \cite{LZR} Lemma 4.4, any modulus & \texttt{CosetUpdate.lemma\_4\_4\_a}, \texttt{lemma\_4\_4\_a'}, \texttt{lemma\_4\_4\_b}, \texttt{update\_eq\_coset} & the HNF update and its bit cost \\
+\S\ref{sec:7}: \cite{LZR} Prop.~4.1 (cyclic form) & \texttt{FixedShift.prop\_4\_1}, \texttt{abstract\_soundness} & the anchored, ambient form (Prop.~\ref{prop:7.3}) \\
+\S\ref{sec:7}: Stage I coverage & \texttt{Coverage.coverage\_tuples}, \texttt{lemma\_3\_2} & the concrete hash; the deterministic seed search \\
+\end{longtable}
+}
+
+No Lean theorem uses an engine hypothesis. Where the paper takes a fact from an engine-based step (for example coverage), the Lean statement takes it as an explicit hypothesis.
+
+\section{Open points and named gaps}\label{sec:12}
+
+\begin{enumerate}
+\item \textbf{Wire-level test of Lemma~\ref{lem:4.3}: done at small sizes, with a substituted multiplier} [X] (added in version 1.3; open in version 1.2). The actual gadget network, with a schoolbook multiplier in place of Bochum's Theorem~3 multiplier, was built and contracted exactly. $\Contract(\cN(S,R))=X_R$ holds on all 132 configurations tested: 38 curves with $p\le31$, 20 of them non-cyclic, $m=2,\dots,5$, every target; all seeds on 94 configurations and a stated sample on 38 (\S\ref{sec:4.3}, \texttt{code/wire\_test/}). Not tested here: the same test with Bochum's Theorem~3 multiplier, and the $O(mb)$ edge and $O(b^{3/4})$ degree bounds, which are proved on paper and untested here.
+\item \textbf{Faster parity contraction} [O]. Do these parsimonious decomposition networks admit a parity contraction faster than D.1, without D.1's lifted child precisions? A yes would improve the exponent. This note shows only that parity suffices for the reduction.
+\item \textbf{Case (b) is not a gain in formal status.} It replaces Kaarelson's paper-proved (N) by Bochum's paper-proved gadgets and Lemma~\ref{lem:5.1}. It also reuses the proof steps of Kaarelson's Proposition 7.2, and Anthropic's Lemma 8 leaves unclear where its exponent constant sits (Kaarelson notes the same); the rate is not affected.
+\item \textbf{Part II inherits \cite{LZR}.} It is only as sound as \cite{LZR}'s Stages I--II, Lemma 4.2 and Theorem 4.3, which are unrefereed. Lemma~\ref{lem:7.4} checks that the anchored filter meets Theorem 4.3's stated hypotheses; it does not re-check Theorem 4.3's proof. The anchored Propositions~\ref{prop:7.2}--\ref{prop:7.3} have Lean proofs since version 1.3 (\texttt{code/lean/}); Lemma~\ref{lem:7.4}(b)--(c), the loop and the cost are paper-only. The threshold $b_0$ has no known value (Remark~\ref{rem:7.8}).
+\item \textbf{Constants.} The probabilities are explicit ($1/5$, $1/10$, $3/40$, $6/\pi^2$). The exponent constants are not, because the engine constants are not explicit.
+\item \textbf{GRH remarks.} That Shoup's Theorem 3 and AMM need only characters mod $p$ is an inference from their proofs; the conclusions here do not depend on it. Bach 1990's constants were read from a text layer, not from page images.
+\item \textbf{Review coverage.} In the first committee round on Part I, one reviewer's reply was cut off before the GRH remarks and the labels. The pre-publication round (three reviewers) covered the whole note.
+\end{enumerate}
+
+\section{Provenance and AI disclosure}\label{sec:13}
+
+\begin{itemize}
+\item{} \textbf{Author and responsibility.} Diana Sulmone directed this work, chose the questions, and decided to publish it. She takes responsibility for its release. She did not check every paper-only step line by line; those steps were checked by the process below, not by a human referee.
+\item{} \textbf{Coordination.} The author's self-hosted home AI system coordinated the work: it assigned research jobs, ran the checks, kept the logs, and ran the review committee.
+\item{} \textbf{Who did what.}
+\begin{itemize}
+\item{} Mathematics, code and text: Claude models by Anthropic (Claude Opus 5.5 as research lead; Claude Sonnet 5.5 and Claude Haiku 5.5 as readers and sub-agents), with a locally hosted open-weight model (GLM-5.3-Flash) for drafts and second opinions.
+\item{} \textbf{Arguments originated by reviewers.} Some arguments were proposed by models that also served as reviewers, so they received \textbf{reduced independent review}. For each one, we list who else re-derived or checked it.
+\begin{itemize}
+\item{} \emph{Proposed by GPT-6.2 Astra} (improvement round of a committee review of \cite{LZR}): the parity reduction (isolation plus odd descent, Lemmas~\ref{lem:4.2} and~\ref{lem:4.4} in this use), the integer dependency and Bézout route (Lemmas~\ref{lem:4.5}--\ref{lem:4.7}), and the one-call decoder (Section~\ref{sec:6}). Other checks: Gemini 4 Carbon re-derived the moment count and constants of Lemma~\ref{lem:4.2} in the research round on Part I; Claude Fable 5.2 spot-verified Lemmas~\ref{lem:4.4}--\ref{lem:4.7} in the first pre-publication round; the finite cores of Lemmas~\ref{lem:4.2} and~\ref{lem:4.4}--\ref{lem:4.7} are in Lean (Section~\ref{sec:11}). The decoder identity was computed by two implementations: our script and Astra's own re-enumeration. Astra's code is a second implementation, not an independent reviewer's check.
+\item{} \emph{Proposed by GPT-6.2 Astra:} the density argument for the ``only if'' direction of Theorem~\ref{thm:7.5}. Other checks: the Claude author side checked it step by step; Claude Fable 5.2 re-derived it independently in the second pre-publication round; Gemini 4 Carbon concurred in that round. Since version 1.3 it is also proved in Lean (\texttt{code/lean/}, \texttt{thm\_7\_5\_core}).
+\item{} \emph{Proposed by Gemini 4 Carbon} (same improvement round): the Anthropic-engine route of Section~\ref{sec:5} (Kaarelson's Theorem 7 with (N) discharged). Astra checked it and supplied three repairs. No third reviewer re-derived it separately.
+\item{} Claude agents wrote all these arguments out, added the proofs and constants, wrote the scripts and this text.
+\end{itemize}
+\item{} The Lean files of the companion repository, and those of this package's \texttt{code/lean/} (version 1.3), were written by Claude agents and checked by the Lean kernel.
+\end{itemize}
+\item{} \textbf{Machine checks.} The Lean statements of Section~\ref{sec:11}, and since version 1.3 those of \texttt{code/lean/} (Section~\ref{sec:7.2}), are checked by the Lean v4.35.0 kernel with Mathlib commit 56a00585; \texttt{\#print axioms} shows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Everything else in this note is a paper proof, apart from the finite computations marked [X]. The scripts of Section~\ref{sec:10} were re-run from a clean state for this release, with pinned versions, and compared with the earlier records (\texttt{CHECKS.md}); they are finite checks, not proofs.
+\item{} \textbf{Review committee.} Independent AI reviewers examined the work like a thesis defense: GPT-6.2 Astra (OpenAI, through Codex, with read-only access to the files), Gemini 4 Carbon (Google, text only) and Claude Fable 5.2 (Anthropic, text only). Each raised objections and additions. The author's side answered each in a defense table (accepted, accepted in part, or refuted with evidence) and revised. The Claude model that wrote the text never reviewed it; as stated above, Astra and Carbon reviewed arguments that they had themselves proposed.
+\begin{itemize}
+\item{} \emph{Research rounds.} Part I had one round (Astra, Carbon). Neither reviewer found a mathematical error in Theorem~\ref{thm:3.1}. Part II had two rounds (Astra, Carbon), ruled ``holds with named gaps''; that ruling corrected the splitting criterion (a shared cofactor prime is not the criterion; $C_2\times C_2$) and the threshold wording.
+\item{} \emph{Pre-publication round on this package} (\texttt{review/DEFENSE-R1.md}). Astra: NOT READY. It found a missing precision argument for Theorem~\ref{thm:7.1} (now Lemma~\ref{lem:7.4}(b)--(c)), an inverted implication in the Lean paragraph of Lemma~\ref{lem:4.2}, a worst-case cost claim that rejection sampling breaks (Lemma~\ref{lem:4.8} restated), a false threshold sentence (Remark~\ref{rem:7.8} rewritten, no value for $b_0$), two misquotations in Section~\ref{sec:8}, an overstated headline for Theorem~\ref{thm:7.5} and Corollary~\ref{cor:7.6}, and a \textbf{wrong experimental report}: the decoder check had tested a range-restricted variant, and the specified decoder accepts 45,448 multi-witness cases (all valid), as Astra's independent enumeration showed. Carbon and Fable: READY AFTER REVISIONS (comparator bit-width, the $b\ge b_0$ scope of Theorem~\ref{thm:7.1}, conditionality in the title, notation, disclosure). All accepted points were applied in version 1.1. In the second pre-publication round all three reviewers ruled READY AFTER MINOR FIXES, with no new blocking or major issue; those minor fixes are applied in this version 1.2 (\texttt{review/DEFENSE-R2.md}).
+\end{itemize}
+\item{} \textbf{What is not established.} No human referee has checked the paper-only arguments. Every running-time result is conditional on unrefereed engine statements (\cite{OAI} Appendix D, or \cite{ANT}); Part II is also conditional on \cite{LZR}. The named gaps are in Section~\ref{sec:12}.
+\item{} \textbf{Prior art.} See \texttt{NOVELTY.md}.
+\end{itemize}
+
+\textbf{Version 1.3 additions.} Version 1.3 adds exactly the following to the reviewed version 1.2. No other text changed (\texttt{paper/FIDELITY.md} lists every difference).
+\begin{itemize}
+\item{} \emph{A wire-level test of Lemma~\ref{lem:4.3}.} It replaces the named-gap paragraph after Lemma~\ref{lem:4.3} and item 1 of Section~\ref{sec:12}. Code and records: \texttt{code/wire\_test/}, run by \texttt{code/run\_all.sh} (\texttt{CHECKS.md}). The code was written by Claude agents in an internal job; GPT-6.2 Astra read it for faithfulness to Bochum's gadgets and to Lemma~\ref{lem:4.3}, and found no blocking objection.
+\item{} \emph{Lean proofs of Section~\ref{sec:7}'s group theory.} The paragraph ``Machine-checked'' after Corollary~\ref{cor:7.6}, and the Lean project \texttt{code/lean/} (built by \texttt{code/lean/build.sh}). The Lean file was written by a Claude agent and checked by the Lean kernel; Astra checked that its statements are faithful, and its narrowing of the Corollary~\ref{cor:7.6} claim to the listed instances is applied. The Lean proof of Theorem~\ref{thm:7.5} includes the reviewer-proposed density argument.
+\item{} \emph{This paragraph and the version line.}
+\item{} \emph{Status updates after the committee round on these additions} (GPT-6.2 Astra, Gemini 4 Carbon and Claude Fable 5.2, 27 November 2026; all three ruled READY AFTER MINOR FIXES; every item and its answer is in \texttt{review/DEFENSE-ADD.md}). On the committee's ruling, earlier statements that had become false or incomplete were edited in place: the abstract, the [L] label key, the labels of Propositions~\ref{prop:7.2}--\ref{prop:7.3}, Theorem~\ref{thm:7.5} and Corollary~\ref{cor:7.6}, the Lean note after Proposition~\ref{prop:7.3}, four rows of the table in Section~\ref{sec:9}, the introductions of Sections~\ref{sec:10} and~\ref{sec:11}, item 4 of Section~\ref{sec:12}, three items of this section (the density argument, the Lean files, machine checks), and the provenance appendix.
+\item{} \emph{Correction round after version 1.3} (27 November 2026). An unnamed independent AI reviewer, run under a person's direction, audited this release. The corrections that the same committee accepted, with its amendments, update the factoring comparison in \S\S7.1 and~8.2 (\cite{RRRATE,COGFACT}), the small-input remark after Lemma~\ref{lem:4.2}, and the prior-work notes. Every change and its ruling is in \texttt{review/DEFENSE-HANDOFF.md} and \texttt{paper/FIDELITY.md}.
+\end{itemize}
+
+\def\bibpreamble{Repository links are pinned to the last commit touching the cited file or folder as of 27 November 2026. We read copies of these versions; we did not byte-compare our copies with the pinned files.}
+\bibliographystyle{keylabel}
+\bibliography{refs}
+
+\section*{Appendix: provenance of the parts}
+
+Part I grew out of an internal research job that wrote up the improvement round on \cite{LZR} and had one committee round. Part II grew out of a second internal research job on \cite{LZR}'s cofactor case, revised after two committee rounds. The finite checks come from an internal toy-check job and from that second job; \texttt{summand\_criterion.py} and \texttt{constants\_check.py} were written for this release, and \texttt{f\_free\_word.py} was extended during the pre-publication review. The Lean cores come from a separate internal formalization job and are published in the companion repository. (Version 1.3.) The wire-level test and the second formalization project, \texttt{code/lean/} (Section~\ref{sec:7.2}), come from two further internal jobs.
+
+\end{document}

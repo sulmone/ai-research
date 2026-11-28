@@ -1,0 +1,5 @@
+# Declaration records per kind (code/scripts/count-decls.py), on exports re-made in round 3 (digests as in results/export-hashes.sha256)
+main-unpatched-tiltTheory def=16288 thm=60152 inductive=1481 axiom=3 quot=4 opaque=2 total=77930 lean4lean-count=77927
+main-unpatched-tiltTheory-aux def=16286 thm=60152 inductive=1479 axiom=3 quot=4 opaque=2 total=77926 lean4lean-count=77923
+main-unpatched-tiltTheory-aux2 def=16287 thm=60152 inductive=1481 axiom=3 quot=4 opaque=2 total=77929 lean4lean-count=77926
+main-patched-tiltTheory def=16288 thm=60149 inductive=1481 axiom=3 quot=4 opaque=2 total=77927 lean4lean-count=77924

@@ -1,0 +1,2 @@
+{'curves': 3190, 'xtests': 78770, 'setmis': 0, 'cardmis': 0, 'nonsq': 37863, 'zero': 3044, 'encinj': 0, 'encrec': 0, 'encbad': 0}
+lnr_fail=0

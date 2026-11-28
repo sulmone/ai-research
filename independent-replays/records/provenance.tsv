@@ -1,0 +1,16 @@
+input_record	input_sha256	release_record	relationship
+Dedekind full replay report	4349ac16ca8483ecc2003fa3df227231ee1fafcad80bd7f7bd4a9a0c79dde4c5	dedekind/REPORT.md	scope and interpretation
+Dedekind full timings	4e7f115ae20766a751f60477a4d8c04067b2ce0c08edd06743e1a5600c0fbe55	dedekind/timings.tsv	verbatim ledger
+Second-machine Artin and zero-free report	4d274f83bc755bc0c8f2a1acf60c771463dc0d4416fe8d9ca1fb00f738f196dd	dedekind/REPORT.md	120 GiB stock outcomes and status of requested 148 GiB attempt
+Second-machine Xu kernel ledger	e65bf5888ca643fcf42ab704030b13ea8425b82b1a8dd3379777b830dbd34a32	xu/kernel.tsv	verbatim final ledger
+Second-machine three stock attempts	2b68d3b6dba408d2674b56821448f0facb6cafb855c7eea58b1a4537ef776fa6	dedekind/second-machine.log	selected result lines
+Second-machine memory cgroup event	5a5bd01a1b9850b7e2eb045b0f3d18b2759002473745f7f8f60424f168f70b14	dedekind/second-machine.tsv	resource failure and duration
+Second-machine Xu build ledger	15930bce0b4044885488bbcfd2767b01c5af5fd67d0846c17b6da276f0791678	xu/compile.tsv	verbatim ledger
+Second-machine Xu control ledger	bdd03df2b9c93f02cd1cf195260d32031a1a6e87fb8172a6bf4e741562734808	xu/controls.tsv	verbatim ledger
+DetDLP proof variant review	94e60d061f11579b604023c5d245fd32229b346e4542063774f38fda99c96e80	detdlp/selection.tsv	counts by graph
+DetDLP kernel evidence review	3954785eae589e5ddca98104d87a10575e8393e0a12f8d67a98e5353016e18fe	detdlp/REPORT.md	canonical definitions and semantic limits
+DetDLP clean full replay report	33b4bbfce20fcf2e2285ff00a25a278f06a63b16bf69ee99f448cc8ef629513c	detdlp/REPORT.md	scope and interpretation
+DetDLP clean full replay steps	89047954b4360a9477d0805ed11d57cb0629976bafa150cd4a071096e72d6994	detdlp/timings.tsv	five fields from each process
+GPL bridge second-machine report	edc805598d96edf87eaa33a3ebec7d2f8f073b269fdd26f6dcc17cc92fb23573	bridge/REPORT.md	scope and interpretation
+GPL bridge second-machine kernel ledger	09b649c180cd1c07a79ffd706f72475cffdc07bbeb45cdc3b32520f4c2dd6fea	bridge/kernel.tsv	module rows and column names
+GPL bridge second-machine axiom output	96e05ac1c4651062a7db8d37cff2e9d1ffe92a68a94d929b252704ba285c5c88	bridge/axioms.log	verbatim output

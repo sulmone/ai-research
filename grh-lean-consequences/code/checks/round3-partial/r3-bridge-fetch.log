@@ -1,0 +1,19 @@
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9031 file(s)
+info: SubexponentialDeterministicFactoring: materializing new dependency
+info: SubexponentialDeterministicFactoring: fetching revision 'c91cc3f4947caca8977e81a5d14244f73b5ae2b1' from https://github.com/IsaacRudich/SubexponentialDeterministicFactoring
+info: SubexponentialDeterministicFactoring: checking out revision 'c91cc3f4947caca8977e81a5d14244f73b5ae2b1'
+info: GRH: materializing new dependency
+info: GRH: fetching revision '72fead102f663d5c7a407964a13dc0cf9d977207' from https://github.com/lsernau/grh-lean
+info: GRH: checking out revision '72fead102f663d5c7a407964a13dc0cf9d977207'
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9031 file(s)
+fetch OK: grh-lean 72fead1, Rudich-Rousseau c91cc3f
+
+real	0m11.269s
+user	0m4.059s
+sys	0m2.258s

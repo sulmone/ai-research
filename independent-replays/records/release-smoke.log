@@ -1,0 +1,16 @@
+accepted module-visible replay ClassFieldTheory.LubinTate.Padic.CompletedChangedStandardFrobenius (1 constants in private part)
+accepted module-visible replay DedekindZetaZeroFree.Arithmetic.Ideals.TraceQuotients.CodifferentGenerators (29 constants in private part)
+accepted module-visible replay DedekindZetaZeroFree.Metaplectic.Intertwining.CubicBruhatResidue (157 constants in private part)
+built ArtinPrimitiveRoots.Basic
+accepted ArtinPrimitiveRoots.Basic
+built Theorems.Thm_DetDLP_theorem_1_1_from_appendix_d
+accepted Theorems.Thm_DetDLP_theorem_1_1_from_appendix_d
+built DedekindZetaSolution
+accepted DedekindZetaSolution
+MATCH S type, value and universe parameters
+MATCH theorem type, kind and universe parameters in TargetUnderAssumption
+uncaught exception: S expression mismatch
+accepted DedekindZetaSolution
+a30a262651921b32503ec9fd91be660b4e0941989c97179368267f9da42cb636  DedekindZetaSolution.olean
+accepted Theorems.Thm_DetDLP_theorem_1_1_from_appendix_d
+f25d237676f40d3b2d155b299657b51916b6c7f65117f3b2301f8ff7e4a141de  Theorems/Thm_DetDLP_theorem_1_1_from_appendix_d.olean

@@ -1,0 +1,6 @@
+# lean4lean (bundled with Lean v4.35.0) on the solution export for the five theorems of src/Main.lean, grh-lean 72fead10 readable/compact editions
+# peak: GNU time max RSS (KiB x 1024, in GB = 1e9 B) for "measured here"; Sutherland's figures as reported on https://math.mit.edu/~drew/shortgrh/ (fetched 2026-11-27 20:56 UTC); his readable-edition figures are from his "machine B"
+edition	source	machine	export bytes	declarations checked	result	wall	peak memory
+readable, #5666 + this change	measured here	this host	4,485,721,032 (sha256 ba525bc16d015cc77637818174fb54e9c5d3ddca751fb4b1b83add187d40ca44)	216,561	exit 0	35 min 13 s	6.60 GB (6,448,656 KiB)
+readable, 72fead10 (before #5666)	Sutherland's page	his machine	4,485,867,644	216,568	exit 0	2 h 35 min 5 s	332 GB (as reported)
+compact, 72fead10	Sutherland's page	his machine	5,172,274,528	204,580	exit 0	28 min 39 s	7 GB (as reported)

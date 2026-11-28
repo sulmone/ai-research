@@ -1,0 +1,6 @@
+start 2026-11-27 19:38:18 mem=16G timeout=900s cmd=env LEAN_PATH=<mathlib-oleans>:<rerun>/work/out PATH=<elan>/toolchains/leanprover--lean4---v4.37.0-rc1/bin:/usr/bin bash -c cd <rerun>/work; lean -o out/ReproA1.olean ReproA1.lean
+end 2026-11-27 19:38:18 rc=0 wall=.780693343s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.73
+	Maximum resident set size (kbytes): 2199544
+	Exit status: 0
+cgroup memory.peak 170545152

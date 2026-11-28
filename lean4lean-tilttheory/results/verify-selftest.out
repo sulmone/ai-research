@@ -1,0 +1,2 @@
+SELF-TEST: table peak 1.85 GB -> 1.95 GB: 1 failing claim(s); README '3 min 39 s' -> '3 min 29 s': 1 failing claim(s); README `l4l-reproA_same` '1 min 14 s' -> '1 min 24 s': 1 failing claim(s)
+SELF-TEST PASSED (all three changes detected)

@@ -1,0 +1,7 @@
+start 2026-11-27 14:45:45 export=qp.ndjson size=1303304458 memmax=24G timeout=2400s stack_kb=1048576 flags=--config:recDepth=2000000
+end 2026-11-27 14:54:06 rc=134
+1795812846.864 Command terminated by signal 6
+1795812846.864 	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:20.93
+1795812846.864 	Maximum resident set size (kbytes): 8846580
+1795812846.864 	Exit status: 0
+checker: Stack overflow detected. Aborting.

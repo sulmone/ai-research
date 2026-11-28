@@ -1,0 +1,23 @@
+C1: char-2 Cauchy deformation, crossing-block rank by z-order w (rows x crossing cols)
+  a=2 L=4 node t=01 (bit level i=0): crossing block 2x2; rank of stacked z^1..z^w coefficients, w=1..6: [2, 2, 2, 2, 2, 2]; D.1 2-adic tiles for this block: 1 per weight (cumulative [1, 2, 3, 4, 5, 6])
+  a=2 L=4 node t=10 (bit level i=1): crossing block 2x2; rank of stacked z^1..z^w coefficients, w=1..6: [2, 2, 2, 2, 2, 2]; D.1 2-adic tiles for this block: 2 per weight (cumulative [2, 4, 6, 8, 10, 12])
+  a=2 L=4 node t=11 (bit level i=0): crossing block 2x2; rank of stacked z^1..z^w coefficients, w=1..6: [2, 2, 2, 2, 2, 2]; D.1 2-adic tiles for this block: 1 per weight (cumulative [1, 2, 3, 4, 5, 6])
+  a=3 L=8 node t=001 (bit level i=0): crossing block 4x4; rank of stacked z^1..z^w coefficients, w=1..6: [4, 4, 4, 4, 4, 4]; D.1 2-adic tiles for this block: 1 per weight (cumulative [1, 2, 3, 4, 5, 6])
+  a=3 L=8 node t=010 (bit level i=1): crossing block 4x4; rank of stacked z^1..z^w coefficients, w=1..6: [4, 4, 4, 4, 4, 4]; D.1 2-adic tiles for this block: 2 per weight (cumulative [2, 4, 6, 8, 10, 12])
+  a=3 L=8 node t=011 (bit level i=0): crossing block 4x4; rank of stacked z^1..z^w coefficients, w=1..6: [4, 4, 4, 4, 4, 4]; D.1 2-adic tiles for this block: 1 per weight (cumulative [1, 2, 3, 4, 5, 6])
+  a=3 L=8 node t=100 (bit level i=2): crossing block 4x4; rank of stacked z^1..z^w coefficients, w=1..6: [4, 4, 4, 4, 4, 4]; D.1 2-adic tiles for this block: 4 per weight (cumulative [4, 8, 12, 16, 20, 24])
+  a=3 L=8 node t=101 (bit level i=0): crossing block 4x4; rank of stacked z^1..z^w coefficients, w=1..6: [4, 4, 4, 4, 4, 4]; D.1 2-adic tiles for this block: 1 per weight (cumulative [1, 2, 3, 4, 5, 6])
+  a=3 L=8 node t=110 (bit level i=1): crossing block 4x4; rank of stacked z^1..z^w coefficients, w=1..6: [4, 4, 4, 4, 4, 4]; D.1 2-adic tiles for this block: 2 per weight (cumulative [2, 4, 6, 8, 10, 12])
+  a=3 L=8 node t=111 (bit level i=0): crossing block 4x4; rank of stacked z^1..z^w coefficients, w=1..6: [4, 4, 4, 4, 4, 4]; D.1 2-adic tiles for this block: 1 per weight (cumulative [1, 2, 3, 4, 5, 6])
+  a=4 L=16 node t=0001 (bit level i=0): crossing block 8x8; rank of stacked z^1..z^w coefficients, w=1..6: [8, 8, 8, 8, 8, 8]; D.1 2-adic tiles for this block: 1 per weight (cumulative [1, 2, 3, 4, 5, 6])
+  a=4 L=16 node t=0010 (bit level i=1): crossing block 8x8; rank of stacked z^1..z^w coefficients, w=1..6: [8, 8, 8, 8, 8, 8]; D.1 2-adic tiles for this block: 2 per weight (cumulative [2, 4, 6, 8, 10, 12])
+  a=4 L=16 node t=0100 (bit level i=2): crossing block 8x8; rank of stacked z^1..z^w coefficients, w=1..6: [8, 8, 8, 8, 8, 8]; D.1 2-adic tiles for this block: 4 per weight (cumulative [4, 8, 12, 16, 20, 24])
+  a=4 L=16 node t=1000 (bit level i=3): crossing block 8x8; rank of stacked z^1..z^w coefficients, w=1..6: [8, 8, 8, 8, 8, 8]; D.1 2-adic tiles for this block: 8 per weight (cumulative [8, 16, 24, 32, 40, 48])
+C2: Hermite loss -v(E_t(0)) for the D.1 taper (a=6,u=5,M=5): integer 2-adic grid vs F_2[V] V-adic grid
+  level i=0: 2-adic 936, V-adic 936
+  level i=1: 2-adic 408, V-adic 408
+  level i=2: 2-adic 162, V-adic 162
+  level i=3: 2-adic 54, V-adic 54
+  level i=4: 2-adic 12, V-adic 12
+C3: involution test on y^2=x^3+2x+3 over F_101
+  group order 96; common box: parity(#ordered pairs summing to R) == parity(#X in F with 2X=R) in 300/300 trials; independent boxes: odd counts in 145/300

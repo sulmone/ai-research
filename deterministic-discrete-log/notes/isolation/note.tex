@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Recovering an exposing row from Boolean evaluations at known-exponent targets}
+\author{Diana Sulmone and Astra (GPT-6.2 Astra)}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{PROVED.} A nonzero Boolean evaluation suffices to recover a true row with ordinary pinned counts. The explicit anchor probabilities do not distinguish tuples at one target. In both finite controls, any nonempty set of exposing tuples at one target contains at least two.
+\textbf{COMPUTED.} At the larger prime a restricted parity evaluation recovers a row although every unrestricted incidence aggregate vanishes.
+\textbf{CONJECTURE (open target).} A deterministic family of affordable Boolean evaluations hits an exposing fibre on every input at the stated budget.
+
+\section{The evaluation and the row}
+Use the prime-field branch of Liu--Zhang--Ren (LZR), Sections 3--4 of \href{https://eprint.iacr.org/2026/3020}{ePrint 2026/3020}, and the reviewer system's known-exponent target construction.
+Let $G=\langle P\rangle$ have order $M$, and let $F_i$ be the $m$ good-seed blocks. Use two ordered slots per block. Each slot $s$ has a public injective native address of $k_s$ bits. Let $i(s)$ be its block and $D=\sum_s k_s$.
+Index the label vector by the block entries and extra coordinates, $N=2+\sum_i|F_i|$. Equal field elements in different blocks may have distinct coordinate indices. Write $I(s,a)$ for the coordinate at a valid address $a$ and $v(u)$ for the incidence vector of an ordered tuple. Let $\lambda$ be the true logarithm vector and let $\lambda\in x_0+H$ be the current affine constraint. Choose a prime $r\mid M$ and an order-$r$ direction $h=(M/r)c$ in $H$, using $c\in\F_r^N$. Fix any $j$ with $c_j\ne0$.
+
+For a listed exponent $t$ choose $\eta\in\{0,1\}$, $z=A_j^\eta P^t$, $c_*=\eta c_j$. Let $R_z$ be the ordered product fibre. Its row $a(u)=v(u)-\eta e_j$ satisfies $a(u)\cdot\lambda=t\bmod M$. Define $\delta(u)=v(u)\cdot c-c_*$ in $\F_r$. Give every bit of every slot its own variable. With $B(u)$ the set of its one-bit positions, put
+\[
+ Q_{z,c,c_*}(X)=\sum_{u\in R_z}\delta(u)\prod_{\ell\in B(u)}X_\ell
+       \quad\in\F_r[X_1,\ldots,X_D].
+\]
+Zero address words are allowed, including the empty monomial. Fixed widths, valid addresses and slot order make $u\mapsto B(u)$ injective.
+
+\begin{theorem}[PROVED, pinned evaluation and extraction]
+A fibre exposes $h$ if and only if $Q$ is nonzero as a polynomial, equivalently if it has a nonzero Boolean evaluation. One evaluation, also with any tuple-bit pins, costs at most
+$C=1+\sum_s|F_{i(s)}|=1+2\sum_i|F_i|$ ordinary product-fibre counts modulo $r$. Given a nonzero evaluation at mask $S$, at most $(1+|S|)C$ such counts including that evaluation recover an exposing tuple. The row cuts the size of the current affine coset by a factor of at least $r$.
+\end{theorem}
+\begin{proof}
+The coefficient of each tuple is exactly its residue $\delta(u)$, so coefficients cannot cancel between distinct tuples. If $Q\ne0$, take an inclusion-minimal support $B$ of a nonzero coefficient. At $1_B$ every other nonzero coefficient is suppressed, giving the claimed Boolean equivalence in every characteristic.
+
+At a Boolean mask $1_S$, pin the address bits outside $S$ to zero. Combine these pins with any imposed prefix (including its one pins) to form $\rho$. An inconsistency has count zero. Let $C_z(\rho)$ count all ordered tuples satisfying the ordinary target and these pins. Compute in $\F_r$
+\[
+ V(\rho)=-c_* C_z(\rho)
+ +\sum_s\;\sum_{a\ \mathrm{valid\ in}\ s} c_{I(s,a)}
+                    C_z(\rho,\operatorname{addr}_s=a).
+\]
+For each tuple and each slot exactly one inner indicator survives. The formula therefore sums $\delta(u)$ over the restricted fibre. This is $Q(1_S)$ at the root. The formula assumes arbitrary coordinate pins on the address outputs of the closed network. It uses one extra whole-slot pin per summand. It does not require access to counts conditioned on $\delta(u)\ne0$. Raw counts in $\Z$ reduced modulo $r$ also suffice.
+
+At a free bit the two child residues sum to the known parent residue. Query the zero child. Follow it if nonzero and otherwise follow the one child with the parent residue. The parent stays nonzero until all addresses are fixed. The leaf is a valid tuple with a nonzero residue, by injectivity and parsimony. This is a partition of \emph{tuples} by an address bit. Simply setting a polynomial variable to one would sum over both values of that bit. Verify all addresses, the public group product and $\delta(u)$ directly.
+On $H$, the map $x\mapsto a(u)\cdot x\bmod M$ has an image containing $a(u)\cdot h=(M/r)\delta(u)$ of order $r$. Intersecting with the true equation keeps a nonempty coset of its kernel.
+\end{proof}
+
+\paragraph{PROVED, cost under the source engine premise.}
+The weaker $O(mN)$ query claim follows even if $N$ bounds only the largest block (using a separate symbol for this convention). For LZR's total-coordinate $N$ the per-evaluation bound is $2N-3$. The two-copy \emph{single} target has $2m$ slots. A linked pair of two-copy tuples would have $4m$. Compute the native hash in each slot as in the seed membership circuit. A pinned output bit is a unary constraint or a restriction of its incident table. Routing a bounded number of copies per bit requires $O(D)$ extra edges. These parsimonious restrictions keep the closed core at $O(mb)$ edges and its source degree bound, with $b=\lceil\log_2(M+1)\rceil$. A black box accepting only initial segments of an opaque encoding would require a separate pin-interface proof. All label arithmetic and address enumeration in this formula take place outside the network. Rows have $\ell_1$ norm at most $2m+1$ and use $D$ address bits plus the public anchor description. These bounds concern the output. Finding a hit still costs work.
+
+\section{What the specified weights do}
+\paragraph{PROVED from the supplied target-list theorem.}
+With one-pick count $W$ and collision count $C_{\rm col}$, write $K=MC_{\rm col}/W^2<2$. The note gives mean normalized exposing mass at $P^t,A_jP^t$ at least $1-4\epsilon K>1/2$ for $\epsilon=1/16$. Thus at least one of the listed polynomials is nonzero for every supplied direction. The explicit list uses $t=\lfloor l M/q\rfloor+v\bmod M$ where $q$ runs over the first $\lceil 2b/\epsilon\rceil$ primes, $0\le l<q$, and $0\le v<4096$. Its rational weights give a distribution on $t$. Neither the formula nor Fable's proposal specifies a function from an ordered native address word to a weight. Pulling any function of the anchor back to the fibre makes it constant there.
+
+\begin{lemma}[PROVED, a tie for every anchor-only weight]
+Suppose each attainable one-pick product has at least two different one-pick representations. For every fixed target and threshold $c_*$, the number of exposing ordered two-copy tuples is zero or at least two. This holds for any label assignment, including labels on different blocks that refer to the same field element.
+\end{lemma}
+\begin{proof}
+Write a double draw as $(U,V)$ of one-pick tuples, with label sums $l(U),l(V)$. If $U\ne V$, swapping the draws yields a distinct tuple of the same product and residue. Otherwise $U=V$. Pick $W\ne U$ of the same one-pick product. If both $(U,W)$ and $(W,W)$ are silent, then $l(U)+l(W)=2l(W)=c_*$. Subtraction implies $l(U)=l(W)$ and hence $(U,U)$ is silent. Thus at least one further tuple exposes. No division by two is used.
+\end{proof}
+
+\paragraph{PROVED, the binary obstruction on the control seed.}
+Swap the two ordered slots within each block. An orbit with an unequal pair has even size and constant incidence. On a singleton orbit $v(u)=0\bmod2$. Negating the common first-block entry preserves the product, stays in that block, and pairs the singleton orbits without fixed points. Thus for every integer-coefficient polynomial $W(v)$, both $\sum W(v)$ and $\sum W(v)v$ vanish modulo two in each full fibre. In particular $Q(\mathbf 1)=0$ for either side of a binary anchor. An ordered address restriction can destroy these symmetries. There is no analogous conclusion here about every odd prime.
+
+\paragraph{COMPUTED, exact fixture data.}
+The affine membership test is $(\alpha x+\beta\bmod p)<T$ for $x\ne0$. The scripts use $(p,g,T)=(101,2,40)$ with maps $(62,47),(1,25)$ and $(12289,11,8193)$ with maps $(1,4096),(19,3121)$. The latter is the moment-control seed. The minimum one-pick multiplicities are $10$ and $5361$, respectively, so the tie lemma covers all directions and targets at both primes. The field-101 system identifies duplicate coordinates and pins the identity and generator. Numeric-lex decompositions for the ordinary, fifth-power and generator-shift equations give rank $61$ on $63$ columns over $\F_5$. Indicators at $11$ and $76$ span its nullspace. Over all 24 nonzero directions, 40 affected coordinate choices counted with their directions, both sides and all 100 exponents, the number of exposing tuples ranges from 2302 to 22370. These are 8000 tests. At $12289$, all 12288 full fibres have even size and the least size is $366503196440$. At $r=2,3$, examples initialized with LZR (4.1) have nonzero masked evaluations. The report gives the actual rows.
+
+\paragraph{COMPUTED, using the cyclic masses as actual tuple weights.}
+As a separate interpretation define $w(u)=\sigma(I(u)\bmod M)$, where $I$ concatenates the four native addresses in order, first slot most significant, with the source padding. This choice of index is ours. For each $q$ count the pairs $(l,v)$ landing at each residue. Multiply counts by $(\prod_{q'}q')/q$ before summing over $q$. This gives the exact common-denominator mass order. At $101$ the least mass is at residue $99$ alone. Among the exposing tuples the minimum has multiplicity $7$ through $282$ across the 8000 tests. No direction is isolated anywhere.
+
+At $12289$ the least mass occurs at three residues including $4096$. Here are initialized counterexamples at both $r=2$ and $r=3$. Use numeric-lex (4.1) with target $13$. Write $B=F_2$ for the second block. It contains $1,11,13$ and has more than $M/2$ elements. The first block contains $1$. Thus $U(x)=(1,1,y,x/y)$ where $y$ is the least member of $B$ with $x/y\in B$. For $x\in B$ this gives $y=1$. On $B$ set $c$ to the indicator of the member $11478$ of address $1$. On remaining coordinates set $c(x)=c(y)+c(x/y)$ modulo $r$. Use the same label for equal field values and the extra coordinates. This satisfies (4.1) homogeneously, since $c(1)=c(11)=0$, and is nonzero.
+
+Take $R=2^{15}$. A digit in any of the first three positions of $I$ affects $I\bmod 12288$ only through its residue modulo three. Fix the first two digits modulo three and the last two digits exactly. The following classes all have $I\equiv4096$.
+\[
+\begin{array}{c|c|c|c}
+\text{side}&(a_1,a_2)\bmod3&(a_3,a_4)&\text{tuple label}\\\hline
+\text{base}&(0,2)&(1,0)&1\\
+\text{translated}&(0,0)&(2,0)&0
+\end{array}
+\]
+In the first two slots use only entries with zero label. For each line, their product multiplicities are the cyclic convolution of two explicitly known indicator vectors in generator order. In both cases the computed minimum over all products is $522$, for each $r$. Multiplication by the fixed last two entries permutes the products. The base line exposes against $0$, and the translated line exposes against every $c_j\ne0$. Thus each target has at least $522$ exposing tuples of \emph{global} minimum mass. This rules out the proposed universal property for this index convention even with a free choice of affected coordinate and anchor. These two witnesses do not enumerate the larger nullspaces.
+
+\paragraph{PROVED using the computed addresses, a positive control for short tuples.}
+Choose Hamming weight on the native address word as an independent diagnostic. In both fixtures $q=3$ and the allowed offsets alone cover every exponent. Address zero is valid in every slot. It gives $(53,53,76,76)$ of product $43$, or $(8193,8193,8244,8244)$ of product $6058$, respectively. Write $z_0$ for this product. The base anchor with $P^t=z_0$ and the translated anchor with $A_jP^{t'}=z_0$ both occur, possibly at different exponents. Their coefficients on this tuple differ by $c_j\ne0$. Hence one sees it as a unique exposing minimum of Hamming weight zero, for every direction and affected coordinate, at both primes. In this finite control the all-zero Boolean mask by itself hits the collection across anchors. These fixtures exhaust the group with their anchor lists. The argument need not extend to a sparse list on a larger group.
+
+\section{A sharp lower bound for whole-slot pins in one fixture}
+The reviewer system supplied a separate example of cancellation with whole-slot
+pins. Take $p=12289$, generator $11$, window length $8193$, and affine hash
+parameters $(1,4096)$ and $(19,4096)$. Both blocks are closed under negation.
+The accompanying script verifies the collision-potential bound
+$\Phi<64/57$. Give the two elements $13,-13$ in the last block label one and
+all its other elements label zero. For each value $x$, the lexicographically
+least tuple has the form $(1,1,u,v)$: the last block contains more than
+half the group. Extend the label of $x$ by adding the labels of $u,v$ modulo
+two. Negating $x$ leaves the least admissible $u$ unchanged and negates
+$v$. Thus the resulting direction is invariant under negation, respects
+the initial rows and changes the target coordinate at 13.
+
+When at most two of the four slots are fixed, choose two free slots and
+negate both entries. This pairs the entire fibre without fixed points
+and preserves its product, direction score and any constant anchor offset.
+Every such aggregate therefore vanishes modulo two. At product one, the
+three pins $(1,2,13)$ force the last entry to be $1418$. This single
+tuple has score one. The minimum pin depth is exactly three for this
+direction under this aggregation rule. The result applies to whole-slot
+pins on a negation-invariant fixture; asymmetric address-bit masks and
+general adaptive uses of integer counts remain outside its scope.
+
+\section{The remaining target}
+\paragraph{CONJECTURE (a sufficient Boolean hitting family).}
+Let $L=\log_2 b$, $m\asymp L^{1/4}$, and $\gamma\in\{1/8,1/4\}$. For each admissible good seed with public native addresses and each $r\mid M$ prime, construct Boolean masks hitting every nonzero $Q_{z,c,c_*}$ of the above form at the listed anchors, for the queried order-$r$ directions. A uniform family with construction plus enumeration time and size $2^{O(b/L^\gamma)}$ suffices. A weaker input-dependent procedure may use $(c,j)$ and only hit one member of its entire nonzero collection across listed anchors and sides. In either form the full search and evaluation must fit the same time budget per cut.
+Indeed $D=O(b)$, $N=2^{O(b/m)}\operatorname{poly}(b)$, and the closed counts cost $2^{O(mb/\sqrt L)}$ under the source premise. Multiplying the family size by these costs, polynomially many anchors and polynomial work in $N,b$ preserves the budget. There are at most $\log_2|H|\le N\log_2 M$ successful cuts. The source's prime-field preprocessing, direction construction from the finite subgroup and modular row updates are charged on the input. In particular a nonzero subgroup generator of order $n$ yields an order-$r$ element by multiplication by $n/r$ for a prime $r\mid n$, using the available factorization of $M$. This proves the conditional implication, not existence of the family.
+
+\begin{corollary}[PROVED, a sufficient interpretation of short]
+Suppose each required direction admits some listed exposing tuple with at most $k\le D/2$ one bits. All masks of size at most $k$ hit this collection. Their size is at most $(eD/k)^k$ for $k\ge1$; the case $k=0$ costs one mask. In particular $k=O(b/(L^\gamma\log L))$ suffices when $D=O(b)$.
+\end{corollary}
+\begin{proof}
+Within the support of the promised tuple, choose an inclusion-minimal nonzero coefficient. The evaluation there is that coefficient. The binomial bound follows by summing $\binom Di$ for $i\le k$ (weight the sum by $(k/D)^i$ and use $(1+k/D)^D\le e^k$). The bound on its logarithm is $k\log(eD/k)$, increasing up to $D$, which gives the stated budget.
+\end{proof}
+
+\paragraph{PROVED, distinction from a weight-layer oracle.}
+For additive integer bit weights $w_i$, let $G(x)=Q(x^{w_1},\ldots,x^{w_D})$. A unique least-weight exposing tuple makes the corresponding coefficient nonzero. This does not supply a Boolean point or the coefficient operation. An alternative engine would have to compute $[x^s]G(x)$ under arbitrary prefix pins and find a nonzero layer within budget. It could then use the same child-sum proof. Integer counts of all valid tuples, or their values modulo $r$, at unrestricted prefixes do not themselves apply a weight or exposure test. Known matching isolation results address different inputs and access models. No uniform shortness guarantee or deterministic exponent improvement follows from the finite checks.
+
+\end{document}
+

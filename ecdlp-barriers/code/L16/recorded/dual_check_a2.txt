@@ -1,0 +1,1 @@
+L=4: min over pairs of odd centers (t1,t2) of max_X [ell_X(t1)+ell_X(t2)] = 23 at (t1,t2)=(-3,3); so every mixture has min odd-center average <= 11.5 ; L(a+1)-1/2 = 11.5

@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Short integer factors and coefficient digits in deterministic prime-field discrete logarithms}
+\author{Diana Sulmone and Astra (GPT-6.2 Astra)}
+\hypersetup{pdftitle={Short integer factors and coefficient digits in deterministic prime-field discrete logarithms},
+            pdfauthor={Diana Sulmone and Astra (GPT-6.2 Astra)}}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under Dirichlet GRH, all nonzero residues modulo a prime are products
+of $m$ small positive integers of total binary length $O(\log p)$ for
+the growing $m$ used here. This replaces the affine-interval bases in
+the prime-field algorithm of Liu--Zhang--Ren. Integer product trees
+give smaller arithmetic cores. Expanding only the lookup tensors in
+coefficient digits before contraction limits initial precision while
+retaining the original nonnegative separation test. Rechecking Long's
+variable-group one-step construction at the new scales gives a
+conditional deterministic single-input time
+$2^{O(b/(\log b)^{1/8})}$, $b=\lceil\log_2 p\rceil$.
+The tensor argument assumes the explicit terminal-preserving construction. An alternative, kernel-checked short-base theorem removes the separate zero hypothesis. A separate AI system audited the paper proof of the exponent. This work has not been peer reviewed.
+\end{abstract}
+\section{Statement and restrictions}
+Use the deterministic multitape bit model. Let $L=\lceil\log_2(b+2)\rceil$,
+$j=\lceil L^{1/4}\rceil$, $m=2^j$, $k_0=\lceil3b/m\rceil$,
+$Y=2^{k_0}$, and $k=k_0+1$. Thus $\log m=\Theta(L^{1/4})$,
+$mk=\Theta(b)$, $m=b^{o(1)}$, and eventually $2\le Y<p$.
+We import LZR's parsimonious multiplication gadgets, the closed and
+degree-sensitive contraction estimates (Theorem 2.2 and Lemma 5.2),
+and the \emph{explicit} terminal-preserving Cauchy--Hermite
+construction as generalized in Long's variable-group lemma
+(Section 2 of the public working note). We use the parameter
+inequalities in that lemma. Long's subsequent corollary for
+$m\le(\log b)^A$ is not itself a theorem in our parameter range.
+Section~\ref{step} repeats its estimates using the smaller core.
+In particular, the bare fixed-64 \texttt{OneStep} proposition in the
+current Lean interface does not state the variable-group lemma.
+\begin{theorem}[Conditional time and space]\label{main}
+Assume Dirichlet GRH for the nonprincipal characters modulo the input
+primes and the contraction construction and arithmetic inputs above.
+Then one arbitrary input in $\mathbb F_p^\times$, including a
+nongenerating base, admits a deterministic algorithm for membership and
+the least nonnegative discrete logarithm, when it exists, in time $2^{O(b/L^{1/8})}$ and space
+$2^{O(b/m)}\operatorname{poly}(b)$. All group-specific preparation
+is included. No smaller time for elliptic curves or upper bound
+$b/\sqrt L$ for this algorithm is asserted.
+\end{theorem}
+
+\section{A short base known to cover the group}
+Use the same block $F_i=\{1,\ldots,Y\}$ in all $m$ positions.
+We change the supply argument; the source collision test need not
+hold for this choice. For every nonprincipal character $\chi\bmod p$,
+the usual GRH explicit formula and removal of prime powers give
+\[
+ \left|\sum_{q\le Y,\ q\ \mathrm{prime}}\chi(q)\right|
+        \ll \sqrt Y\log^2(pY).
+\]
+One may apply partial summation to the standard log-weighted bound;
+the displayed, looser estimate suffices. Each nonprincipal character
+of prime modulus is primitive. The principal sum is $\pi(Y)$ since
+$Y<p$. PNT gives $\pi(Y)\gg Y/\log Y$. Orthogonality counts the
+ordered $m$-prime products in each prescribed residue $z$. Relative
+to the principal term $\pi(Y)^m/(p-1)$, their total error is at most
+\[
+ p\left(\frac{C\log^2(pY)\log Y}{\sqrt Y}\right)^m
+ \le 2^{b-3b/2+O(m\log b)}=o(1).
+\]
+This is uniform in $z$, since $m\log b=o(b)$. Repetition of primes
+is permitted. Consequently all residues have an $m$-term
+representation from the interval. Allowing an additional factor one
+per block supplies LZR's block-respecting $2m$-term representations.
+Primality is used only in this proof. The algorithm accepts every
+integer in the indicated interval. No oracle for primes or for their
+logarithms is used.
+
+\paragraph{Core construction.}
+A slot inputs its $k$-bit integer and checks the interval. Its address
+is the same word. For $t\le4m$ unsigned factors, pad the number of
+leaves to a power of two with fixed ones. At each level of a balanced
+binary product tree the sum of child bit widths is $O(mk)=O(b)$.
+LZR Lemma 2.3 uses $O(d)$ edges and degree $O(d^{3/4})$ for a
+$d$-bit multiplication, with uniquely determined internal
+extensions. The total is $O(b\log m)$ edges and degree $O(b^{3/4})$.
+Every unreduced product has $O(b)$ bits. At the root verify reduction
+modulo $p$ with its unique bounded quotient and remainder (one
+multiplication, one addition and range checks at width $O(b)$).
+Alternatively compare two such reduced residues after multiplying
+one by the fixed generator. All these steps are parsimonious.
+Bounded fan-out and the source bipartition/subdivision construction
+give the same orders. No modular multiplication on full $b$-bit
+inputs is performed separately at each leaf.
+
+For a given element, use ordinary counting with coordinate prefixes
+to return a canonical decomposition. The ordinary budget
+$S=\Theta(b\log m)$ covers edges and precision, and its maximum degree
+fits $S^{9/10}$. Counts of completions are at most $2^{O(b)}$.
+The time exponent is $O(S/\sqrt{\log S})=O(b/L^{1/4})$, including
+polynomially many prefix queries. Enumerate the common block explicitly;
+separate coordinate copies may be kept, at cost
+$N=O(mY)$ entries. To obtain a primitive root use the deterministic
+factorization subroutine for $p-1$ from LZR Proposition 2.6 at
+exponent $O(b/\sqrt L)$. Since the block generates the full group,
+for each prime divisor $q$ of $p-1$ scanning the block finds an
+element whose $(p-1)/q$ power is nonidentity. Combine the prime-power
+components as in Proposition 3.3. This scan costs
+$2^{O(b/m)}\operatorname{poly}(b)$ and uses no DLP oracle.
+
+\section{Lowering precision before the open-core expansion}
+Keep LZR's affine equations, generator normalization and fixed shift.
+Its soundness proof uses universal coverage, independent of the law
+which produced the base. The original filter has $w=2m$,
+jet length $\ell=8m+3$ and precision
+$P_0=2+4mk+(8m+2)\lceil\log_2(2w(p-1)+2)\rceil=O(mb)$.
+Positive and negative binomial coefficients are calculated as
+integers and reduced canonically at this original precision.
+The $4m$ lookup tensors have one $k$-bit address each with zero
+padding on invalid words. Prefix tests on the original slot bits are
+allowed. Deleting the lookup vertices leaves
+$\beta=4mk=\Theta(b)$ single-terminal hosts after subdivision. Add a
+dedicated equality output at every address bit if necessary.
+
+A call at precision $P_0$ cannot be priced at the smaller budget $S$.
+Instead let $h=\lfloor b/(4m)\rfloor$ and split each canonical lookup
+\emph{coefficient} into $J=\lceil P_0/h\rceil=O(m^2)$ unsigned
+base-$2^h$ digits. The same digit index selects a whole polynomial
+tensor entry coefficientwise. Expand multilinearly over at most
+$J^{4m}$ digit-index tuples, retaining $\ell$. In one resulting
+network all lookup coefficients are nonnegative and below $2^h$.
+There are at most $2^\beta$ possible address assignments. The
+Boolean arithmetic core has at most one completion for each. Hence
+\emph{each output coefficient} of this network before reduction
+is below $2^{P_*}$, where
+\[
+ P_* = 2+\beta+4m\bigl(h+\lceil\log_2\ell\rceil\bigr)=O(b).
+\]
+Only nonnegative-degree terms occur, so truncation at $z^\ell$ cannot
+affect any retained coefficient. Computing modulo $2^{P_*}$ recovers
+the exact unsigned digit-network output. Reweight by $2^{h\sum d_i}$
+and accumulate modulo $2^{P_0}$ to obtain the original jet. Apply the
+source Newton coefficients and its nonnegative exact witness check.
+All integer bit lengths here are polynomial in $b$. The extra time
+exponent is $O(m\log m)$; digit tuples can be streamed. This is
+separate from the subsequent digit expansion on the residual graph.
+It uses no homomorphism from $\mathbb Z/2^{P_0}$ to an unrelated
+odd-characteristic coefficient ring.
+
+\section{Repricing the variable-group step}\label{step}
+Pad the core of a digit network to exactly $S$ internal edges with
+components of contraction one, retaining $\beta$ terminals.
+Take $r$ the least power of two at least $64m^2$ and
+\[
+ \lambda=\lceil\log_2S\rceil,\quad
+ u=\lfloor\lambda/(1024\log_2r)\rfloor,\quad a=2u,\quad
+ H=2^a,\quad \kappa=4\lambda .
+\]
+Here $u=\Theta(L^{3/4})$. With $D_{\rm arr}=r^{2a}$,
+$D_{\rm arr}^2\le (2S)^{1/128}$. Long's three packing tests hold
+at cap $S^{9/10}$: $(a+2)D_{\rm arr}^2 S^{9/10}=o(S)$,
+$H D_{\rm arr}=o(S)$ and $2H=o(S^{9/10})$. Interpolation has
+$S(2H-1)+1\le2^\kappa$ points. Construct the degree-$\kappa$
+binary irreducible extension in $2^{O(\kappa)}\operatorname{poly}(b)$
+time. Labeling and building groups have polynomial setup because
+$r^a$ is bounded by a fixed power of $S$.
+
+In the variable-group lemma the initial precision is now $P_*$.
+At each retained node $D_t\ge2^u\gg u(a+1)$ and
+$\varpi_t=P_*+8\lceil3S/u\rceil D_t+8S(a+1)
+=O(S D_t/u)$. The mode count is at most
+$\exp O(\sqrt{S\varpi_t/D_t})$ with no factor of $r$ in that
+exponent (each packet uses two symbols). Including node and
+interpolation choices the expansion exponent is
+\[
+ O(S/\sqrt u+\log S)=O(b/L^{1/8}).
+\]
+A child with all its terminals pinned has at most $6S/r$ internal
+edges. Enumerating their assignments and evaluating packet entries
+has log cost $O(S/r+H\log S+\log(S+\mathcal L))$, where
+$\mathcal L=2^{O(b/m)}\operatorname{poly}(b)$ bounds the lookup
+description length. Indeed all precisions and $\ell$ are polynomial
+in $S$, and $H=2^{O(L^{3/4})}=b^{o(1)}$. Old core entries are
+polynomial-time in $b$. Both new exponential charges are below
+$O(b/L^{1/8})$. The terminal count per child is at most
+$\beta/r+\sqrt{(a+2)\beta}=O(b/m)$, using $m^2a=o(b)$.
+After reattaching the lookup tensors the residual graph has $\beta$
+edges, $n=O(r+4m)=O(m^2)$ vertices, and maximum degree $O(b/m)$.
+The degree parameter of LZR Lemma 5.2 is at least a constant times
+$\log m$ since $m=b^{o(1)}$.
+
+For the residual coefficient conversion follow Long's unreduced
+canonical $U,z$ coordinates. Maximum child precision and the common
+denominator guard are $O(S^2(\lambda+1))$. The digit width
+$h'=\lfloor\beta/(n+1)\rfloor$ grows. The logarithm of the number of
+residual digit tuples is $O(n\log S)=O(m^2L)$.
+Encode $U^iz^j$ at index $i+K_0j$ with
+$K_0=n(\kappa-1)+1$. The required scalar length
+$K_0\ell=O(m^3L)=o(b)$ fits the residual budget. The exact-coefficient
+precision $\beta+nh'+n\lceil\log_2(\kappa\ell)\rceil+2=O(b)$ fits
+as well. The scalar lemma therefore costs
+$2^{O(b/\sqrt{\log m})}=2^{O(b/L^{1/8})}$ multiplied by
+the original-entry evaluation cost and a polynomial in the description
+length, as in Long. All coordinate reductions, denominator clearing
+and streaming add polynomial factors or the explicitly counted
+digit tuples. The handoff from LZR's coefficient ring to Long's
+one-step is on each digit network; the original larger precision
+is restored only outside that computation.
+
+\paragraph{Tapered coefficients at arbitrary grid parameter.}
+Here is the valuation calculation in OpenAI, Lemma D.5, with its
+quantifiers visible. Use $H=2^a$, $\alpha=2^{a+1}$,
+$\mathcal S=\{-H,\ldots,H-1\}$, $h=\lceil3S/u\rceil$ and let a
+nonzero node of level $i=v_2(t)$ have multiplicity
+$q(i)=h\max(0,u-i)$ and $D=H/2^i$. There are $H$ odd nodes, so
+the total multiplicity is at least $Hhu\ge3SH>S(2H-1)$, the
+deformed degree. For $q(i)>0$ set
+\[
+ E_t(T)=\prod_{s\in\mathcal S\setminus\{0,t\}}
+               ((T-s)/(t-s))^{q(v_2(s))}.
+\]
+Chinese-remainder interpolation reconstructs the value at zero by
+summing, over retained $t$, the numbers
+$E_t(0) ([F(t+\alpha z)/E_t(t+\alpha z)]_{<q(i)})(-t/\alpha)$.
+Indeed the interpolant has the correct jet at each retained node
+and degree less than the total multiplicity. Every factor of
+$E_t(t+\alpha z)$ before exponentiation is $1+\alpha z/(t-s)$;
+its linear coefficient is integral at two because
+$v_2(t-s)\le a$. Its truncated reciprocal is integral too.
+
+The signed grid is a complete residue system modulo $2^{a+1}$.
+For each $j=1,\ldots,a-i$, it contains $D/2^j$ values at level
+$i+j$ and the same number of nodes for which $t-s$ has that level.
+In the former case $v_2(t-s)=i$; in the latter $v_2(s)=i$.
+Nodes below $i$ contribute zero to the difference. Hence
+\[
+ v_2(E_t(0))=
+ D\sum_{j=1}^{a-i}\frac{j}{2^j}\{q(i+j)-q(i)\}
+ \ge -Dh\sum_{j\ge1}j^2/2^j=-6Dh .
+\]
+Evaluation at $-t/\alpha$ of the truncated jet costs at most
+$(q(i)-1)(a+1-i)\le4S(a+1)$ further powers of two.
+The subsequent Lagrange interpolation uses distinct residue-field
+points; their pairwise differences are units. Inverting its
+denominators, and extracting local jet coefficients in this
+interpolation, incurs no further two-adic loss. Sums of integral
+multiples of the resulting coefficients have valuation bounded below
+by their minimum. Every combined boundary-independent Hermite/Lagrange
+weight therefore has valuation at least $-6hD-4S(a+1)$.
+This argument uses $1\le u\le a$, $S\ge u$ and the complete grid.
+It has no fixed-$a$ hypothesis and contains no grouping alphabet
+parameter. The binary irreducible extension, local integrality of
+the deformation and the mode factorization remain inputs of the
+explicit construction. The finite test enumerates 12336
+node/multiplicity cases; the displayed proof gives the bound at
+unbounded $a$.
+
+\section{Full cost and limitations}
+The time exponents for a complete separator operation add
+\[
+ O\!\left(m\log m+ S/\sqrt u + S/r+H\log S
+              +m^2L+b/\sqrt{\log m}+b/m\right)
+       =O(b/L^{1/8}).
+\]
+The outer procedure keeps a separate affine label coordinate per indexed
+block entry and for the generator and target. Its at most $O(Nb)$
+strict cuts, polynomial HNF work in $N,b$, all prefix calls, the
+initial decomposition per entry, and the two generator-based full-group
+logarithms add only $O(b/m+\log b)$ to the time exponent or use
+the smaller Stage I price. The source's order calculation and canonical
+membership/output checks give the claimed arbitrary-base output.
+All exponential enumerations are sequential, so the HNF, explicit
+block and label data, polynomial-space scalar computations and their
+suspended entry evaluations use
+$2^{O(b/m)}\operatorname{poly}(b)$ space. Fixed initial lengths can
+be handled by direct finite computation. This gives the bound
+in Theorem~\ref{main}.
+
+More generally the displayed proof with $\log m\asymp L^\theta$,
+$0<\theta<1$, prices the one-step modes at
+$O(b L^{(3\theta-1)/2})$ and the residual at
+$O(b L^{-\theta/2})$. Balancing gives $\theta=1/4$.
+It does not prove a lower bound for other designs. The full
+$b/\sqrt L$ target remains open. The proof depends on the
+variable-alphabet interface beyond the typed 64-group field, the
+use of Dirichlet GRH for the common short base, the digit-network
+precision bound and the uniformity of the one-step and scalar
+estimates for $m=2^{\Theta(L^{1/4})}$. These are not certified
+by the finite parameter tests alone. This result is for the prime-field
+branch and should be distinguished from a speedup under the original
+opaque premise alone.
+
+\paragraph{Fixed-strip alternative for coverage.}
+Let $\theta<1$ be fixed and assume no primitive nonprincipal Dirichlet
+$L$-function has a zero with real part greater than $\theta$.
+Use $\sigma=(1+\theta)/2$ for $\theta\ge1/2$.
+The local logarithmic-derivative expansion at $s$ is a sum over
+zeros within unit height plus $O(\log(p(2+|\Im s|)))$ on the
+fixed strip $\sigma\le\Re s\le2$. The unit-height zero count
+satisfies the same bound; every denominator is separated from zero
+by at least $\sigma-\theta$. Thus on that strip
+$|L'/L|\ll_\theta\log(p(2+|\Im s|))$. Shifting the smoothed
+Perron integral of $-(L'/L)(s)Y^s/(s(s+1))$ to $\sigma$ gives
+$O_\theta(Y^\sigma\log(2p))$. Removing prime powers costs
+$O(\sqrt Y\log^2 Y)$. The nonnegative prime weights
+$(1-q/Y)\log q$ have principal sum asymptotic to $Y/2$. Choosing
+$k_0=\lceil Cb/m\rceil$ with $C(1-\sigma)>1$ makes the
+nonprincipal product error $2^{(1-C(1-\sigma))b+o(b)}$.
+Hence the same short integer base covers the group with this constant
+change. All network and precision estimates have the same orders.
+For the $31/32$ strip of Cureton--Thorner one can take $\sigma=63/64$
+and $C=128$. Their Dedekind statement supplies the Dirichlet strip
+by cyclotomic factorization, or directly by the Hecke corollary over
+$\mathbb Q$. The primitive character's analytic conductor here is
+$p(2+|t|)$ up to absolute factors. This alternative has a separate
+analytic dependency and still requires the tensor construction.
+
+\paragraph{Checked alternative with no zero hypothesis.}
+There is also a directly replayed finite inequality at the
+public seven-eighths Dirichlet pin. Put
+\[
+ y=100(b+1)2^{\lfloor b/m\rfloor+1},\qquad Y=y^8 .
+\]
+For any prime $p\le2^b$, if $m>0$ and $Y<p$, every nonzero
+residue is an exact $m$-fold product of positive integers strictly
+less than $Y$. The Lean 4.34.1 theorem \texttt{ShortBase.scheduled\_short\_cover}, prepared for separate release, has precisely these finite side conditions. It takes no GRH, strip or character-sum premise.
+Its proof imports the checked seven-eighths nonvanishing result and
+the weighted explicit-formula estimates at the same pin, then uses
+finite character orthogonality. In detail, the total triangular
+von Mangoldt weight is at least
+$Y/2-(2/5)Y^{7/8}-5.3\ge Y/20$ for $y\ge12$.
+Each nonprincipal triangular character sum is bounded in norm by
+$(9/20)y^7(\log p+1/8)+2(\log Y+1.6)\le5(b+1)y^7$.
+The explicit sufficient test $p(100(b+1))^m<y^m$ follows from
+$p\le2^b$ and $m(\lfloor b/m\rfloor+1)>b$. The character
+sum uses all positive-weight prime powers within the interval;
+there is no need to discard prime powers for this conclusion.
+The separate audit rebuilt five modules and checked each with
+\texttt{leanchecker}. The endpoint reports \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. It imports
+the GPL Sharp Miller estimates. These modules are to be published in
+\href{https://github.com/sulmone/ai-research-gpl}{ai-research-gpl}.
+These are proofs about the analytic input and finite product coverage,
+not a Lean proof of the DLP time bound.
+
+For the asymptotic choice in Section 1, $\log_2Y=8b/m+O(\log b)$,
+so eventually $Y<p$ and $m\log Y=\Theta(b)$.
+Consequently $Y<2^{\lceil128b/m\rceil}<p$ eventually. The
+$C=128$ interval contains every formal witness; the smaller $C=3$
+interval needs the original GRH argument. Alternatively use the exact
+cutoff $Y$ and $k=\lceil\log_2(Y+1)\rceil$ in the core, leaving the
+rest of the proof unchanged. Thus, accepting the checked analytic
+dependency, the prime-field intermediate time bound requires no
+additional zero hypothesis. It is still conditional on the explicit
+terminal-preserving tensor construction. The fixed-strip contour
+argument above is an independent route. The formal analytic and
+tensor projects use different toolchain pins and have not been
+linked end to end.
+
+\paragraph{Credit and review.} Diana Sulmone directed two separately
+configured AI agent systems. The reviewer system (GPT-6.2 Astra) wrote
+the manuscript. In the committee design round on 28 November, Gemini 4
+Carbon proposed the short-integer interval and exact integer product tree
+with a single final reduction. The manuscript supplies the coverage proof,
+larger block schedule, outer precision split and residual reconstruction.
+The audit system (GPT-6.2 Astra through Codex) rederived the end-to-end
+cost and checked the growing-group construction. The committee comprised
+GPT-6.2 Astra, Gemini 4 Carbon and Claude Fable 5.2. All three accepted
+the GRH route under the explicit construction after the tapered-coefficient
+derivation. On the separate $31/32$ route, Astra and Carbon accepted the
+strip input. Fable accepted the conditional calculation and requested
+source-level verification of the strip. The $7/8$ Lean coverage result
+uses a different analytic input.
+System coordination: Jarvis (Diana Sulmone's self-hosted home AI system).
+AI coordination: Claude Opus 5.5.
+
+\paragraph{Sources.} Liu, Zhang and Ren, ePrint 2026/3020, Sections
+2--5, \url{https://eprint.iacr.org/2026/3020}.
+Long, November 27 working note, variable-group lemma and proof of
+the one-step theorem,
+\url{https://github.com/long-mathematics/deterministic-discrete-logarithms/tree/b11be05092e0f95862d9c7a8aef57e27e9a231c2}.
+Cureton and Thorner, Theorem 1.1 and its finite-Hecke corollary,
+\url{https://hexagonmath.org/pdf/2610.00200v2}.
+OpenAI, \emph{The Exponential Time Hypothesis is False}, Appendix D,
+\href{https://github.com/openai/math/tree/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}{pinned manuscript}.
+The separate $7/8$ theorem uses
+\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{OpenAI's pinned nonvanishing theorem}.
+The prime estimate is the standard Dirichlet-GRH explicit-formula
+bound (see also \href{https://arxiv.org/abs/1812.10214}{Yau, Lemma 4.3}); the additive
+compression of precisions is an application of multilinearity.
+No priority claim is made beyond the selective comparison.
+\end{document}

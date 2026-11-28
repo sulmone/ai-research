@@ -1,0 +1,25 @@
+Three model-relative barriers to a better subexponential ECDLP exponent
+from Boolean tensor contraction
+Copyright 2026 Diana Sulmone
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This package contains no third-party code. It quotes short passages, for
+citation and comparison only, from:
+- OpenAI, "The Exponential Time Hypothesis is False" (github.com/openai/math);
+- the repository github.com/1337isnot1337/integer-factoring (Apache License 2.0), read at
+  head 1b331929bb774ae8dcb8f50cdd10a3243b7c649f: the research notes cited as [INT-*] in the
+  paper (paper/refs.bib), namely arithmetic-cauchy-factorial-law.md,
+  arithmetic-cauchy-powers.md, canonical-affine-code-visibility.md,
+  canonical-alternating-packet.md, canonical-packet-decoder-frontier.md,
+  canonical-packet-upper-frontier.md, cauchy-packet-realization.md,
+  cauchy-two-adic-smith.md, eight-wire-cauchy-lattice.md,
+  exterior-majority-precision-witness.md, multichannel-rectangular-cofactors.md,
+  multilevel-thue-morse-packet.md and tapered-hermite-precision-witness.md. The quoted
+  passages are marked as quotations and attributed where they appear (NOVELTY.md,
+  README.md, paper/paper.tex);
+- the other works listed in the References of the paper (paper/paper.tex, paper/refs.bib).
+Each quoted statement remains the work of its authors.
+
+paper/keylabel.bst is an original BibTeX style written for this paper; it is not derived
+from a third-party style.

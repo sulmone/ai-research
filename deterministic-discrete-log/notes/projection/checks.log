@@ -1,0 +1,13 @@
+M=4 r=2: matrices=256 invisible_with_nonzero_full_image=12 lift_identities=2304
+M=6 r=2: matrices=1296 invisible_with_nonzero_full_image=225 lift_identities=26244
+M=6 r=3: matrices=1296 invisible_with_nonzero_full_image=392 lift_identities=32256
+M=8 r=2: matrices=4096 invisible_with_nonzero_full_image=240 lift_identities=147456
+M=9 r=3: matrices=6561 invisible_with_nonzero_full_image=144 lift_identities=367416
+p, P, r, e=(17, 3, 2, 4): both digit routes agree for 16 exponents
+p, P, r, e=(19, 2, 3, 2): both digit routes agree for 18 exponents
+p, P, r, e=(109, 6, 3, 3): both digit routes agree for 108 exponents
+p, P, r, e=(101, 2, 5, 2): both digit routes agree for 100 exponents
+CRT and membership for p=19: 324 ordered inputs
+CRT and membership for p=109: 11664 ordered inputs
+admissible shift: full affine size, torsion image size, root, target log: (6144, 1, 2, 4173)
+lookup terms, words, shifted pairs, positive pairs, weighted total: (81, 256, 27, 18, 1459200)

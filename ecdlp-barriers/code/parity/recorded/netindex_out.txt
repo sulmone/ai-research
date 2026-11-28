@@ -1,0 +1,9 @@
+a=2 u=2: 1 packet(s) x 3 edges (M=3): rank 19/22, v2 index [Lam:Lam_net] = None; v*(p=1)=0; uniform p* net=12 full=13
+a=2 u=2: 1 packet(s) x 4 edges (M=4): rank 29/29, v2 index [Lam:Lam_net] = 74; v*(p=1)=0; uniform p* net=17 full=17
+a=2 u=2: 2 packet(s) x 4 edges (M=8): rank 57/57, v2 index [Lam:Lam_net] = 285; v*(p=1)=0; uniform p* net=35 full=35
+a=2 u=2: 2 packet(s) x 3 edges (M=6): rank 41/43, v2 index [Lam:Lam_net] = None; v*(p=1)=0; uniform p* net=24 full=26
+a=3 u=3: 1 packet(s) x 5 edges (M=5): rank 70/76, v2 index [Lam:Lam_net] = None; v*(p=1)=0; uniform p* net=29 full=33
+a=3 u=3: 1 packet(s) x 6 edges (M=6): rank 87/91, v2 index [Lam:Lam_net] = None; v*(p=1)=0; uniform p* net=36 full=39
+a=3 u=3: 1 packet(s) x 8 edges (M=8): rank 121/121, v2 index [Lam:Lam_net] = 759; v*(p=1)=0; uniform p* net=51 full=51
+
+[exited with code 0]

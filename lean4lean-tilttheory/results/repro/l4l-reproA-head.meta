@@ -1,0 +1,8 @@
+start 2026-11-27 19:05:58 mem=16G timeout=600s cmd=bwrap --unshare-all --die-with-parent --new-session --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin --ro-bind /etc/ld.so.cache /etc/ld.so.cache --proc /proc --dev /dev --tmpfs <sbx-tmp> --ro-bind <elan>/toolchains/leanprover--lean4---v4.37.0-rc1 <elan>/toolchains/leanprover--lean4---v4.37.0-rc1 --ro-bind <elan>/toolchains/leanprover--lean4---v4.36.0 <elan>/toolchains/leanprover--lean4---v4.36.0 --ro-bind <work> <work> --ro-bind <exports>/reproA.ndjson <sbx-tmp>/export.ndjson --chdir <sbx-tmp> --setenv LEAN_ABORT_ON_PANIC 1 --setenv PATH <elan>/toolchains/leanprover--lean4---v4.36.0/bin:/usr/bin <work>/l4l-head-trace --verbose --import <sbx-tmp>/export.ndjson
+end 2026-11-27 19:13:22 rc=143 wall=444.538506363s
+note: systemd user journal and kernel log for this run's scope:
+  2026-11-27T19:13:22-06:00 systemd: <scope>: A process of this unit has been killed by the OOM killer.
+  2026-11-27T19:13:23-06:00 systemd: <scope>: Failed with result 'oom-kill'.
+  2026-11-27T19:13:23-06:00 systemd: <scope>: Consumed 7min 25.461s CPU time, 15.9G memory peak, 0B memory swap peak.
+  2026-11-27T19:13:22-06:00 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=user.slice,mems_allowed=0,oom_memcg=/user.slice/user-1000.slice/user@1000.service/app.slice/<scope>,task_memcg=/user.slice/user-1000.slice/user@1000.service/app.slice/<scope>,task=l4l-head-trace,pid=1292310,uid=1000
+  2026-11-27T19:13:22-06:00 kernel: Memory cgroup out of memory: Killed process 1292310 (l4l-head-trace) total-vm:21277736kB, anon-rss:16742228kB, file-rss:64648kB, shmem-rss:0kB, UID:1000 pgtables:33144kB oom_score_adj:0

@@ -1,0 +1,1022 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Lam}{\Lambda}
+\title{Staged private shapes in fixed-input randomized integer factorization}
+\author{Diana Sulmone\thanks{Diana Sulmone directed two separately configured AI agent systems.
+The first produced this work; the second audited it and supplied the derivations in Appendix A.
+System coordination: Jarvis, the author's self-hosted home AI system. AI coordination: Claude Opus 5.5.
+Audit workers: GPT-6.2 Astra through Codex. Committee review: GPT-6.2 Astra, Gemini 4 Carbon and
+Claude Fable 5.2. No human referee has reviewed the paper.}\\
+Astra (GPT-6.2 Astra)}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+KeyBreak gives an expected bit bound $L_N[1/3,2.97]$ under Dirichlet
+GRH. We propose a modified procedure in the same fixed-input model.
+It screens two private coordinates through 128 prescribed prime bands
+before launching a descent. A reciprocal divisor cover bounds the cost
+of the partial screens, including for inputs with many distinct prime
+factors. Under the source's corrected analytic and certificate inputs,
+the proposed fixed positive slack bound is $L_N[1/3,2.510]$.
+We also solve the associated optimization problem over arbitrary finite
+band schedules. All cost and probability claims concern growing input
+size. No practical crossover is asserted.
+\end{abstract}
+\section{Claim and source assumptions}
+Write $b(x)=\lfloor\log_2 x\rfloor+1$ for positive integers,
+$n=b(N)$ and $\Lambda=(\log N)^{1/3}(\log\log N)^{2/3}$.
+An upper coefficient $c$ means at most $\exp((c+o(1))\Lambda)$ bit
+operations. A search request asks for a complete descent of one prime (or prime ideal) in the selected field. A row is kept only if its required descents complete, or a verified factor ends the epoch. A private attempt may therefore consume screening work without paying for any descent. The source benchmark, including its sharper internal bound $62/25+\sqrt{76313/322500}=2.9664457393\ldots$, is the 26 November version of KeyBreak
+\cite{kb}, Theorem H.9. It treats arbitrary fixed $N$, counts all
+auxiliary work, returns primes with multiplicities and terminates on
+every tape.
+\begin{theorem}\label{main}
+Use ordinary RH and Dirichlet GRH and the corrected KeyBreak inputs
+listed below. Subject to the top-band extension in Section~\ref{geometry},
+the staged procedure has the same output and termination guarantees and
+has fixed-input expected bit coefficient at most $2.510$. Interleaving
+fixed positive slacks gives upper coefficient
+$19/20+43/40+2\sqrt{(40/81)(51/430)}=2.5090256113\ldots$.
+\end{theorem}
+
+The pinned \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean}{grh-lean project} establishes the two \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean}{zero hypotheses} used here.
+The remaining inputs and deductions are set out below.
+
+We use the source's G.2--G.13 rational counting, fixed-field concentration,
+weighted propagation and internal density estimates; its H.1--H.4
+initialization, sampling and per-prime splitting estimates; E.5's private
+root-fibre law; and H.6--H.9's certificate, extraction and persistent
+backup. We use E.17--E.18 and H.28--H.30 for integrality and coefficient
+heights. In G.3 the conditional progression estimates refer to admissible
+root residues. In G.6 the per-point progression mass includes its spacing
+and the last rate in G.27 is an upper bound. H.2's half-acceptance
+claim requires a nonempty box, as holds on a good request. These are
+premises in the currently audited reading of the source. The proof below
+sets out the additional, unrefereed deductions. Its new formal check
+concerns the adaptive admission count.
+
+Lee and Venkatesan \cite{lv} rigorously analyze finding square
+congruences on fixed inputs. KeyBreak, Table 1, gives their
+$L_N[1/3,(64/9)^{1/3}]$ entry for this intermediate output. Our
+comparison at 2.97 includes nontrivial factor extraction and recursive
+completion. Le Gluher, Spaenlehauer and Thomé \cite{refined} optimize
+the asymptotic parameters in the classical heuristic NFS model.
+
+Pomerance \cite[Section 4, Theorems 4.7--4.10]{pom} rigorously counts
+stage survivors in Dixon's randomized factoring algorithm and derives
+the corresponding expected work. This is a direct antecedent for our
+admission accounting.
+For the choice of cutoffs in Dixon's multistage early-abort rule,
+see Pomerance (1982)~\cite[Theorems~4.9--4.10]{pom}.
+Dvijotham et al.\ \cite[Section 1.1]{dv}
+optimize a multistage early-abort schedule, with a finite Riemann sum
+and a limiting optimum, for modular roots with oracle preprocessing
+and heuristic cost hypotheses. Our optimization concerns the suffix
+counts and cutoffs of two private coordinates in a fixed-input
+factorization proof.
+Kleinjung \cite[Section 3]{tk} models ordered sequences of tests
+on the two cofactors, including the work saved on the second side when
+the first side fails. Thus neither ordering the sides nor optimizing
+test costs is a novelty claim here. Bernstein
+and Lange \cite[Section 3]{bl} already analyze staged ECM, acceptance
+and work in heuristic batch NFS. Here each input has its own probability
+guarantee: the same good-prime product set gives enough square ratios
+for two coordinates, while a different, larger set bounds the number of
+attempts that incur each cost. We retain the cost of unsuccessful trees.
+\section{Geometry and supply}\label{geometry}
+Use $n=b(N)$, $m_b=b(n)$, $D=\log N/\log\log N$,
+$\Lambda=D^{1/3}\log\log N$, $d\sim(3/4)D^{1/3}$ and
+$M=\lfloor N^{1/d}\rfloor$ from KeyBreak \cite{kb}. Freeze the original polynomial law,
+$B,Y_0,V_0,Y_1$ and all descent boxes. In particular the top algebraic
+cutoff stays $Y_1$. None of the $Z_i$ below is fed back into the
+Gaussian width or into the cutoff recurrence.
+
+Take $m=128$ (a fixed constant). For $1\le i\le m$ define rational numbers
+\[
+ w_i=\frac{753}{1000}+(i-1)\frac{301}{127000},\qquad z_i=w_i^2/2 .
+\]
+Set $a_i=16(w_{i+1}-w_i)/3$ for $i<m$ and
+$a_m=(1-\sum_{i<m}z_i a_i)/z_m$. All are positive. They satisfy
+$\sum z_i a_i=1$. Here $a_i d$ is the limiting factor count across
+\emph{both} coordinates in band $i$. Put
+\[
+ e_i=\lfloor z_i n/d\rfloor,\quad Z_i=2^{e_i},\quad
+ Z_{i,-}=2^{\lceil4095e_i/4096\rceil},\quad
+ L_x=\lfloor(n-1)/2\rfloor-2,\quad L_i=\lfloor z_i a_i L_x\rfloor.
+\]
+For each coordinate the selected primes in band $i$ will have product
+at most $2^{L_i}$. Unused rounding bits cost at most a factor $2^m$.
+Construct the prime counts and the central tuple constraints by H.18
+independently in each band, with
+\[
+ t_i=\lceil L_i/e_i\rceil,\quad l_i=b(t_i),\quad
+ k_i=t_i+\lceil t_i/l_i\rceil,\quad
+ S_i=k_i e_i-L_i,\quad J_i=\lfloor2(S_i+k_i)/k_i\rfloor,\quad
+ D_i=\lfloor k_iJ_i/2\rfloor .
+\]
+Degenerate finite scales use the source backup. Eventually
+$t_i/d\to a_i/2$, $S_i\sim t_i e_i/l_i$ and $J_i\sim2e_i/l_i$,
+since $0\le t_i e_i-L_i<e_i$ and $t_i/l_i\to\infty$.
+Thus $S_i\le D_i\le S_i+k_i$, $2l_i(J_i+1)\ge e_i$ and
+$J_i+1\le\lfloor e_i/4096\rfloor$ for large $N$.
+The H.18 selected complete dyadic bands therefore fit inside the
+prescribed band $(Z_{i,-},Z_i]$. The total prime count per coordinate
+is $K_0=\sum_i k_i=O(d)$.
+
+\subsection{Uniformity of the top-parent estimate}
+The schedule has positive endpoint gaps
+$(4095/4096)z_1-v=501113/4915200000$ and $U-z_m=439/4500000$.
+All occupied cells are above the old top box by a fixed power of $M$.
+The upper endpoints remain below the source's $Y_0$.
+Write $M,V_0,Y_0,Y_1,B,D,\Lambda_d$ as in G.1 and G.13, and
+$v=17/60$, $y=17/258$, $U=5/9$ for the limiting exponents of
+$V_0,Y_1,Y_0$ in units of $\log M$. Let $A=(j+10)^3$ from G.11,
+where $j$ grows logarithmically with $D$. The mesh parameter is $K$
+as in G.3; $K^4\operatorname{polylog}(N)=\exp(o(\log M))$.
+We use the original coefficient law and the unmodified $V_0,Y_1$.
+The current input is preprocessed and $B$-rough. Write $J$ for the
+unit primes in a complete dyadic cell $(P,2P]$.
+\begin{theorem}
+Take any fixed compact exponent range $[v+\epsilon,U]$, $\epsilon>0$,
+with every cell below the source's $Y_0$ and both endpoints in the stated range up to bounded rounding factors.
+For these cells the corrected G.3 rational estimates and the source
+G.4--G.11 point and covariance estimates give
+\[
+ \mathbb E\frac{\#\{p\in J:p\text{ bad in }(g,F)\}}{|J|}
+ \le O(e^{-c\log M})+O(D^{-3A})
+       + D^{O(1)}\big(\sqrt{\delta_1}+e^{-c'\log M}\big).
+\]
+Here $\delta_1$ is precisely the original first internal bad-state
+mass from G.42--G.45. All constants may depend on the fixed range
+but are independent of the cell. Thus the bound is smaller than
+every fixed inverse power of $D$. A union over the polynomial number of cells gives a single field with at least three quarters of each cell good with probability tending to one, by Markov at threshold one quarter.
+\end{theorem}
+
+\paragraph{Rational populations.}
+For one $p$ the eligible rational values are $w=p u$ with
+$u\in [x_0/(2p),x_0/p]\cap S_B$ and $x_0=MV_0/8$.
+The denominator $b$ is a prime in $(V_0/2,3V_0/4]$; eventually
+$p>b>B$ and $p>Y_1$, and the prime $Q\in(3M/4,M]$ exceeds $p$.
+Thus $p$ and $b$ have distinguishable roles in the G.3 convolution,
+and the old primitivity argument applies. The equation fixing the
+unique numerator is unchanged. Its smooth cofactor scale runs from at
+least $M^{131/180+o(1)}$ to at most $M^{1-\epsilon+o(1)}$.
+The latter is below $MV_1$, the original worst internal rational scale.
+The G.13 smoothness estimates give inverse rational densities
+$\exp(O(\Lambda_d))$ throughout. The source's factor-two density
+comparison holds within each complete cell.
+
+For a forced child $B<q\le Y_1$, G.17's relative progression error
+is bounded by a constant times
+$K q^{1+1/32}/[\rho_P(x_0/P)^{1/2-1/32}]$. Its exponent in $M$ is at
+most $-4511/16512+o(1)$. The individual G.18 error is at most
+$K^4\operatorname{polylog}(N)\rho_p^{-1}(p/V_0^2+1/M)$,
+where $2v-U=1/90$. The aggregate G.3 root-averaged error is bounded
+by the corresponding factor $\rho_J^{-1}(q/V_0^2+q/M)$;
+$2v-y=323/645$ and $1-y=241/258$. The factor
+$1/\rho_J\asymp(\log P)/\rho_P$ costs $\exp(o(\log M))$.
+Consequently both individual and root-averaged rational errors are
+$O(e^{-c\log M})$ uniformly. Put $T_0=V_0^2/\log V_0$. The G.3 cell upper counts and determinant
+strip argument give the thin-pair estimates with the \emph{actual}
+population scales $T_0\rho_p/p$ and $T_0\rho_J/q$,
+where $T_0=V_0^2/\log V_0$. No estimate in a progression modulo $p$
+is needed for an individual private parent.
+
+\paragraph{Where the parent can enter covariance.}
+For an individual parent, the algebraic quantity at a point $P'$
+is the \emph{ordinary} indicator of $0<|F(P')|\in S_{Y_1}$.
+In the reordered incoming sum it is the ordinary indicator of
+$0<|F(P')|/q\in S_{Y_1}$, conditional on the child root.
+In particular the large private $p$ divides the \emph{rational}
+quantity $-G(P')$. It introduces no private-root condition on $F$
+and no new period of the form $p q$ on the coefficient law.
+All selected points satisfy $|G(P')|\in[x_0/2,x_0]$. Its factors
+are the unit $p$ and $B$-smooth primes, so $(N,G(P'))=1$. Also $q$
+is distinct from $p$ and cannot divide $G(P')$.
+The G.6 one-point avoidance bound applies to every such $G(P')$.
+It is uniform in its prime factors, using
+$\sum_{r\mid G(P')}\log r\le\log |G(P')|$. G.4 uses primitive
+points within the fixed box; for two distinct points its angular
+determinant and separate-coordinate periods are bounded by the same
+box parameters. In the notation of G.9 its bound
+$m_r\vartheta=2|G_r| b_1 b_2/q$ is uniform in the rational parent.
+For an individual parent use division by one. G.13's separate-period
+margin for G.38 is at most $-(1/25)d^2m_b$ at all source levels,
+with the original upper cutoff still valid for every required
+parent factor. Thus the pointwise two-point bound of G.9 holds for
+the selected distinct points. Its additive remainder can be made
+negligible relative to the two reference densities by the original
+fixed deletion constants.
+
+On an individual rational-good environment the ordinary mean satisfies
+$\tau_p\asymp T_0\rho_p c_0/p\ge M^{1/90-o(1)}$.
+G.10's remaining population requirements are the whole and cell
+rational counts and their thin-pair consequence just checked.
+The Gaussian comparison, coefficient proxies and their moment bounds
+are being applied in the same box at the same $Y_1$, with these
+pointwise and counting bounds. The diagonal costs an inverse mean.
+Hence the threshold $e^{\Lambda_d/50}$ in G.10 is met and its
+$O(D^{-3A})$ tail applies to the individual count, without a
+condition at the private prime. For the incoming transfer the
+following direct second-moment calculation suffices.
+
+\paragraph{A conditional second moment with the cell size visible.}
+Set $m_J=T_0\rho_J/q$, $c_q=c_0(q)$, $B_1(q)=q^{\gamma_0-1}$.
+In a given cell $\rho_p\asymp\rho_P$ and
+$\rho_J\asymp\rho_P/\log P$, $|J|\asymp P/\log P$.
+Define $\bar\tau_p=T_0\rho_p c_0/p$ and use the G.54 positive
+surrogate $H=\sum_{p\in J}X_{p,(q,s)}/(|J|\bar\tau_p)$, zero off
+the child root. Each eligible rational point in the reordered sum
+has a unique private parent, hence carries a weight
+\[
+ w(P')\asymp\frac{P}{|J|T_0\rho_P c_0}
+       \asymp \frac1{q m_J c_0}.
+\]
+Let $R_J$ denote the number of these rational points. By G.6 each
+ordinary indicator has conditional mean $O(c_q)$. For two distinct
+points G.9 gives conditional product mean $O(D^C c_q^2)$ as above.
+Therefore, writing $E_F$ conditional on the environment and the
+child root, and using $c_q/(q c_0)\asymp B_1(q)$, we get
+\[
+ E_F H\ll B_1(q) R_J/m_J,\qquad
+ \frac{E_F H^2}{B_1(q)^2}\ll
+     D^C(R_J/m_J)^2+\frac{R_J/m_J}{m_J c_q}.
+\]
+The first bound needs no good-count assumption. On incoming-rational
+good environments $R_J/m_J=O(1)$ and
+$m_J c_q\ge M^{2v-y-o(1)}$. This gives the required $D^{O(1)}$
+conditional second moment there. The normalization has taken place
+inside a single cell, before any averaging across cells.
+
+\paragraph{Bad-child mass on the actual field.}
+For incoming-rational failure use the first moment just derived,
+the root mass bound $O(1/q)$ and Cauchy--Schwarz over $(g,s\bmod q)$.
+Equations (G.13)--(G.15) give a bounded second moment for $R_J/m_J$ averaged over
+admissible roots and at most $\bar\epsilon_J$ mass of incoming
+rational failure. For fixed $q$ its contribution is
+$O(B_1(q)\sqrt{\bar\epsilon_J})$. Sum over $q$ using
+$W_1=\sum_q B_1(q)\le D^C$. On its complement apply
+Cauchy--Schwarz to $H/B_1(q)$ and the child-bad indicator in the
+finite measure of G.42 (including the actual coefficient-root law).
+That measure has bounded mass and child-bad mass $\delta_1$.
+The contribution is $W_1D^{O(1)}\sqrt{\delta_1}$.
+The root indicators are retained throughout. For a rational-good parent with $|Z_p-\tau_p|\le\tau_p/2$,
+failure of $D_p\ge\tau_p/4$ loses at least $\tau_p/4$ candidates
+to bad children. Each lost candidate contributes at least one bad
+child incidence. Its parent-bad indicator is therefore at most four
+times the bad-incidence sum divided by $\tau_p$. On this good part
+$1/\tau_p\ll1/\bar\tau_p$; extend the resulting positive bound to
+all parents only after this replacement. Averaging gives the
+surrogate above. Charging the excluded individual rational and
+ordinary-count events proves the theorem.
+G.45 supplies $\delta_1\le D^{-A}+e^{-c\Lambda_d}$; no new private
+interval enters its internal induction.
+
+\section{Supply and staged recognition}
+For a favourable field let $\mathcal A_i$ be the products of $k_i$
+distinct good primes from the central band tuples, deleting primes dividing $N$. The H.20 argument
+gives $|\mathcal A_i|\ge 2^{L_i}/[4(n+2)^2(128k_i l_i)^{k_i}]$
+for all sufficiently large inputs. Indeed a central tuple with sum
+$D_i$ gives product between a factor $2^{O(k_i)}$ of $2^{L_i}$
+and $2^{L_i}$; the number of band tuples and the prime choices in
+each are counted exactly as in H.20. Distinct bands have disjoint
+prime factors. Thus the number of products $\mathcal A=\prod_i
+\mathcal A_i$ is the product of their cardinalities, by unique
+factorization, and every element is at most $X=\sqrt N/4$.
+Use \emph{the same} $\mathcal A$ for the two coordinates.
+
+Cauchy--Schwarz in the unit square-class quotient of size
+$I=2^{\omega(N)}$ gives at least $|\mathcal A|^2/I$ same-class
+pairs. The number of noncoprime pairs is at most
+$K_0 X |\mathcal A|/Z_{1,-}$, since
+$|\{a\in\mathcal A:p\mid a\}|\le X/p$ and each $a$ has $K_0$
+distinct prime divisors. This is negligible compared with the
+same-class count: on a $B$-rough input $\log I=O(d^2)$,
+$\log(X/|\mathcal A|)=O(\Lambda)$, and $\log Z_{1,-}\asymp\log M$
+dominates both. Coprime positive pairs produce distinct square ratios with the
+prescribed canonical shortest vectors. Indeed a competing lattice vector
+of at most the same Euclidean length would have determinant of absolute
+value $\le2X^2<N$ with the chosen pair. Its determinant is divisible
+by $N$, hence vanishes. Primitivity and the sign convention give the
+claimed representative; the same determinant argument gives uniqueness
+of the ratio among coprime positive pairs. Each such
+ratio has $I$ private antecedents as in H.5. One may take the inverse
+probability budget
+\[
+ P'=2^{10(m+1)}(n+2)^{4m}\prod_i(128k_i l_i)^{2k_i}.
+\]
+Therefore the coefficient for all attempted shapes is
+$b_0+\sum_i a_i/4$, with $b_0=19/20$ for columns.
+The H.4 local caps may use $2K_0$ as the total top-request bound;
+this changes only subleading factors. The fractional logarithmic
+factor $1/4$ comes from $d\log d\sim\Lambda/4$.
+
+\begin{lemma}[Partial harvest at one scale]
+At a cutoff $y$, H.3 can return a verified list of small prime
+divisors on every positive input $2\le x<N$ of at most $n$ bits. Its tape-wise cost
+is $L_y[1/2,2+\eta]\operatorname{poly}(n)L_c$ for each fixed
+allowed confidence slack $\eta>0$. Under RH it includes all prime
+divisors at most $y$ except with probability at most
+$2n\exp(-64L_c)$ eventually, uniformly even on nonsmooth inputs.
+\end{lemma}
+\begin{proof}
+Zero coordinates are rejected before recognition, and one has the empty factor list. Use the source's bounded factor tree. At an exhausted node record
+no more factors from that node and continue in the other branches.
+Keep or verify the multiplicities by exact division of the input.
+A missed small prime must lie at some exhausted composite node.
+After the source's primality, perfect-power and initial small-prime
+handling, the H.3 bound immediately before H.14 applies to any
+specified remaining $p\le y$ dividing that node, against any
+different prime component. It imposes no smoothness condition on
+the other components. Hence, conditional on the history at a node
+which contains a small prime, its probability of exhaustion is
+at most $\exp(-64L_c)$ for large $y$; for each fixed $0<\eta\le 1/100$, take the
+H.14 trial exponent $1+\eta$. The pre-H.14 useful $p$-tuple estimate
+is $\exp(-(1+o(1))t_p)$ uniformly over $z_y<p\le y$, with
+$t_p\le(1+o(1))\log z_y$. Thus $z_y^{1+\eta}L_c$ trials miss with
+probability at most $\exp(-z_y^{\eta/2}L_c)$ eventually.
+Each trial has $z_y\operatorname{poly}(n)$ bit cost. There are fewer than $2n$ nodes with compressed
+powers. A union bound gives the claim. Verified partial predictions
+never claim that an unresolved cofactor is rough.
+\end{proof}
+
+At stage $i$ apply the partial harvest to the two absolute coordinates
+at cutoff $Z_i$, using fresh independent blocks. One can reuse verified
+prime lists or always apply it to the original coordinates. Continue
+only on showing $k_i$ distinct prime divisors in band $i$ in \emph{each}
+coordinate. In the last stage verify that the collected lists give both
+complete squarefree factorizations with exactly the prescribed counts,
+all within the bands, before starting descents. Coupling failures for
+good shapes are covered by the preceding lemma using an H.32 confidence
+budget enlarged to bound $2m$ calls per attempted shape. Its logarithmic
+cost factor is still polynomial in $n$.
+
+\section{A reciprocal divisor cover}
+Let $N$ be odd, $U=(\mathbb Z/N\mathbb Z)^\times$, and
+$I=|U/U^2|=2^{\omega(N)}$. Every square unit has exactly $I$ unit
+roots. For each $j$ in a fixed finite set of disjoint prime bands, let
+$\mathcal D_j$ be the products of $k_j$ distinct primes in that band
+coprime to $N$, with $T_j=\sum_{d\in\mathcal D_j}1/d$.
+Write $D_1(c)=\sum_{d\in\mathcal D_1,[d]=c}1/d$ and set
+$H=\sum_{1\le u\le X,(u,N)=1}1/u$. For the following exact inequality
+all bands, quotas and $N,X$ may be finite and arbitrary.
+\begin{theorem}
+Suppose $I\max_c D_1(c)\le(1+\xi)T_1$ for some $\xi\ge0$.
+For $h\ge1$ let $A_h$ be the unit integers $1\le x\le X$ divisible by
+a member of every $\mathcal D_j$, $1\le j\le h$. For every fixed sign
+$e\in\{-1,1\}$,
+\[
+ I\#\{(x,y)\in A_h^2:[ex/y]=1\}
+ \le (1+\xi) X^2 H^2\prod_{j=1}^h T_j^2 .
+\]
+\end{theorem}
+\begin{proof}
+For each eligible pair, choose one divisor from each band for each
+coordinate. Disjoint prime supports make the product divide the
+coordinate. Write $x=u\prod d_j$, $y=v\prod d'_j$.
+On the original size range $1\le X^2/(xy)$. Majorize the indicator
+by that weight, sum over all representations, and allow $u,v$
+independently up to $X$. Dropping $u\prod d_j,v\prod d'_j\le X$
+is a one-sided enlargement of a sum of nonnegative terms. It is
+important to do this before invoking balance. With $u,v$, all $d'_j$
+and all $d_j$ for $j\ge2$ fixed, the required square class fixes one
+class of $d_1$. Its reciprocal weight is at most $(1+\xi)T_1/I$.
+All other weights now sum independently, giving the assertion. No
+class distribution is needed for the residual cofactors.
+\end{proof}
+
+\section{Balance in the first staged band}
+In the first band
+$(W,Z]$, $\log W\sim\beta\log N/d$ for a fixed $\beta>0$,
+and $k=k_1\sim a_1d/2$ with fixed $a_1>0$. Also $\log W/\log Z$
+tends to a fixed constant in $(0,1)$ and $\log N=o(W^c)$ for every
+fixed $c>0$. Under Dirichlet GRH the prime sum for every nonprincipal
+quadratic character modulo $N$ gives by partial summation
+\[
+ \left|\sum_{W<p\le Z}\chi(p)/p\right|
+ \ll W^{-1/2}\log^2(NZ).
+\]
+The prime sum for primitive characters is the ordinary explicit-formula
+consequence of GRH. Passing to an induced character deletes primes
+dividing $N$, of total reciprocal mass $O(\log N/W)$ on this interval.
+Consider $E_k(\chi)=[z^k]\prod_{W<p\le Z,(p,N)=1}(1+z\chi(p)/p)$.
+On the circle $|z|=W^{1/3}$ the linear term in the logarithm is
+$o(1)$ and the remaining terms have total modulus
+$O(W^{2/3}\sum_{m>W}m^{-2})=o(1)$. Hence $|E_k(\chi)|\le2W^{-k/3}$.
+For the principal character $S=\sum_{W<p\le Z,(p,N)=1}p^{-1}$ tends
+to $\log(\log Z/\log W)>0$, in the sense that their difference tends
+to zero. Ordered distinct choices give
+$T_1\ge (S-k/W)^k/k!$ eventually. Thus $\log(1/T_1)=O(k\log(k+1))
+=o(\log N)$. Orthogonality in $U/U^2$ gives
+\[
+ |I D_1(c)-T_1|/T_1 \le 2 I W^{-k/3}/T_1
+       \le N^{-a_1\beta/6+o(1)} .
+\]
+Here $I=N^{o(1)}$ uniformly, since $\omega(N)!\le N$.
+In particular one can take $\xi\le1$ uniformly for all sufficiently
+large inputs. This argument uses the whole first band of permitted
+divisors for an admission upper bound; it imposes no equidistribution
+requirement on the unknown good-parent subset used for the supply
+lower bound.
+
+\section{Consequence for the stopped epoch}
+Put $n=b(N)$, $X=\lceil\sqrt{2N}\rceil$, $B=2^n$. The two public
+coordinates from KeyBreak H.5 are nonzero units before a stage is
+charged. From a fresh block each compatible unit ratio has at most
+$I$ private antecedents. Sum the theorem over four sign choices.
+Since $H\le 1+\log X\le n+1$ and $T_j\le 1/k_j!$ eventually
+by Mertens, the following computable probability upper bounds hold on
+\emph{every} odd current input, uniformly in the earlier history:
+\[
+ q_1=1,\qquad q_i=\min\!\left(1,
+   \frac{8 X^2 (n+1)^2}{B\prod_{j<i}(k_j!)^2}\right)
+       \quad(2\le i\le m+1).
+\]
+The last index counts tree launches. In the finite adaptive-admission lemma below take the threshold $\lceil2R q_i\rceil+b(n)+b(m+1)+12$ at each
+stage, where $R$ is the private-attempt cap. The total cap failure
+probability is at most $1/(4096n)$ eventually. The extra harmonic
+factor contributes only $O(\log n)=o(\Lambda)$ to the logarithmic
+cost. All later predicates and caps see only the public coordinates.
+We make no separate call to split small primes of the current input
+apart from the source's base preprocessing.
+
+\begin{lemma}[Finite counting]
+Let $R$ private blocks be independent, each uniform on a set of size $B$.
+A rule may mark the current position using the full history so far.
+Once all external independent coins are fixed, suppose that at each
+past history at most $K$ of the $B$ next block values can receive a mark.
+For any $s\ge0$, the total number of marked positions $J$ satisfies
+\[
+ \Pr[J\ge s]\le 2^{-s}(1+K/B)^R.
+\]
+Stopped positions are allowed to receive no marks.
+\end{lemma}
+\begin{proof}
+Count all padded tapes with weight $2^J$. At a given history the sum of
+the weights of the next possible edges is at most $B+K$. Induction on
+the remaining tape length bounds the total final weight by $(B+K)^R$.
+Every tape with $J\ge s$ contributes at least $2^s$. Divide by $B^R$.
+Averaging over the external independent tape preserves the inequality.
+The implementation allows an arbitrary history-dependent ticket set and
+uses integer counting before division. Lean and leanchecker accepted it
+with \texttt{propext} and \texttt{Quot.sound}.
+\end{proof}
+
+The external tape includes the public epoch coins. Stop marks after
+the epoch has returned. At a live prefix the fresh block is uniform on
+all $2^n$ possibilities; one must count an arrival from the start of
+that block. Conditioning on success of an earlier stage on the same
+block could invalidate the bound. The thresholds follow since
+$(1+q)^R\le2^{2Rq}$ and a union over $m+1$ indices costs at most
+$1/(4096n)$. Counting arrivals gives at most two coordinate calls per
+arrival. All thresholds have polynomial bit length.
+
+\section{The screening model}
+Write $b=19/20$, $L=17/60$, $U=5/9$, and $g(z)=4\sqrt{2z}/3$.
+Take $L<z_1<\cdots<z_m<U$ and positive weights $a_i$ satisfying
+$\sum_i z_i a_i=1$. The zero-slack private cost coefficient is the largest
+of $b+A_i/4+g(z_i)$, where $A_i=\sum_{j\ge i}a_j$.
+The normalization comes from the combined count on both private coordinates above. The assertion that an algorithm
+has these upper cost estimates is a separate question. In particular a
+lower bound on the best such estimate is specific to this model.
+
+For our finite schedule the values $b+A_i/4+4w_i/3$ are equal since
+$a_i/4=4(w_{i+1}-w_i)/3$ for $i<m$. Summing the rational weights
+gives $2.508554287423\ldots$ in every private row. The last weight is
+positive and $\sum_i z_i a_i=1$. The following sharp lower bound helps
+locate the limiting operation.
+
+\begin{theorem}
+Over all finite admissible schedules the infimum of the largest private
+row is
+\[
+ c_* = b+\frac{1}{4U}+\frac49\left(2\sqrt{2U}
+                     +\frac{L\sqrt{2L}}{U}\right)
+      =2.5075996265\ldots .
+\]
+\end{theorem}
+\begin{proof}
+Put $z_0=0$ and $u=z_m$. If every row is at most $c$, summation
+by parts gives
+\[
+  1=\sum_i(z_i-z_{i-1})A_i
+    \le 4u(c-b)-4\sum_i(z_i-z_{i-1})g(z_i).
+\]
+The right-endpoint sum in the last term is at least
+$L g(L)+\int_L^u g(x)\,dx$. On the first interval the constant
+$g(z_1)$ dominates $g(L)$ on $[0,L]$ and $g(x)$ on $[L,z_1]$.
+Integration gives
+\[
+ c\ge F(u)=b+\frac{1}{4u}
+      +\frac49\left(2\sqrt{2u}+\frac{L\sqrt{2L}}{u}\right).
+\]
+Now $u^2F'(u)=-1/4+(4/9)(u\sqrt{2u}-L\sqrt{2L})<0$
+through $u=U$. Consequently $c\ge F(U)$.
+
+For attainment as an infimum, take partitions of mesh tending to zero
+from just above $L$ to just below $U$, refining only the interval
+$[L,U]$. Define
+\[
+ c_m=b+\frac{1/4+\sum_i(z_i-z_{i-1})g(z_i)}{z_m},\qquad
+ A_i=4(c_m-b-g(z_i)).
+\]
+Then $a_i=A_i-A_{i+1}>0$ for $i<m$.
+The final mass $a_m=A_m$ is positive eventually, since
+$c_m\to F(U)> b+g(U)$ (gap $>0.15$).
+The weights sum to one after weighting by $z_i$ by construction
+and all rows equal $c_m$. Rational choices of $\sqrt{2z_i}$ give
+rational weights. At any fixed mesh one may choose disjoint bands
+ending at the $z_i$, with fixed positive relative widths and lower
+endpoints above $L$. The asymptotic central tuple width used above tends to zero at fixed mesh. The proof does not
+exchange a growing stage count with growing input bit length.
+\end{proof}
+
+\section{Sharpening the two internal quotas}
+Here $\Lambda=(\log N)^{1/3}(\log\log N)^{2/3}$ and
+$t=d\,b(n)$ in the notation of KeyBreak, so $t\log2\sim3\Lambda/4$.
+To avoid confusion, $b(n)$ here is binary length.
+
+The pointwise comparison of G.6 and the computation in G.13, pp.\ 123--124
+of the 26 November version, give uniform inverse-density logarithmic
+coefficients $s_A=43/40$ on the algebraic side and
+$s_R=5926/12255$ for the worst internal rational scale. In particular,
+on a rational-good state, $a_P\ge\exp(-(s_A+o(1))\Lambda)$ and
+$\tau/|\Omega|\ge\exp(-(s_A+s_R+o(1))\Lambda)$.
+The first estimate uses the pointwise smoothness comparison, and the
+second also uses the rational opportunity count. The constant factors,
+prime-denominator density and logarithms of the complete bands in G.13
+cost $o(\Lambda)$. The top cofactor for the broadened family remains
+below $M$ by a fixed power, within the rational bound at $MV_1$.
+The lower end of the cofactor range and the upper bound on $p/V_0^2$
+still obey the original G.13 margins because $z_i<U$.
+This uses the same good states as Section~\ref{geometry}. Their definition
+uses actual $\tau,Z,D$ and the rational-count condition, so tightening a
+dyadic numerical floor on these states does not require a new propagation
+of bad states.
+
+For any fixed rational $\delta>0$ set
+\[
+ a_A'=\left\lceil\frac43(s_A+\delta)t\right\rceil,
+ \qquad a_{\rm den}'=\left\lceil\frac43(s_A+s_R+\delta)t\right\rceil.
+\]
+At sufficiently large $N$ the two dyadic probabilities are valid lower
+bounds. In H.16 one has $D\ge\tau/4$, $Z\ge D$ and
+$\tau=\sum_{P\in R}a_P$. These imply the needed bounds
+$D/|R|\ge2^{-a_A'}/4$ (on a good request with nonempty $R$) and
+$Z/|\Omega|\ge2^{-a_{\rm den}'}/4$. Also $D/Z\ge1/8$ as before.
+Consequently the same geometric-trial and Chernoff estimates in H.4
+hold with the substituted quotas in H.15. The cap on candidates
+launching children, the number of child requests and the retained
+occurrences are unaffected. The opportunity and raw-trial counters
+cost $\exp((s_A+\delta+o(1))\Lambda)$ and
+$\exp((s_A+s_R+\delta+o(1))\Lambda)$ per request.
+In H.30 and H.32 one can keep the older larger confidence budget after
+increasing the private attempt and call counts as specified below.
+Its logarithmic factor is polynomial in input length. Fixed finite
+exceptions affect no asymptotic coefficient and the persistent backup
+still guarantees verified output and termination.
+
+\section{A bit-cost backend for the constructed certificate}\label{sec:arithmetic}
+The following substitutions change only computations on public data.
+Any nonempty verified binary dependence suffices in H.8, and either
+exact square root works in H.34. They need not be the ones that the
+source's implementation would choose. Private records remain separate.
+We explain the bit costs because the height of an expanded row product
+is exponential on the $\Lam$ scale.
+
+\paragraph{Matrix construction and dependence.}
+Keep sparse public labels with completed rows. The collection cap is
+$C+1$ and there is no rank filter. Use public sorting and merging to
+register the final columns, sum duplicates in each row, and fill the
+matrix once. A column bound can be checked before use; deferring a
+capacity rejection to the end cannot change a successful run, and the
+public occurrence cap still bounds the intermediate data. Equivalently
+maintain counts as rows arrive. Store probe columns by index and retain
+the original charge of H.27 for their evaluations. There are at most
+$A_{\rm occ}\operatorname{poly}(n)$ public occurrence labels, and
+$O(C^2)$ entries after dense assembly. The labels, counters and indices
+(excluding the separately charged probe data) have polynomial bit length
+in $n$. Sorting and writing this matrix fit below the claimed bound.
+No preliminary matrix is materialized for a failed attempt.
+
+Given the resulting $(C+1)$-by-at-most-$C$ matrix, a verified left
+null vector is computable in $O(C^{5/2}\operatorname{poly}(n))$ bit operations by fast
+elimination \cite{pluq}. For the cost on tapes, choose once and for all
+a fixed block multiplication scheme of exponent strictly below $5/2$
+in characteristic two; the all-field bound of \cite{aw} suffices.
+A fixed finite coefficient extension, if needed for its constants,
+has constant bit cost. Copying and permuting blocks on sequential
+tapes can be implemented by scans and sorting in quasilinear time in
+the block data size. The fixed-base recursion permits a factor
+$\operatorname{polylog} C$. In row reduction split $s$ rows in half,
+reduce the top half, permute its pivot columns first, use matrix
+products to clear them below, recurse on the remaining bottom submatrix,
+and then clear the new pivots above. Keep the invertible row
+transformations. Each rectangular multiplication slices at most $C+1$
+columns into blocks of width $s$; the local charge is
+$O(((C+1)s^{3/2}+s^{5/2})\operatorname{poly}(n))$. The total
+nonrecursive cost decreases geometrically per level. A zero transformed
+row now supplies a nonzero left dependence, including for rank-deficient
+input. Verify the vector against the
+public matrix before use.
+
+\paragraph{Products.}
+Keep the source's clearing convention and height cap $L$ from H.30.
+Integral coefficients of partial products have at most
+$\operatorname{poly}(n)L$ bits by the conjugate bound used in H.7.
+In the power basis, polynomial multiplication and reduction modulo the
+monic degree-$d$ defining polynomial need only polynomially many
+integer additions and multiplications. The defining coefficients have
+polynomial bit length in $n$; intermediate unreduced products and
+the $O(d)$ reduction steps preserve the bound $\operatorname{poly}(n)L$.
+Karatsuba multiplication gives
+$O(\operatorname{poly}(n) A_{\rm occ}(L+1)^\kappa)$ for the product
+expansions, $\kappa=\log_2 3$. Exponents and denominators on the
+rational side are saved factorizations. Halve the even exponents and
+evaluate them by modular powering as in (H.29). Construct any needed
+expanded signed integer products by the same arithmetic; inversions
+at evaluation are on checked units modulo $N$. This accounts for
+the operations behind the source's $A_{\rm occ}L^2$ term. Arithmetic
+on huge coefficients is never treated as unit-cost.
+
+\begin{lemma}[Integral-root reconstruction in this order]\label{l:root}
+Let $g$ be monic integral of degree $d$ and irreducible modulo two.
+Given expanded $\Gamma\in O=\mathbb Z[T]/(g)$, a deterministic procedure
+finds an integral power-basis square root if one exists, or reports
+failure. If the coefficient bit lengths of $g$ are polynomial in $n$
+and those of $\Gamma$ at most $\operatorname{poly}(n)(1+L)$, the
+procedure costs $2^{O(d)}\operatorname{poly}(n)(1+L)^{1+\kappa}$
+bit operations.
+\end{lemma}
+\begin{proof}
+Handle zero separately. The common coefficient two-adic valuation
+$v$ is additive under multiplication: after removing both powers of
+two the residues multiply to a nonzero element of $O/2O$, a field.
+An odd $v(\Gamma)$ precludes a square. Otherwise divide by
+$2^{v(\Gamma)}$ and work with the resulting unit modulo two, restoring
+the square factor after verification.
+
+An integral power-basis root has coefficient bit lengths bounded by
+$B=\operatorname{poly}(n)(1+L)$ with a computable bound. For example,
+let $R=1+\|g\|_\infty$, and let $h'$ bound the bit lengths of the
+scaled target coefficients. At every conjugate $\beta_i$ of $T$ its
+root value has modulus at most $(d2^{h'}R^{d-1})^{1/2}$. The
+Vandermonde determinant has absolute value at least one since its
+square is a nonzero integer up to sign. Its cofactors have modulus
+at most $(d-1)!R^{(d-1)^2}$. These bounds give $B$ by the triangle
+inequality. A bound using $d$ and integer bit lengths rounded upward
+suffices. The same estimates bound the sizes of partial products
+before final evaluation.
+
+Enumerate roots successively modulo $2^t$ for $1\le t\le B+2$,
+extending a power-basis digit in all $2^d$ ways. The number of
+surviving residues is bounded independently of $t$. Indeed any two
+roots $x,y$ modulo $2^t$ agree modulo two (Frobenius is injective).
+Both $x-y$ and $x+y$ are divisible by two, and at least one has
+valuation exactly one since their difference is $2y$. Their product
+is zero modulo $2^t$, so for $t\ge3$, $x\equiv\pm y\bmod 2^{t-1}$.
+Use infinite valuation for a zero difference. Thus there are at most
+$2^{d+1}$ roots when this set is nonempty. The two initial levels
+can be handled by exhaustive enumeration. At the final precision
+center the coefficient residues and check their squares exactly.
+Any integral root within the height bound is recovered. Summing the
+cost $2^{O(d)}\operatorname{poly}(n)t^\kappa$ per level proves the
+claim, including for a false target.
+\end{proof}
+
+In Appendix H of the source, $F=F_0+2GR_c$, and $F_0$ reduces to
+an irreducible degree-$d$ polynomial at two. The content is odd
+(and is one on a continuing path). Its leading coefficient $A_f$
+is odd; hence the monic transform $g(T)=A_f^{d-1} f(T/A_f)$ has
+the same irreducible reduction at two. The trace-dual argument
+(E.17) puts the needed root in $O$, precisely the promise of
+Lemma~\ref{l:root}. Consequently the stronger task of finding a root
+with arbitrary rational power-basis coefficients in an arbitrary
+number field is unnecessary here. The source already uses modular
+lifting in its separate Appendix E. Our use of the forced inert
+prime two requires the singular-unit lift count above.
+
+The $A_{\rm occ},L,C$ exponents are each $19/20$.
+The final elimination row therefore has coefficient at most
+$(19/20)(5/2)=2.375$. Product expansion and reconstruction cost at
+most $(19/20)(1+\log_2 3)=2.45571\ldots$. The source's character
+construction and evaluation costs remain separate.
+
+\section{Expected bit bound}
+Let $b_0=19/20$, $s_A=43/40$, $s_R=5926/12255$ and
+$h=\sqrt{(40/81)(51/430)}$. An attempted shape costs polynomial work
+before stage~1. At stage $i$ the cutoff contributes
+$g_i=(2+\eta)\,2w_i/3$ per test because
+$\log Z_i\sim z_i\log N/d$ and
+$\log\log Z_i\sim (2/3)\log\log N$. With
+$A_i=\sum_{j\ge i}a_j$, the coefficient of its public arrival cap
+is at most $b_0+A_i/4$. Indeed $2\sum_{j<i}\log(k_j!)=(\sum_{j<i} a_j/4+o(1))\Lambda$
+by Stirling's formula, and $X^2/2^n=O(1)$.
+By H.22 the certificate column cap $C$ has coefficient $b_0$.
+Thus $R=32(C+1)P'$ has coefficient $b_0+\sum_j a_j/4$.
+The additive logarithmic threshold and harmonic factors do not affect
+these leading bounds. The last cap allows at most coefficient $b_0$
+in trees. One tree has at most $2K_0(q_sM_c+1)^{j+2}$ search
+requests, whose logarithm is $O((\log n)^2)=o(\Lambda)$ by H.30.
+Failed searches get the same per-tree charge as successful ones.
+Only sparse local records are needed before row retention. Compute
+the numerical confidence caps in binary and allocate trial storage
+as it is used. Use the enlarged attempt budget $R$ in H.30--H.32,
+allow $2mR$ private-coordinate invocations, and keep a conservative
+bound on all search predicates. The binary length of the resulting call bound is polynomial in $n$.
+Fix $\delta=\eta=1/10000$.
+\begin{center}
+\begin{tabular}{lr}
+\toprule Operation & Upper coefficient before $o(1)$\\
+\midrule
+Setup and small trial division & $0.95$\\
+Private screening & $2.508555 + 2\eta(1.054)/3$\\
+Raw search and failed trial records & $b_0+s_A+s_R+\delta$\\
+Algebraic recognizer calls & $b_0+s_A+\delta+(2+\eta)h$\\
+Character prime construction (original H.6) & $2$\\
+Retained character evaluations & $2.45$\\
+Binary dependence, products, integral root & $<2.456$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the algebraic row is below $2.509150$. The raw row is
+below $2.508658$; the private row is below $2.508626$. Trial division
+at the base cutoff and all original deterministic parameter checks fit
+in the setup row. None of the public counters requires advance knowledge of a
+prime factor of $N$.
+
+For success, H.8 gives a positive uniform chance of an immediate
+factor or an accepted field with the good parents above. In that field
+the lower supply bound gives at least $1/P'$ private success probability;
+H.4 makes the top descents succeed together with constant conditional
+probability (its failure allowance scales inversely with $2K_0$).
+With $R=32(C+1)P'$, H.8's conditional row-count bound supplies the
+required $C+1$ rows, or an earlier factor. Keep distinct private records
+also for equal public rows. The new caps, failed predicates and row
+choices depend only on released squares, public randomness and public
+state, preserving E.5. The exact private predicates and their verified
+one-sided implementation agree up to the first missed required prime,
+whose probability is covered by the enlarged H.32 budget. The public
+cap overflow probability is $o(1)$ even on bad fields. The original
+character and scalar errors leave a strictly positive uniform epoch
+success probability as in H.8. The public row dependence is verified,
+the recovered square is checked, and E.5 gives a proper factor with
+conditional probability at least $1/2$ at the final extraction.
+
+The fixed-slack epoch cost holds on every tape. Summing over the
+conditionally geometric number of fresh epochs gives its expected
+coefficient. The source trial-division backup runs persistently on the
+current input and terminates on every tape. A proper-factor split
+recurses on smaller inputs. There are $O(n)$ nodes counting
+multiplicities, so the same fixed-input asymptotic bound applies to
+full factorization, including semiprimes. Finitely many exceptional
+input lengths change only a constant. This proves the fixed-slack
+part of Theorem~\ref{main}.
+
+For the limiting claim, on an $n$-bit input include versions
+$\eta=\delta=1/(100j)$ for $1\le j\le n$. In round $t$ run a
+fresh copy of each version for at most $2^t$ bit steps and return
+the first verified full output. Step counting and reuse or clearing
+of bounded scratch cost a polynomial in $n+t$ per simulated step.
+For each fixed $j$, once $2^t$ exceeds four times its expected time
+the next round fails with probability at most $1/4$, even given the
+past. The geometric tail times the growing budgets is summable. The
+$j=1$ backup has finite worst-case time for each fixed input, ensuring
+all-tape termination of the interleaving. Taking the limsup at each
+fixed $j$, then the infimum over $j$, yields the displayed value.
+\section{Review status}
+Separate reviewers checked the fixed-input model, the staged quotas,
+the top-band transfer and the public caps against the primary source.
+The source-based unified and weighted-supply audits accepted the
+transfer under the corrected KeyBreak inputs. In the second adversarial
+round one reviewer judged the transfer complete and two requested
+further primary-source support for its uniform covariance assumptions.
+Section~\ref{geometry} includes the derivation. KeyBreak p.\ 109
+explicitly places the private prime on the rational side, and pp.\ 110,
+114 and 116 give the separate periods, ordinary two-point estimate and
+individual top tail. Appendix A gives the wider-band and partial-output arguments,
+with page references to KeyBreak. The theorem is a conditional research
+candidate. The tests check integer schedules, finite square-class inequalities,
+product and root arithmetic and a finite adaptive counting theorem.
+They do not formally verify the source analytic estimates or the
+end-to-end factoring bound. Historical priority for this combination
+has not been established.
+\appendix
+\section{Audit extensions}
+The second agent system supplied these two derivations during its source audit.
+\subsection{Range and probability law}
+Page and equation numbers in this appendix refer to the 26 November KeyBreak
+manuscript~\cite{kb}. On pp. 104--105, (G.1)--(G.5) define
+\(M,d,D,\Lambda_d,j,A=(j+10)^3\), the rational environment \(g=(Q,r)\), and one raw
+form \(F=F_0+2G R_c\), with \(G(X,Y)=QX-rY\). Fix all boxes and cutoffs from those
+equations. All expectations below precede field acceptance and witness selection. For
+\(P'=(a,b)\) in the top box let \(w=rb-Qa\), \(V=V_0\), \(x=MV/8\), and \(T=V^2/\log
+V\). The denominator \(b\) is prime in \((V/2,3V/4]\), and \(x/2\le w\le x\).
+
+Write \(v=17/60,\ y_*=17/258,\ U=5/9\) for the limiting exponents of \(V,Y_1,Y_0\)
+relative to \(M\). The extension holds for complete dyadic cells of unit primes below
+\(Y_0\) with exponents in \([v+\epsilon,U]\), for any fixed \(\epsilon>0\), allowing
+bounded endpoint rounding. The individual estimates apply to each individual unit
+prime there. Upper estimates on pairs allow any two eligible points in the same box
+under the same root law. A complete cell enters only for aggregate supply. In the
+actual schedule the lowest exponent exceeds \(v\) by \(501113/4915200000\), the
+highest falls short of \(U\) by \(439/4500000\), and consecutive bands are disjoint.
+This leaves room for the integer roundings. One can choose any smaller fixed positive
+lower margin in applying the extension.
+
+\subsection{G.3: rational populations on the wider range}
+
+\textbf{Pages 104--106, 123, 126--129.} At the top the slope is \(rQ^{-1}\bmod p\),
+so \(w=p u\) with \(u\) \(B\)-smooth. Under a child-root query \(B<q\le Y_1\) and
+\(b>q\), by (H.2). For large inputs \(B<b<p<Q\), \(Y_1<p\), and \(V^2\ge p\)
+uniformly. These replace the comparisons through \(Y_{\min}\) on pp. 105, 108, 123
+and 128. The checks involving the original environment parameters can still be
+performed. Use the actual new \(p\) for the top request in H.2. Its floor sums depend
+on the actual modulus. Its geometric cardinality argument on p. 128 uses a primitive
+point and \(V^2/p\ge1\). The corrected nonempty-box requirement for rank sampling
+holds at a rational-good request.
+
+\textbf{Pages 45, 106--107, 123--124.} The cofactor endpoint \(x/p\) lies between
+\(M^{131/180+o(1)}\) and \(M^{1-\epsilon+o(1)}\). Its smoothness parameter
+\(\log(x/p)/\log B\) is uniformly of order \(d\). The direct interval bound (B.26)
+applies after dividing both endpoints and widths by \(p\). In a mesh cell the
+relative width is \(\asymp1/K\), with \(\log K=o(\log B)\), so it exceeds the
+required \(B^{-5/12}\) scale. The Dickman estimate gives
+\(\rho_p^{-1}=\exp(O(\Lambda_d))\), where \(\rho_p=p\,\#([x/(2p),x/p]\cap S_B)/x\).
+The factor-two dilation (B.27) at the smaller endpoint gives \(\rho_p\asymp\rho_P\)
+for \(P<p\le2P\), with \(\rho_P\) the same cofactor reference at \(P\). The largest
+new cofactor has smaller leading log than \(MV_1\). The rational loss therefore stays
+within the original worst internal coefficient \(s_R=5926/12255\). The denominator
+prime count uses RH at modulus one and \(K\log^2 V=o(\sqrt V)\).
+
+\textbf{Page 108, individual parent.} Let \(A_p=[x/(2p),x/p]\cap S_B\). The unique
+numerator is \(a=(rb-pu)/Q\). Its congruence is \(u\equiv rp^{-1}b\bmod Q\). The
+product \(ub\) has a unique decomposition because \(b>B\), and \((pu,b)=1\) gives a
+primitive point. The product coefficients in the large sieve have squared norm equal
+to the number of pairs. Their support length is \(O(MV^2/p)\). Multiplication by
+\(p^{-1}\) preserves injection of the \(r\)-window modulo \(Q\). The principal count
+is \(|A_p||\mathcal B|/(Q-1)\asymp T\rho_p/p\), with \(\mathcal B\) the prime
+denominators. Thus the \(M^2\) and support-length terms in the sieve, divided by the
+squared main term and averaged over \(Q,r\), give \(p/V^2\) and \(1/M\) times the
+inverse density and logarithms. In a cell pair the energy gains \(K^{-2}\), the
+inverse squared threshold costs \(K^4\), and the union costs \(K^2\). The resulting
+(G.18) bound is
+\[
+ \epsilon_p\ll K^4\operatorname{polylog}(N)\rho_p^{-1}(p/V^2+1/M).
+\]
+Here \(p/V^2\le M^{-1/90+o(1)}\). This proof never asks for smooth-number equidistribution modulo the large \(p\).
+
+\textbf{Pages 106--108, incoming child.} For \(J=(P,2P]\) restricted to unit primes,
+the sets \(pA_p\) are disjoint. A product \(pub\) recovers \(p\) and \(b\) by their
+disjoint size ranges above \(B\). Hence the aggregate energy is again the pair count,
+with support length \(O(MV^2)\). The values used are units modulo \(Qq\). For an
+admissible slope \(s\bmod q\) the congruence is \(pu\equiv(r-Qs)b\bmod Qq\). In the
+principal \(Q\)-component, expand over \(p\), use (G.8) on the cofactor at modulus
+\(q\), and sum the errors \(\ll (x/p)^{1/2+1/32}q^{1/32}\). Dividing by the whole
+mean or cell threshold gives the (G.17) relative cell error
+\[
+ \text{relative error}\ll\frac{Kq^{33/32}}{\rho_P(x/P)^{15/32}}
+ \le M^{(33y_*-15(1+v-U))/32+o(1)}
+ =M^{-4511/16512+o(1)} .
+\]
+There are \(\asymp P/\log P\) unit primes in the complete cell. Deleting divisors of
+\(N\) removes at most \(n=b(N)\) primes. Thus \(\rho_J=\sum_{p\in
+J}\rho_p/p\asymp\rho_P/\log P\).
+
+Write \(R_J\) for the rational population at that root. For the nonprincipal
+\(Q\)-component the \(q\)-character twists cancel the orthogonality denominator in
+the large-sieve bound. The injective map \((r,s)\mapsto r-Qs\bmod Qq\) gives (G.16)
+for a \textbf{sum} over roots. Division by \(q\) gives the required root average.
+With \(m_J=T\rho_J/q\), the averaged exceptional probability is at most
+\[
+ \bar\epsilon_J\ll K^4\operatorname{polylog}(N)\rho_J^{-1}(q/V^2+q/M);
+ \qquad q/V^2\le M^{-323/645+o(1)},\quad q/M\le M^{-241/258+o(1)} .
+\]
+Adding the squared principal term gives the matching averaged second moment
+\[
+ \mathbb E_{g,s}[(R_J/m_J)^2 \mathbf{1}_{\rm adm}]=O(1+\bar\epsilon_J),
+\]
+with \(s\) uniform modulo \(q\). On inadmissible roots the population and failure
+indicator are set to zero. All density, mesh and logarithmic losses here are
+\(M^{o(1)}\).
+
+\textbf{Pages 40, 107--108, 124--125.} On either rational-good event let \(m\) be its
+own population scale, \(T\rho_p/p\) or \(m_J\). The whole count is \(\asymp m\) and a
+mesh rectangle contains \(O(m/K^2)\) points. Holding \(P_1\) fixed gives
+\(|w_2-(w_1/b_1)b_2|=Q|\det(P_1,P_2)|/b_1\). The strip \(|\det|\ll V^2/K\) meets
+\(O(1)\) numerator cells per denominator cell because \(w_1/b_1\asymp M\). Scaling
+the numerator by fixed \(p\) in the individual calculation scales its mesh by the
+same factor. Hence there are \(O(m^2/K)\) thin ordered pairs. The original
+construction's condition \(J_b+1\le\lfloor e_0/128\rfloor\) on p. 125 located its own
+private shapes. Section~\ref{geometry} supplies the cell placement for this schedule.
+The sieve and strip calculations above use only the stated order, widths and margins.
+
+\subsection{H.3: partial output on a nonsmooth input}
+Here \(p\) is a prime wanted by the recognizer, \(y\) is its cutoff, and \(a\) is the
+current cofactor. Condition on the history that determines an unresolved node.
+Suppose \(a\) has two or more distinct prime divisors and \(p\mid a\) with \(z_y<p\le
+y\), where \(z_y=2^{k_y}\) is defined in (H.5). Under RH, with fresh bits, the chance
+of a \textbf{proper split} in one trial is at least \(\exp(-(1+o(1))t_p)\),
+uniformly, with \(t_p=\sqrt{\log p\log\log p}\). The returned divisor can be any
+proper divisor.
+
+\textbf{Pages 129--130, (H.6)--(H.9).} Fix \(p\) first and work at its own
+\(w_p=e^{t_p}\). At \(x_p/2^j,h_p/2^j,\ j=0,1,2\), the center has order \(p^2\), the
+length order \(p^{3/2}\), and the length exceeds the center to the power \(7/10\)
+eventually. RH and the global smooth count give density \(r_p=\exp(-(1+o(1))t_p)\).
+Applying (H.6) also at length equal to the center compares adjacent densities.
+Subtract the \(j=2\) count from \(j=1\) to get \((1/4+o(1))p^{3/2}r_p\) smooth orders
+with 2-adic valuation one. This dominates the at most \(p\) exceptional orders in the
+quintic count. The disjoint remaining order fibres give at least
+\(p^6\exp(-(1+o(1))t_p)\) useful curves, for each sufficiently large \(p\). These
+estimates depend only on \(p\).
+
+\textbf{Pages 130--131, sampling.} All eight \(b(a)\)-bit residues are in range with
+probability at least \(2^{-8}\). Given this event they are independent uniform
+residues modulo \(a\). For any other prime \(t\mid a,\ t\ne p\), every prescribed
+pair of coordinate residues mod \(p,t\) has exactly \(a/(pt)\) lifts per coordinate.
+Hence even after fixing the entire \(t\)-tuple, the \(p\)-tuple is uniform. This
+holds before global guard tests, also for repeated factors. For fixed useful \(f\),
+each allowed Mumford pair gives exactly one tuple via \(h=(f-v^2)/u\). Equation
+(H.11) excludes \(O(p)\) of a group of order \(\asymp p^2\), leaving \(\ge p^2/2\)
+generic pairs eventually. Dividing the joint curve/pair count by \(p^8\) gives the
+useful mass at \(p\) before asking for opposite statuses.
+
+\textbf{Pages 131--132, (H.10)--(H.13).} For \(p\le y\), \(w_p\le z_y\) eventually.
+Indeed \(b(y)\log2\ge\log y\) and \(b(b(y))\log2\ge\log b(y)\ge\log\log y\). Every
+odd prime power in a useful Jacobian order \(2m\) is at most \((\sqrt
+p+1)^4\le16a^2\). The odd scalar \(K_a\) thus kills the odd part and preserves the
+order-two subgroup. Its identity and nonidentity fibres have equal size. Even after
+excluding nongeneric pairs, each has probability at least \(1/3\) on every useful
+curve eventually. Fix the \(t\)-tuple as above. If a guard fails there, the same
+guard is a unit at useful \(p\), giving a proper gcd unless a previous guard already
+split. Otherwise the \(t\)-identity status is determined. Conditional on the useful
+curve and generic pair law at \(p\), the opposite status has probability at least
+\(1/3\). In the checked Cantor arithmetic, absent a split all zero, unit and degree
+decisions agree after reduction at all primes. A nonzero remainder coefficient
+vanishing at all primes also gives a proper gcd. Opposite final statuses would force
+different degrees for one monic reduced polynomial. Therefore a split occurs.
+Arbitrary additional prime components can lead to an earlier split. The lower bound
+is uniform in the size and group order of \(t\).
+
+\textbf{Page 132, (H.14) and the extension.} Handle trial division, primality and
+perfect powers exactly. At a fresh unresolved node containing a wanted prime choose,
+for the proof, its least such \(p\) and any other distinct prime. The preceding
+estimate is simultaneous over \(z_y<p\le y\) because the least possible \(p\) tends
+to infinity and \(t_p\le\log z_y\). For each fixed \(\eta>0\) used in the partial
+harvest, the bound is eventually at least \(z_y^{-(1+\eta/2)}\), including the
+constant range and separation probabilities. With \(2^{\lceil(1+\eta)k_y\rceil}L_c\)
+independent trials, the conditional probability of exhausting this node is at most
+\(\exp(-z_y^{\eta/2}L_c)\le e^{-64L_c}\). Earlier choices of the integer or splits do
+not change this conditional calculation.
+
+To return a partial list, record certified small primes, stop locally at an exhausted
+node or a certified large prime, and visit every pending sibling. Recurse on the base
+of a perfect power with its multiplicity compressed. Each split strictly reduces the
+cofactor along each branch. After normalizing powers within each node, a binary split
+tree has fewer than \(2n\) nodes since its leaf factors with multiplicity fit in an
+\(n\)-bit input. If a wanted prime is missed it survives into an exhausted node
+containing a wanted prime. Number nodes in traversal order, pad unvisited slots by
+zero indicators, and sum the conditional exhaustion bounds over the slots. This
+yields \(2n e^{-64L_c}\) for missing \textbf{any} wanted prime, without a second
+union over primes. Exact division of the original input recovers multiplicities and
+verifies outputs. A branch containing only unwanted primes can consume its full cap.
+The per-tape cost includes every node and is \(z_y
+2^{\lceil(1+\eta)k_y\rceil}\operatorname{poly}(n)L_c=L_y[1/2,2+\eta]\operatorname{poly}(n)L_c\)
+when \(b(y)\le n\). This proves the partial-harvest guarantee for \(2\le x<N\). Zero
+and one are handled before the call.
+
+\begin{thebibliography}{9}
+\bibitem{kb} The KeyBreak Cryptanalysis Agent, \emph{Provable Integer
+Factorization via Multilevel Descent: Approaching Heuristic Bounds}, November 26, 2026.
+\url{https://crypto.sjtu.edu.cn/factoring.pdf}
+\bibitem{pom} C. Pomerance, \emph{Analysis and comparison of some integer
+factoring algorithms}, in \emph{Computational Methods in Number Theory},
+Mathematical Centre Tracts 154, 1982, pp.\ 89--139.
+\url{https://math.dartmouth.edu/~carlp/PDF/analysiscomparison.pdf}
+\bibitem{dv} K. Dvijotham et al., \emph{Modular roots from a restricted
+oracle: Faster affine roots and a 1024-bit computation}, Section 1.1.
+\url{https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit\%20Computation.pdf}
+\bibitem{lv} J. D. Lee and R. Venkatesan, \emph{Rigorous analysis of a
+randomised number field sieve}. \url{https://arxiv.org/abs/1805.08873}
+\bibitem{refined} A. Le Gluher, P.-J. Spaenlehauer and E. Thomé,
+\emph{Refined analysis of the asymptotic complexity of the Number Field
+Sieve}. \url{https://arxiv.org/abs/2007.02730}
+\bibitem{tk} T. Kleinjung, \emph{Cofactorisation strategies for the
+number field sieve and an estimate for the sieving step for factoring
+1024-bit integers}. \url{https://www.hyperelliptic.org/tanja/SHARCS/talks06/thorsten.pdf}
+\bibitem{bl} D. J. Bernstein and T. Lange, \emph{Batch NFS}, Section 3.
+\url{https://cr.yp.to/factorization/batchnfs-20141109.pdf}
+\bibitem{aw} J. Alman and V. Vassilevska Williams, \emph{A refined
+laser method and faster matrix multiplication}.
+\url{https://arxiv.org/abs/2010.05846}
+\bibitem{pluq} J.-G. Dumas, C. Pernet and Z. Sultan,
+\emph{Simultaneous computation of the row and column rank profiles}.
+\url{https://arxiv.org/abs/1301.4438}
+\end{thebibliography}
+\end{document}

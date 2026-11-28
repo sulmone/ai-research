@@ -1,0 +1,4 @@
+'ClosedLean.RingBridge.temporary_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLean.RingBridge.word_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLean.RingBridge.descend_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLean.RingBridge.descend_contract' depends on axioms: [propext, Classical.choice, Quot.sound]

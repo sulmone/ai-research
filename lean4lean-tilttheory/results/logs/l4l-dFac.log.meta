@@ -1,0 +1,5 @@
+start 2026-11-27 11:18:14 export=dFac.ndjson size=238734599 memmax=10G timeout=1800s
+end 2026-11-27 11:18:56 rc=0
+1795799936.801 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.87
+1795799936.801 	Maximum resident set size (kbytes): 393632
+1795799936.801 	Exit status: 0

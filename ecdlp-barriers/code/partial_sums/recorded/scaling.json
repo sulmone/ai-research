@@ -1,0 +1,530 @@
+[
+ {
+  "p": 65521,
+  "r": 65599,
+  "b": 16.0,
+  "m": 3,
+  "base": "box (shared)",
+  "block_sizes": [
+   40,
+   40,
+   40
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 5.32,
+    "e2_synth": 5.32
+   },
+   {
+    "j": 2,
+    "log2_Im": 9.64,
+    "e2_synth": 10.64
+   }
+  ],
+  "thm2_sum_bits": 15.0,
+  "thm1_per_block_bits": 9.64,
+  "thm1_total_bits": 14.5,
+  "b_m1_over2": 16.0,
+  "explicit_chain_wires": 64,
+  "free_bits": 16.0
+ },
+ {
+  "p": 65521,
+  "r": 65599,
+  "b": 16.0,
+  "m": 3,
+  "base": "hashed (independent)",
+  "block_sizes": [
+   81,
+   81,
+   81
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 6.34,
+    "e2_synth": 6.34
+   },
+   {
+    "j": 2,
+    "log2_Im": 12.62,
+    "e2_synth": 12.68
+   }
+  ],
+  "thm2_sum_bits": 19.0,
+  "thm1_per_block_bits": 12.62,
+  "thm1_total_bits": 18.9,
+  "b_m1_over2": 16.0,
+  "explicit_chain_wires": 64,
+  "free_bits": 19.0
+ },
+ {
+  "p": 65521,
+  "r": 65599,
+  "b": 16.0,
+  "m": 4,
+  "base": "box (shared)",
+  "block_sizes": [
+   16,
+   16,
+   16,
+   16
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 4.0,
+    "e2_synth": 4.0
+   },
+   {
+    "j": 2,
+    "log2_Im": 7.0,
+    "e2_synth": 8.0
+   },
+   {
+    "j": 3,
+    "log2_Im": 9.44,
+    "e2_synth": 12.0
+   }
+  ],
+  "thm2_sum_bits": 20.4,
+  "thm1_per_block_bits": 9.44,
+  "thm1_total_bits": 18.9,
+  "b_m1_over2": 24.0,
+  "explicit_chain_wires": 96,
+  "free_bits": 16.0
+ },
+ {
+  "p": 65521,
+  "r": 65599,
+  "b": 16.0,
+  "m": 4,
+  "base": "hashed (independent)",
+  "block_sizes": [
+   32,
+   32,
+   32,
+   32
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 5.0,
+    "e2_synth": 5.0
+   },
+   {
+    "j": 2,
+    "log2_Im": 9.99,
+    "e2_synth": 10.0
+   },
+   {
+    "j": 3,
+    "log2_Im": 14.67,
+    "e2_synth": 15.0
+   }
+  ],
+  "thm2_sum_bits": 29.7,
+  "thm1_per_block_bits": 14.67,
+  "thm1_total_bits": 29.3,
+  "b_m1_over2": 24.0,
+  "explicit_chain_wires": 96,
+  "free_bits": 20.0
+ },
+ {
+  "p": 65521,
+  "r": 65599,
+  "b": 16.0,
+  "m": 5,
+  "base": "box (shared)",
+  "block_sizes": [
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 3.32,
+    "e2_synth": 3.32
+   },
+   {
+    "j": 2,
+    "log2_Im": 5.64,
+    "e2_synth": 6.64
+   },
+   {
+    "j": 3,
+    "log2_Im": 7.49,
+    "e2_synth": 9.97
+   },
+   {
+    "j": 4,
+    "log2_Im": 8.97,
+    "e2_synth": 13.29
+   }
+  ],
+  "thm2_sum_bits": 25.4,
+  "thm1_per_block_bits": 8.97,
+  "thm1_total_bits": 22.4,
+  "b_m1_over2": 32.0,
+  "explicit_chain_wires": 128,
+  "free_bits": 16.6
+ },
+ {
+  "p": 65521,
+  "r": 65599,
+  "b": 16.0,
+  "m": 5,
+  "base": "hashed (independent)",
+  "block_sizes": [
+   18,
+   18,
+   18,
+   18,
+   18
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 4.17,
+    "e2_synth": 4.17
+   },
+   {
+    "j": 2,
+    "log2_Im": 8.34,
+    "e2_synth": 8.34
+   },
+   {
+    "j": 3,
+    "log2_Im": 12.46,
+    "e2_synth": 12.51
+   },
+   {
+    "j": 4,
+    "log2_Im": 15.68,
+    "e2_synth": 16.0
+   }
+  ],
+  "thm2_sum_bits": 40.6,
+  "thm1_per_block_bits": 15.68,
+  "thm1_total_bits": 39.2,
+  "b_m1_over2": 32.0,
+  "explicit_chain_wires": 128,
+  "free_bits": 20.8
+ },
+ {
+  "p": 1048573,
+  "r": 1047989,
+  "b": 20.0,
+  "m": 3,
+  "base": "box (shared)",
+  "block_sizes": [
+   102,
+   102,
+   102
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 6.67,
+    "e2_synth": 6.67
+   },
+   {
+    "j": 2,
+    "log2_Im": 12.34,
+    "e2_synth": 13.34
+   }
+  ],
+  "thm2_sum_bits": 19.0,
+  "thm1_per_block_bits": 12.34,
+  "thm1_total_bits": 18.5,
+  "b_m1_over2": 20.0,
+  "explicit_chain_wires": 80,
+  "free_bits": 20.0
+ },
+ {
+  "p": 1048573,
+  "r": 1047989,
+  "b": 20.0,
+  "m": 3,
+  "base": "hashed (independent)",
+  "block_sizes": [
+   203,
+   203,
+   203
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 7.67,
+    "e2_synth": 7.67
+   },
+   {
+    "j": 2,
+    "log2_Im": 15.3,
+    "e2_synth": 15.33
+   }
+  ],
+  "thm2_sum_bits": 23.0,
+  "thm1_per_block_bits": 15.3,
+  "thm1_total_bits": 23.0,
+  "b_m1_over2": 20.0,
+  "explicit_chain_wires": 80,
+  "free_bits": 23.0
+ },
+ {
+  "p": 1048573,
+  "r": 1047989,
+  "b": 20.0,
+  "m": 4,
+  "base": "box (shared)",
+  "block_sizes": [
+   32,
+   32,
+   32,
+   32
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 5.0,
+    "e2_synth": 5.0
+   },
+   {
+    "j": 2,
+    "log2_Im": 9.0,
+    "e2_synth": 10.0
+   },
+   {
+    "j": 3,
+    "log2_Im": 12.43,
+    "e2_synth": 15.0
+   }
+  ],
+  "thm2_sum_bits": 26.4,
+  "thm1_per_block_bits": 12.43,
+  "thm1_total_bits": 24.9,
+  "b_m1_over2": 30.0,
+  "explicit_chain_wires": 120,
+  "free_bits": 20.0
+ },
+ {
+  "p": 1048573,
+  "r": 1047989,
+  "b": 20.0,
+  "m": 4,
+  "base": "hashed (independent)",
+  "block_sizes": [
+   64,
+   64,
+   64,
+   64
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 6.0,
+    "e2_synth": 6.0
+   },
+   {
+    "j": 2,
+    "log2_Im": 12.0,
+    "e2_synth": 12.0
+   },
+   {
+    "j": 3,
+    "log2_Im": 17.82,
+    "e2_synth": 18.0
+   }
+  ],
+  "thm2_sum_bits": 35.8,
+  "thm1_per_block_bits": 17.82,
+  "thm1_total_bits": 35.6,
+  "b_m1_over2": 30.0,
+  "explicit_chain_wires": 120,
+  "free_bits": 24.0
+ },
+ {
+  "p": 1048573,
+  "r": 1047989,
+  "b": 20.0,
+  "m": 5,
+  "base": "box (shared)",
+  "block_sizes": [
+   16,
+   16,
+   16,
+   16,
+   16
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 4.0,
+    "e2_synth": 4.0
+   },
+   {
+    "j": 2,
+    "log2_Im": 7.0,
+    "e2_synth": 8.0
+   },
+   {
+    "j": 3,
+    "log2_Im": 9.46,
+    "e2_synth": 12.0
+   },
+   {
+    "j": 4,
+    "log2_Im": 11.52,
+    "e2_synth": 16.0
+   }
+  ],
+  "thm2_sum_bits": 32.0,
+  "thm1_per_block_bits": 11.52,
+  "thm1_total_bits": 28.8,
+  "b_m1_over2": 40.0,
+  "explicit_chain_wires": 160,
+  "free_bits": 20.0
+ },
+ {
+  "p": 1048573,
+  "r": 1047989,
+  "b": 20.0,
+  "m": 5,
+  "base": "hashed (independent)",
+  "block_sizes": [
+   32,
+   32,
+   32,
+   32,
+   32
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 5.0,
+    "e2_synth": 5.0
+   },
+   {
+    "j": 2,
+    "log2_Im": 10.0,
+    "e2_synth": 10.0
+   },
+   {
+    "j": 3,
+    "log2_Im": 14.97,
+    "e2_synth": 15.0
+   },
+   {
+    "j": 4,
+    "log2_Im": 19.34,
+    "e2_synth": 20.0
+   }
+  ],
+  "thm2_sum_bits": 49.3,
+  "thm1_per_block_bits": 19.34,
+  "thm1_total_bits": 48.3,
+  "b_m1_over2": 40.0,
+  "explicit_chain_wires": 160,
+  "free_bits": 25.0
+ },
+ {
+  "p": 1048573,
+  "r": 1047989,
+  "b": 20.0,
+  "m": 6,
+  "base": "box (shared)",
+  "block_sizes": [
+   10,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 3.32,
+    "e2_synth": 3.32
+   },
+   {
+    "j": 2,
+    "log2_Im": 5.64,
+    "e2_synth": 6.64
+   },
+   {
+    "j": 3,
+    "log2_Im": 7.49,
+    "e2_synth": 9.97
+   },
+   {
+    "j": 4,
+    "log2_Im": 8.97,
+    "e2_synth": 13.29
+   },
+   {
+    "j": 5,
+    "log2_Im": 10.21,
+    "e2_synth": 16.61
+   }
+  ],
+  "thm2_sum_bits": 35.6,
+  "thm1_per_block_bits": 10.21,
+  "thm1_total_bits": 30.6,
+  "b_m1_over2": 50.0,
+  "explicit_chain_wires": 200,
+  "free_bits": 19.9
+ },
+ {
+  "p": 1048573,
+  "r": 1047989,
+  "b": 20.0,
+  "m": 6,
+  "base": "hashed (independent)",
+  "block_sizes": [
+   20,
+   20,
+   20,
+   20,
+   20,
+   20
+  ],
+  "cuts": [
+   {
+    "j": 1,
+    "log2_Im": 4.32,
+    "e2_synth": 4.32
+   },
+   {
+    "j": 2,
+    "log2_Im": 8.64,
+    "e2_synth": 8.64
+   },
+   {
+    "j": 3,
+    "log2_Im": 12.96,
+    "e2_synth": 12.97
+   },
+   {
+    "j": 4,
+    "log2_Im": 17.18,
+    "e2_synth": 17.29
+   },
+   {
+    "j": 5,
+    "log2_Im": 19.93,
+    "e2_synth": 20.0
+   }
+  ],
+  "thm2_sum_bits": 63.0,
+  "thm1_per_block_bits": 19.93,
+  "thm1_total_bits": 59.8,
+  "b_m1_over2": 50.0,
+  "explicit_chain_wires": 200,
+  "free_bits": 25.9
+ }
+]

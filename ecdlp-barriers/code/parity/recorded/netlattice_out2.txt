@@ -1,0 +1,6 @@
+a=2 u=2 M=4 packing=one full packet: rank Lam_net=29 of 29; [net] v*(p=1)=0 uniform p*=17 kappa*=5.625 | [full Lam] v*(p=1)=0 uniform p*=17 kappa*=5.625
+a=2 u=2 M=4 packing=two packets: rank Lam_net=21 of 29; [net] v*(p=1)=0 uniform p*=10 kappa*=2.125 | [full Lam] v*(p=1)=0 uniform p*=17 kappa*=5.625
+a=3 u=3 M=3 packing=one packet slots {0,1,5}: rank Lam_net=22 of 46; [net] v*(p=1)=0 uniform p*=7 kappa*=1.125 | [full Lam] v*(p=1)=0 uniform p*=19 kappa*=3.125
+a=3 u=2 M=3 packing=one packet slots {0,3,6}: rank Lam_net=19 of 46; [net] v*(p=1)=0 uniform p*=7 kappa*=1.125 | [full Lam] v*(p=1)=0 uniform p*=32 kappa*=5.375
+a=3 u=3 M=4 packing=one packet slots {0,1,3,7}: rank Lam_net=53 of 61; [net] v*(p=1)=0 uniform p*=9 kappa*=2.125 | [full Lam] v*(p=1)=0 uniform p*=25 kappa*=4.625
+a=3 u=3 M=5 packing=one packet 5 slots: rank Lam_net=76 of 76; [net] v*(p=1)=0 uniform p*=33 kappa*=5.875 | [full Lam] v*(p=1)=0 uniform p*=33 kappa*=5.875

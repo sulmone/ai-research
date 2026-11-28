@@ -1,0 +1,11 @@
+{"case": "Astra singleton blocks {P},{P}, R=2P", "p": 1009, "network_value": 0, "original_U1": 1, "original_chain_accepts": true}
+{"p": 1009, "m": 3, "cut": "after block 1", "solutions": 16, "prefix_sums": 9, "trie_states": 9}
+{"p": 1009, "m": 3, "cut": "after block 2", "solutions": 16, "prefix_sums": 8, "trie_states": 16}
+{"p": 1009, "m": 3, "plain_sum_tuples": 27, "generic_solutions": 16, "original_chain_false_accepts": 11}
+{"p": 1009, "m": 4, "cut": "after block 1", "solutions": 32, "prefix_sums": 6, "trie_states": 6}
+{"p": 1009, "m": 4, "cut": "after block 2", "solutions": 32, "prefix_sums": 7, "trie_states": 14}
+{"p": 1009, "m": 4, "cut": "after block 3", "solutions": 32, "prefix_sums": 6, "trie_states": 32}
+{"p": 1009, "m": 4, "plain_sum_tuples": 48, "generic_solutions": 32, "original_chain_false_accepts": 16}
+{"p": 4099, "m": 3, "cut": "after block 1", "solutions": 12, "prefix_sums": 7, "trie_states": 7}
+{"p": 4099, "m": 3, "cut": "after block 2", "solutions": 12, "prefix_sums": 6, "trie_states": 12}
+{"p": 4099, "m": 3, "plain_sum_tuples": 21, "generic_solutions": 12, "original_chain_false_accepts": 9}

@@ -1,0 +1,15 @@
+p=101 one-pick W,C,phi 1560 24724 644392838357/640000000000
+initial+identity |H|, target, J, successful supports/tested 100000000000000000000000000000000000000000000000000000000000000000000000000 100 [40, 38] (0, 78) adjacency orders [{100: 39}, {100: 37, 1: 1}]
+swapped initial+identity |H|, target, J, successful supports/tested 10000000000000000000000000000000000000000000000000000000000000000000000000000 100 [38, 40] (1, 78) adjacency orders [{100: 37, 1: 1}, {100: 39}]
+swapped child J on a fresh projection pass [38, 40]
+swapped initial+identity one-jump endpoint pair (53, 97) runs, shifted violations, pair [1, 2] 5563196804 (1, 1, 53, 53, 1, 5, 53, 1) index 100 child target, one-jump successes 100 0
+swapped child fallback: element, (c,shift), cut index 2 (5, 0) 100
+anchored |H|, target, J, successful supports/tested 25 5 [1, 1] (0, 78) adjacency orders [{1: 35, 5: 4}, {5: 3, 1: 35}]
+anchored jump spectrum {0: 1, 3: 4, 4: 4, 7: 16} runs, shifted violations, pair [3, 2] 10463990994 (1, 1, 76, 76, 1, 14, 76, 83)
+after this true row, |H|, jump spectrum 5 {0: 1, 4: 4}
+simultaneous affine difference pins recover log_2(11) = 13
+swapped |H|, target, J, successful supports/tested 1 1 [1, 1] (0, 78) adjacency orders [{1: 38}, {1: 39}]
+p=12289 trace: states 2732 target image 12288 jumps 8 run boxes 390625 cut index 12288
+J in both blocks at all states 8192 adjacent companion [2554]
+p=12289 fifth powers: parameters, residual rows, |H|, target image 21 22 57441539749665690353664 1
+one-block adjacency orders {1: 1877, 2: 2037, 4: 3526, 6: 4, 24: 524, 48: 53, 192: 170}

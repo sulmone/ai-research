@@ -1,0 +1,301 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\poly}{\operatorname{poly}}
+\title{Prime-torsion projections in the prime-field Stage II reduction}
+\author{Diana Sulmone and Astra (GPT-6.2 Astra)}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A small target image on prime torsion can hide many possible logarithms.
+When that image vanishes, the current equations give an explicit field
+element whose logarithm supplies the remaining digits. This permits a
+conditional reduction under Appendix D and a uniform finder covering both
+initial targets and all auxiliary root targets. An alternative
+for a fixed target uses the image of the whole coset.
+
+\section{Statement and scope}
+All logarithms in estimates have base two. Let $b=\lceil\log p\rceil$,
+$L=\log b$, $B=b/L^{1/8}$, $m=\lceil L^{1/4}\rceil$ and $M=p-1$.
+Handle bounded $b$ by exhaustive search, including $p=2$.
+Assume the Appendix D counting premise used by Liu, Zhang and Ren
+(LZR) \cite{lzr}. Its Stage I estimates apply with these roundings of
+$m$ (the proofs use $m=\Theta(L^{1/4})$).
+Fix the resulting generator $P$ and blocks $F_1,\ldots,F_m$.
+For a public target $Q$, let $A_1,\ldots,A_N$ list the indexed blocks
+followed by $P,Q$. Within this note $t=N$ is the target index and $\lambda_j=\log_P A_j\pmod M$.
+Keep the actual affine rows as an integer matrix and column $(D,c)$,
+alongside the column Hermite normal form (HNF). Start with LZR (4.1)
+and add true fixed-shift rows. The candidate set is
+$x_0+H=\{x:Dx=c\bmod M\}$. Write $\pi_t x=x_t$.
+
+\paragraph{CONJECTURE (uniform finder).}
+Fix deterministic choices of seeds, decompositions, witnesses and ties.
+Assume a uniform constant $C$ and a deterministic finder with this
+property at every call reached below. For each prime $r\mid M$ with
+$H[r]=\{h\in H:rh=0\}\ne0$, either
+$|\pi_t H[r]|\le 2^{CB}$, or the finder returns a nonzero $h\in H[r]$
+in $2^{O(B)}$ bit operations. Normalize $h=(M/r)z$ with entries of
+$z$ in $\F_r$. Relative to one default per block, let $s_i$ be the number
+of valid addresses with a different value. The returned direction must satisfy
+\[
+                    E=\sum_i\log(1+s_i)\le CB .
+\]
+A scan chooses modal defaults if the finder returns just $h$.
+The constants are uniform in the input, prime, calls, and cuts.
+Reached cosets include those for the public roots constructed in Lemma~\ref{root}.
+Only two \emph{full} primitive-root logarithms are requested.
+
+\begin{theorem}[Conditional on Appendix D and the uniform finder]\label{main}
+Under Appendix D and the uniform finder above, deterministic DLP in
+$\F_p^*$ takes $2^{O(B)}$ bit operations for one arbitrary input, including
+subgroup membership and all preprocessing.
+\end{theorem}
+
+\section{What a prime-torsion projection gives}
+A full projection can always be tested cheaply. If $V$ is the column HNF
+of the inverse-image lattice of $H$, put
+$g=\gcd(M,V_{t1},\ldots,V_{tN})$. Then
+$\pi_t(x_0+H)=x_{0,t}+g\Z/M$ has $M/g$ elements. Indeed, the entries
+in the row generate exactly that subgroup. If its size fits the budget,
+enumerate it and test $P^a=Q$ to recover $\lambda_t$.
+This gives an exact exit for the whole coset.
+
+For a prime $r$, $|\pi_t H[r]|$ is either $1$ or $r$.
+In $(\Z/r^e)^2$ with $e\ge2$, take $H=\langle(1,r)\rangle$ and $t=2$.
+Its order-$r$ elements have second coordinate zero, while the full projected
+image has size $r^{e-1}$. For example $M=4=p-1$ at $p=5$ gives two target
+values. This algebraic example concerns the stopping inference.
+It makes no claim about which LZR seeds reach such a matrix.
+
+\begin{lemma}[Public root certificate]\label{root}
+If $\pi_t H[r]=0$ (including $H[r]=0$), one can construct $a\in\Z$
+and $R\in\F_p^*$ in $\poly(N,\#\mathrm{rows},b)$ bit operations with
+$Q=P^a R^r$. For each $r^d\mid M$, $d\ge1$, computing
+$\lambda_t\bmod r^d$ now needs only $\log_P R\bmod r^{d-1}$.
+\end{lemma}
+\begin{proof}
+Multiplication by $M/r$ identifies $\ker_{\F_r}D$ with $H[r]$.
+Indeed, each coordinate killed by $r$ has a unique such form,
+and $M\mid(M/r)n$ exactly when $r\mid n$. Thus $e_t^T$ vanishes on
+$\ker_{\F_r}D$. Row space is the annihilator of the kernel over a field
+by rank-nullity. Gaussian elimination finds $u$ with $u^TD=e_t^T\bmod r$.
+Choose integer lifts and compute
+\[
+           v^T=(e_t^T-u^TD)/r,\qquad a=u^Tc,\qquad R=\prod_j A_j^{v_j}.
+\]
+This division takes place in the integers. Pairing $e_t^T=u^TD+rv^T$
+with the true labels gives $\lambda_t=a+r\log_P R\bmod M$.
+The group identity and the recursion modulo $r^d$ follow. Negative powers
+use inverses. Canonical row entries and coefficients have $O(b)$ bits,
+so the entries of $v$ and $a$ have $O(b+\log(2+\#\mathrm{rows}))$ bits.
+No unknown logarithm enters the construction.
+\end{proof}
+
+\paragraph{One admissible shifted pair.}
+Use the following explicit seed, also checked by the accompanying
+\texttt{check.py}: $p=12289$, $P=11$, both blocks
+$[1,8192]$, $U(A)=(1,1,1,A)$, now with $Q=44$.
+The second-block consistency rows give $2u_1+v_1=0$ for the two block
+tables $u,v$. The first-block rows then give $u=v$, whence $3v_1=0$.
+The remaining pins are $v_{11}=1$ and copies of the two dedicated labels.
+The allowed pair $(1,1,2,2)\to(1,1,1,44)$ adds
+$v_{44}+v_1-2v_2=1$. It exposes the initial order-two direction supported
+on the copies of $44$. Now $\pi_tH[2]=0$, but $v_2$ is free and $v_1$
+is even, so all 6144 odd target residues occur. Adding $3v_1=0$ to the row
+gives $v_{44}=1+2(v_2-2v_1)$, with public root $R=2$.
+This illustrates one permissible cut on a fixed admissible seed.
+
+\section{A separating row from the promised direction}
+\begin{lemma}[Under closed contraction, with a supplied direction]\label{cut}
+Given the direction in the finder hypothesis, one can extract a true row
+whose intersection has index at least $r$. The logarithm of its
+cost, including all prefix counts, is $O(E+b/m+mb/\sqrt L+\log b)$.
+\end{lemma}
+\begin{proof}
+Write $w=2m$. A tuple has two slots in each block.
+For a pair with $\operatorname{val}(Y)=P\operatorname{val}(X)$,
+let $u=\operatorname{cnt}(Y)-\operatorname{cnt}(X)$. The true equation
+is $u^T\lambda=1\bmod M$. Some such $u$ has $u^Th\ne0$,
+since otherwise $\lambda+h$ would satisfy (4.1) and all of (4.2),
+contradicting LZR Proposition 4.1. Test $u^Tz\ne0\bmod r$.
+Block constants cancel between the two positive and two negative slots.
+The entries may be recentered modulo $r$ and lifted back to $[0,r)$.
+For the resulting signed sum $n$ use
+\[
+ Q_0(n)=\prod_{j=-w}^w(n-jr)^2,\qquad d_f=4w+2,\qquad
+ P_0=2+4mk+d_f\lceil\log(2wM+2)\rceil .
+\]
+Here $k=\lceil\log(2T)\rceil=\Theta(b/m)$ is the native address width,
+with $T$ the LZR hash threshold. Since $|n|\le w(r-1)$, this weight
+is positive exactly on a violation. There are at most $2^{4mk}$ pairs
+and each linear factor has modulus below $2wM+2$. Every prefix sum
+of these nonnegative weights is strictly below $2^{P_0}$.
+
+In $(\Z/2^{P_0})[z']/((z')^{d_f+1})$ put
+$J_\sigma(v)=(1+z')^{\sigma v}$ using the truncated binomial expansion,
+for the sign $\sigma$ of the slot. If $d_i$ is its (possibly recentered)
+default, its exact table at address $a$ equals
+\[
+ {\bf1}_{\rm valid}(a)J_\sigma(d_i)+
+ \sum_{u\in {\rm exceptions}_i}{\bf1}_{a=u}
+               (J_\sigma(v_u)-J_\sigma(d_i)).
+\]
+In the general field branch the valid addresses satisfy $a<T$, excluding
+the hash image of field zero if in range. The mask and a pin use $O(k)$
+ordinary bit gates. Thus the identity also holds on unused addresses.
+Expanding the four slots per block gives at most
+$\prod_i(1+s_i)^4=2^{4E}$ ordinary closed, pinned core contractions.
+The scalar jet factors can be multiplied outside each count. The core is
+parsimonious. Validity, pin and prefix tests retain $O(mb)$ edges and
+maximum degree $O(b^{3/4})$. LZR Theorem 2.2 applies at scale $\Theta(mb)$,
+including $P_0=O(mb)$ and $d_f+1=O(m)$. A table scan and exact
+binomials cost $\poly(N,b)$. Descriptions and entry evaluation fit this
+same allowance.
+
+The product of the signed jets is $(1+z')^n$ on a valid tuple pair.
+Apply the Newton coefficients $\Delta^j Q_0(0)$ to its coefficients
+$\binom nj$ to recover $Q_0(n)$. Signed corrections may cancel modulo
+$2^{P_0}$, but the final residue equals the exact prefix sum by the bound
+above. Repeatedly keep the first positive child on the $O(mb)$ tuple
+coordinate bits. Apply the recovered true row with right-hand side $1$.
+Its image on $H$ contains $u^Th$ of exact order $r$, so the nonempty
+retained fibre has index $|u^TH|\ge r$, even if $x_0$ already passes.
+LZR Lemma 4.4(a) computes the new HNF in $\poly(N,b)$ bit operations.
+\end{proof}
+
+\section{Prime powers and the two logarithms}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Factor $M$ and construct $P$ as in LZR Propositions 2.6 and 3.3.
+Fix an effective threshold $K\ge 2^{CB}$ of size $2^{O(B)}$,
+for example $2^{C'\lceil b/\max(1,\lfloor\sqrt m\rfloor)\rceil}$
+for a sufficiently large fixed integer $C'$. Since $\sqrt m=\Theta(L^{1/8})$,
+this example has $K=2^{\Theta(B)}$, including both integer roundings. For each $r^e\Vert M$,
+recover $\log_P Q\bmod r^e$ as follows.
+
+If $r\le K$, use Pohlig--Hellman digits \cite{ph}. Given the known
+residue $s$ modulo $r^j$, compare $(QP^{-s})^{M/r^{j+1}}$ to
+$(P^{M/r})^i$ for $0\le i<r$. The latter base has order $r$,
+so the unique match supplies digit $j$. All $e$ digits cost
+$O(er\,\poly(b))$ bit operations.
+
+If $r>K$, initialize the full-modulus rows for $Q$ and the same generator
+$P$. To solve at depth $d=e$, check the full HNF exit first if desired.
+Test $\pi_t H[r]$ by elimination modulo $r$. A nonzero image has size
+$r>K$. The finder must then supply a direction. Apply Lemma~\ref{cut}
+and repeat. A zero image gives $(a,R)$ by Lemma~\ref{root}. For $d=1$
+return $a\bmod r$. Otherwise start the same procedure at target $R$
+with $d-1$, using fresh (4.1) rows, and return
+$(a+r(\log_P R\bmod r^{d-1}))\bmod r^d$.
+The recursive call seeks one residue and has one child. Its input
+consists entirely of public field data. Within any one call there are
+at most $N\log M$ cuts, since its initial size is at most $M^N$.
+There are at most $\sum_{r^e\Vert M}e\le\log M$ levels per full log.
+Thus row storage, initialization, elimination, root construction and
+HNF updates cost $\poly(N,b)$ times the cost of the most expensive
+single step. Chinese remaindering recovers the log modulo $M$.
+
+For input base $g$ and target $T_0$, compute $u=\log_P g$ and
+$v=\log_P T_0$ by this procedure. Write $d=\gcd(u,M)$. If $d\nmid v$
+report nonmembership. If $M/d=1$ return zero. Otherwise return the
+least nonnegative residue of $(v/d)(u/d)^{-1}\bmod M/d$. This solves
+$ux=v\bmod M$. The ledger below proves the time bound.
+\end{proof}
+
+\begin{corollary}[Under closed contraction and the fixed-target promise]
+For the two fixed-target runs with no auxiliary targets, it suffices at
+each reached coset that $|\pi_t H|\le K$ or that a cheap direction as in
+Lemma~\ref{cut} can be found. Indeed, enumerate the full projected coset
+or halve, at most $N\log M$ times. With the original torsion hypothesis,
+auxiliary targets are unnecessary also when every prime $r>K$ divides $M$
+to exponent one, by the $d=1$ exit above.
+\end{corollary}
+A promise restricted to the original two target trajectories supplies no
+finder on a newly constructed $R$. The two formulations distinguish
+where that promise would be used.
+
+\clearpage
+\section{Exponent ledger (conditional on Appendix D and the finder)}
+Entries below bound logarithms of bit costs up to constant factors.
+Polynomial factors in $N,b$ contribute $O(b/m+\log b)$, since
+$N=O(m^2+mM^{1/m})+2$. Put $S=\Theta(mb)$ and $\ell_S=\lceil\log S\rceil$.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Work on the single input & Exponent or controlling quantity\\\midrule
+Factor $M$, find $P$ & $O(b/\sqrt L)$ to factor. The union of the blocks
+generates the group. Scan it for each prime factor and multiply the
+prime-power generators (LZR Props.~2.6 and 3.3), for total $O(b/L^{1/4})$ including Stage I.\\
+Stage I, per target & Seed, enumerate, and decompose all $N$ entries:
+$O(b/m+mb/\sqrt L)=O(b/L^{1/4})$. A fixed menu of true anchored row
+families also fits this charge (Thm.~3.1 and its prefix construction).\\
+Ordinary lookup tables & $4m$ lookups of arity $k=\Theta(b/m)$,
+$\beta=4mk=\Theta(b)$ terminals. Native descriptions have length
+$\poly(mb)+O(mTb)$. Scanning these or forming the jets costs $2^{O(b/m)}\poly(b)$ in time (\S4.2, network (4.7) and its specifications).\\
+Original partial expansion & At depth $D_*=\lceil\log_{32}(4m)\rceil$,
+$2^{D_*}=O(m^{1/5})$. The sum of active core edge counts at depth $j$
+is at most $2^jS$. With mode parameter of order $\ell_S/2^j$, the
+log mode count sums to $O((S/\sqrt{\ell_S})2^{3D_*/2})=O(b/L^{7/40})$.
+Node choices add $O(64^{D_*}\ell_S)=O(L^{13/10})$ (Lemma~5.3(i),
+proof paragraph summing over the $<64^{D_*+1}$ nodes, pp.~20--21).\\
+Stopped entries and digits & $O(m^{6/5})$ vertices, inherited precision
+$S^{O(1)}$. A pinned entry costs $2^{O(b/m)}\poly(S+|\mathrm{desc}|)$.
+Digit tuples add $O(L^{13/10})$ in the exponent, packed precision
+$O(\beta)$, packed length $O(L^{31/20})$. Guarded reconstruction adds
+polynomial work per term (Lemma~5.3(i)--(iii), pp.~20--22,
+and proof of Thm.~4.3, from $h_{\rm dig}$ through the guarded accumulator,
+pp.~22--23).\\
+Original residual & $O(\beta/\sqrt\rho)=O(b/\sqrt{\log L})$,
+by Lemma~5.2 (definition of $\rho$, p.~20), Lemma~5.3(ii) (residual
+degree), and the invocation with $\rho=\Theta(\log m)$ in the proof of
+Thm.~4.3, p.~22.\\
+Sparse route & $2^{4E}$ terms per prefix with $O(mb)$ prefix tests.
+Closed core costs exponent $O(mb/\sqrt L)$, table/HNF work adds $O(b/m+\log b)$.
+The finder and small-prime enumeration have exponent $O(B)$ (Lemma~\ref{cut}, LZR Thm.~2.2).
+This route bypasses the original partial expansion and residual.\\
+Calls and output & $O(Nb)$ cuts per target call, at most $2\log M$ prime-power
+levels across both logs. Polynomial costs for row storage, CRT and the final
+linear congruence are included (proof of Theorem~\ref{main}, LZR Lemma~4.4(a)).\\\bottomrule
+\end{tabularx}
+\end{center}
+
+Both $b/L^{1/4}$ and $b/L^{7/40}+L^{13/10}$ are $o(B)$. In the original
+LZR Lemma 5.2 estimate let
+$\bar\Delta=\max(\Delta,\lceil\beta^{9/10}\rceil)$ and
+$\rho=\max(1,\lfloor\log(\beta/\bar\Delta)\rfloor)$.
+The native lookups and stopped core have maximum degree
+$\Delta=\Theta(\beta/m)$, hence $\rho=\Theta(\log m)=\Theta(\log L)$.
+The scale $b/\sqrt{\log L}$ exceeds $B$ by the unbounded factor
+$L^{1/8}/\sqrt{\log L}$. This compares upper-bound expressions.
+
+For a replacement meeting the other hypotheses of Lemma 5.2, let
+$f=b/\beta$. Its residual exponent fits exactly when
+$f\sqrt\rho=\Omega(L^{1/8})$. At unchanged $\rho$, it suffices to
+reduce $\beta$ to $O(b\sqrt{\log L}/L^{1/8})$. At unchanged
+$\beta=\Theta(b)$ one needs $\rho=\Omega(L^{1/4})$, equivalently
+$\bar\Delta\le\beta\,2^{-\Omega(L^{1/4})}$. This includes stopped
+vertices. More generally $\beta=\Theta(b/L^a)$ and
+$\rho=\Theta(L^c)$ give exponent scale $b/L^{a+c/2}$.
+Increasing $m$ alone in the native construction would require
+$m=2^{\Omega(L^{1/4})}$ for the latter degree saving, at which point
+$mb/\sqrt L$ exceeds $B$. A changed encoding must still pay for its
+descriptions, entries, ring sizes and construction. The CONJECTURE that
+the finder exists on all required calls remains open.
+
+\begin{thebibliography}{9}
+\bibitem{lzr} S. Liu, B. Zhang and K. Ren,
+\emph{A deterministic subexponential-time algorithm for the discrete logarithm problem},
+\href{https://eprint.iacr.org/2026/3020}{ePrint 2026/3020}, \S\S2--5,
+November 2026 version.
+\bibitem{ph} S. Pohlig and M. Hellman,
+\emph{An improved algorithm for computing logarithms over GF($p$)
+and its cryptographic significance}, IEEE Trans. Inf. Theory 24 (1978),
+106--110, \S IV. \href{https://doi.org/10.1109/TIT.1978.1055817}{doi:10.1109/TIT.1978.1055817}.
+\end{thebibliography}
+\end{document}

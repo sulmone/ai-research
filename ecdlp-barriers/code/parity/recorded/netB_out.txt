@@ -1,0 +1,11 @@
+curve y^2=x^3+2x+2 over F_17, order 19
+m=2 k=3 M=6 N=42: 127 pinned networks (17 odd); R0 exact-jet D.9 correct 127/127; R1 D.1-precision parity correct 127/127; R2 parity-only children: wrong parity 2, non-integral 38 (so correct on 87); min uniform c with D.9 parity correct: min 1 max 1 (None for 40) ; max D.1 p_t = 433
+   Lemma A pair: Z(G+)=3 Z(G-)=0; min 2-adic valuation of all G+ jet coefficients at active nodes = 2 (so mod-2 and mod-4 child data of G+ and G- coincide); nodes: [0, 1] levels, a+1-max level = 2
+m=3 k=2 M=6 N=42: 127 pinned networks (20 odd); R0 exact-jet D.9 correct 127/127; R1 D.1-precision parity correct 127/127; R2 parity-only children: wrong parity 13, non-integral 34 (so correct on 80); min uniform c with D.9 parity correct: min 1 max 1 (None for 47) ; max D.1 p_t = 433
+   Lemma A pair: Z(G+)=4 Z(G-)=0; min 2-adic valuation of all G+ jet coefficients at active nodes = 4 (so mod-2 and mod-16 child data of G+ and G- coincide); nodes: [0, 1] levels, a+1-max level = 2
+m=2 k=4 M=8 N=56: 511 pinned networks (76 odd); R0 exact-jet D.9 correct 511/511; R1 D.1-precision parity correct 511/511; R2 parity-only children: wrong parity 47, non-integral 130 (so correct on 334); min uniform c with D.9 parity correct: min 1 max 1 (None for 177) ; max D.1 p_t = 577
+   Lemma A pair: Z(G+)=14 Z(G-)=0; min 2-adic valuation of all G+ jet coefficients at active nodes = 3 (so mod-2 and mod-8 child data of G+ and G- coincide); nodes: [0, 1] levels, a+1-max level = 2
+
+real	4m4.392s
+user	4m4.296s
+sys	0m0.022s

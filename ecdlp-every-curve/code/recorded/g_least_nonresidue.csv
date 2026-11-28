@@ -1,0 +1,10 @@
+p,least_nonres,log_p_sq,lt_log_sq
+5,2,2.59,True
+7,3,3.787,True
+11,2,5.75,True
+13,2,6.579,True
+17,3,8.027,True
+19,2,8.67,True
+23,5,9.831,True
+29,2,11.339,True
+31,3,11.792,True

@@ -1,0 +1,6 @@
+part1 domain: odd composite n <= N1
+part1 N1=2000000: odd composites with least witness > 2 ln^2 n: 0 []
+part1 worst ratio a/ln^2 n: n=9 a=2 ratio=0.4143
+part1 histogram of least witness: {2: 850994, 3: 70, 5: 3}
+part2 domain: 2 <= n <= N2, skipping n whose unit group is trivial (n = 2)
+part2 N2=30000: n with a proper subgroup containing all 1..floor(2 ln^2 n): 0 []

@@ -1,0 +1,3 @@
+start 2026-11-27 14:03:29 export=qp.ndjson size=1303304458 memmax=16G timeout=1800s
+end 2026-11-27 14:06:33 rc=143
+2026-11-27 14:06:35 note: stopped by us at 3 min: host memory stalls, parsing at 0.2-1.4 MB/s (181 MB of 1.30 GB read); no result

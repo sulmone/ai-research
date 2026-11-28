@@ -1,0 +1,6 @@
+a=2 q' levels=[1, 1, 1] deg=7: G(0)=1, all grid t: valuation >= l_t >= 0 (equality at 7/7 points)
+a=2 q' levels=[2, 1, 0] deg=10: G(0)=1, all grid t: valuation >= l_t >= 0 (equality at 7/7 points)
+a=3 q' levels=[3, 2, 1, 0] deg=34: G(0)=1, all grid t: valuation >= l_t >= 0 (equality at 15/15 points)
+a=3 q' levels=[1, 1, 1, 1] deg=15: G(0)=1, all grid t: valuation >= l_t >= 0 (equality at 15/15 points)
+a=4 q' levels=[4, 3, 2, 1, 0] deg=98: G(0)=1, all grid t: valuation >= l_t >= 0 (equality at 31/31 points)
+a=4 q' levels=[2, 2, 2, 2, 0] deg=60: G(0)=1, all grid t: valuation >= l_t >= 0 (equality at 31/31 points)

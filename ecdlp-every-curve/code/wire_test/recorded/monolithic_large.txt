@@ -1,0 +1,8 @@
+p=17 y^2=x^3+0x+1 m=2 s=37 tau=12: 40 hard-coded networks, mismatches 0, 32s
+p=19 y^2=x^3+0x+5 m=2 s=41 tau=13: 40 hard-coded networks, mismatches 0, 56s
+p=23 y^2=x^3+1x+2 m=2 s=47 tau=15: 40 hard-coded networks, mismatches 0, 51s
+p=29 y^2=x^3+4x+7 m=2 s=59 tau=19: 40 hard-coded networks, mismatches 0, 118s
+p=31 y^2=x^3+0x+1 m=2 s=67 tau=22: 40 hard-coded networks, mismatches 0, 172s
+p=31 y^2=x^3+0x+11 m=2 s=113 tau=37: 40 hard-coded networks, mismatches 0, 68s
+p=11 y^2=x^3+1x+9 m=3 s=23 tau=11: 40 hard-coded networks, mismatches 0, 39s
+TOTAL 280 hard-coded networks contracted whole; X_R > 0 in 265; mismatches 0

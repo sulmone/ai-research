@@ -1,0 +1,34 @@
+# Defense, review of the technical report (paper/paper.tex)
+
+One round. Verdicts: GPT-6.2 Astra, Gemini 4 Carbon and Claude Fable 5.2 all READY AFTER MINOR
+FIXES. Every fix below is applied to `paper/paper.tex` (rebuilt `paper.pdf`: 8 pages, no LaTeX
+warnings, no undefined references); the README is changed where noted.
+
+| # | Seat | Item | Ruling | Change |
+|---|---|---|---|---|
+| T1 | Astra 1 | §3.1: "correctness with B = p and no hypothesis" drops the correct-oracle premise; "proved with no hypothesis" obscures the displayed premises; restore the one-query-per-step reuse convention; noncomputable floors | Accepted | Now "for prime p and a correct oracle, B = p guarantees scan success (`primRoot_orderOf_full`)"; "proved with no analytic hypothesis; the premises are those displayed"; the double `spf N` and reuse convention and "no Turing machine for the whole algorithm" restored; floors marked noncomputable. Figure label changed to "no analytic hypothesis". |
+| T2 | Astra 2, Fable Q4, Carbon 3/5 | §3.3 table qualifiers: toy instance shows `HashHyp` alone; independent per-slot seeds; Bézout needs an additive commutative group annihilated by M, independence concerns accepted rows; parity descent on a finite odd-sized set of bit vectors; "algebraic core"; "not the paper's full lemma"; "of (D.12)" | Accepted | All restored in the table and the paragraph above it. |
+| T3 | Astra 3, Carbon 4 | §§4–5 domains: prime p, real x ≥ 1 for `BachLemma21`; x ≥ 1 for the smoothed bounds; Step A domain and the regularized principal clause; numerics on primes 3–397 and 2 ≤ n ≤ 30000 with n = 2 skipped | Accepted | All stated; `BachLemma21` principal clause written as a norm. |
+| T4 | Astra 4, Fable Q1/Q3, Carbon 2 | "Prior Lean work proves" should be "lls-grh reports"; `bachSubgroupBound_of_unit` is for the local restatement, agreement with `Ankeny.BachSubgroupBound` checked by reading only; a bridged theorem would inherit `native_decide` axioms; reference [2] adds corporate authorship not in the reviewed texts | Accepted | §3.2 now "lls-grh reports … fifteen `native_decide` axioms"; §4 states the local restatement and the reading-only check; "which a bridged theorem would inherit" restored; the grh-lean reference author is now the repository name `lsernau/grh-lean`. The assumptions table says "our restatement of it implies ours". |
+| T5 | Astra (disclosure) | Restore Claude Opus 5.5's role assembling the package and README; scope the footnote's review claim; name README, NOVELTY and CHECKS as sources; update the status after this round | Accepted | §8 now says Opus 5.5 assembled the package and the README and wrote this report and its figure. Footnote and abstract give the package's and the report's review status separately and say no human has refereed either. §8 names README, NOVELTY.md and CHECKS.md as sources. |
+| T6 | Astra (review copy) | The review PDF shows the author name on pages 1 and 6 while the supplied TeX is anonymized | Refuted (review-copy artifact) | The released `paper.tex` and `paper.pdf` both carry the author's name, by her decision; the anonymized TeX existed only in the review copy, in which the TeX but not the PDF was anonymized. The PDF is rebuilt from the released source. |
+| T7 | Fable N1 | §3.2 gives `miller_witness_grhLean_smoothed` a bound that the README never states for that theorem; the bound is under `∃ C` | Accepted | The Lean statement is now quoted verbatim from `code/bridge/GrhBridge/Miller.lean` (with `∃ C`), next to `miller_witness_grhLean`. |
+| T8 | Fable N2 (the unsourced sentence) | The GPL bridge "discharges … with constant 1100 and standard axioms", present tense, for an unreleased artifact | Accepted (reworded, here and in the README) | Report, README (release copy and monorepo copy) and figure now say the bridge "is intended to discharge … ; it is unreleased (coming soon) and is not checked or reviewed here". The sentence was added to the README in the round-3 fixes at the author's request. |
+| T9 | Fable N3 | Check that Figure 1's green boxes match §4 | Checked | Green: GRH in grh-lean, RR Theorem 1, the group theorem with factorization, the nonresidue bound. These are exactly the items stated as proved here or upstream; the open hypotheses are in the red box. Recorded in FIDELITY.md. |
+| T10 | Fable Q2 | "Same GRH statement": text checked only for grh-lean; riemann-hypothesis commit not recorded; prior-work commits | Accepted | §6 now says both take `Statements.lean` from Alpöge's proof, text checked only for grh-lean, riemann-hypothesis commit not recorded; commits 649ccd8… and f34a548… are in the references. |
+| T11 | Fable Q5 | Appendix D sentence missing | Accepted | Added to §3.3 and to §7. |
+| T12 | Fable Q6 | Status bullet 1 dropped "So the bridged theorems are consequences of the unproved bound X" | Accepted | Restored. |
+| T13 | Fable Q7 | Cost accounting qualifiers | Accepted | As T1. |
+| T14 | Fable Q8 | Checks: third-party scan is report only (9 and 2 lines); comparator runs not part of `check-all.sh`; residual sandbox exposure; untested three-retry exit | Accepted | All four added to §5. |
+| T15 | Fable Q9 | `BachLemma21` for prime moduli; `BachSubgroupBound` stated with ≤; Prove2Me date; "Alpöge's proof" unexplained | Accepted | All four fixed (§§1, 4, 6). |
+| T16 | Fable (Lean statements) | Verify the GRH block against `CharSum.lean`; state the presentation differences (namespace prefixes, section binders) | Accepted | Diffed against `code/GrhConsequences/CharSum.lean`: identical. §2 now states the presentation differences. `primRoot_final_subgroup` is shown in full. |
+| T17 | Fable (status and authorship) | Page-1 status; who wrote the report; round history; vendor names, access modes, "one round" for the first committee; "condensed version of the reviewed README" | Accepted | As T5; §8 gives every round's verdicts (round 1 all "ready after revisions"; round 2 Carbon ready, Fable minor, Astra not ready; round 3 converged; report round), the first committee's vendors, access modes and single round, and "the model that wrote the work, including this report, never reviewed it". It notes the README was edited after its last review only for that round's fixes and path changes. The Fable/Anthropic caveat now says it applies to every round. |
+| T18 | Carbon 1 | §1 item (1) omits that the witness bound is derived in Lean from Bach 1997, Lemma 2.1, or a subgroup bound | Accepted | Added. |
+| T19 | Carbon 4 (optional) | Give the 22-module count in §5 | Accepted | Added. |
+
+## Files changed
+
+`paper/paper.tex`, `paper/refs.bib`, `paper/paper.pdf`, `paper/figures/chain.{d2,svg,pdf}`,
+`paper/FIDELITY.md`, `README.md` (report status, GPL-bridge sentence, figure caption), the
+release copy of the README (GPL-bridge sentence), and the top-level monorepo README (report
+status).

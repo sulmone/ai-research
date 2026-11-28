@@ -1,0 +1,2 @@
+.lake/packages/SubexponentialDeterministicFactoring/FactoringAux/Cross.lean:10:`Cx`.  Both identities are checked by `decide` on 12 Boolean variables (kernel reduction, no `native_decide`).
+.lake/packages/SubexponentialDeterministicFactoring/Challenge.lean:66:  sorry

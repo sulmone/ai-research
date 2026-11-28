@@ -1,0 +1,26 @@
+# lean4lean (bundled with Lean v4.35.0), `lean4lean --verbose --import <export>`, on exports of ONE declaration plus all its dependencies. grh-lean 72fead10, Lean v4.35.0. THP on, default stack, no flags.
+# cap: systemd MemoryMax in GiB, no swap. peak: GNU time max RSS (KiB x 1024, GB = 1e9 B) when the run finished; for killed/stopped runs: the last 30-s cgroup MemoryCurrent sample (bytes), marked "last sample".
+run	declaration	form	cap	result	wall	peak
+compact-tilt	tiltTheory (grh-compact)	compact edition, its own form	16 GiB	pass	2:41	0.97 GB (947,048 KiB)
+vU	tiltTheoryU	#5666 form (renamed copy): lemma tiltTheory_suppU + `have h_supp := ...` in the def	32 GiB	OOM-killed at cap, no verdict	26 min	last sample 34.0 GB
+vC	tiltTheoryC	compact form ported with readable lemma names	32 GiB	stopped by us, still growing, no verdict	20 min	reached 23.7 GB (last sample)
+a-tiltTheoryC._proof_2	dies_near proof of vC	compact-style congr(⟨$...⟩)	10 GiB	OOM-killed at cap, no verdict	8 min 46 s	last sample 10.5 GB
+a-tiltTheoryR._proof_9	h_supp proof (original)	aux theorem	10 GiB	pass	2:28	0.87 GB (854,316 KiB)
+a-tiltTheory_suppU	tiltTheory_supp lemma (#5666 form)	theorem	10 GiB	pass	2:30	0.87 GB (845,064 KiB)
+a-tiltTheoryU._proof_2	restrict_surjective field proof	aux theorem	10 GiB	pass	1:19	0.50 GB (489,716 KiB)
+a-tiltTheoryU._proof_3	dies_near field proof	aux theorem	10 GiB	pass	1:20	0.50 GB (493,100 KiB)
+a-tiltTheoryR._proof_14	restrict_surjective (original)	aux theorem	10 GiB	pass	1:20	0.50 GB (492,672 KiB)
+a-tiltTheoryC._proof_1	prime_smul (C form)	aux theorem	10 GiB	pass	0:54	0.37 GB (359,644 KiB)
+dS	tlt_smul	p-torsion field at structure's type	24 GiB	pass	1:06	0.37 GB (363,868 KiB)
+dZ	tlt_zariski	Zariski field (genericOver over Q) at structure's type	24 GiB	pass	2:13	0.69 GB (670,328 KiB)
+dPerf	tlt_perf	PerfectRing instance at ac's carrier	10 GiB	pass	2:00	0.73 GB (708,736 KiB)
+dAc	tlt_ac	acyclicity argument of h_supp	10 GiB	pass	2:24	0.84 GB (822,512 KiB)
+dMem	tlt_mem	h_mem argument of h_supp	10 GiB	pass	0:43	0.41 GB (396,768 KiB)
+dFac	tlt_fac	h_factor argument of h_supp	10 GiB	pass	0:42	0.40 GB (393,632 KiB)
+dTC	tlt_tc	TorsionCoeff part as its own def	10 GiB	pass	1:22	0.69 GB (670,404 KiB)
+dTH	tlt_th	Theory from tlt_tc, lemma applied in place (no have)	10 GiB	pass	2:09	0.96 GB (942,284 KiB)
+dTH2	tlt_th2	flat structure instance, lemma applied in place (no have)	10 GiB	pass	2:48	0.96 GB (936,660 KiB)
+dTH3	tlt_th3	`have h_supp` + TorsionCoeff part named (tlt_tc)	10 GiB	pass	2:45	0.96 GB (941,172 KiB)
+dTH4	tlt_th4	`have h_supp` + flat structure instance (= vU's shape, same aux theorems)	10 GiB	stopped by us at 6 min 31 s, still growing, no verdict	6 min 31 s	reached 8.7 GB (last sample)
+orig	New.Variety.tiltTheory (72fead10, before #5666)	original readable edition	64 GiB	OOM-killed at cap, no verdict	36 min	last sample 68.2 GB
+patched-tilt	New.Variety.tiltTheory (#5666 + this change)	patches/grh-lean-72fead10-full.patch	10 GiB	pass	1:59	0.96 GB (936,568 KiB)

@@ -1,0 +1,6 @@
+start 2026-11-27 14:34:39 export=qp.ndjson size=1303304458 memmax=16G timeout=1800s stack_kb=1048576 flags=--config:recDepth=500000
+end 2026-11-27 14:45:14 rc=1
+1795812314.624 	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:35.14
+1795812314.624 	Maximum resident set size (kbytes): 3436692
+1795812314.624 	Exit status: 1
+checker: uncaught exception: at _private.New.Determinant.Chain.Moduli.0.New.Data.quotientPair._proof_8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit

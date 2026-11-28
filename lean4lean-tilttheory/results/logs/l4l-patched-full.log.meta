@@ -1,0 +1,6 @@
+start 2026-11-27 11:52:33 export=patched-full.ndjson size=4485721032 memmax=32G timeout=10800s
+end 2026-11-27 12:27:46 rc=0
+1795804066.191 	Elapsed (wall clock) time (h:mm:ss or m:ss): 35:12.74
+1795804066.191 	Maximum resident set size (kbytes): 6448656
+1795804066.195 	Exit status: 0
+checker: checked 216561 declarations

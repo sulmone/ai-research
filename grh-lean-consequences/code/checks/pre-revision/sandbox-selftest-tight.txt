@@ -1,0 +1,11 @@
+NET: no network (connect failed)
+interfaces: lo 
+GrhConsequences/probe: read-only
+.lake/packages/mathlib/probe: read-only
+.lake/packages/GRH/grh-compact/probe: read-only
+.lake/packages/SubexponentialDeterministicFactoring/probe: read-only
+bridge/GrhBridge/probe: read-only
+.lake/build: writable
+bridge/.lake: writable
+.lake/packages/GRH/grh-compact/.lake: writable
+.lake/packages/SubexponentialDeterministicFactoring/.lake: writable

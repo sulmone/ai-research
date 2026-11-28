@@ -1,0 +1,12 @@
+# sha256 of the exports re-made after packaging (rerun-export-*), compared with results/repro/exports.sha256 (the measured exports)
+afc5d4e4f84f36a44efcda9a06397d1684dcccc8d63defa84177974be22996fd  reproA.ndjson
+a749c4aeb336340a624d3af76d567a81ca3e7093269c6d600318dcdd95a01ad3  reproA_same.ndjson
+097169335c425ba1741f09de3e7b522ccd58d6ca40751af67e5ad990beb9d9ec  ReproB.ndjson
+# sha256sum --check results/repro/exports.sha256 in the re-run output folder:
+reproA.ndjson: OK
+reproA_same.ndjson: OK
+ReproB.ndjson: OK
+# sizes (bytes):
+205851057 reproA.ndjson
+205851019 reproA_same.ndjson
+32775908 ReproB.ndjson

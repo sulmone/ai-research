@@ -1,0 +1,5 @@
+NET: no network (connect failed)
+lo 
+GRH src: read-only
+RR src: read-only
+GRH .lake: writable

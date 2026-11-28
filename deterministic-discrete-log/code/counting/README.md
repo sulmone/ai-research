@@ -1,0 +1,38 @@
+# What remains of the counting premise
+
+**The formalized discrete-logarithm theorem still assumes two results.** For each admissible choice of resource parameters, schedule machine and entry evaluator, `Closed` requires a contraction machine and bound that work for every admissible instance for those choices. `OneStep` asks for a resource-bounded packet decomposition with an indexed branch constructor and a child-entry evaluator. The general `Closed` and `OneStep` proofs remain open in this formalization. The results below prove parts of these requirements. [Premise definition](https://github.com/prove2me/formalpedia/blob/627eb1723e317cb70e78faccd41396ac0f5287d4/envs/0df444a/Definitions/Def_DetDLP_OpenAIAppendixD.lean) · [Liu, Zhang and Ren](https://eprint.iacr.org/2026/3020)
+
+| Question | Checked result and remaining obligation |
+|---|---|
+| Do the two local kernels agree? | At every grid node, DetDLP’s `localW` is Frontier’s integral Cauchy kernel evaluated at the DetDLP point. The coefficient expansion, divisibility and child-contraction identity follow for the same packing. The child networks on the right use Frontier’s representation. [Bridge](src/Bridge.lean) · [Packet identity](src/Packet.lean) |
+| Can a binary branch rank select its mode? | Ranking and unranking are inverse, including at budget zero. They select the exponents in the actual packet expansion. A suffix count for $v$ variables and budget $r$ occupies at most $1+v\lceil\log_2(r+1)\rceil$ bits. The public branch-order equivalence is proved. A numbered child description, its encoder and the bounded machines remain open. [Ranks and counts](src/Modes.lean) · [Packet modes](src/PacketModes.lean) · [Branch order](src/Branches.lean) |
+| Do the normalized point weights meet the guard? | The proofs establish point separation, the tapered valuation bound, integrality at the specified guard and preservation of the guarded sum under child replacement. A packet-local evaluator and the sharper branch-count bound still need proofs. [Points](src/Points.lean) · [Weights](src/Guard.lean) · [Recombination](src/Recombine.lean) |
+| Which instances of `Closed` admit one bounded machine? | One family has an isolated vertex and an arbitrary entry. A second has a matching of $2^{27}$ edges, growing truncation and a nonleaf root. Its equal entries cancel in characteristic two. Each proof chooses its machine before the unbounded input parameters. A general controller and its time and space proof remain open. [Resource quantifiers](src/Resource.lean) · [Isolated vertex](src/Family.lean) · [Matching and size obstruction](src/SplitFamily.lean) · [Ring transport](src/RingBridge.lean) |
+| Which conclusions require only `Closed`? | Degree-sensitive contraction, low-degree scalar contraction, deterministic factoring, primitive-root construction, and both branches of Stage I. All five still assume `Closed`. The existing Stage II uses both premise fields. [Five specializations and comparison](src/ClosedInterface.lean) · [Stage II dependency](https://github.com/prove2me/formalpedia/blob/627eb1723e317cb70e78faccd41396ac0f5287d4/envs/0df444a/Solutions/Sol_DetDLP_d4_guarded_terminal_from_appendix_d_2.lean) |
+
+A separate finite lemma bounds the success of a translated two-label test. In any finite additive group, at most half of the elements $x$ can satisfy $f(x)=z$ and $f(x+a)=v$ for fixed $a$ and distinct $z,v$. The successful set and its translate are disjoint and have equal size. [ShiftDensity](src/ShiftDensity.lean)
+
+## The conditional theorem
+
+Write $b=\lceil\log_2 p\rceil$. Given both premises, the formalized Theorem 1.1 supplies two deterministic machines. They solve prime-order elliptic-curve DLP over prime fields with $p>3$, and prime-field DLP with subgroup-membership testing. Their worst-case time is $2^{O(b/\sqrt{\log\log b})}$. Visited space is $2^{O(b/(\log b)^{1/4})}$. Small inputs have explicit guards. The comparison checks that the reconstructed proof inhabits the published statement. The premise is a theorem argument and therefore does not appear in the axiom list. [Conditional proof](src/Theorems/Thm_DetDLP_theorem_1_1_from_appendix_d.lean) · [Published type](src/PublishedType.lean) · [Earlier full replay](../../review/conditional-replay.md)
+
+## Reproduce the checks
+
+Use Linux, Bash, Python 3, Git, GNU coreutils, Bubblewrap and util-linux with unprivileged user namespaces. Use the exact Lean toolchain and prebuilt Mathlib packages in the pins directory. Set `LEAN_TOOLCHAIN_DIR` and `MATHLIB_PACKAGES` to absolute paths. Set `FORMALPEDIA_CHECKOUT` to an offline export at commit `627eb1723e317cb70e78faccd41396ac0f5287d4`. Each output variable must name a new directory with an existing parent. Run the commands from this directory in a memory-limited environment. The release check used a 24 GiB, zero-swap cap. [Toolchain](pins/lean-toolchain) · [Package pins](pins/lake-manifest.json) · [Pinned public export](https://github.com/prove2me/formalpedia/tree/627eb1723e317cb70e78faccd41396ac0f5287d4)
+
+With the 785 prebuilt Formalpedia dependencies available, set `FORMALPEDIA_OBJECTS` to their absolute root. Run the following commands. The first reconstructs all external source files and verifies all cached object hashes. The second compiles all release modules in a clean copy, kernel-checks each by name and compares the logs. Each sandbox has a disconnected network namespace. The release modules cannot see any previous root or release proof object through the search path. [Dependency checks](dependencies.sh) · [Release replay](replay.sh) · [Modules in build order](modules.txt) · [Expected logs](logs/expected/)
+
+```bash
+export DEPENDENCY_OUTPUT="$PWD/dependency-check"
+bash dependencies.sh
+export REPLAY_OUTPUT="$PWD/release-check"
+bash replay.sh
+```
+
+To create the Formalpedia cache from the offline checkout, unset `FORMALPEDIA_OBJECTS`. Set a fresh `DEPENDENCY_OUTPUT`, run `bash dependencies.sh`, then set `FORMALPEDIA_OBJECTS="$DEPENDENCY_OUTPUT/objects"` before running the release replay. The cold build compiles all 785 modules serially and checks each object digest. For a shorter compatibility test, `bash dependencies.sh --pilot` builds the first six modules in a fresh output directory, including an accepted theorem. Both modes consume prebuilt Mathlib. [Source reconstruction](prepare.py) · [Source manifests and licence information](SOURCE-NOTES.md) · [Object digests](pins/dependencies.sha256)
+
+## Evidence from this release
+
+All 27 release modules compiled and passed named kernel checks. The published-type proof and the conditional theorem report exactly `propext`, `Classical.choice` and `Quot.sound`. The kernel and mode audits also enumerate 234 and 289 theorem declarations respectively, including generated helpers. Each of their axiom lists was contained in those three axioms. For the Closed families and specializations, the source files print the dependencies of the named results. [Kernel and packet audit](logs/expected/Audit.compile) · [One-step audit](logs/expected/Checks.compile) · [Representative axiom prints](logs/expected/AxiomExamples.compile) · [Published-type check](logs/expected/PublishedType.compile)
+
+The release pass checked all 785 imported source transformations against both digests and checked every cached object. A cold-build pilot independently reproduced six of those objects byte-for-byte. The earlier independent replay compiled the entire closure from empty project storage. Its per-module evidence appears in the review record. [Dependency cache](logs/dependency-cache.log) · [Cold-build pilot](logs/dependency-pilot.log) · [Earlier full replay](../../review/conditional-replay.md)

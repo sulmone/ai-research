@@ -1,0 +1,323 @@
+% paper.tex: short technical report on lean4lean-tilttheory.
+% Built only from the reviewed README.md of this project; FIDELITY.md maps every section to its
+% source. No claim here goes beyond the README.
+% Build with pdflatex: sh paper/build.sh
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Unicode symbols used in the Lean code
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{22D9}{\ensuremath{\ggg}}
+\fvset{fontsize=\footnotesize,frame=leftline,framesep=6pt,xleftmargin=8pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\urlstyle{same}
+\sloppy
+
+\title{lean4lean and \texttt{New.Variety.tiltTheory}: removing one \texttt{have}\\[4pt]
+\large Technical report}
+\author{Diana Sulmone\thanks{Produced by AI systems under her direction, coordinated by her
+self-hosted home AI system. Review status: the project README was reviewed by an AI committee
+(GPT-6.2 Astra, Gemini 4 Carbon, Claude Fable 5.2) in three rounds; all three reviewers:
+``ready after minor fixes''; the fixes are applied. Sections 1--5 and 7--9 of this report were condensed from the README without a separate review; the addendum of 28 November 2026 (Section~\ref{sec:repro} and the credit to upstream work) was checked in its own committee round. No human
+has refereed the work. Every reported number is checked mechanically against the run records
+(\texttt{code/scripts/verify-numbers.py}).
+The addendum of 28 November 2026 (Section~\ref{sec:repro}, credit to earlier upstream work) was
+checked by the AI committee and an outside model.
+See Section~\ref{sec:ai}.}}
+\date{27 November 2026; addendum 28 November 2026. License: Apache 2.0. Code and records: \texttt{code/} and
+\texttt{results/} of this project.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the \texttt{main} branch of the Lean~4 project \texttt{leanprover-community/riemann-hypothesis}
+(commit \texttt{8c828eda}, Lean v4.37.0-rc1), the independent kernel checker lean4lean, run on
+the definition \texttt{New.Variety.tiltTheory} with all its dependencies, is killed at a 32~GiB
+memory cap. A one-file change that removes one \texttt{have} binding from the body of that
+definition, and applies the bound lemma in place, lets lean4lean accept the patched export of the same declaration with its dependencies in
+3~min~39~s with a peak of 1.85~GB. The change keeps the type of \texttt{tiltTheory} and every
+theorem statement, and the new definition is definitionally equal to the old one. A controlled
+bisection on the earlier toolchain (Lean v4.35.0) points to the \texttt{have} together with the
+flat structure instance as the trigger. The change itself was proposed earlier, in the
+repository's unmerged pull request \#5996~\cite{pr5996}; this report contributes measurements of
+it. On a 30-line Mathlib-only file, lean4lean's memory grows to a 16~GiB cap while Lean's kernel
+takes seconds; we think, without demonstration, that this is related. End-to-end lean4lean
+verification of \texttt{main} remains open, for a separate reason: lean4lean stops on the whole
+solution export at another declaration, \texttt{New.Data.quotientPair.\_proof\_8}, with and
+without the change. Lean's own replay checker \texttt{leanchecker}, run on that module, rejects
+the same declaration (issue \#7560~\cite{issue7560} reports this for the whole export); a second
+small file reproduces the same build-versus-replay behaviour at its own auxiliary proof.
+\end{abstract}
+
+\section{Summary}\label{sec:summary}
+
+\begin{itemize}
+\item \textbf{Main result.} On \texttt{main} (8c828eda), the two targeted runs below differ only
+by the change (Table~\ref{tab:main}).
+\item \textbf{Controlled bisection (v4.35.0).} With the same auxiliary theorems, only the shape of
+the definition body changes. The \texttt{have} together with the flat structure instance reached
+8.7~GB (last sample) after 6.5~min, still growing, and was stopped with no verdict; without the
+\texttt{have} it passes at 0.96~GB; with the \texttt{have} but the \texttt{TorsionCoeff} part
+named as its own \texttt{def} it also passes at 0.96~GB. Removing the \texttt{have} is a
+sufficient fix; naming the \texttt{TorsionCoeff} part is another. On v4.37 the bisection was not
+repeated; there the mechanism is by analogy.
+\item \textbf{PR \#5666 alone does not fix it.} PR \#5666 by dga471~\cite{pr5666} (merged
+2026-11-26) moved the proof of \texttt{h\_supp} into the lemma \texttt{tiltTheory\_supp} but kept
+the \texttt{have}. Its merge commit is the merge base with 8c828eda (GitHub compare API), and
+\texttt{main}'s file contains its lemma and the line
+\texttt{have h\_supp := tiltTheory\_supp Ω M ac}; so the ``unchanged'' row of
+Table~\ref{tab:main} is \texttt{main} with \#5666. On v4.35.0 the \#5666 form was also killed at
+a 32~GiB cap.
+\item \textbf{Prior work.} Sutherland's verification page~\cite{sutherland} documented the
+problem, on another machine, for grh-lean~\cite{grhlean} 72fead10 before \#5666. The removal of
+the \texttt{have} was proposed earlier in the unmerged PR \#5996~\cite{pr5996}; the idea is not
+ours (Section~\ref{sec:prior}).
+\item \textbf{Reproducers.} \texttt{ReproA} (lean4lean memory) and \texttt{ReproB} (build versus
+replay, known upstream as issue \#7560) (Section~\ref{sec:repro}).
+\item \textbf{Open.} End-to-end lean4lean verification of \texttt{main} (Section~\ref{sec:qp}).
+\end{itemize}
+All numbers are measured here unless stated otherwise. Our measurements and Sutherland's come
+from different machines and are compared only as such. GB $=10^9$ bytes, GiB $=2^{30}$ bytes;
+caps are systemd \texttt{MemoryMax} values with no swap; ``peak'' for a finished run (except in Section~\ref{sec:repro}, where it is the cgroup's \texttt{memory.peak}) is GNU
+\texttt{time}'s maximum resident set size (KiB $\times$ 1024); for killed or stopped runs we give
+the cap or the last cgroup sample. Wall times are indicative: the host was shared.
+
+\section{The change}\label{sec:change}
+
+Only \texttt{src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean} changes
+(\texttt{code/patches/main-8c828eda.patch}); besides the body below, the lemma's docstring and two
+comments are reworded.
+\begin{Verbatim}
+ def tiltTheory {p : ℕ} (Ω : Type) [CommRing Ω] [InvertsPrime Ω p] [Algebra Ω ℂ_[p]]
+     (M : ModuleCat OFlat) (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
+     Theory (genericTestOver Ω) :=
+-  have h_supp := tiltTheory_supp Ω M ac
+   { functor := tilt ⋙ moduleCoeff (tensorCoeff M)
+ ...
+     restrict_surjective c I :=
+-      (h_supp c I).1 (ULift.map_surjective.2 (LinearMap.rTensor_surjective M Quot.exists_rep))
++      (tiltTheory_supp Ω M ac c I).1
++        (ULift.map_surjective.2 (LinearMap.rTensor_surjective M Quot.exists_rep))
+ ...
+-        c.mem_nearZeros_of_rTensor_eq_zero I M x.down (congrArg ULift.down ((h_supp c I).2 x hx))
++        c.mem_nearZeros_of_rTensor_eq_zero I M x.down
++          (congrArg ULift.down ((tiltTheory_supp Ω M ac c I).2 x hx))
+\end{Verbatim}
+\textbf{Fidelity.} The signature lines are not in the diff, and no theorem statement changes.
+The only data field, \texttt{functor}, is unchanged; the other four fields are proofs.
+\texttt{code/checks/Fidelity.lean} re-elaborates the original definition, verbatim, as
+\texttt{tiltTheoryOrig} in the patched environment and proves
+\texttt{tiltTheory Ω M ac = tiltTheoryOrig Ω M ac := rfl}; Lean accepts it, and both have the same
+type. \texttt{\#print axioms} gives \texttt{[propext, Classical.choice, Quot.sound]} for each of the
+five theorems, with and without the change; this shows only which axioms are used. With the
+reworded docstring the whole solution export is byte-identical to the one measured.
+
+\section{Results on \texttt{main} (Lean v4.37.0-rc1)}\label{sec:main}
+
+Pins: repository 8c828eda~\cite{rhrepo}, Lean v4.37.0-rc1~\cite{lean4}, Mathlib 31ce06ea, TauCeti
+2a9233e5 (full commits in the README). The checker is the toolchain's bundled lean4lean, run as
+\texttt{lake comparator} runs it (\texttt{lean4lean --import <export>}); its binary is
+byte-identical to the one bundled with v4.35.0. Exports come from the bundled \texttt{leanexport}
+(lean4export 3.1.0).
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lLlll@{}}
+\toprule
+run & export & lean4lean & time & peak memory\\
+\midrule
+\texttt{m-before} & \texttt{tiltTheory} + deps, unchanged & killed at the 32 GiB cap, no verdict & 20 min 40 s & reached the cap\\
+\texttt{m-after} & \texttt{tiltTheory} + deps, with the change & accepted, 77,924 declarations & 3 min 39 s & 1.85 GB\\
+\texttt{m-before-aux2} & unchanged, everything except \texttt{def tiltTheory} & accepted, 77,926 declarations & 2 min 35 s & 1.85 GB\\
+\bottomrule
+\end{tabularx}
+\caption{Targeted exports on \texttt{main} (\texttt{leanexport Lib.PadicComparison.Primitive.PeriodCoefficients -- New.Variety.tiltTheory}).}
+\label{tab:main}
+\end{table}
+
+\texttt{m-before} grew from 0.9~GB at 2~min to 30.8~GB at 18~min (cgroup samples). Its log does
+not show which declaration it was on (lean4lean's output is buffered). A declaration-set
+comparison shows that \texttt{m-before} minus \texttt{m-before-aux2} is exactly
+\texttt{def New.Variety.tiltTheory}, and \texttt{m-before-aux2} ran with the same THP setting as
+\texttt{m-before}. We infer that the cost on \texttt{main} is in checking the definition
+\texttt{tiltTheory}; the log of \texttt{m-before} does not show it directly. The counts reconcile
+when lean4lean's counting of the four \texttt{quot} records as one is taken into account.
+
+\section{Bisection and controls (Lean v4.35.0)}\label{sec:bisect}
+
+On grh-lean 72fead10 (readable edition, Mathlib 56a00585), Lean moves every proof inside
+\texttt{tiltTheory} into an auxiliary theorem, so the body is small:
+\texttt{have h\_supp := \dots; \{ functor := \dots, prime\_smul\_eq\_zero := \_proof\_10 \dots,
+\dots \}}. The tested auxiliary theorems pass alone (0.37 to 0.87~GB), and each field restated at
+the exact type the structure expects passes (0.37 to 0.84~GB). The compact port has a second,
+separate slow part: its \texttt{dies\_near} proof was killed at a 10~GiB cap on its own.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lLll@{}}
+\toprule
+row & \texttt{tiltTheory} / body & lean4lean & peak memory\\
+\midrule
+\texttt{orig} & at 72fead10 (before \#5666) & killed at the 64 GiB cap after 36 min & reached the cap\\
+\texttt{vU} & \#5666 form (renamed copy) & killed at the 32 GiB cap after 26 min & reached the cap\\
+\texttt{patched-tilt} & \#5666 + this change & accepted, 1 min 59 s & 0.96 GB\\
+\texttt{compact-tilt} & compact edition, its own form & accepted, 2 min 41 s & 0.97 GB\\
+\texttt{vC} & compact form ported to the readable edition & stopped by us after 20 min & reached 23.7 GB (last sample)\\
+\midrule
+\texttt{dTH4} & \texttt{have} + flat structure instance & stopped by us after 6 min 31 s, growing & reached 8.7 GB (last sample)\\
+\texttt{dTH2} & no \texttt{have}; lemma applied in place & accepted, 2 min 48 s & 0.96 GB\\
+\texttt{dTH3} & \texttt{have}; \texttt{TorsionCoeff} part named as a \texttt{def} & accepted, 2 min 45 s & 0.96 GB\\
+\bottomrule
+\end{tabularx}
+\caption{Targeted exports on v4.35.0. Bottom: three body shapes with the same auxiliary theorems.}
+\label{tab:v435}
+\end{table}
+
+So the cost is in checking the definition body when the \texttt{have} and the flat structure
+instance occur together, not in the tested proofs. Why lean4lean is slow on it is a hypothesis,
+not traced in its source: a \texttt{have} inside a definition is a \texttt{let} for the kernel,
+and with the flattened instance some check of the body in lean4lean may stop sharing work.
+Lean's own kernel accepts the same body quickly.
+
+On the whole solution export (v4.35.0), \#5666 + this change: lean4lean checked 216,561
+declarations in 35~min~13~s at 6.60~GB on this host. For comparison only, Sutherland's page
+reports 2~h~35~min and 332~GB on his machine for 72fead10 before \#5666~\cite{sutherland}.
+
+\section{The \texttt{quotientPair} stop}\label{sec:qp}
+
+On the whole solution export of \texttt{main}, lean4lean fails on the 137,296th declaration with
+``(kernel) deep recursion detected'' at
+\texttt{\_private.New.Determinant.Chain.Moduli.0.New.Data.quotientPair.\_proof\_8}, before it
+reaches \texttt{tiltTheory}, both with the change (11~min~9~s, 6.45~GB) and without it
+(9~min~5~s, 6.46~GB). The change does not touch that file. In the lean4lean source we
+read~\cite{lean4lean}, the message is thrown when the fuel \texttt{recDepth} (default 50,000)
+runs out; the bundled binary accepts \texttt{--config:recDepth=N}, and declarations are checked in
+a worker thread whose stack comes from \texttt{LEAN\_STACK\_SIZE\_KB}. On the export of
+\texttt{quotientPair} with its dependencies, none of the tested settings completed:
+\texttt{LEAN\_STACK\_SIZE\_KB} 1 or 4~GiB (same message, 2.28~GB);
+\texttt{recDepth} 500,000 (same message, 3.52~GB); 2,000,000 with a 1~GiB stack (``Stack overflow
+detected. Aborting.'', 9.06~GB); 5,000,000 with a 4~GiB stack (same message, 27.17~GB). These runs
+do not show whether more fuel and stack would suffice or whether the check terminates; the
+message can also come from a stack guard, and at the last setting we cannot tell which limit was
+hit. The build accepts the proof, but Lean's own replay checker \texttt{leanchecker} rejects the
+same declaration with the same message (Section~\ref{sec:repro}); issue \#7560~\cite{issue7560}
+reports this for the whole export of \texttt{main}, with its cause, and PR \#8358~\cite{pr8358}
+proposes a fix. (An earlier version of this report said that Lean's kernel accepts the proof; that
+holds only for the kernel check during the build.) Not done: turning that proof into an axiom and
+checking the rest of the whole export.
+
+\section{Minimal reproducers}\label{sec:repro}
+
+Two Mathlib-only files in \texttt{code/repro/}, run with Lean v4.37.0-rc1 and Mathlib 31ce06ea
+(commands, expected outcomes and the main runs: \texttt{code/repro/README.md}; records:
+\texttt{results/repro/}, where peak memory is the cgroup's \texttt{memory.peak} and every cap is
+16~GiB; the OOM kills are memory-cgroup kills in the kernel log). After packaging, the files were
+run again outside the sandbox (11 commands, with Mathlib and its dependencies on
+\texttt{LEAN\_PATH}): each had the same outcome and the exports are byte-identical (lean4lean on
+the two \texttt{ReproA} exports was not re-run).
+
+\textbf{ReproA} (30 lines) builds in \texttt{MetaM}, and adds with \texttt{addDecl}, the theorem
+$\forall\, p\ (h_1\ h_2 : \texttt{Fact p.Prime}),\ L = R$, proved by \texttt{Eq.refl L}, where
+$R$ is the metric space structure of \texttt{PadicAlgCl p} built with $h_2$ and $L$ the same term
+built with $h_1$, in weak head normal form. The term is synthetic. \texttt{lean} accepts the file
+in 7.4~s; \texttt{leanchecker} on a module with only this theorem takes 2.2~s at 0.20~GB. lean4lean
+on its export is killed at the 16~GiB cap after 6~min~51~s, with no verdict; a diagnostic build of
+lean4lean \texttt{master} behaves the same way. The control with $h_1$ on both sides passes in
+1~min~14~s at 1.55~GB. It is the smallest such case we found. Its link to \texttt{tiltTheory} is an
+inference from stack samples of the diagnostic build (not shipped), which showed comparisons of
+\texttt{PadicComplex p} structures whose \texttt{Fact p.Prime} arguments were different proofs; \texttt{ReproA} has
+neither the \texttt{have} nor the flat structure instance of Section~\ref{sec:bisect}. We found no
+report of it in the titles of all lean4lean issues and pull requests, nor in GitHub issue searches
+in lean4lean and leanprover/lean4 (2026-11-28 UTC; queries in
+\texttt{results/external/upstream-items.txt}); we did not search Zulip.
+
+\textbf{ReproB} is a \texttt{module} file with one theorem,
+\texttt{(x y : ℝ) (h1 : 1e6 * x ≤ y) (h2 : 1 ≤ x) : 0 < y := by grind}. \texttt{lean} accepts it
+(0.8~s). Without \texttt{module}, the proof term that \texttt{grind} produces for the same
+statement is rejected with ``(kernel) deep recursion detected'' (1.1~s). \texttt{leanchecker
+ReproB}, which replays the compiled module, rejects its auxiliary proof
+\texttt{\_private.ReproB.0.reproB.\_proof\_1\_1} with the same message (1~min~3~s, 9.09~GB). With
+\texttt{LEAN\_STACK\_SIZE\_KB=409600} set it gives the same error (21~s, 3.81~GB); with 4194304 it
+was killed at the cap. lean4lean rejects the same declaration (6.5~s, 0.32~GB). Issue
+\#7560~\cite{issue7560} of the repository already reports this for \texttt{main}, with its own
+Mathlib-only reproducer, and explains that inside a \texttt{module} Mathlib's real arithmetic is not
+exposed to the kernel, while a replay sees every definition; PR \#8358~\cite{pr8358} proposes a
+fix, and Lean issue \#15607~\cite{lean15607} is related. We made \texttt{ReproB} before we read
+\#7560, so our runs confirm it independently; we did not check its explanation.
+
+This is a discrepancy between build and replay, on this toolchain. It is \emph{not} a
+demonstration of unsoundness: the experiment shows no accepted false statement, and the replays
+reject a proof. Nor is it shown to be a kernel bug. Whether the compiled term is well-typed in the
+full environment, and whether a replay could check it with a higher recursion limit, more stack or
+more memory, were not established (\#7560 reports that \texttt{quotientPair.\_proof\_8} still
+fails at \texttt{maxRecDepth} 65536). For re-checking projects that use the module system, a
+successful build does not imply a successful replay; a re-check must run the replay.
+
+\section{Prior work}\label{sec:prior}
+
+The idea of the change is not ours. The repository's PR \#5996~\cite{pr5996} (opened and closed on
+26 November 2026, not merged) proposed, among many other changes, to take the
+\texttt{have h\_supp} out of \texttt{def tiltTheory} so that it is a direct constructor; we found
+it after the measurements. PR \#5666 cites a Zulip report that lean4lean runs out of memory on
+\texttt{tiltTheory} (we did not read it).
+
+Sutherland's verification page~\cite{sutherland} reports for the readable edition of grh-lean
+72fead10 (Lean v4.35.0, before \#5666) that lean4lean ``took 2 h 35 min and 332 GB, of which
+2 h 12 min (7,917,635 ms by its own report) went on the single definition
+New.Variety.tiltTheory''. PR \#5666 by dga471~\cite{pr5666} extracted \texttt{h\_supp} into a lemma.
+This work adds measurements: that \#5666 alone does not fix it; the effect of removing the
+\texttt{have} on both toolchains, with a controlled bisection and controls; the localization to
+\texttt{def tiltTheory} by declaration sets; and the reproducer \texttt{ReproA}. The
+\texttt{quotientPair} stop is known upstream~\cite{issue7560,pr8358}, and \texttt{ReproB} reproduces
+the behaviour that \#7560 reports.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item End-to-end lean4lean verification of \texttt{main} is not done (Section~\ref{sec:qp}).
+\item The ``before'' runs have no verdict: they were killed at their caps.
+\item The mechanism inside lean4lean is a hypothesis; on v4.37 it is by analogy with v4.35.0.
+\item Only one host was used; wall times are indicative. Some runs used a wrapper that disables
+transparent huge pages; the README records which.
+\item The link between \texttt{ReproA} and \texttt{tiltTheory} is an inference, and a gap
+remains: the bisection points to the \texttt{have} and the flat structure instance, which
+\texttt{ReproA} does not have. The standalone recipe was not run as written.
+\item The v4.35.0 re-exports are tied to the measured exports by size, except
+\texttt{patched-full}, whose sha256 was recorded at measurement time and matches.
+\end{itemize}
+
+\section{AI disclosure and review status}\label{sec:ai}
+
+An LLM agent (Claude, in Claude Code) ran the builds, exports and checker runs, designed the
+bisection, and wrote the README and this report, under the author's direction; the runs were
+sandboxed (no network, untrusted sources read-only). The agent checked the table numbers against
+the run logs. The README was reviewed by an AI committee (GPT-6.2 Astra, Gemini 4 Carbon, Claude
+Fable 5.2) in three rounds; all three ended ``ready after minor fixes'', and the fixes are applied
+(\texttt{review/}). The addendum of 28 November 2026 (Section~\ref{sec:repro} and the credit to
+upstream work) was checked by the same committee and by an outside model
+(\texttt{review/ADDENDUM-2026-11-28.md}). The authoring model never reviewed the work; one reviewer seat (Claude Fable
+5.2) is an Anthropic model, as is the authoring agent. This report is condensed from that README (\texttt{paper/FIDELITY.md}); apart from the
+addendum, which the committee read in the report as well, it has not been reviewed separately. No human has refereed the work. Every number in the README, in this report and
+in the result tables is checked mechanically against the run records by
+\texttt{code/scripts/verify-numbers.py}: 490 numbers OK, 10 exempt, 0 mismatches, 0 without a source; its self-test, which changes one number at a time (three cases) in a
+copy, fails as it should.
+
+\bibliographystyle{plain}
+{\footnotesize\setlength{\itemsep}{0pt}
+\bibliography{refs}}
+\end{document}

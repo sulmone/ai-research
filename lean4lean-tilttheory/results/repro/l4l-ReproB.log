@@ -1,0 +1,27 @@
+[7370 lines of the form 'adding <kind> <name>' (lean4lean --verbose, one per declaration) omitted from this copy]
+uncaught exception: at _private.ReproB.0.reproB._proof_1_1: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+Command exited with non-zero status 1
+	Command being timed: "bwrap --unshare-all --die-with-parent --new-session --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin --ro-bind /etc/ld.so.cache /etc/ld.so.cache --proc /proc --dev /dev --tmpfs <sbx-tmp> --ro-bind <elan>/toolchains/leanprover--lean4---v4.37.0-rc1 <elan>/toolchains/leanprover--lean4---v4.37.0-rc1 --ro-bind <elan>/toolchains/leanprover--lean4---v4.36.0 <elan>/toolchains/leanprover--lean4---v4.36.0 --ro-bind <elan>/toolchains/leanprover--lean4---v4.37.0-rc1/bin <elan>/toolchains/leanprover--lean4---v4.37.0-rc1/bin --ro-bind <exports>/ReproB.ndjson <sbx-tmp>/export.ndjson --chdir <sbx-tmp> --setenv LEAN_ABORT_ON_PANIC 1 --setenv PATH <elan>/toolchains/leanprover--lean4---v4.36.0/bin:/usr/bin <elan>/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean4lean --verbose --import <sbx-tmp>/export.ndjson"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 125
+	Voluntary context switches: 2
+	Involuntary context switches: 0
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+cgroup memory.peak 317698048

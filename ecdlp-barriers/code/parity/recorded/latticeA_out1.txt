@@ -1,0 +1,13 @@
+PARI stack size set to 8000000000 bytes, maximum size set to 8000000000
+a u M | N | h | #nodes sum_q | v*(D.1 p_t) | v*(all p_t=1) | p*_unif (min uniform p for parity) | max D.1 p_t | max exact (D.9) loss+1 | product-family lower bound on max p_t
+2 2 3 | 21 | 5 | 6 50 | 197 | 0 | 13 | 233 | 58 | >= 10 (q' levels [3, 3, 0])
+2 2 4 | 28 | 6 | 6 60 | 240 | 0 | 17 | 289 | 70 | >= 13 (q' levels [5, 4, 0])
+3 2 2 | 30 | 3 | 12 60 | 202 | 0 | 22 | 257 | 75 | >= 15 (q' levels [2, 2, 0, 0])
+3 3 2 | 30 | 2 | 14 68 | 138 | 0 | 13 | 193 | 63 | >= 11 (q' levels [2, 2, 2, 0])
+3 2 3 | 45 | 5 | 12 100 | 334 | 0 | 32 | 417 | 127 | >= 22 (q' levels [4, 3, 0, 0])
+3 3 3 | 45 | 3 | 14 102 | 206 | 0 | 19 | 289 | 96 | >= 16 (q' levels [3, 3, 3, 0])
+3 3 4 | 60 | 4 | 14 136 | 273 | 0 | 25 | 385 | 129 | >= 21 (q' levels [4, 4, 4, 0])
+
+real	0m6.564s
+user	0m5.748s
+sys	0m0.879s

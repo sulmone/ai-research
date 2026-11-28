@@ -1,0 +1,8 @@
+part1 N1=2000000: odd composites with least witness > 2 ln^2 n: 0 []
+part1 worst ratio a/ln^2 n: n=9 a=2 ratio=0.4143
+part1 histogram of least witness: {2: 850994, 3: 70, 5: 3}
+part2 N2=30000: n with a proper subgroup containing all 1..floor(2 ln^2 n): 1 [2]
+
+real	5m59.819s
+user	5m59.703s
+sys	0m0.038s

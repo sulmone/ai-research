@@ -1,0 +1,10 @@
+'Cslib.Circuits.Frontier.kernelValue_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.deformedContraction_eq_sum_prod_contraction_child' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Cslib.Circuits.Frontier.TensorNetwork.deformedContraction_cauchyValueMatrix_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Polynomial.neg_le_padicValRat_eval_zero_hermiteBasis_taper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepGuard.point_sub_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepGuard.weight_guard' depends on axioms: [propext, Classical.choice, Quot.sound]

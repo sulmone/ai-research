@@ -1,0 +1,357 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\title{Pairwise encoding of contraction modes and a conditional one-sixth time bound for prime-field discrete logarithms}
+\author{Diana Sulmone and Astra (GPT-6.2 Astra)}
+\hypersetup{pdftitle={Pairwise encoding of contraction modes and a conditional one-sixth time bound for prime-field discrete logarithms},
+            pdfauthor={Diana Sulmone and Astra (GPT-6.2 Astra)}}
+\date{28 November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+In an explicit terminal-preserving Cauchy--Hermite expansion, each mode
+has one source group and one target group. We enumerate the total mode
+weight assigned to each unordered pair, then let the residual contraction
+sum the mode vectors via binary wires between the two endpoints. The
+combined width of those wires is $O(b)$ at a new choice of parameters.
+Uniform padded packets also bound the width incident to each child.
+Assume the arithmetic and scalar contraction bounds of Liu, Zhang and Ren
+and the explicit terminal-preserving Cauchy--Hermite construction of
+OpenAI and Long for a growing number of groups. Use Dirichlet GRH or the
+machine-checked seven-eighths zero-free strip for factor coverage.
+For one prime $p$ of bit length $b=\lceil\log_2 p\rceil$ and arbitrary
+units $a,h$, the algorithm decides whether $h\in\langle a\rangle$ and
+returns the least nonnegative logarithm when it exists. The conditional
+paper bound is $2^{O(b/(\log b)^{1/6})}$ deterministic bit operations
+and polynomial working space, including all preparation for this input.
+\end{abstract}
+
+\section{Arithmetic setup and statement}
+Let $p$ be prime, $b=\lceil\log_2p\rceil$,
+$L=\lceil\log_2(b+2)\rceil$, $m=\lceil b/L\rceil$, and
+$R=2^{\lceil L^{1/3}\rceil}$. All logarithms of running-time parameters are binary. The group is
+$\mathbb F_p^\times$. The input consists of $p$ and two units, with
+no primitive-root promise and no precomputed table specific to $p$.
+Liu, Zhang and Ren price this deterministic problem at
+$2^{O(b/\sqrt{\log\log b})}$ under an explicit counting-engine construction
+\cite{lzr}. Long's variable number of groups gives a separate
+space improvement and a distinct after-preprocessing query profile
+\cite{long}. The bound below charges both generator logarithms and
+the entire preprocessing cost to the same input. The earlier paper
+\emph{Short integer factors and coefficient digits in deterministic
+prime-field discrete logarithms} obtained the one-eighth bound. Its
+polynomial-space refinement streamed the grouped lookups. We keep that
+refinement and change how the residual contraction sums the modes.
+
+For the arithmetic supply put $y=100(b+1)2^{\lfloor b/m\rfloor+1}$ and
+$X=y^8$. Use a separate coordinate block with the same positive integers
+$1,\ldots,X-1$ in each of $m$ positions. There are polynomially many
+coordinates since $b/m\le L$ and $X=O(b^{16})$. For sufficiently
+large $b$ one has $X<p$. Suppose $y\ge12$ and $X<p\le2^b$.
+Use the machine-checked nonvanishing of Dirichlet $L$-functions for
+$\Re(s)>7/8$ away from the principal pole \cite{strip}. Write
+$S_\chi=\sum_{1\le n<X}\Lambda(n)(1-n/X)\chi(n)$. The triangular
+estimates in the short-cover development \cite{cover} give $S_1\ge
+y^8/20$ and $|S_\chi|\le5(b+1)y^7$ for each nonprincipal character,
+which is primitive modulo $p$. By character orthogonality the principal
+contribution for each target is $S_1^m/(p-1)$. Relative to it, the
+total error is at most $(p-2)(100(b+1)/y)^m<1$, since
+$m(\lfloor b/m\rfloor+1)>b$. Each target has positive mass, hence an
+exact $m$-factor representation. Pair each witness factor with $1$ in
+its block to obtain the two slots of \cite{lzr}. Direct enumeration of
+powers handles the finitely many bit lengths outside the asymptotic range.
+
+Under Dirichlet GRH, use the integers through $Y=b^8$ instead of the
+interval below $X$. The nonprincipal character sum over primes is
+$O(\sqrt{Y}\log^2(pY))$ \cite{yau}. The principal prime sum is
+$\gg Y/\log Y$. The ratio is $O(b^{-2}\log b)$, whose $m$th power
+times $p$ is at most $2^{-b+o(b)}$. Positive mass again gives a
+representation. The algorithm can enumerate all integers through $Y$.
+
+\begin{theorem}
+Assume the arithmetic and closed/degree-sensitive contraction bounds of
+Liu--Zhang--Ren (LZR), and the explicit terminal-preserving packet,
+mode and tapered-Hermite construction of OpenAI \cite{oai} and Long
+\cite{long} for a growing number of groups. Use either coverage route
+above. Given arbitrary units $a,h$ modulo a prime $p$, a deterministic
+multitape machine decides whether $h\in\langle a\rangle$ and, if so,
+returns the least $x\ge0$ with $a^x=h$. It uses $2^{O(b/L^{1/6})}$ bit
+operations and polynomial working space including preparation, in the
+model of \cite{lzr}. Here $L=\lceil\log_2(b+2)\rceil=\Theta(\log b)$
+as $b\to\infty$.
+\end{theorem}
+
+Write $k=\lceil\log_2 X\rceil$ on the strip route and
+$k=\lceil\log_2(Y+1)\rceil$ on the GRH route. Both give $k=\Theta(L)$.
+On each side group the $2m$ original slots into $R$ nearly equal
+groups, keeping each individual slot's lookup and every prefix pin.
+At a specified $O(b/R)$-bit integer product word, sum the products of
+the signed slot jets over the local tuples with that exact product.
+One coefficient modulo the original $2^{P_0}$ costs
+$2^{O(b/R)}\operatorname{poly}(b)$ time in polynomial space by streaming
+the local slot choices. Zero or an unattainable product returns zero.
+Here $P_0=O(mb)$ and jet length $8m+3$ are polynomial in $b$.
+Externally choose one retained degree and one digit of the canonical
+coefficient per group. With digit width $\lfloor b/G\rfloor$ for the
+$G\le2R$ groups, this uses $2^{O(RL)}$ choices. For a fixed choice all
+grouped lookup entries are nonnegative scalars. At most $2^\beta$
+product-word assignments can pass the parsimonious core, where
+$\beta=\Theta(b)$ is their total bit width. Precision $P_*=2+\beta+b$
+suffices for this digit sum. Restore digit weights, total degrees,
+original precision and the source's nonnegative Newton test afterwards.
+Stage I uses scalar counts and the same original-bit prefix tests.
+
+Remove the grouped lookups. The remaining Boolean product and comparison
+core uses $S=\Theta(b\log R)$ internal edges, degree $O(b^{3/4})$ and
+distinct hosts for its $\beta$ open bits, by the balanced exact integer
+product trees and LZR multiplication gadgets. Pad to exactly $S$ with
+components of value one. These facts apply also to the single-side
+prescribed-residue query.
+
+\paragraph{Exact separator and extraction.}
+For two block-respecting tuples of $w_0=2m$ slots satisfying
+$\prod_i Y_i=g\prod_i X_i\bmod p$ for a chosen primitive root $g$,
+set $d=\Lambda_y(Y)-\Lambda_y(X)$. Here $\Lambda_y$ sums the
+candidate block labels, lifted to $[0,p-2]$. LZR's nonnegative polynomial is
+\[
+  Q_0(d)=\prod_{j=-w_0}^{w_0}\bigl(d-1-j(p-1)\bigr)^2.
+\]
+It vanishes precisely for the required congruence over the allowed
+integer range. Its Newton expansion is an integer linear combination
+of $\binom d j$ through degree $8m+2$. For group $c$ put $d_c=\sum_{i\in c}\sigma_i y_{i,x_i}$,
+where $y_{i,x_i}$ is the candidate label of slot value $x_i$ and
+$\sigma_i$ is $+1$ on $Y$ and $-1$ on $X$. The Chu--Vandermonde
+identity $\prod_c(1+z)^{d_c}=(1+z)^d\bmod z^{8m+3}$ expands
+$\binom d j$ as the sum of $\prod_c\binom{d_c}{j_c}$ over
+$\sum_c j_c=j$. For a product-word pin $n_c$ the $j_c$th grouped
+coefficient sums $\binom{d_c}{j_c}$ over valid original
+tuples with $\prod_{i\in c}x_i=n_c$ and consistent with the
+individual-slot prefix. Canonical reduction modulo $2^{P_0}$ takes
+place after signed integer evaluation. LZR's
+$P_0=2+4mk+(8m+2)\lceil\log_2(4m(p-1)+2)\rceil$ captures the
+nonnegative full sum of $Q_0$. Each prefix has at most $2^{4mk}$
+terms, each at most $(4m(p-1)+2)^{8m+2}$, so canonical reduction
+preserves positivity. Every positive nonterminal prefix has a positive child. Multilinearity and ordinary digit
+expansion therefore recover its exact zero test. Greedy pinning on
+the original slot bits produces an actual violating tuple whenever
+the sum is positive. In the prescribed-residue stage it instead
+returns a product decomposition from positive ordinary counts.
+For each indexed coordinate $j$, including generator and target,
+obtain a decomposition $U^{(j)}$ and impose
+$y_j=\Lambda_y(U^{(j)})\bmod(p-1)$. Set the generator label to $1$.
+With these equations and full coverage, Proposition~4.1 of \cite{lzr}
+gives uniqueness when all shift tests pass. Each violating pair gives
+a congruence that cuts the current candidate and retains the true labels.
+
+\section{An edge code for each unordered pair}
+Use the least power of two $r\ge64R^2$,
+$u=\lfloor\lceil\log_2 S\rceil/(1024\log_2 r)\rfloor$,
+$a=2u$, $H=2^a$, and $\kappa=4\lceil\log_2 S\rceil$. Thus
+$u=\Theta(L^{2/3})$. Long's actual uniform padding construction
+\cite{long}, rather than an assumed improvement to it, applies:
+$r^{4a}\le(2S)^{1/128}$, $(a+2)r^{4a}\lceil S^{9/10}\rceil\le S$,
+$Hr^{2a}\le S$, $2H\le\lceil S^{9/10}\rceil$ eventually. The
+binary residue-field extension of degree $\kappa$ supplies enough
+interpolation values and has polynomial construction cost.
+
+At a retained node $t$, put $i=v_2(t)<u$, $D=H/2^i$ and
+$V=P_*+8\lceil3S/u\rceil D+8S(a+1)=O(SD/u)$.
+Denote by $\mathcal Z$ the variables of OpenAI Appendix D.4.5.
+A variable corresponds to a packet, one of its $2^{i+1}$ column tiles
+and a positive weight $j$. Its source is the tile's group and its
+target is the other group. The two differ. The construction has the
+pointwise sum, modulo $2^V$, of \cite[Appendix D.4.5--D.4.6]{oai},
+\[
+ \sum_{\gamma:\,\sum_Z w_Z\gamma_Z<V}
+              \prod_{g=1}^{r} T_g(\eta_g;\gamma).
+\]
+Only variables with source or target $g$ are read in $T_g$. Indeed
+Appendix D.4.6 extracts the exponents of modes targeted at $g$ and
+multiplies by the powers of those sourced at $g$, packet by packet.
+The underlying child incidence graph is independent of these exponents.
+The outer interpolation multiplier depends on $t$ and its evaluation
+point, and is independent of $\gamma$.
+
+\begin{lemma}
+At any weight, the uniform construction has $O(S/D)$ variables in total
+and $O(S/(rD))$ variables incident to any specified group.
+\end{lemma}
+\begin{proof}
+There are $P\le3S/H$ packets. All $r^{2a}$ ordered endpoint types
+have the same padded multiplicity, including dummy slots. For a fixed
+coordinate the two padded port lists together therefore contain
+$2PH/r$ occurrences of group $g$. Every packet involving $g$ in that
+coordinate accounts for at least $H$ of these occurrences. Thus at
+most $2P/r$ packets can supply variables incident to $g$. Multiplying
+by at most $2^{i+1}$ tiles per weight gives both estimates. The
+incidence bound counts both directions. Discarding unused modes can
+only improve it.
+\end{proof}
+
+For each unordered pair $e=\{g,h\}$ collect both directions' variables
+in a bucket. Enumerate, outside the residual graph, their exact total
+weights $s_e\ge0$ with $\sum_e s_e<V$. At most
+$(V+1)^{\binom r2}=2^{O(r^2\log S)}$ choices are tried. For this choice
+let $A_e$ be the count of nonnegative exponent vectors in the bucket
+having weight exactly $s_e$. Skip any allocation with some $A_e=0$.
+Use $k_e=\lceil\log_2 A_e\rceil$ bits to index a vector, with a fixed
+ordering shared by the two endpoints. A bucket with one choice needs
+no wire. Each endpoint rejects an out-of-range code by returning zero.
+
+Each count has polynomial bit length. Counting and decoding take polynomial time per bucket. List the
+at most polynomially many variables of weight below $V$. For weights
+$w_j$ in a bucket, the suffix table satisfies
+$N_j(s)=N_{j+1}(s)+N_j(s-w_j)$ with negative indices zero and the empty
+suffix supported at zero. Fix exponents successively by the corresponding
+suffix counts to unrank. The table dimensions are polynomial. Even the
+crude integer bit bound $(\#\mathcal Z)\log_2(V+1)+1$ for the counts
+is polynomial. No list of all global mode vectors is produced.
+
+\begin{lemma}
+Put $K=S/\sqrt u$. For each feasible allocation,
+\[
+ \sum_e k_e=O(K+r^2),\qquad
+ \sum_{e\ni g}k_e=O(K/\sqrt r+r)\quad(1\le g\le r).
+\]
+\end{lemma}
+\begin{proof}
+With at most $A$ variables of any positive weight, the number of
+nonnegative vectors with total weight less than $V$ is at most
+$\exp(O(\sqrt{AV}))$. Indeed for $\theta>0$ its log is at most
+$\theta V+A\sum_{j\ge1}-\log(1-e^{-\theta j})
+\le\theta V+C A/\theta$, by expanding the logarithm and using
+$1/(e^{\theta n}-1)\le1/(\theta n)$. The case of no variables has
+one vector. For a fixed feasible allocation, the Cartesian product
+of all bucket choices embeds in this global set. The Cartesian product
+of the incident buckets alone likewise embeds in the set on variables
+incident to $g$ with total weight less than $V$. Use the preceding
+lemma and $V=O(SD/u)$ for the respective two estimates and add one
+ceiling bit per nonempty bucket. This does not sum independent
+worst-case entropy bounds at full precision for each bucket.
+\end{proof}
+
+\section{Residual contraction and the one-input ledger}
+For the fixed allocation put one binary connection between its two
+children for each code bit. Subdivide these connections by binary
+equality tensors for bipartiteness, with child vertices on one side
+and the original grouped lookups and equality vertices on the other.
+Each legal joint code has precisely one extension on the subdivisions
+and decodes to precisely one original mode vector for this allocation.
+Hence summation over the new edges exactly reproduces the displayed
+mode sum after adding the allocations. Given its code ports and pinned
+terminal bits, a child decodes its incident buckets, enumerates at most
+$6S/r$ internal bits, and applies the source's packet-entry algorithm.
+Its log evaluation time is $O(S/r+H\log S+\log b)$ and its space is
+polynomial. Unrelated mode values never have to be supplied to this
+computation. A grouped lookup keeps the earlier $O(b/R+\log b)$ log
+evaluation time.
+
+At our parameters $K=O(b)$. The residual has $E=\beta+2\sum k_e=\Theta(b)$
+bit edges. The grouped lookups have degree $O(b/R)$. Each child has
+at most $\beta/r+\sqrt{(a+2)\beta}$ original terminals. Adding its
+incident code bits gives maximum degree $O(b/R)$ since $\sqrt r\ge8R$
+and $R=b^{o(1)}$. The equality vertices have degree two. Apply the degree-sensitive scalar contraction of \cite[Lemma 5.2]{lzr}
+to this augmented bipartite graph, using $E$ as its size parameter. The
+lemma sets $\bar\Delta=\max(\Delta,\lceil E^{9/10}\rceil)$ and
+$\rho=\max(1,\lfloor\log_2(E/\bar\Delta)\rfloor)$. Both terms in
+$\bar\Delta$ are $O(E/R)$, since $R=o(E^{1/10})$. Hence
+$\rho=\Omega(\log R)$. This is the imported estimate that gives the
+saving. With entry time $T_{\rm old}$ the cost on these edges is
+$\operatorname{poly}(b)\,T_{\rm old}\,2^{O(E/\sqrt{\rho})}$.
+The lemma allows any bipartite wiring meeting its degree, size, entry
+and ring bounds. The new edges carry joint mode choices, which the
+scalar contraction now sums.
+
+We specify the change of coefficient representation because the number
+of equality vertices can be of order $b$. Only $n\le r+2R$ non-Boolean
+vertices need digit conversion. In canonical $U$ coordinates of the
+degree-$\kappa$ extension, split their coefficients at creation precision
+into digits of width $h'=\lfloor b/(n+1)\rfloor$. Polynomially bounded
+precisions give $2^{O(n\log S)}$ digit tuples. Before reducing by the
+monic polynomial, use scalar length $n(\kappa-1)+1=o(b)$ and precision
+$2+E+nh'+n\lceil\log_2\kappa\rceil=O(b)$. Each digit coefficient
+is captured exactly because at most $2^E$ assignments contribute.
+The Boolean subdivisions add no coordinate degree or coefficient growth.
+Decode, reduce by the monic polynomial and accumulate with the restored
+digit shifts modulo $2^V$. This is the exact allocation sum at child
+precision. Add allocations there, then apply the original guarded
+interpolation. Equivalently clear the common denominator before the
+final division. The source's guard and outer $P_*$ recovery are unchanged.
+
+Including polynomial overhead, the logarithm of the time per original query is bounded by
+\[
+ O\bigl(RL+r^2\log S+n\log S+
+      S/r+H\log S+b/R+b/\sqrt{\log R}\bigr)
+          =O(b/L^{1/6}).
+\]
+The global count bound $O(K)$ enters the number of residual edges,
+not as an additive log-time charge for enumerating modes. All allocations,
+outer coefficients and residual digit choices are streamed, and the
+separately priced original entries use polynomial space. The grouped
+reduction has polynomially many stored coordinates, initial
+decompositions, prefix calls and strict affine cuts. Factor $p-1$ at
+$2^{O(b/\sqrt L)}$ time and polynomial space using LZR Proposition 2.6,
+scan the generating short base for the primitive-root components, compute
+the generator logarithms $v_a,v_h$ of the input units, and put
+$q=\gcd(v_a,p-1)$. Membership holds exactly when $q\mid v_h$. If so,
+solve $v_ax=v_h\bmod(p-1)$ and return its least residue modulo
+$(p-1)/q$ (zero for modulus one). Verify by powering. All are per input.
+
+\paragraph{Time tradeoff.}
+For $x=\log R$ in this regime, $S=\Theta(bx)$, $u=\Theta(L/x)$ and
+the selector width is $O(b x^{3/2}/\sqrt L)$ in addition to the
+$\Theta(b)$ terminals. The residual time scale is consequently
+$O(b/\sqrt x+bx/\sqrt L)$ in the range where the other charges are
+smaller. Balancing gives $x\asymp L^{1/3}$. This optimizes the displayed
+estimate, not the underlying discrete logarithm problem. The full
+$2^{O(b/\sqrt L)}$ result remains open.
+
+\paragraph{What these bounds mean.}
+Both time bounds hide constants. To compare their exponent functions
+alone, write $z=\log_2 b$. Equality of $b/z^{1/6}$ and
+$b/\sqrt{\log_2 z}$ occurs when $z=(\log_2 z)^3$. Bisection on
+$[512,1024]$ puts the large crossing at $z\simeq981.97$, or
+$b\simeq4\times10^{295}$ bits. Only beyond this crossing does the
+one-sixth exponent give the smaller expression in the large-input
+regime. This comparison gives no practical speed-up at any cryptographic
+key size. It applies to prime fields only. The elliptic-curve bound
+of \cite{lzr} is unchanged.
+
+\paragraph{Scope and credit.}
+One AI audit and three AI committee reviewers accepted the conditional
+one-sixth deduction. It has no end-to-end Lean proof or human peer review.
+Lean checked the existence of a short cover using the zero-free strip.
+Finite examples test the mode encoding. This edition adds expositions of
+the analytic cover and grouped prefix separator. These passages received
+release-text review and were outside the earlier manuscript audit.
+Diana Sulmone's reviewer system used GPT-6.2 Astra to develop the paper.
+In the committee design round, Gemini 4 Carbon proposed the product
+tree that multiplies the short integers before one modular reduction.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lzr} S. Liu, B. Zhang, K. Ren,
+\emph{A deterministic subexponential-time algorithm for the discrete
+logarithm problem}, manuscript of November 23, 2026, especially
+Propositions 2.6, 3.3, 4.1 and Section 5.
+\href{https://eprint.iacr.org/2026/3020}{IACR ePrint 2026/3020}.
+\bibitem{long} C. D. Long, \emph{Conditional extensions of deterministic discrete logarithm algorithms}, Section 2, variable-group terminal preservation.
+\href{https://github.com/long-mathematics/deterministic-discrete-logarithms/blob/b11be05092e0f95862d9c7a8aef57e27e9a231c2/manuscript/conditional_dlp_extensions.tex}{Pinned manuscript}.
+\bibitem{oai} OpenAI, \emph{The Exponential Time Hypothesis is false},
+Appendix D.4.5--D.4.6, mode construction and group packet tensors.
+\href{https://github.com/openai/math/tree/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}{Manuscript and source}.
+\bibitem{strip} OpenAI, Dirichlet nonvanishing input. The short-cover
+endpoint specializes the triangular explicit formula under this strip.
+\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}{Dirichlet nonvanishing input}.
+\bibitem{cover} Short-cover client of the Sharp Miller estimates,
+\texttt{Schedule.lean}, theorem \texttt{ShortBase.scheduled\_short\_cover}.
+See the accompanying \emph{Review of the prime-field time bound} for
+the finite hypotheses, five modules and reported kernel replay. The
+client is designated for the separate
+\href{https://github.com/sulmone/ai-research-gpl}{GPL release}.
+\bibitem{yau} K. H. Yau, \emph{Product of an integer free of small prime factors
+and prime in arithmetic progression}, \href{https://arxiv.org/abs/1812.10214v4}{arXiv:1812.10214v4},
+Lemma 4.3 (GRH character sum over primes).
+\end{thebibliography}
+\end{document}

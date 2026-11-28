@@ -1,0 +1,5 @@
+start 2026-11-27 11:50:15 export=patched-tilt.ndjson size=621340986 memmax=10G timeout=1800s
+end 2026-11-27 11:52:14 rc=0
+1795801934.461 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:59.35
+1795801934.461 	Maximum resident set size (kbytes): 936568
+1795801934.461 	Exit status: 0

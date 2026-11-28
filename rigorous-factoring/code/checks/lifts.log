@@ -1,0 +1,4 @@
+degree 2 unit-root maxima [8, 8, 8]
+degree 3 unit-root maxima [16, 16]
+degree 4 unit-root maxima [32]
+signed exact integral-root pairs: 98 unit inputs; reducible control maximum: 16

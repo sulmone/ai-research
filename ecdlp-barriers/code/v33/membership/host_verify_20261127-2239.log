@@ -1,0 +1,17 @@
+ordinary integer opcode and signed-minor checks passed; h = 3 ; C = [[0, 9, -4], [0, 0, 4], [3, 0, 2]]
+exact circuit product reduces to zero by Newton identities and Cayley-Hamilton; checking all integer divisions
+verified integer polynomial columns 96 of 4039
+verified integer polynomial columns 576 of 4039
+verified integer polynomial columns 1056 of 4039
+verified integer polynomial columns 1536 of 4039
+verified integer polynomial columns 2016 of 4039
+verified integer polynomial columns 2496 of 4039
+verified integer polynomial columns 2976 of 4039
+verified integer polynomial columns 3456 of 4039
+verified integer polynomial columns 3936 of 4039
+PASS exact circuit identities and integer shifts for 2022 vectors; 4078374 integer entries; odd multiplier mod 65537 = 2102
+independent whole-polynomial replay index exponent 63580 largest Smith exponent 201 v2(det A) 1743868
+
+real	2m49.840s
+user	14m10.356s
+sys	0m3.915s

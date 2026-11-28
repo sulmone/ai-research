@@ -1,0 +1,23 @@
+ArtinPrimitiveRootsConjecture.artin_primitive_roots_infinite : ∀ (a : ℤ),
+  a ≠ -1 → ¬IsSquare a → (ArtinPrimitiveRootsConjecture.S a).Infinite
+@[reducible] def ArtinPrimitiveRootsConjecture.S : ℤ → Set ℕ :=
+fun a => {p | Nat.Prime p ∧ orderOf ↑a = p - 1}
+ArtinPrimitiveRoots.thm_main : ∀ (a : ℤ),
+  a ≠ -1 →
+    ¬IsSquare a →
+      ∃ c,
+        0 < c ∧
+          ∃ X,
+            2 ≤ X ∧
+              ∀ (x : ℝ),
+                X ≤ x →
+                  c * x / Real.log x ^ 2 ≤ ↑{p | Nat.Prime p ∧ x < ↑p ∧ ↑p < 2 * x ∧ ¬↑p ∣ a ∧ orderOf ↑a = p - 1}.ncard
+ArtinPrimitiveRoots.HeckeBoundary.thm_hecke_zero_free : ∀ (n : ℕ) [inst : NeZero n],
+  12 ∣ n →
+    ∀ (m : ClassFieldTheory.RayClassModulus (CyclotomicField n ℚ)) (η : ClassFieldTheory.RayClassGroup m →* ℂˣ),
+      ∃ U Λ,
+        IsOpen U ∧
+          {s | 1 - ArtinPrimitiveRoots.HeckeBoundary.δ₀ < s.re} ⊆ U ∧
+            MeromorphicOn Λ U ∧
+              (∀ (s : ℂ), 1 < s.re → Λ s = ArtinPrimitiveRoots.Hecke.LSeriesRay η s) ∧
+                ∀ (s : ℂ), 1 - ArtinPrimitiveRoots.HeckeBoundary.δ₀ < s.re → meromorphicOrderAt Λ s ≤ 0

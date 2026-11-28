@@ -1,0 +1,3 @@
+netproof: NETWORK CLOSED
+{"PASS": 3214}
+scope memory.peak: 13417 MiB, oom_kill 0, exit 0

@@ -1,0 +1,38 @@
+deterministic-discrete-log
+Copyright 2026 Diana Sulmone
+
+Original contributions are licensed under the Apache License, Version 2.0.
+See LICENSE. Upstream work retains its copyright and license notices.
+
+* Cslib Frontier. Copyright 2026 Samuel Schlesinger. Apache-2.0.
+  Ported declarations and change notices are in code/counting/src.
+  The upstream license and notice are reproduced in code/counting.
+  https://github.com/cslib-community/cslib-frontier/tree/7eac41b3aac7cc522411eccfd900b870b1174334
+
+* Formalpedia (prove2me and its contributors). Apache-2.0. The counting
+  project uses the accepted solutions and definitions in environment
+  0df444a. It restores qualified names and imports for the replay and
+  specializes four proof bodies to the Closed argument. Source pins,
+  modifications and authorship headers are retained in code/counting.
+  https://github.com/prove2me/formalpedia/blob/627eb1723e317cb70e78faccd41396ac0f5287d4/LICENSE
+
+* OpenAI. The Formalpedia export includes definitions from OpenAI's
+  formalization at 7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a (Apache-2.0). The cited analytic theorem
+  also comes from that project. The adapted Frontier files identify their
+  original authors. Appendix D is cited as mathematical prior work.
+  https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/LICENSE
+
+* Christopher D. Long. The paper cites his mathematical results. The MIT
+  license in his repository covers scripts and build/CI infrastructure.
+  Its scope expressly excludes the manuscript, PDF and research notes.
+  This project distributes none of those materials or scripts.
+  https://github.com/long-mathematics/deterministic-discrete-logarithms/blob/b11be05092e0f95862d9c7a8aef57e27e9a231c2/LICENSE
+
+* Lean 4, Mathlib and their pinned dependencies are external requirements.
+  Lean and Mathlib use Apache-2.0. The runs note uses a separately installed
+  PARI/GP executable (GPL-2.0-or-later) to check integer lattices through
+  its command-line interface. This project distributes no PARI/GP code.
+  https://lean-lang.org/ · https://github.com/leanprover-community/mathlib4
+  https://pari.math.u-bordeaux.fr/
+
+* The five factor-coverage client modules use estimates from the GPL Sharp Miller project. The authors plan to publish the clients separately in ai-research-gpl. This package describes the mathematical conclusion and the reported replay.

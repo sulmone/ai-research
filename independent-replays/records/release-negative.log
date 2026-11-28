@@ -1,0 +1,6 @@
+Rejected a planted failed bridge kernel row.
+Rejected a planted incorrect DetDLP input digest.
+Rejected a failed Xu stock check.
+Rejected a duplicate Xu module replacing the challenge.
+Rejected an omitted Xu kernel row.
+Rejected a false stock pass for the Frobenius module.

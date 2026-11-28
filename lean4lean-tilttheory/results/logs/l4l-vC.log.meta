@@ -1,0 +1,3 @@
+start 2026-11-27 10:57:43 export=vC.ndjson size=621865672 memmax=32G timeout=5400s
+2026-11-27 11:18:29 stopped by us after 20 min: no verdict; stalled at its last declarations, last cgroup sample 23.7 GB, still growing
+end 2026-11-27 11:18:29 rc=143

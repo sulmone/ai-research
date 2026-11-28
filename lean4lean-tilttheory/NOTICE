@@ -1,0 +1,45 @@
+lean4lean-tilttheory
+Copyright 2026 Diana Sulmone
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material in this product:
+
+* The patches in code/patches/ modify src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+  and contain context lines from it:
+  - code/patches/main-8c828eda.patch: file of leanprover-community/riemann-hypothesis
+    (github.com/leanprover-community/riemann-hypothesis, commit
+    8c828edadfd659acdec2107f13ecf010284f919a). That repository is licensed under the Apache
+    License, Version 2.0 (its LICENSE file); its NOTICE reads "GRH: a Lean 4 proof of the
+    Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition), Copyright 2026
+    Anthropic, PBC", and its README states that the repository, like grh-lean, uses Apache 2.0.
+    Its contributors are listed in its CONTRIBUTORS.md; PR #5666 is by dga471.
+  - code/patches/grh-lean-72fead10-*.patch: files of grh-lean (github.com/lsernau/grh-lean, commit
+    72fead102f663d5c7a407964a13dc0cf9d977207), readable edition grh/ and, for compact-port.patch,
+    material adapted from the compact edition grh-compact/. grh-lean is licensed under the Apache
+    License, Version 2.0, Copyright 2026 Anthropic, PBC (its LICENSE and NOTICE files for each
+    edition). Both editions are rewritings of Levent Alpöge's Lean proof (their NOTICE files).
+* code/bisection/TltScratch.lean contains copies of the definition New.Variety.tiltTheory from
+  grh-lean 72fead10 (readable edition, verbatim and in the form of PR #5666) and an adaptation of
+  the compact edition's form, renamed; code/bisection/TltDiag*.lean restate parts of it.
+  code/checks/Fidelity.lean contains a verbatim copy of New.Variety.tiltTheory from
+  leanprover-community/riemann-hypothesis at the commit above, renamed tiltTheoryOrig. These
+  copies are under the Apache License, Version 2.0, Copyright 2026 Anthropic, PBC, as above.
+* The quotation in README.md and paper/ is from Andrew V. Sutherland's verification page
+  (math.mit.edu/~drew/shortgrh/), cited as prior work.
+* README.md, paper/ and results/external/upstream-items.txt quote short passages from issues and
+  pull requests on GitHub, cited as prior work: leanprover-community/riemann-hypothesis issue
+  #7560 (by Deicyde) and pull requests #8358 (by Dharmavati213), #5996 (by rohanarun) and #5666
+  (by dga471), and leanprover/lean4 issue #15607 (by Leo0506). The idea of the change in
+  code/patches/ (removing the `have h_supp` from tiltTheory) was proposed earlier in pull request
+  #5996, which was not merged.
+* code/repro/*.lean are written for this product. They import Mathlib
+  (github.com/leanprover-community/mathlib4, commit 31ce06eaadf4a200c0e1407c5f10953cf606b8f8;
+  Apache License, Version 2.0) and name its declarations; they contain no Mathlib source.
+  results/repro/ holds records of runs of the Lean toolchain on them, with host paths replaced.
+
+This product depends on, but does not include, Lean 4, Mathlib and Mathlib's dependencies (Apache
+License, Version 2.0; Cli under the MIT License), TauCeti (github.com/TauCetiProject/TauCeti), the
+riemann-hypothesis repository and grh-lean, all fetched at the revisions pinned in README.md and in
+code/wrapper*/lake-manifest.json. The checkers lean4lean (github.com/digama0/lean4lean) and
+leanchecker and the exporter lean4export are used as bundled with the Lean toolchains and are not included.

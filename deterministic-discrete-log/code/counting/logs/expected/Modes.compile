@@ -1,0 +1,4 @@
+'OneStepIndex.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepIndex.count_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepIndex.rank_unrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepIndex.unrank_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

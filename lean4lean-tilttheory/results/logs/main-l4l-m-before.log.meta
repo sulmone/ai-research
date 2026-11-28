@@ -1,0 +1,4 @@
+start 2026-11-27 13:02:42 export=m-before.ndjson size=640022186 memmax=32G timeout=2700s
+end 2026-11-27 13:23:22 rc=143
+2026-11-27 13:23:43 note: OOM-killed at the 32 GiB cgroup cap after 20 min 40 s (systemd: 'oom-kill', 32.0G memory peak); no verdict; 77,916 of ~77,924 declarations added; growth ~2.2 GB/min from minute 5
+declaration lines in the log (" adding "): 77916

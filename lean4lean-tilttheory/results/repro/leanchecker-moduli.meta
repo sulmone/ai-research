@@ -1,0 +1,6 @@
+start 2026-11-27 18:32:03 mem=16G timeout=1800s cmd=scripts/sbx.sh bash -c export LEAN_PATH=$(lake env printenv LEAN_PATH):<sbx-out>; leanchecker --help 2>&1 | head -5; leanchecker New.Determinant.Chain.Moduli
+end 2026-11-27 18:33:12 rc=1 wall=69.126001924s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:09.08
+	Maximum resident set size (kbytes): 3136
+	Exit status: 1
+cgroup memory.peak 13060575232

@@ -1,0 +1,17 @@
+@New.Variety.tiltTheory : {p : ℕ} →
+  (Ω : Type) →
+    [inst : CommRing Ω] →
+      [inst_1 : New.Variety.InvertsPrime Ω p] →
+        [inst_2 : Algebra Ω ℂ_[p]] →
+          (M : ModuleCat New.Period.OFlat) →
+            New.Variety.IsAcyclicOnPerfect (New.Variety.moduleCoeff (New.Variety.tensorCoeff M)) →
+              New.Variety.Theory (New.Variety.genericTestOver Ω)
+@New.Variety.tiltTheoryOrig : {p : ℕ} →
+  (Ω : Type) →
+    [inst : CommRing Ω] →
+      [inst_1 : New.Variety.InvertsPrime Ω p] →
+        [inst_2 : Algebra Ω ℂ_[p]] →
+          (M : ModuleCat New.Period.OFlat) →
+            New.Variety.IsAcyclicOnPerfect (New.Variety.moduleCoeff (New.Variety.tensorCoeff M)) →
+              New.Variety.Theory (New.Variety.genericTestOver Ω)
+'New.Variety.tiltTheory_eq_orig' depends on axioms: [propext, Classical.choice, Quot.sound]

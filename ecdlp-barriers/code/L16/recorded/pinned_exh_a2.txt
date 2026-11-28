@@ -1,0 +1,6 @@
+L=4: exhaustive over all 16 fully pinned states (Y = X), capped row contents: 0
+  level i=0: max over X of min_{v2(t)=i} content = 11, attained by 2 states, e.g. ['0x5', '0xa']
+  level i=1: max over X of min_{v2(t)=i} content = 5, attained by 2 states, e.g. ['0x6', '0x9']
+  level i=2: max over X of min_{v2(t)=i} content = 4, attained by 1 states, e.g. ['0xf']
+  u'=1: max_X min_{i<u'} 2^i*content_i = 11 (single-type K = 1.455); e.g. 0x5 profile [11, 1, 2]
+  u'=2: max_X min_{i<u'} 2^i*content_i = 3 (single-type K = 2.667); e.g. 0x1 profile [3, 2, 1]

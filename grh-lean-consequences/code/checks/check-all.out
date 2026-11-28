@@ -1,0 +1,32 @@
+== forbidden-token scan: this package
+none
+== core: clean build
+Build completed successfully (9070 jobs).
+declarations listed: 93; records found: 93; failures: 0
+== core: Lean kernel replay of every module (leanchecker, 4 in parallel)
+modules replayed: 22 of 22
+== bridge: fetch
+fetch OK: grh-lean 72fead1, Rudich-Rousseau c91cc3f
+== forbidden-token scan: third-party trees (report)
+GRH/grh-compact: 9 matching lines (see checks/scan-GRH.txt)
+SubexponentialDeterministicFactoring: 2 matching lines (see checks/scan-SubexponentialDeterministicFactoring.txt)
+== bridge: sandboxed build
+Build completed successfully (10003 jobs).
+declarations listed: 11; records found: 11; failures: 0
+bridge modules replayed by leanchecker: GrhBridge.Statement, GrhBridge.PrimRoot, GrhBridge.Miller
+== numerics
+bach21 matches recorded
+miller matches recorded
+== bridge: negative tests
+axioms: bridge-build.sh exit 1 (nonzero, as required)
+axioms: all 11 records, in order, then the named error (as required)
+check_axioms.py: rejects the broken output, naming the error line (as required)
+checker: bridge-build.sh exit 1 (nonzero, as required)
+checker: the missing module fails and both named neighbours pass (as required)
+NEGATIVE TESTS PASSED
+ALL CHECKS PASSED
+
+real	25m0.183s
+user	10m43.771s
+sys	7m59.466s
+EXIT=0

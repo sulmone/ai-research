@@ -1,0 +1,2 @@
+'OneStepIndex.branchOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepIndex.branch_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]

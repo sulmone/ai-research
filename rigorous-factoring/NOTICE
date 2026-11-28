@@ -1,0 +1,13 @@
+rigorous-factoring
+Copyright 2026 Diana Sulmone
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The paper uses results from The KeyBreak Cryptanalysis Agent, “Provable
+Integer Factorization via Multilevel Descent: Approaching Heuristic Bounds,”
+26 November 2026. Appendix A follows the equation and page numbering of that manuscript.
+
+The paper relies on the RH and Dirichlet GRH results in lsernau/grh-lean
+at commit 72fead102f663d5c7a407964a13dc0cf9d977207. The finite counting
+proof in code/checks/Admission.lean imports the Lean standard library.
+The cited works and the Lean toolchain retain their own terms.

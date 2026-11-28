@@ -1,0 +1,1 @@
+'DetDLP.review_lemma_5_2_from_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

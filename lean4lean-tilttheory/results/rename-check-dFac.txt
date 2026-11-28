@@ -1,0 +1,14 @@
+# Row dFac exported twice from the same unpatched v4.35.0 tree: with the original bisection
+# names (internal label) and with the published names (Tlt/tlt_). The old-name export has the
+# digest recorded in round 2 (665dc613cc2877a820116110db91fe01c3d9d1c1c225662465f4fbc26e479a8c)
+# and the recorded size 238,734,599 B; the new-name export has 238,734,591 B.
+# Both have 4438961 lines. After replacing the old names by the new ones in the old export, these
+# 8 lines still differ (line number, old, new); all are numeric name components:
+4432458	{"in":242746,"num":{"i":3516906107,"pre":242745}}	{"in":242746,"num":{"i":357695423,"pre":242745}}
+4432593	{"in":242753,"num":{"i":3516906107,"pre":242752}}	{"in":242753,"num":{"i":357695423,"pre":242752}}
+4432754	{"in":242758,"num":{"i":3516906107,"pre":242757}}	{"in":242758,"num":{"i":357695423,"pre":242757}}
+4432759	{"in":242763,"num":{"i":3516906107,"pre":242762}}	{"in":242763,"num":{"i":357695423,"pre":242762}}
+4434559	{"in":242768,"num":{"i":3516906107,"pre":242767}}	{"in":242768,"num":{"i":357695423,"pre":242767}}
+4434564	{"in":242773,"num":{"i":3516906107,"pre":242772}}	{"in":242773,"num":{"i":357695423,"pre":242772}}
+4435022	{"in":242778,"num":{"i":3516906107,"pre":242777}}	{"in":242778,"num":{"i":357695423,"pre":242777}}
+4435027	{"in":242783,"num":{"i":3516906107,"pre":242782}}	{"in":242783,"num":{"i":357695423,"pre":242782}}

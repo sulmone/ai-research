@@ -1,0 +1,4 @@
+start 2026-11-27 11:29:01 export=orig.ndjson size=621578312 memmax=64G timeout=2700s
+end 2026-11-27 12:05:23 rc=143
+2026-11-27 12:05:32 note: OOM-killed at the 64 GiB cgroup cap after 36 min (systemd: 63.5G memory peak = 63.5 GiB); no verdict
+note (from the systemd journal, added in round 3): 12:05:20 'A process of this unit has been killed by the OOM killer'; 12:05:23 'Failed with result oom-kill'; 'Consumed 36min 13.069s CPU time, 63.5G memory peak' (GiB, cap 64 GiB)

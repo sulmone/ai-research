@@ -1,0 +1,8 @@
+# python3 -I scripts/decl-set-diff.py <main-unpatched-tiltTheory.ndjson> <m-after-r1 export>
+# A = main-unpatched-tiltTheory (sha256 ccb76f06e96a5bf797732e4dbab93cc4ee8c2690ea230883e989d066724b3812), B = m-after-r1 (sha256 8c7f0662316ef5d94098e80836c1db76e6c77ed348170308f637e2764e3d5558)
+A: 81014 records/names, B: 81011
+only in A:
+   thm New.Variety.tiltTheory._proof_13
+   thm New.Variety.tiltTheory._proof_14
+   thm New.Variety.tiltTheory._proof_15
+only in B:

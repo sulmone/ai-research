@@ -1,0 +1,19 @@
+{
+  "modules": 816,
+  "wall_seconds": 4411.378174552985,
+  "peak_rss_kib": 10886580,
+  "maximum_rss_step": {
+    "module": "Definitions.Def_OAIQ081S026",
+    "stage": "compile",
+    "seconds": 48.74,
+    "rss_kib": 10886580,
+    "exit": 0
+  },
+  "kernel": {
+    "module": "Theorems.Thm_DetDLP_theorem_1_1_from_appendix_d",
+    "stage": "kernel",
+    "seconds": 2.33,
+    "rss_kib": 6731772,
+    "exit": 0
+  }
+}

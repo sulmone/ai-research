@@ -1,0 +1,20 @@
+p=101 sizes=40,39 k=7 anchors=100 one-pick min=10 two-pick min=24198 odd fibres=24 Phi=644392838357/640000000000
+  zero addresses: tuple=(53, 53, 76, 76) z=43 t=42
+  exact cyclic mass levels=54; minimum at 1 residues, first=99
+  identified-coordinate power/shift system: 63 columns, rank 61 over F5; free 11,76
+  8000 direction/coordinate/side/anchor cases; exposing counts 2302..22370; unique anchor-only=0; unique native Hamming=440
+  least exposing Hamming weight 0..5; on uniquely minimized fibres 0..2
+  packed-index mass unique=0; minimum layer multiplicity 7..282; shortest Hamming weight in layer 3..11
+  r=5 translated j=76 t=2 z=1; mask=(15, 15, 15, 15); delta histogram={0: 148, 1: 7, 4: 465}; eval=2, calls=50; row addresses=(0, 1, 2, 7), entries=(53, 97, 78, 83), leaf=4
+p=12289 sizes=8192,8192 k=15 anchors=12288 one-pick min=5361 two-pick min=366503196440 odd fibres=0 Phi=6269289969526917570106602427/6270132102728588748499451904
+  zero addresses: tuple=(8193, 8193, 8244, 8244) z=6058 t=4258
+  exact cyclic mass levels=6142; minimum at 3 residues, first=4096
+  packed-index global minimum: base, first two digits mod 3=(0,2), last two digits=(1,0), every target has >= 522 ties; example addresses=[0, 2, 1, 0], Hamming=2, z=10404
+  packed-index global minimum: translated, first two digits mod 3=(0,0), last two digits=(2,0), every target has >= 522 ties; example addresses=[0, 0, 2, 0], Hamming=1, z=7448
+  r=2 translated j=11478 t=5187 z=73; mask=(15, 15, 15, 15); delta histogram={0: 4, 1: 9}; eval=1, calls=41; row addresses=(6, 6, 11, 11), entries=(8199, 8199, 6951, 6951), leaf=1
+  r=2 base j=11478 t=6322 z=17; mask=(31, 15, 31, 15); delta histogram={0: 17, 1: 5}; eval=1, calls=48; row addresses=(19, 10, 21, 1), entries=(8212, 8203, 2424, 11478), leaf=1
+  zero-mask checks r=2: base residue=0; translated t=2357, residue=1
+  packed-index global minimum: base, first two digits mod 3=(0,2), last two digits=(1,0), every target has >= 522 ties; example addresses=[0, 2, 1, 0], Hamming=2, z=10404
+  packed-index global minimum: translated, first two digits mod 3=(0,0), last two digits=(2,0), every target has >= 522 ties; example addresses=[0, 0, 2, 0], Hamming=1, z=7448
+  r=3 translated j=11478 t=3787 z=3; mask=(15, 15, 15, 15); delta histogram={0: 4, 2: 16}; eval=2, calls=42; row addresses=(9, 0, 4, 14), entries=(8202, 8193, 8891, 4364), leaf=2
+  zero-mask checks r=3: base residue=0; translated t=2357, residue=2

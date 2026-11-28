@@ -1,0 +1,73 @@
+PASS L2 add d=3                         |rel|=    64 edges=    12 maxdeg=5 peak=256 0.0s
+PASS L2 less d=3                        |rel|=    28 edges=     9 maxdeg=4 peak=64 0.0s
+PASS L2 zero d=3                        |rel|=     1 edges=     6 maxdeg=3 peak=8 0.0s
+PASS L2 gated_eq d=3                    |rel|=    72 edges=     9 maxdeg=3 peak=80 0.0s
+PASS schoolbook mul d=3                 |rel|=    64 edges=    40 maxdeg=5 peak=256 0.0s
+PASS schoolbook square d=3              |rel|=     8 edges=    49 maxdeg=5 peak=32 0.0s
+PASS L8 add_mod p=7                     |rel|=    49 edges=    38 maxdeg=5 peak=128 0.0s
+PASS L8 mul_mod p=7                     |rel|=    49 edges=   128 maxdeg=5 peak=512 0.0s
+PASS L8 mul_mod square p=7              |rel|=     7 edges=   137 maxdeg=5 peak=64 0.0s
+PASS C2 zero_test p=7                   |rel|=     7 edges=   485 maxdeg=5 peak=256 0.0s
+PASS C1 curve_eq p=7 a=0 b=3            |rel|=    12 edges=   681 maxdeg=5 peak=224 0.0s
+PASS C2 valid_point p=7 a=0 b=3         |rel|=    13 edges=  1383 maxdeg=5 peak=800 0.0s
+PASS C2 point_add[gated] p=7 a=0 b=3    |rel|=   169 edges=  8092 maxdeg=5 peak=15376 0.2s
+PASS C2 point_add[product] p=7 a=0 b=3  |rel|=   169 edges= 11322 maxdeg=5 peak=15376 0.3s
+PASS C1 curve_eq p=7 a=0 b=1            |rel|=    11 edges=   681 maxdeg=5 peak=224 0.0s
+PASS C2 valid_point p=7 a=0 b=1         |rel|=    12 edges=  1383 maxdeg=5 peak=800 0.0s
+PASS C2 point_add[gated] p=7 a=0 b=1    |rel|=   144 edges=  8092 maxdeg=5 peak=12864 0.2s
+PASS C2 point_add[product] p=7 a=0 b=1  |rel|=   144 edges= 11322 maxdeg=5 peak=12864 0.3s
+PASS L4.3 hash slot p=7 s=17 tau=1      |rel|=   272 edges=   452 maxdeg=5 peak=34816 0.0s
+PASS L4.3 hash slot p=7 s=17 tau=5      |rel|=  1360 edges=   452 maxdeg=5 peak=34816 0.0s
+PASS L4.3 hash slot p=7 s=17 tau=17     |rel|=  4624 edges=   452 maxdeg=5 peak=34816 0.0s
+PASS L4.3 hash slot p=7 s=19 tau=1      |rel|=   304 edges=   453 maxdeg=5 peak=38912 0.0s
+PASS L4.3 hash slot p=7 s=19 tau=6      |rel|=  1824 edges=   453 maxdeg=5 peak=38912 0.0s
+PASS L4.3 hash slot p=7 s=19 tau=19     |rel|=  5776 edges=   453 maxdeg=5 peak=38912 0.0s
+PASS L2 add d=4                         |rel|=   256 edges=    16 maxdeg=5 peak=1024 0.0s
+PASS L2 less d=4                        |rel|=   120 edges=    12 maxdeg=4 peak=256 0.0s
+PASS L2 zero d=4                        |rel|=     1 edges=     8 maxdeg=3 peak=16 0.0s
+PASS L2 gated_eq d=4                    |rel|=   272 edges=    13 maxdeg=3 peak=288 0.0s
+PASS schoolbook mul d=4                 |rel|=   256 edges=    81 maxdeg=5 peak=1024 0.0s
+PASS schoolbook square d=4              |rel|=    16 edges=    93 maxdeg=5 peak=64 0.0s
+PASS L8 add_mod p=11                    |rel|=   121 edges=    51 maxdeg=5 peak=512 0.0s
+PASS L8 mul_mod p=11                    |rel|=   121 edges=   226 maxdeg=5 peak=4096 0.0s
+PASS L8 mul_mod square p=11             |rel|=    11 edges=   238 maxdeg=5 peak=256 0.0s
+PASS C2 zero_test p=11                  |rel|=    11 edges=   813 maxdeg=5 peak=1024 0.0s
+PASS C1 curve_eq p=11 a=0 b=1           |rel|=    11 edges=  1130 maxdeg=5 peak=704 0.0s
+PASS C2 valid_point p=11 a=0 b=1        |rel|=    12 edges=  2288 maxdeg=5 peak=3904 0.0s
+PASS C2 point_add[gated] p=11 a=0 b=1   |rel|=   144 edges= 13178 maxdeg=5 peak=46848 0.4s
+PASS C2 point_add[product] p=11 a=0 b=1 |rel|=   144 edges= 18431 maxdeg=5 peak=46848 0.5s
+PASS C1 curve_eq p=11 a=1 b=2           |rel|=    15 edges=  1130 maxdeg=5 peak=704 0.0s
+PASS C2 valid_point p=11 a=1 b=2        |rel|=    16 edges=  2288 maxdeg=5 peak=3904 0.0s
+PASS C2 point_add[gated] p=11 a=1 b=2   |rel|=   256 edges= 13178 maxdeg=5 peak=75392 0.4s
+PASS C2 point_add[product] p=11 a=1 b=2 |rel|=   256 edges= 18431 maxdeg=5 peak=75392 0.6s
+PASS L4.3 hash slot p=11 s=23 tau=1     |rel|=   529 edges=   452 maxdeg=5 peak=67712 0.0s
+PASS L4.3 hash slot p=11 s=23 tau=7     |rel|=  3703 edges=   452 maxdeg=5 peak=67712 0.0s
+PASS L4.3 hash slot p=11 s=23 tau=23    |rel|= 12167 edges=   452 maxdeg=5 peak=67712 0.0s
+PASS L4.3 hash slot p=11 s=29 tau=1     |rel|=   841 edges=   452 maxdeg=5 peak=107648 0.0s
+PASS L4.3 hash slot p=11 s=29 tau=9     |rel|=  7569 edges=   452 maxdeg=5 peak=107648 0.0s
+PASS L4.3 hash slot p=11 s=29 tau=29    |rel|= 24389 edges=   452 maxdeg=5 peak=107648 0.1s
+PASS L2 add d=4                         |rel|=   256 edges=    16 maxdeg=5 peak=1024 0.0s
+PASS L2 less d=4                        |rel|=   120 edges=    12 maxdeg=4 peak=256 0.0s
+PASS L2 zero d=4                        |rel|=     1 edges=     8 maxdeg=3 peak=16 0.0s
+PASS L2 gated_eq d=4                    |rel|=   272 edges=    13 maxdeg=3 peak=288 0.0s
+PASS schoolbook mul d=4                 |rel|=   256 edges=    81 maxdeg=5 peak=1024 0.0s
+PASS schoolbook square d=4              |rel|=    16 edges=    93 maxdeg=5 peak=64 0.0s
+PASS L8 add_mod p=13                    |rel|=   169 edges=    51 maxdeg=5 peak=512 0.0s
+PASS L8 mul_mod p=13                    |rel|=   169 edges=   226 maxdeg=5 peak=4096 0.0s
+PASS L8 mul_mod square p=13             |rel|=    13 edges=   238 maxdeg=5 peak=256 0.0s
+PASS C2 zero_test p=13                  |rel|=    13 edges=   813 maxdeg=5 peak=1024 0.0s
+PASS C1 curve_eq p=13 a=0 b=2           |rel|=    18 edges=  1130 maxdeg=5 peak=832 0.0s
+PASS C2 valid_point p=13 a=0 b=2        |rel|=    19 edges=  2288 maxdeg=5 peak=5440 0.0s
+PASS C2 point_add[gated] p=13 a=0 b=2   |rel|=   361 edges= 13178 maxdeg=5 peak=129056 0.5s
+PASS C2 point_add[product] p=13 a=0 b=2 |rel|=   361 edges= 18431 maxdeg=5 peak=129056 0.8s
+PASS C1 curve_eq p=13 a=0 b=1           |rel|=    11 edges=  1130 maxdeg=5 peak=832 0.0s
+PASS C2 valid_point p=13 a=0 b=1        |rel|=    12 edges=  2288 maxdeg=5 peak=5440 0.0s
+PASS C2 point_add[gated] p=13 a=0 b=1   |rel|=   144 edges= 13178 maxdeg=5 peak=65280 0.4s
+PASS C2 point_add[product] p=13 a=0 b=1 |rel|=   144 edges= 18431 maxdeg=5 peak=65280 0.6s
+PASS L4.3 hash slot p=13 s=29 tau=1     |rel|=   841 edges=   452 maxdeg=5 peak=107648 0.0s
+PASS L4.3 hash slot p=13 s=29 tau=9     |rel|=  7569 edges=   452 maxdeg=5 peak=107648 0.0s
+PASS L4.3 hash slot p=13 s=29 tau=29    |rel|= 24389 edges=   452 maxdeg=5 peak=107648 0.1s
+PASS L4.3 hash slot p=13 s=31 tau=1     |rel|=   961 edges=   453 maxdeg=5 peak=123008 0.0s
+PASS L4.3 hash slot p=13 s=31 tau=10    |rel|=  9610 edges=   453 maxdeg=5 peak=123008 0.0s
+PASS L4.3 hash slot p=13 s=31 tau=31    |rel|= 29791 edges=   453 maxdeg=5 peak=123008 0.1s
+ALL PASS

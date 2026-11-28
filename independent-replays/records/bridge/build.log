@@ -1,0 +1,4 @@
+Build completed successfully (10274 jobs).
+lake build wall: 244 s
+scope memory.peak: 8327 MiB, exit 0
+scope memory.peak: 79293 MiB, exit 0

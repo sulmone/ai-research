@@ -1,0 +1,6 @@
+axioms: bridge-build.sh exit 1 (nonzero, as required)
+axioms: all 11 records, in order, then the named error (as required)
+check_axioms.py: rejects the broken output, naming the error line (as required)
+checker: bridge-build.sh exit 1 (nonzero, as required)
+checker: the missing module fails and both named neighbours pass (as required)
+NEGATIVE TESTS PASSED

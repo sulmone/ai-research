@@ -1,0 +1,261 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}[prop]{Theorem}
+\newcommand{\counting}{\textnormal{\textsc{[under LZR Thm.~2.2]}}}
+\newcommand{\conj}{\textnormal{\textsc{[conjecture]}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\im}{\operatorname{im}}
+\title{Finding fixed-shift cuts from runs in hash-address order}
+\author{Diana Sulmone and Astra (GPT-6.2 Astra)}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A direction that changes value at few addresses can be found deterministically.
+A different, one-pass test bounds the cost of every subsequent cut on a
+recognizable family. Both time bounds assume the LZR counting premise.
+Whether either test, together with a cheap fallback, suffices on all inputs is open.
+
+\paragraph{Setting.}
+Use LZR~[1, Thm.~2.2, Thm.~3.1, Prop.~3.3, and \S4].
+Let $p$ be prime, $b=\lceil\log_2 p\rceil$, $L=\log_2 b$,
+$m\asymp L^{1/4}$, $B=b/L^{1/8}$, $t=\lfloor L^{1/8}\rfloor$,
+and $M=p-1$. Handle bounded $b$ by direct calculation.
+Work relative to a primitive root $P$.
+In the chosen Stage I seed let $F_i$ be the nonempty blocks. A valid address
+is the native affine hash of an element of $F_i$. List these addresses in
+increasing order, skipping holes. An edge joins consecutive entries of one
+list. There are $E=\sum_i(|F_i|-1)$ edges. There are
+$N=2+\sum_i |F_i|=2^{O(b/m)}$ indexed coordinates, counting copies
+and the two dedicated coordinates separately.
+
+Each tuple $X$ has two slots per block. Write $n(X)$ for its indexed count
+vector and $\val(X)$ for its product. A shifted pair satisfies
+$\val(Y)=P\val(X)$ and defines $a=n(Y)-n(X)$.
+For the true logs $\lambda$, $a^T\lambda=1\pmod M$.
+A reached coset $C=x_0+H$ contains $\lambda$ and satisfies LZR (4.1),
+including its generator pin and all chosen decompositions.
+Further anchors or cuts must be true. Store
+$H=\Lambda/M\Z^N$ by a column Hermite normal form (HNF)
+of $M\Z^N\subseteq\Lambda\subseteq\Z^N$.
+A jump of $h\in H$ is an edge on which its endpoint residues differ modulo $M$.
+
+\begin{prop}[A cut from a supplied direction \counting]\label{run}
+Let $0\ne h\in H$ have $R_i$ maximal constant runs in block $i$.
+One can find a shifted pair with $a^Th\ne0$, recover its true row and update
+the coset in
+\[
+ \left(\prod_i R_i^4\right)\operatorname{poly}(N,b)\,
+                 2^{O(mb/\sqrt L)}
+\]
+bit operations. The index of the new subgroup in $H$ is at least two.
+\end{prop}
+\begin{proof}
+If every shifted row killed $h$, then $\lambda+h$ would satisfy (4.1)
+and every (4.2). Fixed-shift uniqueness [1, Prop.~4.1] would give $h=0$.
+For each of the four slots in each block, choose its run. Within the
+resulting box $a^Th$ is the sum of the $Y$ run labels minus that of the
+$X$ run labels modulo $M$. Discard a zero difference before invoking the
+counter. The remaining boxes are disjoint on valid tuples and contain
+every separating pair.
+
+For each box use the ordinary closed Boolean counting network. It checks
+canonical nonzero field elements, the block memberships, the hashes and
+the shifted product, as in the core of [1, \S4.2]. Constrain each computed
+hash between the first and last native address of its chosen run. Invalid
+addresses inside this interval have no valid slot extension. Each
+constant comparison uses $O(k)$ bounded-degree gates, for address width
+$k=\lceil\log_2(2T)\rceil=O(b/m)$ in the growing regime.
+The arithmetic and range checks have unique auxiliary assignments.
+In LZR [1, \S4.2, construction step (3) before Lemma 4.2]
+the $b$-bit field and hash gadgets have degree $O(b^{3/4})$ by Lemmas 2.3--2.4.
+A binary copy tree serves additional consumers of a hash bit. The new
+comparators, prefix pins and edge subdivisions have bounded degree, even
+when the address word has $k$ bits. They add $O(mk+mb)$ edges. Thus the
+closed network has $O(mb)$ edges, degree $O(b^{3/4})$ and polynomial
+description and local evaluation costs in $mb$. At scale $s=\Theta(mb)$
+it meets the $\lceil s^{9/10}\rceil$ degree cap. The count is at most
+$2^{4mk}$ by address injectivity. Truncation length one and precision
+$4mk+1$ bits suffice for the exact nonnegative count in Theorem~2.2.
+No table of labels is attached to the network.
+
+Stop at a positive box. Pin the canonical field words one bit at a time
+using positivity of the zero extension to choose the next bit. This takes
+$O(mb)$ more closed counts. A globally lexicographic choice, if required,
+can instead test all nonzero boxes at each prefix. Read the pair, verify
+its product and add $a^Tx=1$. Its nonempty fibre is a translate of
+$H\cap\ker a^T$. Its index is $|a^T H|\ge2$, even if $a^Tx_0=1$.
+LZR Lemma~4.4(a) updates the HNF in $\operatorname{poly}(N,b)$ time.
+\end{proof}
+
+\begin{thm}[Uniform jump search \counting]\label{search}
+Given any reached coset, a deterministic $2^{O(B)}$-time algorithm
+returns a nonzero direction with at most $t$ jumps and a proper cut,
+or certifies that every nonzero direction has more than $t$ jumps.
+\end{thm}
+\begin{proof}
+Enumerate subsets $S$ of at most $t$ edges. On a temporary copy of the
+\emph{homogeneous} lattice impose $z_v-z_u=0\pmod M$ for all edges
+$uv\notin S$. Each zero-right-side update is consistent and polynomial
+by Lemma~4.4(a), also over composite $M$. Write $K_S$ for the resulting
+HNF. A column nonzero modulo $M$ supplies a direction. Otherwise the
+lattice is $M\Z^N$, since it contains $M\Z^N$ and every column lies
+there. Equivalently $\det K_S=M^N$. The negative certificate consists
+of this test for every enumerated set, reproducible by exact HNF
+reduction. A vector with at most $t$ jumps belongs to the test indexed by
+its actual jump set. The temporary equalities are never imposed on the true
+affine logs.
+
+Sorted padded lists bound the number of supports by $(E+1)^t$.
+The base-2 logarithm of this factor is $O(tb/m)=O(B)$.
+All updates, including reading the basis, add a polynomial in $N,b$ per
+support. For the recovered vector put $j_i=R_i-1$. Since
+$1+j_i\le2^{j_i}$, $\prod_iR_i^4\le2^{4\sum_i j_i}\le2^{4t}$.
+Apply Proposition~\ref{run}. No factorization of $M$ or prime-order
+reduction enters the search.
+\end{proof}
+
+\begin{thm}[One pass at the anchors \counting]\label{pin}
+Construct any fixed menu of true anchors in a total of $2^{O(B)}$ bit
+operations on the given input. Take the initial coset after these anchors.
+Project it once per edge onto the log difference across that edge.
+Pin every difference whose affine image has size at most $2^B$ by
+verifying its value in the group. Define $J_i$ as one plus the number of
+edges left unpinned in block $i$. Fix a constant $K$ independent of the
+input. If $\prod_iJ_i\le2^{KB}$, the primitive-root logarithm computation
+finishes in $2^{O_K(B)}$ deterministic bit operations on this input.
+For an arbitrary base, each of the two primitive-root calls must pass this
+test or finish by enumerating a target image of size at most $2^B$ within
+the same time budget.
+\end{thm}
+\begin{proof}
+Freeze the anchored basis $D$ and offset $x_0$ during measurement. For
+$u,v$ consecutive, put $d=e_v-e_u$,
+$g=\gcd(M,(d^TD)_1,\ldots,(d^TD)_N)$.
+The affine image is $d^Tx_0+g\Z/M\Z$ of size $M/g$. This formula includes
+all prime-power lifts. For an affordable image enumerate its distinct
+residues $q$. Exactly one satisfies $P^q=A_v/A_u$ since $P$ has order $M$
+and $\lambda$ belongs to the coset. Record the true equation $d^Tx=q$.
+Apply all recorded equations after the scan, using ordinary exact affine
+updates. This costs at most $E2^B\operatorname{poly}(N,b)$ plus the HNF
+updates. It makes one projection per original edge regardless of scan order.
+Newly affordable edges can be left for later.
+
+In every descendant the homogeneous subgroup lies in the kernel of every
+recorded difference. Any of its directions has at most $J_i$ runs in
+block $i$. A nonzero HNF column modulo $M$ therefore gives a cut by
+Proposition~\ref{run}, with at most $2^{4KB}$ boxes. The pinned differences
+of the \emph{affine} logs may be nonzero. It is the corresponding
+\emph{homogeneous} values that agree. The fixed partition works until
+termination. There are at most $\lfloor N\log_2 M\rfloor$ strict halvings.
+At any point a target image of size at most $2^B$ can be enumerated by the
+same projection formula with $d=e_Q$ and verified by $P^q=Q$.
+A singleton coset also gives the answer directly.
+
+Construction of $P$, seed selection, block enumeration, initial
+decompositions and any fixed number of power/shift families cost
+$\operatorname{poly}(N,b)2^{O(b/m+mb/\sqrt L)}$ by [1, \S3].
+Here a family uses $O(N)$ decompositions of public group elements.
+Canonical sorting and all basis operations fit this charge up to polynomial
+factors. Both $\log_2 N$ and $mb/\sqrt L$ are $O(b/L^{1/4})$.
+Multiplying by the cut count and the prefix work preserves $2^{O_K(B)}$.
+For base $G$ and target $Q$, apply the condition to each required call for
+$u=\log_P G$ and $v=\log_P Q$. Solve $u z=v\pmod M$ by the extended
+Euclidean algorithm, including the nonmembership case. All preprocessing
+is charged on this input.
+\end{proof}
+
+\paragraph{Test thresholds.}
+The asymptotic condition means a common $K$ for a family. For one input
+report the integer $\prod_iJ_i$ and compare to a specified budget.
+Rounding can be made uniformly harmless. For example, compare certified
+intervals for $\log_2(M/g)$ and $B$, each of width $1/32$; accept
+overlapping intervals as affordable. This pins every required edge and
+spends at most $2^{B+1/16}$ per image. The same convention for the product
+test and target cutoff preserves the bounds. Such fixed-accuracy
+intervals require only polynomial bit work (evaluate $L$ and its eighth
+root to $O(\log b)$ fractional bits with guard bits). The possible
+rounding ambiguity in these comparisons is immaterial to the sufficient
+condition. The finite examples below separate the cutoffs strictly.
+
+\paragraph{Uniform completion \conj.}
+Fix the source seed rule, a numerical lexicographic decomposition rule and
+a fixed anchor menu, for example the $(2m+1)$-power and first-generator-shift
+families. These use decompositions of $A^{2m+1}$ and $PA$ for each indexed $A$. Use the pin pass and fixed deterministic tie rules for the
+HNF column, support order and prefix search. There exist absolute constants
+$K,C$ and a single deterministic fallback procedure such that, on both
+required primitive-root calls of every input, each reached coset with
+target image $>2^B$ either (i) has a pinned partition of product at most
+$2^{KB}$, (ii) passes Theorem~\ref{search}'s positive test, or (iii) the
+procedure returns within $2^{CB}\operatorname{poly}(N,b)$ bit operations a
+checkably true row of index at least two. Use these branches in the stated
+order and continue from the resulting intersection. All discovery and
+verification costs count. A general row $a^Tx=d$ can be verified by
+$\prod_j A_j^{a_j}=P^d$ and the HNF image test. A negative jump certificate
+alone closes no high-projection branch. The quantifier only needs the
+trajectory of this uniform algorithm. Quantification over all admissible
+true-row descendants is stronger. Under this conjecture the halving and
+two-log accounting above give the claimed exponent on all inputs.
+
+\paragraph{Support and adaptive cuts.}
+For the $c$-power rows with $c>w=2m$, normalize an order-$r$ direction
+for prime $r\mid M$ to a vector over $\F_r$. On its genuine nonzero support
+$S$, $(cI-D_S)h_S=0$, with $D_S\ge0$ and row sums $\le w$.
+Thus $r\mid\det(cI-D_S)$. Since $\rho(D_S)<c$, the real determinant is
+positive, and
+$\log\det(I-D_S/c)=-\sum_{k\ge1}\operatorname{tr}(D_S^k)/(kc^k)\le0$.
+This proves $r\le c^{|S|}$ by the argument of [1, Remark 3.4] on the support.
+It is a lower bound on raw support and applies to every such direction.
+For $s_i$ exceptions to a block default there are at most $2s_i+1$ runs.
+A \emph{supplied or affordably found} vector with
+$\sum_i\log_2(1+s_i)=O(B)$ therefore suffices by Proposition~\ref{run}.
+The determinant inequality gives neither that upper bound nor its finder.
+For example, alternating binary labels on blocks of length
+$\asymp 2^{b/m}$ satisfy the numerical support inequality and have
+$\sum_i\log_2(1+s_i)=\Theta(b)$ even with optimal defaults. This is a test
+of the numerical inference only. It asserts no such LZR kernel.
+Existence of a cheaply described vector can disappear under intersection.
+Containment of the entire subgroup in the pinned kernels survives every
+intersection.
+
+\paragraph{Exact finite examples.}
+For the scaled $p=101$, $P=2$, $T=40$ fixture, the affine address maps are
+$62x+47$ and $x+25$ modulo 101. Retain nonzero $x$ with address below
+40. Choose the numerically first four-slot decomposition of each product.
+The three families use $A$, $A^5$ and $2A$, with identity and generator
+pinned. Swapping the two blocks preserves the product histogram by commutativity. The
+three-family anchored systems give target-11 image orders 5 and 1.
+Both pin to $J=(1,1)$. Before the optional power and shift rows, with the
+identity pinned, the swapped system has target image 100 and exactly one
+feasible singleton jump position. From the positive run box,
+$X=(1,1,53,53)$ and $Y=(1,5,53,1)$ give a true row of index 100.
+The sole feasible jump has field endpoints $(53,97)$. The exhaustive
+homogeneous test checks the empty support and all 77 single edges
+before and after this cut. Exactly one test succeeds before it and zero
+succeed in the child, whose target image still has order 100. Here
+$t=1$. This directly demonstrates the loss of an existential direction
+class on a reached coset for that choice of rows. In the $p=12289$ power-only
+fixture, $P=11$, $Q=13$ and both blocks are $[1,8192]$ in increasing
+order. Use the least numerical decomposition, with the identity and generator
+pinned. For the fifth-power rows the full composite-modulus kernel has order $2^{55}3^{13}$.
+Every adjacency image has size at most 192 and the target-13 image has
+size one. The separate generator-pair trace uses the direction
+$+1$ at 13 and $-1$ at 6618 in each block. The shifted pair
+$(1,1,1,13)\to(1,1,1,143)$ exposes a unit difference modulo 12288,
+so the row has index 12288. In the accompanying \texttt{check.py},
+\texttt{small} tests the supports and \texttt{trace} checks the second
+trace. \texttt{power\_fixture.py} computes the fifth-power HNF images.
+Their common reference output is \texttt{checks.log}.
+
+\paragraph{Sources.}
+[1] S. Liu, B. Zhang and K. Ren, \emph{A Deterministic Subexponential-time
+Algorithm for the Discrete Logarithm Problem}, ePrint 2026/3020,
+23 November version, esp. pp.~7--8 and 11--18.
+The public fixture programs specify the finite policies. For polynomial
+integer normal forms see R. Kannan and A. Bachem, SIAM J. Comput. 8
+(1979), 499--507.
+\end{document}

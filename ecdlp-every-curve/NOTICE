@@ -1,0 +1,28 @@
+ecdlp-every-curve
+Copyright 2026 Diana Sulmone
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This work quotes short statements, with attribution, from the following works.
+Each remains under its own terms; no code from them is included here.
+- OpenAI, "The Exponential Time Hypothesis is False" (preprint, 25 October 2026), Theorem D.1.
+- Claude (Anthropic), "A 2^{o(n)} time algorithm for 3-SAT" (preprint and Lean development
+  anthropics/formal-math, 26 October 2026), Definition 2, Lemma 8, Theorems A and B.
+- Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach, Wiedijk, "A subexponential time
+  algorithm for elliptic curve discrete logarithm" (v0.2, 29 October 2026).
+- K. Kaarelson, "A fast algorithm for elliptic-curve discrete logarithms" (v2, 1 November 2026),
+  Hypothesis (E), Theorem 7, Proposition 7.2.
+- S. Liu, B. Zhang, K. Ren, Cryptology ePrint Archive 2026/3020.
+- I. Rudich and L.-M. Rousseau, hexagon:2610.00600v1 (Lean development under Apache 2.0).
+- V. Shoup, Math. Comp. 58 (1992); E. Bach, Math. Comp. 55 (1990) and 66 (1997).
+
+Bundled third-party file:
+- paper/keylabel.bst is a renamed, modified copy of BibTeX's standard style unsrt.bst
+  (version 0.99b, 8 December 2010), Copyright (C) 1984, 1985, 1988, 2010 Howard Trickey and
+  Oren Patashnik. Its terms, kept in the file's header: "Unlimited copying and redistribution
+  of this file are permitted as long as it is unmodified. Modifications (and redistribution of
+  modified versions) are also permitted, but only if the resulting file is renamed to something
+  besides btxbst.doc, plain.bst, unsrt.bst, alpha.bst, and abbrv.bst." The file is renamed and
+  its changes are described in its header. It is not covered by this package's Apache License.
+
+The companion Lean repository (../grh-lean-consequences/) has its own NOTICE.

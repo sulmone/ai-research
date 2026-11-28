@@ -1,0 +1,56 @@
+PARI ellcard agrees with enumerated order on selected curves: [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]
+h=1 p=97 M=113 cyclic     m=2 tau=9 L^m/n=0.234 in  Pr[X=1]=0.1926+-0.0004 finite_bound=0.1543 3/16=0.1875(above) E[X]=0.232(>=0.232) E[X(X-1)]=0.042(<=0.077) PASS
+h=1 p=97 M=113 cyclic     m=3 tau=5 L^m/n=0.205 in  Pr[X=1]=0.1603+-0.0005 finite_bound=0.1003 3/16=0.1875(below) E[X]=0.203(>=0.203) E[X(X-1)]=0.049(<=0.103) PASS
+h=1 p=101 M=113 cyclic     m=2 tau=10 L^m/n=0.252 in  Pr[X=1]=0.2035+-0.0004 finite_bound=0.1607 3/16=0.1875(above) E[X]=0.250(>=0.249) E[X(X-1)]=0.050(<=0.089) PASS
+h=1 p=101 M=113 cyclic     m=3 tau=6 L^m/n=0.288 in  Pr[X=1]=0.2024+-0.0006 finite_bound=0.0988 3/16=0.1875(above) E[X]=0.284(>=0.286) E[X(X-1)]=0.099(<=0.187) PASS
+h=1 p=103 M=113 cyclic     m=2 tau=10 L^m/n=0.252 in  Pr[X=1]=0.2025+-0.0004 finite_bound=0.1607 3/16=0.1875(above) E[X]=0.249(>=0.249) E[X(X-1)]=0.051(<=0.089) PASS
+h=1 p=103 M=113 cyclic     m=3 tau=6 L^m/n=0.288 in  Pr[X=1]=0.2031+-0.0006 finite_bound=0.0988 3/16=0.1875(above) E[X]=0.287(>=0.286) E[X(X-1)]=0.102(<=0.187) PASS
+h=1 p=89 M=107 cyclic     m=2 tau=9 L^m/n=0.268 in  Pr[X=1]=0.2140+-0.0004 finite_bound=0.1651 3/16=0.1875(above) E[X]=0.266(>=0.265) E[X(X-1)]=0.056(<=0.100) PASS
+h=1 p=89 M=107 cyclic     m=3 tau=5 L^m/n=0.245 in  Pr[X=1]=0.1846+-0.0006 finite_bound=0.1004 3/16=0.1875(below) E[X]=0.244(>=0.243) E[X(X-1)]=0.068(<=0.142) PASS
+h=1 p=83 M=101 cyclic     m=2 tau=8 L^m/n=0.229 in  Pr[X=1]=0.1907+-0.0004 finite_bound=0.1510 3/16=0.1875(above) E[X]=0.228(>=0.227) E[X(X-1)]=0.040(<=0.076) PASS
+h=1 p=83 M=101 cyclic     m=3 tau=5 L^m/n=0.268 in  Pr[X=1]=0.1972+-0.0006 finite_bound=0.0964 3/16=0.1875(above) E[X]=0.267(>=0.266) E[X(X-1)]=0.082(<=0.169) PASS
+h=4 p=103 M=124 non-cyclic m=2 tau=10 L^m/n=0.276 in  Pr[X=1]=0.2185+-0.0005 finite_bound=0.1701 3/16=0.1875(above) E[X]=0.274(>=0.274) E[X(X-1)]=0.061(<=0.104) PASS
+h=4 p=103 M=124 non-cyclic m=2 tau=10 L^m/n=0.276 out Pr[X=1]=0.2187+-0.0004 finite_bound=0.1701 3/16=0.1875(above) E[X]=0.275(>=0.274) E[X(X-1)]=0.061(<=0.104) PASS
+h=4 p=103 M=124 non-cyclic m=3 tau=5 L^m/n=0.201 in  Pr[X=1]=0.1600+-0.0006 finite_bound=0.1023 3/16=0.1875(below) E[X]=0.201(>=0.200) E[X(X-1)]=0.047(<=0.097) PASS
+h=4 p=103 M=124 non-cyclic m=3 tau=5 L^m/n=0.201 out Pr[X=1]=0.1597+-0.0005 finite_bound=0.1023 3/16=0.1875(below) E[X]=0.201(>=0.200) E[X(X-1)]=0.046(<=0.097) PASS
+h=4 p=97 M=116 non-cyclic m=2 tau=9 L^m/n=0.240 in  Pr[X=1]=0.1967+-0.0005 finite_bound=0.1570 3/16=0.1875(above) E[X]=0.238(>=0.238) E[X(X-1)]=0.045(<=0.081) PASS
+h=4 p=97 M=116 non-cyclic m=2 tau=9 L^m/n=0.240 out Pr[X=1]=0.1960+-0.0004 finite_bound=0.1570 3/16=0.1875(above) E[X]=0.238(>=0.238) E[X(X-1)]=0.045(<=0.081) PASS
+h=4 p=97 M=116 non-cyclic m=3 tau=5 L^m/n=0.216 in  Pr[X=1]=0.1671+-0.0006 finite_bound=0.1022 3/16=0.1875(below) E[X]=0.214(>=0.214) E[X(X-1)]=0.054(<=0.112) PASS
+h=4 p=97 M=116 non-cyclic m=3 tau=5 L^m/n=0.216 out Pr[X=1]=0.1676+-0.0006 finite_bound=0.1022 3/16=0.1875(below) E[X]=0.214(>=0.214) E[X(X-1)]=0.053(<=0.112) PASS
+h=4 p=101 M=116 cyclic     m=2 tau=10 L^m/n=0.258 in  Pr[X=1]=0.2076+-0.0005 finite_bound=0.1634 3/16=0.1875(above) E[X]=0.256(>=0.256) E[X(X-1)]=0.053(<=0.093) PASS
+h=4 p=101 M=116 cyclic     m=2 tau=10 L^m/n=0.258 out Pr[X=1]=0.2071+-0.0004 finite_bound=0.1634 3/16=0.1875(above) E[X]=0.256(>=0.256) E[X(X-1)]=0.053(<=0.093) PASS
+h=4 p=101 M=116 cyclic     m=3 tau=6 L^m/n=0.304 in  Pr[X=1]=0.2116+-0.0007 finite_bound=0.0973 3/16=0.1875(above) E[X]=0.302(>=0.301) E[X(X-1)]=0.110(<=0.204) PASS
+h=4 p=101 M=116 cyclic     m=3 tau=6 L^m/n=0.304 out Pr[X=1]=0.2114+-0.0006 finite_bound=0.0973 3/16=0.1875(above) E[X]=0.301(>=0.301) E[X(X-1)]=0.110(<=0.204) PASS
+h=4 p=79 M=92 cyclic     m=2 tau=9 L^m/n=0.277 in  Pr[X=1]=0.2192+-0.0006 finite_bound=0.1649 3/16=0.1875(above) E[X]=0.274(>=0.274) E[X(X-1)]=0.060(<=0.109) PASS
+h=4 p=79 M=92 cyclic     m=2 tau=9 L^m/n=0.277 out Pr[X=1]=0.2198+-0.0005 finite_bound=0.1649 3/16=0.1875(above) E[X]=0.274(>=0.274) E[X(X-1)]=0.059(<=0.109) PASS
+h=4 p=79 M=92 cyclic     m=3 tau=5 L^m/n=0.239 in  Pr[X=1]=0.1795+-0.0007 finite_bound=0.0948 3/16=0.1875(below) E[X]=0.237(>=0.236) E[X(X-1)]=0.067(<=0.142) PASS
+h=4 p=79 M=92 cyclic     m=3 tau=5 L^m/n=0.239 out Pr[X=1]=0.1795+-0.0006 finite_bound=0.0948 3/16=0.1875(below) E[X]=0.237(>=0.236) E[X(X-1)]=0.068(<=0.142) PASS
+h=4 p=83 M=92 cyclic     m=2 tau=9 L^m/n=0.264 in  Pr[X=1]=0.2112+-0.0006 finite_bound=0.1613 3/16=0.1875(above) E[X]=0.261(>=0.261) E[X(X-1)]=0.054(<=0.100) PASS
+h=4 p=83 M=92 cyclic     m=2 tau=9 L^m/n=0.264 out Pr[X=1]=0.2112+-0.0005 finite_bound=0.1613 3/16=0.1875(above) E[X]=0.261(>=0.261) E[X(X-1)]=0.054(<=0.100) PASS
+h=4 p=83 M=92 cyclic     m=3 tau=5 L^m/n=0.222 in  Pr[X=1]=0.1699+-0.0007 finite_bound=0.0950 3/16=0.1875(below) E[X]=0.220(>=0.220) E[X(X-1)]=0.059(<=0.125) PASS
+h=4 p=83 M=92 cyclic     m=3 tau=5 L^m/n=0.222 out Pr[X=1]=0.1698+-0.0006 finite_bound=0.0950 3/16=0.1875(below) E[X]=0.220(>=0.220) E[X(X-1)]=0.059(<=0.125) PASS
+h=8 p=101 M=104 non-cyclic m=2 tau=10 L^m/n=0.231 in  Pr[X=1]=0.1890+-0.0007 finite_bound=0.1522 3/16=0.1875(above) E[X]=0.228(>=0.229) E[X(X-1)]=0.043(<=0.077) PASS
+h=8 p=101 M=104 non-cyclic m=2 tau=10 L^m/n=0.231 out Pr[X=1]=0.1901+-0.0004 finite_bound=0.1522 3/16=0.1875(above) E[X]=0.230(>=0.229) E[X(X-1)]=0.043(<=0.077) PASS
+h=8 p=101 M=104 non-cyclic m=3 tau=6 L^m/n=0.244 in  Pr[X=1]=0.1790+-0.0008 finite_bound=0.0993 3/16=0.1875(below) E[X]=0.242(>=0.242) E[X(X-1)]=0.075(<=0.142) PASS
+h=8 p=101 M=104 non-cyclic m=3 tau=6 L^m/n=0.244 out Pr[X=1]=0.1790+-0.0006 finite_bound=0.0993 3/16=0.1875(below) E[X]=0.241(>=0.242) E[X(X-1)]=0.074(<=0.142) PASS
+h=8 p=103 M=104 non-cyclic m=2 tau=10 L^m/n=0.231 in  Pr[X=1]=0.1892+-0.0007 finite_bound=0.1522 3/16=0.1875(above) E[X]=0.229(>=0.229) E[X(X-1)]=0.043(<=0.077) PASS
+h=8 p=103 M=104 non-cyclic m=2 tau=10 L^m/n=0.231 out Pr[X=1]=0.1892+-0.0004 finite_bound=0.1522 3/16=0.1875(above) E[X]=0.228(>=0.229) E[X(X-1)]=0.042(<=0.077) PASS
+h=8 p=103 M=104 non-cyclic m=3 tau=6 L^m/n=0.244 in  Pr[X=1]=0.1783+-0.0008 finite_bound=0.0993 3/16=0.1875(below) E[X]=0.240(>=0.242) E[X(X-1)]=0.074(<=0.142) PASS
+h=8 p=103 M=104 non-cyclic m=3 tau=6 L^m/n=0.244 out Pr[X=1]=0.1794+-0.0006 finite_bound=0.0993 3/16=0.1875(below) E[X]=0.241(>=0.242) E[X(X-1)]=0.074(<=0.142) PASS
+h=8 p=89 M=104 cyclic     m=2 tau=9 L^m/n=0.260 in  Pr[X=1]=0.2079+-0.0007 finite_bound=0.1623 3/16=0.1875(above) E[X]=0.256(>=0.258) E[X(X-1)]=0.053(<=0.096) PASS
+h=8 p=89 M=104 cyclic     m=2 tau=9 L^m/n=0.260 out Pr[X=1]=0.2084+-0.0004 finite_bound=0.1623 3/16=0.1875(above) E[X]=0.257(>=0.258) E[X(X-1)]=0.053(<=0.096) PASS
+h=8 p=89 M=104 cyclic     m=3 tau=5 L^m/n=0.231 in  Pr[X=1]=0.1754+-0.0008 finite_bound=0.0994 3/16=0.1875(below) E[X]=0.228(>=0.229) E[X(X-1)]=0.061(<=0.130) PASS
+h=8 p=89 M=104 cyclic     m=3 tau=5 L^m/n=0.231 out Pr[X=1]=0.1754+-0.0006 finite_bound=0.0994 3/16=0.1875(below) E[X]=0.228(>=0.229) E[X(X-1)]=0.061(<=0.130) PASS
+h=8 p=97 M=104 cyclic     m=2 tau=10 L^m/n=0.265 in  Pr[X=1]=0.2096+-0.0007 finite_bound=0.1638 3/16=0.1875(above) E[X]=0.260(>=0.263) E[X(X-1)]=0.055(<=0.099) PASS
+h=8 p=97 M=104 cyclic     m=2 tau=10 L^m/n=0.265 out Pr[X=1]=0.2114+-0.0004 finite_bound=0.1638 3/16=0.1875(above) E[X]=0.262(>=0.263) E[X(X-1)]=0.056(<=0.099) PASS
+h=8 p=97 M=104 cyclic     m=3 tau=6 L^m/n=0.300 in  Pr[X=1]=0.2089+-0.0009 finite_bound=0.0928 3/16=0.1875(above) E[X]=0.299(>=0.297) E[X(X-1)]=0.111(<=0.204) PASS
+h=8 p=97 M=104 cyclic     m=3 tau=6 L^m/n=0.300 out Pr[X=1]=0.2082+-0.0006 finite_bound=0.0928 3/16=0.1875(above) E[X]=0.297(>=0.297) E[X(X-1)]=0.110(<=0.204) PASS
+h=8 p=73 M=88 cyclic     m=2 tau=8 L^m/n=0.251 in  Pr[X=1]=0.2037+-0.0008 finite_bound=0.1563 3/16=0.1875(above) E[X]=0.248(>=0.248) E[X(X-1)]=0.048(<=0.092) PASS
+h=8 p=73 M=88 cyclic     m=2 tau=8 L^m/n=0.251 out Pr[X=1]=0.2046+-0.0004 finite_bound=0.1563 3/16=0.1875(above) E[X]=0.249(>=0.248) E[X(X-1)]=0.047(<=0.092) PASS
+h=8 p=73 M=88 cyclic     m=3 tau=5 L^m/n=0.286 in  Pr[X=1]=0.2049+-0.0009 finite_bound=0.0871 3/16=0.1875(above) E[X]=0.283(>=0.283) E[X(X-1)]=0.093(<=0.196) PASS
+h=8 p=73 M=88 cyclic     m=3 tau=5 L^m/n=0.286 out Pr[X=1]=0.2044+-0.0006 finite_bound=0.0871 3/16=0.1875(above) E[X]=0.283(>=0.283) E[X(X-1)]=0.094(<=0.196) PASS
+N_R check for m=2 (n-1 for R!=O, n for R=O): True
+DESCENT totals: {'targets': 9546000, 'odd': 1875079, 'odd_valid': 1875079, 'odd_unique': 1855354, 'odd_multi': 19725, 'odd_multi_valid': 19725, 'even': 7670921, 'even_rejected': 7670921, 'even_multi': 230658, 'one_child_odd_viol': 0, 'queries': 40886732, 'bad': 0}
+CHECK d stats (principal: finite-size bound; E[X]; E[X(X-1)]; identity): 50 PASS, 0 FAIL of 50 (curve,m,class) rows
+CHECK d descent: PASS  (9s)
+CHECK d: PASS

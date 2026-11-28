@@ -1,0 +1,5 @@
+start 2026-11-27 11:06:20 export=dS.ndjson size=218056932 memmax=24G timeout=3600s
+end 2026-11-27 11:07:26 rc=0
+1795799246.501 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:06.17
+1795799246.501 	Maximum resident set size (kbytes): 363868
+1795799246.501 	Exit status: 0

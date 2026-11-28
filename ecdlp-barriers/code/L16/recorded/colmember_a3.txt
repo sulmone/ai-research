@@ -1,0 +1,16 @@
+a=2 L=4 n=29 gens=16 (+0 with random rows): v2 det HNF at E1=136: 1782, at E2=200: 2614 -> NOT certified (rank deficient or invariants > E1); max diagonal exponent 200; time 7 ms
+   HNF diagonal exponent histogram [e, count]: [0, 3; 1, 3; 2, 2; 3, 4; 4, 2; 6, 1; 7, 1; 194, 1; 197, 3; 198, 5; 199, 1; 200, 3]
+   u'=1 c=4 (floor(L/u')=4) deg=16: tapered witness NOT in module (x) Z_(2) (min v2 over coordinates = -196)
+   u'=2 c=2 (floor(L/u')=2) deg=20: tapered witness NOT in module (x) Z_(2) (min v2 over coordinates = -196)
+[0;31m  *** mathnfmodid: Warning: increasing stack size to 16000000.[0m
+[0;31m  *** mathnfmodid: Warning: increasing stack size to 32000000.[0m
+a=3 L=8 n=121 gens=256 (+0 with random rows): v2 det HNF at E1=136: 874, at E2=200: 874 -> CERTIFIED (module (x) Z_2 contains 2^E1 Z^n); max diagonal exponent 24; time 380 ms
+   HNF diagonal exponent histogram [e, count]: [0, 8; 1, 7; 2, 7; 3, 9; 4, 8; 5, 9; 6, 6; 7, 15; 8, 7; 9, 13; 11, 11; 12, 4; 13, 5; 14, 2; 15, 6; 18, 1; 19, 1; 22, 1; 24, 1]
+   u'=1 c=8 (floor(L/u')=8) deg=64: tapered witness IN module (x) Z_(2) (min v2 over coordinates = 0)
+   u'=2 c=4 (floor(L/u')=4) deg=80: tapered witness IN module (x) Z_(2) (min v2 over coordinates = 0)
+   u'=3 c=2 (floor(L/u')=2) deg=68: tapered witness IN module (x) Z_(2) (min v2 over coordinates = 0)
+a=3 L=8 n=121 gens=256 (+0 with random rows): v2 det HNF at E1=336: 874, at E2=400: 874 -> CERTIFIED (module (x) Z_2 contains 2^E1 Z^n); max diagonal exponent 24; time 603 ms
+   HNF diagonal exponent histogram [e, count]: [0, 8; 1, 7; 2, 7; 3, 9; 4, 8; 5, 9; 6, 6; 7, 15; 8, 7; 9, 13; 11, 11; 12, 4; 13, 5; 14, 2; 15, 6; 18, 1; 19, 1; 22, 1; 24, 1]
+   u'=1 c=8 (floor(L/u')=8) deg=64: tapered witness IN module (x) Z_(2) (min v2 over coordinates = 0)
+   u'=2 c=4 (floor(L/u')=4) deg=80: tapered witness IN module (x) Z_(2) (min v2 over coordinates = 0)
+   u'=3 c=2 (floor(L/u')=2) deg=68: tapered witness IN module (x) Z_(2) (min v2 over coordinates = 0)

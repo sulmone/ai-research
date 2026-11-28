@@ -1,0 +1,43 @@
+--- a/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
++++ b/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+@@ -641,8 +641,10 @@
+ /-- The support statement behind `tiltTheory`. Let `J = PadicTest.tiltNearZeros c I`, so the maps of
+ tests killing `I` are those whose tilt factors, uniquely, through the perfect algebra `R♭ ⧸ J`.
+ Then restriction of cohomology to these maps is onto as soon as `R♭ ⊗ M → (R♭ ⧸ J) ⊗ M` is, and a
+-section that dies along these maps has image zero in `(R♭ ⧸ J) ⊗ M`. It is a separate lemma so that
+-`tiltTheory` stays small for the kernel. -/
++section that dies along these maps has image zero in `(R♭ ⧸ J) ⊗ M`. It is a separate lemma, and
++`tiltTheory` applies it in place rather than binding it with `have`, so that `tiltTheory` stays
++cheap for the kernel: with the `have`, lean4lean (Lean v4.35.0) needs more than 32 GB for
++`tiltTheory`; without it, under 1 GB. -/
+ private lemma tiltTheory_supp {p : ℕ} (Ω : Type) [CommRing Ω] [InvertsPrime Ω p]
+     [Algebra Ω ℂ_[p]] (M : ModuleCat OFlat)
+     (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) (c : PadicTest)
+@@ -682,7 +684,6 @@
+ def tiltTheory {p : ℕ} (Ω : Type) [CommRing Ω] [InvertsPrime Ω p] [Algebra Ω ℂ_[p]]
+     (M : ModuleCat OFlat) (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
+     Theory (genericTestOver Ω) :=
+-  have h_supp := tiltTheory_supp Ω M ac
+   { functor := tilt ⋙ moduleCoeff (tensorCoeff M)
+     prime_smul_eq_zero c x := ULift.down_injective (show p • x.down = 0 by
+       simp [natCast_eq_zero_of_algebra_oFlat, ← Nat.cast_smul_eq_nsmul OFlat])
+@@ -693,13 +694,15 @@
+       hasZariskiDescent_genericOver (k := ℚ) (𝟭 PadicTest)
+         ⟨exists_isQuotientByElem, fun f g hfg ↦ (bijective_prod_tilt f g hfg).map_prod
+           (moduleCoeff (MonoidalCategory.tensorRight M) ⋙ forget AddCommGrpCat)⟩
+-    -- By `h_supp` it is enough that `R♭ ⊗ M → (R♭ ⧸ J) ⊗ M` is onto.
++    -- By `tiltTheory_supp` it is enough that `R♭ ⊗ M → (R♭ ⧸ J) ⊗ M` is onto.
+     restrict_surjective c I :=
+-      (h_supp c I).1 (ULift.map_surjective.2 (LinearMap.rTensor_surjective M Quot.exists_rep))
++      (tiltTheory_supp Ω M ac c I).1
++        (ULift.map_surjective.2 (LinearMap.rTensor_surjective M Quot.exists_rep))
+     dies_near c I x hx n hn hI := by
+-      -- By `h_supp`, `x` has image zero in `(R♭ ⧸ J) ⊗ M`.
++      -- By `tiltTheory_supp`, `x` has image zero in `(R♭ ⧸ J) ⊗ M`.
+       obtain ⟨a, ha, h_dies⟩ :=
+-        c.mem_nearZeros_of_rTensor_eq_zero I M x.down (congrArg ULift.down ((h_supp c I).2 x hx))
++        c.mem_nearZeros_of_rTensor_eq_zero I M x.down
++          (congrArg ULift.down ((tiltTheory_supp Ω M ac c I).2 x hx))
+       -- `1 - a ∉ n`, since `a ∈ I ≤ n` and `1 ∉ n`.
+       exact ⟨(1 - a : c.GenericRing), (n.sub_mem_iff_left (hI ha)).1.mt n.one_notMem, fun d f hf ↦
+         congrArg _ (h_dies d f hf)⟩ }

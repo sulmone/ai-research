@@ -1,0 +1,32 @@
+# Bridge: discharges the GRH and Rudich-Rousseau hypotheses of the core library with the
+# proofs in grh-lean (compact edition) and in Rudich-Rousseau's repository.
+# Both are third-party code: build them only in a sandbox (see scripts/bridge-build.sh).
+name = "grh_lean_consequences_bridge"
+defaultTargets = ["GrhBridge"]
+# Share the dependency checkouts (and the Mathlib build cache) with the core library.
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "grh_lean_consequences"
+path = ".."
+
+# grh-lean, compact edition (the Lake project lives in the subdirectory grh-compact)
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
+
+# Rudich-Rousseau, deterministic factoring in time N^{o(1)}
+[[require]]
+name = "SubexponentialDeterministicFactoring"
+git = "https://github.com/IsaacRudich/SubexponentialDeterministicFactoring"
+rev = "c91cc3f4947caca8977e81a5d14244f73b5ae2b1"
+
+[[lean_lib]]
+name = "GrhBridge"

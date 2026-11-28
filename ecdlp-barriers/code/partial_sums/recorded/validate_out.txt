@@ -1,0 +1,12 @@
+p=67 curve a=57 b=60 order=73
+  Kaarelson chain m=2 Bx=10: solver mismatches=0; network total=6, brute generic decompositions=6, max weight=1
+  Bochum index m=2 s=137 tau=24 |F_i|=[15, 14]: solver mismatches=0; network total=4, brute generic decompositions=4, max weight=1
+  Kaarelson chain m=3 Bx=6: solver mismatches=0; network total=10, brute generic decompositions=10, max weight=1
+  Bochum index m=3 s=137 tau=12 |F_i|=[9, 7, 8]: solver mismatches=0; network total=6, brute generic decompositions=6, max weight=1
+  S3 chain m=3: solver mismatches=0; network weights equal brute force: True; support=8, total=12, weight histogram=[1, 2]
+p=101 curve a=39 b=48 order=89
+  Kaarelson chain m=2 Bx=12: solver mismatches=0; network total=6, brute generic decompositions=6, max weight=1
+  Bochum index m=2 s=211 tau=34 |F_i|=[11, 11]: solver mismatches=0; network total=2, brute generic decompositions=2, max weight=1
+  Kaarelson chain m=3 Bx=7: solver mismatches=0; network total=8, brute generic decompositions=8, max weight=1
+  Bochum index m=3 s=211 tau=16 |F_i|=[7, 6, 6]: solver mismatches=0; network total=1, brute generic decompositions=1, max weight=1
+  S3 chain m=3: solver mismatches=0; network weights equal brute force: True; support=5, total=9, weight histogram=[1, 2]

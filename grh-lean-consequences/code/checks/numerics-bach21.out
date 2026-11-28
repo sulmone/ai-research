@@ -1,0 +1,7 @@
+domain: p in primes 3..397 and p = 1009, 10007; real x on the grids 1 + 0.37 k < 200 and 200 + 7.3 k < 20000 (observations on these grids only)
+max |S0 - x/2|/sqrt(x) = 0.8645940742967678 at (3, np.float64(5.070000000000001))
+max |S_chi|/(sqrt(x) log p) = 0.4922982891179975 at (19, 5, np.float64(2244.000000000003))
+
+real	0m50.147s
+user	0m55.200s
+sys	0m0.089s

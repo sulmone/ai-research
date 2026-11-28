@@ -1,0 +1,13 @@
+# Consequences of grh-lean, and self-contained steps of IACR ePrint 2026/3020, in Lean 4.
+# Core library: depends on Mathlib only. GRH and Rudich-Rousseau's Theorem 1 enter as
+# explicit `Prop` hypotheses. The `bridge/` subproject discharges them (see README.md).
+name = "grh_lean_consequences"
+defaultTargets = ["GrhConsequences"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "GrhConsequences"

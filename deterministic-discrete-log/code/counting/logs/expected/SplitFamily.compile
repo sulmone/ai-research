@@ -1,0 +1,4 @@
+'ClosedLean.SplitFamily.exceeds_frontier_truncation' depends on axioms: [propext, Quot.sound]
+'ClosedLean.SplitFamily.matching_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLean.SplitFamily.uniform_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedLean.SplitFamily.charge' depends on axioms: [propext, Classical.choice, Quot.sound]

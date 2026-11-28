@@ -1,0 +1,4 @@
+start 2026-11-27 10:57:43 export=vU.ndjson size=621498362 memmax=32G timeout=5400s
+end 2026-11-27 11:23:47 rc=143
+2026-11-27 11:24:01 note: run reached the 32 GiB cgroup cap (MemoryCurrent 34.0e9 B at 11:23:20) and was killed at 26 min; no verdict
+note (from the systemd journal, added in round 3): 11:23:45 'A process of this unit has been killed by the OOM killer'; 11:23:47 'Failed with result oom-kill'; 'Consumed 25min 52.294s CPU time, 31.9G memory peak' (GiB, cap 32 GiB)

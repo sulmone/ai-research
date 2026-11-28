@@ -1,0 +1,3 @@
+'OneStepIndex.packetModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepIndex.packetOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneStepIndex.deformation_by_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

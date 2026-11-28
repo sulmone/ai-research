@@ -1,0 +1,6 @@
+start 2026-11-27 19:38:20 mem=16G timeout=900s cmd=env LEAN_PATH=<mathlib-oleans>:<rerun>/work/out PATH=<elan>/toolchains/leanprover--lean4---v4.37.0-rc1/bin:/usr/bin bash -c cd <rerun>/work; leanexport ReproA -- reproA > out/reproA.ndjson
+end 2026-11-27 19:38:27 rc=0 wall=7.258915910s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.23
+	Maximum resident set size (kbytes): 3141800
+	Exit status: 0
+cgroup memory.peak 1617125376

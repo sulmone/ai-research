@@ -1,0 +1,18 @@
+'DedekindZetaZeroFree.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DedekindZetaZeroFree.heckeCorollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DedekindZetaZeroFree.dedekindZeta_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DedekindZetaZeroFree.heckeL_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DedekindZetaZeroFree.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DedekindZetaZeroFree.heckeCorollary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+MATCH theorem type and universes DedekindZetaZeroFree.main
+MATCH theorem type and universes DedekindZetaZeroFree.heckeCorollary
+MATCH inductive type, universes and constructor list DedekindZetaZeroFree.RayClassCharacter
+MATCH constructor type, universes and arity DedekindZetaZeroFree.RayClassCharacter.mk
+MATCH definition type, universes and body DedekindZetaZeroFree.RayClassCharacter.toFun
+MATCH theorem type and universes DedekindZetaZeroFree.RayClassCharacter.map_mul'
+MATCH theorem type and universes DedekindZetaZeroFree.RayClassCharacter.map_top'
+MATCH theorem type and universes DedekindZetaZeroFree.RayClassCharacter.eq_zero_iff'
+MATCH theorem type and universes DedekindZetaZeroFree.RayClassCharacter.map_span'
+MATCH definition type, universes and body DedekindZetaZeroFree.RayClassCharacter.IsPrincipal
+MATCH definition type, universes and body DedekindZetaZeroFree.instCoeFunRayClassCharacterForallIdealRingOfIntegersComplex
+'artinStripInRayCharacterForm' depends on axioms: [propext, Classical.choice, Quot.sound]

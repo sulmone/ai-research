@@ -1,0 +1,7 @@
+start 2026-11-27 17:07:40 export=m-full-unpatched.ndjson size=4364693674 memmax=32G timeout=2700s stack_kb=default flags=none
+end 2026-11-27 17:16:45 rc=1
+1795821405.481 	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:04.85
+1795821405.481 	Maximum resident set size (kbytes): 6304432
+1795821405.481 	Exit status: 1
+checker: uncaught exception: at _private.New.Determinant.Chain.Moduli.0.New.Data.quotientPair._proof_8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+declaration lines in the log (" adding "): 137296

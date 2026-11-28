@@ -1,0 +1,6 @@
+start 2026-11-27 19:12:34 mem=16G timeout=600s cmd=bwrap --unshare-all --die-with-parent --new-session --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin --ro-bind /etc/ld.so.cache /etc/ld.so.cache --proc /proc --dev /dev --tmpfs <sbx-tmp> --ro-bind <elan>/toolchains/leanprover--lean4---v4.37.0-rc1 <elan>/toolchains/leanprover--lean4---v4.37.0-rc1 --ro-bind <elan>/toolchains/leanprover--lean4---v4.36.0 <elan>/toolchains/leanprover--lean4---v4.36.0 --ro-bind <elan>/toolchains/leanprover--lean4---v4.37.0-rc1/bin <elan>/toolchains/leanprover--lean4---v4.37.0-rc1/bin --ro-bind <exports>/ReproB.ndjson <sbx-tmp>/export.ndjson --chdir <sbx-tmp> --setenv LEAN_ABORT_ON_PANIC 1 --setenv PATH <elan>/toolchains/leanprover--lean4---v4.36.0/bin:/usr/bin --setenv LEAN_STACK_SIZE_KB 409600 <elan>/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean4lean --verbose --import <sbx-tmp>/export.ndjson
+end 2026-11-27 19:12:39 rc=1 wall=5.373061842s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.32
+	Maximum resident set size (kbytes): 2068
+	Exit status: 1
+cgroup memory.peak 314847232

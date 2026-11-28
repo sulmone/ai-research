@@ -1,0 +1,34 @@
+# How the projects in this repository relate. Render: d2 --theme 0 --pad 20 projects.d2 projects.svg
+direction: down
+
+sources: "Starting points (third-party, unrefereed)" {
+  engines: "Counting engines\nOpenAI App. D (D.1)\nAnthropic (E)"
+  ecdl: "Randomized ECDLP\nBochum v0.2\nKaarelson v2"
+  eprint: "ePrint 2026/3020\ndeterministic ECDLP\n(prime order)"
+  grh: "grh-lean\nLean proof of GRH\n(Dirichlet L)"
+  engines -> ecdl: "premise"
+  engines -> eprint: "premise"
+}
+
+B: "ecdlp-every-curve\nevery curve, every cofactor\n(reviewed)" {style.fill: "#e3f0e3"}
+C: "ecdlp-barriers\nlimits of the D.1 route\n(reviewed)" {style.fill: "#e3f0e3"}
+A: "grh-lean-consequences\nconditional reductions with\nexplicit analytic hypotheses\n(primitive roots, Miller)\n(reviewed)" {style.fill: "#e3f0e3"}
+bridge: "grh-lean-bach-bridge (GPL-3.0, published)\nin ai-research-gpl, outside this repository\nsubgroup bound at C = 21/5\nkernel-checked certificates\nC = 1100 theorems retained" {style.stroke-dash: 4}
+D: "lean4lean-tilttheory\nkernel-check memory fix\n(reviewed)" {style.fill: "#e3f0e3"}
+F: "rigorous-factoring\nfixed-input factoring\nL_N[1/3, 2.510]\n(AI audited)" {style.fill: "#e3ecf7"}
+E: "deterministic-discrete-log\nprime fields, conditional\n2^O(b/(log b)^(1/6)), poly space\n(AI audit, committee reviewed)" {style.fill: "#e3f0e3"}
+R: "independent-replays\nfour Lean replays\n(no committee verdict)"
+
+sources.ecdl -> B: "extends"
+sources.eprint -> B: "extends"
+sources.engines -> C: "barriers"
+sources.eprint -> A: "Lean steps"
+sources.grh -> A: "imports"
+bridge -> A: "subgroup and\nsmoothed bounds" {style.stroke-dash: 4}
+sources.grh -> D: "kernel check"
+sources.grh -> F: "RH and GRH"
+sources.eprint -> E: "conditional\ntheorem"
+R -> sources.eprint: "replays the\nLean theorem" {style.stroke-dash: 4}
+R -> bridge: "second-machine\nreplay" {style.stroke-dash: 4}
+A <-> B: "GRH remarks;\nLean cores" {style.stroke-dash: 4}
+B -> C: "parity\nreduction" {style.stroke-dash: 4}

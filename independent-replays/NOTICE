@@ -1,0 +1,45 @@
+independent-replays
+Copyright 2026 Diana Sulmone
+Apache License, Version 2.0. See LICENSE.
+
+The package contains original reporting, instrumentation, and facts about external
+runs. It includes no third-party Lean proofs, upstream compiled objects or caches.
+
+Upstream credits and licensing
+* Axiom Math and Dean Cureton, DedekindZetaZeroFree, Apache-2.0. The paper is by
+  Dean Cureton and Jesse Thorner. AxiomProver generated the proofs and Lean
+  formalization under their direction at Axiom Math. Cureton maintains the
+  formalization. The project's class-field theory adaptations
+  credit N. Yamaguchi's work. See the pinned formalization.yaml and LICENSE.
+  https://github.com/AxiomMath/DedekindZetaZeroFree/tree/15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4
+* Yao Xu, artin-primitive-roots-lean4, Apache-2.0. The mathematics follows
+  OpenAI's primitive-root paper. The OpenAI Lean library is Apache-2.0.
+  Xu's NOTICE and THIRD_PARTY.md credit Formal Conjectures, PrimeNumberTheoremAnd,
+  TauCeti, ClassFieldTheory, AINTLIB and other sources. The external
+  rellich-kondrachov library also uses Apache-2.0. See records/pins.tsv.
+  https://github.com/cadamcat/artin-primitive-roots-lean4/tree/c4e54a355cf5b96b389731e45676351fb23e0c0a
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/LICENSE
+* Prove2Me/Formalpedia and its contributors, Apache-2.0. The selected DetDLP
+  proofs formalize statements from Liu, Zhang and Ren. OpenAI's machine-library
+  work appears in the public export. The independent reviewer selected and
+  linked proof variants. The public input list identifies each solution.
+  https://github.com/prove2me/formalpedia/blob/627eb1723e317cb70e78faccd41396ac0f5287d4/LICENSE
+* Samuel Schlesinger and the Cslib Frontier contributors, related formal work,
+  Apache-2.0. Christopher D. Long, related conditional discrete-logarithm work.
+  Long licenses his verification scripts and build infrastructure under MIT.
+  The manuscript, PDF and research notes fall outside that grant.
+  https://github.com/cslib-community/cslib-frontier/blob/7eac41b3aac7cc522411eccfd900b870b1174334/LICENSE
+  https://github.com/long-mathematics/deterministic-discrete-logarithms/blob/b11be05092e0f95862d9c7a8aef57e27e9a231c2/LICENSE
+* Lean and Mathlib, Apache-2.0. The upstream package manifests identify
+  transitive dependencies. Lean's command-line interface library Cli uses MIT.
+  https://github.com/leanprover/lean4
+  https://github.com/leanprover-community/mathlib4
+* The bridge combines Levent Alpöge's GRH work, the Apache-2.0 grh-lean
+  rewriting, Rudich–Rousseau's Apache-2.0 factoring development, and GPL
+  code from senamakel's Ankeny and Miller projects. The Sharp Miller library,
+  bridge adapters, certificate modules and any Lean file importing those
+  libraries belong in ai-research-gpl. This release includes historical checker
+  results and hashes for 320 bridge-repository files and 36 package-A files.
+  A public revision containing the tested inputs is unavailable for this snapshot.
+  Planned GPL repository
+  https://github.com/sulmone/ai-research-gpl/tree/main/grh-lean-bach-bridge

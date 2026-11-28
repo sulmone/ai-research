@@ -1,0 +1,9 @@
+p=5 y^2=x^3+0x+1 m=2 s=11 tau=3: 300 hard-coded networks, mismatches 0, 51s
+p=5 y^2=x^3+1x+0 m=2 s=13 tau=4: 300 hard-coded networks, mismatches 0, 50s
+p=5 y^2=x^3+4x+0 m=3 s=11 tau=5: 300 hard-coded networks, mismatches 0, 201s
+p=7 y^2=x^3+0x+2 m=2 s=17 tau=5: 300 hard-coded networks, mismatches 0, 97s
+p=7 y^2=x^3+3x+0 m=2 s=23 tau=11: 300 hard-coded networks, mismatches 0, 61s
+p=11 y^2=x^3+2x+0 m=2 s=23 tau=7: 300 hard-coded networks, mismatches 0, 111s
+p=13 y^2=x^3+0x+5 m=2 s=29 tau=9: 300 hard-coded networks, mismatches 0, 128s
+p=13 y^2=x^3+7x+0 m=2 s=29 tau=9: 300 hard-coded networks, mismatches 0, 131s
+TOTAL 2400 hard-coded networks contracted whole; X_R > 0 in 1515; mismatches 0

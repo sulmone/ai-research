@@ -1,0 +1,6 @@
+== forbidden-token scan: this package
+none
+== core: clean build
+Build completed successfully (9070 jobs).
+declarations listed: 93; records found: 93; failures: 0
+== core: Lean kernel replay of every module (leanchecker)

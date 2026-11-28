@@ -1,0 +1,5 @@
+# sha256 of the toolchain binaries used (paths relative to each elan toolchain directory)
+baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97  leanprover--lean4---v4.37.0-rc1/bin/lean4lean
+baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97  leanprover--lean4---v4.35.0/bin/lean4lean
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542  leanprover--lean4---v4.37.0-rc1/bin/leanexport
+f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074  leanprover--lean4---v4.35.0/bin/leanexport

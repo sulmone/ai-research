@@ -1,0 +1,5 @@
+start 2026-11-27 11:10:29 export=a-tiltTheoryR._proof_14.ndjson size=319509358 memmax=10G timeout=1200s
+end 2026-11-27 11:11:49 rc=0
+1795799509.944 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:19.85
+1795799509.944 	Maximum resident set size (kbytes): 492672
+1795799509.944 	Exit status: 0

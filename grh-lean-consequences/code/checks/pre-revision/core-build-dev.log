@@ -1,0 +1,502 @@
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '56a005855ea17e0b0958f73ec801ae140b0a1679' from https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '56a005855ea17e0b0958f73ec801ae140b0a1679'
+info: plausible: materializing new dependency
+info: plausible: fetching revision 'dfa4f38190d07c37e315953e08b90fe2d95b3c24' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'dfa4f38190d07c37e315953e08b90fe2d95b3c24'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision 'd6b4c7be5be75ec4917c873ac50c756dc1436372' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'd6b4c7be5be75ec4917c873ac50c756dc1436372'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision 'a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision 'df72b022e558978a1c50264cfc4d7fec86fa8e04' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'df72b022e558978a1c50264cfc4d7fec86fa8e04'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '4a174c490d8707121c4a9290800489f105d85e07' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '4a174c490d8707121c4a9290800489f105d85e07'
+info: Qq: materializing new dependency
+info: Qq: fetching revision 'dce0ad79c486cb1fb504af04f953c3466b0c6db8' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'dce0ad79c486cb1fb504af04f953c3466b0c6db8'
+info: batteries: materializing new dependency
+info: batteries: fetching revision '66e469188fe07963e5cf666c7d4433f45b8131c5' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '66e469188fe07963e5cf666c7d4433f45b8131c5'
+info: Cli: materializing new dependency
+info: Cli: fetching revision 'c24fe6078c630e89b489bffe59b3e20ac30d12c8' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'c24fe6078c630e89b489bffe59b3e20ac30d12c8'
+✔ [1/5] Built Cache.Cli (372ms)
+✔ [3/42] Built Cache.Lean (412ms)
+✔ [6/42] Built Cache.Cli:c.o (217ms)
+✔ [7/42] Built Cache.Lean:c.o (217ms)
+✔ [8/42] Built Cache.Env (430ms)
+✔ [9/42] Built Cache.Env:c.o (93ms)
+✔ [10/42] Built Batteries.Tactic.OpenPrivate (571ms)
+✔ [11/42] Built Cache.Infra (326ms)
+✔ [12/42] Built Cache.Infra:c.o (101ms)
+✔ [13/42] Built Cache.Location (336ms)
+✔ [14/42] Built Batteries.Tactic.OpenPrivate:c.o (571ms)
+✔ [15/42] Built Cache.Location:c.o (133ms)
+✔ [16/42] Built Cache.IO (940ms)
+✔ [17/42] Built Cache.Hashing (579ms)
+✔ [18/42] Built Cache.IO:c.o (849ms)
+✔ [19/42] Built Cache.Hashing:c.o (303ms)
+✔ [20/42] Built Cache.Requests (1.1s)
+✔ [21/42] Built Cache.Marker (289ms)
+✔ [22/42] Built Cache.Marker:c.o (79ms)
+✔ [23/42] Built Cache.Upload.Curl (388ms)
+✔ [24/42] Built Cache.Upload.Rclone (441ms)
+✔ [25/42] Built Cache.Query (451ms)
+✔ [26/42] Built Cache.Upload.Curl:c.o (108ms)
+✔ [27/42] Built Cache.Upload.Rclone:c.o (131ms)
+✔ [28/42] Built Cache.Query:c.o (156ms)
+✔ [29/42] Built Cache.Upload.Azure (441ms)
+✔ [30/42] Built Cache.Upload.S3 (480ms)
+✔ [31/42] Built Cache.Warning (482ms)
+✔ [32/42] Built Cache.Upload.Azure:c.o (84ms)
+✔ [33/42] Built Cache.Requests:c.o (1.3s)
+✔ [34/42] Built Cache.Warning:c.o (165ms)
+✔ [35/42] Built Cache.Upload.S3:c.o (155ms)
+✔ [36/42] Built Cache.Upload.Defs (302ms)
+✔ [37/42] Built Cache.Upload.Defs:c.o (87ms)
+✔ [38/42] Built Cache.Upload (279ms)
+✔ [39/42] Built Cache.Upload:c.o (65ms)
+✔ [40/42] Built Cache.Main (626ms)
+✔ [41/42] Built Cache.Main:c.o (705ms)
+✔ [42/42] Built cache:exe (1.3s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 9030 already-cached file(s) (1 already decompressed)
+No files to download
+Decompressed 9030 already-cached file(s)
+Completed successfully in 10418 ms!
+⚠ [9047/9068] Built GrhConsequences.Eprint3020.ParityDescent (18s)
+warning: GrhConsequences/Eprint3020/ParityDescent.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9068] Built GrhConsequences.CharSum (18s)
+warning: GrhConsequences/CharSum.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9049/9068] Built GrhConsequences.PrimRoot.Group (18s)
+warning: GrhConsequences/PrimRoot/Group.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9050/9068] Built GrhConsequences.Eprint3020.FixedShift (18s)
+warning: GrhConsequences/Eprint3020/FixedShift.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9051/9068] Built GrhConsequences.PrimRoot.Factor (18s)
+warning: GrhConsequences/PrimRoot/Factor.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9052/9068] Built GrhConsequences.Miller.Group (19s)
+warning: GrhConsequences/Miller/Group.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9053/9068] Built GrhConsequences.Eprint3020.CosetUpdate (19s)
+warning: GrhConsequences/Eprint3020/CosetUpdate.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9054/9068] Built GrhConsequences.Eprint3020.Recombination.Basic (19s)
+warning: GrhConsequences/Eprint3020/Recombination/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GrhConsequences/Eprint3020/Recombination/Basic.lean:43:8: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+    (p + q).coeff m = p.coeff m + q.coeff m
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+warning: GrhConsequences/Eprint3020/Recombination/Basic.lean:56:19: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+
+Hint: Replace the deprecated name:
+  coeff_X'̵
+warning: GrhConsequences/Eprint3020/Recombination/Basic.lean:263:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: GrhConsequences/Eprint3020/Recombination/Basic.lean:364:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [9055/9068] Built GrhConsequences.Eprint3020.SecondMoment (19s)
+warning: GrhConsequences/Eprint3020/SecondMoment.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:43:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:36:0: automatically included section variable(s) unused in theorem `Eprint3020.SecondMoment.card_piFinset_zero_at`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:45:0: automatically included section variable(s) unused in theorem `Eprint3020.SecondMoment.sum_eq_of_eq_off`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:63:49: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:70:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:97:17: This simp argument is unused:
+  and_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:139:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:161:70: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:110:21: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:172:0: automatically included section variable(s) unused in theorem `Eprint3020.SecondMoment.X_eq`:
+  [Fintype S]
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:190:0: automatically included section variable(s) unused in theorem `Eprint3020.SecondMoment.sum_slot`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:263:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:265:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:285:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:371:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:372:66: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:379:54: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:380:56: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:385:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:390:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:396:54: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/SecondMoment.lean:401:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [9056/9068] Built GrhConsequences.Eprint3020.Coverage (20s)
+warning: GrhConsequences/Eprint3020/Coverage.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GrhConsequences/Eprint3020/Coverage.lean:25:0: automatically included section variable(s) unused in theorem `Eprint3020.Coverage.W_sq_le`:
+  [AddCommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:203:0: automatically included section variable(s) unused in theorem `Eprint3020.Coverage.avg_prod`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:217:0: automatically included section variable(s) unused in theorem `Eprint3020.Coverage.pr_nonneg`:
+  [Nonempty B]
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:230:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:221:0: automatically included section variable(s) unused in theorem `Eprint3020.Coverage.pr_le`:
+  [Nonempty B]
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:232:0: automatically included section variable(s) unused in theorem `Eprint3020.Coverage.card_eq_sum_ind`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:237:0: automatically included section variable(s) unused in theorem `Eprint3020.Coverage.avg_card`:
+  [Nonempty B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:263:45: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:345:0: automatically included section variable(s) unused in theorem `Eprint3020.Coverage.dF_cast`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:378:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:420:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:420:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:421:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:421:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:428:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:435:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:443:37: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:420:58: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.mem_compl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:421:58: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.mem_compl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:464:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:467:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:473:0: automatically included section variable(s) unused in theorem `Eprint3020.Coverage.prod_expand`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Coverage.lean:552:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:562:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Coverage.lean:571:56: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ℹ [9057/9068] Built GrhConsequences.PrimRoot.Algorithm (4.5s)
+info: GrhConsequences/PrimRoot/Algorithm.lean:151:0: 43
+info: GrhConsequences/PrimRoot/Algorithm.lean:152:0: ([2, 3, 17], [3, 2, 2])
+info: GrhConsequences/PrimRoot/Algorithm.lean:153:0: 32032
+✔ [9058/9068] Built GrhConsequences.Miller.Bach (4.3s)
+✔ [9059/9068] Built GrhConsequences.Eprint3020.CosetUpdateExample (4.3s)
+✔ [9060/9068] Built GrhConsequences.Eprint3020.Bezout (4.4s)
+⚠ [9061/9068] Built GrhConsequences.Eprint3020.Recombination.Packet (4.6s)
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:38:8: `MvPolynomial.coeff_add` has been deprecated: Use `AddMonoidAlgebra.coeff_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] (x y : AddMonoidAlgebra R M), (x + y).coeff = x.coeff + y.coeff
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R),
+    (p + q).coeff m = p.coeff m + q.coeff m
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_add` to `AddMonoidAlgebra.coeff_add x`).
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:54:19: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+
+Hint: Replace the deprecated name:
+  coeff_X'̵
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:80:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:82:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:86:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:88:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:92:10: `Finsupp.filter_pos_add_filter_neg` has been deprecated: Use `Finsupp.filter_add_filter_not` instead
+
+Hint: Replace the deprecated name:
+  F̵i̵n̵s̵u̵p̵p̵.̵f̵i̵l̵t̵e̵r̵_̵p̵o̵s̵_̵a̵d̵d̵_̵f̵i̵l̵t̵e̵r̵_̵n̵e̵g̵F̲i̲n̲s̲u̲p̲p̲.̲f̲i̲l̲t̲e̲r̲_̲a̲d̲d̲_̲f̲i̲l̲t̲e̲r̲_̲n̲o̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:96:0: automatically included section variable(s) unused in theorem `Eprint3020.Recombination.prod_mem_suppIn`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:113:19: This simp argument is unused:
+  Finsupp.filter_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GrhConsequences/Eprint3020/Recombination/Packet.lean:139:17: This simp argument is unused:
+  Finsupp.filter_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9062/9068] Built GrhConsequences.Eprint3020.Recombination.BTN (4.8s)
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:80:19: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:82:19: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:106:42: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:111:30: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:160:5: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:162:7: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:179:0: automatically included section variable(s) unused in theorem `Eprint3020.Recombination.BTN.extS_ofGroups`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:202:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:227:62: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:246:0: automatically included section variable(s) unused in theorem `Eprint3020.Recombination.BTN.split_rowform`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:280:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:280:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:282:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:282:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:293:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:293:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:295:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: GrhConsequences/Eprint3020/Recombination/BTN.lean:295:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [9063/9068] Built GrhConsequences.Miller.Analytic (4.2s)
+✔ [9064/9068] Built GrhConsequences.PrimRoot.Analytic (5.7s)
+✔ [9065/9068] Built GrhConsequences.PrimRoot.Skeleton (3.5s)
+✔ [9066/9068] Built GrhConsequences.Miller.Checks (74s)
+✔ [9067/9068] Built GrhConsequences (5.2s)
+Build completed successfully (9068 jobs).
+
+real	2m45.575s
+user	2m43.594s
+sys	8m33.786s

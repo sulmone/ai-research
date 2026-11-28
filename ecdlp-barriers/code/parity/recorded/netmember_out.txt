@@ -1,0 +1,6 @@
+a=2 u=2 1x4 full-packet edges (M=4): tapered G_q' levels [2, 1, 0] (deg 10 <= N=28): min 2-adic valuation of its coordinates in Lam_net = 0 (IN Lam_net (x) Z_(2)); kappa* net = 5.625, full = 5.625
+a=2 u=2 2x4 full-packet edges (M=8): tapered G_q' levels [6, 3, 0] (deg 30 <= N=56): min 2-adic valuation of its coordinates in Lam_net = 0 (IN Lam_net (x) Z_(2)); kappa* net = 12.125, full = 12.125
+a=2 u=1 2x4 full-packet edges (M=8): tapered G_q' levels [7, 0, 0] (deg 28 <= N=56): min 2-adic valuation of its coordinates in Lam_net = 0 (IN Lam_net (x) Z_(2)); kappa* net = 24.375, full = 24.375
+a=2 u=2 3x4 full-packet edges (M=12): tapered G_q' levels [10, 5, 0] (deg 50 <= N=84): min 2-adic valuation of its coordinates in Lam_net = 0 (IN Lam_net (x) Z_(2)); kappa* net = 18.625, full = 18.625
+
+[exited with code 0]

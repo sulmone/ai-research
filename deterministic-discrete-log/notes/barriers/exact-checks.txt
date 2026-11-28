@@ -1,0 +1,21 @@
+p=101 P=2 T=40 W=1560 C=24724 Phi=644392838357/640000000000 orders/projections=[(25, 5), (1, 1)]
+p=151 P=54 T=138 W=18769 C=2348631 Phi=91585721197590077/91801840050000000 orders/projections=[(5, 5), (1, 1)]
+p=191 P=47 T=177 W=30976 C=5050238 Phi=35474452799894809/35530798564822500 orders/projections=[(5, 5), (1, 1)]
+p=311 P=23 T=288 W=82369 C=21886415 Phi=10578741707949942919/10589256689909760000 orders/projections=[(5, 5), (1, 1)]
+p=421 P=350 T=402 W=160801 C=61564537 Phi=203071842143168126881/203161486860339840000 orders/projections=[(5, 5), (1, 1)]
+p=811 P=115 T=749 W=559504 C=386478194 Phi=4836559789394332605883/4838484063680360257500 orders/projections=[(5, 5), (1, 1)]
+p=821 P=482 T=799 W=636804 C=494536274 Phi=79688734284830272677/79699334875752980000 orders/projections=[(5, 5), (1, 1)]
+p=2221 P=1679 T=2103 W=4418404 C=8793838988 Phi=29689699816543317664105969/29692653199233890091210000 orders/projections=[(5, 5), (1, 1)]
+triangular extensions checked: 8 binary pin-compatible patterns: 8
+bit-equality square 8x8: exact GF(2) rank 8
+bit-equality square 16x16: exact GF(2) rank 16
+bit-equality square 32x32: exact GF(2) rank 32
+bit-equality square 64x64: exact GF(2) rank 64
+bit-equality square 128x128: exact GF(2) rank 128
+full-block equality candidate p=67: both signed jets and padding at 256 addresses
+full-block equality candidate p=257: both signed jets and padding at 1024 addresses
+full-block equality candidate p=12289: both signed jets and padding at 32768 addresses
+true parity, p=257, all valid offsets of the 8x8 square: [(6, 4), (7, 104), (8, 85)]
+true parity, p=1031, all valid offsets of the 8x8 square: [(5, 1), (6, 80), (7, 579), (8, 307)]
+true parity, p=4099, all valid offsets of the 8x8 square: [(5, 5), (6, 449), (7, 2292), (8, 1289)]
+offset polynomials checked at every pair of offsets: 522

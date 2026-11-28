@@ -1,0 +1,8 @@
+start 2026-11-27 13:08:06 export=m-full.ndjson size=4364612096 memmax=32G timeout=10800s
+end 2026-11-27 13:19:16 rc=1
+1795807156.224 	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:09.28
+1795807156.224 	Maximum resident set size (kbytes): 6301740
+1795807156.224 	Exit status: 1
+uncaught exception: at _private.New.Determinant.Chain.Moduli.0.New.Data.quotientPair._proof_8: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+note: default 8 MB stack; rerun with ulimit -s unlimited (main-l4l-m-full)
+declaration lines in the log (" adding "): 137296

@@ -1,0 +1,6 @@
+start 2026-11-27 19:10:36 mem=16G timeout=900s cmd=scripts/sbx.sh bash -c export LEAN_PATH=$(lake env printenv LEAN_PATH):<sbx-out>; cd <sbx-src>; lean --tstack=400000 ReproB.lean
+end 2026-11-27 19:10:37 rc=0 wall=.709448807s
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.66
+	Maximum resident set size (kbytes): 3120
+	Exit status: 0
+cgroup memory.peak 99254272

@@ -1,0 +1,25 @@
+== core: cache + build (outside the sandbox, trusted)
+Build completed successfully (9070 jobs).
+== bridge: fetch
+fetch OK: grh-lean 72fead1, Rudich-Rousseau c91cc3f
+== bridge: positive run
+bridge-build.sh exit 0
+Build completed successfully (10003 jobs).
+declarations listed: 11; records found: 11; failures: 0
+leanchecker GrhBridge.Statement rc=0
+leanchecker GrhBridge.PrimRoot rc=0
+leanchecker GrhBridge.Miller rc=0
+== bridge: negative tests
+axioms: bridge-build.sh exit 1 (nonzero, as required)
+'GrhBridge.miller_witness_grhLean_smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+../scripts/negative/AxiomsBroken.lean:19:14: error(lean.unknownIdentifier): Unknown constant `GrhBridge.noSuchDeclaration`
+FAIL: axiom command (../scripts/negative/AxiomsBroken.lean)
+checker: bridge-build.sh exit 1 (nonzero, as required)
+leanchecker GrhBridge.Statement rc=0
+FAIL: leanchecker GrhBridge.NoSuchModule
+leanchecker GrhBridge.Miller rc=0
+declarations listed: 11; records found: 11; failures: 1
+  FAIL suspicious line: ../scripts/negative/AxiomsBroken.lean:19:14: error(lean.unknownIdentifier): Unknown constant `GrhBridge.noSuchDeclaratio
+check_axioms.py: nonzero exit on broken output (as required)
+R3 RUN PASSED
+EXIT=0

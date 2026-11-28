@@ -1,0 +1,13 @@
+# python3 -I scripts/decl-set-diff.py <main-unpatched-tiltTheory.ndjson> <m-before-aux export>
+# A = main-unpatched-tiltTheory (sha256 ccb76f06e96a5bf797732e4dbab93cc4ee8c2690ea230883e989d066724b3812), B = m-before-aux (sha256 d6020e53e99377a8530e4291101f3016ebd9d94f5a0b4ef21e064dc2b340c96c)
+A: 81014 records/names, B: 81006
+only in A:
+   ctor New.Variety.Theory.mk
+   ctor New.Variety.TorsionCoeff.mk
+   def New.Variety.TorsionCoeff.functor
+   def New.Variety.tiltTheory
+   inductive New.Variety.Theory
+   inductive New.Variety.TorsionCoeff
+   rec New.Variety.Theory.rec
+   rec New.Variety.TorsionCoeff.rec
+only in B:

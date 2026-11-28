@@ -1,0 +1,9 @@
+[0;31m  *** read: Warning: increasing stack size to 16000000.[0m
+[0;31m  *** Vec: Warning: increasing stack size to 32000000.[0m
+[0;31m  *** Vec: Warning: increasing stack size to 64000000.[0m
+[0;31m  *** matconcat: Warning: increasing stack size to 128000000.[0m
+[0;31m  *** mathnfmodid: Warning: increasing stack size to 256000000.[0m
+[0;31m  *** mathnfmodid: Warning: increasing stack size to 512000000.[0m
+K0 = least local content of prod_{j<N}(T-j) on the disks t+32 z: 480 (> 416 = L v2 C'(0)? 1)
+negative control g: NOT in (as it must be) (min v2 of coordinates -66)
+positive control: 2^66 * g is IN

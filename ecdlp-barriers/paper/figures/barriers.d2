@@ -1,0 +1,27 @@
+direction: right
+
+route: "Better randomized ECDLP exponent\nthan 2^O(b/(log b)^(1/4))" {shape: oval}
+
+r1: "Route 1: raise the engine\nrate alpha_E above 1/2"
+r2: "Route 2: a cheaper\nparity-only engine"
+r3: "Route 3: decomposition\nnetworks with O(b) edges"
+
+route -> r1
+route -> r2
+route -> r3
+
+b1: "Barrier 1 (proved in model M)\nlinear modes: weights at best linear;\n>= 2^(1.8 M/sqrt u) tuples per node" {style.fill: "#f3e3e3"}
+b2: "Parity (mostly prior work):\nlift proved on the lattice and on\nnetworks of fixed packet length 4, 8;\ncomputed at 16; additive at 32" {style.fill: "#f3e3e3"}
+b3: "Barrier 3 (proved in two local\nmodels; open-edge cut ranks\ncannot go beyond linear)" {style.fill: "#f3e3e3"}
+
+r1 -> b1
+r2 -> b2
+r3 -> b3
+
+e1: "Exits: cancellation pruning,\nother deformations, nonlinear\nmodes, smaller p_t" {style.fill: "#e3f0e3"}
+e2: "Open: growing packet length\n(Boolean lift; any recovery map),\nchild-reading recovery, pruning,\nnew engine" {style.fill: "#e3f0e3"}
+e3: "Exits: global or structured\nfactor bases, non-chain layouts,\nseparator-driven engines" {style.fill: "#e3f0e3"}
+
+b1 -> e1: "open"
+b2 -> e2: "open"
+b3 -> e3: "open"

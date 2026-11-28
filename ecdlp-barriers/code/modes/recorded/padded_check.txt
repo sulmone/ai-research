@@ -1,0 +1,20 @@
+a=6 L=64; values are e_k - (a+1) (i.e. relative to the common factor); ascending
+i=0 t=  3 full                               block 32x32  e-(a+1): [0, 2, 6, 8, 14, 16, 20, 22, 30, 32, 36, 38] ... last=114  slope/tile~3.68
+i=0 t=  3 random 2/3                         block 19x19  e-(a+1): [0, 2, 6, 8, 14, 16, 20, 26, 30, 32, 36, 40] ... last=74  slope/tile~4.11
+i=0 t=  3 random 1/3                         block 11x11  e-(a+1): [0, 2, 6, 8, 14, 16, 20, 22, 30, 32, 40] last=40  slope/tile~4.00
+i=0 t=  3 clustered: m even in every class   block 16x16  e-(a+1): [0, 4, 10, 14, 22, 26, 32, 36, 46, 50, 56, 60] ... last=82  slope/tile~5.47
+i=1 t=  6 full                               block 32x32  e-(a+1): [-1, -1, 1, 1, 5, 5, 7, 7, 13, 13, 15, 15] ... last=51  slope/tile~3.47
+i=1 t=  6 random 2/3                         block 18x18  e-(a+1): [-1, -1, 1, 1, 5, 5, 7, 7, 13, 13, 15, 15] ... last=31  slope/tile~4.00
+i=1 t=  6 random 1/3                         block 10x10  e-(a+1): [-1, -1, 1, 1, 5, 5, 7, 11, 15, 17] last=17  slope/tile~4.50
+i=1 t=  6 clustered: m even in every class   block 16x16  e-(a+1): [-1, -1, 3, 3, 9, 9, 13, 13, 21, 21, 25, 25] ... last=35  slope/tile~5.14
+i=2 t= 12 full                               block 32x32  e-(a+1): [-2, -2, -2, -2, 0, 0, 0, 0, 4, 4, 4, 4] ... last=20  slope/tile~3.14
+i=2 t= 12 random 2/3                         block 21x21  e-(a+1): [-2, -2, -2, -2, 0, 0, 0, 0, 4, 4, 4, 4] ... last=18  slope/tile~4.71
+i=2 t= 12 random 1/3                         block  7x 7  e-(a+1): [-2, -2, -2, -2, 0, 0, 4] last=4  slope/tile~6.00
+i=2 t= 12 clustered: m even in every class   block 16x16  e-(a+1): [-2, -2, -2, -2, 2, 2, 2, 2, 8, 8, 8, 8] ... last=12  slope/tile~4.67
+i=3 t= 24 full                               block 32x32  e-(a+1): [-3, -3, -3, -3, -3, -3, -3, -3, -1, -1, -1, -1] ... last=5  slope/tile~2.67
+i=3 t= 24 random 2/3                         block 19x19  e-(a+1): [-3, -3, -3, -3, -3, -3, -3, -3, -1, -1, -1, -1] ... last=5  slope/tile~5.82
+i=3 t= 24 random 1/3                         block  8x 8  e-(a+1): [-3, -3, -3, -3, -1, -1, 1, 3] last=3  slope/tile~6.00
+i=3 t= 24 clustered: m even in every class   block 16x16  e-(a+1): [-3, -3, -3, -3, -3, -3, -3, -3, 1, 1, 1, 1] ... last=1  slope/tile~4.00
+
+All profiles are linear in k (bounded slope per tile-equivalent); sparser or clustered real-slot sets
+raise the slope by O(log2(1/density)), never superlinearly (Lemma 2 + random-subset bound).

@@ -1,0 +1,56 @@
+[
+ {
+  "d": 8,
+  "N": 500,
+  "edges": 2000,
+  "lambda1": 8.0,
+  "lambda2": 5.197,
+  "ramanujan_bound": 5.292,
+  "cheeger_h_lower": 1.401
+ },
+ {
+  "d": 8,
+  "N": 2000,
+  "edges": 8000,
+  "lambda1": 8.0,
+  "lambda2": 5.275,
+  "ramanujan_bound": 5.292,
+  "cheeger_h_lower": 1.362
+ },
+ {
+  "d": 8,
+  "N": 4000,
+  "edges": 16000,
+  "lambda1": 8.0,
+  "lambda2": 5.272,
+  "ramanujan_bound": 5.292,
+  "cheeger_h_lower": 1.364
+ },
+ {
+  "d": 10,
+  "N": 500,
+  "edges": 2500,
+  "lambda1": 10.0,
+  "lambda2": 5.914,
+  "ramanujan_bound": 6.0,
+  "cheeger_h_lower": 2.043
+ },
+ {
+  "d": 10,
+  "N": 2000,
+  "edges": 10000,
+  "lambda1": 10.0,
+  "lambda2": 5.98,
+  "ramanujan_bound": 6.0,
+  "cheeger_h_lower": 2.01
+ },
+ {
+  "d": 10,
+  "N": 4000,
+  "edges": 20000,
+  "lambda1": 10.0,
+  "lambda2": 5.985,
+  "ramanujan_bound": 6.0,
+  "cheeger_h_lower": 2.007
+ }
+]

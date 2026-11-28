@@ -1,0 +1,5 @@
+start 2026-11-27 11:21:42 export=dTH2.ndjson size=621397222 memmax=10G timeout=1200s
+end 2026-11-27 11:24:31 rc=0
+1795800271.290 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:48.37
+1795800271.290 	Maximum resident set size (kbytes): 936660
+1795800271.290 	Exit status: 0

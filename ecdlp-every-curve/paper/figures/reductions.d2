@@ -1,0 +1,27 @@
+# ecdlp-every-curve: chain of reductions and its premises. Render: d2 reductions.d2 reductions.svg
+direction: down
+
+prem: "Premises (assumed, unrefereed)" {
+  grid-columns: 3
+  d1: "OpenAI D.1\nexact counts\n(implies H-par)"
+  hpar: "(H-par)\nparity counts"
+  e: "Anthropic (E)\n+ Theorem B"
+}
+
+hash: "Hashed factor bases\non all of G (L. 4.1)"
+iso: "Isolation: X_R = 1 with\nprob. >= 1/5, every R (L. 4.2)"
+net: "Parsimonious network (L. 4.3)\nwire test: 132 small cases pass\n(schoolbook multiplier)" {style.fill: "#f6eed8"}
+desc: "Odd-count descent\n(L. 4.4; core in Lean)"
+dep: "Integer dependency\n(L. 4.5; cancellation in Lean)"
+bez: "V uniform; Bezout\n(L. 4.6-4.7; cores in Lean)"
+t31: "Theorem 3.1 (Part I)\nevery curve, every P\nrandomized, Las Vegas" {style.fill: "#e3f0e3"}
+
+prem -> hash: "one premise per case\n(a), (b) or (c) of Thm 3.1"
+hash -> iso -> net -> desc -> dep -> bez -> t31
+
+lzr: "Premise of Part II:\nePrint 2026/3020\n+ OpenAI App. D"
+t75: "Direct-summand theorem\n(Thm 7.5; no engine; in Lean)\ndense factor bases only"
+t71: "Theorem 7.1 (Part II)\nanchored Stage II\ndeterministic, every Q" {style.fill: "#e3f0e3"}
+t31 -> lzr: "" {style.opacity: 0}
+lzr -> t71
+t75 -> t71: "feasibility of the unmodified\ncongruences with dense factor\nbases (|F_1+...+F_m| >= 7|G|/8);\nthe termination test is separate"

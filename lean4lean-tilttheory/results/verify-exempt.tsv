@@ -1,0 +1,12 @@
+# Numbers in README.md / paper/paper.tex that are settings, requirements or descriptions, not measurements.
+# file	token	context (regex on the line)	reason
+README.md	30 s	MemoryCurrent. sample \(every 30 s	sampling interval of the memory logger (a setting of lean4lean-capped.sh)
+README.md	30 s	cgroup memory every 30 s	sampling interval of the memory logger (a setting of lean4lean-capped.sh)
+README.md	7 declarations	7 declarations fewer	difference of two recorded counts: 216,568 (Sutherland's page) minus 216,561 (results/logs/l4l-patched-full.log.meta)
+README.md	251 GiB	251 GiB RAM	description of the host's memory (hardware), not a measurement of a run
+README.md	40 GB	About 40 GB disk	disk space requirement for reproduction (an estimate), not a measurement
+README.md	1.95 GB	table peak \(1.85	deliberately wrong value used by the self-test (not a claim)
+README.md	3 min 29 s	3 min 39 s → 3 min 29 s	deliberately wrong value used by the self-test (not a claim)
+README.md	15 s	memory is sampled every 15 s	sampling interval of the memory logger of the reproducer runs (a setting of code/repro/scripts/run.sh)
+code/repro/README.md	15 s	cgroup memory every 15 s	sampling interval of the memory logger of the reproducer runs (a setting of code/repro/scripts/run.sh)
+README.md	1 min 24 s	1 min 14 s → 1 min 24 s	deliberately wrong value used by the self-test (not a claim)

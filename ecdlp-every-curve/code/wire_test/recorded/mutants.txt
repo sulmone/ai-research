@@ -1,0 +1,6 @@
+no_lambda_zero       pass=False chain_tensor_ok=False hash_tensor_ok=True n_mismatch=8 detail={'extra': [], 'missing': [], 'multi': [(((0, 4), (0, 1), (1, 0, 0)), 5), (((0, 1), (0, 4), (1, 0, 0)), 5), (((2, 2), (2, 3), (1, 0, 0)), 5), (((2, 3), (2, 2), (1, 0, 0)), 5), (((4, 0), (4, 0), (1, 0, 0)), 5)]} first=["{'R': None, 'seed_index': (0, 0)}"]
+no_zeta_e            pass=False chain_tensor_ok=False hash_tensor_ok=True n_mismatch=15 detail={'extra': [], 'missing': [], 'multi': [(((0, 4), (0, 1), (1, 0, 0)), 25), (((0, 1), (0, 1), (0, 0, 4)), 5), (((0, 4), (0, 4), (0, 0, 1)), 5), (((0, 1), (0, 4), (1, 0, 0)), 25), (((2, 2), (2, 3), (1, 0, 0)), 25)]} first=["{'R': None, 'seed_index': (0, 0)}"]
+no_canon_addmod_z    pass=True chain_tensor_ok=True hash_tensor_ok=True n_mismatch=0 detail={'extra': [], 'missing': [], 'multi': []} first=[]
+no_case3_x           pass=True chain_tensor_ok=True hash_tensor_ok=True n_mismatch=0 detail={'extra': [], 'missing': [], 'multi': []} first=[]
+FAIL mutant no_canon_addmod_z: add_mod p=5 |rel|=    25 edges=    31 maxdeg=5 peak=256 0.0s
+   extra [((4, 2, 6), 1), ((2, 4, 6), 1), ((4, 1, 5), 1), ((4, 3, 7), 1), ((2, 3, 5), 1)] missing [] multi []

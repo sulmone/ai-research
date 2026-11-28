@@ -1,0 +1,515 @@
+'DlpBridge.localW_eq_kernelValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DlpBridge.packed_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DlpBridge.packing_orientation' depends on axioms: [propext]
+'DlpBridge.packet_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DlpBridge.deformation_eq_sum_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul._simp_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul._simp_1_8 depends on axioms: [propext]
+FrontierKernel: Cslib.Circuits.Frontier.crossRatio.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.shift_factor depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.localKernel_mul_eq depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_12 depends on axioms: [propext,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.cauchyKernel_mul_X_sub depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul._simp_1_7 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_6 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.two_pow_dvd_kernelValue_mul_crossRatio_pow depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Rat.padicIntegerToZModPow_mul_den depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.padicValuation_two_pow depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._simp_1_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.cauchyKernel_comp_mem_lifts depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.prod_shift depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.two_dvd_crossRatio._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_8 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_9 depends on axioms: [propext,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul._simp_1_3 depends on axioms: [propext]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_10 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.kernelValue_eq_sum._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.crossRatio._proof_1 depends on axioms: [propext]
+FrontierKernel: Cslib.Circuits.Frontier.localKernel_mul_eq._proof_1_2 depends on axioms: [propext, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.sub_mem_cauchyGrid depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_localKernel_eq_two_mul depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.not_dvd_sub_sub_of_testBit_eq depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._simp_1_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.two_adic_split._proof_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul._simp_1_5 depends on axioms: [propext]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_14 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.prod_sub_ne_zero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.localKernel._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.not_dvd_sub_sub_of_testBit_eq._proof_1_5 depends on axioms: [propext,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_two_pow_le_sub depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_11 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.mem_cauchyGrid depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_10 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.sub_mem_cauchyGrid._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.map_subtype_injective depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul._simp_1_2 depends on axioms: [propext]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_5 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_2 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_16 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.two_adic_split._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul._simp_1_6 depends on axioms: [propext]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.C_mem_lifts_of_le_one depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_15 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.cauchyGrid.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.prod_one_add_mem_lifts._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_3 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_8 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.padicValuation_two_pow_le depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.two_dvd_crossRatio depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Rat.padicValuation_pow_le_of_abs_lt._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.isUnit_crossRatio_denom depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.prod_one_add_mem_lifts depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.localKernel_mul_eq._proof_1_1 depends on axioms: [propext, Quot.sound]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_5 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._simp_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.kernelValue_eq_sum depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Rat.padicValuation_intCast_of_ne_zero depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.padicValuation_add_two_pow depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.map_localKernel depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.not_dvd_sub_sub_of_testBit_eq._proof_1_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_4 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_7 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.localKernel.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Rat.padicValuation_pow_le_of_abs_lt depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.not_dvd_sub_sub_of_testBit_eq._proof_1_3 depends on axioms: [propext,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.kernelValue.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.two_adic_split depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.cauchyKernel.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_9 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Rat.padicValuation_add_pow_of_abs_lt._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.isUnit_crossRatio_denom._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Rat.padicValuation_add_pow_of_abs_lt depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: _private.FrontierKernel.0.Cslib.Circuits.Frontier.cauchyKernel_comp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.exists_cauchyKernel_comp_eq_two_mul._simp_1_4 depends on axioms: [propext]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_7 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Rat.padicIntegerToPadicInt._proof_6 depends on axioms: [propext, Classical.choice, Quot.sound]
+FrontierKernel: Cslib.Circuits.Frontier.padicValuation_prod_sub_eq_prod_Ioo._proof_1_13 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierKernel: Rat.padicValuation_pow_self depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDITED FrontierKernel: 86 theorem declarations
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mem_modeBudget depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child.match_1.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.deformedContraction.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mk.congr_simp depends on axioms: []
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_affineFactor_eq_sum_modeBudget._simp_1_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.localForm_congr depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.affineSign.eq_1 depends on axioms: [propext]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.blockCoeff_eq_zero_of_card_lt._proof_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_elim_modeValue depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.weight_eq_prod_child depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Option.elim.match_1.eq_2 depends on axioms: []
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child_src_inl depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.apply_eq depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mk.injEq depends on axioms: [propext]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_sum_blockBox depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.blockBox.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.pow_dvd_blockCoeff depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.splitBits._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.blockCoeff.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.Multigraph.mk.injEq depends on axioms: [propext]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mem_modeBudget._simp_1_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_affineFactor_eq_sum depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_blockCoeff_eq_zero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.packetTensor_congr depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.blockCoeff_congr_exponents depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.side_tgt depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.deformedContraction_eq_sum_prod_contraction_child_of_le depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.mk.inj depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child_tensor_inl_groupBits depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.contraction.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.packetTensor.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.coeff_ne_zero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.affineFactor.eq_1 depends on axioms: []
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.packetTensor_congr._simp_1_7 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.mk.sizeOf_spec depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.modeValue_congr depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child_src_inr depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mem_modeBudget._simp_1_5 depends on axioms: [propext]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_affineFactor_eq_sum_modeBudget depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.localPart_ne_zero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.pow_dvd_blockCoeff._simp_1_1 depends on axioms: [propext]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.affineFactor_add depends on axioms: [propext, Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child._proof_5 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.splitBits._proof_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child.match_1.eq_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mk.inj depends on axioms: []
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.modeValue.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child._proof_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.deformedContraction_eq_sum_prod_contraction_child depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.localForm.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.choiceTerm.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.sourceBlock.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.choiceTerm.match_1.eq_2 depends on axioms: []
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.blockCoeff_eq_zero_of_card_lt depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.sum_weight_eq_prod_contraction_child depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.sum_elim_weight depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child_tgt_inr depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Option.elim.match_1.eq_1 depends on axioms: []
+FrontierModes: Cslib.Circuits.Frontier.Multigraph.mk.inj depends on axioms: []
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.splitBits._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.form_ne_zero depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.affineFactor_mulVec depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_affineFactor_eq_sum_modeBudget._simp_1_4 depends on axioms: [propext]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mem_modeBudget._simp_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.mk.injEq depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.splitBits._proof_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.choiceTerm.eq_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_affineFactor_eq_sum_modeBudget._simp_1_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.packetTensor_congr._simp_1_6 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.packetTensor.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child_tensor_inr_groupBits depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.blockCoeff.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.targetBlock.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.side_src depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mk.sizeOf_spec depends on axioms: []
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child_tgt_inl depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.modeBudget.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.tensor_congr depends on axioms: []
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child._proof_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_block depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.Multigraph.mk.sizeOf_spec depends on axioms: []
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.choiceTerm.match_1.eq_1 depends on axioms: []
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.contraction.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: _private.FrontierModes.0.Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.prod_affineFactor_eq_sum_modeBudget._simp_1_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.child._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.mem_modeBudget._simp_1_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.mulVec_apply depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierModes: Cslib.Circuits.Frontier.TensorNetwork.ModeSplitting.rowBlock.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDITED FrontierModes: 90 theorem declarations
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeCoeff.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting._simp_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting._proof_2 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.deformedContraction_cauchyValueMatrix_eq_sum depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting._simp_1 depends on axioms: [propext]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting._proof_4 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeCoeff._proof_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: _private.FrontierSplitting.0.Cslib.Circuits.Frontier.TensorNetwork.cauchyValueMatrix_eq_add_sum depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyValueMatrix.congr_simp depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: _private.FrontierSplitting.0.Cslib.Circuits.Frontier.TensorNetwork.group_tgt_eq depends on axioms: [propext]
+FrontierSplitting: _private.FrontierSplitting.0.Cslib.Circuits.Frontier.TensorNetwork.group_src_eq depends on axioms: [propext]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.two_pow_dvd_cauchyModeCoeff depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeForm.congr_simp depends on axioms: [propext,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting_packet depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting_group depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting_side depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting._proof_3 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrontierSplitting: Cslib.Circuits.Frontier.TensorNetwork.cauchyModeSplitting._proof_1 depends on axioms: [propext]
+AUDITED FrontierSplitting: 18 theorem declarations
+Bridge: DlpBridge.localW_eq_kernelValue depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge: DlpBridge.packing_orientation depends on axioms: [propext]
+Bridge: DlpBridge.prod_nodes._proof_1_3 depends on axioms: [propext, Quot.sound]
+Bridge: DlpBridge.reduce_eq depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge: DlpBridge.reduce._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge: DlpBridge.prod_nodes depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge: DlpBridge.prod_nodes._proof_1_2 depends on axioms: [propext, Quot.sound]
+Bridge: DlpBridge.packed_matrix depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge: DlpBridge.kernel_eq depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge: DetDLP.AppendixD4.node.eq_1 depends on axioms: [propext]
+Bridge: DlpBridge.node_mem._proof_1_2 depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge: Cslib.Circuits.Frontier.TensorNetwork.cauchyValueMatrix.eq_1 depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Bridge: DlpBridge.reduce.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge: DlpBridge.node_mem depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDITED Bridge: 14 theorem declarations
+Packet: DlpBridge.splitting._proof_3 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.deformation_eq depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.node_level._proof_1_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.splitting._proof_7 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.two_pow_U depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.liftedNetwork.congr_simp depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.node_level depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.network._simp_2 depends on axioms: [propext]
+Packet: DlpBridge.splitting._proof_8 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.packet_expansion depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.reduceB._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.crossing_bits depends on axioms: [propext]
+Packet: DlpBridge.splitting._proof_2 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.network._proof_1 depends on axioms: [propext, Quot.sound]
+Packet: DlpBridge.two_pow_B depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DetDLP.AppendixD4.coord.congr_simp depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.tile._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.deformation_eq_sum_children depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.side_ends depends on axioms: [propext]
+Packet: DlpBridge.tile.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.reduceB.eq_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.splitting._proof_4 depends on axioms: [propext]
+Packet: DlpBridge.splitting._proof_6 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DlpBridge.splitting._proof_1 depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet: DetDLP.AppendixD4.ends.eq_1 depends on axioms: []
+Packet: DlpBridge.splitting._proof_5 depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDITED Packet: 26 theorem declarations

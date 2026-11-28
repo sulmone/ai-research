@@ -1,0 +1,12 @@
+=== ClassFieldTheory.LubinTate.Padic.CompletedChangedStandardFrobenius 2026-11-28T16:15:25+00:00
+Terminated
+rc=143 2026-11-28T16:26:12+00:00
+=== DedekindZetaZeroFree.Arithmetic.Ideals.TraceQuotients.CodifferentGenerators 2026-11-28T16:26:12+00:00
+rc=0 2026-11-28T16:38:53+00:00
+time: wall 761.47 s, max RSS 28985376 KiB, exit 0
+scope memory.peak: 21531 MiB, oom_kill 0, exit 0
+=== DedekindZetaZeroFree.Metaplectic.Intertwining.CubicBruhatResidue 2026-11-28T16:38:53+00:00
+rc=0 2026-11-28T16:43:21+00:00
+time: wall 267.17 s, max RSS 27969264 KiB, exit 0
+scope memory.peak: 19821 MiB, oom_kill 0, exit 0
+oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=user.slice,mems_allowed=0

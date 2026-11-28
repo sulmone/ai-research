@@ -1,0 +1,377 @@
+module	declaration	axioms
+Theorems.Thm_DetDLP_D3Stopped_d3_stopped_core_continuation_machine	DetDLP.D3Stopped.d3_stopped_core_continuation_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_D3Stopped_d3_stopped_schedule_active	DetDLP.D3Stopped.d3_stopped_schedule_active	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_D3Stopped_d3_stopped_schedule_poly	DetDLP.D3Stopped.d3_stopped_schedule_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_D3Stopped_d3_stopped_schedule_raw_poly	DetDLP.D3Stopped.d3_stopped_schedule_raw_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_coeff_spec	DetDLP.M3A.FpPolyDefs.coeff_spec	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_entry_support	DetDLP.M3A.FpPolyDefs.entry_support	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_fpBuild_poly	DetDLP.M3A.FpPolyDefs.fpBuild_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_fpEntry_compose	DetDLP.M3A.FpPolyDefs.fpEntry_compose	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_fpEntry_lookup_poly	DetDLP.M3A.FpPolyDefs.fpEntry_lookup_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_fpEntry_lookup_vertex_v2	DetDLP.M3A.FpPolyDefs.fpEntry_lookup_vertex_v2	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_fpEntry_ordinary_poly	DetDLP.M3A.FpPolyDefs.fpEntry_ordinary_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_fpEntry_ordinary_vertex	DetDLP.M3A.FpPolyDefs.fpEntry_ordinary_vertex	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_fpEntry_poly	DetDLP.M3A.FpPolyDefs.fpEntry_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpPolyDefs_numeric_uniform	DetDLP.M3A.FpPolyDefs.numeric_uniform	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_M3A_FpWireCore_native_core_family	DetDLP.M3A.FpWireCore.native_core_family	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_bordered_binary_input_preparation	DetDLP.bordered_binary_input_preparation	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_bordered_binary_output_recovery	DetDLP.bordered_binary_output_recovery	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_bordered_column_hermite_machine	DetDLP.bordered_column_hermite_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_bordered_update_bit_program	DetDLP.bordered_update_bit_program	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_bordered_update_computed_correctly	DetDLP.bordered_update_computed_correctly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_bounded_divisor_search_from_btn	DetDLP.bounded_divisor_search_from_btn	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_bounded_divisor_search_from_btn	DetDLP.bounded_divisor_search_from_btn	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_bounded_entry_evaluator_stack_simulation	DetDLP.bounded_entry_evaluator_stack_simulation	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_btn_parsimonious_count_and_stage1_cross_mul	DetDLP.btn_parsimonious_count_and_stage1_cross_mul	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_cauchy_hermite_recursion_budget	DetDLP.cauchy_hermite_recursion_budget	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_collision_energy_moment_bound	DetDLP.collision_energy_moment_bound	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_collision_variance_moment_bound	DetDLP.collision_variance_moment_bound	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_column_elimination_certificate	DetDLP.column_elimination_certificate	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_contraction_input_and_port_address_machines	DetDLP.contraction_input_and_port_address_machines	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_coset_intersection_hnf_machine	DetDLP.coset_intersection_hnf_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d1_exact_radius_scan_poly	DetDLP.d1_exact_radius_scan_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d1_schedule_active_and_exponent	DetDLP.d1_schedule_active_and_exponent	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d1_schedule_poly	DetDLP.d1_schedule_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d2_greedy_energy_descent	DetDLP.d2_greedy_energy_descent	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d2_terminal_greedy_correct	DetDLP.d2_terminal_greedy_correct	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d2_terminal_greedy_poly	DetDLP.d2_terminal_greedy_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d3_mul_cost	DetDLP.d3_mul_cost	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d3_unpack_cost	DetDLP.d3_unpack_cost	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_active_node_preconditions	DetDLP.d4_active_node_preconditions	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_adaptive_padded_rank_sum	DetDLP.d4_adaptive_padded_rank_sum	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_balanced_node_rank_machine	DetDLP.d4_balanced_node_rank_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_concrete_source_evaluator_machine	DetDLP.d4_concrete_source_evaluator_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_core_cut_poly_and_spec	DetDLP.d4_core_cut_poly_and_spec	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_guarded_terminal_from_appendix_d	DetDLP.d4_guarded_terminal_from_appendix_d	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_outer_dispatch	DetDLP.d4_outer_dispatch	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_outer_scalar_cursor_machine_v2	DetDLP.d4_outer_scalar_cursor_machine_v2	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_padded_tree_rank_walker_v2_machine	DetDLP.d4_padded_tree_rank_walker_v2_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_partial_unroll_rank_enumerator_v2	DetDLP.d4_partial_unroll_rank_enumerator_v2	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_rank_walker_v2_step_poly	DetDLP.d4_rank_walker_v2_step_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_raw_weight_cleared_identity	DetDLP.d4_raw_weight_cleared_identity	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_reattach_poly_and_spec	DetDLP.d4_reattach_poly_and_spec	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_residual_digit_entry_machine	DetDLP.d4_residual_digit_entry_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_residue_lift_eq	DetDLP.d4_residue_lift_eq	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_small_input_length	DetDLP.d4_small_input_length	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_small_kernel_word_function	DetDLP.d4_small_kernel_word_function	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_small_regime_terminal_machine	DetDLP.d4_small_regime_terminal_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_stopped_continuation_bridge	DetDLP.d4_stopped_continuation_bridge	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_stopped_local_entry_machine	DetDLP.d4_stopped_local_entry_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_unroll_guard_and_residual_bounds	DetDLP.d4_unroll_guard_and_residual_bounds	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4_unroll_tree_bit_budget	DetDLP.d4_unroll_tree_bit_budget	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4b_outer_branch_exact	DetDLP.d4b_outer_branch_exact	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4b_outer_caps_uniform	DetDLP.d4b_outer_caps_uniform	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4b_outer_ranked_transcript	DetDLP.d4b_outer_ranked_transcript	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4b_outer_rate_absorption	DetDLP.d4b_outer_rate_absorption	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4b_outer_step_poly	DetDLP.d4b_outer_step_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_d4b_three_oracle_mux	DetDLP.d4b_three_oracle_mux	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_dense_covering_and_2m_decomp	DetDLP.dense_covering_and_2m_decomp	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_divisor_btn_parsimony_and_minfac	DetDLP.divisor_btn_parsimony_and_minfac	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_ec_stage1_btn_derand_tm	DetDLP.ec_stage1_btn_derand_tm	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_ec_stage1_raw_tm_realization	DetDLP.ec_stage1_raw_tm_realization	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_ec_stage1_tm_from_seed_witness	DetDLP.ec_stage1_tm_from_seed_witness	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_ecdlp_short_weierstrass_reduction	DetDLP.ecdlp_short_weierstrass_reduction	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_ecdlp_short_weierstrass_reduction	DetDLP.ecdlp_short_weierstrass_reduction	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_exhaustive_scalar_contraction_leaf_machine	DetDLP.exhaustive_scalar_contraction_leaf_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_f6a_small_kernel_bit_machine	DetDLP.f6a_small_kernel_bit_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_f6a_small_z_readout_poly	DetDLP.f6a_small_z_readout_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_f6b_terminal_instance_decode_poly	DetDLP.f6b_terminal_instance_decode_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_f9a1_b_add_and_readout_poly	DetDLP.f9a1_b_add_and_readout_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_f9a2_b_mul_poly	DetDLP.f9a2_b_mul_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_f9a3_b_unpack_term_poly	DetDLP.f9a3_b_unpack_term_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_factor_splitting_driver_machine	DetDLP.factor_splitting_driver_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_factor_splitting_driver_machine	DetDLP.factor_splitting_driver_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_factor_splitting_tree_correctness	DetDLP.factor_splitting_tree_correctness	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_factorization_tm_from_divisor_parsimony	DetDLP.factorization_tm_from_divisor_parsimony	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_fermat_convolution_gadget	DetDLP.fermat_convolution_gadget	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_fp_dlp_from_primitive_root_and_full_dlp	DetDLP.fp_dlp_from_primitive_root_and_full_dlp	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_fp_dlp_machine_computes_bezout_residue	DetDLP.fp_dlp_machine_computes_bezout_residue	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_fp_native_uniform_wiring	DetDLP.fp_native_uniform_wiring	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_fp_primitive_root_tm_from_oracles	DetDLP.fp_primitive_root_tm_from_oracles	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_fp_stage1_btn_derand_tm	DetDLP.fp_stage1_btn_derand_tm	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_fp_stage1_tm_from_seed_witness	DetDLP.fp_stage1_tm_from_seed_witness	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_frobenius_isogeny_degree_quadratic_nonneg	DetDLP.frobenius_isogeny_degree_quadratic_nonneg	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_hasse_ec_point_count_bound	DetDLP.hasse_ec_point_count_bound	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_hasse_quadratic_form_and_elementary_point_bound	DetDLP.hasse_quadratic_form_and_elementary_point_bound	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_lemma_2_3_mult_gadget	DetDLP.lemma_2_3_mult_gadget	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_lemma_3_2_collision_potential	DetDLP.lemma_3_2_collision_potential	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_lemma_4_2_newton_binomial_filter	DetDLP.lemma_4_2_newton_binomial_filter	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_lemma_4_4_coset_update_halving	DetDLP.lemma_4_4_coset_update_halving	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_lemma_5_2_from_appendix_d	DetDLP.lemma_5_2_from_appendix_d	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_limb_convolution_eq_mul	DetDLP.limb_convolution_eq_mul	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_lookup_separator_core_contraction	DetDLP.lookup_separator_core_contraction	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m13a_irred_poly_machine	DetDLP.m13a_irred_poly_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_base_fuel	DetDLP.m14_base_fuel	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_bounds	DetDLP.m14_bounds	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_enum	DetDLP.m14_enum	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_enum_bounds	DetDLP.m14_enum_bounds	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_enum_wire	DetDLP.m14_enum_wire	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_pkt	DetDLP.m14_pkt	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_plan_obligations	DetDLP.m14_plan_obligations	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_sources	DetDLP.m14_sources	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_sync	DetDLP.m14_sync	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14_total	DetDLP.m14_total	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m14a_separator_edge_budget	DetDLP.m14a_separator_edge_budget	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_body_degree	DetDLP.m3b_ec_body_degree	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_body_fits_core	DetDLP.m3b_ec_body_fits_core	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_build_poly	DetDLP.m3b_ec_build_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_bus_agreement	DetDLP.m3b_ec_bus_agreement	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_decoded_dimensions	DetDLP.m3b_ec_decoded_dimensions	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_entry_poly	DetDLP.m3b_ec_entry_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_hash_and_range_fits	DetDLP.m3b_ec_hash_and_range_fits	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_layout_size	DetDLP.m3b_ec_layout_size	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_lookup_scan	DetDLP.m3b_ec_lookup_scan	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_multiplier_agreement	DetDLP.m3b_ec_multiplier_agreement	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_physical_offsets	DetDLP.m3b_ec_physical_offsets	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_precision	DetDLP.m3b_ec_precision	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_query_shape	DetDLP.m3b_ec_query_shape	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_slot_fits	DetDLP.m3b_ec_slot_fits	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_top_layout_models	DetDLP.m3b_ec_top_layout_models	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3b_ec_wire_core_exists	DetDLP.m3b_ec_wire_core_exists	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3c_fp_stage2_driver_from_counts	DetDLP.m3c_fp_stage2_driver_from_counts	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3d_ec_compiled_bounds	DetDLP.m3d_ec_compiled_bounds	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3d_ec_stage2_driver_with_order_tm	DetDLP.m3d_ec_stage2_driver_with_order_tm	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3d_ec_step_poly	DetDLP.m3d_ec_step_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m3d_ec_trace_protocol	DetDLP.m3d_ec_trace_protocol	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_flatten_factor_blocks_machine	DetDLP.m89_flatten_factor_blocks_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_flatten_factor_blocks_machine	DetDLP.m89_flatten_factor_blocks_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_four_call_word_composition	DetDLP.m89_four_call_word_composition	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_polyT_oracle_loop	DetDLP.m89_polyT_oracle_loop	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_prefix_descent_mean	DetDLP.m89_prefix_descent_mean	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_prefix_descent_mean	DetDLP.m89_prefix_descent_mean	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_prime_predecessor_factor_oracle	DetDLP.m89_prime_predecessor_factor_oracle	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_prime_predecessor_factor_oracle	DetDLP.m89_prime_predecessor_factor_oracle	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_resettable_machine	DetDLP.m89_resettable_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_count_oracle	DetDLP.m89_s1_count_oracle	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_count_output_decode	DetDLP.m89_s1_count_output_decode	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_count_output_decode	DetDLP.m89_s1_count_output_decode	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_ec_from_counts	DetDLP.m89_s1_ec_from_counts	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_ec_plan_decode	DetDLP.m89_s1_ec_plan_decode	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_ec_plan_decode	DetDLP.m89_s1_ec_plan_decode	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_ec_plan_enumerate	DetDLP.m89_s1_ec_plan_enumerate	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_ec_plan_enumerate	DetDLP.m89_s1_ec_plan_enumerate	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_ec_plan_prepare	DetDLP.m89_s1_ec_plan_prepare	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_fp_from_counts	DetDLP.m89_s1_fp_from_counts	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_fp_plan_decode	DetDLP.m89_s1_fp_plan_decode	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_fp_plan_decode	DetDLP.m89_s1_fp_plan_decode	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_fp_plan_enumerate	DetDLP.m89_s1_fp_plan_enumerate	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_fp_plan_prepare	DetDLP.m89_s1_fp_plan_prepare	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_fp_plan_prepare	DetDLP.m89_s1_fp_plan_prepare	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_query_graph_words	DetDLP.m89_s1_query_graph_words	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_winning_seed_mean	DetDLP.m89_s1_winning_seed_mean	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_s1_word_pipe	DetDLP.m89_s1_word_pipe	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_scan_arithmetic_correct	DetDLP.m89_scan_arithmetic_correct	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_scan_arithmetic_correct	DetDLP.m89_scan_arithmetic_correct	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_m89_scan_kernel_machine	DetDLP.m89_scan_kernel_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_modular_and_ec_gadget_parsimony	DetDLP.modular_and_ec_gadget_parsimony	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_packed_hermite_normal_form_machine	DetDLP.packed_hermite_normal_form_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_prime_power_component_scan_machine	DetDLP.prime_power_component_scan_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_prime_power_component_scan_machine	DetDLP.prime_power_component_scan_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_primitive_root_from_generating_set	DetDLP.primitive_root_from_generating_set	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_primitive_root_scan_correctness	DetDLP.primitive_root_scan_correctness	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_proposition_2_6_from_appendix_d	DetDLP.proposition_2_6_from_appendix_d	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_proposition_3_3_from_appendix_d	DetDLP.proposition_3_3_from_appendix_d	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_proposition_4_1_fixed_shift_soundness	DetDLP.proposition_4_1_fixed_shift_soundness	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_quadratic_form_nonneg_iff_hasse_discriminant	DetDLP.quadratic_form_nonneg_iff_hasse_discriminant	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_residual_kronecker_digit_words	DetDLP.residual_kronecker_digit_words	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_reusable_primitive_tensor_entry_call	DetDLP.reusable_primitive_tensor_entry_call	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8c_ec_order_and_elem_queries	DetDLP.s8c_ec_order_and_elem_queries	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8c_ec_pair_and_moment_queries	DetDLP.s8c_ec_pair_and_moment_queries	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8c_fp_elem_and_pair_queries	DetDLP.s8c_fp_elem_and_pair_queries	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8c_fp_elem_query	DetDLP.s8c_fp_elem_query	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8c_fp_moment_queries	DetDLP.s8c_fp_moment_queries	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8c_fp_pair_query	DetDLP.s8c_fp_pair_query	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8h_ec_elem_query	DetDLP.s8h_ec_elem_query	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8h_ec_order_query	DetDLP.s8h_ec_order_query	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8i_ec_moment_query	DetDLP.s8i_ec_moment_query	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8i_ec_pair_query	DetDLP.s8i_ec_pair_query	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_s8n_ec_moment_signal_addresses	DetDLP.s8n_ec_moment_signal_addresses	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_schonhage_strassen_btn_tm_from_fermat_carry	DetDLP.schonhage_strassen_btn_tm_from_fermat_carry	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_schonhage_strassen_btn_tm_from_fermat_carry	DetDLP.schonhage_strassen_btn_tm_from_fermat_carry	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_schonhage_strassen_fermat_dft_and_carry	DetDLP.schonhage_strassen_fermat_dft_and_carry	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_section5_guard_and_kronecker	DetDLP.section5_guard_and_kronecker	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_stage1_complexity_dominance	DetDLP.stage1_complexity_dominance	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_stage1_cond_exp_derand_and_size_bounds	DetDLP.stage1_cond_exp_derand_and_size_bounds	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_stage1_raw_tm_avg_potential	DetDLP.stage1_raw_tm_avg_potential	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_terminal_digit_query_size_and_count	DetDLP.terminal_digit_query_size_and_count	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_theorem_1_1_from_appendix_d	DetDLP.theorem_1_1_from_appendix_d	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_theorem_2_2_from_appendix_d	DetDLP.theorem_2_2_from_appendix_d	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_theorem_3_1_from_theorem_2_2	DetDLP.theorem_3_1_from_theorem_2_2	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_theorem_4_3_from_appendix_d	DetDLP.theorem_4_3_from_appendix_d	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w1d_fp_exponent_readback	DetDLP.w1d_fp_exponent_readback	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_bounded_word_machine	DetDLP.w3_bounded_word_machine	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_compile_wire_separator	DetDLP.w3_compile_wire_separator	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_driver_trace_certificate	DetDLP.w3_driver_trace_certificate	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_ec_separator_btn	DetDLP.w3_ec_separator_btn	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_ec_small_driver	DetDLP.w3_ec_small_driver	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_fp_separator_btn	DetDLP.w3_fp_separator_btn	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_fp_small_driver	DetDLP.w3_fp_small_driver	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_m5_lookup_subdivision	DetDLP.w3_m5_lookup_subdivision	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_m5_modmul_r2	DetDLP.w3_m5_modmul_r2	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_native_lookup_address	DetDLP.w3_native_lookup_address	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_native_seed_coverage	DetDLP.w3_native_seed_coverage	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_separator_newton_readout	DetDLP.w3_separator_newton_readout	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_separator_nowrap	DetDLP.w3_separator_nowrap	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_small_prime_bound	DetDLP.w3_small_prime_bound	propext, Classical.choice, Quot.sound
+Theorems.Thm_DetDLP_w3_stage2_abstract_coset_recovery	DetDLP.w3_stage2_abstract_coset_recovery	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PB_add	Groundwork.PB.add	propext
+Theorems.Thm_Groundwork_PB_bound_comp	Groundwork.PB.bound_comp	propext
+Theorems.Thm_Groundwork_PB_bound_le	Groundwork.PB.bound_le	propext
+Theorems.Thm_Groundwork_PB_comp	Groundwork.PB.comp	propext
+Theorems.Thm_Groundwork_PB_const	Groundwork.PB.const	propext
+Theorems.Thm_Groundwork_PB_mono_bound	Groundwork.PB.mono_bound	propext
+Theorems.Thm_Groundwork_PB_mul	Groundwork.PB.mul	propext
+Theorems.Thm_Groundwork_PolyT_all	Groundwork.PolyT.all	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_any	Groundwork.PolyT.any	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_comp	Groundwork.PolyT.comp	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_congr	Groundwork.PolyT.congr	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_const	Groundwork.PolyT.const	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_count	Groundwork.PolyT.count	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_countP	Groundwork.PolyT.countP	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_div	Groundwork.PolyT.div	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_divFold	Groundwork.PolyT.divFold	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_divStep_spec	Groundwork.PolyT.divStep_spec	propext, Quot.sound
+Theorems.Thm_Groundwork_PolyT_div_pow	Groundwork.PolyT.div_pow	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_div_pow_min_size	Groundwork.PolyT.div_pow_min_size	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_elim	Groundwork.PolyT.elim	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_filter	Groundwork.PolyT.filter	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_filterMap	Groundwork.PolyT.filterMap	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_flatMap	Groundwork.PolyT.flatMap	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_foldl_add	Groundwork.PolyT.foldl_add	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_foldl_count_min	Groundwork.PolyT.foldl_count_min	propext, Quot.sound
+Theorems.Thm_Groundwork_PolyT_foldl_replicate_mul	Groundwork.PolyT.foldl_replicate_mul	propext
+Theorems.Thm_Groundwork_PolyT_foldr_add	Groundwork.PolyT.foldr_add	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_foldr_bits_divStep	Groundwork.PolyT.foldr_bits_divStep	propext, Quot.sound
+Theorems.Thm_Groundwork_PolyT_foldr_bits_mul	Groundwork.PolyT.foldr_bits_mul	propext, Quot.sound
+Theorems.Thm_Groundwork_PolyT_fst	Groundwork.PolyT.fst	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_idxOf	Groundwork.PolyT.idxOf	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_len_bound_mem	Groundwork.PolyT.len_bound_mem	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_len_dbl_add_le	Groundwork.PolyT.len_dbl_add_le	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_len_divStep_le	Groundwork.PolyT.len_divStep_le	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_len_le_of_le_dbl	Groundwork.PolyT.len_le_of_le_dbl	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_len_mul_le	Groundwork.PolyT.len_mul_le	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_length	Groundwork.PolyT.length	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_listCases	Groundwork.PolyT.listCases	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_listSplit_poly	Groundwork.PolyT.listSplit_poly	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_map	Groundwork.PolyT.map	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_mod	Groundwork.PolyT.mod	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_mul	Groundwork.PolyT.mul	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_nilHead_cons	Groundwork.PolyT.nilHead_cons	propext, Quot.sound
+Theorems.Thm_Groundwork_PolyT_nilHead_nil	Groundwork.PolyT.nilHead_nil	propext, Quot.sound
+Theorems.Thm_Groundwork_PolyT_of	Groundwork.PolyT.of	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_of_wd	Groundwork.PolyT.of_wd	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_optionElim	Groundwork.PolyT.optionElim	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_pow_const	Groundwork.PolyT.pow_const	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_pow_unary	Groundwork.PolyT.pow_unary	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_pred	Groundwork.PolyT.pred	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_prodMk	Groundwork.PolyT.prodMk	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_snd	Groundwork.PolyT.snd	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_sum	Groundwork.PolyT.sum	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_sumCore	Groundwork.PolyT.sumCore	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_sumElim	Groundwork.PolyT.sumElim	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_tagF_within	Groundwork.PolyT.tagF_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_tagHead_eq	Groundwork.PolyT.tagHead_eq	propext, Quot.sound
+Theorems.Thm_Groundwork_PolyT_testBit	Groundwork.PolyT.testBit	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_unary_min_length	Groundwork.PolyT.unary_min_length	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_PolyT_within_branch	Groundwork.PolyT.within_branch	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_Stepped_Reaches_mono	Groundwork.Stepped.Reaches.mono	propext, Quot.sound
+Theorems.Thm_Groundwork_Stepped_Runs_mono	Groundwork.Stepped.Runs.mono	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_Within_mono	Groundwork.TM.Frag.Within.mono	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_Within_of_runs	Groundwork.TM.Frag.Within.of_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_Within_seq	Groundwork.TM.Frag.Within.seq	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_branch_runs_false	Groundwork.TM.Frag.branch_runs_false	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_branch_runs_true	Groundwork.TM.Frag.branch_runs_true	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_loop_runs_exit	Groundwork.TM.Frag.loop_runs_exit	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_loop_runs_iter	Groundwork.TM.Frag.loop_runs_iter	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_ofStmt_runs	Groundwork.TM.Frag.ofStmt_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_ren_runs	Groundwork.TM.Frag.ren_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Frag_seq_runs	Groundwork.TM.Frag.seq_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_Run_one	Groundwork.TM.Run.one	
+Theorems.Thm_Groundwork_TM_Run_trans	Groundwork.TM.Run.trans	propext
+Theorems.Thm_Groundwork_TM_beq_LR	Groundwork.TM.beq_LR	
+Theorems.Thm_Groundwork_TM_beq_RL	Groundwork.TM.beq_RL	
+Theorems.Thm_Groundwork_TM_beq_bL	Groundwork.TM.beq_bL	
+Theorems.Thm_Groundwork_TM_beq_bR	Groundwork.TM.beq_bR	
+Theorems.Thm_Groundwork_TM_code_mir	Groundwork.TM.code_mir	propext
+Theorems.Thm_Groundwork_TM_consF_within	Groundwork.TM.consF_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_dropF_within	Groundwork.TM.dropF_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_drp_runs	Groundwork.TM.drp_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_dupF_within	Groundwork.TM.dupF_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_fromA_within	Groundwork.TM.fromA_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_fromB_within	Groundwork.TM.fromB_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_length_mirror	Groundwork.TM.length_mirror	propext
+Theorems.Thm_Groundwork_TM_mirror_mirror	Groundwork.TM.mirror_mirror	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_mv2_runs	Groundwork.TM.mv2_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_mvB_ren_runs	Groundwork.TM.mvB_ren_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_mvB_runs	Groundwork.TM.mvB_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_mv_runs	Groundwork.TM.mv_runs	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_other_ne	Groundwork.TM.other_ne	propext
+Theorems.Thm_Groundwork_TM_pop1_within	Groundwork.TM.pop1_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_pushW_within	Groundwork.TM.pushW_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_run_head	Groundwork.TM.run_head	propext
+Theorems.Thm_Groundwork_TM_run_inside	Groundwork.TM.run_inside	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_run_place	Groundwork.TM.run_place	propext
+Theorems.Thm_Groundwork_TM_run_renK	Groundwork.TM.run_renK	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_st4_cnt	Groundwork.TM.st4_cnt	
+Theorems.Thm_Groundwork_TM_st4_src	Groundwork.TM.st4_src	
+Theorems.Thm_Groundwork_TM_st4_t1	Groundwork.TM.st4_t1	
+Theorems.Thm_Groundwork_TM_st4_t2	Groundwork.TM.st4_t2	
+Theorems.Thm_Groundwork_TM_st_a	Groundwork.TM.st_a	
+Theorems.Thm_Groundwork_TM_st_b	Groundwork.TM.st_b	
+Theorems.Thm_Groundwork_TM_st_cnt	Groundwork.TM.st_cnt	
+Theorems.Thm_Groundwork_TM_st_main	Groundwork.TM.st_main	
+Theorems.Thm_Groundwork_TM_stepAux_place	Groundwork.TM.stepAux_place	
+Theorems.Thm_Groundwork_TM_stepAux_renK	Groundwork.TM.stepAux_renK	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_swapF_within	Groundwork.TM.swapF_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_toA_within	Groundwork.TM.toA_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_toB_within	Groundwork.TM.toB_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_toStk_injective	Groundwork.TM.toStk_injective	
+Theorems.Thm_Groundwork_TM_unconsF_within	Groundwork.TM.unconsF_within	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_TM_upd4_cnt	Groundwork.TM.upd4_cnt	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_upd4_src	Groundwork.TM.upd4_src	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_upd4_t1	Groundwork.TM.upd4_t1	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_upd4_t2	Groundwork.TM.upd4_t2	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_upd_a	Groundwork.TM.upd_a	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_upd_b	Groundwork.TM.upd_b	propext, Quot.sound
+Theorems.Thm_Groundwork_TM_upd_main	Groundwork.TM.upd_main	propext, Quot.sound
+Theorems.Thm_Groundwork_Unary_of_le	Groundwork.Unary.of_le	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_Unary_of_length	Groundwork.Unary.of_length	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_len_append	Groundwork.len_append	propext, Quot.sound
+Theorems.Thm_Groundwork_len_drop_le	Groundwork.len_drop_le	propext, Quot.sound
+Theorems.Thm_Groundwork_len_le_of_mem	Groundwork.len_le_of_mem	propext, Quot.sound
+Theorems.Thm_Groundwork_len_list	Groundwork.len_list	propext, Quot.sound
+Theorems.Thm_Groundwork_len_nat_mono	Groundwork.len_nat_mono	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_len_units	Groundwork.len_units	propext, Quot.sound
+Theorems.Thm_Groundwork_length_le_len	Groundwork.length_le_len	propext, Quot.sound
+Theorems.Thm_Groundwork_length_toWord	Groundwork.length_toWord	propext
+Theorems.Thm_Groundwork_mem_words	Groundwork.mem_words	propext, Classical.choice, Quot.sound
+Theorems.Thm_Groundwork_ofWord_lt	Groundwork.ofWord_lt	propext, Quot.sound
+Theorems.Thm_Groundwork_size_bool	Groundwork.size_bool	
+Theorems.Thm_Groundwork_size_inl	Groundwork.size_inl	
+Theorems.Thm_Groundwork_size_inr	Groundwork.size_inr	
+Theorems.Thm_Groundwork_size_int	Groundwork.size_int	propext, Quot.sound
+Theorems.Thm_Groundwork_size_list	Groundwork.size_list	propext
+Theorems.Thm_Groundwork_size_nat	Groundwork.size_nat	propext, Quot.sound
+Theorems.Thm_Groundwork_size_none	Groundwork.size_none	
+Theorems.Thm_Groundwork_size_prod	Groundwork.size_prod	
+Theorems.Thm_Groundwork_size_some	Groundwork.size_some	
+Theorems.Thm_Groundwork_size_unit	Groundwork.size_unit	
+Theorems.Thm_Groundwork_toWord_ofWord	Groundwork.toWord_ofWord	propext, Quot.sound
+Theorems.Thm_Groundwork_two_le_len_list	Groundwork.two_le_len_list	propext, Quot.sound
+Theorems.Thm_Groundwork_wd_int	Groundwork.wd_int	propext, Quot.sound
+Theorems.Thm_OAI_Algorithms_SubexponentialSAT_SqrtLogSpace_CompileSpace_compile_word_answer_space	OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.CompileSpace.compile_word_answer_space	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PB_id__8af0b594aff4	P2M_Groundwork_PB_id__8af0b594aff4	propext
+Theorems.Thm_P2M_Groundwork_PolyT_chunks__bc5b8682856d	P2M_Groundwork_PolyT_chunks__bc5b8682856d	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_comp__e2daf044ba87	P2M_Groundwork_PolyT_comp__e2daf044ba87	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_cond__4c673073da15	P2M_Groundwork_PolyT_cond__4c673073da15	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_cons__3a60f43a3b86	P2M_Groundwork_PolyT_cons__3a60f43a3b86	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_find__e812ffd764ea	P2M_Groundwork_PolyT_find__e812ffd764ea	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_id__1c5d0f44cc8f	P2M_Groundwork_PolyT_id__1c5d0f44cc8f	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_inl__78f4b62d65a1	P2M_Groundwork_PolyT_inl__78f4b62d65a1	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_inr__53ca1f30b2d3	P2M_Groundwork_PolyT_inr__53ca1f30b2d3	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_ite__226169acf219	P2M_Groundwork_PolyT_ite__226169acf219	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_log2__935ea318e2e8	P2M_Groundwork_PolyT_log2__935ea318e2e8	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_ofWord__0eb069943014	P2M_Groundwork_PolyT_ofWord__0eb069943014	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_size__c8c8eb1b342f	P2M_Groundwork_PolyT_size__c8c8eb1b342f	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_PolyT_some__e6a32bd6af45	P2M_Groundwork_PolyT_some__e6a32bd6af45	propext, Classical.choice, Quot.sound
+Theorems.Thm_P2M_Groundwork_TM_mv_runs__483c17f507ce	P2M_Groundwork_TM_mv_runs__483c17f507ce	propext, Classical.choice, Quot.sound

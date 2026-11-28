@@ -1,0 +1,20 @@
+[0;31m  *** read: Warning: increasing stack size to 16000000.[0m
+[0;31m  *** Vec: Warning: increasing stack size to 32000000.[0m
+[0;31m  *** Vec: Warning: increasing stack size to 64000000.[0m
+[0;31m  *** matconcat: Warning: increasing stack size to 128000000.[0m
+[0;31m  *** mathnfmodid: Warning: increasing stack size to 256000000.[0m
+[0;31m  *** mathnfmodid: Warning: increasing stack size to 512000000.[0m
+[0;31m  *** mathnfmodid: Warning: increasing stack size to 1024000000.[0m
+full column module, all 65536 states: v2 det at E1=192: 7442, at E2=256: 7442 -> CERTIFIED; max diag exp 65; 21717 ms
+   u'=1 c=16 deg=256: tapered witness IN module (x) Z_(2) (min v2 of coordinates 0)
+   u'=2 c=8 deg=320: tapered witness IN module (x) Z_(2) (min v2 of coordinates 0)
+   u'=3 c=5 deg=340: tapered witness IN module (x) Z_(2) (min v2 of coordinates 0)
+   u'=4 c=4 deg=392: tapered witness IN module (x) Z_(2) (min v2 of coordinates 0)
+   monomials T^k (0<=k<=496) NOT in module (x) Z_(2): 0; first: []
+[0;31m  *** mathnfmodid: Warning: increasing stack size to 2048000000.[0m
+plus 3000 random general (Y,X) generators (Lambda_net): v2 det at E1: 7388, E2: 7388 -> CERTIFIED; 38985 ms
+   u'=1 c=16 deg=256: tapered witness IN module (x) Z_(2) (min v2 of coordinates 0)
+   u'=2 c=8 deg=320: tapered witness IN module (x) Z_(2) (min v2 of coordinates 0)
+   u'=3 c=5 deg=340: tapered witness IN module (x) Z_(2) (min v2 of coordinates 0)
+   u'=4 c=4 deg=392: tapered witness IN module (x) Z_(2) (min v2 of coordinates 0)
+   monomials T^k (0<=k<=496) NOT in module (x) Z_(2): 0; first: []

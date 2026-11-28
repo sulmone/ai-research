@@ -1,0 +1,4 @@
+module	cap_GiB	result	wall_s	peak_RSS_KiB
+ClassFieldTheory.LubinTate.Padic.CompletedChangedStandardFrobenius	120	OOM	647	
+DedekindZetaZeroFree.Arithmetic.Ideals.TraceQuotients.CodifferentGenerators	120	PASS	761.47	28985376
+DedekindZetaZeroFree.Metaplectic.Intertwining.CubicBruhatResidue	120	PASS	267.17	27969264

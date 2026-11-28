@@ -1,0 +1,4 @@
+Dedekind: 5510 built; 5507 first stock passes; 5509 distinct stock passes across both machines.
+Xu: 3214 built; 1684 of 1684 Xu modules passed stock replay on the second machine.
+DetDLP: 786 project modules and 30 fixtures compiled; named root replay passed; 23 expression matches and 7 conversions.
+Bridge: 270 named stock passes; 120 matching axiom records (113 full sets and 7 proper subsets).

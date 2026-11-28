@@ -1,0 +1,2 @@
+declarations listed: 11; records found: 11; failures: 1
+  FAIL suspicious line: ../scripts/negative/AxiomsBroken.lean:19:14: error(lean.unknownIdentifier): Unknown constant `GrhBridge.noSuchDeclaratio

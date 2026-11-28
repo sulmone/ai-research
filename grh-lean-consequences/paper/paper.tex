@@ -1,0 +1,442 @@
+% paper.tex: short technical report on grh-lean-consequences.
+% Built from the reviewed README.md, NOVELTY.md and CHECKS.md; FIDELITY.md maps every section
+% to its source. No claim here goes beyond those reviewed texts.
+% Build with pdflatex: sh paper/build.sh (the Unicode symbols of the Lean code are mapped below)
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Unicode symbols used in the Lean code
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{02E3}{\ensuremath{^{\times}}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220F}{\ensuremath{\prod}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+\fvset{fontsize=\footnotesize,frame=leftline,framesep=6pt,xleftmargin=8pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\urlstyle{same}
+\sloppy
+
+\title{Conditional reductions toward consequences of GRH, in Lean~4:\\
+primitive roots, Miller witnesses, and standalone steps of ePrint 2026/3020\\[4pt]
+\large Technical report}
+\author{Diana Sulmone\thanks{Produced by AI systems under her direction, coordinated by her
+self-hosted home AI system. Review status: the package (code, README, NOVELTY, CHECKS) was
+reviewed by an AI committee (GPT-6.2 Astra, Gemini 4 Carbon, Claude Fable 5.2), which converged
+at publication round~3. This report was reviewed in one further round by the same three
+reviewers: all three ``ready after minor fixes''; the fixes are applied. A later correction round
+from an independent AI reviewer was checked by the same committee. No human has refereed
+the package or this report. See Section~\ref{sec:ai}.}}
+\date{27 November 2026. License: Apache 2.0. Code: \texttt{code/} of this project.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe a Lean~4 library (Lean v4.35.0, Mathlib \texttt{56a0058}) of conditional
+reductions toward two classical consequences of GRH for Dirichlet $L$-functions, deterministic
+primitive roots modulo $p$ and small Miller witnesses, together with a bridge project that
+connects them to a public Lean proof of GRH (grh-lean~\cite{GRHLEAN}) and to a Lean proof that
+one Turing machine computes the smallest prime factor in time $N^{o(1)}$
+(Rudich--Rousseau~\cite{RR}). We also formalize standalone algebraic and combinatorial steps of
+IACR ePrint 2026/3020~\cite{LZR}. \textbf{These are conditional reductions with explicit analytic hypotheses; no theorem here is
+yet a consequence of GRH alone}: every GRH result keeps an open analytic hypothesis ``GRH $\Rightarrow$ X'', and the import of
+GRH only turns that hypothesis into ``X''. We claim no new theorem of mathematics; the Miller
+part is not new and is weaker than parallel work. Review status: AI committee only (package
+converged at round~3; this report: one round, all reviewers ``ready after minor fixes'', fixes
+applied); no human referee.
+\end{abstract}
+
+\section{Status and what is new}\label{sec:status}
+
+\paragraph{Status.}
+\begin{itemize}
+\item \textbf{These are conditional reductions with explicit analytic hypotheses; no theorem
+  here is yet a consequence of GRH alone.} Every GRH result keeps an open analytic hypothesis ``GRH $\Rightarrow$ X'', where X is an explicit character-sum or
+  subgroup bound (Bach 1990~\cite{BAC90}, Bach 1997~\cite{BAC97}). The skeleton route
+  (\texttt{deterministic\_primRoot\_skeleton\_grh}) keeps a chain of two open implications
+  instead: GRH $\Rightarrow$ log-derivative bound (Step~A), and log-derivative bound
+  $\Rightarrow$ weak smoothed bound (Steps~B/C). The bridge imports grh-lean's proof of GRH, but
+  that import only turns ``GRH $\Rightarrow$ X'' into ``X''. So the bridged theorems are
+  consequences of the bound X, which this package assumes. GRH does no other logical work here yet.
+\item Prior Lean work proves the substantive estimates behind two of the hypotheses: the unit
+  form of Bach's subgroup bound, and the strong smoothed estimate for primitive characters at
+  integer cutoffs~\cite{CONJ}. Separate local checks connect both to this package
+  (Section~\ref{sec:assume}). This package still takes the hypotheses explicitly. For
+  \texttt{BachLemma21} and for Step~A / Steps~B/C we found no Lean proof.
+\item Rudich--Rousseau's factoring theorem enters the core library as a hypothesis and is
+  discharged in the bridge by their Lean proof. The cost statement is oracle-call accounting:
+  it bounds the machine steps over the list of oracle queries. It does not run
+  \texttt{primRoot} on a Turing machine.
+\item The ePrint 2026/3020 part formalizes standalone steps of that paper, each with named
+  hypotheses. It does not formalize the paper's algorithm or main theorem, and it does not show
+  that the paper is correct.
+\end{itemize}
+
+\paragraph{What is new (as a formalization only).} As far as our search found:
+(1)~an executable complete-factorization variant of the classical primitive-root construction,
+\texttt{PrimRoot.primRoot}, proved to return a primitive root whenever the oracle is correct
+and every witness scan succeeds, with the witness search bound derived in Lean from Bach~1997,
+Lemma~2.1, or from a subgroup bound; Bach~1997 (Algorithm~3.1, Theorem~3.2) uses the same product
+idea with only a partial factorization and returns a list of candidates, and we formalize the
+full-factorization case only;
+(2)~oracle-call accounting instantiated with Rudich--Rousseau's time bound, tied to the
+factorization by \texttt{factorize\_eq\_map\_oracleCalls};
+(3)~Lean proofs of standalone steps of ePrint 2026/3020 and of three lemmas motivated by an
+unpublished AI review of it. The paper's authors report Lean verification of their theorems on
+the Prove2Me platform~\cite{P2M} (cards viewed 27 November 2026); those proofs are not public, and we do not know how they relate
+to ours.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/chain.pdf}
+\caption{The dependency chain. Green: proved (here or upstream). Red, dashed edge: the open
+link ``GRH $\Rightarrow$ X'' in this package. Grey, dashed: a separate GPL-3.0 subgroup bridge,
+in preparation (not yet published) and outside this package. Source: \texttt{paper/figures/chain.d2}.}
+\label{fig:chain}
+\end{figure}
+
+\section{Setting}\label{sec:setting}
+
+The core library \texttt{GrhConsequences} depends on Mathlib only. GRH enters as the
+\texttt{Prop} \texttt{CharSum.DirichletLNonvanishingRightOfHalf}, a verbatim copy of grh-lean's
+\texttt{src/Statements.lean} definition:
+\begin{Verbatim}
+def DirichletLNonvanishingRightOfHalf : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+    1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
+\end{Verbatim}
+Rudich--Rousseau's Theorem~1 enters as \texttt{PrimRoot.RRTheorem1} (their
+\texttt{Factoring.subexponentialRate} with \texttt{FactorsWithin} unfolded and the
+alphabet-finiteness clause pulled in front of $\forall k$, which is equivalent). The separate
+\texttt{bridge/} project requires grh-lean (commit \texttt{72fead1}, subdirectory
+\texttt{grh-compact}) and Rudich--Rousseau (commit \texttt{c91cc3f}) and discharges both:
+\texttt{GrhBridge.grh} is grh-lean's \texttt{LFunction\_ne\_zero\_of\_half\_lt\_re} at the type
+of our copy, and \texttt{GrhBridge.rrTheorem1} is derived from their theorem.
+Figure~\ref{fig:chain} shows the chain. In the Lean blocks below, declarations carry their
+namespace prefix, and section variables (\texttt{G}, \texttt{p} and their instances) are shown in
+the headers; otherwise each statement is as in the source.
+
+\section{What is formalized}\label{sec:results}
+
+``Proved'' means: the Lean kernel accepted the proof, and \texttt{\#print axioms} lists only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (some theorems use a subset).
+No Lean file in the repository uses \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or an
+\texttt{axiom} declaration.
+
+\subsection{Primitive roots}
+
+Proved with no analytic hypothesis; the premises are those displayed. The group theorem holds
+for any finite commutative group, given the factorization and the witness data; the executable
+function is correct for a correct oracle whenever every scan succeeds below $B$.
+\begin{Verbatim}
+theorem PrimRoot.orderOf_prod_witnesses_of_factorization [CommGroup G] [Fintype G]
+    (F : Finset ℕ) (e : ℕ → ℕ) (hF : ∀ ℓ ∈ F, ℓ.Prime) (he : ∀ ℓ ∈ F, 0 < e ℓ)
+    (hprod : ∏ ℓ ∈ F, ℓ ^ e ℓ = Fintype.card G)
+    (a : ℕ → G) (ha : ∀ ℓ ∈ F, a ℓ ^ (Fintype.card G / ℓ) ≠ 1) :
+    orderOf (∏ ℓ ∈ F, a ℓ ^ (Fintype.card G / ℓ ^ e ℓ)) = Fintype.card G
+
+theorem PrimRoot.primRoot_orderOf [Fact p.Prime] (spf : ℕ → ℕ)
+    (hspf : ∀ m, 2 ≤ m → m ≤ p - 1 → spf m = m.minFac) (B : ℕ)
+    (hB : ∀ ℓ ∈ (p - 1).primeFactors,
+      ∃ a, 2 ≤ a ∧ a < B ∧ (a : ZMod p) ≠ 0 ∧ (a : ZMod p) ^ ((p - 1) / ℓ) ≠ 1) :
+    orderOf ((primRoot spf p B : ℕ) : ZMod p) = p - 1
+\end{Verbatim}
+Also proved: \texttt{factorize spf N = N.primeFactorsList} for a correct oracle;
+\texttt{factorize spf N = (oracleCalls spf (Nat.log 2 N) N).map spf} for any oracle; at most
+$\log_2 N$ oracle calls, each on an input $\le N$; and, for prime $p$ and a correct oracle,
+that $B = p$ guarantees scan success (\texttt{primRoot\_orderOf\_full}). The primitive-root predicate is \texttt{orderOf (x : ZMod p) = p - 1}, which forces
+$x$ to be a unit that generates $(\mathbb{Z}/p\mathbb{Z})^\times$. From \texttt{RRTheorem1}:
+\begin{Verbatim}
+theorem PrimRoot.RR_factorize_cost_bits (hRR : RRTheorem1) :
+    ∃ M : Turing.TM2ComputableInTime Computability.encodeNat Computability.encodeNat Nat.minFac,
+      (∀ k, Finite (M.tm.Γ k)) ∧ ∀ k : ℕ, 1 ≤ k → ∃ C : ℕ, ∀ N,
+        ((oracleCalls Nat.minFac (Nat.log 2 N) N).map
+            (fun m => M.time (Computability.encodeNat m).length)).sum
+          ≤ Nat.log 2 N * (C * 2 ^ (Nat.size N / k))
+\end{Verbatim}
+This bounds the machine steps over the oracle queries only, charging one query per factoring
+step (the recursion of \texttt{factorFuel} mentions \texttt{spf N} twice; the accounting assumes
+the answer is reused). Division, modular exponentiation and the scan are not costed, and there
+is no Turing machine for the whole algorithm.
+
+The witness scan needs an analytic input. From each form of it we prove a nonresidue bound (a
+witness $a \ge 2$; the statements do not assert that $a$ is prime):
+\texttt{witness\_le\_of\_bach21} ($a \le 4A^2(1+\log p)^2 + 1$),
+\texttt{witness\_le\_of\_smoothed} ($a \le 16C^2(\log p)^2 + 1$),
+\texttt{witness\_le\_of\_smoothed\_weak} ($a \le (324\,C \log p)^4 + 1$) and
+\texttt{witness\_le\_of\_subgroupBound} ($a \le C(\log p)^2$). The final theorem in the bridge:
+\begin{Verbatim}
+theorem GrhBridge.primRoot_final
+    (hA : CharSum.DirichletLNonvanishingRightOfHalf → ∃ A : ℝ, PrimRoot.BachLemma21 A) :
+    (∃ A : ℝ, ∀ (p : ℕ) [Fact p.Prime],
+        orderOf ((primRoot Nat.minFac p (bachBound21 A p) : ℕ) : ZMod p) = p - 1 ∧
+        (factorize Nat.minFac (p - 1)).toFinset.card ≤ Nat.log 2 (p - 1) ∧
+        (oracleCalls Nat.minFac (Nat.log 2 (p - 1)) (p - 1)).length ≤ Nat.log 2 (p - 1)) ∧
+    ∃ M : Turing.TM2ComputableInTime Computability.encodeNat Computability.encodeNat Nat.minFac,
+      (∀ k, Finite (M.tm.Γ k)) ∧ ∀ k : ℕ, 1 ≤ k → ∃ C : ℕ, ∀ N,
+        ((oracleCalls Nat.minFac (Nat.log 2 N) N).map
+            (fun m => M.time (Computability.encodeNat m).length)).sum
+          ≤ Nat.log 2 N * (C * 2 ^ (Nat.size N / k))
+\end{Verbatim}
+\begin{Verbatim}
+theorem GrhBridge.primRoot_final_subgroup {C : ℝ} (hB : Miller.BachFromGRH C) :
+    (∀ (p : ℕ) [Fact p.Prime],
+        orderOf ((primRoot Nat.minFac p (subgroupScanBound C p) : ℕ) : ZMod p) = p - 1 ∧
+        (factorize Nat.minFac (p - 1)).toFinset.card ≤ Nat.log 2 (p - 1) ∧
+        (oracleCalls Nat.minFac (Nat.log 2 (p - 1)) (p - 1)).length ≤ Nat.log 2 (p - 1)) ∧
+    ∃ M : Turing.TM2ComputableInTime Computability.encodeNat Computability.encodeNat Nat.minFac,
+      (∀ k, Finite (M.tm.Γ k)) ∧ ∀ k : ℕ, 1 ≤ k → ∃ C' : ℕ, ∀ N,
+        ((oracleCalls Nat.minFac (Nat.log 2 N) N).map
+            (fun m => M.time (Computability.encodeNat m).length)).sum
+          ≤ Nat.log 2 N * (C' * 2 ^ (Nat.size N / k))
+\end{Verbatim}
+Here \texttt{subgroupScanBound C p} $= \lfloor C(\log p)^2\rfloor + 1$ and \texttt{bachBound21 A p}
+$= \lfloor 4A^2(1+\log p)^2 + 1\rfloor + 1$ (noncomputable real floors). Each is a conjunction: the first conjunct runs
+\texttt{primRoot} with the function \texttt{Nat.minFac} as oracle; the two counting conjuncts
+hold for any oracle; the last conjunct is the oracle accounting, linked to the first only
+because $M$ computes \texttt{Nat.minFac} and \texttt{factorize} uses exactly the queries in
+\texttt{oracleCalls}. Since GRH is proved, \texttt{hA} is equivalent to
+$\exists A,\ \texttt{BachLemma21}\ A$. A total running time $p^{o(1)}$ for a full
+implementation is prose, not a Lean result.
+
+\subsection{Miller witnesses}
+
+Proved with no hypothesis (Miller~\cite{MIL}):
+\begin{Verbatim}
+theorem Miller.strongLiars_le_proper_subgroup (n s d : ℕ) (hn : 1 < n) (hodd : Odd n)
+    (hnp : ¬ n.Prime) (hsd : n - 1 = 2 ^ s * d) (hd : Odd d) :
+    ∃ H : Subgroup (ZMod n)ˣ, H ≠ ⊤ ∧
+      ∀ a : (ZMod n)ˣ, IsStrongLiar n s d (a : ZMod n) → a ∈ H
+\end{Verbatim}
+From \texttt{Miller.BachSubgroupBound C} (every proper subgroup of $(\mathbb{Z}/n)^\times$,
+$n>1$, omits some positive integer $a \le C(\log n)^2$, where a non-unit counts as omitted),
+every odd composite $n$ has a Miller witness $a \le C(\log n)^2$. In the bridge,
+\begin{Verbatim}
+theorem GrhBridge.miller_witness_grhLean (hBach : BachFromGRH 2) (n : ℕ) (hn : 1 < n)
+    (hodd : Odd n) (hnp : ¬ n.Prime) :
+    ∃ a : ℕ, 0 < a ∧ (a : ℝ) ≤ 2 * Real.log n ^ 2 ∧ IsMillerWitness n (a : ZMod n)
+
+theorem GrhBridge.miller_witness_grhLean_smoothed
+    (hAn : CharSum.DirichletLNonvanishingRightOfHalf → ∃ C : ℝ, SmoothedPsiBound C) :
+    ∃ C : ℝ, ∀ n : ℕ, 1 < n → Odd n → ¬ n.Prime →
+      ∃ a : ℕ, 0 < a ∧ (a : ℝ) ≤ 16 * C ^ 2 * Real.log n ^ 2 + 1 ∧
+        IsMillerWitness n (a : ZMod n)
+\end{Verbatim}
+Kernel \texttt{decide} checks cover all odd composites below 1000. lls-grh reports a Lean proof
+of the Miller statement with no open hypothesis, with fifteen \texttt{native\_decide} axioms by
+its README (Section~\ref{sec:prior}).
+
+\subsection{Standalone steps of ePrint 2026/3020}
+
+The paper's main theorem assumes OpenAI's Boolean tensor contraction theorem~\cite{OAI}
+(Theorem~D.1; the paper's Theorem~2.2). These files formalize steps that do not use it; where
+the paper takes a fact from its Theorem~3.1, the fact is an explicit hypothesis. The Lean names
+follow the paper's numbering; each names the formalized core under the listed hypotheses, not
+the paper's full lemma. Every place where the paper uses its Theorem~3.1 or Theorem~2.2 is an
+explicit hypothesis or outside the formalized statement, so these results say nothing about
+whether OpenAI's Appendix~D, on which the paper's main theorem rests, is correct.
+
+\medskip
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}LL@{}}
+\toprule
+Paper item & Formalized & Assumed or not formalized \\
+\midrule
+Lemma 4.4(a)--(b), algebraic core & cardinality $|A'|\,M = |A|\,g^*$ of a nonempty update; halving when the representative violates the congruence; the update is a coset of the kernel lattice & the HNF update and its bit cost; \texttt{update\_eq\_coset} takes a satisfying lift as input \\
+Proposition 4.1 & the labels equal the discrete logs, uniquely mod $M$ & coverage \texttt{hcover} (from Theorem 3.1); $G = \langle P\rangle$ with order $M$; (4.1), (4.2) \\
+Lemma 3.2, 7/8 coverage & $E[\Phi] \le 373/336$; a seed with coverage above $7/8$; a $2m$-term decomposition of every element; toy instance \texttt{hashHyp\_toy}, which shows that \texttt{HashHyp} alone is satisfiable, not the numerical assumptions & \texttt{HashHyp}; $4096m \le q$, $\mu \ge 16\cdot|G|$, $|G|/n \le 64/63$; the concrete hash family; the deterministic seed search \\
+Lemma 5.1(ii), algebraic core & the conditional ring identity $F_\eta \equiv \sum_\beta \prod_g Z_{g,\beta}(\eta_g) \pmod I$, each group child reading only its own boundary bits & (D.12) of OpenAI's Appendix D; $c_{x,Z} \in J^{w_Z}$; $J^p \le I$; child networks, packet locality, mode count, enumeration, part (iii). No instance of (D.12) with a nonzero mode is demonstrated \\
+Motivated by review: second moment & a finite pointwise lower bound on $\Pr[X_R = 1]$ & independent per-slot seeds; marginal $\theta$, pairwise $\le\theta^2$; the limit $3/16 - o(1)$ \\
+Motivated by review: B\'ezout & cancellation; $d \cdot P = Q$; equal fibres of $v \mapsto w^\top v$ for $\gcd(w)=1$, $M \ne 0$ & an additive commutative group annihilated by $M$; a supplied null relation, or two relations with $\gcd(V_1,V_2,M)=1$; independence after row acceptance; the $6/\pi^2$ probability \\
+Motivated by review: parity descent & greedy descent by prefix parity ends at a witness & a finite set of bit vectors of odd size; gadget parsimony; oracle cost \\
+\bottomrule
+\end{tabularx}}
+
+\section{What each final theorem assumes, and the next step}\label{sec:assume}
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}LL@{}}
+\toprule
+Theorem & Open hypothesis & Prior work and separate checks \\
+\midrule
+\texttt{primRoot\_final} & GRH $\Rightarrow \exists A$, \texttt{BachLemma21 A} (Bach 1997, Lemma 2.1) & not found; outside the adapter below \\
+\texttt{primRoot\_final\_subgroup} & \texttt{BachFromGRH C} (Bach 1990, Theorem 2 form) & the unit form: ankeny-grh ($C = 21/5$), lls-grh ($C = 2$); our restatement of it implies ours \\
+\texttt{deterministic\_primRoot\_\-skeleton\_grh} & Step A and Steps B/C, two open implications & not found; outside the adapter below \\
+\texttt{miller\_witness\_grhLean} & \texttt{BachFromGRH 2} & lls-grh ($C = 2$) \\
+\texttt{miller\_witness\_grhLean\_\-smoothed} & GRH $\Rightarrow \exists C$, \texttt{SmoothedPsiBound C} & primitive integer-cutoff estimates in ankeny-grh, erdos-985~\cite{CONJ}; separate local adapter replay, below \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+The hypotheses, stated in Lean and not proved here: \texttt{BachLemma21 A}, for prime moduli
+$p$ and real $x \ge 1$ (for $\chi \ne \chi_0$, $\|\sum_{n<x}\Lambda(n)\chi(n)(1-n/x)\| \le
+A\sqrt{x}\log p$, and $\|\sum_{n<x}\Lambda(n)\chi_0(n)(1-n/x) - x/2\| \le A\sqrt{x}$; Bach: $A = 4$
+suffices); \texttt{SmoothedPsiBound C}, in the style of Bach 1990, for every modulus $N \ge 2$ and
+$x \ge 1$; its weak form with an extra factor $(1+\log x)^2$; and \texttt{BachSubgroupBound C},
+the form of Bach 1990, Theorem~2, stated with $\le$. The unit form (a unit outside $H$; Bach's
+Theorem~3, constant 3) implies ours with the same constant: Lean proves this for our own
+restatement of the unit form, \texttt{Miller.UnitSubgroupBound}
+(\texttt{Miller.bachSubgroupBound\_of\_unit}); that it states the same thing as
+\texttt{Ankeny.BachSubgroupBound} was checked by reading, not in this package (the separate
+bridge proves the implication in Lean). Mod 6 with $H = \{1\}$ ours
+accepts $a = 2$ while the least unit outside $H$ is 5.
+
+For the subgroup route, ankeny-grh and lls-grh
+report the unit form with constants $21/5$ and $2$; they use Lean v4.36.0, are GPL-3.0 licensed,
+and carry \texttt{native\_decide} axioms (eight and fifteen, by their READMEs), which a bridged
+theorem would inherit. A separate GPL-3.0 bridge checked the subgroup bound from grh-lean
+through ankeny-grh's analytic branch, with constant 1100 and only the standard axioms.
+It is in preparation (not yet published). It discharges the hypothesis of
+\texttt{primRoot\_final\_subgroup} at $C = 1100$ only; it does not discharge
+\texttt{miller\_witness\_grhLean}, which takes \texttt{BachFromGRH 2}.
+
+A separate local replay used \texttt{Ankeny.norm\_bachSum\_le} for primitive
+nonprincipal characters and \texttt{Erdos985.Analytic.bach\_principal\_of\_GRH}
+for the conductor-1 zeta sum~\cite{CONJ}. Both bounds have integer cutoffs. Interpolation
+and conductor reduction gave the exact \texttt{CharSum.SmoothedPsiBound} with constant
+$32 + 100/\log 2$ for every modulus $N\ge2$ and real cutoff $x\ge1$. The Lean 4.35
+replay used grh-lean's GRH theorem and reported only the standard axioms. These replays are
+local and have not been independently refereed. Both adapters are outside this package.
+
+A self-contained route would prove Step~A (under GRH, for $0 < \varepsilon \le 1$ and
+$1/2 + \varepsilon \le \operatorname{Re} s \le 2$, a bound on $L'/L(s,\chi)$ for $\chi \ne 1$ and on
+the log-derivative of $(s-1)L(s,\chi_0)$) and Steps~B/C (Perron's formula and a
+contour shift); with GRH in hand they imply the weak smoothed bound and a $(\log p)^4$ scan bound.
+
+\section{Trust chain and checks}\label{sec:checks}
+
+The Lean kernel checks the proofs; a reader must still read the statements and the definitions
+they use, and trust the toolchain and Mathlib's prebuilt files. The replay script
+\texttt{code/scripts/check-all.sh} stops at the first failure. From a clean state it
+(i)~scans the package for \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, kernel options
+and \texttt{axiom} declarations; (ii)~builds the core library (9070 jobs) and checks the
+\texttt{\#print axioms} records of 93 declarations by script; (iii)~replays every core module (22 modules)
+with \texttt{leanchecker}, which is Lean's own kernel checker re-run on the compiled files, not
+an independent implementation; (iv)~fetches grh-lean and Rudich--Rousseau at the pinned commits,
+scans their sources (report only: 9 and 2 matching lines, the \texttt{sorry}s of the unimported
+\texttt{Challenge.lean} statement files and comments), and builds the bridge (10003 jobs) in a bubblewrap sandbox with no network
+and all sources read-only; (v)~checks the 11 bridge axiom records and replays the 3 bridge
+modules; (vi)~re-runs two numerical scripts and compares their output with recorded output; and
+(vii)~runs negative tests showing that a failing axiom command and a failing kernel check each
+make the bridge build fail; the exit after three failed build attempts is not tested by us.
+CHECKS.md records the transcript. Residual exposure: code that runs while grh-lean or
+Rudich--Rousseau compile could write into the core library's build directory; the core results
+are checked before any third-party code runs.
+
+No independent kernel was run on our modules. For the third-party proofs (these runs are not part
+of \texttt{check-all.sh}): an independent replay
+on the author's machine reproduced, for grh-lean \texttt{72fead1}, the byte-identical comparator
+exports and the kernel verdicts reported by Sutherland~\cite{SUTH}, whose page states that
+\texttt{lake comparator --paranoid} ``reports `Your solution is okay!' for both editions''; on
+the same machine \texttt{lake comparator --paranoid} accepted Rudich--Rousseau with six
+kernels. The numerical scripts report observations on finite ranges and grids (the largest
+ratios for \texttt{BachLemma21} for the primes from 3 to 397 and $p = 1009, 10007$ on two grids of
+real $x$ up to 20000; \texttt{BachSubgroupBound 2} for $2 \le n \le 30000$, with the vacuous case
+$n = 2$ skipped). They do not test GRH.
+
+\section{Prior and parallel work}\label{sec:prior}
+
+\textbf{For the subgroup route, the analytic step that we leave open is reportedly proved
+elsewhere}, in the unit form of Bach's bound. senamakel/lls-grh~\cite{LLSGRH} reports Lean
+proofs, from the same GRH statement, of every theorem of Lamzouri--Li--Soundararajan~\cite{LLS},
+of Bach's subgroup bound with constant 2 in the unit form, of the least nonresidue bound
+$2\log^2 p$, and of Miller's test with witnesses $\le 2\log^2 n$. senamakel/conjectures-lean
+\cite{CONJ} reports ankeny-grh (the unit form with constant $21/5$, and
+\texttt{Ankeny.leastNonresidue\_of\_bach}, the quadratic case of our nonresidue reduction),
+miller-grh, bach-corollaries-grh and shoup-grh (an existence bound
+$g(p) \le C\,\omega(p-1)^{21/5}(\log p)^2$ on the least primitive root). Their GRH comes from
+leanprover-community/riemann-hypothesis, the community-maintained version of L.~Alpöge's Lean
+proof of GRH; ours from grh-lean, which its README describes as a shorter rewriting of Alpöge's
+proof. Both take \texttt{Statements.lean} from Alpöge's proof; we checked the text only for
+grh-lean, and we did not record which riemann-hypothesis commit the senamakel projects use.
+The original survey read their READMEs and one statement file. The separate local replay
+used a Lean 4.35 backport (Section~\ref{sec:assume}). For ePrint 2026/3020, the paper states that its theorems ``passed the Lean
+verification on https://prove2.me/''; the public cards~\cite{P2M}, viewed 27 November 2026, showed Theorem~1.1 and
+Proposition~3.3 proved under the hypothesis \texttt{OpenAIAppendixDPremise} and Theorem~2.2
+open, with proofs not visible without a login.
+
+\textbf{What is not new.} Our Miller section is not new and is weaker than that work. The
+mathematics of every result is classical (Miller 1976, Ankeny 1952, Bach 1990, Bach 1997; the
+primitive-root construction with full factorization is textbook) or is taken from ePrint
+2026/3020 and its review. We claim no new theorem of mathematics.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item The results are conditional reductions with explicit analytic hypotheses; the analytic
+  hypothesis is open here, and no theorem is a consequence of GRH alone. The separate subgroup
+  bridge (in preparation) covers \texttt{primRoot\_final\_subgroup} at $C = 1100$, not
+  \texttt{miller\_witness\_grhLean} at $C = 2$.
+\item The cost statement is oracle-call accounting, not a machine run of the algorithm, and no
+  total running time is proved.
+\item The ePrint steps do not establish the paper's main theorem and say nothing about whether
+  OpenAI's Appendix~D is correct; the recombination identity is conditional on (D.12), and three
+  files formalize proposals from an unpublished review.
+\item No independent kernel was run on our core library or bridge modules, and no human referee
+  has checked these statements.
+\end{itemize}
+
+\section{Provenance and AI disclosure}\label{sec:ai}
+
+Diana Sulmone directed this work, chose the questions, and decided to publish it; she takes
+responsibility for its release. She did not check every step line by line. The author's
+self-hosted home AI system coordinated the work: it assigned research jobs, ran the checks, kept
+the logs, and ran the review committee. Mathematics, code and text were produced by Claude models
+by Anthropic (Claude Opus 5.5 as research lead; Claude Sonnet 5.5 and Claude Haiku 5.5 as readers
+and sub-agents), with a locally hosted open-weight model (GLM-5.3-Flash) for drafts and second
+opinions. All Lean files were written by Claude agents and checked by the Lean kernel. Claude
+Opus 5.5 assembled the package (deduplication, namespaces, the bridge project, the added lemmas,
+the README) and wrote this report and its figure.
+
+A first committee of two seats only, GPT-6.2 Astra (OpenAI, through Codex, read-only access to
+the files) and Gemini 4 Carbon (Google, text only), reviewed the fidelity of the ePrint statements
+in one round; Claude Fable did not sit on it.
+The publication review of the whole package by Astra, Carbon and Claude Fable 5.2 (Anthropic)
+ran three rounds: round~1, all ``ready after revisions''; round~2, Carbon ``ready'', Fable ``ready
+after minor fixes'', Astra ``not ready'' on one replay-script defect and four wording points;
+round~3, Carbon ``ready'', Astra and Fable ``ready after minor fixes'', no dissent, fixes applied.
+This report was then reviewed in one round by the same three reviewers: all ``ready after minor
+fixes''; the fixes are applied. The objections and answers are in \texttt{review/}. The model that
+wrote the work, including this report, never reviewed it. One reviewer (Claude Fable 5.2) is an
+Anthropic model, as are the authoring models; it sat in the publication rounds, not in the first committee. No human referee has
+checked the package or this report.
+
+After these rounds, an unnamed independent AI reviewer, run under a person's direction, audited the release (27 November 2026). That
+correction round changed substantive text in the README, NOVELTY.md and this report (the
+prior-work paragraph on the smoothed route, the separate local checks, and the status of the
+subgroup bridge). The same committee reviewed the amended changes before they were applied; the
+rulings are in \texttt{review/DEFENSE-HANDOFF.md}. A final release review then sharpened the
+wording on the conditional reductions (\texttt{review/DEFENSE-RELEASE.md}).
+
+This report condenses the reviewed README, NOVELTY.md and CHECKS.md; after its last committee
+round the README was edited to apply that round's minor fixes, to adapt paths in this monorepo
+folder, and in the correction and release rounds above. \texttt{paper/FIDELITY.md} maps each section to its source.
+
+\bibliographystyle{plain}
+\nocite{*}
+\bibliography{refs}
+\end{document}

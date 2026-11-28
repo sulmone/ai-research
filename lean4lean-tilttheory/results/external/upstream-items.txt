@@ -1,0 +1,141 @@
+# Upstream items read through the public GitHub REST API (api.github.com), fetched 2026-11-28 01:23:59 UTC.
+# Each block: number, state, dates, author login, title, and the sentences of the body that this package cites (verbatim).
+
+leanprover-community/riemann-hypothesis#7560 (issue) https://github.com/leanprover-community/riemann-hypothesis/issues/7560
+  title: `main` fails the kernel re-check since #5768: `grind` proofs over ℝ that only check inside a `module`
+  state: open; created 2026-11-26T12:54:54Z; closed None; merged None; author Deicyde
+  body sha256: b98a6cd7088ef88dca3c8e742c62042df80fe20260111a020e3a9e15c02a27b5
+  quote: "Since #5768 the Lean kernel checker rejects the export of `Main`, so `lake comparator` rejects `main`."
+  quote: "In a `module` the `grind` proofs do compile: Mathlib's real arithmetic is not exposed there (see #6397), and the kernel checks each file against that view. A replay checks every proof with every definition visible, as a file without `module` does, and there they still fail."
+  quote: "Of 61,322 it rejects 362, all with this error, in 62 files under `src/New`."
+  quote: "A higher limit does not help: `quotientPair._proof_8` still fails at `maxRecDepth` 65536."
+
+leanprover-community/riemann-hypothesis#8358 (pull request) https://github.com/leanprover-community/riemann-hypothesis/pull/8358
+  title: fix: make the exponent comparisons checkable by a kernel replay (#7560)
+  state: open; created 2026-11-26T16:50:33Z; closed None; merged None; author Dharmavati213
+  body sha256: 19e7cae2a34cb2f6ff72decbdc49dac5b63fdede41e9276ecd81af54a7d1eddc
+  quote: "Fixes #7560: `main` builds, but a kernel replay of its export (what `lake comparator` does) rejects 362 declarations with `(kernel) deep recursion detected`."
+
+leanprover-community/riemann-hypothesis#5996 (pull request) https://github.com/leanprover-community/riemann-hypothesis/pull/5996
+  title: perf: speed up top profiler hotspots, remove all synthInstance.maxHeartbeats overrides, fix tiltTheory, and prune 287 unused theorems
+  state: closed; created 2026-11-26T03:59:49Z; closed 2026-11-26T04:06:48Z; merged None; author rohanarun
+  body sha256: e597d45f1b31a122cfc792b49d417ee4b869dd336a84945096777ac11ba52808
+  quote: "This draft PR combines four verified, readability-preserving improvements on top of `main` (`686902ae1d`, Lean `v4.35.0`)"
+  quote: "Extracted `have h_supp` out of transparent `def tiltTheory` into `private lemma tiltTheory_supp` so `def tiltTheory` is a direct `Theory (genericTestOver Ω) where functor := ...` constructor and downstream projections reduce without expanding `h_supp` (preventing `lean4lean` OOM)."
+
+leanprover-community/riemann-hypothesis#5666 (pull request) https://github.com/leanprover-community/riemann-hypothesis/pull/5666
+  title: perf(PadicComparison): extract h_supp out of tiltTheory
+  state: closed; created 2026-11-26T00:56:05Z; closed 2026-11-26T03:07:04Z; merged 2026-11-26T03:07:04Z; author dga471
+  body sha256: 1dcbaf8e5ac84a7b707cd5bcaa5ae6ffc75cd3a7e12777108c0dc7caa29f1e21
+  quote: "Moves the `h_supp` `have` out of `tiltTheory` into a private standalone lemma `tiltTheory_supp` directly above it, and calls it from `tiltTheory`."
+  quote: "Motivation: a Zulip report that `lean4lean` runs out of memory (125 GB) on `tiltTheory`, and that extracting `h_supp` into its own lemma avoids this."
+
+leanprover/lean4#15607 (issue) https://github.com/leanprover/lean4/issues/15607
+  title: grind proof rejected by kernel (deep recursion) for large powers
+  state: closed; created 2026-10-10T21:06:28Z; closed 2026-10-10T21:38:21Z; merged None; author Leo0506
+  body sha256: d3c1ebc95b4124a6fa35099db2cb6147ff4c09f22ddd2f5fff98f5f9f89acd49
+  quote: "`grind` produces a proof that the kernel rejects with deep recursion when a hypothesis equates a variable with a large power."
+
+digama0/lean4lean issue tracker: 70 issues and pull requests (state=all), numbers 1..70. Titles:
+  #70 PR open 2026-11-22 feat: no large elimination for recursive inductive predicates
+  #69 PR open 2026-11-19 fix: replay `Char.ofNat` and `String.ofList` before setting `hasStrings`
+  #68 PR open 2026-10-29 Prove application argument array size
+  #67 PR closed 2026-10-21 UniqueTyping conjecture
+  #66 issue open 2026-10-21 `--import` rejects valid `Quot.lift` proofs with `unknown constant 'Quot.lift'`, depending on the theorem's name
+  #65 PR open 2026-10-19 Prove simultaneous substitution for normal equality
+  #64 PR open 2026-10-19 Preserve model contexts across local-let caches and reconstruction
+  #63 issue open 2026-10-15 NormalEq.parRed cannot simulate quotient beta across proof-irrelevant majors
+  #62 PR open 2026-10-15 Make inductive elimination universe selection total
+  #61 PR open 2026-10-13 Reject inductive recursor reduction in translated environments
+  #60 PR open 2026-10-13 Prove quotient recursor free-variable preservation
+  #59 PR open 2026-10-13 Prove structure eta and unit-like comparison rejection
+  #58 PR open 2026-10-13 Prove projection type inference rejection
+  #57 PR open 2026-10-13 Prove projection reduction rejects translated constructors
+  #56 PR open 2026-10-13 Repair quotient equation pattern certificates under lambda binders
+  #55 PR open 2026-10-13 Prove constant reduction confluence under universe conversion
+  #54 PR open 2026-10-10 WIP: inductives on top of #43
+  #53 PR closed 2026-10-08 feat: verify inductive declarations and fresh replay
+  #52 issue open 2026-10-05 `looseBVarRange_eq` contradicts the 20-bit cache bound (proof of `False`); other axioms ignore C++ representation limits
+  #51 PR open 2026-10-05 feat: inverse weakening along an inhabited binder
+  #50 issue open 2026-10-05 `IsDefEqU.weakN_iff` (definitional-equality strengthening) is false as stated
+  #49 PR open 2026-10-05 fix: replace the false abstract_eq and instantiate_eq axioms with exact models
+  #48 issue open 2026-10-05 `Lean.Expr.abstract_eq` and `instantiate_eq` axioms are false (sequential models of simultaneous operations)
+  #47 PR open 2026-09-09 Adaptations for Lean 4.35
+  #46 PR closed 2026-08-23 Audit of all 32 axioms in Verify/Axioms.lean
+  #45 PR closed 2026-08-23 Five frozen axioms describe functions that don't run
+  #44 PR closed 2026-08-23 Two frozen axioms prove False
+  #43 PR open 2026-08-08 Iota Reduction
+  #42 PR open 2026-08-04 prove shape compatibility is preserved by lifting
+  #41 PR open 2026-08-04 prove bottom shape function application
+  #40 PR open 2026-08-04 prove finite order reflexivity
+  #39 PR open 2026-08-04 prove weak-head reduction weakening
+  #38 PR open 2026-08-04 prove substitution lookup preserves definitional equality
+  #37 PR closed 2026-08-04 Translate VExpr typing into SExpr
+  #36 PR open 2026-08-04 fix: prove the TreeMap.all equation
+  #35 PR closed 2026-08-04 ci: add Zulip emoji reconcile workflow
+  #34 PR closed 2026-08-04 chore: bump Lean toolchain to v4.33.0-rc2
+  #33 PR closed 2026-08-04 refactor: migrate to the new do elaborator
+  #32 PR closed 2026-08-04 feat: verify primitive-model conservation through declaration checking
+  #31 issue open 2026-08-04 Migrate the `Verify` proofs off the legacy `do` elaborator
+  #30 PR closed 2026-08-03 chore: bump Lean toolchain to v4.32.2
+  #29 PR closed 2026-08-03 Bump Lean toolchain to v4.31.0
+  #28 PR closed 2026-08-02 Verify front-end declaration checking
+  #27 PR open 2026-08-02 feat: prove Level cached-flag correctness
+  #26 PR closed 2026-08-02 fix: prove the mkAppRangeAux equation instead of assuming it
+  #25 issue closed 2026-08-02 Remove the mkAppRangeAux equation axiom
+  #24 issue open 2026-08-02 Prove Level cached-flag correctness
+  #23 PR closed 2026-08-02 Verify the standard library universe level operations
+  #22 PR closed 2026-08-02 Use the standard library universe level operations
+  #21 PR closed 2026-08-02 docs: correct theorem delta-reduction comments
+  #20 PR closed 2026-08-02 Bump Lean toolchain to v4.30.0
+  #19 PR closed 2026-08-01 Prove Expr cached flag correctness
+  #18 issue open 2026-07-31 `NormLevel.subsumption_eval` is false for arbitrary NormLevel
+  #17 issue open 2026-07-30 v4.26.0 and v4.29.0: cannot replay Init.Prelude/Init.Core (SIGSEGV; unknown constant 'String.ofList')
+  #16 issue open 2026-07-30 Contributing proofs
+  #15 PR open 2026-07-05 Fix constDF case in Stratified induction
+  #14 PR open 2026-07-05 Fix constDF case in StratifiedUntyped induction
+  #13 PR open 2026-05-22 feat: use module system -> add module keyword to the top
+  #12 PR closed 2026-05-17 docs: document defeq and type inference related functions
+  #11 PR closed 2026-05-17 Update lean version
+  #10 PR open 2026-01-10 feat: parse and check a lean4export file
+  #9 issue closed 2026-01-06 Running `lake exe lean4lean` errors with "Could not find any oleans for: Lean4lean"
+  #8 issue closed 2025-12-02 License file needed
+  #7 PR closed 2025-02-11 chore switch to lakefile.toml from lakefile.lean
+  #6 PR closed 2025-02-11 chore: bump toolchain to v4.16.0
+  #5 PR open 2024-11-05 opt: fvar reuse optimization
+  #4 PR open 2024-10-10 Feat : Github Actions for keeping up with toolchain
+  #3 PR open 2024-07-14 docs: add documentation for inductive types
+  #2 PR open 2024-05-17 docs: document defeq and type inference related functions
+  #1 issue closed 2024-05-12 Lean 4 version?
+
+GitHub issue search (api.github.com/search/issues), fetched 2026-11-28 01:24:12 UTC: query -> total_count; items
+  repo:digama0/lean4lean memory -> 0; 
+  repo:digama0/lean4lean PadicAlgCl -> 0; 
+  repo:digama0/lean4lean slow -> 1; digama0/lean4lean/pull/53 (closed) feat: verify inductive declarations and fresh replay
+  lean4lean PadicAlgCl -> 0; 
+  lean4lean "Fact" proof irrelevance memory -> 2; peregrine-project/lean-to-lambdabox/pull/16 (open) Verify the #erase entry point, including inductive types, against Metalean's mod; formalverification/lean2agda/pull/65 (closed) Related-work survey, with every claim checked against its source (M1-4)
+  repo:leanprover-community/riemann-hypothesis tiltTheory -> 4; leanprover-community/riemann-hypothesis/pull/5666 (closed) perf(PadicComparison): extract h_supp out of tiltTheory; leanprover-community/riemann-hypothesis/pull/5996 (closed) perf: speed up top profiler hotspots, remove all synthInstance.maxHeartbeats ove; leanprover-community/riemann-hypothesis/pull/6372 (closed) refactor(Lib/PadicComparison/Primitive/ComparisonTheorem): remove backward.isDef; leanprover-community/riemann-hypothesis/pull/5879 (closed) chore: batch m6 of 39 small PRs
+
+Fetched 2026-11-28 01:37:22 UTC (second read, after review):
+leanprover-community/riemann-hypothesis#5996 file src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean: status modified, +51 -39; lines of its patch that mention h_supp or tiltTheory_supp:
+  patch: +private lemma tiltTheory_supp {p : ℕ} (Ω : Type) [CommRing Ω] [InvertsPrime Ω p] [Algebra Ω ℂ_[p]]
+  patch: -  have h_supp (c : PadicTest) (I : Ideal c.GenericRing) :=
+  patch: -    -- By `h_supp` it is enough that `R♭ ⊗ M → (R♭ ⧸ J) ⊗ M` is onto.
+  patch: -      (h_supp c I).1 (ULift.map_surjective.2 (LinearMap.rTensor_surjective M Quot.exists_rep))
+  patch: -      -- By `h_supp`, `x` has image zero in `(R♭ ⧸ J) ⊗ M`.
+  patch: -        c.mem_nearZeros_of_rTensor_eq_zero I M x.down (congrArg ULift.down ((h_supp c I).2 x hx))
+  patch: +  -- By `tiltTheory_supp` it is enough that `R♭ ⊗ M → (R♭ ⧸ J) ⊗ M` is onto.
+  patch: +    (tiltTheory_supp Ω M ac c I).1
+  patch: +    -- By `tiltTheory_supp`, `x` has image zero in `(R♭ ⧸ J) ⊗ M`.
+  patch: +        (congrArg ULift.down ((tiltTheory_supp Ω M ac c I).2 x hx))
+leanprover-community/riemann-hypothesis#7560 quote: "Lean default kernel rejects the solution: while replaying declaration '_private.New.Determinant.Chain.Moduli.0.New.Data.quotientPair._proof_8':"
+leanprover-community/riemann-hypothesis#7560 quote: "With Mathlib alone, on our pins:"
+leanprover-community/riemann-hypothesis#7560 quote: "This compiles. The same theorem in a file without `module` fails with the kernel error above"
+  search repo:leanprover/lean4 lean4lean memory -> 4; leanprover/lean4/issues/16290 (open) `lake comparator --paranoid`: on a 2.45 GB export, lean4lean, nanoda, con-leche and con-ro; leanprover/lean4/issues/16705 (open) Reduce leanexport memory usage on large exports (patch available); leanprover/lean4/issues/6820 (open) Compilation of large inductive type definition takes ~20mins; leanprover/lean4/pull/8060 (closed) fix: reducing Nat.pow, kernel interprets constant as Nat literal
+  search repo:leanprover/lean4 lean4lean PadicAlgCl -> 0; 
+  search repo:leanprover/lean4 lean4lean out of memory -> 3; leanprover/lean4/issues/16290 (open) `lake comparator --paranoid`: on a 2.45 GB export, lean4lean, nanoda, con-leche and con-ro; leanprover/lean4/issues/16705 (open) Reduce leanexport memory usage on large exports (patch available); leanprover/lean4/issues/6820 (open) Compilation of large inductive type definition takes ~20mins
+
+leanprover/lean4#16290 (issue) https://github.com/leanprover/lean4/issues/16290
+  title: `lake comparator --paranoid`: on a 2.45 GB export, lean4lean, nanoda, con-leche and con-ron exit non-zero at their own limits while leanchecker-paranoid and the default kernel accept
+  state: open; created 2026-11-05T17:30:16Z; author carlostoledo1891
+  body mentions PadicAlgCl: False; tiltTheory: False; Fact: False

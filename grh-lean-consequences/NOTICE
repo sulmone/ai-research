@@ -1,0 +1,32 @@
+grh-lean-consequences
+Copyright 2026 Diana Sulmone
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party statements reproduced in this product:
+
+* code/GrhConsequences/CharSum.lean contains the definition `DirichletLNonvanishingRightOfHalf`,
+  copied verbatim from src/Statements.lean of grh-lean (github.com/lsernau/grh-lean, commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, grh-compact edition), Copyright 2026 Anthropic, PBC,
+  Apache License, Version 2.0. That file is in turn taken unchanged from Levent Alpoge's Lean
+  proof of GRH for Dirichlet L-functions.
+* code/GrhConsequences/PrimRoot/Factor.lean states `RRTheorem1`, which restates Theorem 1
+  (`Factoring.subexponentialRate`) of Isaac Rudich and Louis-Martin Rousseau's repository
+  github.com/IsaacRudich/SubexponentialDeterministicFactoring (commit
+  c91cc3f4947caca8977e81a5d14244f73b5ae2b1), Apache License, Version 2.0, with `FactorsWithin`
+  unfolded and the alphabet-finiteness clause moved in front of the quantifier over `k`.
+
+This product depends on, but does not include, Lean 4 and Mathlib (Apache License, Version 2.0)
+and Mathlib's dependencies, fetched at the revisions pinned in lake-manifest.json. The optional
+code/bridge/ project also depends on, but does not include, grh-lean and the Rudich-Rousseau
+repository at the commits above, both under the Apache License, Version 2.0.
+
+Licenses of the works referred to:
+
+* grh-lean (github.com/lsernau/grh-lean): Apache License, Version 2.0, Copyright 2026
+  Anthropic, PBC (its README and NOTICE).
+* SubexponentialDeterministicFactoring (Rudich-Rousseau): Apache License, Version 2.0 (its
+  LICENSE file).
+* senamakel/lls-grh and senamakel/conjectures-lean, cited as prior work only: GPL-3.0. No code
+  or text from them is included. `Miller.UnitSubgroupBound` is our own statement of the standard
+  unit form of Bach's bound.

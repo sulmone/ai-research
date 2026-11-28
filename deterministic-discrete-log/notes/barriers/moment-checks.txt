@@ -1,0 +1,2 @@
+p=101 r=5 q=0 full (exposing pairs, integer weight)=(10463812476, 11692711698); X all 1, same counts=(2356, 2642); recovered Y=[1, 1, 11, 92]
+p=12289 r=2 q=2 full (exposing pairs, integer weight)=(1610524408261790101627128, 3261312142771001253615700200); X all 1, same counts=(178891566, 362255457150); recovered Y=[1, 1, 13, 6618]

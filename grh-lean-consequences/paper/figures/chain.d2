@@ -1,0 +1,34 @@
+# grh-lean-consequences: dependency chain. Render: d2 chain.d2 chain.svg
+direction: down
+
+grh: "GRH for Dirichlet L-functions\nproved in grh-lean (72fead1)\nimported by bridge/" {style.fill: "#e3f0e3"}
+
+hyp: "Open analytic hypothesis: GRH => X\n(not proved here)" {
+  style.fill: "#fbe3e3"
+  style.stroke: "#b03030"
+  b21: "X = BachLemma21 A\n(Bach 1997, Lemma 2.1)"
+  sub: "X = BachSubgroupBound C\n(Bach 1990, Theorem 2 form)"
+  sm: "X = SmoothedPsiBound C\n(strong; weak form via\nStep A + Steps B/C)"
+}
+
+gpl: "Separate GPL-3.0 bridge (published)\ngrh-lean-bach-bridge, ai-research-gpl\nsubgroup bound at C = 21/5\nC = 1100 theorems retained\nDirichletSmoothing for the smoothed route" {style.fill: "#eeeeee"; style.stroke-dash: 4}
+
+wit: "Nonresidue witness bound\na >= 2, a^((p-1)/l) != 1\n(proved, from each X)" {style.fill: "#e3f0e3"}
+grp: "Group theorem +\noracle factorization\n(proved; no analytic\nhypothesis)" {style.fill: "#e3f0e3"}
+rr: "Rudich-Rousseau Theorem 1\nTM for Nat.minFac\n(proved upstream, imported)" {style.fill: "#e3f0e3"}
+
+pr: "Primitive roots\nprimRoot_final,\nprimRoot_final_subgroup\n(+ oracle-call accounting)"
+mil: "Miller witnesses\nmiller_witness_grhLean,\n..._smoothed\n(not new)"
+
+grh -> hyp: "OPEN IN THIS PACKAGE" {style.stroke: "#b03030"; style.stroke-width: 3; style.stroke-dash: 6}
+grh -> gpl: "" {style.stroke-dash: 4}
+gpl -> hyp.sm: "strong bound" {style.stroke-dash: 4}
+gpl -> hyp.sub: "" {style.stroke-dash: 4}
+hyp.b21 -> wit
+hyp.sub -> wit
+hyp.sm -> wit
+hyp.sub -> mil: "requires C = 2"
+hyp.sm -> mil
+wit -> pr
+grp -> pr
+rr -> pr: "cost bound"

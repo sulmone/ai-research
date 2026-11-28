@@ -1,0 +1,12 @@
+'ArtinPrimitiveRootsConjecture.artin_primitive_roots_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArtinPrimitiveRoots.HeckeBoundary.thm_hecke_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArtinPrimitiveRoots.thm_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArtinPrimitiveRootsConjecture.artin_primitive_roots_infinite' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+MATCH S type, value and universe parameters
+MATCH theorem type, kind and universe parameters in ArtinPrimitiveRoots.Target
+uncaught exception: S expression mismatch

@@ -1,0 +1,48 @@
+# Build summaries, excerpted from the build logs (one block per build; lines copied verbatim)
+== main-pc: main 8c828eda unchanged, up to PeriodCoefficients
+start 2026-11-27 12:38:13
+end 2026-11-27 12:41:27 rc=0
+Build completed successfully (12048 jobs).
+Elapsed (wall clock) time (h:mm:ss or m:ss): 3:14.20
+== main-pc-patched: main 8c828eda with the change, PeriodCoefficients rebuilt
+start 2026-11-27 12:42:32
+end 2026-11-27 12:42:45 rc=0
+Build completed successfully (12048 jobs).
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.24
+== main-full: main 8c828eda with the change, whole tree, first attempt
+start 2026-11-27 12:43:29
+end 2026-11-27 12:49:13 rc=1
+error: Lean exited with code 139
+error: Lean exited with code 139
+error: Lean exited with code 134
+error: build failed
+Elapsed (wall clock) time (h:mm:ss or m:ss): 5:44.46
+✖ [16293/16950] Building Lib.SiegelWeil.Mass
+✖ [22591/23291] Building Lib.CM.FormalGroup.FormalParameter
+== main-full2: main 8c828eda with the change, whole tree, retry
+start 2026-11-27 12:50:21
+end 2026-11-27 12:54:06 rc=0
+Build completed successfully (23291 jobs).
+Elapsed (wall clock) time (h:mm:ss or m:ss): 3:45.23
+== main-full-unpatched: main 8c828eda unchanged, whole tree (round 1)
+start 2026-11-27 17:02:57
+end 2026-11-27 17:04:10 rc=0
+Build completed successfully (23291 jobs).
+Elapsed (wall clock) time (h:mm:ss or m:ss): 1:12.22
+== main-full-r1: main 8c828eda with the round-1 docstring, whole tree
+start 2026-11-27 17:17:05
+end 2026-11-27 17:18:13 rc=0
+Build completed successfully (23291 jobs).
+Elapsed (wall clock) time (h:mm:ss or m:ss): 1:08.08
+== build-full: grh-lean 72fead10 #5666 + this change, whole tree, first attempt
+start 2026-11-27 11:28:52
+end 2026-11-27 11:40:29 rc=1
+error: Lean exited with code 139
+error: build failed
+Elapsed (wall clock) time (h:mm:ss or m:ss): 11:37.35
+✖ [9610/9852] Building New.Spanning.Unfolding.Climbing
+== build-full2: grh-lean 72fead10 #5666 + this change, whole tree, retry
+start 2026-11-27 11:40:41
+end 2026-11-27 11:46:44 rc=0
+Build completed successfully (9852 jobs).
+Elapsed (wall clock) time (h:mm:ss or m:ss): 6:02.67

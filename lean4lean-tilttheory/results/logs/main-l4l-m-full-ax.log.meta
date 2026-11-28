@@ -1,0 +1,3 @@
+start 2026-11-27 13:48:56 export=m-full-ax.ndjson size=4364612082 memmax=32G timeout=7200s
+end 2026-11-27 14:05:07 rc=143
+2026-11-27 14:05:10 note: stopped by us at 16 min: host memory stalls (PSI memory full 60-90%, compaction stalls) slowed parsing to ~1.6 MB/s (583 MB of 4.36 GB read)

@@ -1,0 +1,400 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{modelremark}{Remark (network model)}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ph}{\varphi}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Three limits on prime-field Stage II shortcuts}
+\author{Diana Sulmone and Astra (GPT-6.2 Astra)}\date{}
+\begin{document}
+\maketitle
+\noindent
+Swapping two affine blocks can change the target projection from one value to five
+at infinitely many primes. One extra fixed-shift row resolves those five values.
+For each fixed polynomial edge budget on the prescribed window schedule,
+initial consistency admits a lookup that requires a large vertex in any
+standalone Boolean tensor network within that budget.
+A large matrix rank alone cannot give that conclusion. A separate locality bound
+excludes a uniform search based on changing few aligned slots.
+
+\paragraph{Conventions.}
+Let $G=\F_p^*$, $M=p-1$, $P$ a primitive root, $b=\lceil\log_2 p\rceil$,
+$L=\log_2 b$, and $B=b/L^{1/8}$. A block contains the nonzero $x$ with
+$[\alpha_i x+\delta_i]_p<T$, where brackets give the least nonnegative residue.
+Use numerical lexicographic order on field representatives. Write $U(z)$ for the
+least tuple of product $z$ with two slots per ordered block.
+For a table $y$ write $f_y(z)=\sum_{x\in U(z)}y(x)$ with multiplicity.
+Copies use the same label, as also follows from using the same $U$ in (4.1).
+For a homogeneous direction the three anchored families used here impose
+\[
+ h(x)=f_h(x),\quad 5h(x)=f_h(x^5),\quad h(x)=f_h(Px)
+ \quad(x\text{ indexed}),\qquad h(1)=h(P)=0
+\]
+over $\Z/M$. The fifth power is $2m+1$ at $m=2$.
+The affine equations have the true labels as a solution.
+For one pick per block let $d(z)$ count tuples of product $z$,
+$W=\sum d(z)$, $C=\sum d(z)^2$, $\mu=(MT/p)^m$, and
+$\Phi=(MC+64(W-\mu)^2)/\mu^2$.
+We assume LZR's counting premise when discussing run time. All preprocessing
+counts on the one input. The combinatorial lower bounds are unconditional.
+
+\section{An infinite affine block swap}
+\begin{thm}[Dense windows with fixed anchors]\label{swap}
+For infinitely many primes there are two affine blocks $D,E$ of the same window
+length, with $m=2$, target $3$, and $\Phi<64/57$. Orders $(D,E)$ and $(E,D)$
+have identical $d(z)$ at every $z$. The former has a cyclic kernel of order
+five which projects injectively to the target. The latter has trivial kernel.
+These windows have $T=\Theta(p)$, outside LZR's sparse regime $mT=o(p)$.
+\end{thm}
+\begin{proof}
+We first specify a box of residues. Choose $p\equiv1\pmod5$ with $3$ a
+non-fifth-power. Take a primitive $P$ such that $3P$ is also a non-fifth-power.
+Put in $\F_p$
+\[
+ H=\frac{P^2}{2(P^2-1)},\qquad a=\frac{P}{3(P^2-1)} .
+\]
+Use the same letters for their canonical integers. Require
+$.050p<H<.060p$ and $.3755p<a<.3815p$. Thus
+$X=[3a]_p\in(.1265p,.1445p)$ and $2H<X<3H-1$ for large $p$.
+We prove existence below. Discard the finitely many exceptional field
+characteristics and individual roots $P$ causing $3P=1$ or $P=3$.
+
+In the common coordinate $[az]_p$, omit $[2H-1,3H-1]$ from $D$ and
+$[H,2H]$ from $E$, endpoints inclusive. Both complements are affine
+windows of length $T=p-H-1$ (translate by $-3H$ and $-(2H+1)$ respectively).
+The union omits exactly $u=3/P$ and $v=3P$, since
+$au=2H-1$ and $av=2H$. Both sets contain 1. The last block $E$ contains
+$2,3,6,P$: use the box for $a,2a,X,2X$, and $3[aP]_p=2H\pmod p$.
+If $[aP]_p\in[H,2H]$, its triple is strictly between $2H$ and $p$.
+The block $D$ omits 3.
+
+Both blocks have size $s=T-1>M/2$, so each block squared covers $G$.
+In either order the first two entries of $U(z)$ are therefore 1. In order
+$(D,E)$, membership $z\in E$ gives last pair $(1,z)$. For omitted $z\ne v$,
+put $w=[az]_p$. Then $H\le w<2H$ since only $v$ gives $2H$.
+The nonzero element $z/2$ has coordinate $w/2<H$ for even $w$ and
+$(w+p)/2>2H$ for odd $w$. Thus $z/2\in E$ and the least pair is $(2,z/2)$. For $z=v$, neither 1 nor 2 can start the
+last pair, and $(3,P)$ works. The number of occurrences of 3 in $U(z)$
+is therefore exactly $\mathbf1_{\{3,v\}}(z)$; the possible extra value 6
+belongs to $E$.
+
+For any kernel vector put $f=f_h$. The shift rows imply $f(Pz)=f(z)$
+except possibly at the two missing tails $u,v$. Removing their outgoing
+edges from the generator cycle leaves the component $\{3,v\}$ and its
+complement. The complement contains 1, so $f$ vanishes on it.
+Consequently $h$ can be supported only at the indexed value 3. In the
+first order $h=t e_3$ gives $f=t\mathbf1_{\{3,v\}}$. Both support values
+are non-fifth-powers, so all power rows are equivalent to $5t=0$.
+Consistency and shifts hold for every such $t$. In the reversed order every
+last pair lies in $D^2$, which never uses 3. The first two slots are 1.
+Hence $f=0$ and $h=0$. The row between $U(u)$ and $U(3)$ detects every
+nonzero $t$ in the first order.
+
+Finally $d$ is invariant under swapping the picks, $W=s^2$, and $d(z)\le s$.
+Thus $MC/W^2\le M/s$. Uniformly in the box $W/\mu=1+O(1/p)$ and
+$M/s\le1/.94+o(1)<64/57$. This proves the strict potential bound.
+\end{proof}
+
+\begin{lem}[existence of the box]\label{box}
+The prime and primitive-root conditions used in Theorem~\ref{swap} hold
+for infinitely many primes.
+\end{lem}
+\begin{proof}
+Apply Chebotarev \cite{cheb} in the splitting field of $Z^5-3$ to the conjugacy class
+of Frobenius at 11. The prime 11 is unramified, splits the fifth roots of
+unity, and $3^2\not\equiv1\pmod{11}$. Thus infinitely many primes split
+the fifth roots of unity and have no root of $Z^5-3$.
+
+For each such $p$ fix a generator $g$, solely for the proof. Choose one
+nonzero residue $j\bmod5$ other than $-\log_g3\bmod5$. There are exactly
+$\ph(M)/4$ primitive roots $t=g^e$ with $e\equiv j\pmod5$, since reduction
+of units modulo $M$ onto units modulo 5 is surjective. Their indicator is the
+product of a fifth-class indicator and the usual primitive-element indicator
+\[
+ \frac{\ph(M)}M\sum_{d\mid M}\frac{\mu_{\rm Mob}(d)}{\ph(d)}
+               \sum_{\ord\chi=d}\chi(t).
+\]
+The latter identity follows by inclusion--exclusion on the prime divisors
+of $M$ using character orthogonality. The former has five Fourier
+coefficients of magnitude $1/5$. The product has multiplicative Fourier
+coefficient absolute sum at most $2^{\omega(M)}$.
+
+For $(l,n)\ne(0,0)$ the rational function $lH(t)+na(t)$ has a simple
+pole at 1 or $-1$: cancellation at both implies $l=n=0$ in $\F_p$.
+A rational function of the form $q^p-q+c$ has every pole order divisible
+by $p$. Write $f=lH+na$ in lowest terms and $g(t)=t$. We use
+Cochrane--Pinner \cite[eqs.~(1.7), (1.9)]{mixed} in the following form.
+If $f$ is bounded at infinity and has $s$ distinct simple rational poles,
+all nonzero, the bound for the complete nondegenerate mixed sum is
+$(0+(1+2s)-1)\sqrt p=2s\sqrt p$. Here the polynomial part has
+degree parameter zero, $g$ has one finite zero away from those poles,
+and each simple pole contributes two. Extend characters by zero at zero.
+The simple pole established above gives additive nondegeneracy also for
+the principal multiplicative character. With $1\le s\le2$, discarding
+the regular points among $\{1,-1\}$ yields explicitly
+\[
+ \left|\sum_{t\in\F_p\setminus\{0,1,-1\}}\chi(t)e_p(f(t))\right|
+ \le 2s\sqrt p+(2-s)\le4\sqrt p .
+\]
+Each interval indicator has normalized additive Fourier coefficient absolute
+sum $O(\log p)$, by summing the geometric-series bound
+$O(1/\min(k,p-k))$ at nonzero frequency $k$.
+The box count is its grid area fraction times $\ph(M)/4$, with error
+$O(2^{\omega(M)}\sqrt p\log^2 p)$. Its area fraction tends to a positive
+constant. Since $2^{\omega(M)}=p^{o(1)}$ and
+$\ph(M)\ge M/2^{\omega(M)}$, the count tends to infinity. The first
+estimate follows from $M\ge\omega(M)!$. Removing finitely many $t$ is harmless.
+\end{proof}
+
+\paragraph{Scope.}
+The complete one-pick histogram cannot determine whether these rows fix the
+target. Permuting a fixed list of affine pins preserves its intersection.
+Here swapping blocks changes the lexicographic decompositions and hence the rows. The example itself admits the explicit extra cut in the proof.
+A histogram-only sufficient test on a subclass, a guarantee of an inexpensive
+cut, and a theorem using the LZR schedule or its selected seed all remain
+possible. This lift uses a chosen primitive root and requires the union of the blocks
+to miss only two elements. The source schedule has $mT=o(p)$.
+
+\section{What a lookup lower bound measures}
+Use LZR's prime-field schedule $m\asymp L^{1/4}$,
+$T^m=(16+o(1))M$ and $k=\lceil\log_2(2T)\rceil=\Theta(b/m)$.
+A valid slot jet is $(1+z)^{\sigma y}$ in
+$\R=(\Z/2^{P_0})[z]/(z^\ell)$, with sign $\sigma=\pm1$ and canonical label
+$y$. Invalid addresses have weight zero. The source has $P_0=\Theta(mb)$
+and $\ell=8m+3$. A valid native square fixes the high bits and uses disjoint
+sets of the remaining bits for its row and column. In this section validity
+means individual address validity. Imposing the group product constraint
+on the four slots per block is a different domain.
+
+\begin{thm}[worst case over initial representatives]\label{count}
+Fix an edge exponent $C\ge1$. At every sufficiently large prime there is a good affine seed on the source
+schedule and a solution to (4.1) whose last-block lookup has the following
+properties on a valid $s\times s$ native square, $s=2^{\Theta(k)}$.
+Its first coefficient modulo 2 has rank at least $s/2$.
+Any standalone exact Boolean-index tensor network over $\R$ with at most
+$b^C$ edges computing this lookup has maximum degree at least
+$2\log_2 s-O_C(\log b)=\Omega(b/m)$, for this $C$.
+The same lower bound holds for the product of all the signed lookups
+on independently valid slots, and includes parsimonious networks.
+\end{thm}
+\begin{proof}
+Start with any good seed from LZR Lemma 3.2. Scale each block by the inverse
+of one of its members. This preserves the affine-window form and permutes
+the histogram values by a global multiplicative translation. It preserves
+$\Phi$ and makes 1 available in every block. Assign arbitrary homogeneous
+labels modulo $M$ to the last block except at 1, whose label is zero.
+Process other blocks from last to first and their members in increasing
+order, skipping assigned field values. For an element $x$ first encountered
+in block $i$, its obvious tuple uses only $x$ in the second slot of block
+$i$ and 1 elsewhere. The least tuple has the same leading ones. If its
+next entry is $x$, its suffix is all ones and the equation is tautological.
+Set that free value to zero. Otherwise its next entry is smaller, and
+every suffix label is already assigned. Set $h(x)$ to the resulting sum.
+This triangular rule is additive. Outside base coordinates take their
+decomposition sum. The only remaining base-system restriction is the one
+homogeneous generator pin. Adding the true labels gives affine solutions.
+
+There is at most one invalid address in $[0,T)$. Take the largest power
+of two $s$ with $2s^2\le T$. One of the first two aligned intervals of
+length $s^2$ misses that invalid address. If the address of 1 is inside
+the selected square, pass to one of its four aligned subsquares of half
+the side missing it. Rename the side $s$; it still has $2\log_2 s=k-O(1)$.
+On these $n=s^2$ addresses the free module $V=(\Z/M)^n$ extends by the
+triangular rule with other free labels zero. Its single generator-pin
+kernel $K$ has cyclic quotient. Therefore $V/(K+2V)$ is cyclic of
+exponent at most two. Since $M$ is even, attainable first-coefficient
+parities occupy at least $2^{n-1}$ binary matrices after translation by the
+true table. The sign does not change parity.
+
+For $r=\lfloor s/2\rfloor$, count the rank-$i$ matrices for $0\le i\le r$.
+There are at most
+$2^{2si}/|\mathrm{GL}_i(2)|\le 4\cdot2^{2si-i^2}$ factorizations
+counted up to change of basis. Here
+$\prod_{j\ge1}(1-2^{-j})>1/4$ (use the first two factors and bound the
+remaining product below by $1-\sum_{j\ge3}2^{-j}$).
+Thus fewer than $2^{3n/4+O(\log s)}$ patterns have rank at most $r$.
+
+For $e\le b^C$ edges and maximum degree $d$, a network is specified by
+$O(e\log(b+e))$ wiring and boundary bits, and at most
+$O((e+1)2^d P_0\ell)$ bits of local tensor entries. Combine isolated
+scalars, and count external Boolean wires as edges. This enumeration even
+allows arbitrary tensor entries over the specified truncated ring $\R$, at $P_0\ell$ bits per entry. For
+$d\le\log_2 n-(C+5)\log_2 b$ the joint count of descriptions is
+$2^{o(n)}$. The union with the low-rank matrices still misses an attainable
+parity pattern. Fix this representative. Pinning all other slot addresses
+to fixed valid cells restricts a product lookup to this jet times a constant
+unit. Its inverse needs only one additional scalar, covered by the count.
+This proves both assertions for the same table. The rank also forces
+width $\ge s/4$ in any sum of row-times-column products over $\R$:
+each product contributes at most two binary rank-one matrices to $[z]$.
+\end{proof}
+
+\begin{modelremark}
+The standalone network in Theorem~\ref{count} must compute the lookup
+on every independently valid assignment of its Boolean boundary wires.
+A residual factor of the LZR contraction may be tested only after it is
+joined to the arithmetic core, which enforces shifted products. The
+theorem applies to a residual required to reproduce the standalone
+function on the entire boundary. It gives no degree bound for the joint
+contraction on the restricted domain. The hard representative can depend
+on the fixed edge exponent $C$.
+\end{modelremark}
+
+\begin{prop}[true-label rank]\label{true}
+For each sufficiently large prime, a good source-schedule seed has true-label
+first-coefficient rank $\Omega(b)$ on a native square in each block.
+The probability of failure tends to zero conditional on $\Phi<64/57$.
+\end{prop}
+\begin{proof}
+Take a power of two $t\in[b/8,b/4]$. The addresses $it+j$ for
+$0\le i,j<t$ are below $T$. The parity of the true label is the quadratic
+character bit of $(it+j-\delta)/\alpha$ for every primitive root.
+First take $\alpha=1$. The probability that any cell is invalid is
+$t^2/p$. For a nonempty subset $I$ of the first $t/2$ rows to sum
+to zero over $\F_2$, each of the $t$ column character products must be
+$+1$. On valid offsets the indicator is
+$2^{-t}\prod_j(1+\chi(\prod_{i\in I}(it+j-\delta)))$.
+It is nonnegative on all offsets. Every nonempty term of its expansion
+is a character of a squarefree polynomial up to a nonzero constant,
+since all addresses differ. The univariate Weil bound gives an absolute
+mean at most $t^2/\sqrt p$ for each such term \cite[Thm.~4.3]{weil}.
+Thus the failure probability per block is at most
+$t^2/p+2^{t/2}(2^{-t}+t^2/\sqrt p)$. A general $\alpha$ adds at most
+a constant binary matrix, costing at most one in rank. Sum over $m$ blocks
+and condition on goodness using the constant probability in Theorem~\ref{short}.
+\end{proof}
+
+\paragraph{Limits of these implications.}
+Rank tests a fixed bipartition. Even an identity matrix of side $2^d$
+is computed by $d$ pairwise bit comparisons and an AND tree. For an exact
+four-slot example take $m=2,T=p$, both blocks all of $G$ with identity addresses ($\Phi=1$).
+Then $U(x)=(1,1,1,x)$. Copy to both blocks a bit table indicating
+equality on an aligned square $[s^2,2s^2)$ with $s$ a power of two of
+order $\sqrt p$ and $2s^2<p$. Set the generator bit to 1 and leave other
+outside bits zero. The identity bit is zero. This satisfies (4.1).
+A possible generator override changes rank by at most one.
+Masks, comparisons, equality gates and a two-entry jet selector give an
+$O(b)$-edge bounded-degree network for all signed lookups here, with unique
+gate extensions. Thus large split rank alone cannot give a degree bound.
+
+If each block must send a deterministic binary message to a decoder,
+before seeing other blocks, then at least $\log_2|F_i|$ bits per block
+are necessary for the true jets. Vary one slot and fix the others:
+all its true labels are distinct, the linear coefficient distinguishes
+them, and multiplication by fixed valid jets is invertible. This gives
+$\Omega(m\log T)=\Omega(b)$ total fixed message bits on the source schedule.
+A separable tensor width, the degree of a standalone network, and the
+edge count $\beta$ of the post-expansion residual are three different
+quantities. The hard representative need not be chosen by the algorithm,
+survive the optional anchors, or be the true table.
+
+\section{An exit via integer moments}
+\begin{prop}[Extraction under the LZR counting premise]\label{moment}
+Suppose a reached difference group contains a supplied nonzero order-$r$
+direction $h=(M/r)c$, $r$ prime. In block $i$ lift $c$ to integers in an
+interval of width $d_i\le r-1$. Let $q=\lfloor 2\sum_i d_i/r\rfloor$.
+Under the counting premise one can find an exposing true row on the source
+schedule at exponent
+\[
+ O\!\left(b/m+mb/\sqrt L+(q+1)\log(4mN)\right),
+\]
+where $N$ counts indexed coordinates. Thus $q=O(\sqrt m)$ gives exponent
+$O(B)$ and $q=O(1)$ gives $O(b/L^{1/4})$.
+\end{prop}
+\begin{proof}
+Subtract a constant from every lift in a block. The two slots per side
+cancel that constant. The resulting signed sum $S$ for a shifted pair
+satisfies $|S|\le2\sum_i d_i$. The integer
+$F(S)=\prod_{j=-q}^q(S-jr)^2$ is nonnegative. It is positive precisely
+when the row does not annihilate $h$. Such a pair exists by LZR
+Proposition 4.1 applied to the true vector translated by $h$.
+
+Write $S=\sum_{v,a}\sigma_v c_v(a)\mathbf1_{v=a}$ for slot $v$ and its
+valid addresses $a$. Expand $F$ into powers through degree $4q+2$.
+A product of indicators either conflicts or fixes some complete slots.
+For each consistent term use an ordinary shifted-pair count with those
+slots pinned. The affine inverse address gives the field element to pin,
+so existing coordinate wires suffice. This expansion uses
+$(4mN)^{O(q+1)}$ closed core calls. Each costs
+$2^{O(mb/\sqrt L)}$ under the premise. With lifts shifted into $[0,r-1]$,
+coefficient and partial-sum bit lengths are
+$O(mb+(q+1)(b+\log(mN)+\log(q+2)))$: count the terms, bound
+each coefficient by the product of its coefficient norms, and bound
+a core count by the total number of slot assignments. This is polynomial
+in $b$ since $q\le2m$. Positive parent mass is the sum of the two
+nonnegative child masses at any next prefix bit. Keep a positive child
+through $O(mb)$ bits and add its true affine row. The image on the
+difference group is nontrivial, so this cuts its size at least in half.
+\end{proof}
+If every reached coset with full target projection too large to enumerate
+supplies such a direction within the stated budget, the same exponent
+applies end to end. Stage I, direction discovery, the two primitive-root
+logarithms, $O(Nb)$ cuts, polynomial lattice work and direct verification
+of the final projected candidates all count. Here
+$\log N=O(b/m+\log b)$, and the closed counts bypass the lookup residual.
+A test only on the target image of $H[r]$ does not bound the full projection.
+For our swap $t=M/5$ has widths $0,1$ and $q=0$. On the field-101
+fixture its $e_{11}$ direction has widths $1,1$, again $q=0$.
+For binary directions mixing both bits in every block, $q=m$.
+Finding a cheap direction on every required coset remains a conjecture.
+
+\section{Aligned short rows}
+\begin{thm}[Aligned-slot locality]\label{short}
+Under independent uniform affine seeds, for fixed $P\ne1$ the probability
+of two shifted $2m$-tuples that differ in at most $s$ aligned slots is at most
+\[
+ p^{-1}\sum_{j=1}^{s}j\binom{2m}{j}T^{2j}.
+\]
+For fixed $0<\epsilon<1/2$ and $s\le(1/2-\epsilon)m$, this is
+$p^{-2\epsilon+o(1)}$ on the source schedule, also conditional on goodness.
+\end{thm}
+\begin{proof}
+Equal aligned entries cancel. Fix the $j$ other positions, their block
+indices $i_l$, and the two address lists $x_l,y_l<T$. Multipliers cancel.
+The necessary polynomial equation in the offsets is
+\[
+ \prod_{l=1}^j(y_l-\delta_{i_l})-
+ P\prod_{l=1}^j(x_l-\delta_{i_l})=0.
+\]
+The degree-$j$ monomial, with repeated indices grouped, has coefficient
+$(-1)^j(1-P)\ne0$. The polynomial root bound on independent uniform
+coordinates is $j/p$ (induct on variables using the leading coefficient
+and the univariate bound). Dropping validity restrictions gives an upper
+bound. Sum over positions and addresses. On the source schedule
+$T^{2s}\le p^{1-2\epsilon+o(1)}$, and $m^2 4^m=p^{o(1)}$.
+LZR Lemma 3.2 and Markov give
+$\Pr(\Phi<64/57)\ge1-(373/336)(57/64)>0$.
+\end{proof}
+This excludes a finder required to produce such a pair for every good seed,
+for a generator fixed independently of the offsets. It leaves the selected
+deterministic seed, other shifts, and rows using a full decomposition open.
+
+\paragraph{CONJECTURE / open scope.}
+The infinite affine swap with LZR's prescribed sparse window and growing
+$m$ remains open. So does a lower bound for the actual adaptive residual
+on every proposed exact implementation. No result here changes the
+single-input time exponent. In particular the dense examples have
+exponentially many explicit entries in $b$. The lookup lower bound allows
+arbitrary instance preprocessing for its size count and makes no claim
+that locating a hard representative is cheap.
+
+\begin{thebibliography}{9}
+\bibitem{lzr} S. Liu, B. Zhang and K. Ren, \href{https://eprint.iacr.org/2026/3020}
+{A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem},
+November 2026 version, (3.2), Lemma 3.2, (4.1), (4.7) and Sect.~5.
+\bibitem{mixed} T. Cochrane and C. Pinner, \href{https://www.math.ksu.edu/~cochrane/research/stepmix.pdf}
+{Using Stepanov's method for exponential sums involving rational functions},
+(1.1)--(1.2), (1.7) and (1.9).
+\bibitem{weil} L. Babai, \emph{Weil's character sum estimate and the universality of Paley graphs},
+University of Chicago handout, 15 April 2023, Theorem 4.3.
+\bibitem{cheb} P. Stevenhagen and H. W. Lenstra, Jr.,
+\href{https://pub.math.leidenuniv.nl/~lenstrahw/papers/cheb.pdf}{Chebotar\"ev and his density theorem}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,17 @@
+project	name	repository	revision	subdir
+dedekind	DedekindZetaZeroFree	https://github.com/AxiomMath/DedekindZetaZeroFree	15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4	.
+xu	artin-xu	https://github.com/cadamcat/artin-primitive-roots-lean4	c4e54a355cf5b96b389731e45676351fb23e0c0a	.
+xu	OAI	https://github.com/openai/math	adc7f1241b42e322a6451854ab7e4b4c146bf78a	lean
+xu	AINTLIB	https://github.com/CBirkbeck/AINTLIB	160e446617a2168c34c95bbe7a76c4105b392434	.
+xu	ClassFieldTheory	https://github.com/n-yamaguchi-0729/ClassFieldTheory	2eb22d6485af45f29c5219de6c49f196a61c4f49	.
+xu	PrimeNumberTheoremAnd	https://github.com/AlexKontorovich/PrimeNumberTheoremAnd	c39a751132c88b6e8080b74c74023fd95b3d8be0	.
+xu	TauCeti	https://github.com/TauCetiProject/TauCeti	3bed7e37f3c504a99e8c07e9f309540812a7aa90	.
+xu	rellich-kondrachov	https://github.com/abenenson/rellich-kondrachov	70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23	.
+detdlp	Formalpedia	https://github.com/prove2me/formalpedia	627eb1723e317cb70e78faccd41396ac0f5287d4	envs/0df444a
+bridge	grh-lean	https://github.com/lsernau/grh-lean	72fead102f663d5c7a407964a13dc0cf9d977207	grh-compact
+bridge	SubexponentialDeterministicFactoring	https://github.com/IsaacRudich/SubexponentialDeterministicFactoring	c91cc3f4947caca8977e81a5d14244f73b5ae2b1	.
+bridge	conjectures-lean	https://github.com/senamakel/conjectures-lean	f34a5482921096c7f0a7c40e43aca1dc21987635	.
+dedekind	Mathlib	https://github.com/leanprover-community/mathlib4	fc4f59e577feb1a4956671bc04ac18aaaf8cd842	.
+xu	Mathlib	https://github.com/leanprover-community/mathlib4	d13f23b723b8a846827a245b89c10fc7d3f11612	.
+detdlp	Mathlib	https://github.com/leanprover-community/mathlib4	0df444a360eaa60ab8c11dca51a86af692955474	.
+bridge	Mathlib	https://github.com/leanprover-community/mathlib4	56a005855ea17e0b0958f73ec801ae140b0a1679	.

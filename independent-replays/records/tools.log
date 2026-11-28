@@ -1,0 +1,9 @@
+replaying CompareDedekind
+'main' depends on axioms: [propext, Classical.choice, Quot.sound]
+CompareDedekind OK
+replaying VisibleReplay
+'main' depends on axioms: [propext, Classical.choice, Quot.sound]
+VisibleReplay OK
+replaying CompareXu
+'main' depends on axioms: [propext, Classical.choice, Quot.sound]
+CompareXu OK

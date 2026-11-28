@@ -1,0 +1,6 @@
+# python3 -I code/scripts/decl-set-diff.py reproA.ndjson reproA_same.ndjson  (the re-made exports, byte-identical to the measured ones: exports.sha256)
+A: 35997 records/names, B: 35997
+only in A:
+   thm reproA
+only in B:
+   thm reproA_same

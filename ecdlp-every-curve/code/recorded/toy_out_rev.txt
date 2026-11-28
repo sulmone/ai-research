@@ -1,0 +1,32 @@
+== Z/4, P=2 (non-summand) M=4 r=2
+   paper-as-is Mlab=r,c=1 : infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=1 : infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=M/r : ok(2 sols); ok(2 sols) | Q outside <P>: 2 sols, verification passes for some: False
+== Z/2xZ/2, P=(1,0) (summand, non-cyclic) M=4 r=2
+   paper-as-is Mlab=r,c=1 : ok(2 sols); ok(2 sols) | Q outside <P>: 2 sols, verification passes for some: False
+   Mlab=M,c=1 : infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=M/r : ok(2 sols); ok(2 sols) | Q outside <P>: 2 sols, verification passes for some: False
+== Z/6, P=2 (r=3,h=2, gcd 1) M=6 r=3
+   paper-as-is Mlab=r,c=1 : ok(1 sols); ok(1 sols); ok(1 sols) | Q outside <P>: 1 sols, verification passes for some: False
+   Mlab=M,c=1 : infeasible; infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=M/r : ok(2 sols); ok(2 sols); ok(2 sols) | Q outside <P>: 2 sols, verification passes for some: False
+== Z/8, P=4 (non-summand) M=8 r=2
+   paper-as-is Mlab=r,c=1 : infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=1 : infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=M/r : ok(4 sols); ok(4 sols) | Q outside <P>: 4 sols, verification passes for some: False
+== Z/4xZ/2, P=(2,0) (non-summand) M=8 r=2
+   paper-as-is Mlab=r,c=1 : infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=1 : infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=M/r : ok(4 sols); ok(4 sols) | Q outside <P>: 4 sols, verification passes for some: False
+== Z/4xZ/2, P=(0,1) (summand) M=8 r=2
+   paper-as-is Mlab=r,c=1 : ok(2 sols); ok(2 sols) | Q outside <P>: 2 sols, verification passes for some: False
+   Mlab=M,c=1 : infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=M/r : ok(4 sols); ok(4 sols) | Q outside <P>: 4 sols, verification passes for some: False
+== Z/3xZ/3, P=(1,0) (summand, non-cyclic) M=9 r=3
+   paper-as-is Mlab=r,c=1 : ok(3 sols); ok(3 sols); ok(3 sols) | Q outside <P>: 3 sols, verification passes for some: False
+   Mlab=M,c=1 : infeasible; infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=M/r : ok(3 sols); ok(3 sols); ok(3 sols) | Q outside <P>: 3 sols, verification passes for some: False
+== Z/9, P=3 (non-summand) M=9 r=3
+   paper-as-is Mlab=r,c=1 : infeasible; infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=1 : infeasible; infeasible; infeasible | Q outside <P>: infeasible
+   Mlab=M,c=M/r : ok(3 sols); ok(3 sols); ok(3 sols) | Q outside <P>: 3 sols, verification passes for some: False

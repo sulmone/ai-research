@@ -1,0 +1,14 @@
+PARI stack size set to 8000000000 bytes, maximum size set to 8000000000
+a u M | N | h | #nodes sum_q | v*(D.1 p_t) | v*(all p_t=1) | p*_unif (min uniform p for parity) | max D.1 p_t | max exact (D.9) loss+1 | product-family lower bound on max p_t | min kappa with p_t=1+kappa*D_t
+2 2 2 | 14 | 3 | 6 30 | 121 | 0 | 9 | 145 | 34 | >= 7 (q' levels [2, 2, 0]) | kappa*=2.625 vs M/u'=1.000, D.1 8h=24
+3 3 2 | 30 | 2 | 14 68 | 138 | 0 | 13 | 193 | 63 | >= 11 (q' levels [2, 2, 2, 0]) | kappa*=2.125 vs M/u'=0.667, D.1 8h=16
+3 3 4 | 60 | 4 | 14 136 | 273 | 0 | 25 | 385 | 129 | >= 21 (q' levels [4, 4, 4, 0]) | kappa*=4.625 vs M/u'=1.333, D.1 8h=32
+4 2 2 | 62 | 3 | 24 120 | 347 | 0 | 49 | 465 | 158 | >= 31 (q' levels [2, 2, 0, 0, 0]) | kappa*=4.125 vs M/u'=1.000, D.1 8h=24
+4 3 2 | 62 | 2 | 28 136 | 219 | 0 | 30 | 337 | 134 | >= 23 (q' levels [2, 2, 2, 0, 0]) | kappa*=2.625 vs M/u'=0.667, D.1 8h=16
+4 4 2 | 62 | 2 | 30 196 | 219 | 0 | 13 | 337 | 152 | >= 11 (q' levels [2, 2, 2, 2, 0]) | kappa*=1.625 vs M/u'=0.500, D.1 8h=16
+4 4 3 | 93 | 3 | 30 294 | 327 | 0 | 19 | 505 | 230 | >= 16 (q' levels [3, 3, 3, 3, 0]) | kappa*=2.750 vs M/u'=0.750, D.1 8h=24
+4 4 4 | 124 | 3 | 30 294 | 335 | 0 | 30 | 545 | 230 | >= 23 (q' levels [4, 4, 4, 3, 0]) | kappa*=3.875 vs M/u'=1.000, D.1 8h=24
+
+real	0m34.974s
+user	0m33.484s
+sys	0m1.726s

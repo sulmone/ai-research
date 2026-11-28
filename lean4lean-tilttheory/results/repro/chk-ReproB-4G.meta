@@ -1,0 +1,8 @@
+start 2026-11-27 19:09:18 mem=16G timeout=900s cmd=scripts/sbx.sh bash -c export LEAN_PATH=$(lake env printenv LEAN_PATH):<sbx-out>; ulimit -s unlimited; export LEAN_STACK_SIZE_KB=4194304; leanchecker ReproB
+end 2026-11-27 19:10:36 rc=143 wall=77.774624362s
+note: systemd user journal and kernel log for this run's scope:
+  2026-11-27T19:10:36-06:00 systemd: <scope>: A process of this unit has been killed by the OOM killer.
+  2026-11-27T19:10:37-06:00 systemd: <scope>: Failed with result 'oom-kill'.
+  2026-11-27T19:10:37-06:00 systemd: <scope>: Consumed 1min 18.762s CPU time, 13.0G memory peak, 0B memory swap peak.
+  2026-11-27T19:10:36-06:00 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=user.slice,mems_allowed=0,oom_memcg=/user.slice/user-1000.slice/user@1000.service/app.slice/<scope>,task_memcg=/user.slice/user-1000.slice/user@1000.service/app.slice/<scope>,task=leanchecker,pid=1312347,uid=1000
+  2026-11-27T19:10:36-06:00 kernel: Memory cgroup out of memory: Killed process 1312347 (leanchecker) total-vm:32035308kB, anon-rss:16690396kB, file-rss:1047380kB, shmem-rss:0kB, UID:1000 pgtables:79940kB oom_score_adj:0

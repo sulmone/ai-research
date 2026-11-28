@@ -1,0 +1,6 @@
+start 2026-11-27 12:43:19 export=m-after.ndjson size=639785833 memmax=32G timeout=2700s
+end 2026-11-27 12:46:58 rc=0
+1795805218.027 	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:38.52
+1795805218.027 	Maximum resident set size (kbytes): 1811272
+1795805218.027 	Exit status: 0
+checker: checked 77924 declarations

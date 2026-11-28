@@ -1,0 +1,5 @@
+start 2026-11-27 11:14:20 export=dPerf.ndjson size=440568043 memmax=10G timeout=1800s
+end 2026-11-27 11:16:20 rc=0
+1795799780.186 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.10
+1795799780.187 	Maximum resident set size (kbytes): 708736
+1795799780.188 	Exit status: 0

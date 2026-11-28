@@ -1,0 +1,8 @@
+path	historical_sha256	release_sha256	change
+README.md	457e8fa902e0d813f179155bcfa9a8a502f4f073244a6882e6fc75b5f9886d69	578e846640a35cc4ce65126c1d2be56a8c84aa839ba7c9bc3cb6cee23066aa59	GPL root README: bridge row updated to constant 21/5 and its review status; sharp-miller-cutoff row added
+grh-lean-bach-bridge/AUTHORS.md	9f1c1ed1fdb66d4d4099ed2af3ce6a74650612d6ba3873d37e2aa7b9d0eb7887	848593d51c6a781ee6e746ffc58226aef65247011057a5df106b86c31215f9ec	review-committee bullet: round 2.1 and 2.2 verdicts recorded
+grh-lean-bach-bridge/CHECKS.md	16e930f2bd5c889fa6a94dbe75b6b6e150dd31bee3ee358d64a9960029b16ab0	2f9e286505cacf401506c8b4bc5de121d8a985c2260682563ec9921cdcdf2dcc	removed absolute directory prefixes from ten diagnostic lines (see documentation-change.tsv)
+grh-lean-bach-bridge/DEFENSE-R2.md	61620a91eb8a63ec3c5024645734a19c8d9149860a6e2093c24114911debf061	4443bd1efd40df70b00dad314b8b09cd9d7bb036b2bcb17534f463236946a79a	rehearsal 8 result filled in at two placeholders
+grh-lean-bach-bridge/README.md	eb8e43739d0133a3fadb562ae679365fc326345883f4829d3cae10e4657c3109	72441f76dc0dfdf5273aae054f456c696bdb140922679b29e07fde85e4a6cc5d	release text: review and rehearsal results filled in, second-machine replay sentence, scope of the discharged hypotheses, round 2.2 ruling
+grh-lean-bach-bridge/code/lakefile.toml	38b5a756ea25aab69cd948909cfd5153764bfcd7a3e4d0a9e489f2a0f69c23b1	PIN	package-A placeholder PACKAGE_A_COMMIT replaced by the published package-A commit (scripts/pin-package-a.sh)
+grh-lean-bach-bridge/code/lake-manifest.json	ccc6103037e80e8b6aa57105b80fc55537fd61e8b58617f9c44bf2da39d7182e	PIN	package-A placeholder PACKAGE_A_COMMIT replaced by the published package-A commit (scripts/pin-package-a.sh)

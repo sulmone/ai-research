@@ -1,0 +1,10 @@
+state 0x5555: level minima (i = 0..4) (79, 1, 2, 4, 8); content at t = -16: 8
+state 0xaaaa: level minima (i = 0..4) (79, 1, 2, 4, 8); content at t = -16: 8
+state 0x5747: level minima (i = 0..4) (35, 18, 17, 6, 9); content at t = -16: 9
+(a) u'=1: max_X min_(i<u') 2^i ell_X(i) = 79; K = L^2/(u' * 79) = 256/79
+(a) u'=2: max_X min_(i<u') 2^i ell_X(i) = 35; K = L^2/(u' * 35) = 256/70
+(a) u'=3: max_X min_(i<u') 2^i ell_X(i) = 35; K = L^2/(u' * 35) = 256/105
+(a) u'=4: max_X min_(i<u') 2^i ell_X(i) = 35; K = L^2/(u' * 35) = 256/140
+(b) all levels: max_X min_(i<=4) 2^i ell_X(i) = 35, attained by 12 states, e.g. ['0x5747', '0x5c5d', '0x5d1d', '0x7535', '0x7565', '0xa6ae']
+(c) half 0x5555, half 0xaaaa: least odd-node average content 79.5 (L(a+1) - 1/2 = 79.5)
+CHECK level_profiles: PASS

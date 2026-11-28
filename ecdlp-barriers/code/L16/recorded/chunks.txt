@@ -1,0 +1,16 @@
+chunk 0/16 states 0..4095 done, v2 det 9199
+chunk 1/16 states 4096..8191 done, v2 det 9362
+chunk 2/16 states 8192..12287 done, v2 det 9334
+chunk 3/16 states 12288..16383 done, v2 det 9502
+chunk 4/16 states 16384..20479 done, v2 det 9317
+chunk 5/16 states 20480..24575 done, v2 det 9474
+chunk 6/16 states 24576..28671 done, v2 det 9462
+chunk 7/16 states 28672..32767 done, v2 det 9683
+chunk 8/16 states 32768..36863 done, v2 det 9306
+chunk 9/16 states 36864..40959 done, v2 det 9459
+chunk 10/16 states 40960..45055 done, v2 det 9440
+chunk 11/16 states 45056..49151 done, v2 det 9648
+chunk 12/16 states 49152..53247 done, v2 det 9440
+chunk 13/16 states 53248..57343 done, v2 det 9637
+chunk 14/16 states 57344..61439 done, v2 det 9633
+chunk 15/16 states 61440..65535 done, v2 det 9908

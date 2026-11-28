@@ -1,0 +1,502 @@
+OK        results/main-4.37.tsv:5                    '640,022,186 B'              results/logs/main-l4l-m-before.log.meta size=
+OK        results/main-4.37.tsv:5                    '32 GiB'                     results/logs/main-l4l-m-before.log.meta memmax=32G
+OK        results/main-4.37.tsv:5                    '20 min 40 s'                results/logs/main-l4l-m-before.log.meta start..end
+OK        results/main-4.37.tsv:5                    '34.36 GB'                   results/logs/main-l4l-m-before.log.meta cap 32 GiB
+OK        results/main-4.37.tsv:6                    '32 GiB'                     results/logs/main-l4l-m-before-interrupted.log.meta memmax=32G
+OK        results/main-4.37.tsv:6                    '13 min'                     results/logs/main-l4l-m-before-interrupted.log.meta .mem offset 12:54:31
+OK        results/main-4.37.tsv:6                    '13 min'                     results/logs/main-l4l-m-before-interrupted.log.meta .mem offset 12:54:31
+OK        results/main-4.37.tsv:6                    '17.0 GB'                    results/logs/main-l4l-m-before-interrupted.log.meta .mem 12:55:01
+OK        results/main-4.37.tsv:7                    '639,904,395 B'              results/logs/main-l4l-m-before-aux.log.meta size=
+OK        results/main-4.37.tsv:7                    '16 GiB'                     results/logs/main-l4l-m-before-aux.log.meta memmax=16G
+OK        results/main-4.37.tsv:7                    '77923 declarations'         results/logs/main-l4l-m-before-aux.log.meta checker
+OK        results/main-4.37.tsv:7                    '2 min 46 s'                 results/logs/main-l4l-m-before-aux.log.meta start..end
+OK        results/main-4.37.tsv:7                    '1.85 GB'                    results/logs/main-l4l-m-before-aux.log.meta MaxRSS 1804368 KiB
+OK        results/main-4.37.tsv:7                    '1,804,368 KiB'              results/logs/main-l4l-m-before-aux.log.meta MaxRSS 1804368 KiB
+OK        results/main-4.37.tsv:8                    '638,636,717 B'              results/logs/main-l4l-m-before-aux2.log.meta size=
+OK        results/main-4.37.tsv:8                    '32 GiB'                     results/logs/main-l4l-m-before-aux2.log.meta memmax=32G
+OK        results/main-4.37.tsv:8                    '77926 declarations'         results/logs/main-l4l-m-before-aux2.log.meta checker
+OK        results/main-4.37.tsv:8                    '2 min 35 s'                 results/logs/main-l4l-m-before-aux2.log.meta start..end
+OK        results/main-4.37.tsv:8                    '1.85 GB'                    results/logs/main-l4l-m-before-aux2.log.meta MaxRSS 1804768 KiB
+OK        results/main-4.37.tsv:8                    '1,804,768 KiB'              results/logs/main-l4l-m-before-aux2.log.meta MaxRSS 1804768 KiB
+OK        results/main-4.37.tsv:9                    '639,785,833 B'              results/logs/main-l4l-m-after.log.meta size=
+OK        results/main-4.37.tsv:9                    '32 GiB'                     results/logs/main-l4l-m-after.log.meta memmax=32G
+OK        results/main-4.37.tsv:9                    '77924 declarations'         results/logs/main-l4l-m-after.log.meta checker
+OK        results/main-4.37.tsv:9                    '3 min 39 s'                 results/logs/main-l4l-m-after.log.meta start..end
+OK        results/main-4.37.tsv:9                    '1.85 GB'                    results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB
+OK        results/main-4.37.tsv:9                    '1,811,272 KiB'              results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB
+OK        results/main-4.37.tsv:10                   '639,785,833 B'              results/logs/main-l4l-m-after-r1.log.meta size=
+OK        results/main-4.37.tsv:10                   '32 GiB'                     results/logs/main-l4l-m-after-r1.log.meta memmax=32G
+OK        results/main-4.37.tsv:10                   '77924 declarations'         results/logs/main-l4l-m-after-r1.log.meta checker
+OK        results/main-4.37.tsv:10                   '8c7f0662316ef5d94098e80836c1db76e6c77ed348170308f637e2764e3d5558' results/export-hashes.sha256
+OK        results/main-4.37.tsv:10                   '2 min 50 s'                 results/logs/main-l4l-m-after-r1.log.meta start..end
+OK        results/main-4.37.tsv:10                   '1.84 GB'                    results/logs/main-l4l-m-after-r1.log.meta MaxRSS 1795344 KiB
+OK        results/main-4.37.tsv:10                   '1,795,344 KiB'              results/logs/main-l4l-m-after-r1.log.meta MaxRSS 1795344 KiB
+OK        results/main-4.37.tsv:11                   '4,364,612,096 B'            results/logs/main-l4l-m-full-stack8m.log.meta size=
+OK        results/main-4.37.tsv:11                   '32 GiB'                     results/logs/main-l4l-m-full-stack8m.log.meta memmax=32G
+OK        results/main-4.37.tsv:11                   '137,296th declaration'      results/logs/main-l4l-m-full-stack8m.log.meta log lines
+OK        results/main-4.37.tsv:11                   '11 min 9 s'                 results/logs/main-l4l-m-full-stack8m.log.meta start..end
+OK        results/main-4.37.tsv:11                   '6.45 GB'                    results/logs/main-l4l-m-full-stack8m.log.meta MaxRSS 6301740 KiB
+OK        results/main-4.37.tsv:11                   '6,301,740 KiB'              results/logs/main-l4l-m-full-stack8m.log.meta MaxRSS 6301740 KiB
+OK        results/main-4.37.tsv:12                   '32 GiB'                     results/logs/main-l4l-m-full.log.meta memmax=32G
+OK        results/main-4.37.tsv:12                   '23 min 3 s'                 results/logs/main-l4l-m-full.log.meta start..end
+OK        results/main-4.37.tsv:12                   '6.46 GB'                    results/logs/main-l4l-m-full.log.meta MaxRSS 6307628 KiB
+OK        results/main-4.37.tsv:12                   '6,307,628 KiB'              results/logs/main-l4l-m-full.log.meta MaxRSS 6307628 KiB
+OK        results/main-4.37.tsv:13                   '4,364,693,674 B'            results/logs/main-l4l-m-full-unpatched.log.meta size=
+OK        results/main-4.37.tsv:13                   '32 GiB'                     results/logs/main-l4l-m-full-unpatched.log.meta memmax=32G
+OK        results/main-4.37.tsv:13                   '137,296th declaration'      results/logs/main-l4l-m-full-unpatched.log.meta log lines
+OK        results/main-4.37.tsv:13                   '9 min 5 s'                  results/logs/main-l4l-m-full-unpatched.log.meta start..end
+OK        results/main-4.37.tsv:13                   '6.46 GB'                    results/logs/main-l4l-m-full-unpatched.log.meta MaxRSS 6304432 KiB
+OK        results/main-4.37.tsv:13                   '6,304,432 KiB'              results/logs/main-l4l-m-full-unpatched.log.meta MaxRSS 6304432 KiB
+OK        results/main-4.37.tsv:14                   '1,303,304,458 B'            results/logs/main-l4l-qp-default.log.meta size=
+OK        results/main-4.37.tsv:14                   '16 GiB'                     results/logs/main-l4l-qp-default.log.meta memmax=16G
+OK        results/main-4.37.tsv:14                   '8 min 27 s'                 results/logs/main-l4l-qp-default.log.meta start..end
+OK        results/main-4.37.tsv:14                   '2.28 GB'                    results/logs/main-l4l-qp-default.log.meta MaxRSS 2229600 KiB
+OK        results/main-4.37.tsv:14                   '2,229,600 KiB'              results/logs/main-l4l-qp-default.log.meta MaxRSS 2229600 KiB
+OK        results/main-4.37.tsv:15                   '16 GiB'                     results/logs/main-l4l-qp-stack1g.log.meta memmax=16G
+OK        results/main-4.37.tsv:15                   '8 min 29 s'                 results/logs/main-l4l-qp-stack1g.log.meta start..end
+OK        results/main-4.37.tsv:15                   '2.28 GB'                    results/logs/main-l4l-qp-stack1g.log.meta MaxRSS 2224840 KiB
+OK        results/main-4.37.tsv:15                   '2,224,840 KiB'              results/logs/main-l4l-qp-stack1g.log.meta MaxRSS 2224840 KiB
+OK        results/main-4.37.tsv:16                   '16 GiB'                     results/logs/main-l4l-qp-stack4g.log.meta memmax=16G
+OK        results/main-4.37.tsv:16                   '9 min 20 s'                 results/logs/main-l4l-qp-stack4g.log.meta start..end
+OK        results/main-4.37.tsv:16                   '2.28 GB'                    results/logs/main-l4l-qp-stack4g.log.meta MaxRSS 2229768 KiB
+OK        results/main-4.37.tsv:16                   '2,229,768 KiB'              results/logs/main-l4l-qp-stack4g.log.meta MaxRSS 2229768 KiB
+OK        results/main-4.37.tsv:17                   '16 GiB'                     results/logs/main-l4l-qp-rd500k.log.meta memmax=16G
+OK        results/main-4.37.tsv:17                   '10 min 31 s'                results/logs/main-l4l-qp-rd500k.log.meta start..end
+OK        results/main-4.37.tsv:17                   '3.52 GB'                    results/logs/main-l4l-qp-rd500k.log.meta MaxRSS 3438124 KiB
+OK        results/main-4.37.tsv:17                   '3,438,124 KiB'              results/logs/main-l4l-qp-rd500k.log.meta MaxRSS 3438124 KiB
+OK        results/main-4.37.tsv:18                   '16 GiB'                     results/logs/main-l4l-qp-rd500k-stack1g.log.meta memmax=16G
+OK        results/main-4.37.tsv:18                   '10 min 35 s'                results/logs/main-l4l-qp-rd500k-stack1g.log.meta start..end
+OK        results/main-4.37.tsv:18                   '3.52 GB'                    results/logs/main-l4l-qp-rd500k-stack1g.log.meta MaxRSS 3436692 KiB
+OK        results/main-4.37.tsv:18                   '3,436,692 KiB'              results/logs/main-l4l-qp-rd500k-stack1g.log.meta MaxRSS 3436692 KiB
+OK        results/main-4.37.tsv:19                   '24 GiB'                     results/logs/main-l4l-qp-rd2m-stack1g.log.meta memmax=24G
+OK        results/main-4.37.tsv:19                   '8 min 21 s'                 results/logs/main-l4l-qp-rd2m-stack1g.log.meta start..end
+OK        results/main-4.37.tsv:19                   '9.06 GB'                    results/logs/main-l4l-qp-rd2m-stack1g.log.meta MaxRSS 8846580 KiB
+OK        results/main-4.37.tsv:19                   '8,846,580 KiB'              results/logs/main-l4l-qp-rd2m-stack1g.log.meta MaxRSS 8846580 KiB
+OK        results/main-4.37.tsv:20                   '32 GiB'                     results/logs/main-l4l-qp-rd5m-stack4g.log.meta memmax=32G
+OK        results/main-4.37.tsv:20                   '10 min 49 s'                results/logs/main-l4l-qp-rd5m-stack4g.log.meta start..end
+OK        results/main-4.37.tsv:20                   '27.17 GB'                   results/logs/main-l4l-qp-rd5m-stack4g.log.meta MaxRSS 26534792 KiB
+OK        results/main-4.37.tsv:20                   '26,534,792 KiB'             results/logs/main-l4l-qp-rd5m-stack4g.log.meta MaxRSS 26534792 KiB
+OK        results/targeted-lean4lean-4.35.tsv:4      '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        results/targeted-lean4lean-4.35.tsv:4      '2:41'                       results/logs/l4l-compact-tilt.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:4      '0.97 GB'                    results/logs/l4l-compact-tilt.log.meta MaxRSS 947048 KiB
+OK        results/targeted-lean4lean-4.35.tsv:4      '947,048 KiB'                results/logs/l4l-compact-tilt.log.meta MaxRSS 947048 KiB
+OK        results/targeted-lean4lean-4.35.tsv:5      '32 GiB'                     results/logs/l4l-vU.log.meta memmax=32G
+OK        results/targeted-lean4lean-4.35.tsv:5      '26 min'                     results/logs/l4l-vU.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:5      '34.0 GB'                    results/logs/l4l-vU.log.meta .mem 11:23:20
+OK        results/targeted-lean4lean-4.35.tsv:6      '32 GiB'                     results/logs/l4l-vC.log.meta memmax=32G
+OK        results/targeted-lean4lean-4.35.tsv:6      '20 min'                     results/logs/l4l-vC.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:6      '23.7 GB'                    results/logs/l4l-vC.log.meta .mem 11:18:20
+OK        results/targeted-lean4lean-4.35.tsv:7      '10 GiB'                     results/logs/l4l-a-tiltTheoryC._proof_2.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:7      '8 min 46 s'                 results/logs/l4l-a-tiltTheoryC._proof_2.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:7      '10.5 GB'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:19:05
+OK        results/targeted-lean4lean-4.35.tsv:8      '10 GiB'                     results/logs/l4l-a-tiltTheoryR._proof_9.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:8      '2:28'                       results/logs/l4l-a-tiltTheoryR._proof_9.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:8      '0.87 GB'                    results/logs/l4l-a-tiltTheoryR._proof_9.log.meta MaxRSS 854316 KiB
+OK        results/targeted-lean4lean-4.35.tsv:8      '854,316 KiB'                results/logs/l4l-a-tiltTheoryR._proof_9.log.meta MaxRSS 854316 KiB
+OK        results/targeted-lean4lean-4.35.tsv:9      '10 GiB'                     results/logs/l4l-a-tiltTheory_suppU.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:9      '2:30'                       results/logs/l4l-a-tiltTheory_suppU.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:9      '0.87 GB'                    results/logs/l4l-a-tiltTheory_suppU.log.meta MaxRSS 845064 KiB
+OK        results/targeted-lean4lean-4.35.tsv:9      '845,064 KiB'                results/logs/l4l-a-tiltTheory_suppU.log.meta MaxRSS 845064 KiB
+OK        results/targeted-lean4lean-4.35.tsv:10     '10 GiB'                     results/logs/l4l-a-tiltTheoryU._proof_2.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:10     '1:19'                       results/logs/l4l-a-tiltTheoryU._proof_2.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:10     '0.50 GB'                    results/logs/l4l-a-tiltTheoryU._proof_2.log.meta MaxRSS 489716 KiB
+OK        results/targeted-lean4lean-4.35.tsv:10     '489,716 KiB'                results/logs/l4l-a-tiltTheoryU._proof_2.log.meta MaxRSS 489716 KiB
+OK        results/targeted-lean4lean-4.35.tsv:11     '10 GiB'                     results/logs/l4l-a-tiltTheoryU._proof_3.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:11     '1:20'                       results/logs/l4l-a-tiltTheoryU._proof_3.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:11     '0.50 GB'                    results/logs/l4l-a-tiltTheoryU._proof_3.log.meta MaxRSS 493100 KiB
+OK        results/targeted-lean4lean-4.35.tsv:11     '493,100 KiB'                results/logs/l4l-a-tiltTheoryU._proof_3.log.meta MaxRSS 493100 KiB
+OK        results/targeted-lean4lean-4.35.tsv:12     '10 GiB'                     results/logs/l4l-a-tiltTheoryR._proof_14.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:12     '1:20'                       results/logs/l4l-a-tiltTheoryR._proof_14.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:12     '0.50 GB'                    results/logs/l4l-a-tiltTheoryR._proof_14.log.meta MaxRSS 492672 KiB
+OK        results/targeted-lean4lean-4.35.tsv:12     '492,672 KiB'                results/logs/l4l-a-tiltTheoryR._proof_14.log.meta MaxRSS 492672 KiB
+OK        results/targeted-lean4lean-4.35.tsv:13     '10 GiB'                     results/logs/l4l-a-tiltTheoryC._proof_1.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:13     '0:54'                       results/logs/l4l-a-tiltTheoryC._proof_1.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:13     '0.37 GB'                    results/logs/l4l-a-tiltTheoryC._proof_1.log.meta MaxRSS 359644 KiB
+OK        results/targeted-lean4lean-4.35.tsv:13     '359,644 KiB'                results/logs/l4l-a-tiltTheoryC._proof_1.log.meta MaxRSS 359644 KiB
+OK        results/targeted-lean4lean-4.35.tsv:14     '24 GiB'                     results/logs/l4l-dS.log.meta memmax=24G
+OK        results/targeted-lean4lean-4.35.tsv:14     '1:06'                       results/logs/l4l-dS.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:14     '0.37 GB'                    results/logs/l4l-dS.log.meta MaxRSS 363868 KiB
+OK        results/targeted-lean4lean-4.35.tsv:14     '363,868 KiB'                results/logs/l4l-dS.log.meta MaxRSS 363868 KiB
+OK        results/targeted-lean4lean-4.35.tsv:15     '24 GiB'                     results/logs/l4l-dZ.log.meta memmax=24G
+OK        results/targeted-lean4lean-4.35.tsv:15     '2:13'                       results/logs/l4l-dZ.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:15     '0.69 GB'                    results/logs/l4l-dZ.log.meta MaxRSS 670328 KiB
+OK        results/targeted-lean4lean-4.35.tsv:15     '670,328 KiB'                results/logs/l4l-dZ.log.meta MaxRSS 670328 KiB
+OK        results/targeted-lean4lean-4.35.tsv:16     '10 GiB'                     results/logs/l4l-dPerf.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:16     '2:00'                       results/logs/l4l-dPerf.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:16     '0.73 GB'                    results/logs/l4l-dPerf.log.meta MaxRSS 708736 KiB
+OK        results/targeted-lean4lean-4.35.tsv:16     '708,736 KiB'                results/logs/l4l-dPerf.log.meta MaxRSS 708736 KiB
+OK        results/targeted-lean4lean-4.35.tsv:17     '10 GiB'                     results/logs/l4l-dAc.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:17     '2:24'                       results/logs/l4l-dAc.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:17     '0.84 GB'                    results/logs/l4l-dAc.log.meta MaxRSS 822512 KiB
+OK        results/targeted-lean4lean-4.35.tsv:17     '822,512 KiB'                results/logs/l4l-dAc.log.meta MaxRSS 822512 KiB
+OK        results/targeted-lean4lean-4.35.tsv:18     '10 GiB'                     results/logs/l4l-dMem.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:18     '0:43'                       results/logs/l4l-dMem.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:18     '0.41 GB'                    results/logs/l4l-dMem.log.meta MaxRSS 396768 KiB
+OK        results/targeted-lean4lean-4.35.tsv:18     '396,768 KiB'                results/logs/l4l-dMem.log.meta MaxRSS 396768 KiB
+OK        results/targeted-lean4lean-4.35.tsv:19     '10 GiB'                     results/logs/l4l-dFac.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:19     '0:42'                       results/logs/l4l-dFac.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:19     '0.40 GB'                    results/logs/l4l-dFac.log.meta MaxRSS 393632 KiB
+OK        results/targeted-lean4lean-4.35.tsv:19     '393,632 KiB'                results/logs/l4l-dFac.log.meta MaxRSS 393632 KiB
+OK        results/targeted-lean4lean-4.35.tsv:20     '10 GiB'                     results/logs/l4l-dTC.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:20     '1:22'                       results/logs/l4l-dTC.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:20     '0.69 GB'                    results/logs/l4l-dTC.log.meta MaxRSS 670404 KiB
+OK        results/targeted-lean4lean-4.35.tsv:20     '670,404 KiB'                results/logs/l4l-dTC.log.meta MaxRSS 670404 KiB
+OK        results/targeted-lean4lean-4.35.tsv:21     '10 GiB'                     results/logs/l4l-dTH.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:21     '2:09'                       results/logs/l4l-dTH.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:21     '0.96 GB'                    results/logs/l4l-dTH.log.meta MaxRSS 942284 KiB
+OK        results/targeted-lean4lean-4.35.tsv:21     '942,284 KiB'                results/logs/l4l-dTH.log.meta MaxRSS 942284 KiB
+OK        results/targeted-lean4lean-4.35.tsv:22     '10 GiB'                     results/logs/l4l-dTH2.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:22     '2:48'                       results/logs/l4l-dTH2.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:22     '0.96 GB'                    results/logs/l4l-dTH2.log.meta MaxRSS 936660 KiB
+OK        results/targeted-lean4lean-4.35.tsv:22     '936,660 KiB'                results/logs/l4l-dTH2.log.meta MaxRSS 936660 KiB
+OK        results/targeted-lean4lean-4.35.tsv:23     '10 GiB'                     results/logs/l4l-dTH3.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:23     '2:45'                       results/logs/l4l-dTH3.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:23     '0.96 GB'                    results/logs/l4l-dTH3.log.meta MaxRSS 941172 KiB
+OK        results/targeted-lean4lean-4.35.tsv:23     '941,172 KiB'                results/logs/l4l-dTH3.log.meta MaxRSS 941172 KiB
+OK        results/targeted-lean4lean-4.35.tsv:24     '10 GiB'                     results/logs/l4l-dTH4.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:24     '6 min 31 s'                 results/logs/l4l-dTH4.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:24     '6 min 31 s'                 results/logs/l4l-dTH4.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:24     '8.7 GB'                     results/logs/l4l-dTH4.log.meta .mem 11:27:48
+OK        results/targeted-lean4lean-4.35.tsv:25     '64 GiB'                     results/logs/l4l-orig.log.meta memmax=64G
+OK        results/targeted-lean4lean-4.35.tsv:25     '36 min'                     results/logs/l4l-orig.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:25     '68.2 GB'                    results/logs/l4l-orig.log.meta .mem 12:05:07
+OK        results/targeted-lean4lean-4.35.tsv:26     '10 GiB'                     results/logs/l4l-patched-tilt.log.meta memmax=10G
+OK        results/targeted-lean4lean-4.35.tsv:26     '1:59'                       results/logs/l4l-patched-tilt.log.meta start..end
+OK        results/targeted-lean4lean-4.35.tsv:26     '0.96 GB'                    results/logs/l4l-patched-tilt.log.meta MaxRSS 936568 KiB
+OK        results/targeted-lean4lean-4.35.tsv:26     '936,568 KiB'                results/logs/l4l-patched-tilt.log.meta MaxRSS 936568 KiB
+OK        results/full-lean4lean-4.35.tsv:4          'ba525bc16d015cc77637818174fb54e9c5d3ddca751fb4b1b83add187d40ca44' results/exports-4.35.sha256
+OK        results/full-lean4lean-4.35.tsv:4          '35 min 13 s'                results/logs/l4l-patched-full.log.meta start..end
+OK        results/full-lean4lean-4.35.tsv:4          '6.60 GB'                    results/logs/l4l-patched-full.log.meta MaxRSS 6448656 KiB
+OK        results/full-lean4lean-4.35.tsv:4          '6,448,656 KiB'              results/logs/l4l-patched-full.log.meta MaxRSS 6448656 KiB
+OK        results/full-lean4lean-4.35.tsv:5          '2 h 35 min 5 s'             Sutherland page excerpt
+OK        results/full-lean4lean-4.35.tsv:5          '332 GB'                     Sutherland page excerpt
+OK        results/full-lean4lean-4.35.tsv:6          '28 min 39 s'                Sutherland page excerpt
+OK        results/full-lean4lean-4.35.tsv:6          '7 GB'                       Sutherland page excerpt
+OK        README.md:40                               '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        README.md:40                               '20 min 40 s'                results/logs/main-l4l-m-before.log.meta start..end
+OK        README.md:40                               '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        README.md:41                               '3 min 39 s'                 results/logs/main-l4l-m-after.log.meta start..end
+OK        README.md:41                               '1.85 GB'                    results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB
+OK        README.md:45                               '8.7 GB'                     results/logs/l4l-dTH4.log.meta .mem 11:27:48
+OK        README.md:45                               '6.5 min'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem offset 11:17:05
+OK        README.md:47                               '0.96 GB'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:11:35
+OK        README.md:48                               '0.96 GB'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:11:35
+OK        README.md:62                               '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        README.md:65                               '332 GB'                     Sutherland page excerpt
+OK        README.md:65                               '2 h 12 min'                 Sutherland page excerpt
+OK        README.md:66                               '125 GB'                     upstream-items.txt
+OK        README.md:74                               '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        README.md:80                               '137,296th declaration'      results/logs/main-l4l-m-full-stack8m.log.meta log lines
+OK        README.md:95                               'ec141bf7317a3fc2aaaa47e6a240edc796dba6f4264678166072ffb9672257b8' Sutherland page excerpt
+OK        README.md:97                               '2 h 35 min'                 Sutherland page excerpt
+OK        README.md:97                               '332 GB'                     Sutherland page excerpt
+OK        README.md:97                               '2 h 12 min'                 Sutherland page excerpt
+OK        README.md:97                               '7,917,635 ms'               Sutherland page excerpt
+OK        README.md:100                              '28 min 39 s'                Sutherland page excerpt
+OK        README.md:100                              '7 GB'                       results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:16:35
+OK        README.md:105                              '125 GB'                     upstream-items.txt
+OK        README.md:128                              '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        README.md:134                              '2.45 GB'                    upstream-items.txt
+OK        README.md:145                              '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        README.md:145                              '34.36 GB'                   results/logs/l4l-patched-full.log.meta cap 32 GiB
+OK        README.md:147                              '1,811,272 KiB'              results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB
+OK        README.md:147                              '1.85 GB'                    results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB
+EXEMPT    README.md:149                              '30 s'                       sampling interval of the memory logger (a setting of lean4lean-capped.sh)
+OK        README.md:151                              '15 s'                       results/repro/l4l-ReproB-s409600-1000000.meta wall
+OK        README.md:220                              '32 GB'                      results/logs/l4l-orig.log.meta .mem 11:50:36
+OK        README.md:221                              '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        README.md:223                              'b21727b0…596068b2'          results/export-hashes.sha256
+OK        README.md:224                              '639,785,833 B'              results/logs/main-l4l-m-after-r1.log.meta size=
+OK        README.md:224                              '2 min 50 s'                 results/logs/l4l-dTH2.log.meta start..end
+OK        README.md:224                              '1.84 GB'                    results/logs/main-l4l-m-after-r1.log.meta MaxRSS 1795344 KiB
+OK        README.md:225                              '8c7f0662…3d5558'            results/export-hashes.sha256
+OK        README.md:234                              'baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97' results/tool-hashes.txt
+OK        README.md:237                              '4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542' results/tool-hashes.txt
+OK        README.md:244                              '640,022,186 B'              results/logs/main-l4l-m-before.log.meta size= (run named on the line)
+OK        README.md:244                              'ccb76f06e96a5bf797732e4dbab93cc4ee8c2690ea230883e989d066724b3812' results/export-hashes.sha256
+OK        README.md:244                              '32 GiB'                     results/logs/main-l4l-m-before.log.meta memmax=32G (run named on the line)
+OK        README.md:244                              '20 min 40 s'                results/logs/main-l4l-m-before.log.meta start..end (run named on the line)
+OK        README.md:244                              '32 GiB'                     results/logs/main-l4l-m-before.log.meta memmax=32G (run named on the line)
+OK        README.md:244                              '34.36 GB'                   results/logs/main-l4l-m-before.log.meta cap 32 GiB (run named on the line)
+OK        README.md:245                              '639,785,833 B'              results/logs/main-l4l-m-after.log.meta size= (run named on the line)
+OK        README.md:245                              '77924 declarations'         results/logs/main-l4l-m-after.log.meta checker (run named on the line)
+OK        README.md:245                              '3 min 39 s'                 results/logs/main-l4l-m-after.log.meta start..end (run named on the line)
+OK        README.md:245                              '1.85 GB'                    results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB (run named on the line)
+OK        README.md:245                              '1,811,272 KiB'              results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB (run named on the line)
+OK        README.md:246                              '639,904,395 B'              results/logs/main-l4l-m-before-aux.log.meta size= (run named on the line)
+OK        README.md:246                              'd6020e53e99377a8530e4291101f3016ebd9d94f5a0b4ef21e064dc2b340c96c' results/export-hashes.sha256
+OK        README.md:246                              '77923 declarations'         results/logs/main-l4l-m-before-aux.log.meta checker (run named on the line)
+OK        README.md:246                              '2 min 46 s'                 results/logs/main-l4l-m-before-aux.log.meta start..end (run named on the line)
+OK        README.md:246                              '1.85 GB'                    results/logs/main-l4l-m-before-aux.log.meta MaxRSS 1804368 KiB (run named on the line)
+OK        README.md:246                              '1,804,368 KiB'              results/logs/main-l4l-m-before-aux.log.meta MaxRSS 1804368 KiB (run named on the line)
+OK        README.md:247                              '638,636,717 B'              results/logs/main-l4l-m-before-aux2.log.meta size= (run named on the line)
+OK        README.md:247                              'ffc922fef2e97fe77e27427eb21e4dbb78c55fad1572eb4d399c4fba298d88b5' results/export-hashes.sha256
+OK        README.md:247                              '77926 declarations'         results/logs/main-l4l-m-before-aux2.log.meta checker (run named on the line)
+OK        README.md:247                              '2 min 35 s'                 results/logs/main-l4l-m-before-aux2.log.meta start..end (run named on the line)
+OK        README.md:247                              '1.85 GB'                    results/logs/main-l4l-m-before-aux2.log.meta MaxRSS 1804768 KiB (run named on the line)
+OK        README.md:247                              '1,804,768 KiB'              results/logs/main-l4l-m-before-aux2.log.meta MaxRSS 1804768 KiB (run named on the line)
+OK        README.md:249                              '0.9 GB'                     results/logs/main-l4l-m-before.log.meta .mem 13:03:17 (run named on the line)
+OK        README.md:249                              '2 min'                      results/logs/main-l4l-m-before.log.meta .mem offset 13:03:47 (run named on the line)
+OK        README.md:249                              '4.6 GB'                     results/logs/main-l4l-m-before.log.meta .mem 13:08:17 (run named on the line)
+OK        README.md:249                              '6 min'                      results/logs/main-l4l-m-before.log.meta .mem offset 13:07:47 (run named on the line)
+OK        README.md:249                              '13.9 GB'                    results/logs/main-l4l-m-before.log.meta .mem 13:12:17 (run named on the line)
+OK        README.md:249                              '10 min'                     results/logs/main-l4l-m-before.log.meta .mem offset 13:11:47 (run named on the line)
+OK        README.md:249                              '22.7 GB'                    results/logs/main-l4l-m-before.log.meta .mem 13:16:17 (run named on the line)
+OK        README.md:250                              '14 min'                     results/logs/l4l-orig.log.meta .mem offset 11:42:06
+OK        README.md:250                              '30.8 GB'                    results/logs/main-l4l-m-before.log.meta .mem 13:20:17
+OK        README.md:250                              '18 min'                     results/logs/l4l-orig.log.meta .mem offset 11:46:06
+OK        README.md:250                              '77,916 declaration'         results/logs/main-l4l-m-before.log.meta log lines
+OK        README.md:251                              '17 min'                     results/logs/l4l-orig.log.meta .mem offset 11:45:06
+OK        README.md:271                              '13 min'                     results/logs/main-l4l-m-before-interrupted.log.meta .mem offset 12:54:31 (run named on the line)
+OK        README.md:271                              '17.0 GB'                    results/logs/main-l4l-m-before-interrupted.log.meta .mem 12:55:01 (run named on the line)
+OK        README.md:276                              '23,291 jobs'                results/logs/builds.txt
+OK        README.md:280                              '23,291 jobs'                results/logs/builds.txt
+OK        README.md:291                              '4,364,612,096 B'            results/logs/main-l4l-m-full-stack8m.log.meta size=
+OK        README.md:291                              'b21727b01b97a09292608054ab446c45c7861dc629837653ae7f2875596068b2' results/export-hashes.sha256
+OK        README.md:291                              '137,296th declaration'      results/logs/main-l4l-m-full-stack8m.log.meta log lines
+OK        README.md:291                              '11 min 9 s'                 results/logs/main-l4l-m-full-stack8m.log.meta start..end
+OK        README.md:291                              '6.45 GB'                    results/logs/main-l4l-m-full-stack8m.log.meta MaxRSS 6301740 KiB
+OK        README.md:292                              '23 min 3 s'                 results/logs/main-l4l-m-full.log.meta start..end
+OK        README.md:292                              '6.46 GB'                    results/logs/main-l4l-m-full-unpatched.log.meta MaxRSS 6304432 KiB
+OK        README.md:293                              '4,364,693,674 B'            results/logs/main-l4l-m-full-unpatched.log.meta size=
+OK        README.md:293                              '2ba6b7120f7b5df9711c0ee16d0653e9194ecdad83e401028784c78e8957b489' results/export-hashes.sha256
+OK        README.md:293                              '137,296th declaration'      results/logs/main-l4l-m-full-stack8m.log.meta log lines
+OK        README.md:293                              '9 min 5 s'                  results/logs/l4l-orig.log.meta .mem offset 11:38:06
+OK        README.md:293                              '6.46 GB'                    results/logs/main-l4l-m-full-unpatched.log.meta MaxRSS 6304432 KiB
+OK        README.md:293                              '6,304,432 KiB'              results/logs/main-l4l-m-full-unpatched.log.meta MaxRSS 6304432 KiB
+OK        README.md:304                              '4.0 GiB'                    results/logs/main-l4l-qp-rd5m-stack4g.log.meta LEAN_STACK_SIZE_KB=4194304
+OK        README.md:307                              '1,303,304,458 B'            results/logs/main-l4l-qp-default.log.meta size=
+OK        README.md:308                              '8798ada2544748f38c4570d29c1f7ffbf2a9e13c296fc21977c269e19044306a' results/export-hashes.sha256
+OK        README.md:313                              '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        README.md:313                              '8 min 27 s'                 results/logs/main-l4l-qp-default.log.meta start..end
+OK        README.md:313                              '2.28 GB'                    results/logs/main-l4l-qp-default.log.meta MaxRSS 2229600 KiB
+OK        README.md:314                              '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        README.md:314                              '8 min 29 s'                 results/logs/main-l4l-qp-stack1g.log.meta start..end
+OK        README.md:314                              '2.28 GB'                    results/logs/main-l4l-qp-default.log.meta MaxRSS 2229600 KiB
+OK        README.md:315                              '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        README.md:315                              '9 min 20 s'                 results/logs/main-l4l-qp-stack4g.log.meta start..end
+OK        README.md:315                              '2.28 GB'                    results/logs/main-l4l-qp-default.log.meta MaxRSS 2229600 KiB
+OK        README.md:316                              '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        README.md:316                              '10 min 31 s'                results/logs/main-l4l-qp-rd500k.log.meta start..end
+OK        README.md:316                              '3.52 GB'                    results/logs/main-l4l-qp-rd500k-stack1g.log.meta MaxRSS 3436692 KiB
+OK        README.md:317                              '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        README.md:317                              '10 min 35 s'                results/logs/l4l-orig.log.meta .mem offset 11:39:36
+OK        README.md:317                              '3.52 GB'                    results/logs/main-l4l-qp-rd500k-stack1g.log.meta MaxRSS 3436692 KiB
+OK        README.md:318                              '24 GiB'                     results/logs/l4l-dS.log.meta memmax=24G
+OK        README.md:318                              '8 min 21 s'                 results/logs/main-l4l-qp-rd2m-stack1g.log.meta start..end
+OK        README.md:318                              '9.06 GB'                    results/logs/main-l4l-qp-rd2m-stack1g.log.meta MaxRSS 8846580 KiB
+OK        README.md:319                              '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        README.md:319                              '10 min 49 s'                results/logs/main-l4l-qp-rd5m-stack4g.log.meta start..end
+OK        README.md:319                              '27.17 GB'                   results/logs/main-l4l-qp-rd5m-stack4g.log.meta MaxRSS 26534792 KiB
+OK        README.md:326                              '4 GiB'                      results/logs/main-l4l-qp-rd5m-stack4g.log.meta LEAN_STACK_SIZE_KB=4194304
+OK        README.md:338                              'f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074' results/tool-hashes.txt
+OK        README.md:344                              '64 GiB'                     results/logs/l4l-orig.log.meta memmax=64G (run named on the line)
+OK        README.md:344                              '36 min'                     results/logs/l4l-orig.log.meta start..end (run named on the line)
+OK        README.md:344                              '64 GiB'                     results/logs/l4l-orig.log.meta memmax=64G (run named on the line)
+OK        README.md:344                              '68.2 GB'                    results/logs/l4l-orig.log.meta .mem 12:05:07 (run named on the line)
+OK        README.md:345                              '32 GiB'                     results/logs/l4l-vU.log.meta memmax=32G (run named on the line)
+OK        README.md:345                              '26 min'                     results/logs/l4l-vU.log.meta start..end (run named on the line)
+OK        README.md:345                              '32 GiB'                     results/logs/l4l-vU.log.meta memmax=32G (run named on the line)
+OK        README.md:345                              '34.0 GB'                    results/logs/l4l-vU.log.meta .mem 11:23:20 (run named on the line)
+OK        README.md:346                              '1 min 59 s'                 results/logs/l4l-patched-tilt.log.meta start..end (run named on the line)
+OK        README.md:346                              '0.96 GB'                    results/logs/l4l-patched-tilt.log.meta MaxRSS 936568 KiB (run named on the line)
+OK        README.md:347                              '2 min 41 s'                 results/logs/l4l-compact-tilt.log.meta start..end (run named on the line)
+OK        README.md:347                              '0.97 GB'                    results/logs/l4l-compact-tilt.log.meta MaxRSS 947048 KiB (run named on the line)
+OK        README.md:348                              '20 min'                     results/logs/l4l-vC.log.meta start..end (run named on the line)
+OK        README.md:348                              '20 min'                     results/logs/l4l-vC.log.meta start..end (run named on the line)
+OK        README.md:348                              '23.7 GB'                    results/logs/l4l-vC.log.meta .mem 11:18:20 (run named on the line)
+OK        README.md:354                              '35 min 13 s'                results/logs/l4l-patched-full.log.meta start..end
+OK        README.md:354                              '6.60 GB'                    results/logs/l4l-patched-full.log.meta MaxRSS 6448656 KiB
+OK        README.md:354                              '6,448,656 KiB'              results/logs/l4l-patched-full.log.meta MaxRSS 6448656 KiB
+OK        README.md:355                              '2 h 35 min'                 Sutherland page excerpt
+OK        README.md:355                              '332 GB'                     Sutherland page excerpt
+OK        README.md:356                              '28 min 39 s'                Sutherland page excerpt
+OK        README.md:356                              '7 GB'                       results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:16:35
+EXEMPT    README.md:358                              '7 declarations'             difference of two recorded counts: 216,568 (Sutherland's page) minus 216,561 (results/logs/l4l-patched-full.log.meta)
+OK        README.md:363                              '9,852 jobs'                 results/logs/builds.txt
+OK        README.md:375                              '2 min 28 s'                 results/logs/l4l-a-tiltTheoryR._proof_9.log.meta start..end
+OK        README.md:375                              '0.87 GB'                    results/logs/l4l-a-tiltTheoryR._proof_9.log.meta MaxRSS 854316 KiB
+OK        README.md:375                              '2 min 30 s'                 results/logs/l4l-a-tiltTheoryR._proof_9.log.meta start..end
+OK        README.md:375                              '0.87 GB'                    results/logs/l4l-a-tiltTheoryR._proof_9.log.meta MaxRSS 854316 KiB
+OK        README.md:376                              '0.50 GB'                    results/logs/l4l-a-tiltTheoryR._proof_14.log.meta MaxRSS 492672 KiB
+OK        README.md:377                              '0.37 GB'                    results/logs/l4l-a-tiltTheoryC._proof_1.log.meta MaxRSS 359644 KiB
+OK        README.md:378                              '0.37 GB'                    results/logs/l4l-a-tiltTheoryC._proof_1.log.meta MaxRSS 359644 KiB
+OK        README.md:379                              '0.69 GB'                    results/logs/l4l-dTC.log.meta MaxRSS 670404 KiB
+OK        README.md:379                              '0.73 GB'                    results/logs/l4l-dPerf.log.meta MaxRSS 708736 KiB
+OK        README.md:380                              '0.84 GB'                    results/logs/l4l-compact-tilt.log.meta .mem 11:13:53
+OK        README.md:380                              '0.41 GB'                    results/logs/l4l-dMem.log.meta MaxRSS 396768 KiB
+OK        README.md:382                              '10 GiB'                     results/logs/l4l-a-tiltTheoryC._proof_1.log.meta memmax=10G
+OK        README.md:389                              '6 min 31 s'                 results/logs/l4l-dTH4.log.meta start..end (run named on the line)
+OK        README.md:389                              '3 min'                      results/logs/l4l-dTH4.log.meta .mem offset 11:23:47 (run named on the line)
+OK        README.md:389                              '1 GB'                       results/logs/l4l-dTH4.log.meta .mem 11:22:17 (run named on the line)
+OK        README.md:389                              '10 GiB'                     results/logs/l4l-dTH4.log.meta memmax=10G (run named on the line)
+OK        README.md:389                              '8.7 GB'                     results/logs/l4l-dTH4.log.meta .mem 11:27:48 (run named on the line)
+OK        README.md:390                              '2 min 48 s'                 results/logs/l4l-dTH2.log.meta start..end (run named on the line)
+OK        README.md:390                              '0.96 GB'                    results/logs/l4l-dTH2.log.meta MaxRSS 936660 KiB (run named on the line)
+OK        README.md:391                              '2 min 45 s'                 results/logs/l4l-dTH3.log.meta start..end (run named on the line)
+OK        README.md:391                              '0.96 GB'                    results/logs/l4l-dTH3.log.meta MaxRSS 941172 KiB (run named on the line)
+EXEMPT    README.md:407                              '15 s'                       sampling interval of the memory logger of the reproducer runs (a setting of code/repro/scripts/run.sh)
+OK        README.md:407                              '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        README.md:428                              '7.4 s'                      results/repro/lean-ReproA.meta wall (run named on the line)
+OK        README.md:428                              '2.88 GB'                    results/repro/lean-ReproA.meta cgroup memory.peak (run named on the line)
+OK        README.md:429                              '2.2 s'                      results/repro/leanchecker-ReproA1.meta wall (run named on the line)
+OK        README.md:429                              '0.20 GB'                    results/repro/leanchecker-ReproA1.meta cgroup memory.peak (run named on the line)
+OK        README.md:430                              '205,851,057 B'              results/repro/l4l-reproA.info size= (run named on the line)
+OK        README.md:430                              '16 GiB'                     results/repro/l4l-reproA.meta mem=16G (run named on the line)
+OK        README.md:430                              '6 min 51 s'                 results/repro/l4l-reproA.meta wall (run named on the line)
+OK        README.md:430                              '17.04 GB'                   results/repro/l4l-reproA.mem 19:05:38 (run named on the line)
+OK        README.md:431                              '34271 declarations'         results/repro/l4l-reproA_same.log checker (run named on the line)
+OK        README.md:431                              '1 min 14 s'                 results/repro/l4l-reproA_same.meta wall (run named on the line)
+OK        README.md:431                              '1.55 GB'                    results/repro/l4l-reproA_same.meta cgroup memory.peak (run named on the line)
+OK        README.md:436                              '16 GiB'                     results/repro/l4l-reproA-head.meta mem=16G (run named on the line)
+OK        README.md:436                              '7 min 25 s'                 results/repro/l4l-reproA-head.meta wall (run named on the line)
+OK        README.md:458                              '0.8 s'                      results/repro/lean-ReproB.meta wall (run named on the line)
+OK        README.md:459                              '1.1 s'                      results/repro/lean-ReproBnm.meta wall (run named on the line)
+OK        README.md:460                              '1 min 3 s'                  results/repro/leanchecker-ReproB.meta wall (run named on the line)
+OK        README.md:460                              '9.09 GB'                    results/repro/leanchecker-ReproB.meta cgroup memory.peak (run named on the line)
+OK        README.md:461                              '21 s'                       results/repro/chk-ReproB-409600.meta wall (run named on the line)
+OK        README.md:461                              '3.81 GB'                    results/repro/chk-ReproB-409600.meta cgroup memory.peak (run named on the line)
+OK        README.md:462                              '16 GiB'                     results/repro/chk-ReproB-4G.meta mem=16G (run named on the line)
+OK        README.md:462                              '1 min 18 s'                 results/repro/chk-ReproB-4G.meta wall (run named on the line)
+OK        README.md:463                              '32,775,908 B'               results/repro/l4l-ReproB.info size= (run named on the line)
+OK        README.md:463                              '6.5 s'                      results/repro/l4l-ReproB.meta wall (run named on the line)
+OK        README.md:463                              '0.32 GB'                    results/repro/l4l-ReproB.meta cgroup memory.peak (run named on the line)
+OK        README.md:464                              '15 s'                       results/repro/l4l-ReproB-s409600-1000000.meta wall (run named on the line)
+OK        README.md:464                              '3.27 GB'                    results/repro/l4l-ReproB-s409600-1000000.meta cgroup memory.peak (run named on the line)
+OK        README.md:473                              '1 min 9 s'                  results/repro/leanchecker-moduli.meta wall (run named on the line)
+OK        README.md:473                              '13.06 GB'                   results/repro/leanchecker-moduli.meta cgroup memory.peak (run named on the line)
+EXEMPT    README.md:509                              '251 GiB'                    description of the host's memory (hardware), not a measurement of a run
+EXEMPT    README.md:521                              '40 GB'                      disk space requirement for reproduction (an estimate), not a measurement
+OK        README.md:521                              '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        README.md:521                              '64 GiB'                     results/logs/l4l-orig.log.meta memmax=64G
+OK        README.md:650                              '9,122 jobs'                 results/logs/build-435-orig.time
+OK        README.md:654                              '9,105 jobs'                 results/logs/build-435-compact.time
+OK        README.md:671                              '20 min'                     results/logs/l4l-vC.log.meta start..end (run named on the line)
+OK        README.md:689                              '6 min 31 s'                 results/logs/l4l-dTH4.log.meta start..end (run named on the line)
+EXEMPT    README.md:697                              '30 s'                       sampling interval of the memory logger (a setting of lean4lean-capped.sh)
+EXEMPT    README.md:782                              '1.95 GB'                    deliberately wrong value used by the self-test (not a claim)
+OK        README.md:782                              '3 min 39 s'                 results/logs/main-l4l-m-after.log.meta start..end
+EXEMPT    README.md:782                              '3 min 29 s'                 deliberately wrong value used by the self-test (not a claim)
+OK        README.md:783                              '1 min 14 s'                 results/logs/builds.txt start..end
+EXEMPT    README.md:783                              '1 min 24 s'                 deliberately wrong value used by the self-test (not a claim)
+EXEMPT    code/repro/README.md:6                     '15 s'                       sampling interval of the memory logger of the reproducer runs (a setting of code/repro/scripts/run.sh)
+OK        code/repro/README.md:38                    '7.4 s'                      results/repro/lean-ReproA.meta wall (run named on the line)
+OK        code/repro/README.md:38                    '2.88 GB'                    results/repro/lean-ReproA.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:39                    '205,851,057 B'              results/repro/l4l-reproA.info size= (run named on the line)
+OK        code/repro/README.md:39                    '8.3 s'                      results/repro/export-reproA.meta wall (run named on the line)
+OK        code/repro/README.md:40                    '16 GiB'                     results/repro/l4l-reproA.meta mem=16G (run named on the line)
+OK        code/repro/README.md:40                    '16 GiB'                     results/repro/l4l-reproA.meta mem=16G (run named on the line)
+OK        code/repro/README.md:40                    '6 min 51 s'                 results/repro/l4l-reproA.meta wall (run named on the line)
+OK        code/repro/README.md:40                    '17.04 GB'                   results/repro/l4l-reproA.mem 19:05:38 (run named on the line)
+OK        code/repro/README.md:41                    '34271 declarations'         results/repro/l4l-reproA_same.log checker (run named on the line)
+OK        code/repro/README.md:41                    '1 min 14 s'                 results/repro/l4l-reproA_same.meta wall (run named on the line)
+OK        code/repro/README.md:41                    '1.55 GB'                    results/repro/l4l-reproA_same.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:42                    '2.2 s'                      results/repro/leanchecker-ReproA1.meta wall (run named on the line)
+OK        code/repro/README.md:42                    '0.20 GB'                    results/repro/leanchecker-ReproA1.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:43                    '1.9 s'                      results/repro/leanchecker-ReproA0.meta wall (run named on the line)
+OK        code/repro/README.md:43                    '0.15 GB'                    results/repro/leanchecker-ReproA0.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:44                    '0.8 s'                      results/repro/lean-ReproB.meta wall (run named on the line)
+OK        code/repro/README.md:45                    '1.1 s'                      results/repro/lean-ReproBnm.meta wall (run named on the line)
+OK        code/repro/README.md:46                    '0.9 s'                      results/repro/lean-ReproBnm-tstack.meta wall (run named on the line)
+OK        code/repro/README.md:47                    '1 min 3 s'                  results/repro/leanchecker-ReproB.meta wall (run named on the line)
+OK        code/repro/README.md:47                    '9.09 GB'                    results/repro/leanchecker-ReproB.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:48                    '21 s'                       results/repro/chk-ReproB-409600.meta wall (run named on the line)
+OK        code/repro/README.md:48                    '3.81 GB'                    results/repro/chk-ReproB-409600.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:49                    '16 GiB'                     results/repro/chk-ReproB-4G.meta mem=16G (run named on the line)
+OK        code/repro/README.md:49                    '1 min 18 s'                 results/repro/chk-ReproB-4G.meta wall (run named on the line)
+OK        code/repro/README.md:50                    '32,775,908 B'               results/repro/l4l-ReproB.info size= (run named on the line)
+OK        code/repro/README.md:50                    '3.8 s'                      results/repro/export-ReproB.meta wall (run named on the line)
+OK        code/repro/README.md:51                    '6.5 s'                      results/repro/l4l-ReproB.meta wall (run named on the line)
+OK        code/repro/README.md:51                    '0.32 GB'                    results/repro/l4l-ReproB.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:52                    '5.3 s'                      results/repro/l4l-ReproB-s409600-.meta wall (run named on the line)
+OK        code/repro/README.md:52                    '0.31 GB'                    results/repro/l4l-ReproB-s409600-.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:53                    '15 s'                       results/repro/l4l-ReproB-s409600-1000000.meta wall (run named on the line)
+OK        code/repro/README.md:53                    '3.27 GB'                    results/repro/l4l-ReproB-s409600-1000000.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:54                    '16 GiB'                     results/repro/l4l-reproA-head.meta mem=16G (run named on the line)
+OK        code/repro/README.md:54                    '7 min 25 s'                 results/repro/l4l-reproA-head.meta wall (run named on the line)
+OK        code/repro/README.md:54                    '16.94 GB'                   results/repro/l4l-reproA-head.mem 19:13:16 (run named on the line)
+OK        code/repro/README.md:61                    '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        code/repro/README.md:70                    '1 min 9 s'                  results/repro/leanchecker-moduli.meta wall (run named on the line)
+OK        code/repro/README.md:70                    '13.06 GB'                   results/repro/leanchecker-moduli.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:71                    '22 s'                       results/repro/leanchecker-moduli-stack.meta wall (run named on the line)
+OK        code/repro/README.md:71                    '3.71 GB'                    results/repro/leanchecker-moduli-stack.meta cgroup memory.peak (run named on the line)
+OK        code/repro/README.md:72                    '25 s'                       results/repro/chk-Moduli-409600.meta wall (run named on the line)
+OK        code/repro/README.md:72                    '5.49 GB'                    results/repro/chk-Moduli-409600.meta cgroup memory.peak (run named on the line)
+OK        paper/paper.tex:50                         '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        paper/paper.tex:53                         '3 min 39 s'                 results/logs/main-l4l-m-after.log.meta start..end
+OK        paper/paper.tex:53                         '1.85 GB'                    results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB
+OK        paper/paper.tex:58                         '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        paper/paper.tex:74                         '8.7 GB'                     results/logs/l4l-dTH4.log.meta .mem 11:27:48
+OK        paper/paper.tex:74                         '6.5 min'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem offset 11:17:05
+OK        paper/paper.tex:75                         '0.96 GB'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:11:35
+OK        paper/paper.tex:76                         '0.96 GB'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:11:35
+OK        paper/paper.tex:85                         '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        paper/paper.tex:144                        '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        paper/paper.tex:144                        '20 min 40 s'                results/logs/main-l4l-m-before.log.meta start..end
+OK        paper/paper.tex:145                        '77,924 declarations'        results/logs/main-l4l-m-after-r1.log.meta checker
+OK        paper/paper.tex:145                        '3 min 39 s'                 results/logs/main-l4l-m-after.log.meta start..end
+OK        paper/paper.tex:145                        '1.85 GB'                    results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB
+OK        paper/paper.tex:146                        '77,926 declarations'        results/logs/main-l4l-m-before-aux2.log.meta checker
+OK        paper/paper.tex:146                        '2 min 35 s'                 results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem offset 11:13:05
+OK        paper/paper.tex:146                        '1.85 GB'                    results/logs/main-l4l-m-after.log.meta MaxRSS 1811272 KiB
+OK        paper/paper.tex:153                        '0.9 GB'                     results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:11:05
+OK        paper/paper.tex:153                        '2 min'                      results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem offset 11:11:35
+OK        paper/paper.tex:153                        '30.8 GB'                    results/logs/main-l4l-m-before.log.meta .mem 13:20:17
+OK        paper/paper.tex:153                        '18 min'                     results/logs/l4l-orig.log.meta .mem offset 11:46:06
+OK        paper/paper.tex:166                        '0.87 GB'                    results/logs/l4l-a-tiltTheoryR._proof_9.log.meta MaxRSS 854316 KiB
+OK        paper/paper.tex:167                        '0.84 GB'                    results/logs/l4l-compact-tilt.log.meta .mem 11:13:53
+OK        paper/paper.tex:168                        '10 GiB'                     results/logs/l4l-a-tiltTheoryC._proof_1.log.meta memmax=10G
+OK        paper/paper.tex:176                        '64 GiB'                     results/logs/l4l-orig.log.meta memmax=64G
+OK        paper/paper.tex:176                        '36 min'                     results/logs/l4l-orig.log.meta start..end
+OK        paper/paper.tex:177                        '32 GiB'                     results/logs/l4l-patched-full.log.meta memmax=32G
+OK        paper/paper.tex:177                        '26 min'                     results/logs/l4l-orig.log.meta .mem offset 11:54:07
+OK        paper/paper.tex:178                        '1 min 59 s'                 results/logs/l4l-dPerf.log.meta start..end
+OK        paper/paper.tex:178                        '0.96 GB'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:11:35
+OK        paper/paper.tex:179                        '2 min 41 s'                 results/logs/l4l-compact-tilt.log.meta start..end
+OK        paper/paper.tex:179                        '0.97 GB'                    results/logs/l4l-compact-tilt.log.meta MaxRSS 947048 KiB
+OK        paper/paper.tex:180                        '20 min'                     results/logs/l4l-orig.log.meta .mem offset 11:48:06
+OK        paper/paper.tex:180                        '23.7 GB'                    results/logs/l4l-vC.log.meta .mem 11:18:20
+OK        paper/paper.tex:182                        '6 min 31 s'                 results/logs/l4l-dTH4.log.meta start..end
+OK        paper/paper.tex:182                        '8.7 GB'                     results/logs/l4l-dTH4.log.meta .mem 11:27:48
+OK        paper/paper.tex:183                        '2 min 48 s'                 results/logs/l4l-dTH2.log.meta start..end
+OK        paper/paper.tex:183                        '0.96 GB'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:11:35
+OK        paper/paper.tex:184                        '2 min 45 s'                 results/logs/l4l-dTH3.log.meta start..end
+OK        paper/paper.tex:184                        '0.96 GB'                    results/logs/l4l-a-tiltTheoryC._proof_2.log.meta .mem 11:11:35
+OK        paper/paper.tex:198                        '35 min 13 s'                results/logs/l4l-patched-full.log.meta start..end
+OK        paper/paper.tex:198                        '6.60 GB'                    results/logs/l4l-patched-full.log.meta MaxRSS 6448656 KiB
+OK        paper/paper.tex:199                        '2 h 35 min'                 Sutherland page excerpt
+OK        paper/paper.tex:199                        '332 GB'                     Sutherland page excerpt
+OK        paper/paper.tex:203                        '137,296th declaration'      results/logs/main-l4l-m-full-stack8m.log.meta log lines
+OK        paper/paper.tex:206                        '11 min 9 s'                 results/logs/main-l4l-m-full-stack8m.log.meta start..end
+OK        paper/paper.tex:206                        '6.45 GB'                    results/logs/main-l4l-m-full-stack8m.log.meta MaxRSS 6301740 KiB
+OK        paper/paper.tex:207                        '9 min 5 s'                  results/logs/l4l-orig.log.meta .mem offset 11:38:06
+OK        paper/paper.tex:207                        '6.46 GB'                    results/logs/main-l4l-m-full-unpatched.log.meta MaxRSS 6304432 KiB
+OK        paper/paper.tex:212                        '4 GiB'                      results/logs/main-l4l-qp-rd5m-stack4g.log.meta LEAN_STACK_SIZE_KB=4194304
+OK        paper/paper.tex:212                        '2.28 GB'                    results/logs/main-l4l-qp-default.log.meta MaxRSS 2229600 KiB
+OK        paper/paper.tex:213                        '3.52 GB'                    results/logs/main-l4l-qp-rd500k-stack1g.log.meta MaxRSS 3436692 KiB
+OK        paper/paper.tex:213                        '1 GiB'                      results/logs/main-l4l-qp-rd2m-stack1g.log.meta LEAN_STACK_SIZE_KB=1048576
+OK        paper/paper.tex:214                        '9.06 GB'                    results/logs/main-l4l-qp-rd2m-stack1g.log.meta MaxRSS 8846580 KiB
+OK        paper/paper.tex:214                        '4 GiB'                      results/logs/main-l4l-qp-rd5m-stack4g.log.meta LEAN_STACK_SIZE_KB=4194304
+OK        paper/paper.tex:214                        '27.17 GB'                   results/logs/main-l4l-qp-rd5m-stack4g.log.meta MaxRSS 26534792 KiB
+OK        paper/paper.tex:229                        '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        paper/paper.tex:238                        '7.4 s'                      results/repro/lean-ReproA.meta wall
+OK        paper/paper.tex:238                        '2.2 s'                      results/repro/leanchecker-ReproA1.meta wall
+OK        paper/paper.tex:238                        '0.20 GB'                    results/logs/l4l-a-tiltTheoryC._proof_1.log.meta .mem 11:10:34
+OK        paper/paper.tex:239                        '16 GiB'                     results/logs/l4l-compact-tilt.log.meta memmax=16G
+OK        paper/paper.tex:239                        '6 min 51 s'                 results/repro/l4l-reproA.meta wall
+OK        paper/paper.tex:241                        '1 min 14 s'                 results/logs/builds.txt start..end
+OK        paper/paper.tex:241                        '1.55 GB'                    results/repro/l4l-reproA_same.meta cgroup memory.peak
+OK        paper/paper.tex:251                        '0.8 s'                      results/repro/lean-ReproB-default.meta wall
+OK        paper/paper.tex:252                        '1.1 s'                      results/repro/lean-ReproBnm.meta wall
+OK        paper/paper.tex:254                        '1 min 3 s'                  results/repro/leanchecker-ReproB.meta wall
+OK        paper/paper.tex:254                        '9.09 GB'                    results/repro/leanchecker-ReproB.meta cgroup memory.peak
+OK        paper/paper.tex:255                        '21 s'                       results/repro/chk-ReproB-409600.meta wall
+OK        paper/paper.tex:255                        '3.81 GB'                    results/repro/chk-ReproB-409600.meta cgroup memory.peak
+OK        paper/paper.tex:256                        '6.5 s'                      results/repro/l4l-ReproB.meta wall
+OK        paper/paper.tex:256                        '0.32 GB'                    results/repro/l4l-ReproB.meta cgroup memory.peak
+OK        paper/paper.tex:280                        '2 h 35 min'                 Sutherland page excerpt
+OK        paper/paper.tex:280                        '332 GB'                     Sutherland page excerpt
+OK        paper/paper.tex:281                        '2 h 12 min'                 Sutherland page excerpt
+OK        paper/paper.tex:281                        '7,917,635 ms'               Sutherland page excerpt
+
+SUMMARY: 490 OK, 10 EXEMPT, 0 MISMATCH, 0 NO-SOURCE
