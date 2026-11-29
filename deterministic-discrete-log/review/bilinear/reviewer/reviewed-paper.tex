@@ -1,0 +1,69 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A conditional square-root-of-log time saving for prime-field discrete logarithms via a bilinear character sum}
+\author{Independent review draft}
+\date{29 November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For $a,h\in\mathbb F_p^\times$, multiplicative orthogonality detects $a^i=h$ by summing $h^j a^{-ij}$ over $0\le j<p-1$. The only product of two unknown words in this sum is the ordinary integer $ij$. We group the digits of $j$ and $ij$, evaluate fixed-base powers locally, and expand their least residues into bits outside the network. Every contraction then counts Boolean assignments at linear two-adic precision. Assuming the closed Boolean contraction theorem and the linear-edge parsimonious integer multiplier used by Liu, Zhang and Ren, this gives deterministic $2^{O(b/\sqrt{\log b})}$ bit time and polynomial working space, where $b=\lceil\log_2 p\rceil$. The algorithm returns the least logarithm or reports nonmembership. All preparation is charged to the given input; no primitive root, factorization of $p-1$, or prime-distribution estimate is needed by this reduction.
+\end{abstract}
+
+\section{The finite-field count}
+Let $n=p-1$. For a set $I\subseteq\{0,\ldots,n-1\}$ put
+\[
+   S(I)=\sum_{i\in I}\sum_{j=0}^{n-1}h^j(a^{-1})^{ij}\in\mathbb F_p .
+\]
+For fixed $i$ the inner geometric sum is $n$ if $a^i=h$, and zero otherwise: $h a^{-i}$ is a unit of order dividing $n$. Thus the least residue of $n^{-1}S(I)$ is exactly the \emph{integer} number of solutions in $I$, because the count is at most $n<p$. This uses neither a generator promise nor knowledge of the order of $a$.
+
+For a primitive root $g$ the corresponding first moment is the classical type of formula
+$\log_g h=n^{-1}\sum_{i,j<n}i h^j g^{-ij}$ in $\mathbb F_p$, using exponents starting at zero. The bilinear kernel is already present in G. C. Meletiou, Eqs.~(7)--(10), with an earlier prime-field polynomial formula credited to A. L. Wells. We use restricted unweighted exponent counts so that the same reduction also detects nonmembership and handles nonprimitive bases. The proposed complexity improvement is in evaluating those counts by closed Boolean contractions; no priority is claimed for the character identity.
+
+\begin{theorem}
+Assume the closed contraction bound of Liu--Zhang--Ren (LZR), Theorem~2.2, and their uniform parsimonious multiplication gadget, Lemma~2.3. Given one prime $p$ and arbitrary units $a,h$, membership of $h$ in $\langle a\rangle$ and its least nonnegative logarithm when present are computable deterministically in $2^{O(b/\sqrt{\log b})}$ bit operations and $\operatorname{poly}(b)$ working space in their multitape model.
+\end{theorem}
+
+\section{Boolean contractions at linear precision}
+We describe $I=[0,m)$, $0\le m\le n$, with an optional prescribed bit of $i$. Use two $b$-bit input words $i,j$ and the LZR gadget for their \emph{full} $2b$-bit output $z=ij$. Impose $i<m$ and $j<n$ by ordinary bit comparisons with constants. For example propagate the unique borrow of the unsigned subtraction from least to most significant position, starting at zero and requiring final borrow one. A prescribed input bit adds a unary predicate. These constraints add $O(b)$ edges.
+
+Partition the bit positions of $j$ and of $z$ separately into consecutive blocks of width at most $w=\lceil b^{3/4}\rceil$ (an integer fourth-root computation suffices). There are $r=\lceil b/w\rceil+\lceil2b/w\rceil=O(b^{1/4}+1)$ blocks. A block with offset $s$ and local unsigned value $v$ contributes the canonical integer
+\[
+ W_B(v)=
+ \begin{cases}
+ [h^{2^s v}]_p,&B\text{ belongs to }j,\\
+ [(a^{-1})^{2^s v}]_p,&B\text{ belongs to }z.
+ \end{cases}
+\]
+Offsets refer to the original word. An empty power contributes one, and a short final block uses its actual width. The product of these \emph{integers}, reduced modulo $p$, is the desired integrand. Computing $a^{-1}$ uses Euclidean division. Each local value needs polynomial bit time and space by modular exponentiation: the exponent has at most $2b$ bits.
+
+For each tuple $t=(t_B)_B\in\{0,\ldots,b-1\}^r$, put a Boolean tensor at block $B$ returning bit $t_B$ of $W_B(v)$. Denote by $C_t$ the number of accepting assignments of the resulting closed network. Then
+\[
+    S(I) = \sum_t 2^{\sum_B t_B} C_t \pmod p .                 \tag{1}
+\]
+Indeed this is the distributive expansion of the ordinary binary representations of all $W_B$. It is valid pointwise before summing over $i,j$. Each permitted input pair with all selected bits one has exactly one internal extension by parsimony, and all other pairs contribute zero. In particular $0\le C_t\le n^2<2^{2b}$. Use the ring $\mathbb Z/2^{2b+1}\mathbb Z$ with truncation length one. Its returned residue recovers the exact nonnegative $C_t$; only then reduce and accumulate (1) modulo the odd prime. There is no asserted homomorphism between these two coefficient rings.
+
+Each new block has at most $w$ incident bit edges. The old multiplier has $O(b)$ edges and degree $O(b^{3/4})$; the new ports together number $3b$. Shared bits, including $j$ read by both the multiplier and the weight, use the bounded-degree equality wiring of LZR Eq.~(2.1). Subdividing edges for bipartiteness has constant edge overhead and unique extensions. The entire network has $O(b)$ edges, polynomially many vertices, polynomial description length and maximum degree $O(b^{3/4})$. No truth table of size $2^w$ is materialized. An entry algorithm uses the stored input and the block position and selected bit. The multiplier is built once from its given uniform construction; describing or copying it per query costs polynomial time. With $s=C(b+1)$ for a fixed sufficiently large constant, the edge count, degree ceiling $\lceil s^{9/10}\rceil$, precision $2b+1$, truncation length one and uniform local entry cost all meet Theorem~2.2. Fixed small lengths may equivalently be handled by exhaustive search.
+
+The theorem therefore prices each closed Boolean count at $2^{O(b/\sqrt{\log b})}$ deterministic bit time and polynomial space. The $b^r$ outer choices multiply the time by $2^{O(b^{1/4}\log(b+2))}$, absorbed in this bound. Stream one digit tuple, network, residue and modular coefficient at a time. A power of two in (1) is computed modulo $p$ and need not be stored as an exponentially long integer. None of the contractions runs at precision $O(b^2)$.
+
+\section{Recovery and scope}
+First compute the total count $c$ on $[0,n)$. If $c=0$, report nonmembership. Otherwise there are $c=n/\operatorname{ord}(a)$ solutions in that interval; set $d=n/c$. In $[0,d)$ there is exactly one solution. For each of its $b$ bit positions repeat the count with that bit set to one. Each recovered integer count is zero or one, and these bits give the least logarithm. The final power is checked directly. The special cases $a=1$, $h=1$ and $p=2$ obey the same formulas (one can handle $p=2$ separately). The multiplicative order, the generator and the existence of a smooth decomposition are not inputs.
+
+\paragraph{Optional single outer pass.}
+The committee referee suggested a first moment. Write $c$ for the exact count and $m_1$ for the sum of matching exponents on $[0,n)$ reduced modulo $p$. With $c>0$ and $d=n/c$, the least solution is the least residue of
+\[
+ c^{-1}\left(m_1-d\,c(c-1)/2\right)\pmod p,
+\]
+since the solutions form the progression $x_0+jd$, $0\le j<c$. Compute the triangular number over the integers. Both answers can be packed into the same scalar count for each outer digit tuple. Add a selector, a $b$-bit word $u$ and a $2b$-bit word $v$. The first branch requires $u=v=0$. The second requires $u<i$ and allows every $v$. Thus each previously accepted pair contributes $1+2^{2b}i$ extensions. Guarded bit checks and one ordinary comparison add $O(b)$ edges; distribute the selector with bounded fan-out. The two integer counts for that digit tuple lie below $2^{2b}$ and $2^{3b}$ respectively. Precision $5b+1$ suffices. Unpack by division with remainder by $2^{2b}$ \emph{before} accumulating either answer modulo $p$, then normalize both by $n$. The external digit choices are unchanged. The bit-query version above needs only the simpler parsimonious multiplier and $2b+1$ precision.
+
+\paragraph{Verification.}
+Two independent audits and the committee checked the reduction against the printed D.1 hypotheses. The accompanying Lean module checks the field filter, the integer count recovery and the bit-selection expansion with its two-adic bound. The multiplier, physical wire counts and complexity statement remain paper-level arguments. The finite contraction backend enumerates small inputs and is not an implementation of D.1.
+
+The reduction is specific to the explicit field representation: field powers are computed in the prime subfield itself. It makes no assertion about a generic cyclic group or an elliptic curve. LZR compare their field discrete-log time $2^{O(b/\sqrt{\log\log b})}$ in the imported counting model. Previous independent product-tree proofs derived conditional one-eighth and one-sixth powers of $\log b$. Here the arithmetic interface is the existing two-word multiplier, rather than a conjectural linear-wire many-word product gadget.
+
+\paragraph{Sources.} S. Liu, B. Zhang and K. Ren, \emph{A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem}, \href{https://eprint.iacr.org/2026/3020}{IACR ePrint 2026/3020}, Theorem~2.2, Eq.~(2.1) and Lemma~2.3. The first bound imports OpenAI Appendix~D, Theorem~D.1. Its ordinary initial call suffices. The arbitrary-schedule \texttt{AppendixD4.Closed} premise in the separate Lean audit is not used. G. C. Meletiou, \emph{Explicit form for the discrete logarithm over the field $\mathrm{GF}(p,k)$}, Archivum Mathematicum 29 (1993), 25--28, \href{https://dml.cz/handle/10338.dmlcz/107463}{primary text}; A. L. Wells, \emph{A polynomial form for logarithms modulo a prime}, IEEE Trans. Inform. Theory 30 (1984), 845--846, \href{https://doi.org/10.1109/TIT.1984.1056986}{publisher record}. This is a paper reduction conditional on those stated computational results. The finite checks test the reduction, not a new formal proof of Appendix~D. Literature priority and independent mathematical review are separate questions.
+\end{document}
+

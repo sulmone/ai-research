@@ -1,0 +1,66 @@
+r15 ordinary: 147 boxes; s=2
+  min width: 0.394684969286 (tier 147)
+  min radius: 4.13009607564 (tier 147)
+  min area: 1.00000000568e-21 (tier 147)
+  min G38: 0.131018892364 (tier 147)
+r15 bridges: 2 boxes; s=2
+  min width: 0.0666666666667 (entry 1)
+  min radius: 4.20395130961 (cleanup 1)
+  min area: 0.00695018407229 (cleanup 1)
+  min G38: 0.0433612324072 (cleanup 1)
+r16 ordinary: 30 boxes; s=2
+  min width: 0.593665286234 (tier 30)
+  min radius: 4.75145018664 (tier 30)
+  min area: 0.000100000116 (tier 1)
+  min G38: 0.129164323291 (tier 1)
+r16 bridges: 10 boxes; s=3
+  min width: 0.323036649215 (entry 5)
+  min radius: 4.50738045824 (cleanup 5)
+  min area: 0.00675368474157 (entry 2)
+  min G38: 0.0149644299399 (cleanup 5)
+r17 first ordinary: 100 boxes; s=2
+  min width: 0.626715891435 (tier 100)
+  min radius: 4.80485200016 (tier 100)
+  min area: 1.00000002048e-09 (tier 51)
+  min G38: 0.128172775941 (tier 1)
+r17 first bridges: 22 boxes; s=3
+  min width: 0.119278002631 (entry 11)
+  min radius: 4.49160286967 (cleanup 11)
+  min area: 8.64285e-07 (cleanup 1)
+  min G38: 1.57937056327e-06 (cleanup 3)
+r17 final ordinary: 215 boxes; s=2
+  min width: 0.632505772965 (tier 215)
+  min radius: 4.80770209799 (tier 215)
+  min area: 1.00000000008e-23 (tier 119)
+  min G38: 0.128171833393 (tier 1)
+r17 final bridges: 74 boxes; s=3
+  min width: 0.119220256136 (entry 37)
+  min radius: 4.49167507825 (cleanup 37)
+  min area: 0.00475539955273 (cleanup 1)
+  min G38: 2.02941275428e-22 (cleanup 7)
+r18 first: 23 boxes; s=2
+  min width: 0.267750569677 (entry)
+  min radius: 5.08400003 (ideal 1)
+  min area: 1.01299219289e-08 (ideal 8)
+  min G38: 0.127301049211 (ideal 1)
+r18 final: 41 boxes; s=2
+  min width: 0.267526698323 (entry)
+  min radius: 5.08528785003 (ideal 1)
+  min area: 1.01182958556e-11 (ideal 1)
+  min G38: 0.12729201486 (ideal 1)
+r19 original: 60 boxes; s=2
+  min width: 0.267539017771 (entry)
+  min radius: 5.08534112229 (ideal 1)
+  min area: 1.00000378348e-12 (ideal 10)
+  min G38: 0.127291785161 (ideal 1)
+r19 local: 113 boxes; s=2
+  min width: 0.267567516019 (entry)
+  min radius: 5.08545954139 (ideal 1)
+  min area: 1.00004058754e-22 (ideal 17)
+  min G38: 0.127291288057 (ideal 1)
+r20: 120 boxes; s=2
+  min width: 0.267567516019 (entry)
+  min radius: 5.08545954139 (ideal 1)
+  min area: 1.00007660951e-22 (ideal 20)
+  exact: 4000306438034534475056722714492931614879104802802274372617516697989531066136591325593973452255472447/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  min G38: 0.127291288057 (ideal 1)

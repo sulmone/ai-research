@@ -1,0 +1,2 @@
+Primes, arbitrary-unit instances, exponent pairs: 14 7709 9213041
+Nonmembership and nonprimitive-base instances: 3455 4990

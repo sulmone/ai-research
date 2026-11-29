@@ -1,0 +1,29 @@
+%% rounds/r12.tex -- round 12.
+\section{Round 12: a finite chain of rational corrections}\label{sec:r12}
+\statusline{r12}
+
+\paragraph{Idea.} The rational cofactor of an auxiliary relation may
+itself contain large primes, including the requested prime again. Thirty
+tiers handle this: tier $j$ represents a requested prime by an atom with
+$B$-smooth norm, and its rational cofactor may use primes up to the
+ceiling of tier $j-1$; tier one ends at $B$. Each substitution consumes a
+tier, so the recursion is finite.
+
+\paragraph{Parameters.} $\kappa=1.2023$, $b=.82889$, $T=.59472$,
+$q_0=.64$, $r=.32$, $s=.51$, $\xi=10^{-8}$, $m=65536$, and elliptic
+screens with $l=.70710678$, $t'=.70710679$. With $J=c-b-2\xi$ and
+$u_0=1$ the tiers are
+\[
+ k_j=\frac{2(1+1/u_{j-1})}{3bJ},\qquad g_j=\frac{3J}{2k_j},\qquad
+ u_j=10^{-10}\Bigl\lfloor10^{10}\Bigl(2g_j-\frac{J+3\xi}b\Bigr)\Bigr\rfloor .
+\]
+
+\paragraph{Proof points.} \PROVED\ The number of occurrences grows by at
+most a fixed power of $n$. The individual-prime supply estimate survives
+overlapping prime ranges, at a cost polynomial in $n$.
+
+\paragraph{Ledger and exclusion.} All auxiliary tiers tie at
+$\cexact{r12}$; the private screens follow at $2.0178970798969$ and the
+old near search at $2.0178959654$. For the stated chain of estimates,
+every finite depth fails at budget $201789/100000$, even with free
+auxiliary degrees.

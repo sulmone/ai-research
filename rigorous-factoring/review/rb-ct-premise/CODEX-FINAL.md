@@ -1,0 +1,5 @@
+**USE IS SOUND for T3 rounds r05–r07.** Cureton–Thorner Theorem 1.1 gives the same unconditional \(31/32\) zero-free boundary for every number field. Both endpoints of T3’s probe interval meet the Lagarias–Odlyzko threshold as the degree grows. The short-probe argument therefore needs no additional GRH hypothesis or Galois closure over \(\mathbb Q\). [Full audit](RESULT.md)
+
+The Lean replay covers the exact Dedekind strip. I checked the existing replay records and verified the deduction from the strip to the probe count on paper.
+
+The brief has one citation error. The supplement correctly cites **Hexagon 2610.00200v2**. The matching arXiv number belongs to an unrelated geometry paper. [Cureton–Thorner, p. 3](https://hexagonmath.org/pdf/2610.00200v2#page=3) · [arXiv record](https://arxiv.org/abs/2610.00200v2)

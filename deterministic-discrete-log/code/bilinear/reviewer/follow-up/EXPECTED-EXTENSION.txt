@@ -1,0 +1,4 @@
+Field size / unit pairs / full counts reaching the characteristic: 4 9 1
+Field size / unit pairs / full counts reaching the characteristic: 8 49 1
+Field size / unit pairs / full counts reaching the characteristic: 9 64 3
+Field size / unit pairs / full counts reaching the characteristic: 25 576 17

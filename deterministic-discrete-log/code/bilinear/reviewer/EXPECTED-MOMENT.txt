@@ -1,0 +1,2 @@
+Packed full-interval reductions: 301 with integer first moment at least p: 35
+Auxiliary Boolean multiplicities matched at every input of widths 1, 2, 3.

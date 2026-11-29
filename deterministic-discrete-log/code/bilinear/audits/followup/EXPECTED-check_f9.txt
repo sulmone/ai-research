@@ -1,0 +1,1 @@
+F9 coordinate-bit queries and membership agreed with all 64 orbit answers (43 members, 21 nonmembers).

@@ -1,0 +1,32 @@
+Pivot (triangular-rank) design: conditional floors, Lambda units
+  GNFS 1.9229994   current private-row floor (c2) 1.9463663
+-- T-opt-1: floor 1.9454866  D=0.9163  T=0.778  guards ok
+     kappa=1.4339 r=0.9163 a=0.9510 cp=0.8448
+     rational pivots            1.9454866  <- binds
+     algebraic pivots           1.9454866  <- binds
+     private rows c_p + P       1.9454866  <- binds
+     private terminal tier      1.8545706
+     dependence 2D              1.8326218
+     products 35D/17            1.8865224
+-- T-opt-M: floor 1.9454866  D=0.9434  T=0.778  guards ok
+     kappa=1.4339 r=0.9434 a=0.9434 delta=0.0000 cp=0.8448
+     rational pivots            1.9454866  <- binds
+     algebraic pivots           1.9454866  <- binds
+     private rows c_p + P       1.9454866  <- binds
+     private terminal tier      1.8248837
+     dependence 2D              1.8868896
+     products 35D/17            1.9423864
+-- T-rig-1: floor 1.9464465  D=0.8427  T=0.738  guards ok
+     kappa=1.4244 r=0.8427 a=0.8427 cp=0.8427
+     rational pivots            1.9464465  <- binds
+     private rows c_p + P       1.9464465  <- binds
+     private terminal tier      1.9464465  <- binds
+     dependence 2D              1.6853428
+     products 35D/17            1.7349117
+-- T-rig-M: floor 1.9491839  D=0.8460  T=0.742  guards ok
+     kappa=1.3307 r=0.8460 a=0.8460 delta=0.0000 cp=0.8460
+     rational pivots            1.9491839  <- binds
+     private rows c_p + P       1.9491839  <- binds
+     private terminal tier      1.9491803
+     dependence 2D              1.6919493
+     products 35D/17            1.7417126

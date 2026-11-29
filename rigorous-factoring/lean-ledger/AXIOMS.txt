@@ -1,0 +1,5 @@
+'Ledger.fineLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ledger.sqrtBrackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ledger.allocatedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ledger.probeRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ledger.tupleScales' depends on axioms: [propext]

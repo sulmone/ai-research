@@ -1,0 +1,5 @@
+GNFS: 1.92299942707654
+Full-rate .757 terminal pivot: 2.003563544651
+Allowed distinct terminal-pivot count exponent: 0.676435882426
+Saving required in the count exponent: 0.080564117574
+Illustrative .90 row-only cost: 1.921682006323 private-screen lower charge: 2.000642416298

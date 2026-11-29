@@ -1,0 +1,222 @@
+path	unit	locations
+ai-research/grh-lean-consequences/NOVELTY.md	line	47,48
+ai-research/grh-lean-consequences/README.md	line	82,138,139,453
+ai-research/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+ai-research/grh-lean-consequences/paper/paper.tex	line	110,380
+ai-research/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/PROCESS-LOG.md	line	361
+research/committee/pack/sources/eprint-2026-3020/review.md	line	166,167,228,234
+research/followups/G5/RESULT.md	line	14,95,96,127
+research/followups/G5/STATUS.md	line	6,32
+research/followups/G5/author-note-DRAFT.md	line	10
+research/index-root/PROCESS-LOG.md	line	361
+research/next/committee/BRIEF-NEXT.md	line	152
+research/next/committee/astra.log	line	165,1026,1219
+research/next/committee/carbon/request-body.json	line	1
+research/next/handoff-review/ai-research-amended/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/handoff-review/ai-research-amended/grh-lean-consequences/README.md	line	82,138,139,450
+research/next/handoff-review/ai-research-amended/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/handoff-review/ai-research-amended/grh-lean-consequences/paper/paper.tex	line	109,376
+research/next/handoff-review/ai-research-amended/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/next/handoff-review/ai-research-copy/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/handoff-review/ai-research-copy/grh-lean-consequences/README.md	line	79,135,136,439
+research/next/handoff-review/ai-research-copy/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/handoff-review/ai-research-copy/grh-lean-consequences/paper/paper.tex	line	108,365
+research/next/handoff-review/ai-research-copy/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/next/handoff-review/amended-current-release.patch	line	501
+research/next/handoff-review/backup/ai-research-pre-apply-1821/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/handoff-review/backup/ai-research-pre-apply-1821/grh-lean-consequences/README.md	line	79,135,136,439
+research/next/handoff-review/backup/ai-research-pre-apply-1821/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/handoff-review/backup/ai-research-pre-apply-1821/grh-lean-consequences/paper/paper.tex	line	108,365
+research/next/handoff-review/backup/ai-research-pre-apply-1821/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/next/handoff-review/handoff-round-release.patch	line	25822
+research/next/handoff-review/stage/ai-research/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/handoff-review/stage/ai-research/grh-lean-consequences/README.md	line	82,138,139,451
+research/next/handoff-review/stage/ai-research/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/handoff-review/stage/ai-research/grh-lean-consequences/paper/paper.tex	line	109,377
+research/next/handoff-review/stage/ai-research/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/next/handoff-review/stage/base/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/handoff-review/stage/base/grh-lean-consequences/README.md	line	79,135,136,439
+research/next/handoff-review/stage/base/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/handoff-review/stage/base/grh-lean-consequences/paper/paper.tex	line	108,365
+research/next/handoff-review/stage/base/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/next/handoff-review/stage/final/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/handoff-review/stage/final/grh-lean-consequences/README.md	line	82,138,139,451
+research/next/handoff-review/stage/final/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/handoff-review/stage/final/grh-lean-consequences/paper/paper.tex	line	109,377
+research/next/handoff-review/stage/final/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/next/night-1127/ar-readme/PATCH.diff	line	382
+research/next/night-1127/ar-readme/codex.log	line	807,863,864,1178,2347,4021
+research/next/night-1127/ar-readme/stage/ai-research/grh-lean-consequences/README.md	line	81,136,137,457
+research/next/night-1127/ar-readme/stage/site/SOURCES.md	line	87
+research/next/night-1127/ar-readme/stage/site/projects.html	line	237
+research/next/night-1127/dlp-premise/codex.log	line	4559,4560,5536,5562,5814,5818,5840,6087,6088,6488
+research/next/night-1127/map-fix/map/INDEX.md	line	1458
+research/next/night-1127/map-fix/map/additions.yaml	line	498
+research/next/night-1127/map-fix/map/graph.yaml	line	15145
+research/next/night-1127/map-fix2/map/INDEX.md	line	1590
+research/next/night-1127/map-fix2/map/additions.yaml	line	498
+research/next/night-1127/map-fix2/map/graph.yaml	line	25416
+research/next/night-1127/rb-dlp-kernel/codex.log	line	4441,4456,4457,4476,4477,4581,4620
+research/next/night-1127/research-map/codex.log	line	1902,6353
+research/next/supplements-review/src/sharp/corrections/committee-amended-after-d.patch	line	506
+research/next/supplements-review/tree-copy/ai-research/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/supplements-review/tree-copy/ai-research/grh-lean-consequences/README.md	line	82,138,139,451
+research/next/supplements-review/tree-copy/ai-research/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/supplements-review/tree-copy/ai-research/grh-lean-consequences/paper/paper.tex	line	109,377
+research/next/supplements-review/tree-copy/ai-research/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/next/supplements-review/tree-work/a/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/supplements-review/tree-work/a/grh-lean-consequences/README.md	line	82,138,139,451
+research/next/supplements-review/tree-work/a/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/supplements-review/tree-work/a/grh-lean-consequences/paper/paper.tex	line	109,377
+research/next/supplements-review/tree-work/a/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/next/supplements-review/tree-work/b/grh-lean-consequences/NOVELTY.md	line	47,48
+research/next/supplements-review/tree-work/b/grh-lean-consequences/README.md	line	82,138,139,451
+research/next/supplements-review/tree-work/b/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/next/supplements-review/tree-work/b/grh-lean-consequences/paper/paper.tex	line	109,377
+research/next/supplements-review/tree-work/b/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/A/DEFENSE-R1.md	line	38
+research/publish/A/NOVELTY.md	line	47,48
+research/publish/A/README.md	line	58,114,115,415
+research/publish/d-addendum/tree/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/d-addendum/tree/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/d-addendum/tree/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/d-addendum/tree/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/d-addendum/tree/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/gpl-release/rehearsal/ai-research/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/gpl-release/rehearsal/ai-research/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/gpl-release/rehearsal/ai-research/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/gpl-release/rehearsal/ai-research/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/gpl-release/rehearsal/ai-research/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/release-candidate/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/release-candidate/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/release-candidate/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/release-candidate/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/release-candidate/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/A/astra-r1.log	line	650,1110,1443,1455,1830,2387,2399
+research/publish/review/A/carbon/request-body.json	line	1
+research/publish/review/A/inline.md	line	52,385,397,503
+research/publish/review/A/pkg/NOVELTY.md	line	37
+research/publish/review/A/pkg/README.md	line	27,360,372
+research/publish/review/A/r2/out-carbon/carbon/request-body.json	line	1
+research/publish/review/A/r2/out-carbon/inline.md	line	69,124,125,419,531,598,599
+research/publish/review/A/r2/out-carbon/pkg/DEFENSE-R1.md	line	38
+research/publish/review/A/r2/out-carbon/pkg/NOVELTY.md	line	47,48
+research/publish/review/A/r2/out-carbon/pkg/README.md	line	53,108,109,403
+research/publish/review/A/r2/out/carbon/request-body.json	line	1
+research/publish/review/A/r2/out/inline.md	line	69,124,125,419,531,598,599
+research/publish/review/A/r2/out/pkg/DEFENSE-R1.md	line	38
+research/publish/review/A/r2/out/pkg/NOVELTY.md	line	47,48
+research/publish/review/A/r2/out/pkg/README.md	line	53,108,109,403
+research/publish/review/A/r3/out/carbon/request-body.json	line	1
+research/publish/review/A/r3/out/inline.md	line	106,161,162,459,582,583
+research/publish/review/A/r3/out/pkg/DEFENSE-R1.md	line	38
+research/publish/review/A/r3/out/pkg/NOVELTY.md	line	47,48
+research/publish/review/A/r3/out/pkg/README.md	line	55,110,111,408
+research/publish/review/A/report/out/carbon/request-body.json	line	1
+research/publish/review/A/report/out/inline.md	line	119,337,490,546,547,849,973,974
+research/publish/review/A/report/out/pkg/NOVELTY.md	line	47,48
+research/publish/review/A/report/out/pkg/README.md	line	76,132,133,435
+research/publish/review/A/report/out/pkg/paper.tex	line	102,320
+research/publish/review/A/report/out/pkg/paper/paper.pdf	PDF page	2,5
+research/publish/review/A/report/out/pkg/paper/paper.tex	line	102,320
+research/publish/review/A/report/out/pkg/review/DEFENSE-R1.md	line	38
+research/publish/review/handoff/amended-current-release.patch	line	501
+research/publish/review/handoff/r1/carbon/request-body.json	line	1
+research/publish/review/handoff/r1/inline-full.md	line	705
+research/publish/review/handoff/r1/inline.md	line	707
+research/publish/review/handoff/r1/pkg/amended-current-release.patch	line	501
+research/publish/review/release/candidate-before/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/candidate-before/grh-lean-consequences/README.md	line	82,138,139,451
+research/publish/review/release/candidate-before/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/candidate-before/grh-lean-consequences/paper/paper.tex	line	109,377
+research/publish/review/release/candidate-before/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/kimi/out/pkg/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/kimi/out/pkg/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/kimi/out/pkg/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/kimi/out/pkg/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/kimi/out/pkg/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/patch2/repo/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/patch2/repo/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/patch2/repo/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/patch2/repo/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/patch2/repo/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/patch2/verify/live/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/patch2/verify/live/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/patch2/verify/live/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/patch2/verify/live/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/patch2/verify/live/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/patch3/repo/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/patch3/repo/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/patch3/repo/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/patch3/repo/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/patch3/repo/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/patch3/verify/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/patch3/verify/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/patch3/verify/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/patch3/verify/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/patch3/verify/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/patch4/repo/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/patch4/repo/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/patch4/repo/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/patch4/repo/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/patch4/repo/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/patch4/verify/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/patch4/verify/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/patch4/verify/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/patch4/verify/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/patch4/verify/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/patchwork/repo/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/patchwork/repo/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/patchwork/repo/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/patchwork/repo/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/patchwork/repo/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/r1/carbon/request-body.json	line	1
+research/publish/review/release/r1/inline-full.md	line	242,298,299,611,735,736
+research/publish/review/release/r1/inline.md	line	244,300,301,613,737,738
+research/publish/review/release/r1/pkg/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/r1/pkg/grh-lean-consequences/README.md	line	82,138,139,451
+research/publish/review/release/r1/pkg/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/r1/pkg/grh-lean-consequences/paper/paper.tex	line	109,377
+research/publish/review/release/r1/pkg/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/review/release/r2/out/carbon/request-body.json	line	1
+research/publish/review/release/r2/out/inline-full.md	line	461,517,518,832,956,957
+research/publish/review/release/r2/out/inline.md	line	463,519,520,834,958,959
+research/publish/review/release/r2/out/pkg/grh-lean-consequences/NOVELTY.md	line	47,48
+research/publish/review/release/r2/out/pkg/grh-lean-consequences/README.md	line	82,138,139,453
+research/publish/review/release/r2/out/pkg/grh-lean-consequences/paper/paper.pdf	PDF page	2,6
+research/publish/review/release/r2/out/pkg/grh-lean-consequences/paper/paper.tex	line	110,380
+research/publish/review/release/r2/out/pkg/grh-lean-consequences/review/DEFENSE-R1.md	line	38
+research/publish/site-full-backup-1127/SOURCES.md	line	81
+research/publish/site-full-backup-1127/projects.html	line	232
+research/publish/site-full/SOURCES.md	line	88
+research/publish/site-full/projects.html	line	237
+research/publish/site-refresh-committee-1127/kimi/in/GC-NOVELTY.md	line	47,48
+research/publish/site-refresh-committee-1127/kimi/in/GC-README.md	line	82,138,139,453
+research/publish/site-refresh-committee-1127/kimi/in/site-SOURCES.md	line	88
+research/publish/site-refresh-committee-1127/kimi/in/site-projects.html	line	237
+research/publish/site-refresh-committee-1127/kimi/out/pkg/GC-NOVELTY.md	line	47,48
+research/publish/site-refresh-committee-1127/kimi/out/pkg/GC-README.md	line	82,138,139,453
+research/publish/site-refresh-committee-1127/kimi/out/pkg/site-SOURCES.md	line	88
+research/publish/site-refresh-committee-1127/kimi/out/pkg/site-projects.html	line	237
+research/publish/site-refresh-committee-1127/r1/in/GC-README.md	line	82,138,139,453
+research/publish/site-refresh-committee-1127/r1/in/site-SOURCES.md	line	88
+research/publish/site-refresh-committee-1127/r1/in/site-projects.html	line	237
+research/publish/site-refresh-committee-1127/r1/out/carbon/request-body.json	line	1
+research/publish/site-refresh-committee-1127/r1/out/inline-full.md	line	358,414,415,729,1727,1961
+research/publish/site-refresh-committee-1127/r1/out/inline.md	line	360,416,417,731,1729,1963
+research/publish/site-refresh-committee-1127/r1/out/pkg/GC-README.md	line	82,138,139,453
+research/publish/site-refresh-committee-1127/r1/out/pkg/site-SOURCES.md	line	88
+research/publish/site-refresh-committee-1127/r1/out/pkg/site-projects.html	line	237
+research/publish/site-refresh-committee-1127/r2/in/GC-NOVELTY.md	line	47,48
+research/publish/site-refresh-committee-1127/r2/in/GC-README.md	line	82,138,139,453
+research/publish/site-refresh-committee-1127/r2/in/site-SOURCES.md	line	88
+research/publish/site-refresh-committee-1127/r2/in/site-projects.html	line	237
+research/publish/site-refresh-committee-1127/r2/out/carbon/request-body.json	line	1
+research/publish/site-refresh-committee-1127/r2/out/inline-full.md	line	409,410,563,619,620,934,1932,2166
+research/publish/site-refresh-committee-1127/r2/out/inline.md	line	411,412,565,621,622,936,1934,2168
+research/publish/site-refresh-committee-1127/r2/out/pkg/GC-NOVELTY.md	line	47,48
+research/publish/site-refresh-committee-1127/r2/out/pkg/GC-README.md	line	82,138,139,453
+research/publish/site-refresh-committee-1127/r2/out/pkg/site-SOURCES.md	line	88
+research/publish/site-refresh-committee-1127/r2/out/pkg/site-projects.html	line	237
+research/wiki-draft/sub/followups.md	line	48,75

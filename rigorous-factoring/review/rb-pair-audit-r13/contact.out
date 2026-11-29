@@ -1,0 +1,13 @@
+Numerator degrees x,c: [27, 5]
+Resultant factors [degree,multiplicity,roots in budget interval]:
+[1, 36, 0]
+[75, 1, 1]
+Critical budgets in strip = 1
+Roots of G across x-strip at budget 2017895735481803/1000000000000000: 0
+sign at left and interior: [1, 1]
+Roots of G across x-strip at budget 504473933870451/250000000000000: 2
+sign at left and interior: [1, -1]
+Coefficient sign checks across the whole rectangle: curvature > 10, budget slope < -5, D > 0, 1 < Y < 2, F(1) > 1.
+G_x has opposite signs at the two narrow endpoints for every allowed budget.
+Degree-75 root bracket, numerators over 10^30: [2017895735481803751639750033627, 2017895735481803751639750033628]
+All contact checks passed.

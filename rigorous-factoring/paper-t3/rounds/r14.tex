@@ -1,0 +1,50 @@
+%% rounds/r14.tex -- round 14.
+\section{Round 14: one same-field ideal step}\label{sec:r14}
+\statusline{r14}
+
+\paragraph{Idea.} A new auxiliary field accepts a rational prime $p$ up to
+$B(v)$, $v=2.58$, where $B(z)=2^{\lceil ze_B\rceil}$. Its entry point may
+have prime ideals up to $B(h)$, $h=1.50$, in its norm. A second point in
+the \emph{same} field clears each such ideal. Both points send their
+rational cofactors to twelve lower tiers with top ceiling $B(u)$,
+$u=1.604370$.
+
+\paragraph{Parameters and predicates.} $(\kappa,b,T,\xi,m)=(1.18,.774,
+.569,.0001,1024)$, $(q_0,r,s)=(.64,.32,.51)$, $l=t'=.70711$; auxiliary
+degree coefficient $k=1.05$, entry box $B(2.90)$, cleanup box $B(1.55)$.
+An entry point satisfies $-G(P)=pd_P$ with $d_P$ $B(u)$-smooth and
+$|F(P)|$ $B(h)$-smooth; a cleanup point for an ideal $(q,s_q)$ has
+$-G(P')$ $B(u)$-smooth and $|F(P')|/q$ $B$-smooth.
+
+\paragraph{Proof points.} \PROVED\ (per supplement and audit). The
+decisive area checks are
+\[
+ (2g_c-h)b-j_c-2\xi>.029,\qquad (2g_e-v-h)b-j_e-2\xi>.125,
+\]
+where the second charges \emph{both} the prescribed rational prime and the
+possible ideal prime, so that entry points cannot favour ideals whose
+second search fails. The population estimate at a fixed parent $p$ and a
+child root has failure probability
+$\eps_{p,q}\ll K^4\operatorname{poly}(n)\rho^{-1}(pq/V^2+q/M_a)$.
+
+\paragraph{Ledger.} All twelve lower rational tiers attain $\cexact{r14}$;
+the $1024$ private screens are second at $1.997330939851$.
+
+\paragraph{Review finding, now closed.} An interim red-team seat (Fable)
+argued that the fixed-parent correlation bound (25) was a new use of the
+KeyBreak concentration lemmas, verified only on paper, and that the gain
+rests on the margin $0.125$ above. A dedicated audit then derived
+(23)--(25) from KeyBreak's G.\ estimates for a rational prime fixed before
+the field draw, with entry margin $0.12533$ and cleanup margin $0.02990$
+\cite{f4audit}. In the r20 committee round the same seat agreed that this
+closes its finding for the r14 step \cite{r20committee}. A second red-team
+seat (Claude Opus 5.5) found no fatal error and no gap through r14
+\cite{redteam}; a third (GPT-6.2 Astra) also put the lowest established
+value at $1.998$. The fourth seat (Gemini~4 Carbon) rated estimate (6),
+on which r14 depends, FATAL \cite{redteamcarbon}. Other reviews recompute
+the bound in (6) as written (Section~\ref{sec:r08}).
+
+\paragraph{Status.} Audited. Three of four red-team seats found no fatal
+error; the fourth rated estimate (6) fatal (Section~\ref{sec:r08}). The
+dissenting committee seat stopped here from 28 to 29 November 2026
+(Section~\ref{sec:lowerrungs}). No committee has voted on r14 alone.

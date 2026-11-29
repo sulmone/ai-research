@@ -1,0 +1,10 @@
+pool 2855 private 47 touched non-O columns 414
+records/cols=0.69 rank_pub=275 c=35 Pr(W!=W*)=0.50 unionsum(H=W*perp)=4.81e+10
+records/cols=1.03 rank_pub=321 c=14 Pr(W!=W*)=0.30 unionsum(H=W*perp)=8.19e+03
+records/cols=1.38 rank_pub=353 c=7 Pr(W!=W*)=0.25 unionsum(H=W*perp)=96
+records/cols=1.72 rank_pub=360 c=3 Pr(W!=W*)=0.15 unionsum(H=W*perp)=1.2
+records/cols=2.07 rank_pub=378 c=3 Pr(W!=W*)=0.30 unionsum(H=W*perp)=2.4
+records/cols=2.76 rank_pub=388 c=0 Pr(W!=W*)=0.25 unionsum(H=W*perp)=0.35
+records/cols=3.45 rank_pub=388 c=1 Pr(W!=W*)=0.05 unionsum(H=W*perp)=0.1
+records/cols=4.83 rank_pub=407 c=0 Pr(W!=W*)=0.10 unionsum(H=W*perp)=0.1
+records/cols=6.90 rank_pub=409 c=0 Pr(W!=W*)=0.10 unionsum(H=W*perp)=0.1

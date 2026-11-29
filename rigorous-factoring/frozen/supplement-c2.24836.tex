@@ -1,0 +1,1422 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newcommand{\proved}{\textbf{PROVED.}\ }
+\newcommand{\routine}{\textbf{ROUTINE (written out).}\ }
+\newcommand{\Lam}{\Lambda}
+\newcommand{\bit}{\operatorname{bit}}
+\newcommand{\E}{\mathbb E}
+\title{Character probes and cost floors for fixed-input factorization\\
+\large T3 supplement to the fixed-input factoring bound}
+\author{Astra, researcher submission for independent checking}
+\date{Rounds 03--06}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Round 06 claim.} Under RH, Dirichlet GRH and the
+corrected KeyBreak estimates, a fixed finite program factors every
+fixed $N\ge2$ in expected bit cost $\exp((22483550201/10^{10}+o(1))\Lam)$,
+with multiplicities and termination on every tape. Section~\ref{sec:diagonal}
+bounds the diagonal in the conditional second moment and uses a smaller
+terminal search width. A 1,024-band witness already gives $c<2.249$.
+Section~\ref{sec:diagonalfloor} isolates the sharp infimum of these
+charges and gives one program with that limiting upper coefficient.
+
+\medskip\noindent\textbf{Round 05 claim.} Under RH, Dirichlet GRH and the corrected
+KeyBreak estimates, the finite program in Section~\ref{sec:paths} factors
+every fixed $N\ge2$, including multiplicities. It terminates on every tape.
+Its expected bit cost is bounded by $\exp((c+o(1))\Lambda)$ with
+$c=225318319/100000000$. It uses the short-probe deduction of [P]
+from Cureton--Thorner's Theorem 1.1. Keeping the round 04 probes gives
+the separate bound $61763103447793637/27213465600000000$.
+Section~\ref{sec:pathfloor} determines the sharp infimum for the
+private-stage and terminal-mean accounting specified there.
+
+\medskip\noindent\textbf{Round 04 claim.} Under RH, Dirichlet GRH and the corrected
+KeyBreak estimates of [T2], the finite program in Section~\ref{sec:fast}
+returns the complete prime factorization of every fixed $N\ge2$, with
+multiplicities. It terminates on every tape and has expected bit cost
+\[
+   \exp\big((913/400+o(1))\Lam\big),\qquad
+   \Lam=(\log N)^{1/3}(\log\log N)^{2/3}.
+\]
+The maximum is the cost of the retained Jacobi signs. For the specified
+Jacobi accounting in Section~\ref{sec:floor}, the infimum lies in
+$[4563/2000,913/400]$, an interval of length $1/1000$.
+
+Sections 1--4 give the round 03 proof, checked at $7/3$. They also give
+the transfer used below. In that witness constructing the probes sets
+the bound and the private screens give the next largest charge.
+
+KeyBreak [K] builds on Kasper Nielsen's factoring-connection manuscripts.
+We use the reviewer system's $2.510$ paper [R], its two-width supplement
+[B], and the accepted T2 transfer. The round 03 changes are an integer descent
+in the excess above the base, a depth-dependent density estimate,
+three top widths, and a binary Jacobi calculation on completed rows.
+All references to [K] give printed pages of the primary PDF. Decimal
+parameters are exact rationals. The companion ledger uses rational
+arithmetic and outward enclosures.
+
+\section{What the old ledger can certify}
+\proved Fix the following accounting conventions. Write
+$d\sim\kappa (\log N/\log\log N)^{1/3}$, $M=\lfloor N^{1/d}\rfloor$,
+$\log B\sim b\Lam$. There is a last active internal step with child
+cutoff $B$ and parent and width of logarithmic size $O(\log B)$.
+The ledger admits trees at coefficient $b$, and charges this step by
+adding both Dickman losses to $b$ as in H.15--H.16 [K, pp.~132--134].
+It certifies G.38 by the G.13 separate-period estimate
+with absolute period bound $O(MV^3)$ and value endpoint $X_*$,
+using $\epsilon_G=1/32$ [K, pp.~116--117, 125].
+It charges the H.27 schoolbook evaluation row $b+2\kappa$
+[K, pp.~136--138, 143--144]. Other rows and schedules are free
+subject to these conventions and the stated supply and completion conditions.
+
+Write $X=16(n+2)^{12}\sigma M V^d$ for the G.25 reference.
+The G.13 comparison charges a log-period of $(1+o(1))\log M$
+at the last step. To have its required decay, its value endpoint must
+have $\log X_*\ge(11/5-o(1))\log M$, since $33/15=11/5$.
+The reference is at least this large on the same scale
+(the endpoint padding and any root or parent divisions have
+logarithm $o(\log M)$).
+The rational test has endpoint $MV/8=M^{1+o(1)}$.
+A reference $M^{h+o(1)}$ at cutoff $B$ charges
+$h/(3\kappa b)$ in $\Lam$ units, by $-\log\rho_D(u)\sim u\log u$
+and $\log M/\log B\sim d/(\kappa^2 b)$ [K, pp.~45--48, 123--124].
+Thus the two ledger rows give
+\[
+ c\ \ge\ b+\max\{2\kappa,16/(15\kappa b)\}
+ \ \ge\ b+2\sqrt{8/(15b)}\ \ge\ 3(8/15)^{1/3}.
+\]
+The last step is AM--GM on $b,\sqrt{8/(15b)},\sqrt{8/(15b)}$.
+We prove sharpness as an infimum below. Even if the power in G.7/G.38
+can be any fixed $0<\epsilon_G<1/4$, the required endpoint ratio
+$(1+\epsilon_G)/(1/2-\epsilon_G)$ exceeds $2$ [K, pp.~106, 115--117].
+The same argument gives the weaker ledger floor $3(1/2)^{1/3}$.
+The round 03 coefficient $7/3$ beats both since $(7/9)^3<1/2$.
+These are lower bounds on specified charges in an upper-bound proof.
+An optimum over all descents or all factoring algorithms remains open.
+
+\section{Two finite schedules}
+\routine We use one set of formulas for a fixed Jacobi witness and a
+family witnessing sharpness with schoolbook H.27. Let
+$a=(8/15)^{1/3}$. In the second column of parameters take any
+fixed rational $a<k\le .81097$. Each row below specifies a program
+with rational constants.
+\[
+\begin{array}{lcc}
+ &\text{Jacobi witness}&\text{schoolbook family}\\ \hline
+ (\kappa,b)&(.875,.865)&(k,k)\\
+ g&1.36&123/80\\
+ v_H&.215&.19\\
+ (w_1,w_{512})&(.228,.571)&(.405,.557)\\
+ \text{admission, quota, private recognition slacks}
+   &\epsilon=\delta=\eta=.0001 &0<\epsilon,\delta,\eta\le .0001
+\end{array}
+\]
+Take $s=.51$, $r=.17$, $x=.064$ in both. Put $D=\log N/\log\log N$,
+$\lambda=\log\log N$, $n=\bit(N)$, $m_b=\bit(n)$, with
+$\bit(u)=1+\lfloor\log_2u\rfloor$ for positive integers.
+Use T2's least odd $d\ge3$ with $d^3m_b\ge\kappa^3 n$,
+$t=dm_b$, $L=dt$, $\Lam_d=t\log 2\sim\kappa\Lam$,
+$e_B=\lceil bt/\kappa\rceil$, $B=2^{e_B}$.
+Put $e_1=\lfloor xn/d\rfloor$. At every active internal level set
+\[
+ E=e_i-e_B>0,\qquad
+ e_{i+1}=e_B+\lfloor r E\rfloor,\qquad
+ V_i=2^{\lceil g e_B+sE\rceil},\qquad Y_i=2^{e_i},\quad y_i=2^{e_{i+1}} .
+\]
+Stop at $e_j=e_B$. This includes a step whose input excess is one bit.
+Every positive excess decreases. After $h$ transitions, before stopping,
+the excess is between $r^h(e_1-e_B)-1/(1-r)$ and $r^h(e_1-e_B)$.
+Since $e_1-e_B\asymp L$, $j=\Theta(\log D)$. Rounding the degree
+costs less than two and $\log_2 M=(\kappa^{-3}+o(1))L$.
+The largest internal exponents in $M$ units are $sx+o(1)$ for width
+and $rx+o(1)$ for child cutoff.
+
+Use $m=512$ equally spaced $w_h$, $z_h=3\kappa w_h^2/2$,
+$E_h^{\rm priv}=\lfloor z_h n/d\rfloor$, $f=65535/65536$.
+A private band is $(2^{\lceil fE_h^{\rm priv}\rceil},2^{E_h^{\rm priv}}]$.
+For the witness use exponents $v=.065,.115,.215$, respectively
+on $z_h\le .127$, $.127<z_h\le .223$, and $z_h>.223$.
+For the schoolbook family use $.19$ throughout. Put
+$V(v)=2^{\lceil v\log_2 M\rceil}$, $V_*=V(v_H)$ and $y_0=Y_1$.
+Use the actual private-prime modulus and assigned width when sampling.
+Take $\sigma=V_*^2n^{10}$ and the H.1 finite Gaussian field of [T2]
+with $H=\sigma n^{10}$, $C_F=8MH$, $T_H=\lfloor15L/4\rfloor$.
+All probabilities below refer to the one original field draw before
+acceptance. Take its same $Q,r_0,G=QX-r_0Y,F=F_0+2GR_{\bf c}$,
+parity, failure atom, setup timeouts and proper-gcd exits
+[K, pp.~104--105, 109--110, 126--127]. Perform [T2]'s H.1/H.2
+guards on the new widths and actual band endpoints, including
+$T_H+d\log_2 V_*\le(n-1)/2$. Degenerate ranges fail the fast epoch.
+
+\paragraph{Geometry and conditioning.}
+\proved Set $z_0=0$. In every band the ledger verifies $v>x$ and
+\[
+   \max(z_{h-1},v,x)<fz_h<z_h<\min(2v,1).
+\]
+There are 124, 151 and 237 bands at the three witness widths. These
+strict gaps absorb all integer roundings; in particular $V(v)\ge33Y_1$.
+Internally
+\[
+ 2\log_2 V_i-e_i\ge(2g-1)e_B+(2s-1)E,\qquad
+ \log_2 V_i-e_{i+1}\ge(g-1)e_B+(s-r)E .
+\]
+Thus $V_i>2B$, $V_i\ge33y_i$ eventually and the area covers the
+own parent ceiling. The largest internal width fits $V_*$ since $sx<v_H$.
+The G.57 coefficient $(1+2v_H)/\kappa^3$ is strictly below $15/4$;
+the raw guard has leading ratio $v_H<1/2$ in units of $n$.
+All factors and the identity edge give at most $n+1$ children.
+The gap $2v_H-3x>0$ gives $\sigma\ge 2^{20A^2t}Y_1^3$
+at $A=(j+10)^3$; $A^2t=o(L)$. The other H.1 size guards follow
+from $\log\sigma\gg d+\log n$, $4V_*<M$ and $8MH<N$.
+H.1 and the G.20 conditioning on at most three compatible small primes
+give the finite-law transfer at cost $O(Y_1^3e^{-n^{10}})$.
+The two-point kernel basis has size $O(V^2)$, with
+$\sigma/V^2\ge n^{10}$; the private parent imposes only a rational
+congruence [K, pp.~109--110, 122--128; B, Lemma 2].
+
+\section{Uniform densities and errors on the new levels}
+\proved Put $p=b\kappa^2$, $R_b=1/(3\kappa b)$ and
+$H_b=g+(1+2v_H)/p$.
+Use the actual G.25 function $c_i(u)=\widehat\rho(2X_i/u,y_i)$ with
+$X_i=16(n+2)^{12}\sigma M V_i^d$. For all $E$,
+\[
+ \frac{\log_2(2X_i)}{d\, e_{i+1}}
+   =\frac{H_b e_B+sE+o(t)}{e_B+rE+O(1)} .
+\]
+Indeed $\log_2(\sigma M)/d=((1+2v_H)/\kappa^3+o(1))t$;
+width rounding adds at most one to the numerator on this scale.
+The quotient is bounded above by $H_b+o(1)$ since $s/r<H_b$.
+On $E>\lfloor\sqrt d\rfloor e_B$ it is at most $s/r+o(1)$
+uniformly. On the complementary range $\log V_i=O(\sqrt d\,t)
+=o(\log M)$, so the rational endpoint $MV_i/8$ has exponent $1+o(1)$
+in $M$ units. At larger levels it has exponent at most $1+sx+o(1)$.
+The two ranges cover depths that move with $N$, including the last step.
+Each top cofactor $MV(v)/(8\ell)$ has exponent at most one since
+$\ell>V(v)$, and at least $1+v-z_h+o(1)>0$.
+The top algebraic ratio tends to $v/x$. These assignments give the
+following bounds in $\Lam$ units, each with a uniform $o(1)$ remainder:
+\[
+\begin{array}{lccc}
+ &\text{point loss }a_i&\text{joint loss }J_i&\text{child exponent bound }x_i'\\ \hline
+ \text{top, width }v &\kappa v/(3x)&a_i+R_b&x\\
+ 0<E\le\lfloor\sqrt d\rfloor e_B & \kappa H_b/3 & a_i+R_b &rx\\
+ E>\lfloor\sqrt d\rfloor e_B & \kappa s/(3r)& a_i+R_b(1+sx)&rx
+\end{array}
+\]
+In fact $\log Y_i/\log y_i$ and $\log V_i/\log y_i$ are bounded
+above and below by positive constants, with the same conclusion at the top.
+Fixed powers of $Y_i,y_i,V_i,n$ in the divisions or cutoffs change
+$\log_{y_i}X_i$ by $O(1)$. The point-scale shift of $O(d+\log n)$
+bits is harmless since $y_i\ge B$ and the saddle displacement
+$1-\beta=O(1/d)$. Thus the rational and algebraic Dickman parameters
+are between fixed positive multiples of $d$. Uniformly on that interval
+$u\log u=u\log d+O(d)$. This proves the loss table via B.26--B.29
+and (G.26), including a complete parent cell's logarithmic losses
+[K, pp.~45--48, 111--112, 123--124].
+
+\paragraph{Period and endpoint errors.}
+Let $P_1,P_2$ be distinct eligible points in one queried box, with
+denominators $b_1,b_2$, root modulus $q$ (one at an individual top
+prime), $k'=|\det(P_1,P_2)|/q$, $m_h=2|G(P_h)|k'$ and
+$\vartheta=b_1b_2/|\det(P_1,P_2)|$. Then $m_h,m_h\vartheta\ll MV_i^3$
+and $4k'\ll V_i^2$. For the retained value scale in (G.32), (G.38),
+including the fixed powers lost in divisions, the mesh and the
+near-zero or angle padding, [T2, separate-period proof] gives
+\[
+ \log_2 X_*\ge [(1+2v_H)/\kappa^3+o(1)]L
+             +d(ge_B+sE)-O(t+E).
+\]
+Indeed $|G(P_h)|\asymp MV_i$, the evaluation vector has norm
+between $(V_i/2)^{d-1}$ and $O(\sqrt d V_i^{d-1})$,
+and the mesh loss is $o(\log y_i)$.
+The log period has upper bound $(\kappa^{-3}+o(1))L+O(t+E)$.
+After subtracting $(15/32)\log_2 X_*$ from $(33/32)$ times that bound,
+and in the corresponding endpoint comparison, the errors have bit logs
+bounded respectively by
+\begin{align*}
+ &-P L-(15s/32)dE+o(L+dE),&
+ P&=\frac{15(1+2v_H+gp)-33}{32\kappa^3},\\
+ &-P' L-sdE+o(L+dE),&
+ P'&=2v_H/\kappa^3+gb/\kappa .
+\end{align*}
+The second expression includes $4k'$ in $4k'm_h/X_*$.
+For the witness $P=8961/98000>0$. For the schoolbook family
+$1+2v_H+g a^3=11/5$, so $P>0$ at each fixed $k>a$.
+Here $t+E=(L+dE)/d$ and $d\log Y_i=O(L+dE)$, which makes
+these comparisons uniform even at $E=1$. At all top widths the
+value log has order $d\log V(v)$, and the log period is $O(\log M)$.
+In the thin ellipse the additional angle multiplying $m_h^{1+1/32}$
+is covered by $\max(m_h,m_h\vartheta)^{33/32}$ using
+$m_h\vartheta=2|G(P_h)|b_1b_2/q$.
+The G.9 tile length divided by $2ym_hY$ tends to infinity, since it
+is bounded below up to constants by
+$\sigma(V_i/2)^{d-1}/(V_i^2 Y y^{C_R+1})$.
+The bounded log ratios control the dilation in G.35. The tiles
+therefore admit the inner and outer comparisons of [B, Lemma 2],
+including the smallest angles [K, pp.~109--117, 125].
+
+For precision on uniformity, take $m_0=1000A$ and
+$K=\lceil\exp(D^{1/6}\lambda^2)\rceil$ as in [T2].
+Then $\log K=o(\Lam_d)$, $m_0\Lam_d=o(L)$. The pattern cutoffs in
+G.29 have $\log(U E_{\rm cut})=O(\log(2z)(\Lam_d+A\log D))$,
+$z=D^{8A}$. After these divisions and $\delta'\mid k'$,
+the retained endpoints still have $\log X'\asymp d\log y$ and
+relative mesh greater than $y^{-5/12}$. The normalized log-displacement
+squared in C.19--C.20 is $D^{-1/3+o(1)}$ as in [T2].
+Also $\log B_\nu=o(d\log Y)$ and $-\log E_\nu\gg m_0\Lam_d+A\log D$
+with ratio tending to infinity (G.29); the latter has no period multiplier.
+Thus the two strict margins absorb all the fixed powers, inverse
+densities and pattern sizes of G.32/G.38, including after an
+$m_0$th root. Choose deletion constants after the fixed point-density
+bound and use $y^{-2C_R}$ and $e^{-\Omega(n^2)}$ for the two ellipse
+tails. These arguments need one threshold per fixed program; the threshold
+may depend on $k-a$ in the approximating family.
+
+\paragraph{Rational populations, absolute means and propagation.}
+Use the corrected rational comparison of [B, Lemma 1; T2] for
+the actual box. Briefly, $T=V^2/\log V$ and the ordinary count has
+principal size $T\rho/q$; aggregate top queries replace $\rho$
+by $\rho_J\asymp\rho_P/\log P$ on the same complete cell at scale $P$.
+Each product of the smooth cofactor, distinguished prime denominator,
+and any distinguished rational parent determines those factors uniquely.
+G.14 on admissible slopes gives both the root-averaged failure bound
+and the matching second moment, with relative squared error bounded by
+$K^4\operatorname{polylog}(N)\rho^{-1}(q/V^2+q/M)$
+[K, pp.~106--108, 123--124]. At an individual top prime G.18
+uses only the $Q$-character sieve, with terms $\ell/V^2+1/M$.
+The exponents tested in G.12/G.17 have numerators at most
+$33x-15$ and $33x-15(1+v-z_h)$, strictly less than $-8$ over
+denominator 32. In the internal root average $q/V_i^2\le B^{-(2g-1)}$
+and $\log\rho^{-1}\le(R_b(1+sx)+o(1))\Lam$.
+The first term decays by the ledger's rational variance margin,
+and $q/M\le M^{x-1+o(1)}$. The individual and incoming top terms
+have a strict $M$-power by the band and width inequalities.
+All these estimates give root-averaged failure $e^{-\Omega(\Lam_d)}$.
+
+G.6 on the actual divided progression of spacing $2|G(P)|$ gives
+point means comparable to $c_i(q)$, or to $c_i(q\ell)/\ell$ for
+a further admissible parent; the reciprocal spacing in the count
+cancels the spacing in the Gaussian mass. Use G.27's upper bound on
+the odd/unit correction and the same-box B.27--B.28 saddle comparisons
+[K, pp.~111--112]. On rational success the ordinary mean divided
+by H.2's actual nonempty box size is $\gg\rho c_i(q)/\log V$,
+by the ordinary count and $|\Omega|\le32V^2/q$; use the individual
+divided rational density and $c_i(1)$ at the top. These are the joint
+floors in the table. For a normalized incoming complete parent cell,
+sum before the G.48 denominator mask. Its normalized weights have
+a fixed positive lower bound. There are $\gg P/\log P$ surviving primes
+after deleting divisors of $NG(P_h)$. Since $\log P/\log y_i=O(1)$,
+B.27 on a bounded number of factors and B.28 give
+$c_i(q\ell)/c_i(q)\asymp\ell^{1-\beta(2X_i/q,y_i)}\gg1$
+on that cell. Thus the mean at a point loses at most another $O(\log P)$
+factor. Both internal means are at least
+\[
+   (V_i^2/Y_i)\exp(-(J_*+o(1))\Lam),\qquad J_*=\kappa H_b/3+R_b.
+\]
+Here and in the table the normalized incoming query takes the
+\emph{parent's} box and cutoff. The ledger checks the far and top
+joint bounds are strictly below $J_*$. With full slack, the absolute
+mean exceeds $\exp(\Lam_d/50)$ because
+$(2g-1)b-J_*-\delta-\kappa/50>0$; for the witness the margin is
+$60733/18165000$. The two top tests have a positive $M$-power
+in their geometric factors. The table also gives the printed point
+and joint floors $36t/25,25t/12$ with margin after rounding.
+For search use the tighter table, setting
+$u_A=\lceil(a_i+\delta)t/\kappa\rceil$ and
+$u_D=\lceil(J_i+\delta)t/\kappa\rceil$.
+
+This verifies the scale hypotheses at every use of the accepted
+[T2] concentration and propagation proof [K, pp.~112--122].
+In detail, G.8 centers the proxy at the actual mean.
+The common-content fourth moments control the G.10 nonthin residual;
+on the thin part discard negative mixed terms and bound the two
+positive terms by G.9 and the proxy second moment. The determinant
+strip occupies $O(1/K)$ of the squared population on rational
+success, and the diagonal costs $O(1/\mu)$. The preceding margins
+give the conditional $D^{-3A}$ tail and $D^{O(1)}$ relative second
+moment for both tests. In G.46--G.50 replace the inverse own mean
+by its deterministic equivalent on rational success before extending
+the positive incidence sum. Restore the normalized incoming mean on
+its good event by the same-box saddle ratio; on failure Cauchy--Schwarz
+uses the matching G.14 second moment and root flatness. Truncating
+the excess on success yields [T2]'s linear bad-mass recursion including
+pass-through. The loss $jD^{O(j)}$ still fits $D^{A/2}$ and
+$e^{o(\Lam_d)}$. The internal indicators are identical for each
+top profile by backward induction (same field, boxes, child lists,
+and actual means). Weights in every initial profile are between
+$1/q$ and $D^C/q$ for one fixed $C$. Comparing a profile and its
+normalizing sum to the high profile costs at most $D^{2C}$.
+The factor $|J|\asymp P/\log P$ cancels against
+$\rho_J\asymp\rho_P/\log P$ in G.54. Apply G.53--G.55 once to
+each assigned cell, with one square root of the internal bad mass.
+Their polynomial union yields at least three quarters good in each
+cell simultaneously on the original field with probability $1-o(1)$.
+
+\section{Admission, the probe substitution and total cost}
+\routine The finite private program of [T2] uses
+$\alpha_h=6(w_{h+1}-w_h)/\kappa$ for $h<m$ and
+$\alpha_m=(1-\sum_{h<m}\alpha_hz_h)/z_m$.
+All masses are positive and $\sum_h\alpha_h z_h=1$.
+Allocate $L_h=\lfloor z_h\alpha_h(\lfloor(n-1)/2\rfloor-2)\rfloor$.
+Use [T2]'s counts $t_h=\lceil L_h/E_h^{\rm priv}\rceil$,
+$l_h=\bit(t_h)$, $k_h=t_h+\lceil t_h/l_h\rceil$ and central tuples.
+Indeed $2k_h/d\to\alpha_h>0$ and the slot span
+$J_h\sim2E_h^{\rm priv}/l_h$ fits inside each assigned band eventually.
+[T2]'s central coefficient and removal of shared prime pairs apply:
+$\log 2^{\omega(N)}=O(d^2)$ and the log inverse product density
+is $O(\Lam)$, both $o(E_1^{\rm priv})$. Use the common good product
+set for both coordinates. The inverse shape probability is bounded by
+$P'=2^{10(m+1)}(n+2)^{4m}\prod_h(128k_hl_h)^{2k_h}$.
+Use [R]'s certified partial harvest on both coordinates, even on
+nonsmooth inputs. Each preceding completed screen in the stopped
+arrival count saves $(k_h!)^2$ from the reciprocal divisor cover
+over the full permitted bands; $\log(1/f)<1$ and the first band's
+square-class balance under GRH applies since $k_1E_1^{\rm priv}\asymp n$.
+Thus stage $h$ has arrival coefficient at most
+$b+\epsilon+\kappa\sum_{l\ge h}\alpha_l/3$, including failed attempts.
+The complete-tree admission coefficient is $b+\epsilon$
+[K, pp.~129--136, 140--144; R, Sects.~2--6; T2, admissions].
+
+For explicit search caps set $K_t=2\sum k_h$, $M_c=n+1$,
+$L_s=\bit(64K_tM_c)$, $q_s=128L_s$. Each request allows
+$4096\,2^{u_D}(q_s+L_s)$ raw rank draws and
+$4096\,2^{u_A}L_s$ algebraic opportunities. Count each opportunity
+before its test. On a good request the actual good-candidate ratios
+are at least $2^{-u_A}/4$ among eligible points, $2^{-u_D}/4$ for
+all candidates among raw points, and $1/8$ good among candidates.
+H.4's conditional child union and capped opportunity tails close
+as in [T2], including factors and local failures. With
+$R_s=32(C+1)P'$ shape attempts, take [T2]'s stopped per-stage arrival
+caps, conservative call count $K_t R_s(q_sM_c+1)^{j+2}$ and
+maximum raw quota for H.30--H.32 confidence, whose bit lengths
+are polynomial in $n$. Retained occurrences are bounded by
+$K_t(C+1)(M_c+1)^{j+2}$. These factors outside $C+1$ have
+logarithm $o(\Lam)$. The shape lower bound on a favourable field,
+arrival caps, and first-error coupling give $C+1$ completed rows or
+a factor with absolute positive probability in a fresh epoch.
+Keep a separate padded private root for every row, including duplicates.
+
+\paragraph{Quadratic character calculation on retained occurrences.}
+\proved The only substitution in H.6--H.27 concerns the value
+$(a'-b'u)^{(p'-1)/2}\bmod p'$ at a stored odd prime/root pair
+$(p',u)$ and a retained point $(a',b')$ [K, pp.~136--139].
+Return the Jacobi symbol $\bigl(\frac{a'-b'u}{p'}\bigr)$ as a sign, rejecting the
+epoch on zero. At a true prime it is the Legendre symbol, exactly
+Euler's criterion in the column's sign convention. All admitted atoms
+are units at a true probe. Their column entries, and thus the matrix
+on every coupled successful probe table, agree point by point.
+An odd composite table entry already entails the H.25 first-error
+event at construction. Charge that event once. The sign routine is
+bounded on such inputs also, and the final square and factor checks
+still run. The true-prime construction, splitting, H.23 detection,
+and all caps and probabilities for accepting a table stay in force.
+
+Here is a quadratic bit-cost implementation. Reduce the numerator to
+$u_0\in[0,p')$ by signed schoolbook division. Keep pair $(u_0,v)$,
+$v=p'$ odd, and an accumulated sign. Remove factors of two in $u_0$,
+changing the sign per factor for $v\equiv3,5\pmod8$. When the odd
+$u_0<v$, swap and apply quadratic reciprocity. Subtract the smaller
+odd integer from the larger, storing the difference in the numerator.
+The subtraction preserves its residue modulo the odd denominator.
+On zero numerator return the accumulated sign if $v=1$, otherwise
+return zero. This proves the algorithm for all positive odd denominators
+by the Jacobi supplementary law, reciprocity and the zero rule.
+If $S=\bit(p')$, each one-bit shift decreases the sum of bit lengths,
+and swaps and subtractions never increase it. Every positive odd
+difference is even, so there are $O(S)$ single-bit shifts and
+subtractions in total. Each costs $O(S)$ tape operations by scans.
+The initial reduction, including forming $a'-b'u$, costs
+$O((S+O(n))^2)$ bit operations. Thus H.27 costs
+$\operatorname{poly}(n)A_{\rm occ}(S^*+1)^2$ on every tape.
+Failed candidates do not access the probe table. H.22 gives
+$\log S^*=(2\kappa/3+o(1))\Lam$ from $(2d)!(T^*)^4$;
+$\log T^*=O(\log n)$ and $t^*=\operatorname{poly}(n)$.
+Probe construction still costs its fourth power. The new retained
+row is $b+4\kappa/3$.
+
+\paragraph{Bit ledger and completion.}
+\proved The private rows add $(2+\eta)w_h$ to the stage arrivals.
+For each density row the raw and recognition charges are bounded by
+\[
+ b+\epsilon+\delta+J_i,\qquad
+ b+\epsilon+\delta+a_i+\tfrac{201}{100}\sqrt{2x_i'/(3\kappa)} .
+\]
+Rational recognition at $B$ costs $\exp(o(\Lam))$ per draw.
+Trial division and setup cost $b$. Probe construction costs $8\kappa/3$.
+Assembly costs $2b$ and dependence costs $5b/2$. Products and
+integral-root verification together cost at most $(1+\log_2 3)b$.
+Here $C$, the retained occurrence bound and the expanded height each
+have coefficient $b$. Use [R, Sect.~9]'s public elimination and
+integral lifting at these caps, including failed reconstructions. The
+ledger uses $3^{100}<2^{159}$ and integer square-root enclosures.
+For the witness the near-base raw row is $5295226/2270625$.
+The largest private row and the strict margin left to the probes are
+\[
+ \frac{364796287830651971}{156372524010000000},
+ \qquad\frac{72934859348029}{156372524010000000}.
+\]
+All other rows are below the private maximum apart from the probe
+construction row $8\kappa/3=7/3$. On the favourable public transcript
+E.5 gives the uniform private root fibre through the verified square;
+the first private gcd splits with probability at least $1/2$.
+Combining the favourable field and row, auxiliary and recognition
+bounds gives an absolute positive conditional probability per fresh
+epoch for every sufficiently large nonterminal input. Summing the
+conditional geometric tail yields the claimed expectation. A persistent
+trial divisor advances on failed epochs, covering all tapes and finite
+exceptional input sizes. The verified recursive splits have $O(n)$ nodes
+with multiplicities [K, pp.~90--93, 140--144; R, Sect.~9; T2].
+
+\paragraph{Sharpness of the stated schoolbook floor.}
+\proved Apply the same common proof and use the original H.27 powers.
+For each fixed rational $k>a$, in the indicated interval, the period
+margin is strict. All other scale inequalities have fixed positive
+margins even at $k=a$. The ledger bounds these by interval arithmetic
+using $.81096<a<.81097$ (cube both endpoints). For all 512 private
+rows, $\kappa\alpha_h$ is constant in $k$ since $z_h/\kappa$ is fixed,
+including the last normalization. All rows except the near-base raw row
+and retained powers lie strictly below $3(.81096)$ throughout the
+enclosing interval, even with the maximum allowed slacks.
+As $k\downarrow a$ and the three positive rational slacks decrease
+to zero, $\kappa H_b/3+R_b\to2a$ since
+$1+2v_H+ga^3=11/5$ and $a^3=8/15$. Both exceptional rows tend to $3a$.
+This sequence consists of fixed finite programs, with the large-input
+limit taken separately for each. It proves the infimum in Section 1
+for $\epsilon_G=1/32$. Global optimality for the Jacobi variant
+remains a \textbf{GAP}; the $7/3$ upper bound uses no such assertion.
+
+\section{The round 04 program}\label{sec:fast}
+\paragraph{Probe arithmetic.}
+\proved Keep the degree-one prime-ideal proposals and the unconditional
+separation theorem [K, pp.~87--89, 136--138]. In particular, keep
+$S^*=(2d)!(T^*)^4$, the interval $(2^{S^*-1},2^{S^*}]$, the
+root-index draw among all $d$ positions, and the H.24 caps. Only the
+deterministic arithmetic inside a proposal changes.
+
+Here is an elementary bound for the required integer products. Fix
+$Q_0=2^{17}$ and $a=18/17$. Split each nonnegative $s$-bit operand
+into $Q_0$ limbs in base $2^{\lceil s/Q_0\rceil}$. Regard the limbs
+as coefficients of a polynomial. Evaluate the two polynomials at the
+integers $0,\ldots,2Q_0-2$ and multiply the values recursively.
+The product polynomial has degree at most $2Q_0-2$. The inverse
+Vandermonde matrix recovers its coefficients exactly. Its entries are
+fixed rationals. Clear a fixed common denominator and divide each
+recovered integer coefficient exactly by it. Recombine with binary
+shifts and additions, including carries. Signs can be applied separately.
+A fixed integer multiplication or division by a fixed constant costs
+$O_{Q_0}(s)$ by scans, since the divisor and the possible one-bit
+division remainders have bounded length. Evaluation, interpolation,
+copying the pieces and recombination therefore cost $O_{Q_0}(s)$
+outside the recursive calls on sequential tapes. The finite matrix can
+be constructed on the first recursive use from the Lagrange basis.
+Its cost is a constant independent of the input.
+
+Each evaluated operand has at most $\lceil s/Q_0\rceil+C_{Q_0}$ bits:
+sum the $Q_0$ terms at the largest node. For $m=2Q_0-1$ one has
+$m<Q_0^a=2Q_0$. Consequently
+$m(\lceil s/Q_0\rceil+C_{Q_0})^a/s^a$ is eventually bounded by
+a constant strictly below one. Induction on the bit length now charges
+$O_{Q_0}(s^a)$, including the linear work. Use schoolbook products
+below a fixed threshold where both shrinkage and the strict contraction
+hold. Such a threshold is computable by bounding the ceiling by one
+and using the fixed strict inequality. This proof concerns an
+asymptotic bit bound; the arity gives a large fixed overhead.
+
+For each odd integer proposal $p$, let $s=\bit(p)$ and compute
+$h=\lfloor 2^{2s}/p\rfloor$ once by schoolbook division in $O(s^2)$.
+For $0\le z<2^{2s}$ take $q=\lfloor zh/2^{2s}\rfloor$.
+The two real quotients $z/p$ and $zh/2^{2s}$ differ by less than one,
+and the second is smaller or equal. Thus $0\le z-qp<2p$.
+One conditional subtraction gives the exact residue. All products
+have $O(s)$-bit operands. A modular multiplication, including reduction,
+costs $O_{Q_0}(s^a)$. Normalize sums after each operation.
+
+Strong probable-prime tests and the two polynomial powers on [K, p.~137]
+use binary powering, at most $O(s)$ multiplications per power. In
+$(\mathbb Z/p)[X]$ multiply coefficient arrays and reduce by the
+current monic polynomial, with $\operatorname{poly}(d)$ modular
+operations. Normalize the initial leading coefficient and each divisor
+of polynomial Euclid once per division. For a requested inverse of $v$
+compute $v^{p-2}\bmod p$ and verify that multiplication by $v$ gives
+one. A failed check rejects the proposal. Over primes this is the field
+inverse on every unit. On a composite, every returned inverse passes
+the identity check. Keep H.6's tests for degree decrease, splitting-node
+and attempt bounds, distinct roots, vanishing and the final product.
+There are polynomially many polynomial divisions and inverse requests
+per power or split outside the powering loop: division by an already
+monic modulus uses no inversions. In particular powering does not nest
+an $s$-step inverse inside each exponent bit. Uniform interval draws
+and tape copies use $\operatorname{poly}(n,d)O(s+1)$ work per batch
+of H.24 scalar positions within a candidate. The $n^2$ repetitions,
+root sorting, all verifications and their bounded loops are covered on
+every tape by $\operatorname{poly}(n,d)((s+1)^2+(s+1)^{1+a})$
+per candidate. Values of $f$ entering the first reduction have
+polynomial bit length in $n$.
+
+H.24 uses $Q_{\rm pr}=\operatorname{poly}(n,d)S^*$ candidate positions.
+The resulting total is
+$\operatorname{poly}(n,d)(S^*+1)^{2+a}$ with $2+a=52/17$.
+On the same public random blocks, each true-prime proposal gives the
+same roots and prime/root index as H.6, including exhaustion. The
+strong probable-prime residues agree for every candidate. A surviving
+composite already incurs the first-error charge in H.25, before any
+subsequent inverse or root test. This preserves the H.23--H.26
+probabilities and pays the deterministic bound also on that branch.
+Equations H.22 and H.35 yield the construction charge $104\kappa/51$.
+H.27 still uses the round 03 Jacobi routine only on retained rows,
+at charge $b+4\kappa/3$ [K, pp.~136--138, 140--144].
+
+\paragraph{Parameters and transfer.}
+\routine Use the definitions of Sections 2--4 with the following exact
+constants:
+\[
+\begin{gathered}
+ (\kappa,b,g,s,r,x)=(1.119,.7905,1.458,.51,.22,.09487),\\
+ (w_1,w_{512},v_H)=(.23784,.55435,.25792),\qquad
+ \epsilon=\delta=\eta=10^{-5}.
+\end{gathered}
+\]
+Use width exponent $.09491$ through $z_h\le .189$, then $.17$ through
+$z_h\le .335$, then $v_H$. The 512 bands are equally spaced in $w$.
+The same finite Gaussian law uses $\sigma=V_*^2 n^{10}$ at the new $V_*$.
+The finite descent sends $E>0$ to $\lfloor .22E\rfloor$. In particular
+it handles each terminal excess $1,2,3,4$. The geometric-series bound
+in Section 2 gives $\Theta(\log D)$ levels. Ceiling the width preserves
+both box inequalities. The program tests the finite guards before use.
+
+\proved Section 3 uses the following minima over the $158$, $180$ and
+$174$ bands assigned to the three widths.
+\[
+\begin{array}{lr}
+v-x & 1/25000\\
+fz_h-\max(z_{h-1},x,v) & 154474907071/4096000000000000\\
+2v-z_h & 24292867/800000000000\\
+\bigl[15(1+v-z_h)-33x-8\bigr]/32 & 151278601/5120000000000
+\end{array}
+\]
+The last line is the saving beyond $1/4$ in the G.17 rational exponent.
+These powers of $M$ absorb band rounding, inverse densities and
+logarithms. For the incoming top area $2v-x\ge1899/20000$.
+The G.57 gap is $4984720795/1868224212$ in $L$ units.
+The raw-height and three-prime conditioning gaps are respectively
+$1513/6250$ and $23123/100000$ in the units of Section 2
+[K, pp.~104--110, 122--128].
+
+The near, far and maximum top joint losses from Section 3 are
+\[
+ J_*=\frac{3959016908389}{2653708500000},\qquad
+ J_{\rm far}=\frac{147091876391}{116763174000},\qquad
+ J_{\rm top}=\frac{8754194928184}{6293933134875}.
+\]
+The ledger verifies $H_b>\max(s/r,v_H/x)$, both printed density floors
+with quota slack, and $J_*>\max(J_{\rm far},J_{\rm top})$.
+The split at $E=\lfloor\sqrt d\rfloor e_B$ is exhaustive also for the
+new $r$: below it $\log V_i=o(\log M)$, and above it the child exponent
+is $rE(1+o(1))$ uniformly. At every depth the absolute-mean margin
+$(2g-1)b-J_*-\delta-\kappa/50$ is
+$868144979/2653708500000$. The internal root-variance gap is
+$2970917886683/2653708500000$ in $\Lam$ units. The period and endpoint estimates save a positive multiple of
+each of $L$ and $dE$ before the high-moment root:
+\[
+\begin{array}{lrr}
+ & L & dE\\
+\text{G.38} & 759016908389/2989158739200 & 15s/32\\
+\text{G.32} & 1959016908389/1401168159000 & s
+\end{array}
+\]
+These substitutions prove Section 3's uniform
+rational population, two absolute-mean and moment estimates for the new
+boxes [K, pp.~106--117, 123--125]. The internal indicators use the
+same field and same child lists at all three top widths. Thus the
+Section 3 profile comparison and the union over complete cells give
+the simultaneous three-quarter supply [K, pp.~118--122].
+The exact normalization in Section 4 gives positive masses in all
+512 bands. Use its stopped arrivals, fresh-row success, first-error
+coupling and verified extraction, with the three smaller positive
+slacks [K, pp.~129--136, 140--144]. These arguments use fixed margins
+for this one program.
+
+\paragraph{Maximum.}
+\proved The largest private screen, the near-base raw draws, and
+the probe construction respectively have coefficients
+\[
+ \frac{1318708235595798586695367}{577753254339282000000000},
+ \qquad \frac{6056826551809}{2653708500000},\qquad \frac{4849}{2125}.
+\]
+The exact ledger encloses each public recognition radical from above.
+It includes all three top widths via their common maximum and both
+internal regimes via their point maximum. Every row is strictly below
+$b+4\kappa/3=913/400$ except the retained signs themselves. The private
+maximum comes closest, with gap
+$13567433612578304633/577753254339282000000000$.
+The gain over $7/3$ is $61/1200$. The conditional geometric expectation
+and verified recursion of Section 4 prove the round 04 claim.
+
+\section{How close is this Jacobi ledger to its floor?}\label{sec:floor}
+\proved We give lower bounds on the charged upper-bound coefficients.
+Here the class may vary $\kappa,b$, the entire positive finite private
+grid, its masses, all top widths and the internal schedule, subject
+to the following conventions. Private stages use the tail charge and
+normalization of Section 4, with $z_h=3\kappa w_h^2/2$, and the common
+first child cutoff has exponent $x\le z_1$. Put $H=\max v$ for the
+top width exponent in this section. The box area requires $z_m\le 2H$.
+The ledger charges the highest-width top recognition at the Section 4
+price $201/100$ and the retained signs at $b+4\kappa/3$.
+The terminal step has parent $B^{1+o(1)}$, width $B^{g+o(1)}$
+and child $B$. Its Gaussian scale uses the largest width with
+$\log_M\sigma\ge2H-o(1)$. It charges both Section 3 Dickman losses
+and certifies the absolute mean by the logarithmic area minus
+these losses, requiring $\kappa/50$ in $\Lam$ units.
+The round 03 and 04 Jacobi programs satisfy these conventions.
+We may drop all slacks and all other cost and feasibility rows in
+deriving necessary conditions. In one comparison we retain the
+original fourth-power H.6 charge. The second comparison allows
+arbitrarily cheap probe construction.
+
+Suppose the budget is $c$. Write $u=c-b$, $t_0=w_m$ and
+$y=\sqrt{2x/(3\kappa)}\le w_1$. For the private masses
+$A_h=\kappa\alpha_h$, let $T(w)=\sum_{w_h\ge w}A_h$.
+The private stage charges imply $T(w_h)\le3(u-2w_h)$ and $t_0\le u/2$.
+Between adjacent nodes the tail is at most $3(u-2w)$, and on
+$0\le w\le w_1$ it is at most $3(u-2w_1)$. Integrating the positive
+step function gives
+\[
+ 1=\sum_h(3w_h^2/2)A_h=\int_0^{t_0}3wT(w)\,dw
+ \le \frac{9}{2}u t_0^2-6t_0^3-3w_1^3.
+\]
+The last subtraction integrates $18w(w_1-w)$ up to $w_1$.
+In particular $u^3\ge8/3$ and
+$3y^3\le h_u(t_0)-1$, where $h_u(t)=9ut^2/2-6t^3$ increases
+on $[0,u/2]$. This uses the same finite-tail principle as
+[R, p.~8, Sect.~7], allowing arbitrary positive masses.
+
+For comparison, keep just this private bound, the Section 1 separate-period
+terminal charge with $\epsilon_G=1/32$, and the old H.6 charge.
+They give $b(c-b)\ge16/(15\kappa)$ and $\kappa\le3c/8$.
+Even $c_0=571/250$ is impossible: $p_0=13867/10000$ satisfies
+$c_0/2<p_0<(8/3)^{1/3}$, while
+$c_0p_0(c_0-p_0)<128/45$. Indeed $u(c_0-u)$ decreases for
+$u\ge p_0$. Thus the new witness also crosses a floor requiring
+neither the absolute-mean convention nor the top recognition charge.
+
+For a tighter comparison use the terminal reference $\sigma MV^d$
+of G.25 [K, pp.~111--112, 123--124]. In $\Lam$ units the two
+terminal losses charge at least
+\[
+ J=\frac{\kappa g}{3}+\frac{2+2H}{3\kappa b}.
+\]
+Consequently $J\le u$ and $(2g-1)b\ge J+\kappa/50$ under the
+absolute-mean convention. In particular $2b-\kappa/3>0$.
+Substitute the upper bound on $g$ from the first inequality into
+the second after moving $\kappa g/3$ to the left. The result is
+$4(1+H)\le6\kappa b(c-b)-\kappa^2c-\kappa^3/50$.
+Since $3\kappa t_0^2/2=z_m\le2H$,
+\[
+ t_0^2\le 2b(c-b)-\frac{c\kappa+\kappa^2/50+4/\kappa}{3}.       \tag{1}
+\]
+At the highest top width the recognition charge implies
+$u\ge 2H/(9y^2)+\tau y$, $\tau=201/100$. The same area condition
+then gives
+\[
+     t_0^2\le \frac{6}{\kappa}y^2(u-\tau y).                      \tag{2}
+\]
+Finally $\kappa\le3u/4$ by the retained-sign charge. With original
+construction one adds $\kappa\le3c/8$ [K, pp.~136--138, 142--144].
+These inequalities concern costs stipulated by the ledger. They give
+no lower bound on the mathematical density of successful relations.
+
+\paragraph{Finite exclusion proof.}
+\proved For both budgets below, start with
+$0\le b\le c$, $1/4\le\kappa\le2$. Indeed (1) and $b(c-b)\le c^2/4$
+give $\kappa\ge8/(3c^2)>1/4$, and $3c/4<2$.
+On a closed rectangle set $U=c-b_{\min}$ and clip $\kappa_{\max}$
+by its cost caps using $U$. An empty interval or $3U^3<8$ excludes
+the rectangle. Bound $b(c-b)$ above at the projection of $c/2$ onto
+its interval. The derivative of $F(k)=ck+k^2/50+4/k$ is increasing.
+If its sign stays fixed, use the minimizing endpoint. Otherwise use
+$c k_{\min}+k_{\min}^2/50+4/k_{\max}$ as a lower bound.
+Equation (1) now bounds $t_0^2$ above by $D_0$. Exclude $D_0\le0$,
+and otherwise start $T=\min(U/2,\sqrt{D_0}\,)$. Square and cube roots
+in these upper bounds are rounded upward to the next $2^{-30}$ unit.
+
+If $h_U(T)<1$ exclude the box. Otherwise take
+\[
+ Y=\min\left(\sqrt[3]{(h_U(T)-1)/3},\; \frac{2U}{3\tau}\right),
+ \qquad T\ \gets\ \min\left(T,\sqrt{6Y^2(U-\tau Y)/\kappa_{\min}}\right).
+\]
+Here $h_u(t_0)\le h_U(T)$, and the cube root before clipping bounds
+the actual $y$. The clipping point maximizes $y^2(U-\tau y)$ on the
+nonnegative line. Thus (2) justifies this update even if $y$ exceeds
+the clipping point. Round each radical upward before taking its
+minimum. Repeat at most 24 times or until the rational upper bound
+stops decreasing. A surviving box is bisected along its longer
+original side, splitting $b$ on a tie. The two closed children cover
+their parent, including the shared endpoint. The companion ledger
+implements these operations with integers and fractions.
+\[
+\begin{array}{lrrr}
+\text{construction convention}&\text{excluded }c&
+   \text{excluded leaves}&\text{maximum depth}\\ \hline
+\text{fourth-power H.6}&4659/2000&230&25\\
+\text{construction charge dropped}&4563/2000&759&27
+\end{array}
+\]
+All leaves met strict exclusion tests. Thus the original-construction
+Jacobi ledger has infimum at least $4659/2000$. The ledger with the
+new construction has infimum at least $4563/2000$, and Section~\ref{sec:fast}
+certifies at most $913/400$. The two endpoints differ by $1/1000$.
+The sharp infimum inside this interval, and the optimum for different
+accounting conventions, remain \textbf{GAP}s.
+
+\section{One descent cutoff per private band}\label{sec:paths}
+\paragraph{The two finite programs.}
+\routine Write $q_0=31/50$, $r=6/25$, $s=51/100$, and let $t_0$
+denote the last private grid point. The symbol $t=dm_b$ still denotes
+the integer degree scale. Set
+\[
+ \phi(T)=\frac{2}{9T^2}+\frac43 T,\qquad
+ I_m(T,\xi)=\phi(T)+T/m-T/(3m^2)+\xi(1+T).
+\]
+Here $\epsilon=\delta=\eta=\xi$ are the admission, quota and private
+recognition slacks. Public recognition uses $201/100$.
+\[
+\begin{array}{lcc}
+ &\text{short probes [P]}&\text{round 04 probes}\\ \hline
+ m&2^{28}&2^{16}\\
+ \kappa&1.317082313337&1.095\\
+ t_0&.580058414489&.556\\
+ g&1.3911149621&1.4163\\
+ \xi&10^{-13}&10^{-8}\\
+ b&225318319/10^8-I_m(t_0,\xi)&.809
+\end{array}
+\]
+All constants specify exact rationals. For $1\le h\le m$ use
+\[
+ w_h=ht_0/m,\quad z_h=3\kappa w_h^2/2,\quad
+ v_h=(1/2+1/(100m))z_h,\quad x_h=q_0v_h,\quad f=1-1/(2m).
+\]
+Use Section 2's degree, base and finite field sampler with $H=v_m$
+as the largest width exponent ($\sigma=V(H)^2 n^{10}$). Each private
+prime belongs to its own band with exponent endpoints
+$\lceil f\lfloor z_h n/d\rfloor\rceil,\lfloor z_h n/d\rfloor$.
+Attach the public index $h$ to its top request and all descendants.
+Use $V(v_h)$ at that top, then start the internal recurrence of
+Section 2 at $e_{h,1}=\lfloor x_h n/d\rfloor$, using the same $g,r,s,e_B$
+in every path. Every path terminates at the common base $B$.
+Cache a request only with its full public search parameters, or skip
+caching. The index selects a search and has no place in a parity column.
+Let $j$ be the maximum depth and use $A=(j+10)^3$ for every estimate.
+All $m$ and all formal constants are fixed before taking $N\to\infty$.
+
+\paragraph{Field guards and rational cell errors.}
+\proved Each $z_h<1$ and $\max(v_h,x_h,z_{h-1})<fz_h<z_h<2v_h$
+with $z_0=0$. For the sibling gap,
+$fh^2-(h-1)^2=2h-1-h^2/(2m)$ increases up to $m$ and is at
+least $f$. The smallest width and smallest excess over the required
+area are positive constants for each program. At fixed $h$ a private
+parent exceeds both the top denominator and its child cutoff. In its
+incoming complete cell the distinguished numerator prime and the
+denominator prime can therefore be recovered uniquely. All top cells
+use their own parent interval. No global separation between the
+smallest private parent and another path's denominator is used.
+The internal width gaps of Section 2 apply path by path. The maximal
+internal width has exponent at most $s x_m+o(1)<H$.
+Depth is $\Theta(\log D)$, with fixed constants for all paths.
+
+The G.57 height, raw value and three-prime conditioning guards have
+positive gaps $15/4-(1+2H)/\kappa^3,\ 1/2-H,\ 2H-3x_m$.
+Thus even the largest root modulus fits the finite Gaussian bound
+on the original law. Section 2's kernel and H.1/H.2 checks apply
+at the actual local moduli [K, pp.~104--110, 122--128].
+The conditioning of a point or a pair only uses equations in one path
+at a time.
+
+In G.17 the smooth cofactor at the worst end of band $h$ has exponent
+at least $1+v_h-z_h+o(1)\ge1-H+o(1)$ in $M$ units. For G.12 use
+the internal lower scale $M^{1+o(1)}$. With $\epsilon_G=1/32$
+the savings in the two relative errors are at least
+\[
+ P_{17}=\frac{15(1-H)-33x_m}{32},\qquad
+ P_{12}=\frac{15-33x_m}{32}.
+\]
+Both programs have $P_{17}>1/10$ and $P_{12}>1/4$.
+G.3 requires the normalized progression error to be $o(1)$
+[K, pp.~106--108, equations G.12--G.18]. Indeed multiplying
+$M^{-P_{17}+o(1)}$ by the cell mesh and the inverse density costs
+$\exp(o(\log M))$. The resulting main terms satisfy G.3, and
+the variance bounds G.15 and G.18 then give the exponentially small
+failure probabilities. In detail, the individual terms are
+$\ell/V^2+1/M$, and the incoming terms are $q/V^2+q/M$ in this
+band's width. Their $M$ powers are strictly negative by $z_h<2v_h$,
+$x_h<2v_h$ and $x_h<1$. Internally the area and the $q/M$ term
+are handled as in Section 3. The internal variance gap is
+$(2g-1)b-R_b(1+sx_m)>0$, with $R_b=1/(3\kappa b)$.
+These bounds give the matching population second moments needed in
+the incoming incidence argument.
+
+\paragraph{Densities and the actual recognition cutoff.}
+\proved Write $a=\kappa g/3+(1+2H)/(3\kappa b)$,
+$a_F=\kappa s/(3r)$, $a_T=\kappa/(3q_0)$ and $J=a+R_b$.
+In the order near, far, top, the point losses are bounded by
+$a,a_F,a_T$. The joint bounds are $J,a_F+R_b(1+sx_m),a_T+R_b$.
+At the top $v_h/x_h=1/q_0$ for every band. The $O(\log M)$ term in
+the top algebraic value log is $o(d\log V(v_h))$ even at $h=1$,
+since $v_1$ is fixed and positive. In the two internal regimes
+use Section 3's divided algebraic endpoint and its rational cofactor.
+The split is $E\le\lfloor\sqrt d\rfloor e_B$ and its complement.
+The far and top joint bounds are strictly smaller than $J$.
+All three point bounds and all three joint bounds with $\xi$ satisfy
+the printed floors. The two internal absolute means after the quota
+slack exceed the G.10 requirement by the coefficient
+\[
+ (2g-1)b-J-\xi-\kappa/50.
+\]
+This exceeds $6/10^9$ in the short-probe witness and $9/10^5$ in
+the other. This check uses the ordinary and normalized parent-cell
+means in their actual box. In particular the same-box ratio
+$c_i(q\ell)/c_i(q)\gg1$ and the sum of the $1/\ell$ factors in a
+complete cell cost at most a logarithmic factor as in Section 3.
+
+For G.38 the savings on $L,dE$ are
+$[15(1+2H+gb\kappa^2)-33]/(32\kappa^3)$ and $15s/32$.
+For G.32 they are $2H/\kappa^3+gb/\kappa$ and $s$. These are positive.
+At each top the period log is $O(\log M)$ and the value log is
+$\Theta(d\log V(v_h))$. The ratios of local parent, child and width
+logs stay bounded, with a positive lower bound, for the fixed program.
+Hence Section 3's padding, thin tile, high-moment and conditional
+mean estimates hold with the common $A$ on each path. In particular
+the diagonal is paid by the absolute mean and the thin fraction by
+$1/K$ [K, pp.~109--117, 123--125].
+
+The near child has $\log y=O(\sqrt d\,t)=o(\log M)$. The H.3
+recognizer costs $\exp(o(\Lambda))$ there, uniformly even when
+$E$ moves with $N$: its exponential term is bounded by
+$(201/100)\sqrt{\log y\,\log\log y}$ in the log cost, up to the
+subleading terms of H.3. The input and confidence factors are
+polynomial in $n$ [K, pp.~129--132, 140--143; R, Appendix A].
+Equivalently, bound the near cutoff by $M^\delta$ eventually for
+each fixed $\delta>0$ and let $\delta$ decrease in the price bound.
+Far and top recognition use first-child exponents bounded by
+$rx_m$ and $x_m$ respectively. The raw and recognition coefficients
+at each type are $b+2\xi$ plus the entries below.
+\[
+\begin{array}{lcc}
+ &\text{raw}&\text{recognition}\\ \hline
+ \text{near}&J&a\\
+ \text{far}&a_F+R_b(1+sx_m)&a_F+(201/100)\sqrt{2rx_m/(3\kappa)}\\
+ \text{top}&a_T+R_b&a_T+(201/100)\sqrt{2x_m/(3\kappa)}
+\end{array}
+\]
+
+\paragraph{All paths on one field.}
+\proved Fix $h$ before the field draw. Start G.40 with
+$B_{h,1}(q)=q^{-\beta(2X_{h,0},Y_{h,1})}$ for $q\le Y_{h,1}$,
+and propagate using only this path's own cutoffs and widths
+[K, pp.~118--122; T2, Sect.~3]. Define each bad indicator by backward
+induction on this path, including its pass-through children.
+The recurrence carries the inactive profile forward and adds the
+active parent cells with their local saddle exponents. The total weight
+increases by at most $D^{O(1)}$ per level. In G.46--G.52 the own
+mean on rational success, the restored incoming mean and the
+bad child in the incidence sum now all belong to this same path.
+The local moment bounds just proved give Section 3's linear
+bad-mass recurrence with terminal mass zero. Iteration costs at
+most $jD^{O(j)}$. In particular the internal normalized bad mass at
+the first cutoff is $D^{-A+O(j)}$ or smaller for sufficiently large $N$
+(one may weaken the exponent to $-A/2$).
+For each complete private cell $J'$ of band $h$, G.54 restores the
+factor $P/(|J'|T_0\rho_Pc_0)$ in this box. It is comparable to
+$1/(q m_{J'} c_0)$ at root $q$. G.55 thus uses precisely
+$B_{h,1}$ above. The incoming-failure Cauchy--Schwarz bound and
+the final square root of the internal bad mass give
+an expected bad fraction $D^{-\Omega(A)}+\exp(-\Omega(\Lambda_d))$.
+This is an expectation under the same original field law for every $h$.
+Apply Markov at $1/4$ to each cell, then sum these marginal
+probabilities over at most $m(1+\lfloor z_m n/d\rfloor)=D^{O(1)}$
+cells. With probability $1-o(1)$ all cells have three quarters good
+on the one draw. No comparison of bad indicators for different paths
+or conditional independence between them is needed.
+
+\routine Use Section 4's private masses $A_h=\kappa\alpha_h=6t_0/m$
+for $h<m$, and choose $A_m$ to give $\sum(3w_h^2/2)A_h=1$.
+Summing $h^2$ gives
+\[
+ A_m=\frac{2}{3t_0^2}-\frac{t_0(m-1)(2m-1)}{m^2}>0 .
+\]
+Each central tuple eventually fits its band, since its relative
+logarithmic span is $O(1/\bit(t_h))=o(1-f)$. The first band satisfies
+$k_1 E_1^{\rm priv}\asymp n$ for this fixed program. Thus the
+square-class pair count and the stopped-arrival factorial rebates of
+Section 4 hold even for its small first band. Each private screen has
+charge $b+\xi+\sum_{j\ge h}A_j/3+(2+\xi)w_h$. Adjacent zero-slack
+charges agree, so the last stage maximizes the full charge at
+$b+I_m(t_0,\xi)$. The shape and admission rows lie below it.
+
+Use Section 4's request budgets at the local point and joint
+losses, H.4's conditional child bound, and the maximum $j$ in the
+node and occurrence caps. The conservative confidence count is
+$1+2mR_s+2P_{\rm raw}$ [T2, end of admissions]. All exponents
+outside the row count and the per-request budgets remain $o(\Lambda)$,
+apart from the explicitly priced shape attempts. A repeated public
+ideal reached at another depth or in a different band is expanded
+according to its own tagged occurrence. Each emitted tree still
+cancels its required large ideals and ends at the same small base.
+H.21 and all four column families thus use the one field and ordinary
+ideal labels, counting occurrences with multiplicity [K, pp.~133--136].
+This distinction also preserves the separate private root records.
+
+\paragraph{Short probes.}
+\proved We use the short-probe argument of [P]. Cureton--Thorner
+[CT, p.~3, Theorem 1.1] proves for every number field that possible
+exceptional real zeros have $\beta\le31/32$. It supplies a theorem
+about the Dedekind zeta functions appearing in the unconditional
+Chebotarev estimate. The factoring hypothesis on Dirichlet characters
+is used elsewhere in the descent.
+
+For $1\ne[\gamma]\in H_{D_f}$ put $L'=K(\sqrt\gamma)$.
+KeyBreak E.2 supplies $[L':\mathbb Q]=2d$ and its discriminant bound
+$\Delta$ independent of the representative's height [K, pp.~87--89].
+Use the integer upper bound $T^*$ of H.22, set $S^*=128(T^*)^3$
+and $X=2^{S^*}$. At both $z=X/2,X$ the range
+$\log z\ge20d(\log|\Delta_{L'}|)^2$ holds since
+$d,\log\Delta\le T^*$ and $(128(T^*)^3-1)\log 2>20(T^*)^3$.
+Lagarias--Odlyzko Theorem 1.3 in [K, p.~88] for $L'/K$ gives
+main term $\operatorname{Li}(z)/2$ for inert primes. Relative
+to $z/\log z$ the two errors are $O((\log z)z^{-1/32})$ and
+$O((T^*)^3\exp(-cT^*))$, with an absolute $c>0$.
+Subtract the endpoint counts to get $(1/4+o(1))X/\log X$.
+Deleting higher absolute residue degrees costs at most $d\sqrt X$.
+The interval lies above $2,|D_f|,N_*$ by E.12. Simple roots label
+the degree-one ideals, and every allowed atom is a local unit.
+At least $X/(10\log X)$ ideals detect the class, out of at most
+$2dX/\log X$ degree-one ideals. The trivial extension $K/K$ gives
+the required total supply also for trivial $H_{D_f}$. All estimates
+are uniform at the public upper bound $T^*\ge n$.
+
+Keep H.22's $t^*$ and H.24's proposal, splitting, and index caps
+[K, pp.~136--138, 142--144]. The single-proposal mass is $2/(dX)$
+per eligible pair. Ideal acceptance is $\gg1/(dS^*)$. Independent
+accepted samples miss a fixed class with probability at most
+$\exp(-t^*/(20d))$. The H.23 union over at most $2^{h^*}$ classes
+covers every later choice of row products. The field height and
+global $V(H)$ keep $T^*,h^*,t^*$ polynomial in $n$. Thus $S^*$
+and all H.25 prefactors are polynomial. The capped search exhaustion
+and first-error probabilities are $o(1)$, including on fields with
+no nonidentity class. H.26's fourth power costs polynomial time on
+every tape. Its per-retained-occurrence powers in H.27 also cost
+polynomial time. The corresponding coefficients are $0$ and $b$.
+The larger-probe column of the parameter table instead uses exactly
+Section~\ref{sec:fast}, giving $104\kappa/51$ and $b+4\kappa/3$.
+
+\paragraph{Fixed-input cost.}
+\proved The exact ledger checks every row, including assembly $2b$,
+dependence $5b/2$ and the bound $259b/100$ on products and the
+verified integral root. With short probes the maximum is the last
+private screen, exactly $225318319/10^8$. With round 04 probes
+the near raw row wins at $61763103447793637/27213465600000000
+<4563/2000$. Thus varying the first cutoff suffices to pass the
+Section~\ref{sec:floor} common-cutoff exclusion even at the old
+probe prices. Section 4's verified square and E.5's first private gcd
+give constant conditional split probability per fresh epoch.
+Persistent trial division and verified recursion prove all-tape
+termination and the stated expected bound for complete factorization
+[K, pp.~90--93, 140--144; R, Sect.~9].
+
+\section{Sharp infimum with band-dependent cutoffs}\label{sec:pathfloor}
+\proved Consider finite programs charged by the private tail and mass
+normalization of Section~\ref{sec:floor}, with arbitrary positive grids.
+Keep its top area condition $z_m\le2H$, global Gaussian scale,
+terminal raw cost and absolute-mean charge. In particular there is
+a terminal step with parent $B^{1+o(1)}$, child $B$ and width
+$B^{g+o(1)}$. Allow cutoffs depending on the top band and allow the
+short probes. Other cost and feasibility rows may be dropped for a
+lower bound. For sharpness we verify all rows of the actual programs.
+
+Set $u=c-b$, $T=w_m>0$. The private mass integral of
+Section~\ref{sec:floor}, even without its first-node improvement,
+gives $u\ge\phi(T)$. Its minimum is $(8/3)^{1/3}$ at $T^3=1/3$.
+The terminal inequality (1) of that section used no relation between
+the band cutoffs. It requires
+\[
+ T^2\le 2u(c-u)-F_c(\kappa)/3,\qquad
+ F_c(k)=ck+k^2/50+4/k.
+\]
+In the interval $c_l=2.25318318\le c\le c_h=2.25318319$ we have
+$c/2<\min\phi$. Thus $2u(c-u)$ is largest at the smallest permitted
+$u$. A necessary condition is
+\[
+ D(c)=\max_{T>0} M_c(T)-\tfrac13\min_{k>0}F_c(k)\ge0,\qquad
+ M_c(T)=2\phi(T)(c-\phi(T))-T^2 .
+\]
+Both extrema exist in the interior. $M_c$ tends to $-\infty$ at its
+two ends and $M_c''=2(c-2\phi)\phi''-4(\phi')^2-2\le-2$.
+$F_c$ tends to $+\infty$ at both ends and $F_c''\ge1/25$.
+The unique stationary points $T_c,k_c$ obey
+\[
+ \phi'(T_c)(c-2\phi(T_c))=T_c,\qquad c+k_c/25=4/k_c^2.
+\]
+The ledger checks the derivative signs at both ends of
+$.58005<T_c<.58007,\ 1.31707<k_c<1.31710$ for $c=c_l,c_h$.
+Linearity in $c$ encloses the extrema throughout. Hence $D$ is
+continuous and strictly increasing there, with derivative
+$2\phi(T_c)-k_c/3>0$.
+
+For a rational sign certificate set $T_a=.58005841,\ k_a=1.31708231$
+and $V=M_c(T_a)-F_c(k_a)/3$. The two curvature bounds give
+\[
+ V\ \le\ D(c)\ \le\ V+\tfrac14 M_c'(T_a)^2
+                             +\tfrac{25}{6}F_c'(k_a)^2 .
+\]
+Both comparisons follow by completing the square in the quadratic
+tangent bounds. The upper bound at $c_l$ is negative and the lower
+bound at $c_h$ is positive by exact rational arithmetic.
+Let $c_*$ be the unique zero of $D$ in $(c_l,c_h)$.
+The equations just given specify it exactly. Every budget below
+$c_*$ is excluded, since feasibility at a smaller budget would imply
+feasibility at every larger one.
+
+\paragraph{Approaching the lower bound.}
+\proved At $c_*$ take $T=T_{c_*},\, k=k_{c_*},\,u=\phi(T),\,
+b=c_*-u,\,H=3kT^2/4$. Set
+\[
+ g=3\bigl(u-(2+2H)/(3kb)\bigr)/k .
+\]
+Then $J=u$. The equation $D(c_*)=0$ makes the terminal area
+$(2g-1)b=J+k/50$ by reversing (1), with $2b-k/3>0$.
+The terminal private mass tends to $2/(3T^2)-2T>0$, since
+$T^3<1/3$. The ledger encloses $(k,T)$ in the rational intervals
+above, then bounds $b,H,g$ from their displayed formulas. Over that
+box every nonterminal density, period, rational variance and height
+margin in Section~\ref{sec:paths} is positive. Every public row
+except the near raw row lies strictly below $c_l$ at zero slack.
+In this test the near recognition cost uses the actual near cutoff.
+
+For each large fixed integer $m$ choose positive rational
+$\kappa_m,T_m,b_m$ converging to $k,T,b$ (for example, within $m^{-2}$).
+Use the private grid, $f,v_h,x_h$ of Section~\ref{sec:paths} and
+$H_m=(1/2+1/(100m))3\kappa_m T_m^2/2$. Choose $\xi_m=1/m^2$ and
+the rational terminal width parameter
+\[
+ g_m=\frac{b_m+(2+2H_m)/(3\kappa_m b_m)+\kappa_m/50+2\xi_m}
+             {2b_m-\kappa_m/3}.
+\]
+This gives absolute-mean margin exactly $\xi_m$ after the quota slack.
+Also $g_m\to g$. Continuity preserves the strict guards just checked.
+The area and band-separation gaps that vanish in the limit are
+strict for every fixed $m$ by their explicit formulas. The last
+private charge $b_m+I_m(T_m,\xi_m)$ and the near raw charge both
+tend to $c_*$. All earlier private stages and the full shape quota
+are bounded by the last screen. The common-field proof applies
+separately to every finite program, with its own threshold in $N$.
+This proves that the charged infimum is exactly $c_*$. The interval
+isolating it has width $10^{-8}$. A universal lower bound for fixed-input
+factoring, or sharpness under different private and terminal charges,
+remains a \textbf{GAP}.
+
+\section{A smaller terminal mean}\label{sec:diagonal}
+\paragraph{Concentration with a quantified diagonal.}
+\proved Use the original finite coefficient law at a fixed rational-good
+environment and root, or at an individual top without root conditioning.
+Keep the geometry, relative rational counts, point density lower
+bounds, separate-period bounds and pattern estimates of
+Section~\ref{sec:paths}. In the first inequality of G.6 and the
+absolute-mean hypothesis of Proposition G.10, it suffices here to require
+\[
+                       \mu\ge D^{6A},\qquad A=(j+10)^3 .
+\]
+This also applies to the complete normalized incoming band tested in
+the parent's box [K, pp.~105, 111--117, 119--120].
+
+For a point $P$ of the fixed eligible set write $f_P$ for its evaluated
+test, $d_P$ for its evaluated retained proxy, and $a_P=\E f_P$.
+Then $0\le f_P\le1$: for the weighted test, if a prime $\ell>y$ leaves
+a $y$-smooth quotient, it is the unique possible parent. Weights have
+been divided by their maximum. The conditional proxy is nonnegative.
+G.33 and monotonicity of norms give
+$\|d_P\|_2\le(1+D^{-1/4})a_P\le 2a_P$. Hence
+\[
+ \sum_P\E(f_P-d_P)^2
+ \le \sum_P (a_P+4a_P^2)\le5\mu,\qquad \mu=\sum_P a_P.
+\]
+Both inequalities allow distinct point means. In the residual second
+moment divided by $\mu^2$ this costs at most $5/\mu$.
+
+For clarity, the distinct-pair estimate has no such denominator
+in absolute units. On nonthin pairs G.37 averages the two conditional
+residuals at their common content. Its fourth-moment and separate-period
+errors after division by the product of the point references are
+$O(D^{-4A+C})$ with fixed $C$ [K, pp.~114, 116--117; B, Lemma 2].
+The sum of reference products is $O(\mu^2)$ by G.28 and its positive
+normalized-band version. The finite errors involving $c_{\min}^{-2}$
+use the local point bound $c_{\min}\ge\exp(-O(\Lambda_d))$ and the
+strict period margins of Section 3. On the thin distinct pairs, discard
+the negative cross terms of the residual. G.9 bounds the test product
+by $D^C a_P a_{P'}$ after its deletion constants have been chosen.
+Cauchy--Schwarz bounds the proxy product by $4a_Pa_{P'}$.
+Within a test the point means are comparable and the strip contains
+$O(|\mathcal R|^2/K)$ pairs on rational success, with
+$K=\lceil\exp(D^{1/6}(\log\log N)^2)\rceil$.
+This gives $O(D^C/K)$ after normalization [K, pp.~107, 114--117].
+Together the three contributions give
+\[
+  \frac{\E(Z-\widetilde Z)^2}{\mu^2}
+  \ll D^{-4A+C}+D^C/K+1/\mu .
+\]
+The center in G.33 is the actual $a_P$ on the single-root law.
+Minkowski gives $\|\widetilde Z-\mu\|_{1000A}\le D^{-1/4}\mu$.
+Markov at $\mu/4$ for this sum and Chebyshev at $\mu/4$ for the
+residual give total tail at most $D^{-3A}$ for $|Z-\mu|>\mu/2$.
+Indeed $A\to\infty$, $A\log D=o(\log K)$, and
+$1/\mu\le D^{-6A}$. The $L^2$ triangle inequality also gives
+$\E(Z/\mu)^2=O(1)$. All estimates here condition on rational success
+as in G.10. On rational failure G.51--G.52 instead use the
+one-point bound and the population second moment.
+
+\paragraph{Where the mean enters the algorithm.}
+\proved In G.46--G.47 the division uses the actual own mean on
+rational success and its same-box deterministic equivalent G.39.
+G.48--G.50 use the revised tail and relative second moment of the
+normalized complete parent band under the child-root condition.
+Restoring its maximum weight and using G.49 gives the same
+profile bound. Truncation on success and G.52 on failure give
+G.44 with the same $D^{-3A/2}$ term. G.53--G.55 at each top
+retain their positive $M$-power means and the common-field union
+of Section~\ref{sec:paths} [K, pp.~118--122].
+The search on a good state uses $D_l/Z_l\ge1/8$,
+$Z_l/|\Omega_l|\ge p_{\rm den}/4$, and
+$D_l/|\mathcal R_l|\ge p_A/4$. These follow from
+$D_l\ge\tau_l/4$, $Z_l\le2\tau_l$, the relative density and the
+point means as in H.16. They imply the H.4 raw, candidate and
+algebraic opportunity tails with the same caps [K, pp.~132--134].
+Thus both appearances of the old absolute-mean premise, for the
+ordinary count and for the incoming count, have been replaced;
+propagation and search use the conclusions just proved.
+
+\paragraph{Two finite witnesses.}
+\routine In Section~\ref{sec:paths} replace $q_0$ by $3/5$ and
+keep $x_h=q_0v_h$, $r=6/25$, $s=51/100$, and the short probes. Put
+$c_h=22483550201/10^{10}$. Use these exact parameters:
+\[
+\begin{array}{lcc}
+ &\text{large grid}&\text{smaller grid}\\ \hline
+ m &2^{35}&1024\\
+ \kappa&1.333821002214&1.334\\
+ T=w_m&.580511862170&.581\\
+ g&1.37950382481&1.380\\
+ \xi&10^{-14}&10^{-7}\\
+ b&c_h-I_m(T,\xi)&.815\\
+ \theta&10^{-11}&10^{-4}
+\end{array}
+\]
+With $H=v_m$, $R_b=1/(3\kappa b)$ and
+$J=\kappa g/3+(2+2H)/(3\kappa b)$ the ledger verifies
+\[
+          0< (2g-1)b-J-\xi-\kappa\theta,\qquad
+             (2g-1)b-J-\xi<\kappa/50
+\]
+for each witness. The area bound
+$2\log_2 V_i-e_i\ge(2g-1)e_B+(2s-1)E$ and the
+same-box point and normalized-band lower bounds of Sections 3 and 7
+therefore give $\mu\ge\exp(\theta\Lambda_d)$ for both internal tests.
+The positive slack absorbs all fixed logarithmic losses, including the
+surviving-parent sum in a complete band. Uniformly over the depth,
+$6A\log D=o(\Lambda_d)$, so this proves the new premise.
+At a top the geometric powers $2v_h-z_h$ and $2v_h-x_h$ are positive
+in the individual and aggregate cells, respectively.
+
+For these parameters the ledger checks the field height, raw-bit guard,
+$2H-3x_m>0$, $sx_m<H$, and the separate-period margins
+$15(1+2H+gb\kappa^2)>33$ and $2H/\kappa^3+gb/\kappa>0$.
+The G.12 and G.17 savings exceed $1/4$ and $1/10$ respectively.
+Sibling separation and $z_h<2v_h$ follow from the finite
+formulas in Section~\ref{sec:paths} for all $h$, including $h=1$.
+Use $a=J-R_b$, $a_F=\kappa s/(3r)$ and $a_T=\kappa/(3q_0)$
+in that section's three raw and three recognition rows. The far
+and top joint losses are strictly below $J$, their point losses below
+$a$, and both printed relative density floors have room after slack.
+The ledger checks the internal rational variance
+$(2g-1)b-R_b(1+sx_m)>0$. These inequalities verify the
+hypotheses used for the pair estimates above [K, pp.~104--117,
+123--128]. Admission uses the same tagged paths, one field, partial
+harvest and stopped-arrival caps. Character construction, signs and
+the verified square use the short-probe count of Section~\ref{sec:paths}
+[K, pp.~87--93, 129--144; CT, p.~3].
+
+\proved All cost rows are thus those of Section~\ref{sec:paths}
+at the displayed rational parameters. Adjacent private screen charges
+increase by $\xi T/m$. The first exceeds the full shape-draw charge by
+$(2+\xi)T/m$. Maximizing over these, both probe charges, every search
+row and the public arithmetic gives
+\[
+ \begin{array}{lcc}
+ &\text{binding operation}&\text{maximum}\\ \hline
+ 2^{35}\text{ bands}&\text{last private screen}&22483550201/10^{10}\\
+ 1024\text{ bands}&\text{near raw draws}&1877803133208461/834977280000000
+ \end{array}
+\]
+The latter is strictly below $2249/1000$. The gain of the first
+over the r05 witness is $48281699/10^{10}$. Private root fibres,
+verified divisor exits, fresh epochs, persistent trial division and
+recursion on proper divisors apply as in Section~\ref{sec:paths}.
+This gives a fixed-input expected bit bound for complete factorization.
+
+\paragraph{Finite private tuple checks.}
+\routine The local geometry and quota checks do not test whether a private
+tuple fits its band at that input length. In fact, at the four smaller
+replays in the ledger the first private tuple is too wide. For the
+1,024-band witness at $n=2^{32768}+37$ direct integer arithmetic checks
+the width and central index for every band. For the large grid a short
+symbolic check gives these same guards at $n=2^s$, $s=2^{45}$.
+Here $n$ denotes the bit length of the input. No prime population or
+effective threshold for the analytic estimates is inferred from these checks.
+
+In detail $n^{1/4}<d\le n^{1/2}$ by the degree rule, $1<\kappa<2$,
+$m_b=s+1$, and $n^{1/4}>s+1$. The least $z_h$ exceeds $2^{-80}$.
+The two possible values of $\alpha_h$ both exceed $2^{-40}$. Positive
+normalization gives $z_h\alpha_h\le1$. Therefore
+$E_h^{\rm priv}\ge2^{s/2-81}$ and
+$L_h=\lfloor z_h\alpha_h(\lfloor(n-1)/2\rfloor-2)\rfloor
+\ge z_h\alpha_h n/8$. Using $E_h^{\rm priv}\le z_h n/d$ gives
+$t_h\ge2^{s/4-43}$. In one band abbreviate $E=E_h^{\rm priv}$,
+$t'=t_h$, $l=\bit(t')$ and $k'=t'+\lceil t'/l\rceil$.
+Write $S'=k'E-L_h$, $J'=\lfloor2(S'+k')/k'\rfloor$.
+Then $(k'-t')E\le S'<(k'-t'+1)E$.
+Since $t'\ge l$ and $t'\le k'\le2t'$, this gives
+\[
+ E/l\le J'+1\le 2E/l+4E/t'+3\le6E/l+3 .
+\]
+The ledger checks the exponent inequalities implying $l\ge24m$ and
+$E\ge12m$. Hence $J'+1\le\lfloor E/(2m)\rfloor$, exactly the
+available integer band width, and $2l(J'+1)\ge E$.
+The defining floor also gives
+$S'\le\lfloor k'J'/2\rfloor\le S'+k'$.
+These bounds cover all $2^{35}$ bands at this one bit length
+without expanding $n$ or enumerating the grid.
+
+\section{Infimum with the revised mean condition}\label{sec:diagonalfloor}
+\proved Keep the private-tail charge, top area requirement, global
+Gaussian law, and near raw charge of Section~\ref{sec:pathfloor}.
+Use the same area-minus-loss estimate to certify $\mu\ge D^{6A}$.
+This costs zero on the leading $\Lambda$ scale. A necessary condition
+for this accounting is $(2g-1)b\ge J$, since
+the terminal supplied log-mean exponent is $(2g-1)b-J$.
+With $u=c-b$ we still have $J\le u$, $u\ge\phi(T)$ and
+$H\ge3\kappa T^2/4$. Eliminating $g$ as in (1) now gives
+\[
+ T^2\le 2u(c-u)-(c\kappa+4/\kappa)/3.
+\]
+Indeed $(2b-\kappa/3)g\ge b+(2+2H)/(3\kappa b)>0$, and
+$g\le3(u-(2+2H)/(3\kappa b))/\kappa$.
+For $c_l=2.2483550200\le c\le c_h$ we have $c/2<\min\phi$.
+The minimum of $ck+4/k$ occurs at $k=2/\sqrt c$
+and equals $4\sqrt c$. The necessary sign is therefore
+\[
+ D_0(c)=\max_{T>0}\{2\phi(T)(c-\phi(T))-T^2\}
+                 -4\sqrt c/3\ \ge0 .
+\]
+Write $M_c(T)$ for the expression in braces. As in
+Section~\ref{sec:pathfloor}, it tends to $-\infty$ at both ends
+and $M_c''\le-2$, so its maximizer $T_c$ is unique. At $c_l,c_h$
+the signs of $M_c'$ at $.58050,.58053$ are respectively positive
+and negative. Affine dependence on $c$ gives the same bracket throughout.
+The exact squares also enclose $1.33381<2/\sqrt c<1.33384$.
+Thus $D_0'(c)=2\phi(T_c)-2/(3\sqrt c)>0$ there.
+
+At $t_a=.58051186217$, put $v=M_c(t_a)$. The rational ledger
+encloses $\sqrt c$ between $s_-$ and $s_+$ of width $10^{-15}$
+by integer squaring. Completing the square gives
+\[
+ v-4s_+/3\ \le\ D_0(c)\ \le\ v+M_c'(t_a)^2/4-4s_-/3.
+\]
+The right side at $c_l$ is negative and the left side at $c_h$ positive.
+This defines exactly one zero $c_\circ$ in $(c_l,c_h)$.
+Equivalently $M_{c_\circ}'(T)=0$ and
+$M_{c_\circ}(T)=4\sqrt{c_\circ}/3$ in the indicated isolating box.
+These are algebraic equations after introducing the positive square root.
+Budget monotonicity excludes every smaller budget in this ledger.
+
+\paragraph{Sharpness and one program at the limit.}
+\proved At the zero take $k=2/\sqrt{c_\circ}$, $T=T_{c_\circ}$,
+$u=\phi(T)$, $b=c_\circ-u$, $H=3kT^2/4$, and
+$g=3(u-(2+2H)/(3kb))/k$. The eliminated constraints reverse
+with equality since $2b-k/3>0$. Over the rational isolating box
+the ledger verifies all strict field, density and period margins and
+bounds all public costs except near raw strictly below $c_l$.
+As $T^3<1/3$ the limiting last private mass is positive. For each
+sufficiently large fixed $m$, approximate $k,T,b$ by positive
+rationals $k_m,T_m,b_m$ within $m^{-2}$. Form $H_m$ from the
+finite widths of Section~\ref{sec:paths}, set $\xi_m=m^{-2}$, and use
+\[
+ g_m=\frac{b_m+(2+2H_m)/(3k_m b_m)+2\xi_m}{2b_m-k_m/3}.
+\]
+Now $(2g_m-1)b_m-J_m-\xi_m=\xi_m$, which proves the new absolute
+mean bound for each fixed program with, for example,
+$\theta_m=\xi_m/(2k_m)$. All the strict guards persist by continuity.
+The private area and separation gaps are positive for each finite
+grid by the explicit formulas. The last private charge and near raw
+charge tend to $c_\circ$. The shape-draw charge is below the last
+private charge for each $m$. This proves sharpness for these charges.
+
+For an actual algorithm with upper coefficient $c_\circ$ use the
+restart construction of [R, Sect.~9] with the following effective
+indexing. Reserve slot one for deterministic trial division. Enumerate
+finite binary strings in length-lexicographic order in the other slots.
+Use a self-delimiting integer tuple encoding for $(m,k_m,T_m,b_m)$
+with positive rational entries represented by numerator and denominator.
+A malformed encoding or undefined parameter ends that slot's attempt.
+A valid slot computes $g_m$ by the preceding formula and runs the
+fixed factoring program. Its setup and output verification are timed.
+Use the first $n=\bit(N)$ slots. At each stage $h=1,2,\ldots$ start a
+fresh full run per slot for at most $2^h$ bit steps with fresh random
+bits. Accept only a complete factorization with verified primes,
+multiplicities and product $N$. Timeout, failure or invalid output
+discards that run. The template and verifier are fixed bit machines.
+Decoding strings of length $O(\log n)$, counting steps, resetting
+scratch and managing the $n$ sequential runs cost
+$2^h\operatorname{poly}(n+h)$ per stage, even for invalid parameters.
+In particular neither a huge grid nor its initialization is free.
+
+For each fixed approximant its slot eventually occurs on every input
+length. Write $Q$ for its expected time including verification at the
+given input. At stages with $2^h\ge4Q$, Markov bounds conditional
+failure by $1/4$ using the fresh tape. The expected cost summed from
+the first such stage is $O((1+Q)\operatorname{poly}(n+\log(2+Q)))$:
+the stage budgets grow by two and the survival probabilities decay by
+four. Earlier stages obey the same total bound. Slot one eventually
+finishes even on an exceptional tape. Taking the input-size limsup
+for each fixed slot, then the infimum over approximants, gives the
+claimed coefficient $c_\circ$ on one machine. This argument requires
+no convergence rate for the input thresholds of the fixed programs.
+Optimality over other sampling laws, search costs or factoring algorithms
+remains a \textbf{GAP}.
+
+\paragraph{References.}
+[P] Independent audit, \emph{Shorter degree-one probes from a uniform
+Dedekind zero-free strip}, 28 November 2026, pp.~1--2,
+with the local review \texttt{night-1127/rb-probe/RESULT.md}.
+
+[CT] D. Cureton and J. Thorner, \emph{Report: A quasi-Riemann hypothesis
+for Dedekind zeta functions}, Hexagon 2610.00200v2, p.~3, Theorem 1.1.
+
+[K] The KeyBreak Cryptanalysis Agent, \emph{Provable Integer Factorization
+via Multilevel Descent: Approaching Heuristic Bounds}, 26 November 2026,
+primary \texttt{sjtu.pdf}, SHA-256 prefix \texttt{2b534eaf77fb2b97}.
+
+[R] D. Sulmone and Astra, \emph{Staged private shapes in fixed-input
+randomized integer factorization}, reviewer system's $2.510$ paper,
+28 November 2026, Sects.~2--6, 9 and Appendix A.
+
+[B] D. Sulmone and Astra, \emph{Two top search widths in one field},
+published supplement to [R], especially Lemmas 1--3, local quotas,
+private supply and bit ledger.
+
+[T2] \emph{Two top widths with a revised joint-density bound},
+project file \texttt{work/T2/supplement.tex}.
+See \texttt{rounds/r02/sol.md} for the independent check.
+The combined-design section in the earlier cost audit gives the T2
+parameters (\texttt{night-1127/rb-design/RESULT.md}).
+\end{document}

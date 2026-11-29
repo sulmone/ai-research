@@ -1,0 +1,11 @@
+**HOLDS-CONDITIONAL.** Assuming printed Theorem D.1 and using LZR’s explicit multiplier (Lemma 2.3), a deterministic algorithm returns the least logarithm of \(h\) to any base \(a\in\mathbb F_p^\times\), or reports nonmembership, in \(2^{O(b/\sqrt{\log b})}\) bit time and polynomial space for \(b=\lceil\log_2p\rceil\).
+
+For \(n=p-1\), the geometric sum of \((h/a^i)^j\) over \(0\le j<n\) equals \(n[a^i=h]\). Normalization by \(n^{-1}\) recovers the integer count because it is at most \(n<p\). A positive full count \(c\) gives \(\operatorname{ord}(a)=n/c\), leaving one solution in \([0,n/c)\).
+
+With \(s=\Theta(b)\) chosen sufficiently large, comparisons, equality trees and subdivisions preserve unique extensions and give a closed bipartite graph with \(O(b)\) edges, polynomially many vertices and degree \(O(b^{3/4})\le\lceil s^{9/10}\rceil\). Descriptions have polynomial length. Modular powering evaluates each selected bit uniformly in polynomial time and space. Each Boolean count is at most \(n^2<2^{2b}\), so \(\ell=1,\ P_0=2b+1\) permits exact lifting before weighting modulo \(p\). Streaming at most \((b+1)b^{O(b^{1/4})}\) contractions preserves both bounds. Printed scalar D.1 suffices, a weaker requirement than LZR’s arbitrary-schedule `Closed` and `OneStep`.
+
+**Priority.** Meletiou’s equations (7)–(10) exhibit the bilinear kernel and credit Wells for the polynomial formula. Niederreiter also treats explicit formulas. LZR §1.3’s obstruction concerns transmitting full partial products. Their §5 already sums external digit tuples, and Proposition 2.6 obtains this exponent for factoring. I found no prior derivation of this prime-field DLP bound. [Meletiou](https://www.dml.cz/bitstream/handle/10338.dmlcz/107463/ArchMathRetro_029-1993-1_5.pdf) · [Wells](https://doi.org/10.1109/TIT.1984.1056986) · [Niederreiter](https://doi.org/10.1007/BF01810847) · [LZR](https://eprint.iacr.org/2026/3020)
+
+### Next steps
+
+Test an \(i\)-weighted sum to replace the \(b\) output-bit queries. First prove that its normalized residue on \([0,n/c)\) equals the least logarithm, then count the additional digit choices.

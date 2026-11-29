@@ -1,0 +1,3 @@
+r40 verdict is **GAP**. The exact checker reproduced \(382107/200000\) for one capped epoch. The pilot argument shows that success tends to zero on balanced semiprimes, but it leaves the restart cost unresolved. The established complete-factorization coefficient remains \(194571/100000\).
+
+Both local ledgers passed. No second-machine results were available for r40. [Checker report](sol.md) · [Exact checker](../../../frozen/check-sol-r44.py)

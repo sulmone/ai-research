@@ -1,0 +1,3 @@
+fixed old field, kap = max(0.0, delta): floor 1.9240485  delta=0.0000  (one-field leverB value at kap=0.0: 1.9240469)
+fixed old field, kap = max(0.005, delta): floor 1.9296465  delta=0.0050  (one-field leverB value at kap=0.005: 1.9310738)
+random private field (dilution removed), kap=0: 1.9105179

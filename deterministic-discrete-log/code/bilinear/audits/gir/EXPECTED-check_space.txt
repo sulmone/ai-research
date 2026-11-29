@@ -1,0 +1,2 @@
+Streamed matrix elements: 6859 matched recurrence (O2), weights 0 through 5
+Appendix B: 144 row/column pieces matched; all 16 crossings recovered

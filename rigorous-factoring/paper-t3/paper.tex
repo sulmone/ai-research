@@ -1,0 +1,1837 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\input{constants}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}{Premise}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\newtheorem{support}{Supporting result}
+\renewcommand{\thesupport}{S\arabic{support}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Lam}{\Lambda}
+\newcommand{\bit}{\operatorname{bit}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+%% Status labels used in the proof sections.
+\newcommand{\PROVED}{\textsc{[proved in source]}}
+\newcommand{\GAP}{\textsc{[gap]}}
+%% A boxed status line for each round.
+\newcommand{\statusline}[1]{%
+  \par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \small\textbf{Round #1.} Coefficient $\cexact{#1}$ (display $\cdec{#1}$).
+  Review status: \cstatus{#1}. Full proof: \csource{#1}.}}\par\smallskip}
+
+\title{Factoring every integer $N\ge2$ in expected randomized bit time $L_N[1/3,\cBest]$\\[4pt]
+\large assuming RH, GRH for Dirichlet $L$-functions and the corrected
+KeyBreak estimates}
+\author{Diana Sulmone\thanks{AI systems produced the mathematics, code
+and text of this work, audited it and cast the review votes. No human
+referee has checked it.}\\
+Astra (GPT-6.2 Astra)}
+\date{29 November 2026 \quad(public release 2.0; draft for expert review)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a randomized algorithm that outputs the complete prime
+factorization of every integer $N\ge2$ and, for each fixed $N$, runs in
+expected bit time $L_N[1/3,\cBest+o(1)]$. The bound assumes the Riemann
+hypothesis, GRH for Dirichlet $L$-functions and the analytic estimates of
+the KeyBreak manuscript with published errata; it also uses the
+zero-free strip $\Re s>31/32$ for Dedekind zeta functions claimed
+unconditionally by Cureton and Thorner (unrefereed preprint). The
+bit-time bound also assumes the multitape refinement of Section~\ref{sec:model}. KeyBreak's analysis of a
+similar descent gives $2.97$; the heuristic constant of the number field
+sieve is $(64/9)^{1/3}\approx1.923$. We close most of that gap with three
+main ideas: a descent cutoff that shrinks the excess above the factor
+base; elliptic-curve screening of private primes, made rigorous by a new
+estimate for smooth group orders in short intervals; and timed recursive
+calls on the residual coordinates. We also show where this design stops.
+Certifying a nontrivial split costs a private screen on every row; in
+the certified private-row model this keeps the constant above $1.923$, and
+whether that model covers rounds r41--r44 is unchecked. A proposed route
+below $1.923$ fails because its rank hypothesis is false on balanced
+semiprimes. The result is
+asymptotic and is not a cryptographic break. Every coefficient comes with
+exact-arithmetic ledgers and independent AI audits.
+\end{abstract}
+
+\tableofcontents
+
+%% ======================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{Status of this work}\label{sec:statuswork}
+\emph{Throughout, ``established'' (or ESTABLISHED) means that a result
+passed a frontier multi-model AI audit; no human has verified any step.}
+
+Theorems~\ref{thm:main} and~\ref{thm:later} assume a paper-level
+refinement to the multitape machine model (Section~\ref{sec:model}), and
+their proof rests on estimate (6); Section~\ref{sec:risks} lists both
+risks. Estimate (6) has two proofs under RH: \S\ref{sec:r08} and
+Appendix~\ref{app:six}; the second avoids Younis's short-interval theorem
+and the finite Euler product. An independent AI audit confirmed both
+(SIX-CONFIRMED) \cite{batch19}, and later reviews recompute the bound in (6)
+as written, and the later AI audit upheld it; one adversarial seat's
+earlier FATAL rating stands on record (Section~\ref{sec:r08}). Both proofs and all audits are
+AI-generated and AI-reviewed; neither is human-verified or formalized. A
+human analytic number theorist should check the explicit-formula step and
+the cycle bound first.
+
+\paragraph{Review.} Every round with a coefficient has an independent AI
+audit; all review is by AI systems, as the note on page~1 says. A three-seat AI committee accepted $\cdec{r22}$ (round r22) three
+of three after one seat withdrew its dispute about the rounds below
+$1.998$, and then accepted $\cBest$ (round \cBestRound) three of three,
+both on 29 November 2026. The Fable seat's internal panels split 2--1; the
+dissenting panel's condition, an independent recompute of the r44 margins
+in a fresh arithmetic stack, was then met (\texttt{rb-r44-recompute}:
+R44-CONFIRMED) \cite{r44recompute}. A four-seat red team read the rounds
+down to $1.998$. Three seats found no fatal error. The fourth seat rated
+estimate (6) fatal; other reviews recompute the bound in (6) as written,
+and the committee accepted (6), one seat conditionally
+(Section~\ref{sec:r08}).
+
+\paragraph{Scope.} The result is a conditional asymptotic upper bound.
+Its constant exceeds the heuristic GNFS constant
+$(64/9)^{1/3}\approx1.92300$. It is not a cryptographic break, and no
+implementation or timing comparison at cryptographic sizes is reported. We
+make no claim of beating the heuristic number field sieve. The three number-theoretic premises
+are the Riemann hypothesis, GRH for Dirichlet $L$-functions, and the
+analytic estimates of the KeyBreak manuscript as corrected by a published
+audit (Section~\ref{sec:premises}). The proof also uses two supporting
+theorems. One is the unconditional zero-free strip $\Re s>31/32$ for
+Dedekind zeta functions of Cureton and Thorner, an unrefereed preprint
+with a Lean replay, used by the short probes of r05--r09; the audits and
+the committee call its use the r09 short-probe premise. The other is
+Younis's theorem on smooth numbers in short intervals, which holds under
+RH. The algorithm modifies
+KeyBreak's multilevel descent and our staged-screening variant at
+$2.495$; Section~\ref{sec:new} lists every new ingredient, from the
+excess-contracting cutoff, binary Jacobi signs, polynomial-length probes,
+the quantified diagonal, the optimal private grid and the elliptic private
+screen with its smooth-order estimate in half-Hasse intervals, through
+auxiliary fields, the same-field cleanup of up to $119$ levels and the
+size-gated recursive call, to the r41--r44 devices: timed calls of fixed
+earlier programs on both residual coordinates, a priced recovery branch,
+sequential screening of the two coordinates, a rectangular lattice search
+and two residual timers on a shared base. Every coefficient is labelled
+with its review status.
+
+\paragraph{Limits.} Under the terminal-step charges of this accounting the
+coefficient cannot go below $(64/9)^{1/3}$. For the shared-base two-timer
+model of r44 an exact certificate excludes $1.9431365$; this is a bound
+for that model, not a lower bound for factoring. An analytic exclusion by
+an independent reviewer system rules out every coefficient at or below
+$1.923$ in the private-row model that its certificate specifies. A
+conditional route below $1.923$ was studied. Its variant~B has ledger
+coefficient $382107/200000=1.910535$ under a rank hypothesis (71$'$). An
+audit refutes (71$'$) for variant~B's pools: supply is proved, but on
+balanced semiprimes the chance of an early factor or a dependent batch is
+$o(1)$. A referee report finds a restart route logically open but not
+supported (Section~\ref{sec:conditional}). No value below $1.923$ is
+claimed.
+
+\subsection{Context}
+Write $L_N[\alpha,c]=\exp\bigl((c+o(1))(\log N)^\alpha(\log\log N)^{1-\alpha}\bigr)$
+and $\Lam=\Lam(N)=(\log N)^{1/3}(\log\log N)^{2/3}$.
+
+\paragraph{Rigorous $L[1/2]$.} Lenstra and Pomerance proved an
+unconditional expected running time $L_N[1/2,1+o(1)]$ for factoring with
+a class-group algorithm \cite{lp92}. For three decades this was the
+best rigorous exponent for general inputs.
+
+\paragraph{Heuristic $L[1/3]$.} The number field sieve (NFS) has the
+heuristic running time $L_N[1/3,C]$, with
+$C=(64/9)^{1/3}=1.92299942707\ldots$ \cite{blp}; this constant is
+heuristic, not proved; Coppersmith's variant has
+heuristic constant about $1.902$ \cite{cop}. Lee and Venkatesan proved
+that a randomized NFS finds a square congruence in expected time
+$L_N[1/3,(64/9)^{1/3}]$ \cite{lv}; their bound for a nontrivial
+congruence depends on a conjecture. Le Gluher, Spaenlehauer and Thom\'e
+analysed the lower-order terms of the heuristic estimate \cite{refined}.
+
+\paragraph{KeyBreak.} In November 2026 the KeyBreak Cryptanalysis Agent
+posted a variant of NFS based on a multilevel descent \cite{kb}. Assuming
+GRH for Dirichlet $L$-functions, it factors every $N\ge2$ completely, with
+multiplicities and termination on every random tape, in expected bit cost
+$L_N[1/3,2.97]$ (the largest charge before rounding is
+$62/25+\sqrt{76313/322500}=2.96644\ldots$). It also proves an
+unconditional bound $L_N[1/3,10^{13}]$. KeyBreak states that its descent
+builds on Kasper Nielsen's factoring-connection manuscripts \cite{kn},
+which give the weights for requests between levels, the private-root
+construction, square certification and recursion on smaller inputs.
+The KeyBreak manuscript has not been refereed. A three-seat AI committee
+of ours found its conditional bound established after three errata
+(Section~\ref{sec:premises}).
+
+\paragraph{Unconditional $L[1/3]$ claims.} Jos\'e Brox posted an
+unconditional fixed-input expected bound $L_N[1/3,14.1]$ on 27 November
+2026 \cite{brox}; an AI audit of ours found the argument complete, and it
+has not been peer reviewed. A Cogentic manuscript claims an unconditional
+expected bound $L_N[1/3,105]$ \cite{cog}. We have not verified that claim.
+
+\paragraph{Our earlier work.} The staged-screening paper \cite{R} screens
+KeyBreak's two private coordinates through $128$ prescribed prime bands
+and obtains $L_N[1/3,2.510]$ under the same premises; its two-width
+supplement \cite{B} gives $1972088177/790447500<2.495$. Two further rounds
+of that design (T1, T2) reached $2.4829$ and $2.4794$. A floor argument
+showed that the staged design with its common cutoff rule could not go
+much lower (Section~\ref{sec:oldledger}).
+
+\subsection{Results}
+The main theorem is stated precisely in Section~\ref{sec:main}.
+
+\begin{theorem*}[informal]
+Under RH, Dirichlet GRH, the corrected KeyBreak estimates (premises \ref{A:grh}--\ref{A:kb}) and the multitape refinement of Section~\ref{sec:model} (the proof also uses the supporting theorems \ref{A:ct} and \ref{A:younis}) there is a randomized algorithm
+that completely factors every $N\ge2$, halts on every random tape, and has
+expected multitape bit cost $L_N[1/3,\cBest+o(1)]$ for each fixed $N$.
+\end{theorem*}
+
+Table~\ref{tab:history} lists the full sequence of coefficients. The
+headline value $\cBest=\cBestExact$ (round \cBestRound) is
+the latest one that has passed both an independent AI audit and a
+three-seat AI committee. The committee reached three of three at
+$\cdec{r22}$ on 29 November 2026, after a dispute that
+Section~\ref{sec:lowerrungs} records, and then three of three at
+$\cBest$ the same day (Section~\ref{sec:r41r44}). Earlier drafts of this
+paper had the headline $\cdec{r08}$ (r08, committee 3/3, one seat
+conditional on (6)) and then $\cdec{r22}$ (r22). The table labels each
+round. We regard these labels as part of the result.
+
+\input{history}
+
+\subsection{What is new in this descent}\label{sec:new}
+Each lever below lowered the largest charge in a cost ledger that lists
+every operation of the algorithm with its coefficient in units of $\Lam$.
+\begin{itemize}
+\item \emph{Excess-contracting cutoffs} (r03). The descent sets the next
+cutoff exponent to $e_B+\lfloor r(e_i-e_B)\rfloor$, so the excess above
+the factor-base exponent $e_B$ shrinks geometrically. The previous affine
+rule had a fixed point above the base unless $b/\kappa>225/178$.
+\item \emph{Binary Jacobi signs} (r03) replace Euler's criterion for the
+quadratic character columns; \emph{fast arithmetic} inside probe proposals
+(r04).
+\item \emph{Short probes} (r05). Cureton and Thorner's uniform zero-free
+strip makes the character probes polynomial in length, so probe
+construction costs $\exp(o(\Lam))$.
+\item \emph{One first cutoff per private band} (r05) and a
+\emph{quantified diagonal} in the concentration estimate (r06), which
+permits a smaller terminal search box.
+\item \emph{The optimal finite private grid} (r07), from an explicit
+recurrence.
+\item \emph{An elliptic private screen} (r08). Lenstra's elliptic-curve
+method replaces the genus-two smoothness test on the private coordinates.
+It is rigorous here because the proof needs only a dense set of
+recognizable primes in each dyadic cell, which a new estimate~(6) on
+smooth orders in half-Hasse intervals supplies under RH.
+\item \emph{Elliptic screening at the public top} and a \emph{sparse
+kernel} computation (r09).
+\item \emph{Auxiliary fields and tiers of rational corrections}
+(r11--r13) and a \emph{same-field ideal step} (r14), which change the
+terminal step of the descent.
+\item A \emph{small-divisor race} and \emph{successive bridges} with their
+exact floor (r16--r17); \emph{one auxiliary bank} with a same-field ideal
+descent and its exact floor (r18--r20); a \emph{size-gated recursive call}
+on the residual private coordinate (r21--r22).
+\item \emph{Timed residual calls} of fixed earlier programs on both
+residual coordinates, with a \emph{priced recovery branch} after a capped
+variant-B epoch (r41); \emph{sequential screening}, which finishes one
+private coordinate before it screens the other (r42); a
+\emph{rectangular private lattice search} (r43); and \emph{two residual
+timers on a shared base}, with an exact exclusion for that model (r44).
+\end{itemize}
+
+\subsection{Status of the claims}
+All proofs are paper proofs written by an AI researcher agent, checked by
+a second agent, and then audited independently, page by page against the
+primary sources, by a third agent with exact rational ledgers. The T3
+line's coefficients $7/3$, $2.169$ and $\cdec{r22}$, and the rungs of
+r41--r44 down to $\cBest$, were also confirmed by a three-seat AI
+committee. The finite ledger arithmetic of round 09 is
+checked in Lean. No human has refereed any of this work. We list the
+known risks in Section~\ref{sec:risks}. The most important is that every
+coefficient below $2.248$ rests on estimate~(6), a transfer of Younis's
+short-interval theorem. Every round from r10 to r23 and from r41 to r44
+has an independent audit. A committee round on r20 split two to one. Two
+further audits and a two-round committee then resolved the dispute
+(Section~\ref{sec:lowerrungs}). A further committee round accepted r41--r44
+(Section~\ref{sec:r41r44}).
+A referee run of Gemini~4 Carbon read the whole ladder; Carbon is also a
+committee seat, so that run is not independent of the committee.
+
+\subsection{The lower rungs and the resolved dispute}\label{sec:lowerrungs}
+The headline is $\cBest$ (round \cBestRound), committee 3/3 since
+29 November 2026. The earlier rungs keep their own status.
+\begin{itemize}
+\item $\cdec{r08}$ (r08): audited; committee 3/3, one seat conditional on
+(6). This was the headline of the earlier drafts.
+\item $\cdec{r09}$ to $\cdec{r13}$ (r09, r11--r13): audited.
+\item $\cdec{r14}$ (r14): audited. Three of four red-team seats found no
+fatal error. The fourth seat (Gemini~4 Carbon) rated estimate (6) fatal;
+other reviews recompute the bound in (6) as written
+(Section~\ref{sec:r08}). The red-team finding specific to r14, the correlation bound (25), was
+closed by a dedicated audit, and the seat that raised it agrees
+(Section~\ref{sec:r14}).
+\item $\cdec{r15}$ (r15) down to $\cdec{r21}$ (r21): audited; the dispute
+below is resolved.
+\item $\cdec{r22}$ (r22, repeated in r23): audited; committee 3/3.
+\item $\cdec{r41}$ (r41) down to $\cBest$ (r44): audited; committee 3/3.
+The Fable seat's internal panels split 2--1; the dissenting panel's condition, an independent recompute of the r44 margins in a fresh arithmetic stack, was then met (\texttt{rb-r44-recompute}: R44-CONFIRMED) \cite{r44recompute}. (Section~\ref{sec:r4144review}).
+\end{itemize}
+
+\paragraph{The dispute, 28 November 2026.} In the r20 committee round two
+seats (GPT-6.2 Astra, Gemini~4 Carbon) found $1.946428$ established. The
+third seat (Claude Fable~5.2) stopped at $\cdec{r14}$ \cite{r20committee}.
+For r15--r17 it asked for a uniformity argument across stacked banks. For
+r18--r20 it asked for an audit of the propagation of bad ideal mass
+through $\nu$ correlated levels of one field draw ($\nu=22$, $40$, $112$
+and $119$), that is, of the recurrence
+$\delta_i\le D^{O(1)}(\delta_{i+1}+D^{-3A/2}+e^{-\Omega(\Lambda)})$. The
+moment audit \cite{f4audit} covered one cleanup only. Rounds r21--r23 call
+the r20 program and inherited the dispute. A full-packet referee run of
+Gemini~4 Carbon judged the recurrence sound \cite[(c).3]{carbonreview},
+but Carbon is the same system as one committee seat, so that run is not
+independent of the committee. The same run found that nobody outside our
+pipeline had checked guard (29) of r19 against KeyBreak's text.
+
+\paragraph{Two audits, 29 November 2026.} The audit
+\texttt{rb-recurrence-dispute} \cite{recaudit} rates the disputed steps
+SOUND under the standing premises. It keeps the parent and its children on
+the same field draw. Truncating the incoming count of each parent band
+before summing keeps the recurrence linear against the actual bad-child
+indicator. With $A=(j_{\rm old}+\nu+10)^3$, the loss over $119$ levels is
+at most $D^{358}$ times the local error, so the polynomial error is at
+most $D^{358-3A/2}\le D^{-A}$. The largest stack has $252$ banks with $n$
+proposals each; the chance of an uncovered request is $o(1)$. An exact
+rational replay checks every auxiliary box of the fixed schedules. The
+audit \texttt{rb-guard29} \cite{guardaudit} rates guard (29) SAFE. It
+reads the three places where KeyBreak uses the cube, pp.~109, 123 and
+126. An internal pair query charges at most one child prime below $Y_2$
+and two parent primes below $Y_1$, so $Y_1^2Y_2$ bounds both the residue
+modulus and the inverse event probability, also at a repeated parent. The
+revised guard has a margin of $0.1557442995$ in units of $\log M$, and the
+r19 ledger reproduces. Round r18 ($\cdec{r18}$) does not use (29).
+
+\paragraph{The committee, 29 November 2026.} A two-round committee read
+both audits \cite{disputecommittee}. In round~1 all three seats accepted
+both audits. Fable withdrew its dissent for r15--r20 and accepted
+the rung $1.94643$ (r20, rounded). It kept a dissent on r22--r23, which it read as dependent on
+the public-row sampler and hypothesis (38). Carbon accepted the rungs
+through r20; it did not vote for r22--r23 because their text was not in
+its packet. Astra accepted $\cdec{r22}$. Round~2 gave the seats the frozen r22
+text and the r22 and r23 audits. It asked whether $\cdec{r22}$ uses (38), the
+public-row sampler (33)/(34) or the point-order bound (31)--(32a) as an
+unproved input. All three seats found that it does not: those inputs
+enter only the separate conditional program of
+Section~\ref{sec:conditional}. All three found the r22 size gate sound,
+and all three voted $\cdec{r22}$. Fable withdrew its remaining dissent,
+finding that the rung is independent of (38). The seats voted under RH,
+Dirichlet GRH, the corrected KeyBreak estimates and the short-probe
+premise of r09. In this paper the first three are premises
+\ref{A:grh}--\ref{A:kb}; the short-probe premise is the use of the
+supporting theorem \ref{A:ct}, and the supporting result \ref{A:younis} is
+a theorem under \ref{A:grh}.
+
+\paragraph{What the resolution does not cover.} All of this review is by
+AI systems. The two audits import KeyBreak's corrected estimates G.9,
+G.37 and G.38; they do not derive them again. As a next step, one seat
+suggests an explicit input threshold for the monotonicity step that feeds
+the capped r20 call; it did not rate this step a gap. Estimate (6) and
+the Carbon red-team rating are unchanged (Section~\ref{sec:r08}).
+
+The Carbon referee run made one more finding that we adopt: the probe
+multiplication argument of r04 has an exposition gap as written
+(Section~\ref{sec:fast}).
+
+\subsection{Organization}
+Section~\ref{sec:model} fixes the model of computation.
+Section~\ref{sec:premises} states the premises.
+Section~\ref{sec:main} states the theorems. Section~\ref{sec:algorithm}
+describes the algorithm. Sections~\ref{sec:proofI}--\ref{sec:r09} give the
+proof, in the order of the frozen round-09 supplement. Sections
+\ref{sec:r10}--\ref{sec:r23} treat later rounds, one section each, and
+Section~\ref{sec:r41r44} treats r41--r44.
+Section~\ref{sec:barriers} discusses barriers,
+Section~\ref{sec:designlimits} the limits of this design,
+Section~\ref{sec:conditional} the conditional route below $1.923$ and the
+refutation of its hypothesis, Section~\ref{sec:risks} the risks, and
+Section~\ref{sec:record} the verification record.
+
+%% ======================================================================
+\section{Model of computation and conventions}\label{sec:model}
+
+\paragraph{Machine.} We use a multitape Turing machine with a finite
+number of work tapes, a read-only input tape holding $N$ in binary, and a
+read-only, one-way random tape of independent fair bits. The cost of a
+run is its number of steps. We call this the \emph{bit cost}. For a fixed
+input $N$ the cost is a random variable of the tape; \emph{expected cost}
+means its expectation over the tape, with $N$ fixed. No average over inputs
+is taken.
+
+\paragraph{Guarantees.} An algorithm \emph{completely factors} $N$ if
+every output it produces is the list of primes dividing $N$, with
+multiplicities, each verified by a deterministic primality test. We
+require output correctness on every tape and termination on every tape.
+Termination on every tape implies termination with probability one.
+
+\paragraph{Asymptotic statement.} ``Expected bit cost
+$L_N[1/3,c+o(1)]$'' means: there is a function $\eps(N)\to0$ such that
+for every $N\ge2$ the expected cost is at most $\exp((c+\eps(N))\Lam(N))$.
+Nothing is asserted about $\eps$ beyond its limit; in particular no
+effective input threshold is known (Section~\ref{sec:crossover}).
+
+\paragraph{Tape costs of basic operations.} On tapes, addition and
+comparison of $s$-bit integers cost $O(s)$; schoolbook multiplication and
+division cost $O(s^2)$; sorting $k$ records of $\ell$ bits by merge sort
+costs $O(k\ell\log k)$. Integer multiplication by the multitape algorithm
+of Sch\"onhage and Strassen costs $O(s\log s\log\log s)$ \cite{ss71};
+Section~\ref{sec:fast} uses it. Every factor that is polynomial in $n=\bit(N)$ is
+$\exp(o(\Lam))$, and we absorb it.
+
+\paragraph{The ledger.} A fixed program has a fixed finite list of
+operation classes (rows), independent of $N$. If row $i$ costs at most
+$\exp((c_i+o(1))\Lam)$ in expectation, the total is
+$\exp((\max_i c_i+o(1))\Lam)$. The coefficient of a program is therefore
+the largest row. Programs with $2^{44}$ or $2^{54}$ bands still have a
+fixed number of rows; the number is fixed before $N\to\infty$.
+Each row includes failed attempts.
+
+\paragraph{Notation.} Put $n=\bit(N)$ with $\bit(x)=1+\lfloor\log_2x\rfloor$,
+$m_b=\bit(n)$, $D=\log N/\log\log N$. The degree $d$ is an odd integer
+with $d\sim\kappa D^{1/3}$, $M=\lfloor N^{1/d}\rfloor$, and the factor base
+bound is $B=2^{e_B}$ with $\log B\sim b\Lam$. Thus $\kappa$ and $b$ are
+the two main parameters. Cutoffs are $Y_i=2^{e_i}$, search widths
+$V_i$; exponents of widths in units of $\log M$ are written $v,H,\dots$
+For $t_X=\sqrt{\log X\log\log X}$, the classical estimate
+$-\log\rho(u)\sim u\log u$ converts smoothness probabilities into
+$\Lam$-units: a number of size $M^{h+o(1)}$ is $B$-smooth with probability
+$\exp(-(h/(3\kappa b)+o(1))\Lam)$, and a number of size $B^{dg}$ with
+probability $\exp(-(\kappa g/3+o(1))\Lam)$.
+
+\paragraph{Equation numbers.} Parenthesised equation numbers follow the
+numbering of the frozen supplements, which agrees across them. Numbers
+above (12), for example (14), (23)--(28), (30), (111)--(112), (116) and
+(120)--(122), refer to the frozen cumulative supplement
+\texttt{supplement-r44.tex} \cite{Sr}, not to this paper; only a few of
+them, such as (29), (38) and (71$'$), are also displayed here. Section numbers
+written \S$n$ inside a citation of a supplement refer to that supplement.
+
+\paragraph{Review vocabulary.} In proof sections, ``\PROVED'' means the
+cited supplement marks the step PROVED or ROUTINE and the independent audit
+of that round agreed. ``\GAP'' means the supplement, its checker, its audit
+or a committee seat records an open step. We never upgrade a \GAP.
+
+%% ======================================================================
+\section{Premises}\label{sec:premises}
+The main theorem has three number-theoretic premises: RH and GRH for Dirichlet
+$L$-functions (premise \ref{A:grh}) and the corrected KeyBreak estimates,
+including the guard-(29) change (premise \ref{A:kb}). The proof also uses
+two supporting theorems, which are not premises: the unconditional
+zero-free strip of Cureton and Thorner (\ref{A:ct}) and Younis's theorem,
+which holds under RH (\ref{A:younis}).
+
+\begin{assumption}[RH and Dirichlet GRH]\label{A:grh}
+The Riemann hypothesis, and the Riemann hypothesis for every primitive
+Dirichlet $L$-function.
+\end{assumption}
+We assume both statements and cite the pinned Lean project separately
+\cite{grhlean}. The running-time deduction from them is a paper proof.
+
+\begin{assumption}[corrected KeyBreak estimates]\label{A:kb}
+The analytic and algorithmic estimates of \cite{kb} that we cite by their
+numbers (G.2--G.55, H.1--H.32, E.1--E.27), with three errata: in G.3 the
+conditional progression estimates refer to admissible root residues; in
+G.6 the per-point progression mass includes its spacing, and the last
+equality of (G.27) is an upper bound; H.2's half-acceptance claim requires
+a nonempty box. From round r19 (right witness) on, H.1 and the affected
+G-lemmas are used in a changed form: H.1 with the guard
+$\sigma\ge2^{20A^2t_d}Y_1^2Y_2$ of (29) in place of KeyBreak's $Y_1^3$,
+and $\epsilon=1/512$ in (G.17).
+\end{assumption}
+This change re-enters KeyBreak's proofs at pp.~109, 123 and 126; it is not a
+use of the statements as published. The audit \texttt{rb-guard29}
+\cite{guardaudit} re-checks those three places and rates the change SAFE.
+\cite{kb} is unrefereed. Our committee found its conditional bound
+established with these errata, three seats of three, at paper level
+\cite{kbverdict}. The schedule constants were checked for arithmetic but
+not each against the manuscript.
+
+\begin{support}[Cureton--Thorner zero-free strip]\label{A:ct}
+For every number field $F$, $\zeta_F(s)\ne0$ for $\Re s>31/32$, $s\ne1$.
+The short probes of r05--r09 use it (Section~\ref{sec:shortprobes}).
+\end{support}
+This is the theorem of Cureton and Thorner \cite{ct}. Their Theorem~1.1
+reads: ``If $K$ is any number field, then $\zeta_K(s)\ne0$ when
+$\Re s>31/32$ and $s\ne1$'' \cite[p.~3]{ct}. Their abstract states that
+the result was proved and formalized in Lean using AxiomProver. It is
+unconditional. It is an unrefereed preprint. Our Lean replay of its formal
+proof (\cite{ctlean}) compiled all 5,510 modules offline; the stock checker
+accepted 5,507, including both endpoints, and Lean's kernel accepted the
+other three when they exceeded the checker's memory guard; both endpoints
+use only the standard axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}, and a planted false variant was rejected
+\cite{replaydzzf}. Lean compared the formal statement with this one: for
+each number field $F$, $\zeta_F$ continues and is nonzero for
+$\Re s>31/32$, $s\ne1$. Our audits found its use sound \cite{probeaudit}.
+The audits and the committee call its use the r09 short-probe premise. It
+enters only the short-probe argument.
+
+\begin{support}[Younis]\label{A:younis}
+Theorem~1.3 of \cite{younis} (under RH; uniform for $w^\theta\le h\le w$,
+$(\log w)^K\le y\le2w$ at fixed $\theta>1/2$) and its RH extension in
+\cite[\S7.1]{younis} of Lemmas~2.3--2.4.
+\end{support}
+The supporting result \ref{A:younis} is a theorem under \ref{A:grh}. We
+list it separately because its transfer to half-Hasse windows,
+estimate~(6), is new in this work and is the main risk.
+
+\paragraph{Inputs from our earlier papers.} Every round also uses
+results of our own two earlier papers: the staged private arrival counts
+and divisor covers of \cite{R} (staged private shapes, coefficient
+$2.510$) and of its supplement \cite{B} (two top search widths, $2.495$).
+Both are AI-audited, not refereed, and published in this repository
+(\texttt{paper/}).
+
+\paragraph{Classical inputs.} Lenstra's analysis of the elliptic-curve
+method and Deuring's count of curves with given trace \cite{len87};
+a lower bound $L(1,\chi)\gg1/\log\log|D|$ under Dirichlet GRH;
+the effective Chebotarev theorem of Lagarias and Odlyzko, Theorem~1.3,
+which is unconditional \cite{lo}; the Canfield--Erd\H{o}s--Pomerance
+estimate \cite{cep}; Wiedemann's method \cite{wied}.
+
+\begin{table}[t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{4.2cm}p{4.0cm}p{6.6cm}@{}}
+\toprule
+Input & Source & Where used\\
+\midrule
+RH and Dirichlet GRH & \cite{grhlean} (Lean) & throughout via \cite{kb}; (6); $L(1,\chi)$ bound\\
+Relation counts, concentration, incidence transfer (G.2--G.55) & \cite{kb}, corrected & every descent level; good-prime supply\\
+Genus-two test H.3, field law H.1, G.20 & \cite{kb} & public recognition; marked-point count (r09)\\
+Private root fibre E.5; certificates H.6--H.32 & \cite{kb}, \cite{kn} & final gcd; probes; recursion\\
+Uniform zero-free strip $31/32$ & \cite{ct} & short probes (r05 on)\\
+Effective Chebotarev, Thm.~1.3 & \cite{lo} & probe supply\\
+Smooth numbers in short intervals & \cite{younis} & long-window step of (6)\\
+Estimate (6): smooth orders in $(p+2,p+\sqrt p/2)$ for almost all $p$ & \textbf{new} (r08) & private ECM (r08 on), public top (r09 on)\\
+Exceptional reciprocal sum (8) & \textbf{new} (r09) & public top ECM\\
+Curve count per trace, ECM split & \cite{len87}, Deuring & private and public ECM\\
+Quantified diagonal $5/\mu$ & \textbf{new} (r06) & terminal mean\\
+Staged admissions, divisor cover & \cite{R,B} & arrival counts, all rounds\\
+Rational-prime transfer between fields & \textbf{new} (r11--r14) & later rounds only\\
+Small-divisor race (bounded H.3 split) & \textbf{new} (r16), on \cite{kb,R} & r16 on\\
+Same-field bad-mass recurrence, $\nu\le119$ & \textbf{new} (r18) & r18 on; audit \cite{recaudit}, SOUND\\
+Local root-modulus guard (29) & \textbf{new} (r19), changes H.1 & r19 (right witness) to r44; audit \cite{guardaudit}, SAFE\\
+Size-gated recursive residual call & \textbf{new} (r21), on \cite[\S5.1]{kb} & r21 on\\
+Recovery branch, sequential coordinates, rectangular lattice, two timers & \textbf{new} (r41--r44) & r41 on; audits \cite{audit4144}\\
+Multitape fast multiplication & \cite{ss71} & probe arithmetic (r04)\\
+\bottomrule
+\end{tabular}
+\caption{Load-bearing inputs. ``New'' means proved in the supplements of
+this work and reviewed by AI only.}
+\label{tab:inputs}
+\end{table}
+
+%% ======================================================================
+\section{Main results}\label{sec:main}
+
+\begin{theorem}\label{thm:main}
+Assume RH, Dirichlet GRH and the corrected KeyBreak estimates (premises
+\ref{A:grh}--\ref{A:kb}) and the multitape refinement of
+Section~\ref{sec:model}. The proof also uses the supporting theorems
+\ref{A:ct}, which is unconditional, and \ref{A:younis}, which follows from
+\ref{A:grh}. (The proof uses estimate (6) of Section~\ref{sec:r08}, proved twice: Section~\ref{sec:six} and Appendix~\ref{app:six}; see Section~\ref{sec:statuswork}.) There is a randomized multitape Turing
+machine $\mathcal A$ with the following properties for every integer
+$N\ge2$.
+\begin{enumerate}
+\item On every random tape, $\mathcal A$ halts, and its output is the
+complete prime factorization of $N$ with multiplicities.
+\item The expected bit cost of $\mathcal A$ on input $N$, over its random
+tape, is at most $\exp\bigl((\cBest+o(1))\Lam(N)\bigr)$ as $N\to\infty$,
+where $\cBest=\cBestExact$.\footnote{The Fable seat's internal panels split 2--1; the dissenting panel's condition, an independent recompute of the r44 margins in a fresh arithmetic stack, was then met (\texttt{rb-r44-recompute}: R44-CONFIRMED) \cite{r44recompute}. Earlier rounds give larger coefficients: \earlierRungs. They are stated in
+Theorem~\ref{thm:later} with their status. The conditional value of
+Section~\ref{sec:conditional} is not part of any theorem in this paper.}
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main} is the proof of round \cBestRound.
+Sections~\ref{sec:proofI}--\ref{sec:r09} give the descent of rounds 03--09,
+and Sections~\ref{sec:r11}--\ref{sec:\cBestRound} give the changes up to
+\cBestRound. The full text is \csource{\cBestRound}; the supplement is
+cumulative. In the r44 program the rational entry and all $38$ auxiliary
+ideal searches tie at the coefficient, and both residual coordinates are
+factored by timed calls of the fixed r42 program, which in turn calls the
+r22 program. The steps below $1.998$ also rest on the audits
+\cite{recaudit,guardaudit} of Section~\ref{sec:lowerrungs}.
+
+\begin{theorem}[fixed programs by round; claimed, status per round]\label{thm:later}
+For each round r03--r44 in Table~\ref{tab:history} that lists a
+coefficient, the corresponding section below and its supplement claim that,
+under the same premises and the multitape refinement of
+Section~\ref{sec:model} (for rounds from r08 onward, the proof uses estimate (6), proved in Section~\ref{sec:six} and Appendix~\ref{app:six}; see Section~\ref{sec:statuswork}), a fixed program with the properties of
+Theorem~\ref{thm:main}(1) has expected bit cost at most
+$\exp((c+o(1))\Lam)$ with the $c$ of that row. Each claim carries exactly
+the review status of its row and no more. Theorem~\ref{thm:main} is the
+case r44. Rounds r19 (right witness) to r44 depend on guard (29), which
+the audit \cite{guardaudit} rates SAFE.
+\end{theorem}
+
+\begin{proposition}[model-relative infima]\label{prop:infima}
+Within the cost accounting specified in each round, the infimum of the
+charged coefficients is: in $(2.248355020065372,\,2.248355020065373)$ for
+the r06 accounting; in $(2.154630215299,\,2.154630215300)$ for the r09
+accounting; an algebraic number of degree $75$ in
+$(2.0178957354818037516397500336,\,2.0178957354818037516397500337)$ for the
+r12 chain; $c_\star\in(1.996390458118005,\,1.996390458118006)$ for the
+r14 family (r15); the root of (27) in
+$(1.955393695276215,\,1.955393695276216)$ for successive bridges (r17);
+and the root $c_*$ of (30) in $(1.946427657089792,\,1.946427657089793)$
+for one auxiliary bank with guard (29) (r19). In each case one program
+with timed, verified restarts attains the infimum as an upper
+coefficient. The last three carry the status of their rounds.
+\end{proposition}
+These are lower bounds on specified charges inside an upper-bound proof.
+They are not lower bounds for factoring.
+
+\begin{proposition}[terminal-step barrier]\label{prop:barrier}
+In the terminal-step accounting of Sections~\ref{sec:r06}
+and~\ref{sec:r12}--\ref{sec:r15}, every feasible budget satisfies
+$c\ge(64/9)^{1/3}$.
+\end{proposition}
+The proof is in Section~\ref{sec:barriers}.
+
+%% ======================================================================
+\section{The algorithm}\label{sec:algorithm}
+
+\subsection{KeyBreak's skeleton}
+We describe the source algorithm in our own words; \cite[\S2 and
+App.~F.9]{kb} is authoritative.
+
+\emph{Preprocessing.} Remove factors below $B$ by trial division; test
+for primes and prime powers. A continuing input is odd, $B$-rough and not
+a prime power.
+
+\emph{Field.} Draw a prime $Q\in(3M/4,M]$ and an integer
+$r_0\in(M/2,3M/4]$, giving the rational form $G(X,Y)=QX-r_0Y$. Draw a
+homogeneous form $F$ of degree $d$ with $F(r_0,Q)=N\cdot(\text{odd})$ from
+the finite Gaussian law H.1. Both forms vanish at the same point modulo
+$N$, which links the rational and algebraic sides.
+
+\emph{Private rows.} For each row draw a private root $h\bmod N$ and
+release only $R=h^2\bmod N$. Lattice reduction gives a short pair $(u,v)$
+with $u\equiv Rv\pmod N$. The two \emph{private coordinates} $u,v$ must
+factor into prescribed numbers of primes in prescribed bands (the private
+\emph{shape}). Each such prime is a \emph{top request}.
+
+\emph{Descent.} A request is a prime (or a prime ideal of degree one) at
+some level $i$. It is eliminated by a primitive point $(a,b)$ in a box of
+width $V_i$ on the special-prime lattice, with $|G(a,b)|$ $B$-smooth and
+$|F(a,b)|/\ell$ smooth at the next cutoff $Y_{i+1}<\ell$. The new prime
+ideals of odd valuation become requests at the next level. A tree is
+complete when all leaves are in the factor base. A row is kept only if
+all its trees complete.
+
+\emph{Square.} Quadratic characters from \emph{probes} (degree-one prime
+ideals of larger norm, chosen before relation collection) certify that
+a product of rows is a square in the number field. Linear algebra over
+$\F_2$ gives a dependency. An integral square root $Y$ is computed and
+verified. The product $X$ of the private roots of the chosen rows gives
+$\gcd(X-Y,N)$, which is proper with probability at least $1/2$ because the
+public transcript is independent of the choice of each square root (E.5).
+
+\emph{Recursion and termination.} Any proper divisor found anywhere is
+verified and returned at once; the algorithm recurses on the factors.
+A persistent trial divisor advances in every failed epoch, which gives
+termination on every tape. Epochs that exceed their budget restart with
+fresh coins.
+
+\subsection{Changes made in this line}
+\begin{itemize}
+\item \emph{Staged screening} \cite{R}: the two private coordinates are
+screened band by band, from the smallest band upward; a coordinate that
+fails a band is discarded, and only completed shapes launch descents.
+\item \emph{Cutoff rule} (r03): $E=e_i-e_B>0$, $e_{i+1}=e_B+\lfloor rE\rfloor$,
+$V_i=2^{\lceil g e_B+sE\rceil}$, until $e_j=e_B$.
+\item \emph{Signs} (r03): retained character values are binary Jacobi
+symbols, which agree with Euler's criterion at true prime probes.
+\item \emph{Probes} (r05): length $S^*=128(T^*)^3$, polynomial in $n$.
+\item \emph{Paths} (r05): band $h$ carries its own first child cutoff
+$x_h=q_0v_h$ and the same internal recurrence down to the common base.
+\item \emph{Terminal mean} (r06): a smaller terminal box, justified by
+the quantified diagonal.
+\item \emph{Private recognizer} (r08): Lenstra's ECM with a capped scalar
+and a capped trial count; the public descent keeps H.3.
+\item \emph{Public top} (r09): ECM above $U=2^{\lceil\sqrt d\rceil e_B}$,
+H.3 below; scalar-projection Wiedemann on a sparse matrix.
+\end{itemize}
+
+\subsection{The algorithm on one page}\label{sec:onepage}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Algorithm T3} (fixed program with parameters
+$\kappa,b,g,r,s,q_0,m,T,(w_h),(A_h),l,t',\xi$ chosen before $N$).
+Input $N\ge2$.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Trial division to $B$ (to $B_R$ from r11 on); primality and
+prime-power tests; return if finished. Keep a persistent trial divisor
+above $B$ and advance it once per failed epoch.
+\item \textbf{Epoch.} Draw $(Q,r_0)$ and $F$ by H.1; run the acceptance
+guards; exit with any proper gcd.
+\item Draw short probes (degree-one ideals of norm about $2^{S^*}$,
+$S^*=128(T^*)^3$) and certify them.
+\item \textbf{Rows.} Repeat up to the attempt cap: draw a private root
+$h$, set $R=h^2\bmod N$, reduce to $(u,v)$. For $h=1,\dots,m$ screen both
+coordinates for $k_h$ primes in band $h$ with ECM (scalar exponent $l$,
+trial exponent $t'$, in units of $t_X$); stop the attempt at the first
+failed band. On a complete shape, descend each private prime: at the top
+use box $V(v_h)$, then the excess-contracting levels to $B$. Recognize
+public cofactors by ECM above $U$ and by H.3 below. Keep the row if
+every tree completes.
+\item When $C+1$ rows are kept, compute Jacobi sign columns, register
+columns by sorting, and find a dependency by scalar-projection Wiedemann.
+\item Form the product, compute and verify the integral square root $Y$,
+multiply the private roots to get $X$, and test $\gcd(X-Y,N)$.
+\item Return verified factors and recurse. On any cap overflow, end the
+epoch and restart with fresh coins.
+\end{enumerate}
+From r11 on, step 4 also cancels each incoming old ideal at its first
+active level and transfers the remaining rational prime through a bank
+of independent auxiliary fields (Sections~\ref{sec:r11}--\ref{sec:r15}).
+From r16 on a bounded H.3 split races the descent; from r18 on one
+auxiliary bank with a same-field ideal descent replaces the rational
+banks; from r21 on the residual private coordinates are factored by
+timed calls to the r20 program (Sections~\ref{sec:r16}--\ref{sec:r23});
+from r41 on both residual coordinates are factored by timed calls of the
+fixed r22 or r42 program (Section~\ref{sec:r41r44}).}}
+
+\subsection{The cost rows}\label{sec:rows}
+For the r08 and r09 programs the rows are: trial division and field setup
+($b$); admission of complete trees ($b+\xi$); private screen at stage $h$
+($b+\xi+S_h/3+\tau w_h$ with $S_h=\sum_{j\ge h}A_j$, $\tau=l+t'$);
+private shape draws; raw draws and recognition at near, far and top
+public requests; short-probe construction ($0$); retained signs ($b$, with
+an allowance of $2b$ for expanded operands); one sparse registration or
+sort ($b$); matrix assembly ($2b$); dependence ($5b/2$ dense, $2b$ sparse in
+r09); products and the verified integral root ($(1+\log_23)b\le2.59b$,
+and $35b/17$ in r09). The ledgers in the supplements list every row with
+exact rationals and outward enclosures of radicals.
+
+%% ======================================================================
+\section{Proof, part I: rounds 03--04}\label{sec:proofI}
+This part follows \S\S1--6 of the frozen supplements
+\texttt{supplement-c7\_3-and-913\_400.tex} and
+\texttt{supplement-c2.15463.tex} \cite{S03,S09}.
+
+\subsection{What the common-cutoff ledger can certify}\label{sec:oldledger}
+\PROVED\ Consider the accounting of T1/T2: a last active internal step with
+child cutoff $B$, both Dickman losses charged, G.38 certified by the G.13
+separate-period estimate with $\eps_G=1/32$, and the schoolbook H.27
+evaluation row $b+2\kappa$. The period estimate needs a value endpoint of
+at least $M^{11/5-o(1)}$; the two smoothness losses then charge
+$16/(15\kappa b)$. Hence
+\[
+ c\ \ge\ b+\max\{2\kappa,\,16/(15\kappa b)\}\ \ge\ b+2\sqrt{8/(15b)}
+ \ \ge\ 3(8/15)^{1/3}=2.4328\ldots,
+\]
+by AM--GM. The infimum is attained in the limit by a family of fixed
+programs. Any fixed $0<\eps_G<1/4$ still gives the weaker floor
+$3(1/2)^{1/3}=2.3811\ldots$. The coefficient $7/3$ beats both because
+r03 removes the schoolbook evaluation row. Global optimality for the
+Jacobi variant is a \GAP; the $7/3$ bound does not use it.
+
+\subsection{Finite schedules and the excess-contracting cutoff}
+\PROVED\ Take the least odd $d\ge3$ with $d^3m_b\ge\kappa^3n$, $t=dm_b$,
+$e_B=\lceil bt/\kappa\rceil$. At every active level put $E=e_i-e_B>0$,
+$e_{i+1}=e_B+\lfloor rE\rfloor$, $V_i=2^{\lceil ge_B+sE\rceil}$. Every
+positive excess decreases, a step with excess one is allowed, and after
+$h$ steps the excess lies within $1/(1-r)$ of $r^h(e_1-e_B)$, so the
+depth is $\Theta(\log D)$. The guards
+$2\log_2V_i-e_i\ge(2g-1)e_B+(2s-1)E$ and
+$\log_2V_i-e_{i+1}\ge(g-1)e_B+(s-r)E$ show that boxes exceed twice the
+base, exceed the child cutoff by a factor $33$, and cover their own parent.
+The r03 witness uses $(\kappa,b)=(.875,.865)$, $g=1.36$, $r=.17$, $s=.51$
+and $512$ private bands at three top widths.
+
+\subsection{Uniform densities on the new levels}
+\PROVED\ With $X_i=16(n+2)^{12}\sigma MV_i^d$ the G.25 reference, the
+ratio $\log_2(2X_i)/(de_{i+1})$ is $(H_be_B+sE+o(t))/(e_B+rE+O(1))$ with
+$H_b=g+(1+2v_H)/(b\kappa^2)$. It is bounded uniformly, and on
+$E>\lfloor\sqrt d\rfloor e_B$ it is at most $s/r+o(1)$. A
+depth-dependent split into near and far ranges at
+$E=\lfloor\sqrt d\rfloor e_B$ then gives smoothness and density bounds
+with uniform $o(1)$ remainders at every depth, including the last step.
+
+\subsection{Admission, Jacobi signs and the 7/3 ledger}
+\PROVED\ Private masses $\alpha_h$ with $\sum\alpha_hz_h=1$ and the staged
+harvest of \cite{R} give stage-$h$ arrival coefficient at most
+$b+\eps+\kappa\sum_{l\ge h}\alpha_l/3$, failed attempts included. The
+same good-prime product set lower-bounds the supply for both coordinates,
+and a larger set (the full bands) bounds the arrivals.
+
+The only change in H.6--H.27 is the sign: return the Jacobi symbol
+$\bigl(\tfrac{a'-b'u}{p'}\bigr)$, rejecting on zero. At a true prime probe it
+is the Legendre symbol, so the matrix on every successful probe table is
+unchanged; a composite table entry is already a first-error event of H.25.
+The binary algorithm (shifts, swaps by reciprocity, subtractions) uses
+$O(S)$ steps of cost $O(S)$ on tapes, for $S=\bit(p')$. With the original
+probe length $\log S^*=(2\kappa/3+o(1))\Lam$ the retained-sign row is
+$b+4\kappa/3$.
+
+The r03 witness then has probe construction $8\kappa/3=7/3$ as its largest
+row. The largest private row is
+$364796287830651971/156372524010000000=2.33287\ldots$. The verified square,
+E.5 and the persistent trial divisor give the expectation and termination.
+
+\statusline{r03}
+
+\subsection{Faster arithmetic in probe proposals (round 04)}\label{sec:fast}
+\PROVED\ Keep the probe proposal law; change only the arithmetic.
+Multiply integers by the multitape algorithm of Sch\"onhage and Strassen,
+in $O(s\log s\log\log s)\le O(s^{18/17})$ steps on tapes \cite{ss71}.
+Reduction modulo a proposal $p$ uses one precomputed reciprocal
+$\lfloor2^{2s}/p\rfloor$ and one conditional subtraction. This gives
+$913/400$, with the retained Jacobi signs as the largest row.
+
+\GAP\ (exposition, frozen text). The frozen r04 supplement
+\cite[\S5]{S03} proves the multiplication bound with a Toom--Cook product
+at $Q_0=2^{17}$ limbs, evaluated at $0,\dots,2Q_0-2$. As written, that
+argument does not bound the denominators of the inverse Vandermonde
+matrix, and it speaks of one-bit division remainders. (For nodes
+$0,\dots,m$ each Lagrange denominator divides $m!$.) The Carbon referee
+run found this \cite{carbonreview}. The denominator is a constant of the fixed machine,
+so the bound is not in doubt, but the text does not prove it. We replace
+that argument by the citation above. The frozen file is unchanged.
+Sch\"onhage--Strassen multiplication also gives the products-and-root row
+of r09 and later an exponent of $2b$ in place of $35b/17$, which is no
+worse. We keep the frozen charges, so no coefficient in this paper
+changes.
+
+\GAP\ (committee, one seat of three). The committee seat Fable found that
+with schoolbook reduction of an expanded sign operand the sign row becomes
+$2b+2\kappa/3\approx2.327>913/400$. The round-07 supplement adds a block
+reduction for expanded operands; that repair was audited with r07 but
+has not been re-reviewed by the committee. From r05 on the short probes
+make this row irrelevant.
+
+\statusline{r04}
+
+\subsection{The Jacobi-ledger floor}
+\PROVED\ For the r04 accounting, with any finite private grid and all top
+widths free, the infimum of the charged coefficient lies in
+$[4563/2000,913/400]$, an interval of length $1/1000$
+\cite[\S6]{S09}.
+
+%% ======================================================================
+\section{Proof, part II: rounds 05--07}\label{sec:proofII}
+This part follows \S\S7--11 of \cite{S09}; the original texts are
+\cite{S05,S06,S07}.
+
+\subsection{One descent cutoff per private band (round 05)}\label{sec:r05}
+\PROVED\ Use $m$ equally spaced private grid points $w_h=ht_0/m$,
+$z_h=3\kappa w_h^2/2$, top width exponent $v_h=(1/2+1/(100m))z_h$,
+and first child cutoff exponent $x_h=q_0v_h$ with $q_0=31/50$. Every
+path keeps its band index down to the common base, with the same
+$g,r,s,e_B$; the index selects a search and never enters a parity
+column. The field guards $\max(v_h,x_h,z_{h-1})<fz_h<z_h<2v_h$ hold with
+$f=1-1/(2m)$, and each private parent exceeds its own top denominator
+and child cutoff, so the distinguished primes are recovered uniquely in
+every cell. With
+\[
+ \phi(T)=\frac2{9T^2}+\frac43T,\qquad
+ I_m(T,\xi)=\phi(T)+\frac Tm-\frac T{3m^2}+\xi(1+T),
+\]
+the short-probe witness has $m=2^{28}$, $\kappa=1.317082313337$,
+$t_0=.580058414489$, $g=1.3911149621$, $\xi=10^{-13}$ and
+$b=c-I_m(t_0,\xi)$. The last private screen sets $c=\cexact{r05}$.
+
+\subsection{Short probes}\label{sec:shortprobes}
+\PROVED\ For a nontrivial class $[\gamma]$ of $H_{D_f}$ put
+$L'=K(\sqrt\gamma)$, of degree $2d$ with discriminant bounded by E.2. Set
+$S^*=128(T^*)^3$ and $X=2^{S^*}$, with $T^*$ the integer bound of H.22.
+Then, at $z=X/2,X$,
+\[
+ \frac{\log z}{n_{L'}(\log|\Delta_{L'}|)^2}\ \to\ \infty .
+\]
+The displayed ratio tends to infinity, so the Lagarias--Odlyzko threshold
+holds for sufficiently large $N$. Lagarias--Odlyzko Theorem~1.3, with any exceptional zero bounded by
+$31/32$ by \ref{A:ct}, gives $(1/4+o(1))X/\log X$ inert primes in
+$(X/2,X]$. At least $X/(10\log X)$ degree-one ideals detect the class.
+H.22--H.25's caps and union bounds go through with $S^*$ polynomial in
+$n$, so probe construction has coefficient $0$ and retained signs $b$.
+The short-probe argument adds no Dedekind GRH hypothesis; the Dirichlet
+hypothesis is used elsewhere in the descent \cite{probeaudit}.
+
+\subsection{Sharp infimum with band-dependent cutoffs}
+\PROVED\ For the r05 private-stage and terminal-mean accounting the
+infimum is $2.2531831856\ldots$ \cite[\S8]{S09}.
+
+\subsection{A smaller terminal mean (round 06)}\label{sec:r06}
+\PROVED\ In the concentration step (G.6 and Proposition G.10) it suffices
+that the mean count satisfies $\mu\ge D^{6A}$, $A=(j+10)^3$. The key
+inequality is a quantified diagonal. For the evaluated tests $0\le f_P\le1$
+with means $a_P$, and retained proxies $d_P\ge0$ with $\|d_P\|_2\le2a_P$,
+\[
+ \sum_P\E(f_P-d_P)^2\ \le\ \sum_P(a_P+4a_P^2)\ \le\ 5\mu,
+ \qquad \mu=\sum_Pa_P,
+\]
+so the diagonal costs at most $5/\mu$ in the normalized second moment.
+The hypothesis $d_P\ge0$ holds in the application, where $d_P$ is a density
+proxy. For signed $d_P$, Cauchy--Schwarz gives $9a_P$ in place of
+$a_P+4a_P^2$, which does not affect $\mu\ge D^{6A}$.
+The distinct pairs are handled as in G.37 and G.9. A smaller terminal box
+therefore suffices all the way to extraction. The program with $2^{35}$
+bands has $c=\cexact{r06}$; a $1024$-band program gives
+$1877803133208461/834977280000000<2.249$.
+
+\statusline{r06}
+
+\subsection{Infimum with the revised mean condition}
+\PROVED\ For the r06 charges the infimum lies strictly between
+$2.248355020065372$ and $2.248355020065373$, and one program with timed,
+verified restarts attains it as an upper coefficient \cite[\S10]{S09}.
+
+\subsection{The optimal finite private grid (round 07)}\label{sec:r07}
+\PROVED\ Fix $m$ and a grid $0=w_0<\dots<w_m=T$ with masses $A_i$ and
+suffix sums $S_i$. Summation by parts gives $1=\tfrac32\sum_i
+(w_i^2-w_{i-1}^2)S_i$ and the stage charges give $S_i\le3(u-2w_i)$ with
+$u=c-b$. Hence
+\[
+ u\ \ge\ \frac2{9T^2}+\frac2{T^2}\sum_iw_i(w_i^2-w_{i-1}^2).
+\]
+With $V_m$ the minimum of the sum at $T=1$, $V_1=1$ and
+$V_m=1-4/(27V_{m-1}^2)$, decreasing to $2/3$. In the r06 cost model,
+$160$ bands are necessary and sufficient to go below $2.250$ and $409$ to
+go below $2.249$. The program with $2^{54}$ bands has $c=\cexact{r07}$.
+Section~5 of \cite{S07} also repairs the reduction cost of
+an expanded sign operand.
+
+\statusline{r07}
+
+%% ======================================================================
+\section{Proof, part III: the elliptic private screen (round 08)}\label{sec:r08}
+This section summarizes \S12 of \texttt{supplement-c2.169.tex}
+\cite{S08}, which is reproduced unchanged in \cite{S09}. It completes the
+proof of the r08 coefficient, the headline of earlier drafts.
+
+\subsection{Estimate (6)}\label{sec:six}
+Let $t_X=\sqrt{\log X\log\log X}$ and $y=\exp(l\,t_X)$ for a fixed rational
+$l>0$; r08 uses $l=3/4$.
+
+\begin{proposition}[estimate (6)]\label{prop:six}
+Assume RH. There is a set $S$ of primes with $O(X^{5/6})$ elements in each
+interval $(X,2X]$ such that every prime $p\in(X,2X]\setminus S$ has at
+least
+\[
+ \sqrt p\,\exp\bigl(-(1/(2l)+o(1))t_X\bigr)
+\]
+integers $h\in(p+2,p+\sqrt p/2)$ with $h\equiv2\pmod4$ and all prime
+factors at most $y$. The $o(1)$ is uniform over $p\notin S$.
+\end{proposition}
+
+\emph{Outline} \PROVED\ (\cite[\S12]{S08}; audit \cite{y6audit}).
+Fix a smooth bump $\psi$ on $(1,2)$ with $0\le\psi\le1$, bounded below on $[4/3,5/3]$, and
+let $A_a(x)$ be the $\psi$-weighted density of $y$-smooth $h\equiv2\bmod4$
+in a logarithmic window of width $a$ at $x$, normalised as
+\[
+ A_a(x)=\frac1{ax}\sum_{h}\psi\Bigl(\frac{\log(h/x)}a\Bigr),
+\]
+the sum running over those $h$. Take $\Delta=X^{-1/4}$
+(long) and $\delta=X^{-1/2}/64$ (half-Hasse).
+\begin{enumerate}
+\item \emph{Long window.} Count smooth multiples of $2$ and subtract
+multiples of $4$ on intervals of length $\asymp X^{3/4}$. Younis's
+Theorem~1.3 with $\theta=7/10$ applies to both, and gives
+$\Psi(2w,y)=(2+o(1))\Psi(w,y)$ at comparable $w$. With the
+Canfield--Erd\H{o}s--Pomerance estimate this gives
+$A_\Delta(x)\ge r_X=\exp(-(1/(2l)+o(1))t_X)$ uniformly on $[X,3X]$.
+\item \emph{High frequencies.} Let $F(s)=2^{-s}(1-2^{-s})\zeta(s,y)$ with
+$\zeta(s,y)$ the Euler product over $p\le y$. On $3/5\le\Re s\le\beta=1+1/\log X$
+and $X^{1/20}\le|\Im s|\le X$, Younis's Lemma~2.3 under RH (with
+$\eta=1/2$) bounds the logarithmic derivative of $\zeta(s,y)$ by
+$\eps\log X$; integrating from $\beta$ gives
+\[
+ |F(v+it)|\ \ll\ (\log X)X^{\eps(\beta-v)}\ \le\ X^{1/50}. \tag{7}
+\]
+\item \emph{Mean square.} Write $A_\delta-A_\Delta$ by Mellin inversion on
+$\Re s=\beta$, keep $|t|\le X^{1/20}$ there (error $O(X^{-3/20}\log X)$),
+and move the two outer segments to $\Re s=3/5$. Plancherel in $\log x$
+and $\int|K_\delta|^2+|K_\Delta|^2\ll X^{1/2}$ give
+\[
+ \int_X^{3X}|A_\delta(x)-A_\Delta(x)|^2\,\frac{dx}x\ \ll\ X^{-13/50}.
+\]
+The horizontal joins and tails are smaller.
+\item \emph{To primes.} By Chebyshev the set where $A_\delta<r_X/2$ has
+length $O(X^{37/50}r_X^{-2})=O(X^{5/6})$. A prime whose unit interval
+$[p,p+1)$ contains no good center uses one unit of that length; for every
+other prime a good center $x\in[p,p+1)$ has its window inside
+$(p+2,p+\sqrt p/2)$, and the count is at least $\delta xr_X/2$.
+\end{enumerate}
+
+\paragraph{Status of estimate (6).} The supplement marks it PROVED. The
+r08 audit, the r08 committee and a dedicated audit \cite{y6audit} agree,
+the last with every constant tracked uniformly in $X$ and across dyadic
+cells. It is a paper proof; no Lean or numerical replay of the density
+exists. One committee seat accepted r08 \emph{conditional on (6)}. One
+red-team seat, in an interim report, classified the uniform bound (7) as
+a \GAP\ pending an explicit check; after reading the dedicated audit, the
+same seat considers that finding resolved \cite{r20committee}, and r17
+writes (7) out as an explicit lemma.
+
+A third red-team seat, Gemini~4 Carbon, rated (6) FATAL \cite{redteamcarbon}.
+It argued that the exponent $+1/2$ in the vertical mean-square bound has
+the wrong sign, because $\int|K_a(\sigma+it)|^2\,dt=\Theta(a^{-1})$ and not
+$O(a)$. Other reviews recompute that bound as written, with total
+$O(X^{-13/50})$: the r08 audit \cite{r08audit}, the dedicated audit of (6)
+\cite{y6audit}, the r17 audit \cite{auditR} and the Opus red-team seat
+\cite{redteam}. In the r20 committee round the Carbon seat cited the
+dedicated audit and stated the same bound $O(X^{-13/50})$
+\cite{r20committee}. The Carbon red-team report has not been withdrawn.
+A later outside read by Gemini~4 Carbon, given only the anonymised paper,
+recomputed (6) and bound (7) from first principles and found them sound
+\cite{carbonoutside}; it is the same model as the red-team seat and a
+committee seat, so it is not independent of either.
+The r08 committee accepted (6) three of three, one seat (Fable)
+conditionally \cite{r08committee}. We still list (6) as the first item
+for expert review.
+Appendix~\ref{app:six} gives a second proof of (6) under RH that avoids
+Younis's short-interval theorem, bound (7) and the finite Euler product,
+with at most $X^{1/2+o(1)}$ exceptional integer centres.
+
+\subsection{Elliptic splits}
+\PROVED\ Let $a$ be an odd composite cofactor with two distinct prime
+factors after trial division to $z=2^{\lceil lk_Y\rceil}$, where $k_Y$ is
+the H.3 integer for the private cutoff $Y$. Draw $A,x_0,y_0$ modulo $a$
+and put $B=y_0^2-x_0^3-Ax_0$. For a useful prime $p$ of the current cell
+(one outside $S$), Deuring's theorem and Dirichlet GRH give
+$\gg p^{3/2}/\log^2p$ models of trace $p+1-h$ and order $h$ for each
+selected $h$ from (6). Each such model contributes $h-1\asymp p$ affine
+points, hence $h-1$ triples $(A,x_0,y_0)$. Multiplying the model count
+by $h-1$, summing over the selected orders and dividing by $p^3$ shows
+that a useful curve occurs with probability at least
+$\exp(-(1/(2l)+o(1))t_X)$. Apply the odd part of the H.13 scalar. On a
+useful curve $h/2$ divides the scalar, so the image of the group under
+the scalar has order two: $h/2-1$ affine points go to the identity and
+$h/2$ do not.
+Fixing the triple at any other prime $q\mid a$ first (CRT independence),
+the identity statuses at $p$ and $q$ differ with probability at least
+$1/3$, and the explicit addition branches turn a difference into a
+verified proper gcd. This holds with repeated prime factors.
+
+\subsection{Price and confidence}
+\PROVED\ Each unresolved node gets at most $2^{\lceil t'k_Y\rceil}L_c$
+fresh trials. For a node containing a required useful prime the
+exhaustion probability is at most $e^{-64L_c}$ when $t'>1/(2l)$. The
+compressed factor tree has fewer than $2n$ nodes. Every node costs
+$z\,2^{\lceil t'k_Y\rceil}\operatorname{poly}(n)L_c$ on every tape. So a
+private screen has price $\tau w_h$ with $\tau=l+t'$; r08 uses
+$\tau=3/4+17/25=1.43$. As $l$ varies, the infimum of $l+1/(2l)$ is
+$\sqrt2$.
+
+\subsection{Supply and stopping}
+\PROVED\ For the lower count, intersect the good top primes of a
+favourable field (three quarters of each cell) with the complement of $S$.
+At least half of each cell remains, also after deleting divisors of $N$
+and earlier choices, since $|S\cap(X,2X]|=O(X^{5/6})$ out of $\asymp X/\log X$.
+Both coordinates are counted from the same product set. For the upper
+count of arrivals, use the full bands. A missed prime matters only on
+counted shapes, and those primes all lie outside $S$. Coupling along the
+common history bounds the probability of any discrepancy by
+$2mR_s\cdot2ne^{-64L_c}=o(1)$, with $L_c=\bit(2048Q(n+2))$ for the explicit
+call count $Q\ge2mR_s$.
+
+\subsection{The r08 ledger}
+\PROVED\ Take $m=128$, $T=103/200$, $\kappa=34/25$, $\tau=1.43$ and
+masses chosen so that all screens tie:
+$S_h/3+\tau w_h=A_m/3+\tau T$ for every $h$. The base is
+$b=261965039136407/312872140800000\approx0.83729$. The largest rows are
+\[
+\begin{array}{lr}
+\text{private screens, stages }1\text{--}128 & 2.169000000000\\
+\text{products and verified root} & 2.168583785148\\
+\text{near-base raw draws} & 2.168116204844\\
+\text{initial shape draws} & 2.163246484375\\
+\text{top public recognition} & 2.159885890886
+\end{array}
+\]
+(decimals rounded; exact values in \cite{S08}). All public rows, short
+probes and signs, assembly, dependence and verified recovery fit. The
+verified public square precedes the first private gcd, so E.5 gives a
+split with probability at least $1/2$ on a favourable transcript. A
+fresh epoch succeeds with absolute positive probability, which gives the
+expectation; persistent trial division and verified recursion give
+termination and correctness on every tape. This proves the r08
+coefficient $\cexact{r08}$. \qed
+
+\statusline{r08}
+
+%% ======================================================================
+\section{Elliptic screening at the public top and a sparse kernel (round 09)}\label{sec:r09}
+This section summarizes \S13 of \texttt{supplement-c2.15463.tex}
+\cite{S09}.
+
+\paragraph{Exceptional primes at the public top.} \PROVED\ Let $S_l$ be
+the union of the exceptional sets of (6) over all dyadic cells. Then
+\[
+ \sum_{q\in S_l,\ q>U}\frac1q\ \ll_l\ U^{-1/6}. \tag{8}
+\]
+Take $U=2^{\lceil\sqrt d\rceil e_B}$, so $\log U/\Lam\to\infty$ and
+$\log U/\log M\to0$. Mark each raw top point divisible by some
+$q\in S_l$ with $U<q\le Y$, $q\nmid N$. Conditional on the rational
+environment, the original coefficient law (G.20) makes each divisibility
+have probability $O(1/q)$, so the expected marked count is
+$O(|R|U^{-1/6})$, negligible against the top mean
+$|R|\exp(-O(\Lam))$. On an unmarked smooth input every prime factor above
+$U$ is useful; after those are recovered the cofactor is $U$-smooth and
+H.3 at cutoff $U$ costs $\exp(o(\Lam))$. Internal public tests keep H.3.
+
+\paragraph{Sparse dependence.} \PROVED\ The matrix has
+$s_A\le h\exp(o(\Lam))$ nonzeros. A matrix--vector product costs
+$(s_A+h)\operatorname{poly}(n)$ on tapes by sorting and merging. A
+scalar-projection Wiedemann method, with a random right vector and
+$\bit(8h)$ random row observers, finds a kernel vector of a singular
+matrix of any rank with constant probability. Dependence costs $2b$.
+Reducing expanded coefficients modulo $N$ by bit scans gives the
+products-and-root row $35b/17$ (at most $2b$ with Sch\"onhage--Strassen
+multiplication; Section~\ref{sec:fast}).
+
+\paragraph{Fixed programs.} \PROVED\ Use $s=51/100$, $r=13/50$,
+$x_h=3v_h/5$ and
+\[
+ I=\frac2{9T^2}+\tau T\Bigl(\frac23+\frac1{2m}-\frac1{6m^2}\Bigr),\quad
+ b=c-\xi-I .
+\]
+The small grid ($m=512$, $\kappa=109/80$, $T=111/200$, $l=.7071$,
+$t'=.7072$, $\xi=10^{-6}$) gives $431/200=2.155$. The fine grid
+($m=2^{44}$, $\kappa=1.36252231180569$, $T=.554974245334589$,
+$l=t'=.707106781186548$, $\xi=10^{-16}$) gives $c=\cexact{r09}$; shape
+draws are second, $4.46137\times10^{-14}$ below. The infimum of the r09
+charges lies in $(2.154630215299,2.154630215300)$.
+
+\paragraph{Lean.} The finite ledger of the fine grid is checked in Lean:
+every one of the $2^{44}$ private screens attains $\cexact{r09}$ exactly,
+every other leading row is strictly smaller, and all positivity guards hold
+\cite{leanledger}. The analytic estimates that justify the charges are
+outside that theorem.
+
+\statusline{r09}
+
+%% ======================================================================
+%% LATER ROUNDS.  One file per round.  To add a round, copy
+%% rounds/TEMPLATE.tex to rounds/rNN.tex and add one \input line below.
+\input{rounds/r10}
+\input{rounds/r11}
+\input{rounds/r12}
+\input{rounds/r13}
+\input{rounds/r14}
+\input{rounds/r15}
+\input{rounds/r16}
+\input{rounds/r17}
+\input{rounds/r18}
+\input{rounds/r19}
+\input{rounds/r20}
+\input{rounds/r21}
+\input{rounds/r22}
+\input{rounds/r23}
+%% Rounds r24--r40 study the conditional route; they have no section.
+\input{rounds/r41-r44}
+%% NEW ROUNDS: \input{rounds/r45} here.
+
+%% ======================================================================
+\section{Limits and barriers}\label{sec:barriers}
+
+\subsection{The terminal-step barrier}
+The terminal step of a descent has parent $B^{1+o(1)}$, child cutoff $B$
+and box width $B^{g+o(1)}$. Its rational value has size $M^{1+o(1)}$ and
+its algebraic reference has size $M^{1+2H+o(1)}B^{dg}$, where $M^{2H}$ is
+the Gaussian coefficient scale. The near-base raw-draw row therefore
+costs
+\[
+ u\ \ge\ J=\frac{\kappa g}3+\frac{2+2H}{3\kappa b},\qquad u=c-b,
+\]
+and the box must contain enough points after the smoothness loss:
+$(2g-1)b\ge J+\delta\kappa$ with $\delta\ge0$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:barrier} for the single-field
+terminal step]
+Drop every other row and take the most favourable values $H=0$,
+$\delta=0$. Since $J$ increases with $g$ and $g\ge(1+J/b)/2$,
+$J(6b-\kappa)\ge\kappa b+4/\kappa$. With $J\le u$ and $u+b=c$ this
+gives $2ub\ge(\kappa c+4/\kappa)/3$. The left side is at most $c^2/2$ and
+the right side is at least $4\sqrt c/3$. Hence $c^{3/2}\ge8/3$, that is,
+$c\ge(8/3)^{2/3}=(64/9)^{1/3}$.
+\end{proof}
+
+\begin{proof}[The chain accounting of r12--r15]
+In the tier chain the old field's rational cutoff is raised and auxiliary
+fields clear the correction. The r15 analysis \cite[\S19]{Sr} shows that
+any finite chain that reaches a ceiling above one needs $bj>2\sqrt c/3$,
+where $j=c-b$. Since $bj\le c^2/4$, again $c^{3/2}>8/3$. (This step is in
+the r15 section, which is audited. Round r18 proves the same inequality
+for the first active box of one auxiliary bank.)
+\end{proof}
+
+The barrier equals the heuristic NFS constant. With $H=0$ the terminal
+step trades a rational value of size $M$ and an algebraic norm of size
+$MB^{dg}$ against a factor base $B$ and a box of area $B^{2g}$, which is
+the trade-off of the classical NFS parameter optimization. A perfect
+private recognizer cannot carry this terminal search below
+$(64/9)^{1/3}$. To go further one would need smaller
+norms, more usable relations per unit of work, or another relation source.
+
+\subsection{Other model floors}
+Before r08 the private screen alone forced $u\ge\phi(T)\ge(8/3)^{1/3}$.
+With the elliptic screen the single-screen infimum is $\sqrt2$ and the
+corresponding tail is $P(T)=2/(9T^2)+(2\sqrt2/3)T$. Linear algebra charges
+at least $2b$. These floors are relative to the charged estimates; a
+committee estimate of $9^{1/3}\approx2.080$ for private screen plus
+linear algebra, made under the charges before r08, was bypassed when r08
+and r09 changed those charges; r12 is below it.
+
+\subsection{No comparison claim with GNFS}
+The NFS constant $C=(64/9)^{1/3}=1.92299942707\ldots$ and Coppersmith's
+$1.902$ are heuristic estimates, not proved; our coefficients are conditional upper bounds proved
+on paper. We make no claim that this algorithm beats, matches or
+approaches the number field sieve in any sense beyond the numbers.
+
+\subsection{Crossover and effectivity}\label{sec:crossover}
+All bounds are asymptotic. No effective input size is known at which the
+fast epoch applies. The fixed programs use up to $2^{65}$ bands,
+auxiliary banks with up to $119$ levels and polynomial factors with large
+exponents, and are not implementations. The leading constant of an
+$L[1/3]$ bound says nothing about cost at cryptographic sizes
+\cite{refined}.
+
+%% ======================================================================
+\section{Limits of this design}\label{sec:designlimits}
+In this design every row of the matrix is a \emph{private row}: it has a
+private root and must pass the private screen. Write $D$ for the column
+exponent, so that $L[D]$ rows are needed. Each private row costs
+$D+P(T)$, with $P(T)=2/(9T^2)+(2\sqrt2/3)T\ge(4/3)^{1/3}=1.1006\ldots$.
+This caps $D$ at about $c-1.10$. Four results bound what the design can
+reach.
+
+\paragraph{The floor of the private-row model.} A floor script keeps every
+charge that an old row pays and gives the chain, the bridges and the
+roughness check for free. It puts the infimum of this model at about
+$1.9464$: $1.94643$ with one field and $1.94637$ with several fields
+\cite{mnfstrack}. The exact one-bank infimum of r19 lies at this floor.
+The recursive residual call of r21--r22 changes the private charge
+slightly and moves the floor to about $1.9457$ \cite{leverA}; round r22
+sits there. Rounds r41--r44 go below these floors. They move both
+residual coordinates into timed calls of fixed earlier programs and change
+the order and the shape of the private search, and the floor scripts
+above do not model these devices. For the shared-base two-timer model of
+r44 the audited exclusion is $1.9431365$ (Section~\ref{sec:r44}).
+
+\paragraph{No coefficient at or below 1.923 in this model.} The
+independent reviewer system proved an analytic exclusion: in the
+private-row model every cost at or below $1.923$ is infeasible. At
+$C=1.923$ the private screen forces $D<0.823$, and with that column
+exponent a single rational-request tier already costs too much; the final
+inequality fails by $27479/12000000$. Our audit reproduced the reviewer's
+checker output byte for byte and found the certificate valid. Keeping the
+rational cutoff and the old-field charge, it traps the model's infimum in
+$[1.946366259242,\,1.946366259243]$ \cite{mnfsexcl}. The exclusion is the
+reviewer system's work. These bounds concern the relaxed cost equations of
+the model, not factoring in general. The certificate concerns the
+private-row model as it specifies it, on 28 November 2026. We have not
+re-checked it against the devices of r41--r44, and we claim nothing below
+$1.923$.
+
+\paragraph{Multiple fields.} Coppersmith-style multiple fields lower the
+last descent step alone to $1.9019$. Once every old-row charge is kept, the
+gain is at most $0.0004$ (the two floors above), because the cap on $D$
+leaves no room for it \cite{mnfstrack}.
+
+\paragraph{The private screen.} The price $P(T)$ is already the infimum
+over all private mass laws; early abort is part of it. Batch smoothness
+does not help, because the primes to be found have size $L_N[2/3]$. The
+$p-1$, $p+1$, genus-two and class-group methods are worse. A cheaper
+screen would need a method that finds such primes faster than ECM
+\cite{leverA}.
+
+\paragraph{Consequence.} Under the charges analyzed above, going below
+$1.923$ requires a change of design: some rows must need no private
+screen. Section~\ref{sec:conditional}
+describes the one route of this kind that we have written down.
+
+%% ======================================================================
+\section{The conditional route below 1.923: hypothesis refuted}\label{sec:conditional}
+\paragraph{Status.} STUDIED IN r24--r40; HYPOTHESIS (71$'$) REFUTED FOR
+VARIANT~B. We claim no coefficient below $1.923$. Nothing in this section
+enters Theorem~\ref{thm:main} or Theorem~\ref{thm:later}. Rounds r24--r40
+are in the cumulative frozen \texttt{supplement-r44.tex}, but this paper
+gives them no coefficient. The r30 audits are in \texttt{review/}
+\cite{r30audit,h71audit}.
+
+\paragraph{Public rows.} Round r19 proves that public rows with known
+square roots keep E.5's split law for any publicly selected dependency
+that contains a private coordinate. A program can then combine cheap
+public rows (ordinary relations in extra fields) with few private rows,
+provided the public rows cover the parity directions of the private rows.
+
+\paragraph{The first written bound (r22, studied in r23).} Round r22 writes a fixed
+program with coefficient $95527/50000=1.91054$ under an open hypothesis.
+With $Q$ the public sampling law and $S$ the completed law of a fresh
+private row on one setup, the hypothesis asks for a subspace $T_0$ of the
+registry of dimension at most $h=L^*(.80)$ such that every linear form
+$\ell$ vanishing on $T_0$ satisfies
+\[
+ \Pr(\ell S=1)\ \le\ K\Pr_Q(\ell U=1)+\eta/2,\qquad
+ K=2^{\lceil\sqrt{t_N}\rceil},\ \eta=1/4, \tag{38}
+\]
+with uniformly positive probability on every large rough input
+\cite[\S27]{Sr}. The audits rate the coverage-dependent steps
+\emph{proved under (38)} and the costs routine, and they rate $1.91054$ a
+GAP because (38) is open \cite{auditR}. A relaxed target under a
+condition $\mathrm C_\sigma$ \cite[Prop.~7]{covproof} has infimum
+$1.9105179$ with several fields \cite[Thm.~10]{leverB}; it is a target,
+not an audited bound. For the r22 design $\mathrm C_\sigma$ very likely
+fails, because the original private field (cutoff $L[.84432]$) yields at
+most $L^*(.47)$ public records by r23's bound (40). A dimension test from
+the independent reviewer system makes this precise, but applying it needs
+a column-count lemma that is not proved \cite{reviewernote}. That test
+does not refute (38). Round r23 reduces (38) for the old field to two
+open arithmetic questions, and the Carbon review gives heuristic reasons
+to doubt (38) at the current old-field base \cite{carbonreview}; neither
+is a proof.
+
+\paragraph{Round r30: a redesigned sampler.} Round r30 uses fewer private
+fields, so that all old-field columns fit inside the rank budget. It
+uses two bases: an old base and an auxiliary entry base $b_a=.84432$.
+In the variants below the private rows number $h=L^*(.757)$, and the
+public sample has $m_0=L^*(s)$ indices. The independent audit
+\texttt{rb-r30-charges} \cite{r30audit} rates the design CHARGES-CLEAN:
+every cost is charged, including failed attempts, setup, both scans, the
+solve and the reconstruction. Under r30's coverage hypothesis (71) the
+program fits $48/25=1.92$; its scans cost $1.91901$. The audit also
+checked two variants against every ledger guard with exact rationals.
+Variant~A gives $1.911299748428$. Variant~B, with auxiliary ordinary-scan
+cutoff $.935$ or $.940$, gives
+\[
+ 382107/200000=1.910535,
+\]
+set by the unchanged extra-family scan. The other charges of~B are
+$1.910109369$ (private collection), $1.88$ or $1.89$ (solve) and
+$1.8946875$ or $1.904765625$ (reconstruction).
+
+\paragraph{The rank and supply conditions.} Condition on the complete
+nonsecret setup and its realised lists. Let $Q$ be the actual public law
+and $S$ the completed private row law. Put
+$V_1=\langle\operatorname{supp}Q,\operatorname{supp}S\rangle$ and let
+$W_*=\langle\operatorname{supp}Q\rangle$ be the span of the realised
+public pool. Bars denote images modulo the old-coordinate space $O$ of
+r30's projection (70), with $\dim O\le L[.753+o(1)]$. Hypothesis (71$'$)
+bounds the rank that the private law adds to the public pool:
+\[
+ c_{\rm rank}=\dim(\bar V_1/\bar W_*)\ <\ h/2. \tag{71$'$}
+\]
+The paper's proof also works with the weaker sufficient bound
+$c_{\rm rank}<h-\dim O$. The supply condition asks for a uniformly
+positive chance of an early factor or a qualifying productive setup on
+every sufficiently large rough input: setup or a scan returns a factor, or
+the setup keeps a constant rate of private rows or factors. The audit \texttt{rb-h71prime} \cite{h71audit} checks this
+conditional statement: assume \ref{A:grh}--\ref{A:kb} (with the
+supporting theorem \ref{A:ct}, the short-probe premise of r09), (71$'$) and
+the supply condition; then a
+fixed program for variant~B halts on every tape, returns the complete
+factorization, and has expected bit cost
+$\exp((382107/200000+o(1))\Lam)$. Without both conditions, $1.910535$ is
+only a ledger coefficient. The audit also
+proves that r30's earlier hypothesis (71) implies (71$'$), and that the
+converse fails for abstract row laws. The independent reviewer system
+gives a different sufficient condition for the same solve, based on
+repeated private classes modulo $W+O$ \cite{reviewernotes}; the r30 audit
+finds that neither condition implies the other \cite{r30audit}. This
+conditional theorem remains valid. Its hypothesis fails, as the next paragraph records.
+
+\paragraph{Supply is proved; (71$'$) is refuted.} Rounds r37--r40 and
+the audit \texttt{rb-h71-refute-r40} \cite{h71refute} settle both
+conditions for variant~B, under the standing premises at each fixed input.
+Round r37 proves the supply condition: on every sufficiently large rough
+input, outside an absolute $o(1)$ exception, setup or a scan finds a
+verified factor, or a positive fraction of the independent private slots
+supplies rows or factors. Round r38 shows that on balanced semiprimes the
+chance of a factor before the private batch is complete is $o(1)$. Round
+r40 shows that the chance of collecting a dependent batch, weighted by the
+actual chance of reaching it, tends to zero uniformly on rough inputs.
+Independently, sparse witnesses give at least $L[.84432+o(1)]$ missing
+directions on typical continuing balanced pools, against $h=L^*(.757)$
+private rows. Hence, on products of two distinct primes in $[x,2x]$, the
+chance of an early factor or of a supplied pool that meets either rank
+threshold ($c_{\rm rank}<h/2$ or $c_{\rm rank}<h-\dim O$) tends to zero.
+The uniform positive-probability premise therefore fails. The audit rates
+the result REFUTES-71P: the theorem ``(71$'$) and supply imply
+$1.910535$'' is valid, but its hypothesis fails on this input family.
+Individual exceptional pools can still meet the inequality. One repair
+collects $L^*(.845)$ private rows, which forces the rank inequality, but
+private collection alone costs about $1.998109$. The price
+$1.910535$ remains the price of one capped epoch. Earlier internal
+attempts to refute (71) with toy models had failed \cite{h71status}; toy
+models say nothing about the asymptotic pools. (71$'$) resembles the
+random-relation rank heuristic of the number field sieve, but neither
+Lee--Venkatesan \cite{lv} nor Buhler--Lenstra--Pomerance \cite{blp}
+supplies it \cite{h71audit}.
+
+\paragraph{Restart rate.} A restart route stays logically open but is not
+supported. Variant~B would beat the GNFS constant $C=(64/9)^{1/3}$ if its
+per-epoch split probability were at least $L[-\tau]$ with $\tau$ strictly
+below $C-1.910535=0.012464\ldots$ (equality only matches GNFS to leading
+order). The r40 argument bounds the good-pool dependence contribution by
+$L[-0.243+o(1)]$, far too small for any such allowance. Early factors are
+negligible on balanced inputs: if the smallest prime factor is at least
+$N^{H+\eps}$, then $D_N=O(L[-A])$ for every fixed $A$
+\cite{batch9}. So any sufficient success would have to come from
+exceptional dependence events, for which no lower bound is known. No value
+below $1.923$ is claimed \cite{batch5,gnfsrepair}.
+
+\paragraph{What this does and does not give.} Variant~B does not give a
+bound for complete factorization at $1.910535$. Round r41 uses one capped
+variant-B epoch only as a priced first try, and its coefficient
+$\cdec{r41}$ holds even if that epoch never splits
+(Section~\ref{sec:r41}). Nothing here is a comparison with the number
+field sieve in practice (Section~\ref{sec:barriers}).
+
+%% ======================================================================
+\section{Known risks}\label{sec:risks}
+\begin{enumerate}
+\item \textbf{Estimate (6) and the Younis transfer.} Every coefficient
+below $\cdec{r07}$ uses it. Estimate (6) has two proofs under RH: \S\ref{sec:r08} and
+Appendix~\ref{app:six}; the second avoids Younis's short-interval theorem
+and the finite Euler product. An independent AI audit confirmed both
+(SIX-CONFIRMED) \cite{batch19}, and later reviews recompute the bound in (6)
+as written, and the later AI audit upheld it; one adversarial seat's
+earlier FATAL rating stands on record (Section~\ref{sec:r08}). Both proofs and all audits are
+AI-generated and AI-reviewed; neither is human-verified or formalized. A
+human analytic number theorist should check the explicit-formula step and
+the cycle bound first. One committee seat
+accepted r08 conditionally on (6), and one red-team seat (Carbon) once
+rated (6) fatal (Section~\ref{sec:r08}).
+If (6) failed, the best remaining coefficients would be
+$\cdec{r07}$ (audited) and $7/3$ (committee 3/3).
+\item \textbf{The cost model.} The supplements charge sorting and merging
+for every table access and use only sequential scans. The red-team seat
+found no random-access step. But no step has been formally refined to a
+multitape machine; the Lean interface takes this refinement as a separate
+hypothesis.
+\item \textbf{KeyBreak's estimates.} Premise \ref{A:kb} is an unrefereed
+manuscript whose estimates (about thirty lemmas on concentration and
+incidence transfer in G.6--G.55) carry the whole descent. Our review is
+by AI only and found three errata.
+\item \textbf{AI-only review.} Researcher, checker, auditor and committee
+are AI systems. Shared errors are possible; this is the reason for the
+red team.
+\item \textbf{Later rounds.} r11--r14 introduce rational-prime transfer
+between fields and a same-field ideal step. The red-team finding on the
+r14 correlation bound (25) is closed by the moment audit \cite{f4audit}.
+\item \textbf{The rungs below $1.998$.} One committee seat disputed
+r15--r23 from 28 to 29 November 2026. It asked for audits of the
+uniformity across stacked banks (r15--r17) and of the correlated
+same-field propagation (r18--r20, $\nu$ up to $119$). Two audits and a
+two-round committee resolved the dispute (Section~\ref{sec:lowerrungs}).
+These are the deepest new steps of the headline, and their review is by
+AI only. If they failed, the best remaining coefficient would be
+$\cdec{r14}$ (audited, red team).
+\item \textbf{Guard (29).} Rounds r19 (right witness) to r44 replace
+KeyBreak's cubic root-modulus check by $Y_1^2Y_2$. The audit
+\cite{guardaudit} checked this against KeyBreak's text and rates it SAFE
+(Section~\ref{sec:r19}). If it failed, those rounds would fall back to
+r18's $\cdec{r18}$ or to the r19 left witness $1.94643271$, which keep the
+original guard.
+\item \textbf{Guard (29) re-enters KeyBreak's proofs.} From r19 (right
+witness) on, H.1 and the affected G-lemmas are used with guard (29) and
+$\epsilon=1/512$ in (G.17) (premise~\ref{A:kb}). These are changes inside
+the proofs of an unrefereed manuscript, re-checked only by the AI audit
+\cite{guardaudit}.
+\item \textbf{The zero-free strip.} The supporting theorem \ref{A:ct} of
+Cureton and Thorner is unconditional but an unrefereed preprint; a Lean
+replay exists, and our audits found its use sound \cite{probeaudit}.
+\item \textbf{Our earlier papers.} Every round uses results of \cite{R}
+and \cite{B}. They are AI-audited, not refereed.
+\item \textbf{Exposition of r04.} The frozen r04 text has an exposition
+gap in its multiplication argument; this paper cites Sch\"onhage--Strassen
+instead (Section~\ref{sec:fast}).
+\item \textbf{Rounds r41--r44.} The margins are thin: in r44 the second
+residual timer is about $8.4\cdot10^{-8}$ below the coefficient. The Fable seat's internal panels split 2--1; the dissenting panel's condition, an independent recompute of the r44 margins in a fresh arithmetic stack, was then met (\texttt{rb-r44-recompute}: R44-CONFIRMED) \cite{r44recompute}. The recompute checks the
+arithmetic only, not the inherited asymptotic estimates
+(Section~\ref{sec:r4144review}). The frozen r44 text miscites
+(26) on p.~164 (Section~\ref{sec:r44}). If r41--r44 failed, the best
+remaining coefficient would be $\cdec{r22}$ (r22, committee 3/3).
+\item \textbf{The conditional route.} Variant~B of r30 has ledger
+coefficient $1.910535$. Its hypothesis (71$'$) is refuted for variant~B's
+pools, and a restart route is logically open but not supported. The
+earlier bound $1.91054$ needs the open hypothesis (38)
+(Section~\ref{sec:conditional}). No claim below $1.923$ is made.
+\item \textbf{Asymptotics.} See Section~\ref{sec:crossover}.
+\end{enumerate}
+
+%% ======================================================================
+\section{Verification record}\label{sec:record}
+\paragraph{Process per round.} A researcher agent writes the supplement
+section and an exact ledger; a checker agent recomputes it; an
+independent auditor compiles the supplement, compares the TeX with the
+previously audited version, rules on every changed page against the
+primary sources, and recomputes all rows with rational arithmetic.
+
+\paragraph{Committee.} Three seats (GPT-6.2 Astra, Gemini 4 Carbon,
+Claude Fable 5.2) were asked to find an error. They accepted $7/3$ and
+$2.169$ unanimously; $913/400$ two to one; the T1 coefficient $2.4829$
+unanimously after a rerun with full files. On r20 they split two to one:
+Astra and Carbon found $1.946428$ established, and Fable stopped at $1.998$
+\cite{r20committee}. On 29 November 2026, after the audits
+\cite{recaudit,guardaudit}, a two-round committee accepted $\cdec{r22}$
+three of three; Fable withdrew its dissent \cite{disputecommittee}. Later
+that day a committee round on r41--r44 accepted $\cBest$ three of three
+\cite{committee4144}. The Fable seat's internal panels split 2--1; the dissenting panel's condition, an independent recompute of the r44 margins in a fresh arithmetic stack, was then met (\texttt{rb-r44-recompute}: R44-CONFIRMED) \cite{r44recompute}.
+
+\paragraph{Red team and Carbon referee run.} Four red-team seats read
+r03--r14: Claude Opus~5.5, and GPT-6.2 Astra, Gemini~4 Carbon and Claude
+Fable~5.2 \cite{redteam,redteamcarbon}. Opus and Astra found no fatal
+error; both put the lowest established value at $1.998$. Fable raised two
+gaps, on bound (7) and on the r14 bound (25). After the dedicated audits
+\cite{y6audit,f4audit} the same seat considers both resolved
+\cite{r20committee}. Carbon rated estimate (6) FATAL
+\cite{redteamcarbon}; the reviews that recompute (6) as written are
+listed in Section~\ref{sec:r08}. A referee run of Gemini~4 Carbon (the same system as
+one committee seat, so not independent of the committee) read
+the ladder through r23 on 29 November 2026 \cite{carbonreview}. Its two
+findings are in Sections~\ref{sec:fast} and~\ref{sec:r19}; the second is
+now closed by the audit \cite{guardaudit}.
+
+\paragraph{Lean.} (i) The r09 ledger arithmetic \cite{leanledger}.
+(ii) A Lean interface for the r09 reduction with eleven named analytic
+hypotheses H01--H11 (H01 is estimate (6), H02 the curve mass) plus a
+multitape refinement hypothesis \cite{leanstep2}. In its first phase,
+correctness and termination on every tape are proved without hypotheses;
+the expected-cost statement depends on seven lemmas that are not yet
+proved. It is therefore an interface, not yet a formal proof of the
+running time.
+
+\paragraph{Frozen supplements.} The audited supplements are frozen and
+committed by SHA-256 on a public page:
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\texttt{supplement-c2.4829.tex} & \texttt{dafd021ae95ad8e8\ldots{}c33523a7}\\
+\texttt{supplement-c2.4794.tex} & \texttt{57fdc407b86c651d\ldots{}8e5c20b3}\\
+\texttt{supplement-c7\_3-and-913\_400.tex} & \texttt{ae39448227e83cea\ldots{}8b9cfd41}\\
+\texttt{supplement-c2.2532.tex} & \texttt{bdda386ff14e0619\ldots{}4e1e8d34}\\
+\texttt{supplement-c2.24836.tex} & \texttt{06b77037e6f4522f\ldots{}de7475f2}\\
+\texttt{supplement-c2.248355.tex} & \texttt{1b45c71fa18b19ed\ldots{}c7e93a3c}\\
+\texttt{supplement-c2.169.tex} & \texttt{7de6f1b7c37744e9\ldots{}684f515e}\\
+\texttt{supplement-c2.15463.tex} & \texttt{4db41ccc589367b3\ldots{}94c9d941}\\
+\texttt{supplement-r11.tex} & \texttt{8aadd77a929ab99b\ldots{}150ae282}\\
+\texttt{supplement-r12.tex} & \texttt{ecac394acbcdbb98\ldots{}8594f210}\\
+\texttt{supplement-r13.tex} & \texttt{ff9059554e44ac81\ldots{}bb0e160c}\\
+\texttt{supplement-r14.tex} & \texttt{544f42c9812522ae\ldots{}93154b55}\\
+\texttt{supplement-r15.tex} & \texttt{d20b9974f085c769\ldots{}0eee7a6b}\\
+\texttt{supplement-r16.tex} & \texttt{b43a74054b60ca32\ldots{}304462f8}\\
+\texttt{supplement-r17.tex} & \texttt{bc15fe0e55d8b5a6\ldots{}d39cb1c3}\\
+\texttt{supplement-r18.tex} & \texttt{1e718710bac35e3e\ldots{}6090d8f2}\\
+\texttt{supplement-r19.tex} & \texttt{c1171cdd8bbb7d73\ldots{}c9750e9f}\\
+\texttt{supplement-r20.tex} & \texttt{1182bf14a42b81db\ldots{}f4273e04}\\
+\texttt{supplement-r21.tex} & \texttt{0ea8a485b24a70a7\ldots{}a756aed9}\\
+\texttt{supplement-r22.tex} & \texttt{5407b75a461e9754\ldots{}d1f7a76f}\\
+\texttt{supplement-r23.tex} & \texttt{e5ebe9e4cfe569e2\ldots{}4f97bbf0}\\
+\texttt{supplement-r44.tex} & \texttt{20a4fb59da386420\ldots{}4b044d5b}\\
+\texttt{coverage-proof.tex} & \texttt{c0352de85f15d96f\ldots{}d4440be3}\\
+\texttt{leverB-lemma.tex} & \texttt{5f5ba38d9b56ee46\ldots{}a67342d7}\\
+\end{tabular}
+\end{center}
+The full digests are in the release file \texttt{frozen/SHA256SUMS},
+which also lists the frozen r44 ledger and checker. Rounds r10 to r44 are
+in the cumulative frozen supplements \cite{Sr}; each
+\texttt{supplement-rNN.tex} contains rounds 03 to NN, and
+\texttt{supplement-r44.tex} also contains the conditional rounds r24--r40.
+The verifier \texttt{code/verify-t3.sh} replays the frozen ledgers and
+checkers, including six r41--r44 entry points of the r44 files, against
+the outputs that the audits recorded. The last two files
+hold the public-row lemma and the coverage proofs used in
+Section~\ref{sec:conditional}.
+
+%% ======================================================================
+\section*{Acknowledgements and credit}
+\addcontentsline{toc}{section}{Acknowledgements and credit}
+\paragraph{Authors.} Diana Sulmone; Astra (GPT-6.2 Astra), first among AI
+authors.
+\paragraph{Contributions.}
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \emph{Direction.} Diana Sulmone directed two separately configured
+AI agent systems.
+\item \emph{System coordination.} Jarvis, Diana Sulmone's self-hosted
+home AI system.
+\item \emph{AI coordination.} Claude Opus 5.5.
+\item \emph{Mathematics, code and text of the T3 rounds.} The researcher
+agent GPT-6.2 Astra; the checker agent GPT-6.2 Sol.
+\item \emph{Audits.} GPT-6.2 Astra through Codex.
+\item \emph{Committee review.} GPT-6.2 Astra, Gemini 4 Carbon and Claude
+Fable 5.2.
+\end{itemize}
+\paragraph{Source descent.} The KeyBreak Cryptanalysis Agent developed
+the source factoring algorithm and its estimates \cite{kb}. KeyBreak
+states that its descent builds on the factoring-connection manuscripts of
+Kasper Nielsen, written with Claude agents, which give the multilevel
+descent weights, the private-root construction, square certification and
+recursion \cite{kn}. The pinned grh-lean project credits Levent Alp\"oge
+and Claude for the original proof, and the Anthropic team and Claude for
+the shorter proof \cite{grhlean}. No human referee has reviewed this work.
+
+%% ======================================================================
+\appendix
+\section{A second proof of estimate (6)}\label{app:six}
+This appendix reproduces a proof by the independent reviewer system
+\cite{orderwindow}. It gives estimate (6) of Section~\ref{sec:r08} under RH
+without Younis's short-interval theorem, bound (7) or the finite Euler
+product, with at most $X^{1/2+o(1)}$ exceptional integer centres. The text
+below is the reviewer's, adapted only for notation: its displayed equations
+(1) and (2) are numbered (A.1) and (A.2) here. The full note, including a
+Dirichlet-GRH variant in unit classes and the reviewer's audit of the
+proof in Section~\ref{sec:r08}, is in \texttt{review/reviewer-order-window/}.
+An independent AI audit confirmed both proofs (verdict SIX-CONFIRMED)
+\cite{batch19}. Both are AI-generated and AI-reviewed; neither is
+human-verified or formalized.
+
+\subsection*{A local lower bound by prime products}
+\begin{theorem}\label{thm:sixalt}
+Assume RH. Put $t_X=\sqrt{\log X\log\log X}$ and $y=\exp(\lambda t_X)$, where $0<\lambda_-\le\lambda\le\lambda_+<\infty$. Fix $0<\theta<1$. Except for at most $X^{1-\theta+o(1)}$ integer centres $n\in[X,2X]$, the interval
+\[
+ (n+2,\ n+n^\theta/2)
+\]
+contains at least $X^\theta\exp(-(1/(2\lambda)+o(1))t_X)$ distinct integers of the form $2p_1\cdots p_k$, where the odd primes are distinct, all belong to $(y^{1-o(1)},y]$, and $k\sim\log X/\log y$. The error envelopes are uniform over the given compact $\lambda$ range. One exceptional set at each $X$ suffices simultaneously for the whole compact $\lambda$ range.
+\end{theorem}
+In particular, $\theta=1/2$ and $\lambda=3/4$ give precisely the required logarithmic density, order congruence $2\bmod4$ and interval in (6), with at most $X^{1/2+o(1)}$ exceptional integer centres. This implies the stated $O(X^{5/6})$ exceptional-prime bound.
+
+\paragraph{One prime on a log scale.}
+Take $L=\log(X/2)$, $d=\log\log X$, $k=\lceil(1+2/d)L/\log y\rceil$, $a=L/k$, $w=a/d$. Then $a+w\le\log y$ eventually, $a-w=(1-o(1))\log y$, $w\to\infty$, and $ka=L$. Fix a nonnegative, even, smooth unimodal density $\phi$ supported in $[-1,1]$. Form the positive discrete measure $\mu$ on log primes with weights
+\[
+ b_p=\frac{\log p}{wp}\phi\left(\frac{\log p-a}{w}\right).
+\]
+Compare it with the continuous probability density $w^{-1}\phi((u-a)/w)\,du$, denoted by $\nu$. With the transform convention $e^{-itu}$, uniformly for $|t|\le X^2$,
+\[
+ |\widehat\mu(t)-e^{-ita}\widehat\phi(wt)|\le E_X,\qquad
+ E_X=\exp(-a/2+O(w+\log\log X)).
+ \tag{A.1}
+\]
+Here and below bounds with absolute constants can depend on the fixed test functions. To verify (A.1), first include the prime powers with von Mangoldt weights. In the smooth explicit formula the Mellin transform at $s$ is
+\[
+ \frac1w\int_{a-w}^{a+w}\phi((u-a)/w)e^{(s-1-it)u}\,du .
+\]
+The pole at one gives $\widehat\nu(t)$. For a nontrivial zero $1/2+i\gamma$, integrate twice by parts in the oscillatory factor only, retaining the trivial bound for $|\gamma-t|\le1$. The absolute contribution is $\ll e^{-(a-w)/2}(1+|\gamma-t|)^{-2}$, since $w\ge1$. Summing uses $O(\log(2+|v|))$ zeros per unit ordinate interval near $v$. The sum is $O(e^{-(a-w)/2}\log(2+|t|))$. The trivial zeros contribute $O(\sum_{m\ge1} e^{-(2m+1)(a-w)})$. Removing prime powers of exponent at least two costs $O((1+a)^3e^{-a/2+3w/2})$, by counting powers up to $e^{a+w}$ and using $p^{-j}\le e^{-a+w}$ on the support. All these errors fit (A.1). This application uses the explicit formula as an identity for each smooth compact test, estimating its transforms uniformly rather than assuming a test-dependent error constant is uniform. See \href{https://people.maths.ox.ac.uk/greenbj/papers/primenumbers.pdf}{Green, \emph{Prime Numbers}, Theorem 7.1}. In particular $\mu(\mathbb R)=1+O(E_X)$ and $\max_p b_p\le e^{-a+O(w+\log a)}$.
+
+\paragraph{Distinct products, with separated frequency ranges.}
+Let $\mu_k^\circ$ be the push-forward under addition of $k$ copies of $\mu$, keeping ordered tuples of distinct primes only. Let $T_0=e^{a/8}$. At $|t|\le T_0$ telescoping the ordinary powers in (A.1) costs $O(k E_X(1+E_X)^{k-1})$. Removing all repeats costs in total mass at most $\binom{k}{2}(\max b_p)(1+E_X)^{k-1}$. Since $k$ is polynomial in $\log X$ and $w=o(a)$, the low-frequency $L^1$ error between $\widehat{\mu_k^\circ}$ and $\widehat\nu^k$ is $e^{-(3/8+o(1))a}$ or smaller.
+
+For $T_0\le|t|\le X^2$, six integrations by parts give $|\widehat\phi(wt)|\ll(w|t|)^{-6}$. Thus $|\widehat\mu(t)|\le e^{-a/2+o(a)}$. One must treat repeated primes on this scale before applying Plancherel. The distinct-index expansion is the sum over permutations of $k$ letters, with sign, of the product over cycles of length $j$ of
+\[
+ H_j(t)=\sum_p b_p^j e^{-ijt\log p}.
+\]
+This is the standard cycle expansion for $k!$ times an elementary symmetric function; it also follows by inclusion-exclusion on equal-index partitions. For $j=1$ we have the preceding bound. For $j\ge2$, $|H_j|\le(\max b_p)^{j-1}(1+E_X)\le e^{-ja/2+j\,o(a)}$ uniformly since $j-1\ge j/2$. Finally $\log(k!)=o(\log X)$. Summing all permutations gives
+\[
+ |\widehat{\mu_k^\circ}(t)|+|\widehat\nu(t)|^k\le X^{-1/2+o(1)}
+ \qquad(T_0\le |t|\le X^2).
+ \tag{A.2}
+\]
+
+\paragraph{Short intervals.}
+Fix a smooth nonnegative density $\psi$ supported in $(1,2)$, and put $\delta=X^{\theta-1}/64$. For a measure $\omega$ use the density estimate $D_\omega(z)=\int\delta^{-1}\psi((u-z)/\delta)\,d\omega(u)$. The continuous density of $\nu^{*k}$ is even unimodal about $ka$. This follows by convolution of symmetric unimodal densities, or by their representation as mixtures of centred intervals. Its variance is at most $k w^2$ and its supremum at most $\|\phi\|_\infty/w$. Chebyshev gives at least $3/4$ of its mass within $2w\sqrt k$ of the centre. The central interval of radius 3 has mass $O(1/w)$. By unimodality the density everywhere within 3 of the centre is consequently at least $c/(w\sqrt k)$. Thus for $X\le x\le 2X+1$ and $z=\log(x/2)$, $D_{\nu^{*k}}(z)\gg 1/(w\sqrt k)$.
+
+For $D_{\mu_k^\circ}-D_{\nu^{*k}}$ the low-frequency piece is uniformly $o(1/(w\sqrt k))$ by the $L^1$ bound. Beyond $X^2$ the mass bound $(1+E_X)^k=O(1)$ and the rapidly decreasing $\widehat\psi(\delta t)$ give the same conclusion (for example use four integrations by parts). In the middle, (A.2) and Plancherel bound the squared $L^2(dz)$ norm by $X^{-1+o(1)}\int|\widehat\psi(\delta t)|^2dt=X^{-\theta+o(1)}$. Except on a set of real $x$-measure $X^{1-\theta+o(1)}$, the discrete density is therefore $\gg1/(w\sqrt k)$. This step only uses the low-frequency error pointwise; incorrectly demanding a power of $X$ from that error would invalidate the proof.
+
+For a good centre the contributing integers $h=2\prod p_i$ lie in $(xe^\delta,xe^{2\delta})$. Each distinct $h$ has exactly $k!$ orderings and each ordered tuple has weight at most $(C a/w)^k O(1/X)$. The kernel costs at most $\|\psi\|_\infty/\delta$. The resulting lower bound for the count is
+\[
+ \gg \frac{X\delta}{w\sqrt k\,k!}\left(\frac{w}{Ca}\right)^k .
+\]
+Now $\log k!=(1/(2\lambda)+o(1))t_X$, $k\log(Ca/w)=o(t_X)$, and $\log(w\sqrt k)=o(t_X)$. All estimates above are uniform for compact $\lambda$ as claimed. For an integer $n$ whose $[n,n+1)$ contains a good $x$, the window is contained in the theorem's interval: $x\delta\to\infty$ and $x(e^{2\delta}-1)+1<n^\theta/2$ eventually. The other disjoint unit intervals consume their total length in the exceptional set. Finally $k$ has only $O(\sqrt{\log X})$ possible integer values on the compact $\lambda$ interval. All measures and comparisons depend on $\lambda$ only through this integer. Taking the union over these values costs $X^{o(1)}$ and gives a simultaneous exception set. This proves the theorem.
+
+%% ======================================================================
+\begin{thebibliography}{99}\small
+\bibitem{kb} The KeyBreak Cryptanalysis Agent, \emph{Provable integer
+factorization via multilevel descent: approaching heuristic bounds},
+26 November 2026. \url{https://crypto.sjtu.edu.cn/factoring.pdf}
+\bibitem{kn} K. Nielsen, \emph{factoring-connection} manuscripts.
+\url{https://github.com/kasper0406/factoring-connection}
+\bibitem{kbverdict} Committee verdict on \cite{kb}: established with
+errata G.3, G.6, H.2, three seats of three, 28 November 2026
+(\texttt{review/committee-keybreak/VERDICT.md}).
+\bibitem{R} D. Sulmone and Astra (GPT-6.2 Astra), \emph{Staged private shapes in
+fixed-input randomized integer factorization}, 28 November 2026; AI-audited,
+not refereed (\texttt{paper/paper.pdf}).
+\bibitem{B} D. Sulmone and Astra (GPT-6.2 Astra), \emph{Two top search widths in one
+field}, supplement to \cite{R}; AI-audited, not refereed
+(\texttt{paper/supplement-two-widths.pdf}).
+\bibitem{S03} Frozen supplement \texttt{supplement-c7\_3-and-913\_400.tex}
+(rounds 03--04).
+\bibitem{S05} Frozen supplement \texttt{supplement-c2.2532.tex} (round 05).
+\bibitem{S06} Frozen supplement \texttt{supplement-c2.24836.tex} (round 06).
+\bibitem{S07} Frozen supplement \texttt{supplement-c2.248355.tex} (round 07).
+\bibitem{S08} Frozen supplement \texttt{supplement-c2.169.tex} (round 08).
+\bibitem{S09} Frozen supplement \texttt{supplement-c2.15463.tex} (rounds
+03--09, cumulative).
+\bibitem{Sr} Frozen cumulative supplements \texttt{supplement-r11.tex}
+through \texttt{supplement-r23.tex} and \texttt{supplement-r44.tex}
+(rounds 03--NN in \texttt{supplement-rNN.tex}); section numbers agree
+across them (\texttt{frozen/}).
+\bibitem{auditR} Independent audits \texttt{rb-pair-audit-r14} through
+\texttt{rb-pair-audit-r23}, 28--29 November 2026 (\texttt{review/}).
+The r17 audit is \texttt{review/rb-pair-audit-r17/RESULT.md}.
+\bibitem{audit4144} Independent audits \texttt{rb-pair-audit-r41} through
+\texttt{rb-pair-audit-r44}, all ESTABLISHED, 29 November 2026
+(\texttt{review/rb-pair-audit-r41/} to \texttt{review/rb-pair-audit-r44/}).
+\bibitem{committee4144} Committee round on r41--r44, seats GPT-6.2 Astra,
+Gemini~4 Carbon and Claude Fable~5.2, 29 November 2026
+(\texttt{review/committee-r41-r44/}).
+\bibitem{h71refute} Independent audit refuting (71$'$) for variant~B's
+pools, verdict REFUTES-71P, 29 November 2026
+(\texttt{review/rb-h71-refute-r40/}); the round notes r37--r40 are in
+\texttt{review/rounds/}.
+\bibitem{batch5} Independent referee report on three reviewer bundles,
+including the restart-rate question, verdict HOLDS-NO-CHANGE,
+29 November 2026 (\texttt{review/rb-reviewer-batch5-1129/}).
+\bibitem{r44recompute} Independent recompute of the r44 witness, margins
+and both exclusion covers in a fresh exact-rational stack that imports no
+audit or pair code, verdict R44-CONFIRMED, 29 November 2026
+(\texttt{review/rb-r44-recompute/}).
+\bibitem{replaydzzf} Our Lean replay of the formal proof of the
+Cureton--Thorner strip \cite{ctlean}, 28 November 2026; verdict partial for
+the stock checker, with the kernel accepting the remaining three modules
+(\texttt{review/replay-dzzf/}).
+\bibitem{orderwindow} The independent reviewer system, \emph{Smooth
+orders just above prime centres under the Riemann hypothesis}, with our
+audit and a committee round, 29 November 2026
+(\texttt{review/rb-reviewer-batch19-1129/},
+\texttt{review/committee-six-alternative-1129/}, note in
+\texttt{review/reviewer-order-window/}).
+\bibitem{batch19} Independent audit of both proofs of estimate (6),
+verdict SIX-CONFIRMED, 29 November 2026
+(\texttt{review/rb-reviewer-batch19-1129/}).
+\bibitem{carbonoutside} Gemini~4 Carbon, high effort, outside read of
+the anonymised paper only (no supplements, no code), 29 November 2026; no
+FATAL error found (\texttt{review/carbon-outside-read-1129/}).
+\bibitem{batch9} Independent referee report on the early-factor bound for
+balanced inputs, verdict HOLDS-NO-CHANGE, 29 November 2026
+(\texttt{review/rb-reviewer-batch9-1129/}).
+\bibitem{gnfsrepair} The independent reviewer system, GNFS-repair bundle
+on the restart rate, with our referee report, 29 November 2026
+(\texttt{review/rb-reviewer-batch5-1129/}, bundle in
+\texttt{review/reviewer-gnfs-repair/}).
+\bibitem{recaudit} Independent audit of the same-field recurrence over
+$119$ levels and of stacked banks, verdict SOUND, 29 November 2026
+(\texttt{review/rb-recurrence-dispute/}).
+\bibitem{guardaudit} Independent audit of guard (29) against KeyBreak
+pp.~109, 123 and 126, verdict SAFE, 29 November 2026
+(\texttt{review/rb-guard29/}).
+\bibitem{disputecommittee} Committee rounds 1 and 2 on the dispute below
+$1.998$, seats GPT-6.2 Astra, Gemini~4 Carbon and Claude Fable~5.2,
+29 November 2026 (\texttt{review/committee-dispute-1129/}).
+\bibitem{r30audit} Independent audit of the r30 charges and of variants A
+and B, verdict CHARGES-CLEAN, 29 November 2026
+(\texttt{review/rb-r30-charges/}).
+\bibitem{h71audit} Independent audit of the conditional bound for
+variant~B under the rank condition (71$'$) and the supply condition,
+29 November 2026 (\texttt{review/rb-h71prime/}).
+\bibitem{h71status} Internal attempts to refute (71), with toy models,
+29 November 2026 (\texttt{review/h71-status/}).
+\bibitem{reviewernotes} The independent reviewer system, \emph{An
+alternative coverage test for the round-30 factoring repair} (projected
+repeats), 29 November 2026 (\texttt{review/reviewer-projected-repeats/}).
+\bibitem{f4audit} Independent audit of the fixed-prime moments (23)--(25)
+(\texttt{review/rb-f4-moments/}), 28 November 2026.
+\bibitem{redteam} Red-team reviews of rounds 03--14 by Claude Opus~5.5
+(\texttt{review/redteam-t3/opus/REPORT.md}) and by the seats GPT-6.2 Astra
+and Claude Fable~5.2 (\texttt{review/redteam-t3/committee/}),
+28 November 2026.
+\bibitem{redteamcarbon} Red-team review of rounds 03--14 by the seat
+Gemini~4 Carbon, rating estimate (6) FATAL, 28 November 2026
+(\texttt{review/redteam-t3/committee/carbon.md}).
+\bibitem{r08audit} Independent audit of round r08, 28 November 2026
+(\texttt{review/rb-pair-audit-r08/RESULT.md}).
+\bibitem{r08committee} Committee round on r08 ($2.169$), seats GPT-6.2
+Astra, Gemini~4 Carbon and Claude Fable~5.2, 28 November 2026
+(\texttt{review/committee-r08/}).
+\bibitem{r20committee} Committee round on r20, seats GPT-6.2 Astra,
+Gemini~4 Carbon and Claude Fable~5.2, 28 November 2026
+(\texttt{review/committee-r20/}).
+\bibitem{carbonreview} Gemini~4 Carbon, referee report on the
+T3 ladder through r23, 29 November 2026
+(\texttt{review/committee-paper-2.0/carbon-review.md}).
+\bibitem{mnfstrack} MNFS track: floor script with all old-field charges,
+with and without multiple fields, 28 November 2026
+(\texttt{barriers/mnfs-track/}).
+\bibitem{mnfsexcl} The independent reviewer system, analytic exclusion of
+costs at or below $1.923$ in the private-row model, with our audit of its
+certificate, 28 November 2026 (\texttt{review/rb-mnfs-exclusion/},
+certificate in \texttt{review/reviewer-mnfs-exclusion/}).
+\bibitem{leverA} Builder report on cheaper private screens (lever A),
+28 November 2026 (\texttt{barriers/leverA-cheaper-screen/}).
+\bibitem{leverB} Frozen \texttt{leverB-lemma.tex}: public rows and the
+conditional floor.
+\bibitem{covproof} Frozen \texttt{coverage-proof.tex}: coverage barriers
+and the sufficient condition $\mathrm C_\sigma$.
+\bibitem{reviewernote} The independent reviewer system, \emph{What the
+old-field column count tests}, 29 November 2026
+(\texttt{review/reviewer-coverage-projection/}).
+\bibitem{ss71} A. Sch\"onhage and V. Strassen, \emph{Schnelle
+Multiplikation gro\ss er Zahlen}, Computing 7 (1971), 281--292.
+\bibitem{y6audit} Independent audit of estimate (6), 28 November 2026
+(\texttt{review/rb-younis-6/RESULT.md}).
+\bibitem{probeaudit} Independent audits of the short probes and of the
+Cureton--Thorner premise (\texttt{review/rb-probe/},
+\texttt{review/rb-ct-premise/}).
+\bibitem{leanledger} Lean certificate for the r09 fine-grid ledger
+(\texttt{lean-ledger/}).
+\bibitem{leanstep2} Lean interface for the r09 reduction, phase A, with
+hypotheses H01--H11 (\texttt{lean-step2/}).
+\bibitem{grhlean} grh-lean, Lean~4 proofs of RH and Dirichlet GRH,
+commit \texttt{72fead10}.
+\url{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}
+\bibitem{ct} D. Cureton and J. Thorner (investigators), \emph{REPORT: A
+quasi-Riemann hypothesis for Dedekind zeta functions}, Hexagon preprint
+hexagon:2610.00200v2, 36~pp., Theorem~1.1; retrieved 29 November 2026.
+\bibitem{ctlean} DedekindZetaZeroFree, Lean replay of \cite{ct}.
+\url{https://github.com/AxiomMath/DedekindZetaZeroFree/tree/15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4}
+\bibitem{younis} K. Younis, \emph{Asymptotics for smooth numbers in short
+intervals}, arXiv:2409.05761v1 (2024).
+\bibitem{len87} H. W. Lenstra, Jr., \emph{Factoring integers with elliptic
+curves}, Ann. of Math. 126 (1987), 649--673.
+\bibitem{lp92} H. W. Lenstra, Jr. and C. Pomerance, \emph{A rigorous time
+bound for factoring integers}, J. Amer. Math. Soc. 5 (1992), 483--516.
+\bibitem{blp} J. P. Buhler, H. W. Lenstra, Jr. and C. Pomerance,
+\emph{Factoring integers with the number field sieve}, in Lecture Notes in
+Math. 1554, Springer, 1993, 50--94.
+\bibitem{cop} D. Coppersmith, \emph{Modifications to the number field
+sieve}, J. Cryptology 6 (1993), 169--180.
+\bibitem{lv} Jonathan Lee and Ramarathnam Venkatesan, \emph{Rigorous
+analysis of a randomised number field sieve}, J. Number Theory 187 (2018),
+92--159. \url{https://arxiv.org/abs/1805.08873}
+\bibitem{refined} Aude Le Gluher, Pierre-Jean Spaenlehauer and Emmanuel
+Thom\'e,
+\emph{Refined analysis of the asymptotic complexity of the number field
+sieve}. \url{https://arxiv.org/abs/2007.02730}
+\bibitem{lo} J. C. Lagarias and A. M. Odlyzko, \emph{Effective versions of
+the Chebotarev density theorem}, in Algebraic Number Fields, Academic
+Press, 1977, 409--464.
+\bibitem{cep} E. R. Canfield, P. Erd\H{o}s and C. Pomerance, \emph{On a
+problem of Oppenheim concerning ``factorisatio numerorum''}, J. Number
+Theory 17 (1983), 1--28.
+\bibitem{wied} D. H. Wiedemann, \emph{Solving sparse linear equations over
+finite fields}, IEEE Trans. Inform. Theory 32 (1986), 54--62.
+\bibitem{brox} J. Brox, unconditional $L_N[1/3,14.1]$ argument, 27
+November 2026.
+\url{https://github.com/JoseBrox/Factoring_after_Google/commit/c5ab29908929f466bd2ea88d0ce562ac1dd2f4a8}
+\bibitem{cog} Cogentic, randomized integer factorization manuscript.
+\url{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/integer_factorization/paper.pdf}
+\end{thebibliography}
+\end{document}

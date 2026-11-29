@@ -1,0 +1,9 @@
+**Final vote — 1.94571 (r22–r23)** under RH, Dirichlet GRH, the corrected KeyBreak estimates, and the r09 short-probe premise. [R23 audit, lines 1–5](../../rb-pair-audit-r23/RESULT.md:1)
+
+**Dependencies.** None of the three is an unproved input. R20 explicitly separates its fixed schedule from the point-order and public-coverage lemmas (31)–(34). Hybrid R calls that fixed schedule and concludes 1.94571 at line 5683. Hypothesis (38) enters afterward, in the mixed-row argument for 1.91054. [R20 separation, lines 5104–5112](../../../frozen/supplement-r22.tex:5104) · [Fixed proof, lines 5647–5683](../../../frozen/supplement-r22.tex:5647) · [Hypothesis (38), lines 5685–5701](../../../frozen/supplement-r22.tex:5685)
+
+**Size gate.** Sound. Both divisions must be exact and both quotients at most \(2^{L_m}\le N^\mu\) before either call. Every correctly harvested counted shape passes. The bound therefore covers even draws later rejected. Fresh r20 slices give conditional timeout probability at most \(1/2\) each. The ledger charges every arrival, including exhausted retries. Both residual calls together cost coefficient 1.945693445360. The 37 cleanups and rational entry attain 1.94571. [R22 audit, lines 33–44](../../rb-pair-audit-r22/RESULT.md:33)
+
+### Next steps
+
+Test (38) against r23’s necessary concentration condition. A violation would rule out the proposed pool for 1.91054. The first milestone is an upper bound on the probability that a set of the permitted size contains every surviving original-field label of a completed private row. [R23 audit, line 3](../../rb-pair-audit-r23/RESULT.md:3)

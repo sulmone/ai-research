@@ -1,0 +1,42 @@
+%% rounds/r16.tex -- round 16.  Audited; dispute resolved 29 Nov 2026.
+\section{Round 16: five successive bridges and a small-divisor race}\label{sec:r16}
+\statusline{r16}
+
+\paragraph{Idea.} Two changes lower the old near search. First, a
+bounded first-node H.3 split runs in parallel with the descent and the
+persistent trial divisor. If $N$ has a prime divisor at most $B(5.10)$,
+a batch costs $\exp(o(\Lam))$ and splits $N$ with constant probability.
+On a $B(5.10)$-rough input the old analysis applies from the first draw.
+This removes a trial-division sweep that would cost $4.182$ at these
+parameters. Second, five independent banks of auxiliary fields carry the
+rational cutoff from $5.10$ down through $4.65,3.65,2.40,1.65$ to
+$u_0=1.42230357$. Each bank clears its own large ideals in the field that
+created them and passes only signed rational prime demands to the earlier
+banks. Thirty ordinary tiers finish the expansion.
+
+\paragraph{Parameters.} Old near cutoff $v=5.10$;
+$(\kappa,b,T,m)=(1.105,.82,.651,4096)$, $\xi=.0001$, $l=t'=.70711$,
+$(q_0,r,s_0)=(.64,.32,.51)$, $J=49/25-b-2\xi$; 30 lower rational tiers by
+(14) on the grid $10^{-8}$.
+
+\paragraph{Proof points.} \PROVED\ The fixed-input case split, the local
+proof for each bank, the count of failed cleanups, the bound
+$(U_{\rm old}+1)(n+1)^{44}$ on all requests and the use of $1+35n$ fields
+for probes and columns \cite[\S20]{Sr}. \PROVED\ A lower exclusion: at
+budget $391/200$ every ordinary tier and every admissible bridge preserves
+the ceiling $117/20$, and at that ceiling the private requirement exceeds
+the old terminal budget. \GAP\ (source) The exact floor of this family
+lies in $[391/200,49/25]$; r17 settles it.
+
+\paragraph{Ledger.} All $28$ cost groups fit $\cexact{r16}$. The thirty
+ordinary raw rows tie; the runner-up is the original field's raw search
+near the base. The tightest of the ten bridge mean margins is
+$25836947/3825607500$. The audit notes that the literal charge is
+$b+J+\xi=1.9599$ and that the supplement adds one fixed allowance.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED \cite{auditR}.
+One committee seat (Fable) disputed the uniformity of the estimates across
+stacked banks; the audit \cite{recaudit} resolved this
+(Section~\ref{sec:lowerrungs}). The small-divisor race is
+load-bearing for every round from r16 on; the Carbon review judged it
+rigorous \cite{carbonreview}.

@@ -1,0 +1,5 @@
+The established coefficient remains **\(194571/100000=1.94571\)**. The bound **\(95527/50000=1.91054\)** still depends on coverage hypothesis (38). Reaching \(c<1.923\) under the standing premises remains open.
+
+Round r23 bounds the expected number of ordinary records from the original private field by \(L[0.462+o(1)]\). On a pool satisfying (38), outside a vanishing exception, at least three quarters of completed private rows must draw **all** their labels for that field from one set of \(L[0.80+o(1)]\) coordinates. This gives Sol a concrete test using two independent private rows. [Proof supplement](unpublished:supplement.tex:5915)
+
+The exact ledger and finite checks passed, and the supplement compiled in two passes. The r23 arguments await Sol’s review. [Round report and checker requests](astra.md) · [Exact ledger](unpublished:ledger.py:3765)

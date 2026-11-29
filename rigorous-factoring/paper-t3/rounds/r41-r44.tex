@@ -1,0 +1,206 @@
+%% rounds/r41-r44.tex -- rounds 41 to 44.  Audited; committee 3/3 (29 Nov 2026).
+%% Round r44 is the headline.  The full text is supplement-r44.tex, SS46--49.
+\section{Rounds 41--44: timed residual calls below \texorpdfstring{$1.94571$}{1.94571}}\label{sec:r41r44}
+
+\paragraph{Common frame.} The four rounds use the premises of r22:
+\ref{A:grh}--\ref{A:kb}, that is, RH, Dirichlet GRH and the corrected
+KeyBreak estimates, with the supporting theorem \ref{A:ct} (the r09
+short-probe premise of the audits); the supporting result \ref{A:younis}
+is a theorem under \ref{A:grh}. None of them uses
+hypothesis (38), (71), (71$'$) or $\mathrm C_\sigma$, and none uses the open
+split probability of variant~B (Section~\ref{sec:conditional}). Each round
+calls an earlier fixed program on residual private coordinates of size
+$N^{\mu}$ with $\mu<1/2$, inside a timer and after an exact size gate:
+r41 and r42 call the r22 program, and r43 and r44 call the r42 program.
+The called programs are frozen, so there is no self-reference, and their
+rows stay below the coefficient. The text is \S\S46--49 of the cumulative
+frozen supplement \texttt{supplement-r44.tex} \cite{Sr}.
+
+\subsection{Round 41: a priced recovery branch}\label{sec:r41}
+\statusline{r41}
+
+\paragraph{Idea.} Each attempt first runs one capped epoch of a revised
+variant~B (Section~\ref{sec:conditional}); its expected work per attempt
+has coefficient $E=382107/200000$. After a failure, a recovery branch
+opens with probability $\alpha_N=L[-7033/200000+o(1)]$. Recovery draws a
+fresh field, collects private rows and calls the r22 program on both
+residuals after checking both sizes. Its conditional chance of a proper
+split is at least a fixed $\eta>0$.
+
+\paragraph{Parameters.} $m=2^{28}$, $s=255358431$ lower bands,
+$T=.73806225$, $b=.84434021$, $\kappa=1.01385783$, $\xi=10^{-10}$; the
+53rd auxiliary parent is the first clipped.
+
+\paragraph{Proof points.} \PROVED\ If the original epoch splits with
+probability $u_N$, the revised attempt splits with probability at least
+$\max(u_N,\eta\alpha_N)$. Summing the paid work over fresh attempts gives
+expected cost $\E W/p_N\le L[C]$ with $C=19457/10000$, also when $u_N=0$
+\cite[(111)--(112)]{Sr}. Recovery calls the r22 program only on the two size-checked residual
+coordinates, and that work lies inside the per-attempt bound
+$\E W\le L[E]$ of (111); so the restart debit $7033/200000$ is the only
+cost above $E$, and r22's coefficient is never paid on $N$ itself. The
+audit rb-pair-audit-r41 and the committee checked (110)--(112). Every failed epoch is charged through its last
+test: rejected shapes, timed-out calls, abandoned searches and failed
+solves. The restart debit is $C-E=7033/200000=0.035165$. \PROVED\ A
+corrected fixed-demand estimate: the qualifying share of absorption is at
+least $49/57$ at starts with room. \GAP\ (source and audit) A uniform
+lower bound $u_N\ge L[-o(1)]$ for the original variant~B epoch. The
+coefficient $19457/10000$ does not use it.
+
+\paragraph{Ledger.} All $53$ auxiliary ideal searches and the rational
+entry tie at $\cexact{r41}$. Lower-band screening is second at
+$1.945699977672$. The gain over r22 is $1/100000$.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED \cite{audit4144};
+it matched both submitted checkers on all $54$ boxes. Committee 3/3
+(Section~\ref{sec:r4144review}).
+
+\subsection{Round 42: finish one coordinate before the other}\label{sec:r42}
+\statusline{r42}
+
+\paragraph{Idea.} The program finishes and verifies the first private
+coordinate before it spends any work on the second. The second harvest
+can then use larger primes. The two coordinates have different lower
+bands and share the terminal band. Each coordinate has its own exact
+division, size gate, timed r22 call and verification. A larger
+small-divisor guard (one H.3 batch) costs $2.01T=1.482777$.
+
+\paragraph{Parameters.} $m=2^{18}$, $b=.85032$, $\kappa=1.002$,
+$T=.7377$, $\xi=10^{-8}$; the 36th auxiliary parent is the first clipped
+at $2^{20}$.
+
+\paragraph{Proof points.} \PROVED\ Supply of mixed square ratios: on each
+retained prime population every nonprincipal quadratic character has
+absolute mean below $1/2$, and deleting all label collisions, including
+those across the shared terminal band, costs $o(1/I)$. \PROVED\ with an
+audit correction on p.~157: the field supplies three quarters of each
+prime cell, and the public elliptic filter can delete another $1/16$, so
+at least $11/16-o(1)$ survives. The character bound is therefore
+$(5/16)/(11/16)+o(1)=5/11+o(1)<1/2$, which suffices. The checker found
+this deletion and the audit confirmed it; the r43 text includes it.
+\PROVED\ Arrival prices (116): each stage is priced before its own test,
+including failed arrivals.
+
+\paragraph{Ledger.} All $36$ auxiliary ideal searches and the rational
+entry tie at $\cexact{r42}$. The second-coordinate harvest is next at
+$1.94319528195$. The gain over r41 is $49/20000$.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED, with the
+correction above \cite{audit4144}. Committee 3/3
+(Section~\ref{sec:r4144review}).
+
+\subsection{Round 43: a rectangular private lattice search}\label{sec:r43}
+\statusline{r43}
+
+\paragraph{Idea.} The square root stays private. Its public square
+defines a lattice search in a rectangle instead of a square. With
+$n=\bit(N)$, the numerator gets the share $s_1=.435337$ of the bit budget
+and the denominator $s_2=.564663$: $X_j=2^{L_j}$ with
+$L_j=\lfloor s_j(n-1)\rfloor-2$, so $V=X_1X_2\le N/16$. The program
+finishes the numerator before it screens the denominator. The two timers
+call the r42 program; the timer multiplier exceeds the r42 coefficient by
+$1/100000$.
+
+\paragraph{Proof points.} \PROVED\ Recovery of the ordered ratio. Scale
+the lattice $u\equiv Rv\bmod N$ by $(u,v)\mapsto(X_2u,X_1v)$. The scaled
+lattice has determinant $NV$, and a counted vector has squared length at
+most $2V^2<NV$. Every independent lattice vector is therefore longer, and
+primitivity gives the pair up to sign. Planar Gauss reduction costs
+polynomial time, also on rejection. \PROVED\ A rectangle divisor count,
+$\lfloor X_1/D_1\rfloor\lfloor X_2/D_2\rfloor$, pays for failed prefixes,
+and each size gate precedes its own timer.
+
+\paragraph{Ledger.} All $36$ auxiliary ideal searches and the rational
+entry tie at $\cexact{r43}$. The second residual timer is next at
+$1.94314161610838$ and the first at $1.94314153869428$. The gain over r42
+is $1/10000$. The audit also compared the scaled decoder with exhaustive
+enumeration on two composite moduli.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED \cite{audit4144}.
+Committee 3/3 (Section~\ref{sec:r4144review}).
+
+\subsection{Round 44: a shared base and two residual timers}\label{sec:r44}
+\statusline{r44}
+
+\paragraph{Idea.} Keep the rectangle of r43, its prime allocations, all
+gates and both frozen r42 calls, and reduce the auxiliary budget. The
+witness timer charges use (119). Equations (120)--(122) bound the size the
+model can certify for the exclusion. Both are in the frozen
+\texttt{supplement-r44.tex} \cite{Sr}.
+
+\paragraph{Parameters.} $b=.85058$, $\kappa=1.00508$, $T=.73778$,
+$\xi=10^{-8}$, $v=2^{20}$; parent 38 is the first to reach $v$.
+
+\paragraph{Ledger.} All $38$ auxiliary ideal searches and the rational
+entry tie at $\cexact{r44}$. The second residual timer is next, with
+headroom of about $8.39\cdot10^{-8}$; the independent recompute
+\texttt{review/rb-r44-recompute/} \cite{r44recompute} gives
+$8.3891623662\cdot10^{-8}$. The gain over r43 is $83/10^7$.
+
+\paragraph{A model exclusion.} The same cost model excludes
+$3886273/2000000=1.9431365$. The model has the shared base, the old-field
+height and area charges, the pending-factorial charge (116), and a timed
+call that finishes each coordinate. Two exact interval covers bound the
+total size that its tests can certify: twelve base intervals fail the
+bottom area test, and the other sixteen certify at most
+$999999975187/10^{12}<1$. This leaves $13/2500000=0.0000052$ between the
+exclusion and the witness. The exclusion is a bound for that model only.
+It is not a lower bound for factoring, and other prices or another rebate
+rule can change it. The exact infimum of the model is open.
+
+\paragraph{Erratum to the frozen supplement.} On p.~164 of
+\texttt{supplement-r44.tex}, the field-area elimination
+$T^2\le2b(c-b)-\tfrac23\sqrt{2c(1+1/v)}$ cites equation (26). That
+citation is wrong: (26) is a contact equation for another model in \S19.
+The elimination is in \S16, and its infinite-cutoff version is in \S23.
+The audit derives the inequality directly, and its verdict stands. The
+frozen file is unchanged; this paragraph is the correction.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED \cite{audit4144}.
+Committee 3/3; the reservation below was met by an independent
+recompute (Section~\ref{sec:r4144review}).
+This is the headline of this paper and its smallest audited coefficient.
+
+\subsection{Review of rounds 41--44}\label{sec:r4144review}
+\paragraph{Audits.} Each round has its own independent AI audit, and all
+four rate their round ESTABLISHED under the premises above
+\cite{audit4144}. Each audit compiled the frozen supplement, compared its
+TeX with the previously audited snapshot, ruled on every changed page
+against KeyBreak, and recomputed the binding rows with exact rationals in
+a script that imports neither submission.
+
+\paragraph{Committee, 29 November 2026.} The three seats (GPT-6.2 Astra,
+Gemini~4 Carbon, Claude Fable~5.2) read the supplement text from variant~B
+through r44, the r22 size gate, the four audits and the researcher
+reports \cite{committee4144}. All three seats voted for $\cBest$ (r44).
+All three found no unproved input beyond the standing premises, a sound
+r41 accounting with a proved restart bound, a sound r42 character bound,
+and sound r43 and r44 lattice and timer steps, with every cost exponential
+in $\Lam$ charged. All three rated the p.~164 citation MINOR. No seat
+found a FATAL problem or a GAP on the critical path.
+
+\paragraph{A reservation.} The Fable seat ran three internal panels.
+Two accepted r44. The third accepted r43 ($\cdec{r43}$) and held r44 until
+an independent recompute of its binding margins and of both exclusion
+covers, in an arithmetic stack that does not import the audit's script.
+It gave the thin margins as the reason: about $8.4\cdot10^{-8}$ of
+headroom, and $5.2\cdot10^{-6}$ between the exclusion and the witness. The
+seat's outcome certifies r44 by two to one. The Fable seat's internal panels split 2--1; the dissenting panel's condition, an independent recompute of the r44 margins in a fresh arithmetic stack, was then met (\texttt{rb-r44-recompute}: R44-CONFIRMED) \cite{r44recompute}. The
+recompute was written from the supplement text alone. It reproduces all
+$38$ ideal rows and the rational entry tying at $\cBest$, the second-timer
+headroom $8.3891623662\cdot10^{-8}$, and both exclusion covers
+($0.999999975174$ and $0.999999818287$, rounded upward, both below one),
+as well as $999999975187/10^{12}$. No witness coefficient differs from the
+recorded one by more than $10^{-15}$. It checks the arithmetic only, not
+the inherited asymptotic estimates.
+
+\paragraph{Replay.} The verifier of this release replays six entry
+points of the frozen r44 ledger and checker with \texttt{python3 -I} and
+compares each output byte for byte with the run that the r41--r44 audits
+recorded (Section~\ref{sec:record}).
+
+\paragraph{What this review does not cover.} All review is by AI systems.
+The rounds inherit every risk of r22 and of the rungs below $1.998$. The
+margins of r41--r44 are small, so they also depend on the uniformity of
+the inherited $o(1)$ terms. The bounds are asymptotic, and no crossover is
+known.

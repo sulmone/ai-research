@@ -1,0 +1,160 @@
+%% constants.tex -- the ONLY place where coefficients and review statuses are set.
+%% See ../UPDATE.md before editing.  Every coefficient printed in the paper is
+%% read from here, so a new round changes this file, history.tex and one new
+%% file in rounds/.
+%%
+%% \setconst{key}{exact value (TeX math)}{decimal display}
+%% \setstatus{key}{review status, plain text}
+%% \setsource{key}{where the proof lives}
+\makeatletter
+\newcommand{\setconst}[3]{%
+  \expandafter\def\csname tc@#1@exact\endcsname{#2}%
+  \expandafter\def\csname tc@#1@dec\endcsname{#3}}
+\newcommand{\setstatus}[2]{\expandafter\def\csname tc@#1@status\endcsname{#2}}
+\newcommand{\setsource}[2]{\expandafter\def\csname tc@#1@source\endcsname{#2}}
+\newcommand{\cexact}[1]{\csname tc@#1@exact\endcsname}
+\newcommand{\cdec}[1]{\csname tc@#1@dec\endcsname}
+\newcommand{\cstatus}[1]{\csname tc@#1@status\endcsname}
+\newcommand{\csource}[1]{\csname tc@#1@source\endcsname}
+\makeatother
+
+%% ---------------------------------------------------------------------------
+%% Review-status vocabulary (use these words only).
+%%   committee 3/3 : independent AI audit ESTABLISHED and three-seat AI
+%%                   committee ESTABLISHED (no human referee).
+%%   audited       : researcher + checker + independent AI audit ESTABLISHED;
+%%                   no committee round.
+%%   checker only  : researcher + checker; independent audit not finished.
+%%   GAP           : a reviewer or the source itself records an open step.
+%%   DISPUTED      : audited, but one committee seat records an open step
+%%                   (name it) while the other seats find the round
+%%                   established.  Never upgrade DISPUTED by an audit alone.
+%%                   (r15--r23 were DISPUTED until the committee round of
+%%                   29 Nov 2026, in which the dissenting seat withdrew.)
+%% ---------------------------------------------------------------------------
+
+%% Earlier published line (staged screening) -- for the history table only.
+\setconst{kb}{62/25+\sqrt{76313/322500}}{2.9664}
+\setstatus{kb}{source manuscript; committee: established with errata (G.3, G.6, H.2)}
+\setsource{kb}{[KB], Thm.~1.2 and H.9}
+\setconst{pub510}{2.510}{2.510}
+\setstatus{pub510}{published; AI audit}
+\setsource{pub510}{[R], Thm.~1}
+\setconst{pub495}{1972088177/790447500}{2.4949}
+\setstatus{pub495}{published; audited; committee 3/3}
+\setsource{pub495}{[B]}
+\setconst{r01}{79700976721/32099715000}{2.4829}
+\setstatus{r01}{committee 3/3}
+\setsource{r01}{supplement-c2.4829.tex}
+\setconst{r02}{276637657422611/111574509075000}{2.4794}
+\setstatus{r02}{audited}
+\setsource{r02}{supplement-c2.4794.tex}
+
+%% T3 line.
+\setconst{r03}{7/3}{2.3333}
+\setstatus{r03}{committee 3/3}
+\setsource{r03}{supplement-c7\_3-and-913\_400.tex, \S\S1--4}
+\setconst{r04}{913/400}{2.2825}
+\setstatus{r04}{audited; committee 2/3 (GAP on operand reduction, repaired in r07, not re-reviewed); exposition gap in the frozen multiplication argument (Section~\ref{sec:fast})}
+\setsource{r04}{supplement-c7\_3-and-913\_400.tex, \S5}
+\setconst{r05}{225318319/10^{8}}{2.25318319}
+\setstatus{r05}{audited}
+\setsource{r05}{supplement-c2.2532.tex, \S7}
+\setconst{r06}{22483550201/10^{10}}{2.2483550201}
+\setstatus{r06}{audited}
+\setsource{r06}{supplement-c2.24836.tex, \S9}
+\setconst{r07}{2248355020065373/10^{15}}{2.248355020065373}
+\setstatus{r07}{audited}
+\setsource{r07}{supplement-c2.248355.tex, \S11}
+\setconst{r08}{2169/1000}{2.169}
+\setstatus{r08}{committee 3/3 (one seat conditions on estimate (6))}
+\setsource{r08}{supplement-c2.169.tex, \S12}
+\setconst{r09}{21546302153/10^{10}}{2.1546302153}
+\setstatus{r09}{audited; ledger arithmetic checked in Lean}
+\setsource{r09}{supplement-c2.15463.tex, \S13}
+\setconst{r10}{\text{none}}{\text{---}}
+\setstatus{r10}{GAP recorded by the round itself (ideal transport)}
+\setsource{r10}{supplement-r11.tex, \S14}
+\setconst{r11}{40878769/19065000}{2.144178809}
+\setstatus{r11}{audited}
+\setsource{r11}{supplement-r11.tex, \S15}
+\setconst{r12}{20179/10000}{2.0179}
+\setstatus{r12}{audited}
+\setsource{r12}{supplement-r12.tex, \S16}
+\setconst{r13}{504473933870451/(25\cdot10^{13})}{2.017895735481804}
+\setstatus{r13}{audited}
+\setsource{r13}{supplement-r13.tex, \S17}
+\setconst{r14}{999/500}{1.998}
+\setstatus{r14}{audited; red team: three of four seats no fatal error, one seat (Carbon) rated (6) fatal, Section~\ref{sec:r08}; finding on (25) closed by the F4 audit}
+\setsource{r14}{supplement-r14.tex, \S18}
+\setconst{r15}{998195229059003/(5\cdot10^{14})}{1.996390458118006}
+\setstatus{r15}{audited; dispute resolved 29 Nov 2026}
+\setsource{r15}{supplement-r15.tex, \S19}
+\setconst{r16}{49/25}{1.96}
+\setstatus{r16}{audited; dispute resolved 29 Nov 2026}
+\setsource{r16}{supplement-r16.tex, \S20}
+\setconst{r17}{244424211909527/125000000000000}{1.955393695276216}
+\setstatus{r17}{audited; dispute resolved 29 Nov 2026}
+\setsource{r17}{supplement-r17.tex, \S\S21--22}
+\setconst{r18}{389287/200000}{1.946435}
+\setstatus{r18}{audited; dispute resolved 29 Nov 2026}
+\setsource{r18}{supplement-r18.tex, \S23}
+\setconst{r19}{1946427657089793/10^{15}}{1.946427657089793}
+\setstatus{r19}{audited; dispute resolved 29 Nov 2026; guard (29) checked (audit rb-guard29, SAFE)}
+\setsource{r19}{supplement-r19.tex, \S24}
+\setconst{r20}{1946427657089792817269/10^{21}}{1.946427657089792817\ldots}
+\setstatus{r20}{audited; committee 2/3 on 28 Nov 2026, dispute resolved 29 Nov 2026; guard (29) checked (audit rb-guard29, SAFE)}
+\setsource{r20}{supplement-r20.tex, \S25}
+\setconst{r21}{973/500}{1.946}
+\setstatus{r21}{audited; dispute resolved 29 Nov 2026; guard (29) checked (audit rb-guard29, SAFE)}
+\setsource{r21}{supplement-r21.tex, \S26}
+\setconst{r22}{194571/100000}{1.94571}
+\setstatus{r22}{committee 3/3 (dispute resolved 29 Nov 2026); guard (29) checked (audit rb-guard29, SAFE)}
+\setsource{r22}{supplement-r22.tex, \S27}
+\setconst{r23}{194571/100000}{1.94571}
+\setstatus{r23}{committee 3/3 (dispute resolved 29 Nov 2026), no new coefficient; guard (29) checked (audit rb-guard29, SAFE)}
+\setsource{r23}{supplement-r23.tex, \S28}
+
+%% Rounds r24--r40 study the conditional route (Section sec:conditional) and
+%% give no new unconditional coefficient; they have no row.
+\setconst{r41}{19457/10000}{1.94570}
+\setstatus{r41}{committee 3/3 (29 Nov 2026; the vote covers r41--r44)}
+\setsource{r41}{supplement-r44.tex, \S46}
+\setconst{r42}{7773/4000}{1.94325}
+\setstatus{r42}{committee 3/3 (29 Nov 2026; the vote covers r41--r44); audit correction on p.~157 (character bound $5/11$)}
+\setsource{r42}{supplement-r44.tex, \S47}
+\setconst{r43}{38863/20000}{1.94315}
+\setstatus{r43}{committee 3/3 (29 Nov 2026; the vote covers r41--r44)}
+\setsource{r43}{supplement-r44.tex, \S48}
+\setconst{r44}{19431417/10^{7}}{1.9431417}
+\setstatus{r44}{committee 3/3 (29 Nov 2026; Fable panels 2--1, the dissenting condition met by rb-r44-recompute, Section~\ref{sec:r41r44}); erratum to p.~164}
+\setsource{r44}{supplement-r44.tex, \S49}
+
+%% ---------------------------------------------------------------------------
+%% THE HEADLINE.  \cBestRound names the latest round whose coefficient is BOTH
+%% independently audited AND confirmed 3/3 by the committee.  Change only this
+%% line to move the headline; \cBest and \cBestExact follow it.
+%% ---------------------------------------------------------------------------
+\newcommand{\cBestRound}{r44}
+\newcommand{\cBest}{\cdec{\cBestRound}}
+\newcommand{\cBestExact}{\cexact{\cBestRound}}
+
+%% Earlier rounds on the way to the headline.  Printed in the footnote to
+%% Theorem 1.  All are audited; r08, r22 and r41--r43 also have committee rounds.
+\newcommand{\earlierRungs}{%
+  $\cdec{r08}$ (r08, committee 3/3, one seat conditional on (6)),
+  $\cdec{r09}$ (r09) to $\cdec{r14}$ (r14),
+  $\cdec{r15}$ (r15) to $\cdec{r21}$ (r21),
+  $\cdec{r22}$ (r22--r23, committee 3/3), and
+  $\cdec{r41}$ (r41) to $\cdec{r43}$ (r43, committee 3/3)}
+%% Later coefficients with AI audit that one committee seat DISPUTES.
+%% None since 29 Nov 2026 (the dissenting seat withdrew).
+\newcommand{\laterDisputed}{none}
+%% Later coefficients with no independent audit yet (none at release 2.0).
+\newcommand{\laterUnaudited}{none}
+%% Smallest audited coefficient (any status at least "audited").
+\newcommand{\cLowestAudited}{\cdec{r44}}
+\newcommand{\cLowestAuditedRound}{r44}
+%% Smallest audited coefficient that no committee seat disputes.
+\newcommand{\cLowestUndisputed}{\cdec{r44}}
+\newcommand{\cLowestUndisputedRound}{r44}

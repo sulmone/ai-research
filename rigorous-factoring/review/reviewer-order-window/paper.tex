@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\title{Smooth orders just above prime centres under the Riemann hypothesis}
+\author{Independent review note}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+The r08 factoring argument uses a lower bound for the number of possible elliptic curve orders just above a prime. A recent referee questioned the uniformity of its input from Younis. We check that application separately and give a direct proof using only a smooth explicit formula for ordinary primes under RH. The second argument counts squarefree orders with all their odd prime factors near the upper cutoff. Neither proof certifies the rest of the factoring algorithm.
+
+\section{A local lower bound by prime products}
+\begin{theorem}
+Assume RH. Put $t_X=\sqrt{\log X\log\log X}$ and $y=\exp(\lambda t_X)$, where $0<\lambda_-\le\lambda\le\lambda_+<\infty$. Fix $0<\theta<1$. Except for at most $X^{1-\theta+o(1)}$ integer centres $n\in[X,2X]$, the interval
+\[
+ (n+2,\ n+n^\theta/2)
+\]
+contains at least $X^\theta\exp(-(1/(2\lambda)+o(1))t_X)$ distinct integers of the form $2p_1\cdots p_k$, where the odd primes are distinct, all belong to $(y^{1-o(1)},y]$, and $k\sim\log X/\log y$. The error envelopes are uniform over the given compact $\lambda$ range. One exceptional set at each $X$ suffices simultaneously for the whole compact $\lambda$ range.
+\end{theorem}
+In particular, $\theta=1/2$ and $\lambda=3/4$ give precisely the required logarithmic density, order congruence $2\bmod4$ and interval in (6), with at most $X^{1/2+o(1)}$ exceptional integer centres. This implies the stated $O(X^{5/6})$ exceptional-prime bound.
+
+\paragraph{One prime on a log scale.}
+Take $L=\log(X/2)$, $d=\log\log X$, $k=\lceil(1+2/d)L/\log y\rceil$, $a=L/k$, $w=a/d$. Then $a+w\le\log y$ eventually, $a-w=(1-o(1))\log y$, $w\to\infty$, and $ka=L$. Fix a nonnegative, even, smooth unimodal density $\phi$ supported in $[-1,1]$. Form the positive discrete measure $\mu$ on log primes with weights
+\[
+ b_p=\frac{\log p}{wp}\phi\left(\frac{\log p-a}{w}\right).
+\]
+Compare it with the continuous probability density $w^{-1}\phi((u-a)/w)\,du$, denoted by $\nu$. With the transform convention $e^{-itu}$, uniformly for $|t|\le X^2$,
+\[
+ |\widehat\mu(t)-e^{-ita}\widehat\phi(wt)|\le E_X,\qquad
+ E_X=\exp(-a/2+O(w+\log\log X)).
+ \tag{1}
+\]
+Here and below bounds with absolute constants can depend on the fixed test functions. To verify (1), first include the prime powers with von Mangoldt weights. In the smooth explicit formula the Mellin transform at $s$ is
+\[
+ \frac1w\int_{a-w}^{a+w}\phi((u-a)/w)e^{(s-1-it)u}\,du .
+\]
+The pole at one gives $\widehat\nu(t)$. For a nontrivial zero $1/2+i\gamma$, integrate twice by parts in the oscillatory factor only, retaining the trivial bound for $|\gamma-t|\le1$. The absolute contribution is $\ll e^{-(a-w)/2}(1+|\gamma-t|)^{-2}$, since $w\ge1$. Summing uses $O(\log(2+|v|))$ zeros per unit ordinate interval near $v$. The sum is $O(e^{-(a-w)/2}\log(2+|t|))$. The trivial zeros contribute $O(\sum_{m\ge1} e^{-(2m+1)(a-w)})$. Removing prime powers of exponent at least two costs $O((1+a)^3e^{-a/2+3w/2})$, by counting powers up to $e^{a+w}$ and using $p^{-j}\le e^{-a+w}$ on the support. All these errors fit (1). This application uses the explicit formula as an identity for each smooth compact test, estimating its transforms uniformly rather than assuming a test-dependent error constant is uniform. See \href{https://people.maths.ox.ac.uk/greenbj/papers/primenumbers.pdf}{Green, \emph{Prime Numbers}, Theorem 7.1}. In particular $\mu(\mathbb R)=1+O(E_X)$ and $\max_p b_p\le e^{-a+O(w+\log a)}$.
+
+\paragraph{Distinct products, with separated frequency ranges.}
+Let $\mu_k^\circ$ be the push-forward under addition of $k$ copies of $\mu$, keeping ordered tuples of distinct primes only. Let $T_0=e^{a/8}$. At $|t|\le T_0$ telescoping the ordinary powers in (1) costs $O(k E_X(1+E_X)^{k-1})$. Removing all repeats costs in total mass at most $\binom{k}{2}(\max b_p)(1+E_X)^{k-1}$. Since $k$ is polynomial in $\log X$ and $w=o(a)$, the low-frequency $L^1$ error between $\widehat{\mu_k^\circ}$ and $\widehat\nu^k$ is $e^{-(3/8+o(1))a}$ or smaller.
+
+For $T_0\le|t|\le X^2$, six integrations by parts give $|\widehat\phi(wt)|\ll(w|t|)^{-6}$. Thus $|\widehat\mu(t)|\le e^{-a/2+o(a)}$. One must treat repeated primes on this scale before applying Plancherel. The distinct-index expansion is the sum over permutations of $k$ letters, with sign, of the product over cycles of length $j$ of
+\[
+ H_j(t)=\sum_p b_p^j e^{-ijt\log p}.
+\]
+This is the standard cycle expansion for $k!$ times an elementary symmetric function; it also follows by inclusion-exclusion on equal-index partitions. For $j=1$ we have the preceding bound. For $j\ge2$, $|H_j|\le(\max b_p)^{j-1}(1+E_X)\le e^{-ja/2+j\,o(a)}$ uniformly since $j-1\ge j/2$. Finally $\log(k!)=o(\log X)$. Summing all permutations gives
+\[
+ |\widehat{\mu_k^\circ}(t)|+|\widehat\nu(t)|^k\le X^{-1/2+o(1)}
+ \qquad(T_0\le |t|\le X^2).
+ \tag{2}
+\]
+
+\paragraph{Short intervals.}
+Fix a smooth nonnegative density $\psi$ supported in $(1,2)$, and put $\delta=X^{\theta-1}/64$. For a measure $\omega$ use the density estimate $D_\omega(z)=\int\delta^{-1}\psi((u-z)/\delta)\,d\omega(u)$. The continuous density of $\nu^{*k}$ is even unimodal about $ka$. This follows by convolution of symmetric unimodal densities, or by their representation as mixtures of centred intervals. Its variance is at most $k w^2$ and its supremum at most $\|\phi\|_\infty/w$. Chebyshev gives at least $3/4$ of its mass within $2w\sqrt k$ of the centre. The central interval of radius 3 has mass $O(1/w)$. By unimodality the density everywhere within 3 of the centre is consequently at least $c/(w\sqrt k)$. Thus for $X\le x\le 2X+1$ and $z=\log(x/2)$, $D_{\nu^{*k}}(z)\gg 1/(w\sqrt k)$.
+
+For $D_{\mu_k^\circ}-D_{\nu^{*k}}$ the low-frequency piece is uniformly $o(1/(w\sqrt k))$ by the $L^1$ bound. Beyond $X^2$ the mass bound $(1+E_X)^k=O(1)$ and the rapidly decreasing $\widehat\psi(\delta t)$ give the same conclusion (for example use four integrations by parts). In the middle, (2) and Plancherel bound the squared $L^2(dz)$ norm by $X^{-1+o(1)}\int|\widehat\psi(\delta t)|^2dt=X^{-\theta+o(1)}$. Except on a set of real $x$-measure $X^{1-\theta+o(1)}$, the discrete density is therefore $\gg1/(w\sqrt k)$. This step only uses the low-frequency error pointwise; incorrectly demanding a power of $X$ from that error would invalidate the proof.
+
+For a good centre the contributing integers $h=2\prod p_i$ lie in $(xe^\delta,xe^{2\delta})$. Each distinct $h$ has exactly $k!$ orderings and each ordered tuple has weight at most $(C a/w)^k O(1/X)$. The kernel costs at most $\|\psi\|_\infty/\delta$. The resulting lower bound for the count is
+\[
+ \gg \frac{X\delta}{w\sqrt k\,k!}\left(\frac{w}{Ca}\right)^k .
+\]
+Now $\log k!=(1/(2\lambda)+o(1))t_X$, $k\log(Ca/w)=o(t_X)$, and $\log(w\sqrt k)=o(t_X)$. All estimates above are uniform for compact $\lambda$ as claimed. For an integer $n$ whose $[n,n+1)$ contains a good $x$, the window is contained in the theorem's interval: $x\delta\to\infty$ and $x(e^{2\delta}-1)+1<n^\theta/2$ eventually. The other disjoint unit intervals consume their total length in the exceptional set. Finally $k$ has only $O(\sqrt{\log X})$ possible integer values on the compact $\lambda$ interval. All measures and comparisons depend on $\lambda$ only through this integer. Taking the union over these values costs $X^{o(1)}$ and gives a simultaneous exception set. This proves the theorem.
+\section{Local unit classes under Dirichlet GRH}
+For the odd product $\prod p_i$ one may also impose a specified unit class modulo $m\le X^A$ with fixed $A$. Assume Dirichlet GRH. Keep the scale of the preceding proof, with the centre for the odd product equal to $x/2$. In a good class the lower count is the preceding lower bound divided by $\varphi(m)$. For all but $O(\varphi(m)^2 X^{1-\theta+o(1)})$ pairs consisting of an integer centre and a unit class, this lower bound holds. Thus the exceptional fraction of pairs tends to zero when $m\le X^{\theta-\epsilon}$ for fixed $\epsilon>0$. There are no exceptional centres or classes if $\theta>1/2$ and $m\le X^{\theta-1/2-\epsilon}$. These are two different assertions. For even $m$ the condition is on $h/2$, not $h$.
+
+Indeed, at a nonprincipal character the transform of the weighted prime measure with coefficients $\chi(p)b_p$ has no pole term. The corresponding explicit formula for the primitive character has zero count $O(\log(m(2+|t|)))$ per unit interval and critical-line real parts $1/2$. Trivial zeros, including a possible zero at zero, cost $O(e^{-a+w})$. The omitted primes dividing the imprimitive modulus cost at most $O(\log m)\max b_p$. The result is $\exp(-a/2+o(a))$ uniformly at \emph{all} $|t|\le X^2$. The principal character has (1) with the same correction for omitted primes. The cycle expansion gives the bound in (2) at all frequencies for the nonprincipal characters; character powers on longer cycles need only the absolute bound for $H_j$. For the principal character use its previous low-frequency comparison. For each class the principal low error and continuous main both carry the factor $1/\varphi(m)$. The tails beyond $X^2$ are uniformly negligible even after division against this main: the fixed number of integrations by parts may be increased in terms of $A$.
+
+Plancherel in log-centre followed by character orthogonality bounds the sum over classes of the squared error norms by $X^{-\theta+o(1)}$. Here the principal low-frequency error is already handled pointwise; the nonprincipal low frequencies are part of the squared error. Chebyshev at threshold $c/(\varphi(m)w\sqrt k)$ and conversion to integer centres give the asserted total exceptional count. For the all-centres assertion, direct Fourier inversion bounds the remaining error per class by $X^{-1/2+o(1)}\|\widehat\psi(\delta\,\cdot)\|_1=X^{1/2-\theta+o(1)}$. It is smaller than the class main in the stated range. No new Dirichlet hypothesis is needed for the original half-Hasse application at $m=1$.
+
+\section{Direct audit of the original proof}
+The preceding argument is independent of the truncated Euler product used in (7). The original route also passes the following checks against \href{https://arxiv.org/html/2409.05761v1}{Younis, \emph{Asymptotics for smooth numbers in short intervals}, v1}, in particular Lemma 2.3 and Theorem 1.3.
+
+For the log derivative take $z=y$, $\eta=1/2$ and a fixed $0<\epsilon<1/100$ in Lemma 2.3. Its real-part interval contains the whole segment $[3/5,1+1/\log X]$. RH excludes zeros in the required \emph{open} right half-strip at every height. For $X^{1/20}\le |t|\le X$ the four bounds in that lemma are, up to constants,
+\[
+ (y^{2/5}+1)X^{-1/20},\quad
+ (\log(2X))^{b_\epsilon},\quad
+ (\log y)^2 y^{-\epsilon/2},\quad
+ ((\log(X+\sqrt y+2))^{b_\epsilon}+2)\log(2\sqrt y)y^{-\epsilon/4}.
+\]
+Here $b_\epsilon<1$ is fixed. Their sum is uniformly $o(\log X)$. Converting the sum over prime powers up to $y$ to the log derivative of the finite Euler product adds $O(1)$ since $\sum_{p,j\ge2}(\log p)p^{-3j/5}<\infty$. Integration horizontally from $1+1/\log X$ costs at most $\exp(\epsilon(1+1/\log X-v)\log X)$ eventually. At the right endpoint the Euler product is $O(\log X)$ by absolute convergence. The bounded parity multiplier $2^{-s}(1-2^{-s})$ preserves this estimate, giving the claimed $X^{1/50}$ bound for large $X$. This use of Lemma 2.3 itself needs no extra height extension of Lemma 2.4.
+
+The initial interval for the long-window lower bound has length comparable with $X^{3/4}$, also after division by two or four. Theorem 1.3 applies at $\theta=7/10$ since $w\asymp X$ and $(\log w)^{K(7/10)}\ll y\ll 2w$. The relative error $\log(1+\log w/\log y)/\log y$ tends to zero. At $v\asymp X$ the saddle $\alpha(v,y)=1+o(1)$, and applying the same theorem at length $v$ gives $\Psi(2v,y)=(2+o(1))\Psi(v,y)$. Consequently in the twice-scaled interval the count after division by four is $(1/2+o(1))$ times the count after division by two. Their positive difference counts the required exact power of two. The usual global smooth-number log-density gives $(1/(2\lambda)+o(1))t_X$ in absolute log units. All ratios and thresholds are uniform here for fixed compact $\lambda$.
+
+Finally, Mellin inversion with the source's positive window has the factor $x^{s-1}\int\psi(v)e^{asv}\,dv$. On the central segment use the difference of the two kernels with widths $\Delta=X^{-1/4}$ and $\delta=X^{-1/2}/64$. Its integrated error is $O(X^{-3/20}\log X)$ up to $T=X^{1/20}$. The inner horizontal connectors keep the kernel difference and contribute $O(X^{-9/50})$. At heights $X$ eight integrations by parts suffice for the connectors and the tails. On the new vertical line the log-variable squared norm has exponent
+\[
+ 2(3/5-1)+2/50+1/2=-13/50 .
+\]
+Thus the exceptional ordinary length is at most $X^{37/50+o(1)}$, which suffices for $O(X^{5/6})$. The sign in the window transform and the conversion $dx=x\,d\log x$ are both accounted for. The switch from good real centres to primes uses disjoint unit intervals as above and has no loss depending on the prime. This audit supports (6) assuming RH. It is not an audit of the later multitape simulation, the entire descent, or the field-uniform zeta premise.
+
+\paragraph{Context.} Weighted products and mean-square comparison are established techniques in short-interval smooth-number problems. Compare \href{https://arxiv.org/abs/1009.1591}{Soundararajan} and \href{https://doi.org/10.1093/qmath/haag010}{\emph{Existence of Smooth Numbers in Short Intervals}} for related theorems in other parameter ranges. We have not established priority for the narrow-band squarefree refinement. The stronger exceptional exponent does not itself improve a leading factoring coefficient. The first theorem is submitted as an independently checkable replacement for this one analytic input.
+\end{document}

@@ -1,0 +1,38 @@
+%% rounds/r22.tex -- round 22.  Audited; committee 3/3 (29 Nov 2026). Headline until r41-r44.
+\section{Round 22: the fixed Hybrid R witness}\label{sec:r22}
+\statusline{r22}
+
+\paragraph{Idea.} Re-optimize the r21 program (``Hybrid R''): $249425$
+lower bands and the last band, with a slightly larger cube-root endpoint
+$547678277/2^{30}$ for the residual. The r20 subcall and its time slice
+stay on every admitted draw. The round also writes a separate conditional
+program; Section~\ref{sec:conditional} describes it. It is not part of the
+coefficient of this round.
+
+\paragraph{Parameters.} $(C,b,\kappa,T,s)=(1.94571,.84432,1.01386,.73804,249425)$,
+$m=2^{18}$, $l=t'=.70710679$, $\xi=10^{-8}$, $v=2^{20}$; the 37th ceiling
+of (28) is the first clipped at $v$.
+
+\paragraph{Proof points.} \PROVED\ The fixed witness under the hypotheses
+of r19, with the prefix cover charging every lower trial and every call on
+a failed shape \cite[\S27]{Sr}. \PROVED\ Coverage with missing
+directions: if (38) holds for all linear forms vanishing on an unknown
+subspace of dimension at most $h$, then $\lceil4KD\rceil$ public draws and
+$4(h+1)$ private rows give a dependence that uses a private row with
+probability above $1/3$, and one augmented sparse solve finds it.
+\GAP\ (source and audit) Hypothesis (38) itself.
+
+\paragraph{Ledger.} The rational entry and all $37$ ideal levels tie at
+$\cexact{r22}$. Lower-band screening is second at $1.945705122277$. The
+area surplus after both allowances exceeds $\xi$.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED for $\cexact{r22}$,
+and GAP for $95527/50000$ under the standing premises \cite{auditR}.
+Committee 3/3 on 29 November 2026 \cite{disputecommittee}. In its second
+round all three seats found that $\cexact{r22}$ uses neither (38), nor the
+public-row sampler (33)/(34), nor the point-order bound (31)--(32a) as an
+unproved input, and that the size gate is sound
+(Section~\ref{sec:lowerrungs}). Guard (29) is checked \cite{guardaudit}.
+It was the headline of earlier drafts of this paper. Rounds r41--r44 go
+lower (Section~\ref{sec:r41r44}), and r41 and r42 call this program on
+their residual coordinates.

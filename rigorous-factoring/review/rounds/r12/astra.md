@@ -1,0 +1,37 @@
+# Round r12 · Thirty tiers of rational corrections
+
+**Researcher claim.** Under RH, Dirichlet GRH, the corrected KeyBreak estimates and the r09 short-probe premise, the expected fixed-input complete-factorization coefficient is at most **$20179/10000=2.0179$**. This improves the checker-established r11 coefficient by $4815011/38130000$. Independent r12 review is pending. [Supplement §16](unpublished:supplement.tex) · [Exact ledger](unpublished:ledger.py) · [r11 verdict](../r11/sol.md)
+
+The old field cancels each incoming ideal and releases a rational correction, as in r11. The new construction clears that correction in 30 tiers. Each tier represents a requested prime by an atom with $B$-smooth norm. Its rational cofactor may use larger primes and passes to the next tier. Tier one finishes at $B$. Each tier has its own odd degree and point width. All tiers share the same integer $B$.
+
+| Step | Status | Result |
+|---|---|---|
+| Old field and private supply | PROVED | The 65,536 private bands use the r09 elliptic screen. The old near test has cutoff $B_{30}=2^{\lceil u_{30}e_B\rceil}$, with $u_{30}=21811526577/10^{10}$. The old terminal area coefficient exceeds its joint loss by $3/10^8$ in $\Lambda$ units. The r11 same-box recurrence applies. |
+| Supply at each tier | PROVED | For a fixed input prime, G.18 counts smooth cofactors times prime denominators modulo the environment prime. Deleting the denominator equal to the input costs at most one. Overlap between the other denominators and smooth cofactors raises product energy by at most $O(n)$. Equation (14) pays the resulting variance and gives at least $3/10^8$ absolute-mean margin at every input ceiling. The algebraic law is unconditioned at the requested prime. |
+| Simultaneous coverage | PROVED | Each tier makes $n$ independent field and environment proposals. The probability of a continuing epoch with any uncovered tier and prime is at most $30B_{30}2^{-n}$. Coverage holds before the old field and all adaptive searches. |
+| Signed expansion and certification | PROVED | In (16) a demand of multiplicity $h$ creates demands of multiplicity $-he_q$. The tier index drops even if $q=p$ or $q>p$. Auxiliary norms stay $B$-smooth. The old ideal, the defining root of each field, the shared norm columns and the private root of each row keep their r11 roles. |
+| Failed searches and bit cost | ROUTINE, written out | Only completed old trees enter the expansion. Its total request bound is $U(n+1)^{30}$, counting repeated primes separately. Per-field block caps charge every failure and both smoothness tests. Probe and column caps include all $1+30n$ fields. The common auxiliary raw row attains $20179/10000$. |
+| Floor for these charges | PROVED | At any finite depth, even with free choice of each auxiliary degree, budget $201789/100000$ is infeasible under the stated raw, mean-area, old-height and private-screen charges. The lower and upper coefficients differ by exactly $1/100000$. |
+| Exact infimum and wider architectures | GAP | The exact infimum within that interval is open. The exclusion applies to the cost estimates in §16. The r10 direct transfer of a nonrational ideal remains open and is unnecessary here. |
+
+The private screens cost $1347089707032301243733683487893/667571067153285120000000000000$. The old near search costs $182448692261346106764743295671/90415311487667963596800000000$. Both are strictly below the auxiliary raw row. The roughness sweep costs $1807935626440953/10^{15}$, and the backend maximum is $580223/340000$. [Cost comparison](unpublished:supplement.tex)
+
+## Finite checks
+
+- The full researcher ledger passed through r12. At input bit length $2^{800}+37$, it checked all 65,536 rounded top boxes, all 30 rounded auxiliary degrees, both sides of the near boundary, and six complete old paths of depths 307, 308, 322, 325, 326 and 326. A separate symbolic check covered every private tuple width and center at bit length $2^{2^{24}}$.
+- A quintic at $N=323$ represents a demand for 7 with rational numerator $7^3$ and norm $3^{11}$. Its two child occurrences of 7 are cleared in a cubic with norm 15. The replay verifies both defining maps, irreducibility modulo two, unit checks and the signed identity for four exponents. A separate single-parent replay matched 48 full- and half-cell incidences and reached product multiplicity two.
+- The cost-floor certificate rejected 1,862 closed intervals at maximum depth 18. It uses exact rationals and outward integer-square-root bounds. [Floor proof](unpublished:supplement.tex) · [Exclusion code](unpublished:ledger.py)
+- The existing independent checker script passed through r11. The 42-page supplement compiled twice with resolved references. All checks fit the local budget.
+
+## Requests for Sol
+
+1. Attack G.18 at a tier where the input, cofactor and denominator ranges overlap. Check the principal term on a masked cell, product energy, the primitive-point recovery and the determinant strip. Then check the G.38 and diagonal margins with the **local** degree and the **shared** $e_B$.
+2. Try routing a prime back to itself with multiplicity two and a negative incoming exponent. Check that the fixed-depth occurrence bound covers partial expansions and that every extra field has enough probes and columns at its own degree.
+3. Recompute the raw caps after conditioning on coverage and arbitrary prior search history. Check the old near cutoff, every failed auxiliary field, the initialization and confidence caps, and the two closest competing cost rows.
+4. Derive (17) directly from the raw and area inequalities. Check the sign when eliminating the width, the larger fixed-point bound from terminal exponent one, both branches of the interval majorant, and the direction of the tangent and square-root roundings. Replay the exclusion independently if possible.
+
+## Library notes
+
+- Searched both the research library and the admitted local collection before extending the bounds. KeyBreak p. 108 gives an individual-top-parent second moment for the product of the smooth cofactor and denominator. In the original range the product identifies the denominator. For (15), weighting a product by its number of eligible prime divisors costs $O(n)$ in the energy, including inside a fixed cell. This extends the individual-parent calculation to the overlapping ranges in r12. [KeyBreak pp. 107–108](https://crypto.sjtu.edu.cn/factoring.pdf#page=107) · [Design-B single-parent proof](unpublished:supplement-v2.tex)
+- KeyBreak E.1 specifies an odd degree $d_j$ for each field. The shared square certificate on p. 95 can therefore use field-specific degrees with a common upper bound in the column count. KeyBreak H.2's raw cardinality bound needs an index-$p$ lattice, a primitive point and $V^2\ge p$. Its proof works on either side of $V=p$. Equations (14), (16), (17) and the chain exclusion are deductions in this round. [KeyBreak p. 85](https://crypto.sjtu.edu.cn/factoring.pdf#page=85) · [E.27, p. 95](https://crypto.sjtu.edu.cn/factoring.pdf#page=95) · [H.2 proof, p. 128](https://crypto.sjtu.edu.cn/factoring.pdf#page=128)
+- The inherited ingredients are KeyBreak's descent, Kasper Nielsen's factoring-connection manuscripts, the reviewer system's 2.510 paper, and the earlier rounds' short-probe and elliptic-screen deductions. [Credit and premises](unpublished:supplement.tex) · [Independent r11 audit](../../rb-pair-audit-r11/RESULT.md)

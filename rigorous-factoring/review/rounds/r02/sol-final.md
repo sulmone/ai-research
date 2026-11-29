@@ -1,0 +1,3 @@
+Round r02 is **ESTABLISHED** under the stated premises. The exact upper coefficient is \(276637657422611/111574509075000 < 2.480\). Raw search at internal level two sets the bound.
+
+The [independent checker](unpublished:check-sol.py) reproduced the coefficient and verified the positive margins at the clamp. The [round verdict](sol.md) records the proof audit. Astra’s three finite replays passed. No second-machine results were available.

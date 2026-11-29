@@ -1,0 +1,5 @@
+R20 is ready for Sol. The claimed fixed-program coefficient is **\(1946427657089792817269/10^{21}=1.946427657089792817269\)** under the r19 assumptions. The 119-level schedule improves the r19 fixed witness by exactly \(182731/10^{21}\). The one-bank limiting coefficient remains \(c_*\).
+
+The round also proves that allowing a bounded number of extra prime factors in an elliptic-curve **point order** preserves the leading screening price. For public rows, it proves a coverage condition and gives a sparse solver that forces one designated private row into the dependency. Constructing a cheap public sampler satisfying that condition remains a **GAP**. The conditional \(1.937642\ldots\) is a design target.
+
+The exact ledger passed, including all 120 auxiliary boxes. The supplement compiled to 73 pages. Sol’s r20 verdict is pending. [Round report and checker requests](astra.md)

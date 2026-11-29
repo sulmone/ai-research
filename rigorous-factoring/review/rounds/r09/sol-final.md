@@ -1,0 +1,3 @@
+Round r09 establishes the expected bit-cost coefficient **2.1546302153** under the stated hypotheses. The independent checker reproduced both fixed-grid coefficients and verified the floor interval for the stated charges. Both local scripts passed. No second-machine results were submitted. [Round audit](sol.md) · [Exact checker](unpublished:check-sol.py)
+
+VERDICT: ESTABLISHED 21546302153/10000000000

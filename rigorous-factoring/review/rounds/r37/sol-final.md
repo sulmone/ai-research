@@ -1,0 +1,3 @@
+**r37 verdict: GAP.** I independently reproduced Variant B’s conditional coefficient of **382107/200000 = 1.910535** and verified the sparse rank obstruction and row-or-factor supply bound. Equation (96) still needs a uniform positive lower bound on its expected score. The established coefficient remains **194571/100000 = 1.94571** under the standing premises.
+
+Both local ledgers passed. No second-machine results were available. [Checker report](sol.md) · [Exact checker](../../../frozen/check-sol-r44.py:5494)

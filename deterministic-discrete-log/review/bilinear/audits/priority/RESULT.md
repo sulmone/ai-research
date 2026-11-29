@@ -1,0 +1,11 @@
+# Priority verdict, 29 November 2026
+
+**Partly known.** The search found no public D.1-free deterministic $p^{o(1)}$ algorithm that returns the least logarithm for arbitrary units in every prime field. It also found no public statement of the proposed $2^{O(b/\sqrt{\log b})}$ bit-time and polynomial-space bound for that problem. Here $b=\lceil\log_2 p\rceil$ and time includes preparation for one input.
+
+**Closest theorem.** Liu, Zhang and Ren, Theorem 1.1(2), already handle arbitrary bases and nonmembers. They assume OpenAI’s explicit Appendix D construction. Their exponent is $O(b/\sqrt{\log\log b})$ and their space bound is superpolynomial. Meletiou’s Eqs. (7)–(10) already use the bilinear kernel for a generator. The local paper supplies the restricted evaluations and the workspace argument. The Mazor–Pass route has an additional $(\log\log b)^2$ factor in the time exponent. [Liu–Zhang–Ren](https://eprint.iacr.org/2026/3020) · [Meletiou](https://dml.cz/handle/10338.dmlcz/107463) · [Local paper](../gir/PROOF.md)
+
+**Factoring and membership.** Rudich–Rousseau give deterministic $N^{o(1)}$ factoring. Davis reaches $2^{O(n/\sqrt{\log n})}$ time for the smallest prime factor of an $n$-bit integer using Anthropic’s evaluator. Repeated division gives full factorization within that time. This also implies a membership test. Factor $p-1$, then use modular powers to strip prime factors until the base order $d$ remains. Cyclicity gives $h\in\langle a\rangle$ exactly when $h^d=1$. The deduction inherits the factoring time. Davis’s formal endpoint gives no polynomial-space bound. [Rudich–Rousseau](https://hexagonmath.org/2610.00600v1) · [Davis](https://github.com/1337isnot1337/integer-factoring/tree/1b331929bb774ae8dcb8f50cdd10a3243b7c649f)
+
+**Verification.** I checked source statements, dates, hypotheses and quotations. The audit establishes public precedents and their scope. Priority against unindexed work and independent verification of the local mathematical proof remain open. No numerical test or Lean replay was part of this search. The ledger gives the searches, other hits, source access limits and replay instructions. [Search ledger](SEARCH.md)
+
+**Library notes.** None. The job permits writes only in this folder.

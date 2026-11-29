@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newcommand{\prf}{\textbf{PROVED.}\ }
+\newcommand{\routine}{\textbf{ROUTINE (written out).}\ }
+\newcommand{\bit}{\operatorname{bit}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\bad}{\mathrm{Bad}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\rh}{\widehat\rho}
+\title{Two top widths with a smaller degree and smoothness base\\
+\large T1 supplement to the fixed-input factoring bound}
+\author{Researcher draft for the Astra--Sol review}
+\date{Round 01}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Claim.} Assume RH, Dirichlet GRH and the corrected KeyBreak
+estimates used in [R, B]. On each fixed integer $N\ge2$, the program below
+returns its verified prime factorization with multiplicities and terminates
+on every tape. Its expected bit cost is at most
+$\exp((c+o(1))\Lam)$ as $N\to\infty$, with
+\[
+ \Lam=(\log N)^{1/3}(\log\log N)^{2/3},\qquad
+ c=\frac{79700976721}{32099715000}<\frac{2483}{1000}.
+\]
+The expectation is over the program's own draws. The binding operation
+is the raw search at internal level two.
+
+\paragraph{Inputs and credit.}
+KeyBreak builds on Kasper Nielsen's factoring-connection manuscripts. [K] supplies B.26--B.29, the corrected
+G.2--G.10 counting and moment arguments, and the E and H routines.
+We use admissible residues in the root average, the progression spacing
+in G.6, the upper-bound reading of G.27, the signed residual bound
+in G.10 and the empty-box convention in H.2. [R] is the reviewer
+system's $2.510$ paper. It supplies the staged private procedure, partial
+harvest, divisor cover and bounded public arithmetic. [B] proves the
+two-width transfer in a single field. The old-floor tuple is the second
+two-width witness in the design audit [D]. We change the field law and
+verify the hypotheses of those proofs for this tuple, including at moving
+levels. Page references prefixed [K] are printed pages of the primary PDF.
+All terminating decimal parameters below denote exact rationals.
+
+\section{The finite schedule and field}
+\routine [K, pp.~104--105, 122--128.]
+Set $D=\log N/\log\log N$, $\lambda=\log\log N$, $n=\bit(N)$,
+$m_b=\bit(n)$, where $\bit(x)=1+\lfloor\log_2x\rfloor$ for $x\ge1$.
+Asymptotic quantities are only used in the proof. Write
+\[
+ \kappa=.742,\quad b=.939,\quad s=51/100,\quad h=247/300,\quad
+ r=51/430,\quad x_1=.061.
+\]
+Put $x_i=x_1r^{i-1}$ for $i\ge1$. Take the least odd $d\ge3$ with $d^3m_b\ge\kappa^3 n$, $M=\lfloor N^{1/d}\rfloor$,
+$t=dm_b$, $\Lam_d=t\log2$, $e_B=\lceil bt/\kappa\rceil$, $B=2^{e_B}$.
+Start with $e_1=\lfloor x_1 n/d\rfloor$. For $1\le i<j$ put
+\[
+ e_{i+1}=\max\{e_B,\lceil(153e_i+247e_B+1125t)/1290\rceil\},\quad
+ Y_i=2^{e_i},\qquad y_i=Y_{i+1},\qquad e_j=e_B
+\]
+at the first clamp. An invalid initial exponent or empty required range fails
+the fast epoch before the corresponding computation. Use $V_1=2^{\lceil .501e_1\rceil}$,
+$V_i=2^{\lceil se_i+he_B\rceil}$ for $i\ge2$ active.
+For $v_L=.18$, $v_H=.259$ use top width
+$V(v)=2^{\lceil v\log_2 M\rceil}$, with the same cutoff $Y_1$.
+Integer power comparisons compute the ceiling. Put $V_*=V(v_H)$,
+$\sigma=V_*^2n^{10}$, $H=\sigma n^{10}$, $C_F=8MH$ and
+$T_H=\lfloor15d^2m_b/4\rfloor$. Use the H.1 sampler at this $\sigma$.
+Draw $Q$ uniform among the primes of $(3M/4,M]$ on the comparison law
+excluding divisors of $N$, and $r_0$ independently uniform on $(M/2,3M/4]$.
+On the finite law use H.1's timeouts and gcd exits. Set $G=QX-r_0Y$.
+Draw one raw form $F=F_0+2GR_{\bf c}$ with $F_0(r_0,Q)=N$ and the
+prescribed irreducible parity reduction. All estimates precede field
+acceptance. Failure has zero root indicators and counts.
+
+For $1\le a\le m=512$, set $w_a=.425+(a-1)/2000$,
+$z_a=(3\kappa/2)w_a^2$, $f=65535/65536$, $E_a=\lfloor z_a n/d\rfloor$.
+The permitted primes are in $(2^{\lceil fE_a\rceil},2^{E_a}]$.
+Dispatch each such band to $v_L$ if $z_a\le.35$ and to $v_H$ otherwise.
+Write $U=.516$, $Y_0=2^{E_m}$ for a global upper bound only.
+A complete prime cell is $(2^e,2^{e+1}]$ in a single band.
+All active searches use the actual width and actual modulus in (G.5).
+In H.1--H.2 retain their finite tests with global maximum $V_*$,
+use $T_H+d\log_2 V_*\le (n-1)/2$ for the raw-value guard,
+and use the two endpoints of the assigned band for top comparisons.
+In particular require $V^2$ at least the parent ceiling, $V>2B$,
+$V\ge33y$, and, at the top, $3V/4$ and $y$ below the band's lower
+endpoint and its upper endpoint below $3M/4$. Check internal widths
+against $V_*$, $e_1>e_B$, strict decrease to $e_B$ in at most $n+10$
+steps, and all positive ranges and private tuple guards below.
+A failed guard fails the epoch. Preprocessing and persistent trial
+division are as in H.1 and H.9.
+
+\paragraph{Limits and finite height guards.}
+\prf We have $d\sim\kappa D^{1/3}$, $\Lam_d\sim\kappa\Lam$,
+$\log B\sim b\Lam$, $\log_2 M=(\kappa^{-3}+o(1))d^2m_b$.
+The unclamped affine fixed point $e_*=(247e_B+1125t)/1137$ obeys
+$e_B-e_*=(160/140609+o(1))t$.
+Prior to clamping, rounding adds at most $1/(1-r)$ to the iterated
+affine formula $e_*+r^u(e_1-e_*)$ after $u$ transitions.
+Consequently $j=\Theta(\log D)$, all active steps decrease eventually,
+and $\log_M Y_i\to x_i$ at fixed $i$.
+Set $A=(j+10)^3$, $m_0=1000A$, $K=\lceil\exp(D^{1/6}\lambda^2)\rceil$
+(the proof mesh). Then $\log K=o(\Lam_d)$.
+In the affine suffix, $2\log_2 V_i-e_i\ge(2s-1)e_i+2he_B\ge5e_B/3$.
+Also $\log_2(V_i/B)\ge e_B/3$. With a clamped child the same last
+gap holds for $V_i/y_i$. Otherwise its bit gap is at least
+$[(4/3-400/1290)b/\kappa-1125/1290]t-O(1)$,
+whose coefficient is $13491/31906>0$, since the coefficient of $e_i$
+in the difference is positive.
+
+At level one write $v_1=.501x_1$ and at level two $v_2=sx_2$.
+We have $v_1>x_2$ and $2v_1-x_1=61/500000>0$.
+For each band with assigned width $v$, the ledger checks
+$\max(z_{a-1},v,x_1)<fz_a<z_a<\min(U,2v)$ ($z_0=0$).
+Hence the integer bands are disjoint eventually, with 272 low and
+240 high. In $2v-u$, take $u=.35$ low or $.516$ high. The gaps are
+$1/100$ and $1/500$ respectively. Every changed box and $V_2$ meets
+its global width and child bound, and monotonicity handles later boxes.
+
+The log base two of the left side of G.57 is
+$[(1+2v_H)/\kappa^3+o(1)]d^2m_b$, including $2^d$ and all polynomial
+factors. Its slack against $T_H$ is $6972165/204259244$ on this scale.
+The same slack covers the rounding of $\log_2 V_i$ in the G.25 bound.
+The leading ratio in the replacement for G.58 is $v_H<1/2$,
+so supported raw values have magnitude at most $\sqrt N$.
+Rational values are $O(MV_*)<N$. These bounds give at most $n+1$
+formal children, including an identity edge. We have $4V_*<M$,
+$H,C_F<N$, and $\log\sigma\gg d+\log n$.
+Further $2v_H-3x_1=67/200>0$ and $A^2t=o(\log M)$,
+so $\sigma\ge 2^{20A^2t}Y_1^3$ eventually. These inequalities imply
+the remaining H.1 tests. Kernel bases have norms $O(V^2)$ throughout,
+so $\sigma/V^2\ge n^{10}$. Each admissible coefficient root has
+finite probability $\asymp1/q$ and conditioning on up to three compatible
+prime equations costs $O(Y_1^3 e^{-n^{10}})$ in total variation.
+All their primes are at most $Y_1$. A private parent divides $G$.
+The top search imposes no coefficient equation at that prime
+[K, pp.~109--110, 123, 126--127].
+
+\section{Uniform comparison at the new Gaussian scale}
+\paragraph{Reference densities and rational counts.}
+\prf [K, pp.~38--39, 45--48, 106--112, 120, 122--124.]
+Use the actual $X=16(n+2)^{12}\sigma M V^d$ and
+$c(a)=\rh(2X/a,y)$, $\rh(T,y)=\Psi(T,y)/T$, in each box.
+At the three fixed changes $\log_y(2X)/d\to v/x$, where the pairs
+are $(v_L,x_1),(v_H,x_1),(v_1,x_2)$. All three ratios are strictly
+below $43/10$. In the suffix the slack in G.57 gives eventually
+\[
+ \log_2(2X)\le d(se_i+he_B)+(15/4)dt
+          \le (43/10)d e_{i+1}.
+\]
+The last inequality follows from the integer recurrence, even when
+clamped. Also $\log_2 V_i\gg e_{i+1}$ since $e_i\ge e_B\asymp t$
+and $e_{i+1}\le e_i$; all the ratios $\log Y/\log y$ and
+$\log V/\log y$ are bounded, including at the top with $Y=Y_0$.
+For the fixed power divisions by $Y,y,n,V$ in the retained endpoints,
+and the shift $O(d+\log n)$ to a Gaussian point value, the loss in
+$\log_y X$ is $O(1)$ uniformly. Thus $u=\log_y X'\asymp d$ at
+the retained endpoints. Equations B.26--B.28 give
+$\gamma=1-\beta(X',y)=O(\log D/\log y)=O(1/d)$,
+$\gamma\log y=O(\log D)$ and
+$|\partial_{\log X'}\beta|\ll1/(\log X'\log y)$.
+Consequently for $2^e<\ell\le2^{e+1}$ and $q\le y$ the ratio
+$c(q\ell)/c(\ell)\asymp q^{1-\beta(2X/2^e,y)}$;
+the log error from moving the saddle is $O((1+\log q)^2/(\log X\log y))$.
+At the top $c(q)/c(1)\asymp q^{1-\beta(2X,y)}$. The point-scale
+shift costs a bounded factor by B.27. The height cap only proves
+an upper loss coefficient. It never replaces $X$ inside these ratios.
+
+Put $T=V^2/\log V$, $X_R=MV/8$. Internally $\rho$ is the
+$B$-smooth count in $[X_R/2,X_R]$ divided by $X_R$. At a top
+prime $p$, divide the interval and normalizer by $p$, giving $\rho_p$.
+Here $M^{1+v-u+o(1)}\ll X_R/p<M$ and $1+v-u>0$.
+In a complete top cell $J\subset(P,2P]$ one has $\rho_p\asymp\rho_P$
+(B.27) and $\rho_J=\sum_{p\in J}\rho_p/p\asymp\rho_P/\log P$.
+Omit primes dividing $N$. Their number is $O(n)$, negligible in
+every complete cell above $B$. Denominators are primes in $(V/2,3V/4]$.
+A child is below this interval, and a top parent is above it. Delete
+a denominator equal to the queried modulus. Whole and mesh counts
+use B.26 with $1/K\gg B^{-5/12}$; the prime count in a denominator
+cell follows from RH and $K\log^2 V=o(\sqrt V)$.
+
+Here are the bounds of [B, Lemma 1] with their new scale checks.
+At an ordinary or aggregate query with modulus $q$ take
+$m(q)=T\rho/q$ with $\rho_J$ in the aggregate. Set the population
+$R$ and failure event to zero at the excluded slope $r_0/Q\bmod q$.
+On admissible residues the principal row has size $\asymp m(q)$
+for the whole region and $O(m(q)/K^2)$ per mesh cell. Indeed G.12
+has relative error up to $K\rho^{-1}$ of power
+$[33\log_M q-15\log_M X_R]/32$ in $M$. In G.17 use
+$\log_M(X_R/P)$ and $\rho_P$. The upper numerators are
+$33x_1-15$ internally and $33x_1-15(1+v-u)$ at the top,
+all strictly below $-8$, up to $o(1)$. G.18 for an individual prime
+only needs the $Q$-character sieve on the divided interval.
+The convolution energy equals the number of products since the smooth
+cofactor and distinguished prime denominator (also the larger private
+prime in the aggregate) are recoverable. Parseval and the large sieve
+for nonprincipal $Q$-characters therefore give, as in G.14--G.18,
+\[
+ \bar e(q)\ll K^4\operatorname{polylog}(N)\rho^{-1}
+       (q/V^2+q/M),\qquad
+ \E_{g,s'}[(R/m(q))^2\mathbf1_{\rm adm}]\ll1+\bar e(q).
+\]
+Here $\bar e$ bounds failure of the whole lower/upper and all cell upper
+bounds under $g$ and a uniform residue $s'\bmod q$. The character
+energy is $O(Mq m(q))$, length $O(MV^2)$, and
+$(r_0,s')\mapsto r_0-Qs'$ is injective for each $Q$; division by
+$q$ averages the root sum. Each of $K^2$ cells gains $K^{-2}$
+in energy and costs $K^4$ in the squared threshold. The analogous
+individual bound is $K^4\operatorname{polylog}(N)\rho_p^{-1}
+(p/V^2+1/M)$. At the changed boxes these are $M^{-\Omega(1)}$
+by the own margins above, $2v>x_1$ at both top widths, and
+$\log\rho^{-1}=O(\Lam)$. In the suffix $q/V^2\le B^{-5/3}$,
+$q/M\le M^{x_1-1+o(1)}$. There $X_R\le M^{1+v_2+o(1)}$ and
+the Dickman loss gives $\log\rho^{-1}\le
+[(1+v_2)/(3\kappa b)+o(1)]\Lam$, strictly below $(5b/3)\Lam$.
+This bounds all rational errors by $e^{-\Omega(\Lam_d)}$ uniformly.
+On rational success the determinant strip through one eligible point
+meets $O(K)$ cells, giving $O(R^2/K)$ thin pairs [K, p.~108].
+
+\paragraph{The separate-period estimate through the clamp.}
+\prf [K, pp.~109--117, 125; B, Lemma 2.]
+Let $b_r$ denote the denominator of a primitive point $P_r$. For two distinct points use
+\[ k'=|\det(P_1,P_2)|/q,\quad m_r=2|G(P_r)|k',\quad
+\vartheta=b_1b_2/|\det(P_1,P_2)|.
+\]
+Put $T_r=2\sigma |G(P_r)|\|v(P_r)\|/q$, where $v(P_r)$ is its
+degree $d-1$ evaluation vector. Use $q=1$ for a single private parent.
+Then $m_r,m_r\vartheta\ll MV^3$ and $4k'\ll V^2$.
+The retained values/cell lengths in G.32, G.38 and the thin-ellipse
+error have a lower scale $X_*$ obtained from $\sigma M V^d$ by losing
+$O(d+\log n+\log Y+\log y+\log V)$ bits and a factor from the
+inverse mesh. Indeed $|G|\asymp MV$, $(V/2)^{d-1}\le\|v(P_r)\|
+\ll V^{d-1}$, and divisions by the root, additional parent,
+near-zero and radius cutoffs, and angle cost fixed powers of
+$Y,y,V$. The relative value mesh $\eta_0=D^{-10A}/(C_g dK)$ has
+$\log\eta_0^{-1}=o(\log y)$. We can absorb it in that loss.
+The bound also permits removal of any fixed further powers of $Y,y,n$
+in G.38. The thin-ellipse normalized GRH error is at most
+$O(m_r^{1+1/32}\vartheta X_r^{-15/32}n^{O(1)}y^{C_R}
+\max(1,Y^{15/32}))$, where $X_r=8n^{11}T_r$ and $C_R$ is fixed;
+using $\max(m_r,m_r\vartheta)^{33/32}$ bounds its period factor.
+No product of both periods enters either comparison.
+
+At fixed changed boxes $\log_M X_*=d\log_M V+O(1)$.
+The bit margin of the GRH error is of order $d\log V$ there.
+For the affine suffix put $L=d^2m_b$, $a_0=\kappa^{-3}$,
+$a_1=(1+2v_H)/\kappa^3$, and $E=e_i-e_B\ge0$. Uniformly in $i$,
+\begin{align*}
+ \log_2 X_*&\ge (a_1+o(1))L+d[(s+h)e_B+sE]-O(e_i+e_B+d+\log n),\\
+ \log_2\max(m_r,m_r\vartheta)&\le(a_0+o(1))L+3(se_i+he_B)+O(1).
+\end{align*}
+Thus the log base two of $\max(m_r,m_r\vartheta)^{33/32}/X_*^{15/32}$ is
+\[
+ \le -P L-\tfrac{15s}{32}dE+o(L+dE),\qquad
+ P=\frac{15(1+2v_H+(4/3)b\kappa^2)-33}{32\kappa^3}
+   =\frac{6849495}{817036976}>0 .
+\]
+Here $e_B=(b/\kappa)t+O(1)$ and $s+h=4/3$.
+For the endpoint error $4k'm_r/X_*$ the analogous bound is
+$-[2v_H/\kappa^3+(4/3)b/\kappa]L-sdE+o(L+dE)$.
+In both cases the negative coefficient of $dE$ absorbs any fixed
+cost $O(E)$ at larger levels. At the bottom the positive $P$ suffices
+in place of the particular $1/25$ on p.~125 of [K].
+
+For the G.9 ellipse, complete grid intervals have length
+$L_r=RT_r/(C_0\vartheta)$, $y^{-C_R}\le R\le n$.
+The identity $m_r\vartheta=2|G(P_r)|b_1b_2/q$ gives
+$L_r/(2y m_rY)\gg \sigma(V/2)^{d-1}/(V^2Yy^{C_R+1})\to\infty$
+uniformly, since $\log Y=O(\log V)$ and $\log V\gg t$.
+After scaling each coordinate by $T_r$, the thin semiaxis is
+$\asymp R/\vartheta$. Full tiles of side $R/(C_0\vartheta)$
+cover the outer ellipse with bounded area ratio and tile its interior
+with area at least a fixed fraction, by [B, Lemma 2]'s disk inclusion.
+Per tile the $k'$ supported phase pairs give
+$(1+o(1))k'L_1L_2/(m_1m_2)$ sites, also at the smallest angle.
+The divided intervals have length $>2y$. In G.35 the log of the
+dilation is $O(\log Y+\log n+\log V)=O(\log y)$ since
+$\delta\mid k'$, $\vartheta\ll V^2$. Thus the dilation costs only
+$D^{O(1)}$. Integrating the full-tile bounds and then cutting off
+the two radius tails gives G.9's $D^{O(1)}c_1c_2$ bound. Choose
+$C_R$ after the uniform density exponent so $y^{-2C_R}=o(c_1c_2)$.
+
+\paragraph{Point means, density floors and concentration.}
+\prf [K, pp.~45--48, 63--68, 109--117, 123--125.]
+G.6 counts on the divided progression of spacing $2|G(P)|$. The
+central Gaussian mass per site is $\asymp2|G(P)|/T_P$, and the
+progression count supplies its reciprocal spacing. The center on
+division by the root is $o(T_P)$ since $\operatorname{poly}(d)2^d/\sigma=o(1)$.
+On rationally eligible points with unit parents, $B$-roughness gives $(G(P),N)=1$. Use G.27's odd/unit
+correction with primes of $G(P)$ as avoidances; the log of the unit
+correction is bounded by $O(\gamma(1+\log\log(3|G(P)|))
++\log|G(P)|/(y^\beta\log y))=o(1)$. The central interval and
+dyadic annuli of G.28 now give a point mean $\asymp c(q)$ in every
+admissible environment. A further required prime $\ell>y$ gives
+$\asymp c(q\ell)/\ell$ when $\ell\nmid2G(P)$, and zero otherwise.
+Use $q=1$ for the individual top mean. For positive weights with
+maximum one and bounded ratio in a complete algebraic parent cell
+$(P,2P]$, summation gives $\gg c(q)/\log P$ by B.27--B.29 and
+prime counting. Only $O(n)$ primes dividing $NG(P)$ are excluded.
+
+Write $R_b=1/(3\kappa b)$. The table bounds the algebraic loss by
+$(a+o(1))\Lam$, the rational loss by $(R_bs_R+o(1))\Lam$,
+and $\log_M y$ by $x+o(1)$.
+\[
+\begin{array}{lccc}
+ &a & s_R & x\\ \hline
+ \mathrm{low\ top} &\kappa v_L/(3x_1)&1& x_1\\
+ \mathrm{high\ top}&\kappa v_H/(3x_1)&1& x_1\\
+ i=1 &\kappa v_1/(3x_2)&1+v_1&x_2\\
+ i\ge2 &(43/30)\kappa&1+v_2&x_3
+\end{array}
+\]
+Indeed $-\log\rho_D(u)=(1+o(1))u\log u$ and
+$d\log d\sim(\kappa/3)\Lam$. Use the uniform $43d/10$ bound in the
+suffix and the actual limiting ratio at each fixed change.
+The rational parameter is at most $(s_R/(\kappa b)+o(1))D^{1/3}$.
+For the suffix $V_i\le V_2$, $Y_{i+1}\le Y_3$.
+For each top width $X_R/p<M$. In each row $a<36\kappa/25$
+and $a+R_bs_R<25\kappa/12$. The smallest margins are
+$371/75000$ and $135770089/64199430000$, respectively.
+On a rational-good request a primitive eligible point exists.
+Using its actual modulus $p'$ in H.2 gives $|\Omega|\le32V^2/p'$;
+the eligible population is $\asymp V^2\rho/(p'\log V)$.
+This proves both original dyadic floors (G.3) for the ordinary point
+mean and for $\tau/|\Omega|$. For G.10, apart from polynomial and
+density losses, the mean contains $V^2/Y_i$ internally, $V^2/p$ at an
+individual top prime and $V^2/Y_1$ at an incoming top query.
+The normalized semismooth test loses only another $O(\log n)$ in log
+mean. The positive powers of $M$ pay for all losses at the three fixed
+changes. In the suffix we have
+\[
+ (5/3)b/\kappa-25/12-1/50=649/111300>0 .
+\]
+Thus every required mean is $\ge e^{\Lam_d/50}$. We also have
+$c_{\min}\ge e^{-C\Lam_d}$ in each normalized test, for an absolute
+constant $C$ chosen for this tuple.
+
+The larger finite-pattern losses in G.29 use the value-cell lengths.
+With $z=R_0=D^{8A}$ choose its truncation constants after $C$.
+The pattern and avoidance cutoffs satisfy
+$\log(U_c E_{\rm cut})=O(\log(2z)(\Lam_d+A\log D))$, so that
+$\log(U_c E_{\rm cut})/\log y\le(\log D)^{O(1)}$ even at $y=B$.
+If a forced gcd divisor is used, it is at most $k'$ with
+$\log k'=O(\log y)$. After these divisions, $\log X'\asymp d\log y$
+and $u\asymp d$. The relative value mesh $\eta_0$ exceeds $y^{-5/12}$.
+In C.19--C.20 the squared log-displacement divided by $\log X'\log y$
+is $D^{-1/3+o(1)}$ and the linear term in $1/u$ has the same upper
+bound. Powers of $\log(2z)$ cost $D^{o(1)}$. The Rankin tail absorbs
+$\eta_0^{-1}$. With $\nu=\lceil(\log Y/\lambda)A^4(\log D)^4\rceil$,
+$\log B_\nu=(\nu+1)\log(1+z)=o(d\log Y)$, and
+\[
+ -\log E_\nu\ge\nu\log\!\left(\nu/(e\sum_{p\le z}1/p)\right)
+       \gg m_0\Lam_d+A\log D
+\]
+with ratio tending to infinity. In the suffix $d\log Y=O(L+dE)$;
+at the fixed changes it is $O(d\log V)$. Thus $U_cB_\nu$ and fixed
+powers of $Y,y,n,c_{\min}^{-1}$ are absorbed by the two separate-period
+and endpoint margins above. Those margins dominate $m_0\Lam_d$ also.
+G.31--G.32 and G.38 leave $E_\nu$ without a period multiplier.
+The finite conditional TV loss fits after an $m_0$th root.
+On a deleted pattern the normalized zero proxy differs from one by
+one; the $m_0$th root of its deleted mass is $o(D^{-1/4})$ by G.29
+and $y\ge B$.
+
+These checks permit the corrected G.8--G.10 moment argument at each
+actual width. In particular $m_0\gamma\log(2z)\le D^{-1/3+o(1)}$.
+G.8 gives the proxy centered at the actual mean with relative
+$L^{m_0}$ error at most $D^{-1/4}$. In G.37 the conditional residuals
+share a common content $\delta$ with weight
+$\varphi(k'_\perp/\delta)/k'_\perp$. C.8--C.9 and the preceding
+relative errors give the normalized principal residual $D^{-4A+O(1)}$.
+The fourth moments are of conditional means, with exceptional parents
+dividing $k'_\perp$ costing $O(\log(2k')B^{-1/4})$ in fourth norm
+[K, pp.~114, 116--117]. At nonthin angles $\vartheta\ll K$ the relative
+Gaussian variation $O(\eta_0 n^2 K+\eta_0^2 n^2K^2)=D^{-10A+O(1)}$
+multiplies the positive test-plus-proxy majorant. In the signed thin-pair
+residual discard the two nonpositive mixed terms, use G.9 for the
+indicator product and Cauchy--Schwarz with G.8 for the proxy product.
+The strip count gives normalized cost $O(D^C/K)$; the diagonal costs
+$O(1/\mu)$ since the test lies in $[0,1]$. Markov on the proxy sum and
+Chebyshev on the residual yield on rational success, for ordinary and
+normalized complete-band tests of mean $\mu$,
+\[
+ \Prob(|Z-\mu|>\mu/2\mid g,R_{q,s'})\le D^{-3A},\qquad
+ \E[(Z/\mu)^2\mid g,R_{q,s'}]\le D^C .
+\]
+At a single private prime use the version without root conditioning.
+All comparisons above hold uniformly over the moving suffix.
+
+\section{One field for all 512 bands}
+\prf [K, pp.~118--122; B, Lemma 3 and subsequent transfer.]
+Set $B_1(q)=q^{\gamma_H-1}$ at the high top width with
+$\gamma_v=1-\beta(2X_v,Y_1)$. At each internal level take
+$T_i=V_i^2\rho_i/\log V_i$, its actual $c_i$ and
+$\gamma_{i,e}=1-\beta(2X_i/2^e,Y_{i+1})$. In G.40 carry $B_i(q)$
+forward for pass-through and add
+$q^{\gamma_{i,e}-1}\sum_{\ell\in J_e}B_i(\ell)$ per active complete
+cell $J_e$. The weights have within-cell ratio at most two and total
+mass $W_{i+1}\le D^C W_i$, $W_1\le D^C$ since
+$y^\gamma(1+\log y)\le D^C$. Define
+$\delta_i=W_i^{-1}\sum_{q,s'}B_i(q)\E[\mathbf1_{R_{q,s'}}
+\mathbf1_{\bad_i}]$, with $\delta_j=0$ and empty domains omitted.
+Good active states satisfy the rational counts, $D_l\ge\tau_l/4$ and
+$Z_l\le2\tau_l$, where $D_l$ counts candidates with good required
+children. Terminal and factor exits have bad indicator zero and
+pass-through inherits its copy's indicator. Formal incidences cover
+all actual odd-valuation children.
+
+On own rational success replace $1/\tau_l$ by $O(1/\bar\tau_i(\ell))$
+with $\bar\tau_i(\ell)=T_i c_i(\ell)/\ell$, before extending the positive
+incidence sum and dropping the parent-denominator mask in G.46--G.48.
+At a child root normalize the weights $\ell B_i(\ell)/(T_i c_i(\ell))$
+of bounded ratio in each parent cell. The same-box saddle ratio identifies
+its restored mean on incoming rational success up to constants with its
+contribution to $B_{i+1}-B_i$. A polynomial union of complete-cell
+tails and the $L^2$ triangle inequality give G.50. On incoming rational
+failure the mean bound gains a factor $O(R/m(q))$ by the pointwise
+estimate. Root flatness and the matching rational second moment bound
+its integral by the profile times $O(\sqrt{\bar e^{\rm in}})$.
+On success truncate at a constant times the profile and charge the
+excess by conditional Cauchy--Schwarz against its tail. Including
+pass-through gives the linear recursion
+\[
+ \delta_i\le D^C(\delta_{i+1}+\bar e^{\rm own}
+                 +\sqrt{\bar e^{\rm in}}+D^{-3A/2}).
+\]
+Its errors are maxima in the respective query ranges. The iteration
+loss $jD^{O(j)}$ fits $D^{A/2}$ and $e^{o(\Lam_d)}$, giving
+$\delta_{1,H}\le D^{-A}+e^{-c_0\Lam_d}$ for some $c_0>0$.
+
+Both top widths lead to the same internal bad indicators in each draw:
+their labels use identical field, internal boxes, rational counts,
+original conditional means and child lists. Backward induction gives
+equality also at unvisited labels. Both top profiles lie between
+$1/q$ and $D^C/q$. Comparing the positive sums and their normalizers
+gives $\delta_{1,L}\le D^{2C}\delta_{1,H}$.
+In one complete top cell set $\bar\tau_p=T\rho_pc(1)/p$, $m_J=T\rho_J/q$.
+After charging individual rational failure and ordinary tails, bound
+$1/\tau_p\ll1/\bar\tau_p$ on the remaining parents before reordering.
+Each incoming point has a unique rational parent with normalized
+weight $\asymp P/(|J|T\rho_P c(1))\asymp1/(q m_J c(1))$.
+The logarithm cancels within this same cell. On incoming failure use
+the matching aggregate rational second moment. On success G.9 and
+the diagonal give a polynomial second moment relative to the square of
+$c(q)/(qc(1))\asymp q^{\gamma_v-1}$, since $m_Jc(q)\ge M^{2v-x_1-o(1)}$.
+Cauchy--Schwarz costs one square root of $\delta_{1,v}$ as in G.53--G.55.
+Hence the mean bad fraction is
+$O(e^{-c_1\Lam_d}+D^{-3A}+D^C\sqrt{\delta_{1,v}})$ for some $c_1>0$.
+Markov at $1/4$ and a union over $O(512E_m)=D^{O(1)}$ cells give
+one field with at least three quarters good in every cell with
+probability $1-o(1)$.
+
+\section{Admissions, costs and extraction}
+\routine [K, pp.~129--136, 140--144; R, Sects.~2--6, 9; B, final two sections.]
+Set $\epsilon=\delta=\eta=10^{-4}$. For each request row use the local
+quota exponents $u_A=\lceil(a+\delta)t/\kappa\rceil$ and
+$u_D=\lceil(a+R_bs_R+\delta)t/\kappa\rceil$.
+The point and joint bounds above give $D_l/|R|\ge2^{-u_A}/4$,
+$Z_l/|\Omega|\ge2^{-u_D}/4$ and $D_l/Z_l\ge1/8$ on good states.
+Use [B]'s H.4 caps with these quotas. For $K_t$ top calls,
+$M_c=n+1$, $L_s=\bit(64K_tM_c)$, cap candidate launches at
+$q_s=128L_s$, raw rank draws at $r_s=4096\,2^{u_D}(q_s+L_s)$,
+algebraic invocations at $4096\,2^{u_A}L_s$. Empty domains give local
+failure. Count each algebraic opportunity before invoking it.
+In the exact-predicate coupling the good-state ratios and half-accepting
+rank draws bound completion-or-factor probability from below by
+$2^{-u_A}/8$ per rational opportunity (including an immediate factor) and $1/32$ per launched
+candidate, allowing conditional child failure at most $M_c/(16K_tM_c)$.
+Candidate-or-factor probability per raw draw is at least
+$2^{-u_D}/512$. Geometric tails $e^{-512L_s},e^{-4L_s}$ for missed
+opportunities and the conditional Chernoff bound $e^{-129L_s}$ for
+raw shortage sum to less than $1/(16K_tM_c)$, closing the backward
+induction. All failed work is capped.
+
+Put $\alpha_a=6(w_{a+1}-w_a)/\kappa$ for $a<m$ and
+$\alpha_m=(1-\sum_{a<m}\alpha_a z_a)/z_m$.
+The ledger verifies positivity and $\sum\alpha_a z_a=1$.
+With $L_x=\lfloor(n-1)/2\rfloor-2$ set $L_a=\lfloor z_a\alpha_a L_x\rfloor$,
+$t_a=\lceil L_a/E_a\rceil$, $l_a=\bit(t_a)$, $k_a=t_a+\lceil t_a/l_a\rceil$.
+Set $S_a=k_a E_a-L_a$, $J_a=\lfloor2(S_a+k_a)/k_a\rfloor$,
+$D_a=\lfloor k_aJ_a/2\rfloor$, $K_t=2\sum_a k_a$.
+For fixed $a$, $t_a/d\to\alpha_a/2>0$, $J_a\sim2E_a/l_a$.
+Thus $2l_a(J_a+1)\ge E_a$ and $J_a+1\le\lfloor E_a/65536\rfloor$
+eventually. The central tuple cells fit their assigned bands and
+$S_a\le D_a\le S_a+k_a$. These are the hypotheses of [B]'s H.18--H.20
+construction.
+
+On the common good field the central coefficient of
+$(1+\cdots+X^{J_a})^{k_a}$ is at least $(1+J_a)^{k_a}/(1+k_aJ_a)$.
+Each specified cell retains $\gg 2^e/E_a$ good primes after $O(d)$
+exclusions. Multiplying the choices, dividing by $k_a!$, and using
+the central index $D_a$ gives at least
+$2^{L_a}/[4(n+2)^2(128k_a l_a)^{k_a}]$ products per band as in [B].
+Use the same product set $\mathcal A\subset[1,\sqrt N/4]$ for each
+coordinate. Writing $I=2^{\omega(N)}$, $B$-roughness gives
+$\log I=O(d^2)$; the supply gives $\log((\sqrt N/4)/|\mathcal A|)=O(\Lam)$.
+Both are $o(E_1)$ since $E_1\asymp d^2 m_b$. The lower bound
+$|\mathcal A|^2/I$ on same-class pairs dominates the at most
+$K_t(\sqrt N/4)|\mathcal A|2^{-\lceil fE_1\rceil}$ pairs sharing
+a prime. Distinct coprime pairs give distinct ratios modulo $N$ by
+the determinant bound $2(\sqrt N/4)^2<N$ and H.5's canonical-vector
+argument. Each square ratio has $I$ unit antecedents. Thus [B]'s
+inverse good-shape probability bound applies:
+\[
+ P'=2^{10(m+1)}(n+2)^{4m}\prod_a(128k_al_a)^{2k_a}.
+\]
+Use padded $n$-bit draws. Screen both coordinates by [R]'s partial
+harvest at $2^{E_a}$; require $k_a$ certified distinct band divisors
+on each side to advance and verify the complete squarefree lists before
+trees. The H.14 specified-prime estimate with trial exponent $1+\eta$
+gives tape cost $L_y[1/2,2+\eta]\operatorname{poly}(n)L_c$ and miss
+probability $\le2n e^{-64L_c}$ for the target small primes even
+on nonsmooth inputs.
+
+For the admission upper bound count every permitted unit prime.
+Each band's reciprocal prime sum tends to $\log(1/f)<1$. [R]'s
+first-band product measure is square-class balanced within factor two:
+the nonprincipal reciprocal prime sums are
+$O(W^{-1/2}\log^2(N2^{E_1}))$ at $W=2^{\lceil fE_1\rceil}$ under GRH.
+The Euler polynomial on $|z|=W^{1/3}$ has modulus $O(1)$ by bounding
+the quadratic remainder of its logarithm; its $k_1$th coefficient
+is $O(W^{-k_1/3})$. The principal coefficient has inverse
+$\exp(O(d\log d))$, and $k_1\log W\asymp\log N\gg\log I$.
+The reciprocal divisor cover [R] therefore bounds the fresh probability
+of arrival at stage $a>1$ by
+\[
+ q_a=\min\{1,8\lceil\sqrt{2N}\rceil^2(n+1)^2/
+                 (2^n\prod_{h<a}(k_h!)^2)\},\qquad q_1=1 .
+\]
+This includes tree arrival at $m+1$. In $R_s=32(C+1)P'$ attempts
+($C$ from H.22), the per-stage cap is
+$\lceil2R_sq_a\rceil+\bit(n)+\bit(m+1)+12$.
+Successive conditional moments give $\E 2^J\le(1+q_a)^{R_s}$
+for arrivals $J$; overflow in any cap costs $O(1/n)$. A good shape
+gives a row or factor with probability at least $1/8$. On the favourable
+field each fresh attempt of the ideal process thus succeeds with
+conditional probability at least $1/(8P')$. Conditional Chernoff
+gives $C+1$ rows or a factor except with probability $\exp(-\Omega(C+1))$.
+Subtract overflow and first-recognition error once per epoch. For
+H.30--H.32 set $T_{\rm all}=K_tR_s(q_sM_c+1)^{j+2}$,
+$P_{\rm raw}=T_{\rm all}\max r_s$, $Q_{\rm rec}=1+2mR_s+2P_{\rm raw}$,
+$L_c=\bit(2048Q_{\rm rec}(n+2))$. Use the enlarged counts for
+H.31's scalar cap. Their binary lengths are polynomial in $n$.
+Retained occurrences number at most $K_t(C+1)(M_c+1)^{j+2}$.
+Use $V_*$ for the global height.
+
+\paragraph{Cost and completion.}
+\prf With $A_a=\sum_{h\ge a}\alpha_h$ and $A_{m+1}=0$, the arrival
+coefficient is at most $b+\kappa A_a/3+\epsilon$. Indeed
+$2k_h/d\to\alpha_h$, $\log C=(b+o(1))\Lam$ by H.22, and Stirling
+cancels each earlier band's contribution to $\log R_s$ with its
+factorials up to $o(\Lam)$. The private row adds $(2+\eta)w_a$
+since $\sqrt{2z_a/(3\kappa)}=w_a$. One admitted tree costs at most
+$\exp(o(\Lam))$ requests even on failure. Rational recognition at $B$
+costs $\exp(o(\Lam))$ per raw draw. The public raw and algebraic
+rows respectively are
+\[
+ b+\epsilon+\delta+a+R_b s_R,\qquad
+ b+\epsilon+\delta+a+(2+\eta)\sqrt{2x/(3\kappa)} .
+\]
+Here $\log\log y\le(2/3+o(1))\log\log N$ and
+$\log y\le(x+o(1))\log M$ in the request type.
+
+For setup, probe construction, retained evaluations, assembly,
+binary dependence, and products including the integral root, the
+coefficients are respectively $b,8\kappa/3,b+2\kappa,2b,5b/2,
+(1+\log_2 3)b$. Indeed H.22 uses $(2d)!(T^*)^4$ with
+$\log T^*=O(\log n)$, hence probe bit length has coefficient
+$2\kappa/3$. H.6 spends its fourth power for construction and its
+third power per retained evaluation. The column count, retained
+occurrence cap and expanded bit height in H.30 each have coefficient
+$b$. Apply [R]'s binary elimination and Karatsuba product/root
+algorithms at that height, including verification on a false target.
+The parity reduction stays irreducible and E.17 places the cleared
+root in the integral power basis. On bad fields the same finite caps
+price the work [K, pp.~88--92, 136--143].
+
+The companion \texttt{ledger.py} compares every row to the raw suffix
+row by exact rational bounds. That row attains its leading parameters at
+$i=2$, where $v_2/x_3=43/10$. In particular,
+\[
+ b+\epsilon+\delta+43\kappa/30+(1+v_2)/(3\kappa b)=c,\qquad
+ 2483/1000-c=326953/4012464375 .
+\]
+Keep separate private records even for duplicate public rows. By E.5,
+conditional on the public transcript through a verified public square,
+the selected nonempty product of private roots is uniform on its fibre.
+The first private gcd has proper-factor probability
+$1-2^{1-\omega(N)}\ge1/2$. Setup rejection without a factor costs $o(1)$
+on the original field law [K, pp.~126--127]. Character, scalar and
+recognizer failures have the H.8 bounds with the enlarged budgets.
+A fresh epoch has an absolute positive success probability on every
+sufficiently large nonterminal input. Sum the conditional geometric
+tail against the per-tape cost. After each unsuccessful epoch advance
+the persistent trial divisor. It terminates on every tape, including
+at the finitely many exceptional sizes. Each verified split reduces
+its input; the whole tree has $O(n)$ nodes counting multiplicities.
+A uniform bound at large nodes and a constant for the finite small
+inputs give the claimed fixed-input expectation.
+
+\paragraph{References.}
+[K] The KeyBreak Cryptanalysis Agent, \emph{Provable Integer
+Factorization via Multilevel Descent: Approaching Heuristic Bounds},
+26 November 2026, especially Appendices B, C, E, G and H.
+Primary file \texttt{sjtu.pdf}, SHA-256 beginning \texttt{2b534eaf77fb2b97}.
+
+[R] D. Sulmone and Astra, \emph{Staged private shapes in fixed-input
+randomized integer factorization}, 28 November 2026, especially
+Sects.~2--6 and 9 and Appendix A, in \texttt{rigorous-factoring/paper}.
+
+[B] D. Sulmone and Astra, \emph{Two top search widths in one field},
+28 November 2026, published \texttt{supplement-two-widths.tex} in the
+same folder. Lemmas 1--3 and the local quota, supply and cost sections.
+
+[D] \emph{Cost audit of the factoring designs}, project file
+\texttt{night-1127/rb-design/RESULT.md}, section on combining the three designs.
+\end{document}

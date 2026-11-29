@@ -1,0 +1,52 @@
+%% rounds/r19.tex -- round 19.  Audited; dispute resolved 29 Nov 2026;
+%% guard (29) checked against the KeyBreak text (audit rb-guard29, SAFE).
+\section{Round 19: the exact one-bank floor with local root moduli}\label{sec:r19}
+\statusline{r19}
+
+\paragraph{Idea.} Two changes to the old field. The cubic root-modulus
+check of H.1 is replaced by a local check, and a smaller $\epsilon=1/512$
+is used in (G.17). Together they let the old top child ratio rise from
+$.66$ to $.70$. The round then computes the exact infimum of the
+one-bank charges.
+
+\paragraph{The local root-modulus guard.} On a tagged old path let
+$Y_1,Y_2$ be the maxima of the first two ideal ceilings. In the old field
+the source replaces the check $\sigma\ge2^{20A^2t_d}Y_1^3$ of (H.1) by
+\[
+ \sigma\ \ge\ 2^{20A^2t_d}\,Y_1^2Y_2,\qquad t_d=d\,\bit(n). \tag{29}
+\]
+The argument is that a single query conditions on at most one child below
+$Y_2$ and two parents below $Y_1$ \cite[\S24]{Sr}.
+
+\paragraph{Parameters.} Two witnesses. With the original guards:
+$C=1.94643271$, $b=.84263054603$, $\kappa=.99834919867$,
+$T=.73802843194$, $q_0=.659973337$, $m=v=2^{34}$, $\xi=10^{-12}$, $59$
+cleanup levels. With (29): $C=\cexact{r19}$, $b=.842642213\ldots$,
+$\kappa=1.013668298\ldots$, $T=.738131251\ldots$, $q_0=.70$,
+$m=v=2^{65}$, $\xi=10^{-22}$, $112$ cleanup levels.
+
+\paragraph{Proof points.} \PROVED\ (per source and audit) Guard (29),
+the top progression saving at $\epsilon=1/512$, and the exact lower bound:
+the contact reduces to a cubic in $c^{3/4}$ with one positive root. The
+infimum of the one-bank charges is the root $c_*$ of (30), with
+$1.946427657089792<c_*<1.946427657089793$; timed verified restarts attain
+it. \PROVED\ Public rows with known roots keep E.5's split law for any
+publicly selected dependency that contains a private coordinate; this
+gives no saving here. \GAP\ (source) A cheap public-row construction and
+a cheaper private screen.
+
+\paragraph{Ledger.} With (29), the rational entry and all $112$ cleanup
+searches tie at $\cexact{r19}$; the private screens come second.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED \cite{auditR}; the
+audit accepted (29), citing KeyBreak's statement that at most three
+linear root or parent equations are used together. The Carbon referee
+run could not verify (29) against KeyBreak's text and rated it a gap
+until someone did \cite{carbonreview}. The audit \cite{guardaudit} has
+since done so. It reads the three uses of the cube, KeyBreak pp.~109,
+123 and 126, and rates (29) SAFE: every query charges at most one child
+prime below $Y_2$ and two parent primes below $Y_1$. It reproduces this
+ledger. One committee seat (Fable) disputed the correlated same-field
+propagation until 29 November 2026 (Section~\ref{sec:lowerrungs}).
+Rounds r19 (right witness) through r23 depend on (29). The left witness
+$1.94643271$ and round r18 do not.

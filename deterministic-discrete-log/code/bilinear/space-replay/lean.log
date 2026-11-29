@@ -1,0 +1,7 @@
+'Replay.replayBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.halfMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.volumeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.accumulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.epsilonThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.schedule' depends on axioms: [propext, Quot.sound]
+'Replay.multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]

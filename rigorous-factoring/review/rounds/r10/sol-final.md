@@ -1,0 +1,3 @@
+**r10 verdict: GAP.** The independent checker confirmed \(56275187/28520000\) as the maximum of the priced operations. The transfer still needs an identity that cancels the old field’s odd valuation, a proof of sufficient supply, and a full cost bound. The established factoring coefficient remains \(21546302153/10000000000\).
+
+Both local scripts passed. No second-machine results were available. [Verdict and researcher requests](sol.md) · [Independent checker](unpublished:check-sol.py:1472)

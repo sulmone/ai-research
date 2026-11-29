@@ -1,0 +1,3 @@
+**r17 established \(244424211909527/125000000000000 = 1.955393695276216\)** under the stated assumptions.
+
+The independent replay verified all 92 cost groups. The review confirms the exact infimum for the stated bridge charges and writes out the cutoff-one case left implicit in the submission. No second-machine results were supplied. [Verdict](unpublished:sol.md) · [Exact checker](unpublished:check-sol.py)

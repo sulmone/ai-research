@@ -1,0 +1,17 @@
+**(1) Correctness of the alternative proof.**
+Yes, the alternative proof is mathematically sound; I rate no step GAP or FATAL. Using a smooth explicit formula on narrow log-intervals $[a-w, a+w]$ gives the single-prime transform error $E_X = \exp(-a/2 + O(w + \log\log X))$ cleanly under RH up to $|t| \le X^2$. Separating frequencies at $T_0 = e^{a/8}$, applying the signed cycle expansion before Plancherel to eliminate repeated primes ($j-1 \ge j/2$ keeps $|H_j| \le e^{-ja/2+jo(a)}$ and $k! = X^{o(1)}$), and extracting the $(1/(2\lambda)+o(1))t_X$ density from $\log k!$ via Stirling all check out.
+
+**(2) Risk reduction and exact status wording.**
+Yes, it materially reduces the technical risk around (6) by bypassing Younis's unrefereed short-interval theorem and truncated Euler product entirely in favor of elementary Fourier analysis and the standard prime explicit formula. However, it remains AI-verified only. Exact wording for §8.1:
+> "Estimate (6) is proved by two independent routes under ordinary RH: the contour-shift transfer from Younis [ref] in §8.1 (audited line-by-line against the primary text in [audit]), and an elementary Fourier/explicit-formula construction of narrow-band squarefree prime products in Appendix [X], which avoids Younis's results and reduces the exceptional set to $X^{1/2+o(1)}$. Both proofs and a finite numerical control of the combinatorial identities are AI-verified; independent human expert verification remains open."
+
+**(3) Release 2.0 recommendation.**
+**(a) Add to 2.0 as an appendix alongside §8.1.** Because outside reviewers (e.g., Fable) flagged (6) as the single most critical gap below 2.248, shipping 2.0 with an elementary, self-contained second proof immediately neutralizes the main objection upon release. Replacing §8.1 in-place (b) carries high risk of breaking cross-references (such as r17's lemma or S08/S09 citations) in a rushed pre-release edit, whereas appending is modular and low-risk. Waiting for 2.0.1 (c) leaves 2.0 unnecessarily exposed on first read.
+
+**(4) Credit wording.**
+> "An independent AI review system configured and run by the author verified the §8.1 transfer against Younis's text and supplied the alternative prime-product proof in Appendix [X], confirmed by a separate AI referee audit."
+
+### Next steps
+1. **Human audit of Premise S1 (Cureton–Thorner [48]).** *Payoff:* Resolves Fable's second critical GAP (whether the unconditional zero-free strip $\Re s > 31/32$ is truly field-uniform despite Siegel zeros, protecting rungs r05–r07). *First milestone:* Extract verbatim theorem statements and hypotheses from [48] and compare side-by-side with §3's formulation.
+2. **Formalize the alternative proof's combinatorial/Fourier Reduction in Lean.** *Payoff:* Converts (6) from an AI-only paper proof into a machine-checked theorem modulo the standard RH explicit formula, eliminating human-verification bottleneck on the critical path below 2.248. *First milestone:* Formalize the cycle-expansion identity for $\widehat{\mu_k^\circ}$ and the $L^2$ Plancherel variance bound in Lean 4.
+3. **Update Theorem 1's premise disclosure (§4) and check the $\nu \le 119$ recurrence (§§18–20).** *Payoff:* Fixes Fable's transparency objection regarding multitape refinement and independently verifies the correlated bad-mass truncation linearity. *First milestone:* Draft a standalone 2-page mathematical note isolating the $\nu \le 119$ indicator-truncation inequality for human probability review.

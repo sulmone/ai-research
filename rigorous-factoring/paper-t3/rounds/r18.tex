@@ -1,0 +1,41 @@
+%% rounds/r18.tex -- round 18.  Audited; dispute resolved 29 Nov 2026.
+\section{Round 18: one rational entry with a same-field ideal descent}\label{sec:r18}
+\statusline{r18}
+
+\paragraph{Idea.} Replace the successive rational banks of r17 by one
+auxiliary bank. The old near search now accepts rational primes up to
+$B(2^{20})$. For each such prime one auxiliary field supplies an entry
+point and up to $\nu=40$ levels of ideal cleanup in the same field. Each
+step has a base-smooth rational side after the prescribed rational prime
+is removed at entry. A private row still pays its full screening bill;
+the saving is in the old near search.
+
+\paragraph{Parameters.} $C=\cexact{r18}$, $b=.84262530$, $\kappa=.9982$,
+$T=.73802$, $v=2^{20}$, $m=2^{25}$, $q_0=.66$, $l=t'=.707106782$,
+$\xi=10^{-11}$; grid spacing $10^{-12}$ in the ceiling recurrence (28);
+the first ceiling is $1.000000078526$ and the fortieth is $v$.
+
+\paragraph{Proof points.} \PROVED\ The ceiling recurrence (28) starts at
+one and reaches any fixed ceiling in finite depth. \PROVED\ Propagation in
+the entry field: G.46--G.49 sum the numerical parents over a complete
+dyadic band, and G.44 bounds the bad mass across all levels
+(``propagating bad ideal mass from the base''). \PROVED\ The entry pays
+both primes $p$ and $q$ in area and diagonal; for $q=p$ the incidence is
+zero because $F(r_0,Q)=N$. \PROVED\ Caps: a full try has at most
+$41(1+q_sM_c)^{40}$ nodes, abandoned prefixes included \cite[\S23]{Sr}.
+\PROVED\ Lower exclusion at $38928553/20000000$, within $147/20000000$ of
+the witness. \GAP\ (source) No matching optimum and no cheaper private
+screen.
+
+\paragraph{Ledger.} All $41$ auxiliary raw rows cost $\cexact{r18}$. The
+private screen is second and the initial shape draw third, ahead of the
+old near search (the audit corrected the order printed in the source;
+the coefficient is unchanged).
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED \cite{auditR}.
+One committee seat (Fable) disputed the propagation of bad mass through
+correlated levels of one field draw. The audit \cite{recaudit} rates the
+recurrence SOUND, and the seat withdrew its dissent
+(Section~\ref{sec:lowerrungs}). This
+round does not use guard (29); the Carbon review notes this
+\cite{carbonreview}.

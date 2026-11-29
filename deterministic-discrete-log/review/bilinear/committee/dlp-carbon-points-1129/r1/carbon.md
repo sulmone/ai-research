@@ -1,0 +1,14 @@
+* **G1: AGREE.** Theorem 1.1 omits Eqs. (26), (34), (35), which §6 relies on directly.
+* **G2: AGREE.** §6.4 needs one sentence clarifying that each label tuple induces a distinct child clique, so summing over tuples accumulates returned child scalars rather than inflating stored table entries $B'$.
+* **G3: AGREE-OPTIONAL.** Theorem 1.2 is a secondary fallback route; quoting Remark 4's exact domain ($\mathbb{Z}$-valued weights) helps standalone readability, though the space replay confirms the proof.
+* **M1: DISAGREE.** Lemma 2.2 ("At most $b+1$ counts... suffice"), §4 ("$(b+1)b^r$"), and §5.3 ("at most $b+1$ calls") already explicitly write $b+1$; the discrepancy was only in Carbon's external prompt.
+* **M2: AGREE-OPTIONAL.** Explicit LSB-first indexing ($x = \sum_{k=0}^{b-1} x_k 2^k$) aids quick reading.
+
+**Exact fixes for AGREE:**
+* **G1:** In Theorem 1.1 (`\label{thm:main}`), replace `(Eqs.~(53)--(55))` with `, the merged-entry formula (Eq.~(26)), the clique decomposition (Eqs.~(34)--(35)), and the explicit piece definitions of Appendix~B (Eqs.~(53)--(55))`; in §6.2–6.4, state the formula of Eq. (26) inline (sum of $\le 2^{2Q/K}$ products of $g^2$ node/pair factors).
+* **G2:** In §6.4, replace `Partial sums over label tuples add $O(F)$ bits.` with `Each fixed label tuple defines a separate child clique whose entries stay below $2^{B'}$; summing the returned child scalars in an outer accumulator adds $O(F)$ bits only to that accumulator, before exact division.`
+
+### Next steps
+1. **Quote self-contained internal lemmas from [2] and [6] in an appendix:** Write out Eq. (26), Eqs. (34)–(35) of [2], and Remark 4 / Eq. (12) of [6] verbatim with hypotheses. *Payoff:* Raises standalone reader confidence on §6–7 from ~60% to ~95%. *First milestone:* A 1-page interface appendix checked line-by-line against `bilinear.tex` call sites.
+2. **Extend `Replay.lean` to cover the $B'$ bit-growth recurrence:** Formalize $B_{i+1} \le g_i^3 B_i + P_*(s)$ and $\prod_{i<j} g_i^3 \le K_j^3$ alongside `replayBranch`. *Payoff:* Machine-checks the exact polynomial-space bit bound targeted by G2. *First milestone:* Lean theorem `bitBound_poly` compiling in `Replay.lean` with zero sorrys.
+3. **Evaluate extension-field $\mathbb{F}_{p^k}^\times$ transfer on the Anthropic/Mazor–Pass integer routes:** Replace the D.1-only remark in §8/§9 by lifting $\mathbb{F}_{p^k}$ multiplication to polynomial arithmetic mod $(p, f(X))$ in unary integer weights. *Payoff:* Removes D.1 from small-embedding-degree pairing curves and $\mathbb{F}_{p^k}^\times$. *First milestone:* Bound on integer weight bit-length $B$ for degree-$k$ Kronecker substitution in Lemma 3.2.

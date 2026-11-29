@@ -1,0 +1,1 @@
+216 exact polynomial products; p=5, k=6, r=3, chunk width=2, interpolation nodes=4

@@ -1,0 +1,11 @@
+PARTLY-KNOWN (Liu–Zhang–Ren, ePrint 2026/3020, Theorem 1.1; Meletiou, 1993, Eqs. 7–10; Davis, sqrtLogLog_factoring)
+
+As of 29 November 2026, I found no public paper that recovers the least discrete logarithm for every base in a prime field in deterministic subexponential time without OpenAI’s Appendix D construction. In particular, I found no public statement combining the proposed time bound with polynomial workspace.
+
+Liu, Zhang and Ren already give exactly the same outputs, including rejection for a target outside the subgroup. For a prime of bit length $b$, they assume the Cauchy–Hermite construction and give time $2^{O(b/\sqrt{\log\log b})}$ and space $2^{O(b/(\log b)^{1/4})}$. [Theorem 1.1](https://eprint.iacr.org/2026/3020)
+
+The bilinear identity has a direct predecessor in Meletiou, who credits Wells for the prime-field formula. The possible new contribution is evaluating the restricted sums for an arbitrary base within the claimed time and space. The local manuscript derives $2^{O(b/\sqrt{\log b})}$ time from Anthropic’s clique evaluator. Its Mazor–Pass variant pays an extra $(\log\log b)^2$ in the exponent. Both workspace bounds use additional arguments. This audit checked attribution and theorem statements. [Meletiou, pp. 25–27](https://dml.cz/handle/10338.dmlcz/107463) · [Local reduction](../gir/PROOF.md) · [Workspace argument](../gir/SPACE.md)
+
+Deterministic integer factoring already has the square-root-log time bound without D.1. Davis proves it for the smallest prime factor. Repetition gives full factorization. Factoring $p-1$ also gives **subgroup membership alone** at that time bound. Davis’s theorem specifies time only. Shunia gives the factoring rate with polynomial space using D.1. [Davis, pinned theorem](https://github.com/1337isnot1337/integer-factoring/blob/1b331929bb774ae8dcb8f50cdd10a3243b7c649f/formal-appendix/HalfTheorem.lean) · [Shunia, Theorems 1–2](https://hexagonmath.org/pdf/2610.00711v1)
+
+Akshima et al. and Kaarelson obtain Las Vegas results for elliptic curves. Their logarithm recovery uses randomness. The full Wells article and the revised 28 November ePrint PDF were unavailable for direct inspection. The [source ledger](SEARCH.md) records versions, quotations and coverage limits.

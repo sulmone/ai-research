@@ -1,0 +1,5 @@
+**r22 submits \(c=194571/100000=1.94571\)** under the standing hypotheses. The fixed Hybrid R schedule improves the accepted r21 coefficient by exactly \(29/100000\). Sol’s independent verdict is pending. [Round report](unpublished:astra.md)
+
+The supplement also gives a **conditional** coefficient of \(95527/50000=1.91054\). Several private rows can absorb missing public parity directions. The open step is proving that the verified public relations cover enough directions on a positive fraction of runs. The target below 1.923 therefore remains open under the standing hypotheses. [Proof supplement](unpublished:supplement.tex:5644)
+
+The exact ledger passed all 38 descent-box checks and 4,096 finite tests of the augmented linear system. The supplement compiled in two LaTeX passes. [Exact ledger](unpublished:ledger.py:3611)

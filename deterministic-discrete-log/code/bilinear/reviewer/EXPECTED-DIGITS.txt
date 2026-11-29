@@ -1,0 +1,3 @@
+Expanded Boolean count queries matching direct enumeration: 840
+Negative control truncate at p=7 (base,target,expected,observed): (2, 1, 2, 6)
+Negative control precision at p=7 (base,target,expected,observed): (1, 1, 6, 0)

@@ -1,0 +1,17 @@
+I have to stop you at the threshold: **the files were not actually included.** The prompt says "the files are inline below," but nothing follows — there is no `supplement.tex`, no `ledger.py`, no `sol-checker.md`, no `audit.py`/`audit-RESULT.md`, no `keybreak-sjtu.txt`, and no base `paper.tex`/`supplement-two-widths.tex` text in my context. I am a reviewer only and cannot run tools or open the working directory, so I have no data to inspect.
+
+That means I cannot honestly do any of the four requested tasks:
+
+1. **Reused base lemmas / hypotheses.** I can't list which lemmas the `<2.495` design carried over, nor check whether their hypotheses survive the "second parameter choice" (original density floors, raw search at internal level two). The whole point of this round is that changing from the width-optimized design back to KeyBreak's density floors can silently violate a side condition of a reused lemma (e.g., a floor/width compatibility bound, or a positivity hypothesis in the level-two search lemma). Without the text I cannot certify none is broken.
+
+2. **Uncharged cost / non-fixed-positive-power margin.** The stated headroom is `0.000081484337`. A headroom that small is exactly where an uncharged rounding term, a slack that scales like `1/log` or `log log / log` rather than a fixed positive power of the modulus, or an un-propagated error from the level-two raw search would eat the margin. I cannot locate or rule out such a term without `ledger.py` and the binding-row derivation.
+
+3. **Recompute binding row + top two runners-up.** This requires the 512 private rows and 14 public/backend rows (or at least the ledger that generates them). None are present, so I cannot reproduce the claimed binding row (raw search, internal level two) or rank the runners-up, and therefore cannot confirm the binding row is actually the binding one.
+
+4. **"Below 2.483" wording at every admissible slack.** The claim is `c < 2.483` with `c = 79700976721/32099715000 ≈ 2.4829185`. Note `2.483 − 2.4829185 ≈ 0.0000815`, consistent with the quoted headroom — but this is a *point* value. "Safe at every admissible slack" demands checking the sup over the admissible slack interval, not one representative value. With a margin of ~8×10⁻⁵, a wording that is safe at nominal slack can fail at the adverse endpoint. I cannot evaluate the endpoint without the files.
+
+The prior approvals you cite (Sol: ESTABLISHED; Codex: ESTABLISHED page-by-page, all 526 rows recomputed) are reassuring but are not substitutes for this committee's independent adversarial check — and I specifically cannot defer to them when the artifacts behind them are absent.
+
+**Verdict: GAP (unable to confirm).**
+
+Exact remaining statement to close it: resend with the actual contents of `supplement.tex`, `ledger.py`, `sol-checker.md`, `audit-RESULT.md`+`audit.py`, `keybreak-sjtu.txt`, and the two base files, each as untrusted inline data (or as paths I may read). On receipt I will (a) list every reused base lemma and flag any whose hypotheses fail under the original-density-floor / level-two-raw-search parameters; (b) hunt specifically for a slack term that is not a fixed positive power of the modulus; (c) recompute the binding row and the top two runners-up from the ledger; and (d) take the supremum of `c` over the full admissible slack range to confirm or refute `< 2.483`. Until then the `< 2.483` claim — and its ~8.15×10⁻⁵ headroom — is unverified, conditional or not on Dirichlet GRH + corrected KeyBreak.

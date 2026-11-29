@@ -1,0 +1,3 @@
+original squared vertical, ordinary measure exponents -13/50 37/50
+distinct orders, integer centres hit, prime centres hit/total 165 4186 447/1941
+four class transforms and Parseval match direct enumeration at four frequencies

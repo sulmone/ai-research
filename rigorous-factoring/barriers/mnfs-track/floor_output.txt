@@ -1,0 +1,41 @@
+==============================================================================================================
+MNFS floor script for T3 (Lambda units).  GNFS (64/9)^(1/3) = 1.9229994271   Coppersmith = 1.9018836119
+==============================================================================================================
+(a) single-field terminal balance, delta = 0, every other charge free
+    descent tier at parent L[b] (T3 floor-round elimination)   1.9229994  D=0.9615  binds: dependence 2D, terminal tier (draws, tests) 
+   exact: c=1.9229  9c^3-64 = -0.009927
+   exact: c=1.9231  9c^3-64 = +0.010042
+(b) k = L[delta] fields sharing one rational form, other charges free
+    global relation collection (Astra/Coppersmith form)            1.9018836  kappa=1.4018 e=0.9509 r=0.9509 a=0.8259 delta=0.1250
+    descent tier, rows D+X, D+A, 2D (per-request box pays r only) 1.9010629  D=0.9505  binds: dependence 2D, terminal tier (draws, tests) 
+    global form + products and roots 35D/17                        1.9105179
+    descent tier + products and roots 35D/17                   1.9103697  D=0.9279  binds: products and roots 35D/17, terminal tier (draws, tests) 
+    guards at the (b) descent optimum: {'kappa': 1.4499, 'r': 0.8836, 'a': 0.8206, 'delta': 0.1293, 'e': 0.9175, 'X': 0.9514, 'A': 0.8206, 'point floor A<36k/25': True, 'joint floor X<25k/12': True, 'G.38 e k^2>6/5': True, 'G.57 1/k^3<15/4': True}
+(c) add back the old-field charges (old near, private screen, backend)
+    Relaxation: chain above tier 1, bridges, entry/cleanup, probes, signs: free;
+    old near rational cutoff v_r = infinity unless stated.  Lower bounds.
+  -- checks against the supplement --
+    r15 contact (26) re-solved: c* = 1.996390458118 (supplement: 1.996390458118005..6)
+    model, r15 sweep v_r<=c, delta=0                           1.9963905  D=0.7649  binds: terminal tier (draws, tests), roughness sweep v_r, old near + private screen 
+    model, r16 reach bound v_r = (117/20) D, delta=0           1.9553562  D=0.8240  binds: terminal tier (draws, tests), old near + private screen (r16 proves >= 1.955 with bridges)
+    closed form, GNFS tier + private screen only: 1.9454865970 at D = 0.844844
+  -- results --
+    c0: delta=0 (r16 family, v_r=inf)                          1.9464277  D=0.8426  binds: terminal tier (draws, tests), old near + private screen 
+    c1: MNFS on rational requests; obstruction ignored at old near 1.9463663  D=0.8426  binds: terminal tier (draws, tests), old near + private screen 
+    c2: MNFS on rational requests; obstruction imposed (old near 1 field) 1.9463663  D=0.8426  binds: terminal tier (draws, tests), old near + private screen 
+    c3: c2 with r15 sweep v_r <= c                             1.9963905  D=0.7649  binds: terminal tier (draws, tests), roughness sweep v_r, old near + private screen 
+    c4: c2 + top-level MNFS: private arrival -delta, old cutoff D-delta 1.9367106  D=0.8641  binds: terminal tier (draws, tests), old near + private screen 
+    c5: tier + private screen only (old near free), MNFS       1.9453742  D=0.8447  binds: terminal tier (draws, tests), private screen D+min P 
+    c2 terminal optimum: {'kappa': 1.4303, 'r': 0.8426, 'a': 0.8349, 'delta': 0.0077, 'e': 0.9732, 'X': 1.1038, 'A': 0.8349, 'point floor A<36k/25': True, 'joint floor X<25k/12': True, 'G.38 e k^2>6/5': True, 'G.57 1/k^3<15/4': True}
+  -- what would have to change --
+    delta=0 tier: no private price suffices; the tier alone forces c >= 1.9229994 (row a)
+    private ECM price multiplier lambda needed for c < 1.92300 (MNFS tier): lambda < 0.8857  (min P = 1.0151 vs now 1.1006)
+    MNFS gain at fixed column exponent D (phi_t GNFS - phi_t MNFS):
+      D=0.80: gnfs 1.169487  mnfs 1.169487  gain +0.000000
+      D=0.84: gnfs 1.107587  mnfs 1.107549  gain +0.000038
+      D=0.85: gnfs 1.093371  mnfs 1.092979  gain +0.000392
+      D=0.88: gnfs 1.053379  mnfs 1.049849  gain +0.003530
+      D=0.92: gnfs 1.005533  mnfs 0.993547  gain +0.011987
+      D=0.95: gnfs 0.973186  mnfs 0.951285  gain +0.021901
+    hypothetical public-row design (rows need no private screen; E.5 must change):
+      = global form + 35D/17: 1.9105179   (delta=0 analogue: 1.9240467)

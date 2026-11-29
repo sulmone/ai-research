@@ -1,0 +1,2 @@
+Strict comparators, including rejected assignments: 1364
+Positive-index logs matching both the kernel and the dense polynomial: 1142

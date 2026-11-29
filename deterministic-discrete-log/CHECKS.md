@@ -1,6 +1,31 @@
 # Release checks
 
-The package has two Lean environments. The counting project uses Lean 4.33.1. The restricted notes use Lean 4.35.0. The six PDFs are paper proofs. Their clean text rebuilds check the documents, while the Lean checks apply to the declarations listed below. [Counting modules](code/counting/modules.txt) · [Restricted notes](notes/README.md) · [Conditional proof](review/conditional-replay.md)
+The bilinear paper's checks are described first. The rest of the package has two Lean environments. The counting project uses Lean 4.33.1. The restricted notes use Lean 4.35.0. The six earlier PDFs are paper proofs. Their clean text rebuilds check the documents, while the Lean checks apply to the declarations listed below. [Counting modules](code/counting/modules.txt) · [Restricted notes](notes/README.md) · [Conditional proof](review/conditional-replay.md)
+
+## Bilinear paper
+
+The bilinear paper is a paper proof. Its finite checks are fourteen Python scripts and one Lean module. The scripts come from the reviewer system and from the audits, each with the output that its author recorded. [Driver](code/bilinear/verify.sh) · [Scripts and expected outputs](code/bilinear/) · [Review record](review/bilinear/README.md)
+
+```sh
+sha256sum --quiet --check SHA256SUMS
+code/bilinear/verify.sh --pdf
+```
+
+The driver needs Python 3.10 or later and PARI/GP on `PATH`. It copies the scripts to a temporary directory, runs each with `python3 -IB` and one OpenMP thread, and compares each output with its expected file byte for byte. With `--pdf` it also runs [paper/build-bilinear.sh](paper/build-bilinear.sh). That script builds `bilinear.pdf` and fails on any LaTeX warning or box warning. The driver compares the extracted text with the staged PDF. This needs pdfLaTeX, latexmk, `xurl` and Poppler. The Lean module uses the same toolchain and Mathlib packages as the counting project.
+
+```sh
+LEAN_TOOLCHAIN_DIR=... MATHLIB_PACKAGES=... code/bilinear/reviewer/literal/verify-lean.sh
+```
+
+| Material | Check and evidence |
+|---|---|
+| Time and space theorems | Eight AI audits checked the reduction, the D.1 route, the transfers to Anthropic's and Mazor and Pass's engines, the chunked uniform construction, the elliptic-curve limitation, the priority question and, in a fresh replay, the space bounds. The earlier committees accepted the D.1 result and the Anthropic time transfer. A subsequent audit addressed polynomial space and uniformity. The second committee round voted 3/3 that the time bound is conditional only on Anthropic's theorems, and marked polynomial space a GAP and uniformity MINOR. The audit's own verdict closes both. A release round voted Carbon READY, Astra and Fable FIX FIRST; their edits are applied. Fable rated the space argument a GAP until replayed. A fresh replay, written without the earlier audits' code, then confirmed it (SPACE-CONFIRMED). Polynomial space and uniformity rest on two independent AI audits: the original space audit and a fresh replay whose key inequalities are checked in Lean. They remain paper arguments, with no human referee, conditional on Anthropic's theorems. [Review record](review/bilinear/README.md) |
+| Reviewer scripts | `orthogonality.py`, `digits.py`, `multiplier.py`, `moment.py`, `literal/graph.py`, `literal/verify.py`, `literal/driver.py` and `follow-up/extension_check.py`. They cover 7,709 unit pairs, 840 digit queries, 5,565 products, 301 moment pairs, 55 graphs with 3,460 traces, and 698 extension-field pairs. [Scripts](code/bilinear/reviewer/) |
+| Audit scripts | `audit.py`, `check_f9.py`, `check.py`, two `check_space.py` and `check_chunks.py`. They cover comparators, $\mathbb F_9$, 3,314 weighted queries, 6,859 partition matrix entries, the $x_0=18$ schedule boundaries up to $j=64$, the Mazor–Pass interpolation and 216 pairing products. [Scripts](code/bilinear/audits/) |
+| Space replay in Lean | `Replay.lean` checks, from the one-level recurrence, that the chunk error stays below half the contraction margin for every $N\ge2^{1048576}$, and that the accumulated error is $o(N/\sqrt{\log_2 N})$ with an explicit threshold for each tolerance. Its seven theorems use only the standard axioms. It does not cover the network, the Appendix B identities, the Hoeffding bound or the Mazor–Pass argument. Run `NOTES_TOOLCHAIN=... NOTES_PACKAGES=... code/bilinear/space-replay/verify-lean.sh` with the restricted notes' Lean 4.35.0 environment. [Module and log](code/bilinear/space-replay/) · [Replay audit](review/bilinear/audits/space-replay/RESULT.md) |
+| Lean module | `Bilinear.lean` proves the field filter, the filtered double sum, the count recovery, the bit expansion, the two-adic lift and the block product. Its seven theorems use only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts it. It does not cover network sizes, the engines or the full composition. [Module and log](code/bilinear/reviewer/literal/) |
+
+**Staging replay, 29 November 2026.** All fourteen outputs matched byte for byte. The Lean module compiled with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, and its output matched `lean.log`. Both PDFs rebuilt with no LaTeX warnings and matching text. Three expected files differ from the audits' raw logs. `audits/followup/EXPECTED-check_f9.txt` drops one resource-wrapper line. `audits/ecdlp/EXPECTED-check_chunks.txt` was recorded at staging, because that audit kept no log; it matches the audit's reported 216 products. `reviewer/literal/EXPECTED-GRAPH.txt` is empty, because `graph.py` prints nothing. `verify-lean.sh` now reads its toolchain and package paths from the environment.
 
 ## Reproduce
 
@@ -20,7 +45,7 @@ sha256sum --quiet --check SHA256SUMS
 ./code/verify.sh all
 ```
 
-The `papers` mode runs the bundled finite checks and rebuilds all six PDFs. The `notes` mode runs the three Lean proofs for the restricted notes. The `counting` mode rebuilds the counting modules and runs their named kernel checks. For a first counting run without a Formalpedia object cache, follow the [counting project's bootstrap instructions](code/counting/README.md). It checks public source hashes before applying the pinned edits. It uses the prebuilt Mathlib libraries. [Reconstruction files](code/counting/pins/) · [Public Formalpedia revision](https://github.com/prove2me/formalpedia/tree/627eb1723e317cb70e78faccd41396ac0f5287d4)
+The `papers` mode runs the bundled finite checks and rebuilds the six earlier PDFs. It does not run the bilinear driver above; run that separately. The `notes` mode runs the three Lean proofs for the restricted notes. The `counting` mode rebuilds the counting modules and runs their named kernel checks. For a first counting run without a Formalpedia object cache, follow the [counting project's bootstrap instructions](code/counting/README.md). It checks public source hashes before applying the pinned edits. It uses the prebuilt Mathlib libraries. [Reconstruction files](code/counting/pins/) · [Public Formalpedia revision](https://github.com/prove2me/formalpedia/tree/627eb1723e317cb70e78faccd41396ac0f5287d4)
 
 ## What was checked
 

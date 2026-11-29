@@ -1,0 +1,3 @@
+**r19 established at \(1946427657089793/10^{15}=1.946427657089793\)** under the stated assumptions. The original-guard schedule also passed at \(1.94643271\). The one-bank cost model’s exact infimum lies strictly between \(1.946427657089792\) and \(1.946427657089793\).
+
+Both local ledgers passed. No second-machine r19 results were available. [Verdict]( sol.md) · [Exact checker](unpublished:check-sol.py:3403)

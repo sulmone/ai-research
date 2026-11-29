@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[lemma]{Hypothesis}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F_2}
+\title{Coverage track: what is proved about $\mathrm H_{\rm cov}$, and what remains}
+\author{Builder note, 2026-11-28 (coverage-track)}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} Lemmas~\ref{lem:tri}, \ref{lem:codim},
+\ref{lem:dilution}, \ref{lem:design}, \ref{lem:scaling} and
+Propositions~\ref{prop:kpoint}, \ref{prop:csigma} are proved here in full.
+Theorem~\ref{thm:pivot} is proved \emph{conditional} on
+Hypothesis~\ref{hyp:piv}. No statement here proves
+$\mathrm H_{\rm cov}(\kappa)$ for any $\kappa$.
+
+\paragraph{Setting.} As in \texttt{leverB-public-rows/lemma.tex}: a common
+public setup, a registry $V\cong\F^{C}$ of parity columns, $C=L[D]$, public
+rows (ordinary relations, ratio one) and private rows (E.4 blocks). $Q$ is a
+public sampler law, $S$ the law of one completed private row, $U,U_i$
+independent $Q$-draws, $W_m=\langle U_1,\dots,U_m\rangle$,
+$p_\ell=\Pr_Q(\ell U=1)$ for $\ell\in V^*$. Every relation lives in one
+field. ``Lemma~A'' is the mixed split (leverB Lemma~1, supplement r20).
+
+\section{Rank without parity: pivots}
+
+\begin{lemma}[Triangular rank]\label{lem:tri}
+Fix a total order on the columns and a set $K$ of columns. Suppose that for
+each column $x\notin K$ there is a row $r_x$ in a set $P$ of rows with
+$(r_x)_x=1$ and $(r_x)_y=0$ for every column $y>x$, $y\notin K$. Then
+$\operatorname{codim}\operatorname{span}P\le|K|$.
+\end{lemma}
+\begin{proof}
+Let $\pi:V\to\F^{V\setminus K}$ forget the columns in $K$. List the columns
+of $V\setminus K$ in decreasing order $x_1>x_2>\dots$. The matrix with rows
+$\pi(r_{x_1}),\pi(r_{x_2}),\dots$ and columns $x_1,x_2,\dots$ is
+lower unitriangular, because $\pi(r_{x_i})$ has a one at $x_i$ and zeros at
+all $x_j$ with $j<i$. So these rows are independent and $\pi(\operatorname{span}
+P)=\F^{V\setminus K}$. Hence $\dim\operatorname{span}P\ge C-|K|$.
+\end{proof}
+
+\begin{lemma}[Codimension criterion]\label{lem:codim}
+Let $P$ be public rows and $S_1,\dots,S_{m_s}$ private rows with
+$m_s>\dim W^\perp$, where $W=\operatorname{span}P$. Then the left kernel of
+the matrix $[P;S]$ has a vector with a private coordinate, and a uniform
+left-kernel vector has one with probability at least $1/2$.
+\end{lemma}
+\begin{proof}
+The projection of the left kernel to the private coordinates has dimension
+$d_s=m_s-\operatorname{rank}[P;S]+\operatorname{rank}P$ (supplement r20).
+Now $\operatorname{rank}[P;S]-\operatorname{rank}P=\dim((W+\langle S_i\rangle)/W)
+\le\dim(V/W)=\dim W^\perp<m_s$, so $d_s\ge1$. The kernel of the projection is
+a subspace of codimension $d_s$ in the left kernel, so a uniform kernel vector
+avoids it with probability $1-2^{-d_s}\ge1/2$.
+\end{proof}
+
+\begin{hypothesis}[Pivot supply, $\mathrm H_{\rm piv}(t_0)$; OPEN]\label{hyp:piv}
+Order columns by level (rational prime $p$ of size $L[t]$ and an algebraic
+ideal of norm $L[ta/r]$ have level $t$). With probability at least $3/4$ over
+the setup, for all but $L[t_0]$ registry columns $x$ of level $t\ge t_0$, the
+special-$q$ search at $x$ with child cutoffs of level $<t$ finds a relation
+with $x$ to the first power, within $\exp((X_t+o(1))\Lambda)$ draws, where
+$X_t$ is the tier cost of \texttt{floor\_mnfs.tier} at parent $L[t]$.
+\end{hypothesis}
+
+\begin{theorem}[Pivot design; conditional]\label{thm:pivot}
+Assume $\mathrm H_{\rm piv}(t_0)$. Let $K$ be the columns below the free
+level $t_0$ (rational and algebraic) plus the exceptions, with
+$|K|\le L[c_p+o(1)]$, and take $|K|+1$ private rows. Then the program
+finds, with probability at least $1/4$, a dependency with a private
+coordinate, and Lemma~A splits $N$ with conditional probability
+$1-2^{1-\omega(N)}$. In the relaxed ledger of \texttt{floor\_mnfs.py} its cost
+exponent is the maximum of: $t+\max(X_t,\text{tests}_t)$ over pivot levels;
+$c_p+\min_T\max(P(T),j_{\rm old}(T))$; $2D$; $35D/17$. The infimum is
+$1.9454866$ (one field or $L[\delta]$ fields; \texttt{pivot\_floor.py}).
+If every algebraic column is put in $K$ (the version whose pivot input is
+closest to KeyBreak Appendix~G), the infimum is $1.9464465$.
+\end{theorem}
+\begin{proof}
+Pivots exist for all non-exceptional columns of level $\ge t_0$, so
+Lemma~\ref{lem:tri} gives $\dim W^\perp\le|K|<m_s$. Lemma~\ref{lem:codim}
+gives the dependency; a uniform kernel vector (Wiedemann with random
+preconditioning, cost $2D$) has a private coordinate with probability
+$\ge1/2$. Pivot rows are ordinary relations, so they are public rows with
+ratio one, and Lemma~A applies unchanged. The cost rows are the stated
+charges; the numbers are computed by the script.
+\end{proof}
+
+\begin{remark}[Why pivots cannot reach 1.923 in this ledger]
+In any triangular certificate built from single relations, the first
+$|K|=L[c_p]$ pivot rows have all odd columns in a set of at most $2L[c_p]$
+columns. In the ledger the cheapest such set is the smallest columns, so these
+rows cost $c_p+X(c_p)$, where $X(c_p)$ is the terminal-tier cost at registry
+$L[c_p]$. The private rows cost $c_p+1.1006$. Both rows bind at
+$c_p=0.8448$, $c=1.9455$. This is exactly the terminal-tier balance of the
+present all-private design. It is a statement about the cost model, not a
+theorem about all algorithms.
+\end{remark}
+
+\section{Obstructions to $\mathrm H_{\rm cov}$ as stated}
+
+\begin{lemma}[Field dilution]\label{lem:dilution}
+Let $\pi_j$ project onto the algebraic columns of field $j$, let
+$s_j=\Pr(\pi_jS\ne0)$, and let $w_j=\Pr_Q(U\text{ comes from field }j)$.
+If (33) holds with $(K,\eta)$, then $s_j\le Kw_j+\eta$.
+\end{lemma}
+\begin{proof}
+Apply (33) in subspace form to $W=\ker\pi_j$. A relation from another field
+has $\pi_jU=0$, so $Q(W^c)\le w_j$. \emph{(This observation is due to the
+committee round coverage-1128, r1/astra.md; it is checked here.)}
+\end{proof}
+
+\noindent So if the private row always uses one fixed old field with
+$s_j\ge\eta+c$ and the $L[\delta]$ fields are balanced, then $K\ge
+L[\delta-o(1)]$. Tying $\kappa\ge\delta$ in the leverB model gives
+$1.9240485$ at $\kappa=0$, above $(64/9)^{1/3}$ (\texttt{dilution\_floor.py}).
+If the private field is drawn uniformly from the $L[\delta]$ fields, the
+lemma gives no loss, and the leverB value $1.9105179$ stands as a
+conditional target (each field then needs the old-field machinery).
+
+\begin{lemma}[Designing away known functionals]\label{lem:design}
+Let $A:V\to\F^r$ be a known linear map and let $S_1,\dots,S_{r+1}$ be
+completed private rows. A nonempty subset $I$, chosen from public data, has
+$A(\sum_{i\in I}S_i)=0$, and Lemma~A holds for dependencies that contain the
+aggregate row $\sum_{I}S_i$ with root $\prod_I h_i$. For every $\ell\notin
+A^*(\F^r)$ the requirement (33) on the aggregate is unchanged in form, and
+its right side is in effect $\min_{h\in A^*(\F^r)}p_{\ell+h}$.
+\end{lemma}
+\begin{proof}
+The $r+1$ vectors $AS_i$ in $\F^r$ are dependent. $S_i$ is computed from the
+released $R_i$, so $I$ is a function of the public transcript. The $\mu_N$
+action on one $h_i$, $i\in I$, fixes the transcript and moves $\prod_I h_i$
+through its fibre, so Lemma~A's proof applies. For $h\in A^*(\F^r)$,
+$(\ell+h)(\sum_IS_i)=\ell(\sum_IS_i)$, so every lift has the same left side.
+\end{proof}
+
+\begin{proposition}[$k$-point indistinguishability]\label{prop:kpoint}
+Let $\mu$ be a law on $V$, $\ell\in V^*$, $k\ge0$, $\varepsilon<1/4$. Suppose
+$|\Pr_\mu(\ell U=0\mid U_T=\mathbf 1)-\tfrac12|\le\varepsilon$ for every set
+$T$ of at most $k$ columns with $\Pr_\mu(U_T=\mathbf1)>0$ (including $T=\emptyset$).
+Let $\mu'=\mu(\,\cdot\mid\ell U=0)$. Then $p_\ell(\mu')=0$, and for every
+such $T$,
+\[
+\frac{1-2\varepsilon}{1+2\varepsilon}\le
+\frac{\Pr_{\mu'}(U_T=\mathbf 1)}{\Pr_\mu(U_T=\mathbf 1)}\le
+\frac{1+2\varepsilon}{1-2\varepsilon}.
+\]
+\end{proposition}
+\begin{proof}
+$\Pr_{\mu'}(U_T=\mathbf1)=\Pr_\mu(U_T=\mathbf1)\Pr_\mu(\ell U=0\mid
+U_T=\mathbf1)/\Pr_\mu(\ell U=0)$, and both conditional probabilities lie in
+$[\tfrac12-\varepsilon,\tfrac12+\varepsilon]$.
+\end{proof}
+
+\noindent\emph{Use.} Lemma~B, ``parity stability'' between one- and
+two-prescribed-ideal samplers, and every Appendix~G count are statements about
+$\le k$-point incidence probabilities with relative error far above any
+plausible $\varepsilon$. If the true relation law has small conditional bias
+for a heavy $\ell$ (the heuristic expectation), then $\mu'$ fits all these
+inputs and has $p_\ell=0$. In $\mu'$ the cofactor parity under a prescription
+$x$ is exactly $\ell(x)$, so stability also fails. So no argument from these
+inputs alone proves (33) for that $\ell$, even with $K=L[\kappa]$, or proves
+stability. This is the parity barrier in the form that applies here.
+
+\begin{lemma}[Scaling never flips total parity]\label{lem:scaling}
+Let the field degree $d$ be odd and let $c\ne0$ be an integer such that the
+ideal $(c)$ is registry-smooth. For every point $P=(a,b)$, the relation at $cP$
+has parity vector $U(cP)=U(P)+v_c$, where $v_c$ is the vector of the trivial
+relation $(c,0)$, and $\mathbf 1(v_c)=0$ for the all-prime-columns functional.
+\end{lemma}
+\begin{proof}
+$cP$ gives $c(a-bm)$ and $c(a-b\alpha)$, so the vectors add. For a prime
+$p\mid c$, $(p)=\prod_i\mathfrak p_i^{e_i}$ with all residue degrees one
+(registry columns are degree-one ideals), so $\sum_ie_i=d$. The rational
+column contributes $1$, the algebraic columns contribute $d$, and $1+d$ is
+even. Sign columns flip in pairs. Sum over $p\mid c$ with multiplicity.
+\end{proof}
+
+\noindent So the elementary pairing $n\leftrightarrow2n$ that gives odd
+Liouville parity for smooth integers has no analogue that flips
+$\mathbf 1$ for these relations.
+
+\section{A weaker sufficient condition}
+
+\begin{proposition}[$\mathrm C_\sigma$ suffices]\label{prop:csigma}
+Suppose there is a subspace $H\subseteq V^*$ (not necessarily known) with
+$\dim H<L[\sigma]$ and
+\[
+\sum_{\ell\notin H}(1-p_\ell)^m\le\tfrac14 .
+\]
+Then with $L[\sigma]$ private rows and $m$ public draws, a dependency with a
+private coordinate exists with probability at least $3/4$, and a uniform
+kernel vector contains one with conditional probability at least $1/2$.
+\end{proposition}
+\begin{proof}
+$\Pr(W_m^\perp\not\subseteq H)\le\mathbb E|W_m^\perp\setminus H|=
+\sum_{\ell\notin H}\Pr(\ell U_i=0\ \forall i)=\sum_{\ell\notin H}(1-p_\ell)^m$.
+On $W_m^\perp\subseteq H$, $\dim W_m^\perp<L[\sigma]$, and
+Lemma~\ref{lem:codim} applies.
+\end{proof}
+
+\begin{remark}
+(i) The private rows cost $\sigma+1.1006$, so at the target $c=1.9105$ any
+$\sigma\le0.8099$ is free. (ii) $\mathrm C_\sigma$ needs no comparison with
+$S$; per-field strata remove the dilution of Lemma~\ref{lem:dilution}.
+(iii) A world in which the relations are restricted to $\{U\in W_0\}$ with
+$\operatorname{codim}W_0=k$ keeps a fraction about $2^{-k}$ of them, so
+$k\le\log_2(\#\text{relations})=O(\Lambda)\ll L[\sigma]$. Such twisted worlds
+satisfy $\mathrm C_\sigma$; Proposition~\ref{prop:kpoint} with one $\ell$ does
+not refute it. (iv) It is still open. With $\#\{\ell\}=2^{L[D]}$ and
+$m=L[D+\kappa]$, the sum forces $p_\ell\ge L[-\kappa]$ for all heavy $\ell$
+outside $H$, which is again a parity statement for most heavy $\ell$. Laws
+with $L[o(1)]$-close $k$-point marginals and an annihilator of dimension far
+above $L[\sigma]$ exist (pair the odd columns inside disjoint blocks), so
+$k$-point counts with $L[o(1)]$ tolerance cannot prove it either.
+\end{remark}
+
+\paragraph{References.} KeyBreak, \emph{Provable Integer Factorization via
+Multilevel Descent}, 26 Nov 2026 (\texttt{sjtu.pdf}): Thm.~3.1, Thm.~G.1,
+Lemmas G.4, G.9, (E.27). T3 supplement r20, (33)--(34). leverB-public-rows
+\texttt{lemma.tex}. Committee round coverage-1128, \texttt{r1/astra.md}
+(field dilution, subset-sum design).
+\end{document}

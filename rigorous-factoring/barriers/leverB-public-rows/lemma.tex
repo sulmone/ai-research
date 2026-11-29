@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[lemma]{Hypothesis}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F_2}
+\title{Lever B: public rows, the mixed split, and the coverage gap}
+\author{Builder note, 2026-11-28 (leverB-public-rows)}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} Lemma~\ref{lem:split} is proved (it restates
+supplement r20, ``What a public row must contribute''). Lemma~\ref{lem:small}
+is a proof sketch from existing counts. Hypothesis~\ref{hyp:cov} is the
+missing input. It is \emph{open}. Proposition~\ref{prop:liouville} shows
+that it contains a parity-barrier statement. Theorem~\ref{thm:floor} is
+the conditional floor.
+
+\paragraph{Setting.} Fix a good common public setup $\mathcal S$: the
+fields (the old field among them), the probes, and a registry $V\cong\F^{D}$
+of parity columns, $D=\exp((b+o(1))\Lambda)$, with the column types
+of [K, (E.27)]. A \emph{row} is a verified identity
+$R\equiv q\prod_{j,P}(a_P-b_Pm_j)^{c_{j,P}}\pmod N$ [K, (E.3)] with parity
+vector $v\in V$. A row is \emph{private} if $R=h^2$ with $h$ an E.4
+padded private block. It is \emph{public} if a unit $t$ with $t^2\equiv R$
+is known from public data. Ratio one, $t=1$, is allowed.
+
+\begin{lemma}[Mixed split; proved]\label{lem:split}
+Suppose that every choice before the first private multiplication uses
+only the public transcript and independent coins. Let $I$ be a dependency
+whose private part $I_{\rm pr}$ is nonempty, and let $Y$ be the verified
+public root of $\prod_{i\in I}R_i\prod_{i\in I_{\rm pub}}t_i^{-2}$. Then
+\[
+\Pr\Bigl(1<\gcd\Bigl(\prod_{i\in I_{\rm pr}}h_i-Y,\;N\Bigr)<N\;\Big|\;
+\text{public transcript}\Bigr)=1-2^{1-\omega(N)}\ \ge\ \tfrac12 .
+\]
+\end{lemma}
+\begin{proof}[Proof]
+[K, Thm.~E.5] applies with no change. Public rows have no private block,
+so the $\mu_N$ action on the retained private blocks keeps the transcript,
+$I$ and $Y$ fixed. Fix all selected private roots but one, and move that
+one through its fibre. Then $Y^{-1}\prod_{I_{\rm pr}}h_i$ is uniform in
+$\mu_N$, and only $\pm1$ fail.
+\end{proof}
+
+\paragraph{Coverage.} Let $S\in V$ have the law of one completed private row
+given $\mathcal S$. Let $U_1,U_2,\dots$ be independent draws from a public
+law $Q$. By [T3 supplement r20, (33)--(34)], the bound
+\begin{equation}\label{eq:33}
+\Pr(\ell S=1)\le K\,\Pr_Q(\ell U=1)+\eta/2\qquad(\text{all }\ell\in V^{*})
+\end{equation}
+gives $\Pr(S\in\langle U_1,\dots,U_m\rangle)\ge 1-\eta-KD/(m+1)$.
+Hence $m=\lceil 4KD\rceil$ and $\eta\le 1/4$ give a dependency with a
+private coordinate with probability at least $1/2$.
+
+For $x\in V$ (a column) write $\pi_Q(x)=\Pr_Q(U_x=1)$. For $\ell\in V^*$
+write $\pi_Q(\ell)=\sum_{x\in\operatorname{supp}\ell}\pi_Q(x)$.
+
+\begin{lemma}[Small-weight coverage; sketch]\label{lem:small}
+Let $Q$ be the law of an ordinary relation of the public fields: a uniform
+point of the box, conditioned on both sides being registry-smooth. Assume
+these three bounds, uniformly in registry columns $x\ne y$:
+\begin{itemize}
+\item[(i)] $\Pr_Q(U_x=U_y=1)\le K_2\,\pi_Q(x)\pi_Q(y)$;
+\item[(ii)] every atom type $\tau$ of the private tree has
+ $\Pr(\text{the registry part of a $\tau$-atom is odd at }x)\le K_1\pi_Q(x)$;
+\item[(iii)] the expected number of atoms of $S$ is at most $n_{\rm at}$.
+\end{itemize}
+Then every $\ell$ with $\pi_Q(\ell)\le 1/(2K_2)$ satisfies (\ref{eq:33}) with
+$K=2K_1n_{\rm at}$ and $\eta=0$.
+\end{lemma}
+\begin{proof}[Sketch]
+Extend $\ell$ by zero to the columns that are not in the registry. Every
+non-registry ideal of a completed tree occurs an even number of times.
+Thus $\ell S=\sum_{\text{atoms}}\ell(\text{atom}|_V)$, and a union bound
+gives $\Pr(\ell S=1)\le K_1n_{\rm at}\pi_Q(\ell)$.
+
+For $U$, let $Z$ be the number of odd columns of $U$ in
+$\operatorname{supp}\ell$. Then $\mathbf 1[Z\text{ odd}]\ge Z-2\binom Z2$.
+Hence $\Pr_Q(\ell U=1)\ge\pi_Q(\ell)-K_2\pi_Q(\ell)^2\ge\pi_Q(\ell)/2$.
+
+Inputs (i)--(ii) are counts of smooth points with one or two prescribed
+ideal divisors, in a box or in a special-$q$ lattice. [K, App.~G]
+(G.6, G.9, G.25) gives such counts under Dirichlet GRH, with
+Younis for the short intervals. We expect $K_1,K_2,n_{\rm at}=e^{o(\Lambda)}$.
+This has not been checked against the exact G.9 hypotheses.
+\end{proof}
+
+\begin{hypothesis}[Coverage, $\mathrm{H}_{\rm cov}(\kappa)$; OPEN]\label{hyp:cov}
+For $Q$ as in Lemma~\ref{lem:small} and on a set of setups of probability
+at least $3/4$, (\ref{eq:33}) holds for \emph{every} $\ell\in V^*$ with
+$K=\exp((\kappa+o(1))\Lambda)$ and $\eta\le1/4$.
+\end{hypothesis}
+
+\begin{proposition}[H$_{\rm cov}$ contains a Liouville bound]\label{prop:liouville}
+Let $\mathbf 1\in V^*$ be the sum of all registry columns. Up to the sign
+and $Q$ columns, $\mathbf 1(U)$ is the Liouville parity
+$\lambda(|G(P)|)\lambda_K((a-b\alpha))$ of the relation. Also
+$\mathbf 1(S)=\sum_{\text{atoms of }S}\lambda\text{-parity(atom)}$, because
+the top pair $(u,v)$ contributes $2k\equiv0$. So
+$\mathrm{H}_{\rm cov}(\kappa)$ implies: if the private row has odd total
+Liouville parity with probability at least $\eta$, then
+\[
+\Pr_Q\bigl(\lambda(|G(P)|)\,\lambda_K((a-b\alpha))=-1\bigr)\ \ge\
+e^{-(\kappa+o(1))\Lambda}\,\eta/2 ,
+\]
+for smooth relations of the fixed fields.
+\end{proposition}
+\begin{remark}
+The display is a parity-barrier statement for smooth values of a fixed
+binary form of degree $d\to\infty$. RH, Dirichlet GRH, Cureton--Thorner
+and Younis give first and second moments of incidences, that is
+Lemma~\ref{lem:small}. They do not give a lower bound for odd parity. For
+$\ell$ of large weight that includes small primes, ``exactly one odd
+column'' means that the value is a prime times a square. This is
+exponentially rare, so the Bonferroni route does not extend.
+\end{remark}
+
+\begin{lemma}[Legendre functionals; exact, harmless]\label{lem:legendre}
+On the certificate event of [K, Prop.~E.3], fix a prime $p\mid N$ and let
+$\mathfrak p=(p,\alpha-m)$ be the prime above $p$. The rule
+$v(\text{row})\mapsto[(q/p)\,\chi_{\mathfrak p}(\gamma)=-1]$ is a
+well-defined linear functional $\ell_p$ on the span of the atom-product
+vectors. It vanishes on every private or public row, because
+$(R/p)=(h^2/p)=1$ or $(t^2/p)=1$. On the closed subtree $T(p')$ of a
+rational top prime $p'$, it takes the fixed value $[(p'/p)=-1]$.
+\end{lemma}
+\begin{remark}
+Lemma~\ref{lem:legendre} is the exact obstruction to the cheap closed-pair
+law $U=T_1(p')+T_2(p')$ (design a$''$ in RESULT.md). It is harmless,
+because the top primes of $S$ satisfy $\prod_t(p_t/p)=(uv/p)=1$.
+For that law, (\ref{eq:33}) is equivalent, up to $K=O(k)$, to an
+\emph{inverse statement}: every $\ell$ that is nearly constant on the
+descents of each $p'$ is nearly a product of the $\ell_p$ on the top law
+of $S$. This is a generation theorem for the parity space modulo the
+Legendre directions, and it is open.
+\end{remark}
+
+\begin{theorem}[Conditional floor]\label{thm:floor}
+Assume $\mathrm{H}_{\rm cov}(\kappa)$. Use one private target and
+$\lceil4KD\rceil$ ordinary relations from $L[\delta]$ fields sharing one
+rational form, with the old field among them. Keep the products row
+$35(D+\kappa)/17$ and the prescribed sparse solve $2D+\kappa$. Then the
+relaxed cost model (chain, bridges, entry, cleanup and probes free, as in
+the mnfs-track (c) rows) has infimum $f(\kappa)$, with
+$f(0)=1.9105179$, $f(0.005)=1.9180516$, and $f(\kappa)<(64/9)^{1/3}$ iff
+$\kappa<0.00833$. With $\delta=0$ the infimum is
+$f_1(0)=1.9240469>(64/9)^{1/3}$. The private target costs
+$\min_T\max(P(T),j_{\rm old}(T))=1.1006$ and never binds.
+(Numbers: \texttt{leverB.py}.)
+\end{theorem}
+
+\paragraph{References.}
+[K] KeyBreak, \emph{Provable Integer Factorization via Multilevel Descent},
+26 Nov 2026, \S\S2.1, 5.4, App.~E.4--E.6, App.~G.
+T3 supplement r20, \S``Point orders in a continuation and coverage by
+public rows'', (33)--(34).
+J.~Lee and R.~Venkatesan, J.\ Number Theory 187 (2018), 92--159,
+Thm.~2.3 and Conj.~7.82.
+\end{document}

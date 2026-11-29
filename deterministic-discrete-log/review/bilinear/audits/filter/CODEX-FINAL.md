@@ -1,0 +1,5 @@
+**HOLDS-CONDITIONAL.** Assuming Theorem D.1 as stated, the reduction decides subgroup membership and returns the least prime-field discrete logarithm in \(2^{O(b/\sqrt{\log b})}\) deterministic bit operations and polynomial space, including for nonprimitive bases. It needs only one linear-edge integer multiplier per contraction. The unproved Lean premise `AppendixD4.Closed` makes a stronger promise than this reduction requires.
+
+All three scripts matched their expected output byte for byte on CPU 78. The literature search found the same bilinear kernel in Meletiou’s 1993 paper, which credits Wells (1984). Priority for the full contraction-based bound remains open. [Meletiou, Eqs. (7)–(10)](https://www.dml.cz/bitstream/handle/10338.dmlcz/107463/ArchMathRetro_029-1993-1_5.pdf)
+
+[Full referee report](RESULT.md) · [Short verdict](CODEX-FINAL.md) · [Replay log](unpublished:rb-bilinear-filter/replay.log)

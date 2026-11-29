@@ -1,0 +1,9 @@
+**Vote: 1.94571 (r22–r23), under the standing analytic and short-probe premises.** Fable’s dissent on the fixed schedules no longer stands.
+
+1. **Recurrence.** The audit answers all five objections. I reproduced `checks.out`. The exact box checks give \(g<sy\), \(8yb>2a\), and positive area and period margins. The pair exponent \(16+4s\) gives 24 or 28. At r20 the smallest net area surplus is \(1.0000766\ldots\,\xi\), at cleanup 20, enough for the mean to exceed \(D^{6A}\) eventually. Truncating each incoming band at \(3\mu_I/2\) keeps the actual same-field bad-child indicator linear. Cauchy–Schwarz costs \(D^{-3A/2}\) on the tail. The profile ratio gives at most \(D^3\) per level, hence \(D^{358-3A/2}\le D^{-A}\) across 119 levels. On the old draw, Markov and a union cover polynomially many cells. Across 252 banks, independent proposals within each bank give total miss probability at most \(252B(v)2^{-n}=o(1)\) before adaptive requests.
+2. **Guard (29).** Convincing. KeyBreak’s internal pair query uses one child and two parents. \(Y_2Y_1^2\) bounds both the distinct-prime modulus and the inverse event probability, including rank two at a repeated parent. Top private divisibility imposes no coefficient equation. This pays the conditioning and initialization costs on pp. 109, 123 and 126.
+3. **Lowest rung.** I also checked the frozen r22 residual argument and replayed its ledger. Both residuals pass size gates before either capped r20 call. Failed draws are charged. All 37 cleanups and the entry tie at 1.94571. [Frozen r22 witness](../../../frozen/supplement-r22.tex:5654)
+
+### Next steps
+
+Extract the fixed-schedule recurrence as a reusable lemma. Its first checkable milestone is deriving the r20 and r22 loss exponents from one statement.

@@ -1,0 +1,39 @@
+%% rounds/r17.tex -- round 17.  Audited; dispute resolved 29 Nov 2026.
+\section{Round 17: the exact floor of successive bridges}\label{sec:r17}
+\statusline{r17}
+
+\paragraph{Idea.} Keep the bridges of r16 and let their number and the
+number of ordinary tiers grow. Find the exact infimum of these charges and
+a fixed rational program just above it. The round also writes out three
+red-team requests: the high-frequency bound (7) as an explicit lemma, the
+cost of the public H.3 calls, and the moments (23)--(25) for the wider
+boxes.
+
+\paragraph{Parameters.} The close witness has $m=2^{65}$, $\xi=10^{-23}$,
+$l=t'=.707106781186547524401$, $\kappa=1.0945627376\ldots$,
+$b=.8238944520\ldots$, $T=.6615168280\ldots$ and $v=5.8361136650\ldots$
+(exact decimals in the source), $215$ ordinary tiers and $37$ bridges.
+A smaller program with $100$ tiers and $11$ bridges gives $9777/5000$.
+
+\paragraph{Proof points.} \PROVED\ Bound (7) under ordinary RH from
+Younis's Lemma~2.3 up to height $X$, with error terms uniform for $l$ in a
+compact set \cite[\S12]{Sr}. \PROVED\ The moments (23)--(25) hold for the
+wider r17 boxes with $C'=28$. \PROVED\ Lower bound for any finite depth:
+the bridge parent bound reduces to a map with a unique fixed point
+$V\in[5,5.84]$, an invariant ceiling for every admissible base. \PROVED\
+Matching upper construction with six starting banks. The exact infimum is
+the unique root $c_\star$ of (27), with
+$1.955393695276215<c_\star<\cexact{r17}$ \cite[\S\S21--22]{Sr}.
+\GAP\ (source) Shared work across fields and other predicates need new
+estimates.
+
+\paragraph{Ledger.} All $215$ ordinary tiers tie at $\cexact{r17}$. The
+entry search of bridge 37 is second, about $1.395\times10^{-24}$ below.
+The program uses $1+252n$ fields and the prefix cap
+$(U_{\rm old}+1)(n+1)^{297}$.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED, for the fixed
+coefficient and the exact infimum, with one wording correction on the
+shape-draw row \cite{auditR}. One committee seat (Fable) disputed the
+uniformity across stacked banks; the audit \cite{recaudit} resolved this
+(Section~\ref{sec:lowerrungs}).

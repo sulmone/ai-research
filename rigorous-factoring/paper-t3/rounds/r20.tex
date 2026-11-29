@@ -1,0 +1,38 @@
+%% rounds/r20.tex -- round 20.  Audited; dispute resolved 29 Nov 2026;
+%% depends on guard (29), checked (audit rb-guard29, SAFE).
+\section{Round 20: a 119-level witness at the one-bank floor}\label{sec:r20}
+\statusline{r20}
+
+\paragraph{Idea.} Recompute the r19 auxiliary degree and widths at a
+slightly smaller budget. The ceiling recurrence (28) then reaches the same
+ceiling in $\nu=119$ cleanup levels. The round also proves two lemmas
+that test routes below the one-bank floor; neither lowers the fixed
+coefficient.
+
+\paragraph{Parameters.} As the right witness of r19, with $C$ replaced by
+$\cexact{r20}$ and all other independent inputs kept ($v=m=2^{65}$,
+$Q_g=10^{25}$, $\xi=10^{-22}$).
+
+\paragraph{Proof points.} \PROVED\ The fixed witness, including failed
+prefixes, the two prime debits at entry and the larger moment allowance
+with $\nu=119$ \cite[\S25]{Sr}. \PROVED\ An ECM continuation bound for
+the sampled point order (31)--(32), and a necessary trial exponent for
+growing continuations. \PROVED\ One designated private row: if every
+binary parity test satisfies $\Pr(\ell S=1)\le K\Pr_Q(\ell U=1)+\eta/2$,
+the private row lies in the span of $m$ public rows with probability at
+least $1-\eta-KD/(m+1)$, and a sparse solve recovers it (33)--(34).
+\GAP\ (source and audit) No public sampler meets the price, the parity
+tests and the known-root requirement together, so the conditional target
+$1.937642213371009990601261$ is not claimed.
+
+\paragraph{Ledger.} The rational entry and all $119$ cleanup searches tie
+at $\cexact{r20}$. The private screen is second, about $2.672\times10^{-22}$
+below. The gain over r19 is $182731/10^{21}$.
+
+\paragraph{Status.} Independent AI audit: ESTABLISHED \cite{auditR}. In
+the r20 committee round, two seats (Astra, Carbon) found $1.946428$
+established; the third (Fable) stopped at $1.998$ \cite{r20committee}.
+After the audit \cite{recaudit} of the $119$-level recurrence, Fable
+withdrew that dissent on 29 November 2026
+(Section~\ref{sec:lowerrungs}). The fixed coefficient depends on guard
+(29), which the audit \cite{guardaudit} rates SAFE.

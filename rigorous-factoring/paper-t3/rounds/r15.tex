@@ -1,0 +1,34 @@
+%% rounds/r15.tex -- round 15.  Audited; dispute resolved 29 Nov 2026.
+\section{Round 15: the floor of the same-field family}\label{sec:r15}
+\statusline{r15}
+
+\paragraph{Result.} \PROVED\ Keep the shared base,
+the old height, the private screen charges and the sweep to $B(v)$ of
+round 14, and allow any finite chain of lower tiers below one same-field
+bridge, with $1<h<u<v$. With
+\[
+ \beta(c)=\frac{c-\sqrt{c^2-8\sqrt c/3}}2,\quad
+ Q(c,b)=2b(c-b)-\tfrac23\sqrt{2(c+b)},\quad
+ P(T)=\frac2{9T^2}+\frac{2\sqrt2}3T,
+\]
+the infimum of these charges is the unique
+$c_\star\in(1.996390458118005,1.996390458118006)$ with
+$c_\star-\beta(c_\star)=P\bigl(\sqrt{Q(c_\star,\beta(c_\star))}\bigr)$.
+A fixed 147-tier program has coefficient $\cexact{r15}$, and timed
+verified restarts have upper coefficient $c_\star$.
+
+\paragraph{Necessary inequalities.} With $j=c-b$, a chain that reaches
+a ceiling above one needs $bj>2\sqrt c/3$, hence $b>\beta(c)$; the sweep
+needs $v\le c/b$; and the terminal height and private tail give
+$T^2\le Q(c,b)$ and $P(T)\le j$. The first inequality is the barrier of
+Section~\ref{sec:barriers}.
+
+\paragraph{Ledger.} All $147$ lower rational searches tie at
+$\cexact{r15}$; the private screens come second.
+
+\paragraph{Status.} The independent audit finds the fixed coefficient and
+the floor of this charged family established \cite{auditR}. One committee
+seat (Fable) disputed every rung from here down and asked for a
+uniformity argument across stacked banks. The audit \cite{recaudit}
+supplies it, and the seat withdrew its dissent on 29 November 2026
+(Section~\ref{sec:lowerrungs}).

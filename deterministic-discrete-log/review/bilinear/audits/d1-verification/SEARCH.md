@@ -1,0 +1,13 @@
+# Source search
+
+Times are local on 29 November 2026. Counts for the local index are returned hits with a limit of four. The direct corpus reads cover all sources named in the brief. No public search request was needed.
+
+| time | engine | query | hits | top 3 | read? | decisive? |
+|---|---|---|---:|---|---|---|
+| 07:05, repeated 07:09 for paths | j2 local_search, ours | Theorem D.1 closed Boolean contraction initial depth independent verification Appendix D ETH | 4 | rb-dlp-closed/RESULT.md, closed-lean/RESULT.md, rb-bilinear-followup/codex.log | Read the premise audit and existing filter result. Other index entries used for discovery only. | No. Prior conditional consequences. |
+| 07:05, repeated 07:09 for paths | j2 local_search, reviewer | Theorem D.1 closed Boolean contraction initial depth independent verification Appendix D ETH | 4 | grh-dlp-known-shifts/ClosedInterface.lean, grh-dlp-small-checksum/paper.tex, grh-dlp-known-shifts/paper.pdf | Read the specified bilinear-wires supplement and filter paper directly. | No. Related, different reductions. |
+| 07:09 | j2 local_search, ours | Anthropic integer clique contraction Theorem A(b) Lemma 8 polynomial space logarithmic blocks partition tables | 4 | bilinear-dlp-1129/dir/claim-paper.tex, rb-polyspace/RESULT.md, pub-dlp-16/one-sixth.tex | Read rb-polyspace scope. | No. Earlier schedules use different contractions. |
+| 07:09 | j2 local_search, reviewer | Mazor Pass geographic information retrieval local weights equality tensors address balancing bilinear | 4 | grh-dlp-one-sixth/fresh/paper.pdf, grh-dlp-one-sixth/integrated/fresh/paper.pdf, grh-dlp-hermite-floor/pinned-rank/paper.tex | Index only. Read TR26-347 directly. | No. |
+| 07:05–07:10 | local catalog and primary files | ETH, independent expositions, D.1, Appendix D, exact_count_and_sat | Named corpus in BRIEF.md | OpenAI revised ETH paper, upstream lean/docs/378.md, upstream SqrtLogSpace/Final.lean | Yes. Also read Sellke, O'Donnell, Kintali, Szeider, the group blog and UCSD. | Yes. The paper and Lean declaration have different input types and rates. |
+| 07:06–07:10 | local primary files | query access, Lemma 8, Theorem A, Theorem B, partitions, states | Named Anthropic paper | Definition 2 and Lemma 8, Theorem A(b), Appendix B size analysis | Yes, including Appendix E. | Yes. The internal oracle theorem supplies a route that a CNF-only comparison misses. |
+| 07:06–07:10 | local primary files | Remark 4, 2-local, compatible positions, Remark 9 | Named ECCC paper | Remark 4, §5.1, Remark 9 | Yes. | Yes. The quantitative bound and locally factored weights permit a weaker transfer. |

@@ -1,0 +1,9 @@
+- **G1 — AGREE-OPTIONAL.** Theorem 1.1 explicitly names (53)–(55). Section 6 checks the grouping hypotheses. I would identify (26) as the merged-entry formula, (34) as the crossing expansion, and (35) as the pair-load count. These are proof dependencies with distinct roles. [Theorem 1.1](unpublished:pkg/bilinear.tex) · [§6.3](unpublished:pkg/bilinear.tex)
+- **G2 — DISAGREE.** Each child fixes one label tuple. Its entries sum over settings. Only after the child returns its scalar does the parent accumulate across tuples, adding \(O(F)\) bits there. The replay makes this distinction explicit. [Lines 448–453](unpublished:pkg/bilinear.tex) · [Lines 498–506](unpublished:pkg/bilinear.tex) · [Replay](unpublished:pkg/space-replay-RESULT.md)
+- **G3 — AGREE-OPTIONAL.** Remark 4 permits a product of color-local factors. Whole-vertex placement gives exactly one such product per coordinate. The \(2^{3b^2}\) bound concerns the entire assignment weight. I would state that each unmarked color factor multiplies its vertices’ integer weights. [Remark 4](https://eccc.weizmann.ac.il/report/2026/347/) · [Lines 277–285](unpublished:pkg/bilinear.tex) · [Lines 559–567](unpublished:pkg/bilinear.tex)
+- **M1 — DISAGREE.** The lemma already states one unrestricted count plus up to \(b\) bit counts, hence at most \(b+1\) total. [Lines 209–214](unpublished:pkg/bilinear.tex)
+- **M2 — AGREE-OPTIONAL.** The modulo-\(2^k\) invariant fixes the direction. “Process bits from least to most significant” would make it immediate. [Lines 254–258](unpublished:pkg/bilinear.tex)
+
+### Next steps
+
+Formalize the chunk expansion to connect the crossing identity to the Lean recurrence. First milestone: prove exact numerator recovery for one rectangle split into two unequal chunks.

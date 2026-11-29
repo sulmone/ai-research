@@ -1,0 +1,23 @@
+Streamed matrix elements: 6859 matched recurrence (O2), weights 0 through 5
+Two-chunk crossings: 256 exact numerator checks
+Appendix B: 144 row/column pieces matched; all 16 crossings recovered
+Boundary checks (m = log2 s). R shown with unit constants.
+j= 0 m=1800 next_logK=72 (j+1)R/(s/sqrt(m))=0.2783178
+j= 1 m=7200 next_logK=186 (j+1)R/(s/sqrt(m))=0.3255535
+j= 2 m=18600 next_logK=420 (j+1)R/(s/sqrt(m))=0.3339656
+j= 4 m=89400 next_logK=1848 (j+1)R/(s/sqrt(m))=0.291771
+j= 8 m=1527000 next_logK=30624 (j+1)R/(s/sqrt(m))=0.1568968
+j=16 m=393202200 next_logK=7864176 (j+1)R/(s/sqrt(m))=0.02533429
+j=32 m=25769803752600 next_logK=515396075280 (j+1)R/(s/sqrt(m))=0.0002961106
+j=64 m=110680464442257309653400 next_logK=2213609288845146193488 (j+1)R/(s/sqrt(m))=1.515179e-08
+max(rho+3*zeta)=0.800856781187
+m=1800 t=1801 h=242319 full_chunk_sum_bits<=5188 first_excluded_logK=72 child/parent envelopes=[]
+m=7199 t=7200 h=3811331 full_chunk_sum_bits<=20588 first_excluded_logK=72 child/parent envelopes=[]
+m=7200 t=7201 h=3812387 full_chunk_sum_bits<=20591 first_excluded_logK=186 child/parent envelopes=[0.777366]
+m=7201 t=7202 h=3813442 full_chunk_sum_bits<=20594 first_excluded_logK=186 child/parent envelopes=[0.777371]
+m=18600 t=18601 h=25339204 full_chunk_sum_bits<=53093 first_excluded_logK=420 child/parent envelopes=[0.744827, 0.776077]
+MP exact: 481 univariate moments; 42 first-low coordinate sums
+MP log2 log2 N=40, delta=2^-4, log2(H)/log2(N)=1.907349e-06, log2(grid size)<=524288*(log2(N)+1)
+MP log2 log2 N=64, delta=2^-16, log2(H)/log2(N)=3.051758e-05, log2(grid size)<=35184372088832*(log2(N)+1)
+MP log2 log2 N=100, delta=2^-33, log2(H)/log2(N)=3.147125e-05, log2(grid size)<=1208925819614629174706176*(log2(N)+1)
+MP log2 log2 N=160, delta=2^-62, log2(H)/log2(N)=1.478195e-05, log2(grid size)<=348449143727040986586495598010130648530944*(log2(N)+1)

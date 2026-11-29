@@ -1,0 +1,49 @@
+direction: down
+title: "Step 2 reduction: hypotheses to the main theorem" {near: top-center; shape: text; style.font-size: 22}
+
+nt: "Closed number theory" {
+  H01: "H01 smooth orders\n(Younis + RH)"
+  H02: "H02 curve mass\n(Deuring + GRH)"
+}
+law: "Stage laws" {
+  H03: "H03 field law"
+  H04: "H04 good supply"
+  H05: "H05 good request"
+  H06: "H06 private shapes"
+  H07: "H07 stopped arrivals"
+  H08: "H08 probe supply"
+  H09: "H09 backend square"
+  H10: "H10 root fibre"
+}
+H11: "H11 stage contracts\n(caps, soundness)"
+L1: "Step 1 ledger\n(proved)" {style.fill: "#e6f4ea"}
+
+split: "epoch_split\nsplit prob >= p0" {style.fill: "#fff4e5"}
+cost: "epoch_cost\nE[cost] <= e^((c+eta)Lambda)" {style.fill: "#fff4e5"}
+ctrl: "controller_cost\n(generic, fine-grid free)" {style.fill: "#fff4e5"}
+corr: "correct\n(proved, no hypotheses)" {style.fill: "#e6f4ea"}
+halt: "halts_every_tape" {style.fill: "#fff4e5"}
+main: "main_r09" {style.fill: "#e8f0fe"; style.bold: true}
+tm: "MultitapeRefinement" 
+cor: "main_r09_multitape" {style.fill: "#e8f0fe"}
+
+nt.H01 -> split
+nt.H02 -> split
+law.H03 -> split
+law.H04 -> split
+law.H05 -> split
+law.H06 -> split
+law.H08 -> split
+law.H09 -> split
+law.H10 -> split
+law.H07 -> cost
+H11 -> split
+H11 -> cost
+L1 -> cost
+split -> ctrl
+cost -> ctrl
+ctrl -> main
+corr -> main
+halt -> main
+main -> cor
+tm -> cor

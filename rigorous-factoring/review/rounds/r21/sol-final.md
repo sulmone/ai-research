@@ -1,0 +1,3 @@
+**VERDICT: ESTABLISHED 973/500.** Round r21 establishes an expected bit-cost coefficient of **1.946** for complete factorization of every fixed input under the stated hypotheses. The target below 1.923 remains open.
+
+Both local ledgers passed and agreed exactly on all 34 auxiliary boxes. No second-machine outputs were present for r21. [Proof audit](sol.md) · [Independent checker](unpublished:check-sol.py)

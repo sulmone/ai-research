@@ -1,0 +1,7 @@
+# Release: deterministic-discrete-log, new version (D.1-free bilinear bound). Ready to publish?
+The release adds a 10-page paper (bilinear.tex): uniform deterministic subgroup membership and least discrete logarithm in F_p^× in 2^{O(b/sqrt(log b))} bit time and polynomial space, conditional only on Anthropic's published ETH refutation (Theorems A and B); a Mazor–Pass route at 2^{O(b (log log b)^2/sqrt(log b))}; no elliptic-curve transfer. Your earlier round (prior-committee-fable.md is one answer) voted 3/3 UNCONDITIONAL-VIA-ANTHROPIC for the time bound, with a space GAP and a uniformity MINOR. Those are now addressed by an audit no committee has read (audit-space-uniform-RESULT.md, BOTH-CLOSED). Also attached: the elliptic-curve audit (PARTIAL), the priority audit (PARTLY-KNOWN: membership alone follows from deterministic factoring of p−1; the least logarithm plus polynomial space without D.1 was not found in prior work), README, NOVELTY, CHECKS, AUTHORS and the site entry. All work is by AI systems; no human referee.
+Each seat, under 300 words:
+(1) Is the space/uniformity audit sound (chunking with fixed x0 = 18, recursion overhead, Mazor–Pass interpolation in polynomial space)? FATAL / GAP / MINOR.
+(2) Does the paper state the theorem, its single premise, and its limits (asymptotic, no practical speed-up, no curves, AI-only review) correctly and early?
+(3) Is novelty scoped correctly (membership alone NOT new; Wells/Meletiou kernel; Liu–Zhang–Ren framework and Lemma 2.3)? Any overclaim?
+(4) Verdict: READY / FIX FIRST (exact edits) / NOT READY.

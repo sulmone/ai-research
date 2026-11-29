@@ -1,0 +1,3 @@
+Primitive contact polynomial in x: 19683*x^15 - 371790*x^12 - 511488*x^9 - 69120*x^6 + 147456*x^3 + 32768
+Sturm count on [0.79,0.80]: 1. No zero or pole of the cost derivative in the interval (cost has no poles).
+Enclosing numerators for c_star over 10^36: [1996390458118005959567836786569643112, 1996390458118005959567836786569643113]

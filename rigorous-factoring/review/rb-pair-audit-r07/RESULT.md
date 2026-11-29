@@ -1,0 +1,139 @@
+# Independent audit of factoring round r07
+
+**ESTABLISHED under RH, Dirichlet GRH, corrected KeyBreak, and the short-probe result used in r06.** The fixed program with $2^{54}$ private bands has expected bit-cost upper coefficient **2.248355020065373**. The last private screen sets it. The preceding screen costs only $3.22249\times10^{-37}$ less. Every private screen exceeds the shape-draw charge, which in turn exceeds the near-base raw-draw charge. Comparing rounded decimals would miss this ordering. [Independent certificate](audit.py) · [Exact values and margins](audit.out)
+
+Within the r06 cost model, **160 bands are necessary and sufficient to go below 2.250**, and **409 to go below 2.249**. An independent rational enclosure places the model infimum strictly between **2.248355020065372** and **2.248355020065373**. The exact improvement over the previous fixed witness is $34627/10^{15}$. The single restart program in the r06 audit already has the limiting upper coefficient. The improvement in r07 concerns a fixed grid. [r06 verdict and restart argument](../rb-pair-audit-r06/RESULT.md)
+
+For each fixed integer $N\ge2$, the program returns the verified prime factorization with multiplicities and terminates on every random tape. Under the stated assumptions its expected bit cost over a fresh tape is at most
+\[
+ \exp((c+o(1))\Lambda),\qquad c=2248355020065373/10^{15},\qquad
+ \Lambda=(\log N)^{1/3}(\log\log N)^{2/3},
+\]
+as $N\to\infty$. This is an asymptotic upper bound. The first input size for the fast-epoch estimate and practical running time remain unknown.
+
+## Rulings by printed page
+
+I compared the frozen TeX with the independently audited r06 source and compiled the r07 copy twice. The diff has four hunks. T1 and T2 match the r06 snapshot byte for byte. The new claims, the amended paragraph in §4, the addition to §5, and §11 account for all substantive changes. The intervening pages carry earlier proofs. The primary page numbers below refer to the November 26 KeyBreak PDF. [Compiled supplement, 23 pages](unpublished:supplement.pdf) · [r07 TeX](../../frozen/supplement-c2.248355.tex) · [Primary](https://crypto.sjtu.edu.cn/factoring.pdf)
+
+| r07 page | Ruling on the changed material | Source comparison |
+|---|---|---|
+| 1 | PROVED. The three fixed programs and two minimum counts follow from the certificates below. | H.8–H.9, pp. 140–144, and the staged paper's public backend. |
+| 6–7 | ROUTINE. The original Jacobi front end handles the stored point in quadratic time. Its two coordinates have $O(n)$ bits. | H.27, p. 138, specifies the retained point and root. H.28–H.30, pp. 139–140, specify the later expanded product. |
+| 8–9 | PROVED. The existing multiplier and saved reciprocal suffice for signed multiblock inputs. The repair gives the stated retained-sign rows for r04 and r05. The short-probe variant fits all three r07 witnesses. | E.3, pp. 87–89, F.3, p. 98, H.22–H.27, pp. 136–138, H.35, p. 142. |
+| 20–21 | PROVED. Summation by parts gives the best private bound for fixed nodes. Optimizing the penultimate node gives the recurrence, its monotonicity and its limit. | The staged mass and arrival accounting in the audited base. The finite-grid optimization is an additional deduction. |
+| 21 | PROVED. The terminal constraint excludes 159 and 408 bands at the respective budgets. ROUTINE. Both rounded upper witnesses have positive masses, exact normalization and room in each band. | G.13, pp. 122–125, H.5, pp. 134–136, and the r06 terminal envelope. |
+| 22 | PROVED. Both compact programs pay all search, certificate and completion costs. The fixed-count infimum continues from the r06 optimum. The first-order constant has the sign and size stated below. The large-grid witness passes the same complete tests. | G.3–G.13, pp. 106–125, H.1–H.6, pp. 126–138, H.28–H.36, pp. 139–143, with the audited corrections. |
+| 22–23 | PROVED. The refined isolating interval and exact fixed-program gain follow by rational inequalities. ROUTINE. The finite width, center and descent checks have the stated scope. | H.5, pp. 134–136, staged private tuples, and r06's span and center bounds. |
+| 23 | GAP for optimality over different samplers, cost arguments or all factoring algorithms. | The lower bound uses r06's private tail, global Gaussian, top area, terminal raw draws and area-minus-loss estimate of the terminal mean. |
+
+## Private screens and their runners-up
+
+Write $A_i=\kappa\alpha_i$, $z_i=3\kappa w_i^2/2$, $S_i=\sum_{j\ge i}A_j$, and $T=w_m$. Normalization is $\sum 3w_i^2 A_i/2=1$. The stopped-arrival argument charges stage $i$ at most $b+\xi+S_i/3+(2+\xi)w_i$, including partial harvests and unsuccessful attempts. With adjacent masses $A_i=6(w_{i+1}-w_i)$, the zero-slack charge is constant. I solved the last mass by subtracting all earlier contributions from one and dividing by $3T^2/2$. I then recovered each screen from its own tail. For the equal grid I used the exact sum of the first $m-1$ squares. This gives one identity for all $2^{54}$ stages. [Staged paper §§3–6](../../paper/paper.tex) · [Certificate](audit.py)
+
+For each witness the screen at $w_i$ costs exactly $c-\xi(T-w_i)$ in the ledger. On the compact grids I regenerated the printed rational nodes with denominator $10^{20}$. All masses are positive, both moment sums equal one, and every actual stage has that charge. Subtracting the earliest arrival-only row removes $(2+\xi)w_1$ from the first screen. These calculations give the following headroom *below* each maximum. Displayed differences are rounded. The certificate retains the fractions. [Exact headroom](audit.out)
+
+| Bands | Exact maximum | Previous screen | Screen two places earlier | Shape draws | Near raw draws |
+|---:|---:|---:|---:|---:|---:|
+| 160 | 2.2499999 | $2.41116\cdot10^{-13}$ | $4.82737\cdot10^{-13}$ | 0.0461776 | 0.00000554076 |
+| 409 | 2.2489999 | $9.44819\cdot10^{-14}$ | $1.89041\cdot10^{-13}$ | 0.0247440 | 0.00000300596 |
+| $2^{54}$ | 2.248355020065373 | $3.22249\cdot10^{-37}$ | $6.44498\cdot10^{-37}$ | $6.44556\cdot10^{-17}$ | $1.08266\cdot10^{-15}$ |
+
+On the largest grid the exact runner-up gap is $\xi T/2^{54}=290255931084981839/900719925474099200000000000000000000000000000000000000$. The ranking uses exact subtraction. In both compact programs near raw draws have the largest charge outside the private screens. Each grid and its constants are fixed before taking the input limit. The $m$ tags cost a fixed number of bits apiece. At fixed $m$, parameter initialization and the $n^{O(m)}$ factors in the shape bound contribute $o(\Lambda)$ to log cost. The stage factorials that do contribute on the $\Lambda$ scale are included in $S_i/3$.
+
+## Finite-band necessity and sharpness
+
+If $u=c-b$, any allowed private budget gives $S_i\le3(u-2w_i)$. Sum against $3(w_i^2-w_{i-1}^2)/2$. The left side is exactly one, which yields $u\ge 2/(9T^2)+2VT$, where $V=\sum_i w_i(w_i^2-w_{i-1}^2)/T^3$. At $T=1$ and penultimate node $v$, the least sum is the minimum of $v^3 V_{m-1}+1-v^2$. Its derivative changes from negative to positive at $2/(3V_{m-1})$. Thus $V_1=1$, $V_m=1-4/(27V_{m-1}^2)$. The map increases, fixes $2/3$, and the decrement is $(V-2/3)^2(V+1/3)/V^2$. All finite optimal ratios lie strictly between zero and one. This proves the bound for arbitrary positive nodes and masses. The optimal last mass is positive in the reverse construction below.
+
+Let $H$ be the largest top width exponent and $J=\kappa g/3+(2+2H)/(3\kappa b)$ the terminal joint loss. Using $J\le u$ and $(2g-1)b\ge J$ gives $2b-\kappa/3>0$ and $4(1+H)\le6\kappa bu-\kappa^2c$. Top area needs $H\ge3\kappa T^2/4$. Minimize $c\kappa+4/\kappa$ at $2/\sqrt c$. A necessary condition becomes
+\[
+ \max_{T>0} P(T)\ge4\sqrt c/3,\qquad
+ U=2/(9T^2)+2V_mT,\quad P=2U(c-U)-T^2 .
+\]
+Indeed $U\ge\min_T(2/(9T^2)+4T/3)=(8/3)^{1/3}>c/2$ at these budgets. This checks the direction of both substitutions, $u\mapsto U$ and $V_m\mapsto V_{\rm lower}$, for an exclusion. Smaller band counts only decrease the available envelope. [Audited r06 necessity](../rb-pair-audit-r06/RESULT.md)
+
+I used a different certificate for the maximum. Concavity follows from $P''=2(c-2U)U''-4(U')^2-2\le-2$. I enclosed $V_m$ by directed integer divisions on a $10^{-42}$ grid, then bisected $P'=0$ between $1/2$ and $2/3$. After 100 bisections the tangent at the left endpoint bounds $P$ on the remaining interval from above. Evaluating at that endpoint bounds its maximum from below. Both values are positive, so comparison of squares preserves order. For 159 bands at $9/4$, $16c/9-(\text{upper})^2>0.00007292583$. For 408 at $2249/1000$, it exceeds $0.0000000676478$. The matching fixed witnesses strictly undercut these budgets. At $V=2/3$ the squared comparisons have opposite signs at the two claimed endpoints for $c_\circ$, with absolute margins greater than $4.39\cdot10^{-15}$ and $5.29\cdot10^{-15}$, respectively. [Rational enclosures](audit.out)
+
+For sharpness at sufficiently large fixed $m$, the equations are $P'=0$ and $P=4\sqrt c/3$. The negative curvature and the positive budget derivative $2U-2/(3\sqrt c)$ give a smooth maximizing branch. Global strict concavity and budget monotonicity give the lower bound along it. Conversely take the optimal node ratios, $b=c-U$, $\kappa=2/\sqrt c$, and $H=3\kappa T^2/4$ first at equality. Here $3(U-2T)>0$ by the strict $T_\circ^3<1/3$ inequality and continuity. The audited limiting nonterminal inequalities are strict. At fixed $m$ the finitely many distinct rational node ratios allow a rational $f<1$ above every adjacent squared-node ratio and above the width ratio. Rational approximations to the scalars, a positive increment above $z_i/2$ in the widths, and positive slack in $g$ recover the finite program. Send those perturbations to zero separately for this $m$. This establishes the infimum $c(V_m)$, including affordability of the last screen and near raw draws. [r06 limiting guards](../rb-pair-audit-r06/RESULT.md) · [§11](unpublished:supplement.pdf)
+
+Put $e_j=V_j-2/3$. The decrement formula gives $1/e_{j+1}-1/e_j\to9/4$, hence $je_j\to4/9$. At the maximizing $T$, its derivative term vanishes when differentiating the equality in $V$. With $u_\circ=2/(9T_\circ^2)+4T_\circ/3$, the first-order excess therefore equals
+\[
+ \lim_{m\to\infty} m(c(V_m)-c_\circ)=
+ \frac{16T_\circ(2u_\circ-c_\circ)}{9(2u_\circ-2/(3\sqrt{c_\circ}))}.
+\]
+I bounded $P'$ at both $c$ endpoints to enclose $T_\circ$, then substituted rational endpoints into this positive quotient. The answer lies between **0.2635259528109** and **0.2635259528118**. The fixed-program and large-band limits are taken in the order used to prove sharpness. [Exact bounds](audit.out)
+
+## Transfer to the three fixed programs
+
+At a band endpoint $z=3\kappa w^2/2$ the compact witnesses use $v=(1/2+10^{-10})z$. The large one uses $v=(1/2+1/(100m))z$. Each takes $x=3v/5$, $f=1-1/(2m)$, $H=v_m$. I checked $\max(z_{i-1},v_i,x_i)<fz_i<z_i<\min(1,2v_i)$ and $v_i>x_i$ for all 569 compact bands. On the equal mesh the sibling gap in units of $z_1$ is $2i-1-i^2/(2m)$, increasing and at least $f$. The other positive gaps are smallest at the first or last node. A uniform lower bound for the large grid's top gaps exceeds $2.30\cdot10^{-51}$ in $\log M$ units. This small constant suffices once the grid is fixed. Distinct prime ranges let the incoming rational product recover its parent and denominator in the correct box. At each fixed top, $\log M=o(d\log V)$. [Primary G.12–G.18, pp. 106–108](https://crypto.sjtu.edu.cn/factoring.pdf#page=106) · [Two-width estimates](../../paper/supplement-two-widths.tex)
+
+Internally put $E=e-e_B>0$, $s=.51$, $r=.24$. The next excess is $\lfloor rE\rfloor$. The width exponent is $\lceil ge_B+sE\rceil$. Hence the width over the child gains at least $(g-1)e_B+(s-r)E$ bits. The area over the parent gains at least $(2g-1)e_B+(2s-1)E$. Both hold through the last positive excess. The single coefficient distribution uses the largest top width. Its height and raw guards have positive leading margins $15/4-(1+2H)/\kappa^3$ and $1/2-H$. The conditioning margin $2H-3x_m$ absorbs $20A^2d\,\mathrm{bit}(n)=o(\log M)$, with $A=(j+10)^3$, $j=O(\log D)$, $D=\log N/\log\log N$. In particular the finite law covers three compatible root equations on each path. [Primary pp. 104–110](https://crypto.sjtu.edu.cn/factoring.pdf#page=104) · [G.57 and H.1, pp. 122–128](https://crypto.sjtu.edu.cn/factoring.pdf#page=122)
+
+Use $R_b=1/(3\kappa b)$. The near, far and top point losses are bounded respectively by $a=J-R_b$, $a_F=\kappa s/(3r)$, and $a_T=5\kappa/9$. The corresponding rational losses are $R_b$, $R_b(1+sx_m)$, and $R_b$. These follow by dividing the actual algebraic endpoint, proportional to $\operatorname{poly}(n)\sigma M V^d$, by the local child log and degree. For $E\le\lfloor\sqrt d\rfloor e_B$ its leading ratio is bounded by the terminal ratio, and the rational-size exponent is $1+o(1)$. Above the split the algebraic ratio tends to $s/r$ uniformly. At the top it tends to $v_i/x_i=5/3$. The large grid's small first width is still a positive constant. Taking the minimum over the three witnesses gives the following deliberately rounded-down bounds. [G.25–G.28, pp. 111–112](https://crypto.sjtu.edu.cn/factoring.pdf#page=111) · [Moving-level argument in r06](../rb-pair-audit-r06/RESULT.md)
+
+| Quantity checked | Strict lower bound |
+|---|---:|
+| G.12 saving above $1/4$, G.17 saving above $1/10$ in units of $\log M$ | 0.01015 and 0.00213 |
+| Internal rational variance margin $(2g-1)b-R_b(1+sx_m)$ | 1.095 |
+| Point and joint density headroom after the quota slack | 0.790 and 1.341 |
+| G.38 and G.32 decay coefficients on $d^2\mathrm{bit}(n)$ | 0.291 and 1.126 |
+| Internal absolute-mean surplus after quota and the required mean rate | exactly $\xi$ for each witness |
+
+For G.38 the base saving is $[15(1+2H+gb\kappa^2)-33]/(32\kappa^3)$, plus $15s\,dE/32$ in the unscaled log. G.32 has base saving $2H/\kappa^3+gb/\kappa$, plus $s\,dE$. Root, parent and angular divisions cost $O(d\,\mathrm{bit}(n)+E)$. The growing pattern count has log $o(d\log Y)$, hence $o(d^2\mathrm{bit}(n)+dE)$ on these levels. These estimates also cover $m_r\vartheta$ for the separate progression periods at small angles. The $M$-power savings in rational counts absorb inverse densities and cell subdivision, both $\exp(o(\log M))$ factors. In the moving suffix the variance instead has its own positive $\Lambda$-power margin. [Primary pp. 112–117](https://crypto.sjtu.edu.cn/factoring.pdf#page=112) · [Period comparisons, p. 125](https://crypto.sjtu.edu.cn/factoring.pdf#page=125)
+
+The witness formula gives $(2g-1)b-J-\xi=2\xi$. Spend $\xi$ to require $\log\mu\ge(\xi/\kappa)\Lambda_d$, where $\Lambda_d\sim\kappa\Lambda$. The remaining $\xi$ absorbs lower-order terms. This applies to the ordinary and normalized complete-parent count in the parent's own box. The point-mean ratio in G.49 and the sum of $1/\ell$ over a complete dyadic prime cell lose only a logarithmic factor for the mean lower bound. Hence both means exceed $D^{6A}$. For a normalized point test $0\le f_P\le1$ with $a_P=\mathbb E f_P$, G.33 gives the nonnegative proxy $d_P$ an $L^2$ bound $2a_P$. Thus the diagonal sum is at most $\sum(a_P+4a_P^2)\le5\mu$. After normalization this costs $5/\mu$. The corrected distinct-pair bounds retain both point densities. The thin proportion is $O(1/K_{\rm mesh})$ and the nonthin principal term is the product of the conditional residual means at shared content. The r06 argument then gives both the tail $O(D^{-3A})$ and a bounded relative second moment. [G.33–G.38, pp. 113–117](https://crypto.sjtu.edu.cn/factoring.pdf#page=113) · [Independent r06 diagonal and propagation audit](../rb-pair-audit-r06/RESULT.md)
+
+For each tag propagate its own bad-child indicators and deterministic normalizers on the *original* field draw. G.46–G.52 replace the own mean on rational success, restore the common band weight on incoming success, and use the matching population second moment on failure. G.54–G.55 sum complete cells. There are at most $O(mn)$ cells for fixed $m$. The marginal failure bounds allow a union bound on the single field. Three-quarter supply in each cell, common private product sets for both coordinates, and $k_1 E_1^{\rm priv}\asymp n$ give the staged supply and factorial rebates. The product of the two $k_i!$ rebates for each completed screen pays arrivals from the start, including attempts that later fail. The three H.16 ratios give bounds on raw draws, opportunities and verified children on that same stopped search. Logs of the depth multipliers are $O((\log n)^2)=o(\Lambda)$. [Primary pp. 118–122](https://crypto.sjtu.edu.cn/factoring.pdf#page=118) · [H.4–H.5, pp. 132–136](https://crypto.sjtu.edu.cn/factoring.pdf#page=132) · [r05 tagged paths](../rb-pair-audit-r05/RESULT.md)
+
+## Bit costs
+
+**Retained signs.** H.27 reads an individual stored point $(a',b')$ and evaluates its residue $a'-b'u$ at a probe $(p,u)$. The point coordinates have $O(n)$ bits. Expanded field coefficients occur after the dependence has been selected. For $s_p=\mathrm{bit}(p)$ and $B_p=2^{s_p}$, save $h=\lfloor B_p^2/p\rfloor$. For $0\le z<B_p^2$, the approximate quotient $\lfloor zh/B_p^2\rfloor$ undershoots $\lfloor z/p\rfloor$ by zero or one since the real error is in $[0,1)$. Correct the remainder with at most one subtraction. Read $s_p$-bit digits most significant first. Each $B_p r+v<B_p^2$ represents the next prefix modulo $p$. Apply the input sign modulo $p$, multiply the reduced second coordinate by $u$, then reduce the difference. Zero is handled exactly, including for signed multiples of $p$. [H.27, p. 138](https://crypto.sjtu.edu.cn/factoring.pdf#page=138) · [H.28–H.30, pp. 139–140](https://crypto.sjtu.edu.cn/factoring.pdf#page=139)
+
+The r04 fixed-arity multiplier costs $O(s_p^{18/17})$ for operands of $O(s_p)$ bits. Its $2Q-1<Q^{18/17}$ recursive products at $Q=2^{17}$ absorb its linear scans and the constant additive length at evaluation. Reciprocal setup costs $O(s_p^2)$ once per candidate. Long-probe binary powering costs $O(s_p)$ products per power. Across $\operatorname{poly}(n)s_p$ proposals, setup, checked inversions outside the powering loop, splitting, sorting up to $d$ roots and verification fit $\operatorname{poly}(n)s_p^{52/17}$. Its leading coefficient is $104\kappa/51$ since $\log s_p=(2\kappa/3+o(1))\Lambda$ in H.22. The finite caps apply even on an erroneously accepted composite. [Primary H.22–H.26](https://crypto.sjtu.edu.cn/factoring.pdf#page=136) · [r04 multiplication audit](../rb-t3-audit/RESULT.md)
+
+For a supplied coordinate of bit length $L_{\rm in}$ the scan costs $O((1+L_{\rm in}/s_p)s_p^{18/17})$. Binary Jacobi on the reduced residue costs $O(s_p^2)$ because each nonzero odd subtraction forces a shift, and each one-bit shift decreases the sum of the two bit lengths. At true probes it agrees with the Legendre sign of the unit. A composite false pass is already in H.25. With expanded inputs of bit-length coefficient $b$, the long-probe sign row is $b+\max(2p_s,18p_s/17,b+p_s/17)$, $p_s=2\kappa/3$. The initial $b$ charges all retained occurrences. The maximum is $2p_s$ in both old programs. The totals are **913/400** for r04 and **2269/1000** for the r05 long-probe variant. The latter is the sign row only. [Primary E.3, pp. 87–89](https://crypto.sjtu.edu.cn/factoring.pdf#page=87) · [r07 reduction](unpublished:supplement.pdf)
+
+For r07, $S^*=128(T^*)^3$ and $t^*$ are polynomial in $n$ at these field heights. Although $p$ has size near $2^{S^*}$, its bit length is $S^*$. The audited short-probe argument uses the degree-one ideal counts in $[2^{S^*-1},2^{S^*}]$ from effective Chebotarev at both endpoints and the Dedekind zero-free bound. The uniform choice among all $d$ root positions preserves the proposal mass. H.23 covers all subsequently selected classes. Setup therefore has coefficient zero. Signs cost $b$ on stored atoms or at most $2b$ on expanded inputs. Labels can refer to a single shared probe table. [F.3, p. 98](https://crypto.sjtu.edu.cn/factoring.pdf#page=98) · [Short-probe audit](../rb-probe/RESULT.md) · [Cureton–Thorner v2, Theorem 1.1](unpublished:2610.00200v2.pdf)
+
+**Search and backend.** All three raw and algebraic recognition rows include $b+2\xi$. Raw draws add the joint loss. Recognition adds the point loss and the local cutoff price $2.01\sqrt{2x'/(3\kappa)}$, with $x'=0,rx_m,x_m$ as upper leading exponents for near, far and top. The near child log is $o(\log M)$ uniformly below the split. Rational recognition at the base costs $\exp(o(\Lambda))$ per draw. Confidence bounds count failed work. The script rounds each nonzero recognition radical upwards by integer squaring. The largest-grid rows below show the individual operations that carry a leading charge. [H.3–H.4, pp. 129–134](https://crypto.sjtu.edu.cn/factoring.pdf#page=129) · [All three exact ledgers](audit.out)
+
+| Operation | Large-grid leading charge, rounded for display |
+|---|---:|
+| Last private screen | 2.248355020065373 exactly |
+| Shape draws | 2.248355020065372936 |
+| Near / far / top raw draws | 2.248355020065371917 / 2.098008067402 / 1.862594581223 |
+| Near / far / top algebraic tests | 1.941686491038 / 2.072797294184 / 2.195024530234 |
+| Complete-tree admissions | $b+\xi$ |
+| Base trial division, field setup | $b\approx0.814914384300$ |
+| Probe construction / retained signs | $0$ / $b$ |
+| Sparse sort / dense assembly | $b$ / $2b\approx1.629828768600$ |
+| Binary dependence | $5b/2\approx2.037285960749$ |
+| Products and verified integral root | $\le 2.59b\approx2.110628255336$ |
+
+H.22 and H.30 bound columns $C$, retained occurrences $A_{\rm occ}$ and expanded coefficient **bit length** $L$ each by $\exp((b+o(1))\Lambda)$. Occurrences include multiplicities. Failed trees allocate and discard sparse local records. Dense assembly waits for retention. Sorting $\operatorname{poly}(n)A_{\rm occ}$ sparse labels with polynomial-bit keys by sequential merges costs $A_{\rm occ}\operatorname{poly}(n)$, since $\log A_{\rm occ}$ is polynomial in $n$. The parity columns ignore search tags. Public duplicates may share labels while separate private roots are retained. Filling the matrix once, permuting blocks, keeping row transformations and checking the nonzero dependence are charged. The staged block elimination uses fixed characteristic-two multiplication exponent below $5/2$, with scans and polylogarithmic overhead absorbed in $C^{5/2}\operatorname{poly}(n)$. Rank deficiency is allowed. [H.21–H.22](https://crypto.sjtu.edu.cn/factoring.pdf#page=136) · [Staged arithmetic, §9](../../paper/paper.tex)
+
+For the selected product, H.28 and H.30 bound coefficients of all partial products by $\operatorname{poly}(n)L$ bits. Karatsuba charges $A_{\rm occ}(1+L)^{\log_2 3}\operatorname{poly}(n)$ for expansion. E.17 gives an integral power-basis root after clearing. With the defining polynomial irreducible modulo two, unit roots at precision $t\ge3$ agree up to sign modulo $2^{t-1}$, since one of their sum and difference has valuation one. There are at most $2^{d+1}$ survivors per precision. Bounded lifting and exact squaring cost $2^{O(d)}(1+L)^{1+\log_2 3}\operatorname{poly}(n)$ even on a false target. Here $d=o(\Lambda)$ and $3^{100}<2^{159}$. These give the displayed $2.59b$ upper bound. E.5's private-fibre argument applies after verifying the public square. The first private gcd has proper-split probability at least $1/2$ on the favorable event. A constant conditional success probability per fresh epoch gives the geometric expectation. Persistent trial division covers every tape. Verified proper splits give at most $2\lfloor\log_2N\rfloor-1$ recursion nodes counting multiplicities. [Primary E.4–E.5](https://crypto.sjtu.edu.cn/factoring.pdf#page=90) · [H.28–H.36](https://crypto.sjtu.edu.cn/factoring.pdf#page=139) · [Staged verified root bound](../../paper/paper.tex)
+
+## What was checked finitely
+
+I compared 37,262 signed coordinate/root cases against direct integer reduction and a Jacobi reference from prime factors. The probes included odd composites and zero residues. The run used 65,924 one-subtraction corrections. At input **bit length** $n=2^{12288}+37$ all 569 compact tuples passed their integer width and center tests. At $n=2^{1301}+37$ the six large-grid paths had 370, 370, 419, 421, 422 and 422 internal steps. The first private tuple failed its width guard at that length. The path counts and the two sides of the moving near/far boundary check the descent geometry only. [Finite checks](audit.out)
+
+For all-band tuple fit at $n=2^h$, $h=2^{66}$, the large grid satisfies $z_1>2^{-112}$ and $\min\alpha_i>2^{-56}$. The degree rule gives $n^{1/4}<d\le n^{1/2}$. Thus each private exponent $E_i$ is at least $2^{h/2-113}$. The allocated length is at least $z_i\alpha_i n/8$ after flooring, and $E_i\le z_i n/d$, so the nominal slot count $t_i$ is at least $2^{h/4-59}$. Hence $E_i\ge12m$ and $\ell=\mathrm{bit}(t_i)\ge24m$. For $k=t_i+\lceil t_i/\ell\rceil$, offset $S=kE_i-L_i$ and span $J'=\lfloor2(S+k)/k\rfloor$, the defining ceiling gives $(k-t_i)E_i\le S<(k-t_i+1)E_i$. Consequently $E_i/\ell\le J'+1\le6E_i/\ell+3\le E_i/(2m)$, with $S\le\lfloor kJ'/2\rfloor\le S+k$. This checks every integer span and center symbolically. It does not supply an effective prime-count threshold. No end-to-end factorization was timed.
+
+## Provenance and reproduction
+
+The KeyBreak PDF SHA-256 is **2b534eaf77fb2b9712018879059d8d4667c40c0a4adf2fff90efc22fb356cfc9**. The audited r07 TeX SHA-256 is **1b45c71fa18b19edaba5877c62fbc86130cef116cca7c3b2a4d12b6dc7e93a3c**. The r06 base TeX starts with **06b77037e6f4**. KeyBreak credits Kasper Nielsen's factoring-connection manuscripts. The staged 2.510 paper supplies partial harvest, stopped admission and faster verified arithmetic. The two-width supplement supplies the corrected population and period comparisons. The inherited corrections include admissible root residues, progression spacing, the upper-bound direction in G.27, signed thin-pair errors and the nonempty-box guard. The short-probe theorem is an additional cited input. This audit checks the r07 substitutions and arithmetic against these premises. [T1](../rb-t1-audit/RESULT.md) · [T2](../rb-t2-audit/RESULT.md) · [r03/r04](../rb-t3-audit/RESULT.md) · [r05](../rb-pair-audit-r05/RESULT.md) · [r06](../rb-pair-audit-r06/RESULT.md) · [Corrected KeyBreak verdict](../committee-keybreak/VERDICT.md)
+
+The local search also returned the earlier unified staged audit and predecessor researcher/checker submissions. All hits are listed in the search log. The frozen r07 researcher and Sol reports both claim the bound. I reran both of their checkers in separate network-isolated sandboxes. The independent certificate imports neither. The proof and rational inequalities establish conditional asymptotic claims. The replay samples check implementation and finite geometry. Global optimality, external priority, effective thresholds and practical performance remain open here. [Search log](unpublished:SEARCH.md) · [Unified audit](unpublished:RESULT.md) · [Researcher](unpublished:astra.md) · [Checker](unpublished:sol.md)
+
+Run from this job directory. The job used CPU 71 and a 6 GiB cap. The build wrapper writes the compiled supplement under this directory.
+
+~~~sh
+export OMP_NUM_THREADS=1
+set -o pipefail
+taskset -c 71 ../../swarm/capped.sh 6G r07-independent python3 -IB audit.py | diff - audit.out
+taskset -c 71 ../../swarm/capped.sh 6G r07-tex bash compile.sh
+taskset -c 71 ../../swarm/capped.sh 6G r07-tex bash compile.sh
+taskset -c 71 pdfinfo build/supplement.pdf
+bash replay-submitted.sh
+taskset -c 71 sha256sum snapshot/work/T3/supplement.tex ../../factoring/F3/src-manuscript/sjtu.pdf
+~~~

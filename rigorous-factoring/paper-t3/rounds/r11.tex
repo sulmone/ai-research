@@ -1,0 +1,30 @@
+%% rounds/r11.tex -- round 11.
+\section{Round 11: cancelling the old ideal and transferring a rational prime}\label{sec:r11}
+\statusline{r11}
+
+\paragraph{Idea.} The old field keeps each incoming good ideal $(q,u)$
+through its first active level and cancels it there, by a point with
+$a\equiv ub_P\bmod q$ and valuation exactly one at $q$. What remains is a
+\emph{rational} correction: the old rational numerator $w=-G(P)$ may now
+be smooth only at $B_R=2^{\lceil\theta e_B\rceil}$ with $\theta=8/5$.
+Each prime $B<p\le B_R$ of $w$ is represented modulo $N$ by a relation
+in an auxiliary field $(Q_j,r_j,F_j)$: a primitive point $P'$ with
+$-G_j(P')=pu'$, $u'$ $B$-smooth, and $|F_j(P')|$ $B$-smooth. This gives
+the identity
+\[
+ p\equiv(-Q_j/u')\,\psi_j(\xi_{P'})\pmod N,
+\]
+and multiplying over the old tree proves the square relation E.3 for the
+same rows. No slope from the old draw is imposed on an auxiliary draw.
+
+\paragraph{Proof points.} \PROVED\ Trial division to $B_R$ first costs
+$\theta b$ and makes the input $B_R$-rough. The old rational counts at
+the enlarged cutoff follow from B.26--B.29 and the G.3 cell bounds, with
+two local changes at query primes and in the product convolution. A
+bank of independently sampled auxiliary fields covers all required
+primes on one event, and the budget covers a failed search in every field
+visited. Only completed old trees need this work.
+
+\paragraph{Ledger.} The 128-band program has largest row the old near
+search, $\cexact{r11}\approx2.144178809336$. The auxiliary searches are
+second at $8164847/3813000\approx2.141318384474$.

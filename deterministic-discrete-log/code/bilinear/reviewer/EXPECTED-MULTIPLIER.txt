@@ -1,0 +1,2 @@
+Fourier-layout multiplications matched exact integer products: 5565
+Conservative linear edge and three-quarter-degree bounds passed: 184 sizes.

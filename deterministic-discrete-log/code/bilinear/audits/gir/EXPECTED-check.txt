@@ -1,0 +1,3 @@
+Weighted filter: 881 base-target pairs, 3314 exact count checks
+Port equalities: 27 groupings, common contraction 156
+RIR: 384 target/database checks

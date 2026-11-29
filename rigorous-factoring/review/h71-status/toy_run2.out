@@ -1,0 +1,5 @@
+{'X': 60, 'Y': 10, 'records': 824, 'cols_nonO': 389, 'rank_pub': 384, 'private': 46, 'c': 0, 'only_private_cols': 0, 'liouville_odd': 0.46480582524271846, 'sampling': [(2, 1.0, 858042.7333333333), (5, 0.4, 0.8666666666666667)]}
+{'X': 120, 'Y': 20, 'records': 1664, 'cols_nonO': 415, 'rank_pub': 408, 'private': 50, 'c': 0, 'only_private_cols': 0, 'liouville_odd': 0.4795673076923077, 'sampling': [(2, 0.9666666666666667, 8.033333333333333), (5, 0.13333333333333333, 0.2)]}
+{'X': 250, 'Y': 30, 'records': 3093, 'cols_nonO': 416, 'rank_pub': 412, 'private': 49, 'c': 0, 'only_private_cols': 0, 'liouville_odd': 0.5050113158745555, 'sampling': [(2, 0.6, 1.4), (5, 0.03333333333333333, 0.03333333333333333)]}
+{'X': 400, 'Y': 50, 'records': 4851, 'cols_nonO': 428, 'rank_pub': 424, 'private': 41, 'c': 0, 'only_private_cols': 0, 'liouville_odd': 0.4924757781900639, 'sampling': [(2, 0.2, 0.2), (5, 0.0, 0.0)]}
+{'X': 700, 'Y': 70, 'records': 7261, 'cols_nonO': 423, 'rank_pub': 416, 'private': 34, 'c': 0, 'only_private_cols': 0, 'liouville_odd': 0.5004820272689712, 'sampling': [(2, 0.0, 0.0), (5, 0.0, 0.0)]}

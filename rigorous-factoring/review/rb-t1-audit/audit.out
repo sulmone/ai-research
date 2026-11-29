@@ -1,0 +1,47 @@
+private maximum (value, stage) 812605560557929/333417780000000 512
+low / high stage counts 272 240
+min lower-band separation, own upper gap, divided scale 24653514291/52428800000000 10366727/4000000000 2974366727/4000000000
+G.3 margins (Lambda) 371/75000 135770089/64199430000
+base minus fixed point, per t 160/140609
+suffix child separation, per t (unclamped) 13491/31906
+G.57, per L 6972165/204259244
+raw guard, per n 241/1000
+three roots, per log M 67/200
+internal-1 own, per log M 61/500000
+internal-1 child, per log M 1003023/43000000
+internal-1 incoming, per log M 1158573/21500000
+global width over first internal 228439/1000000
+global width over suffix 10978339/43000000
+smallest fixed 4.3 minus algebraic ratio 33/610
+G.15 bottom net of rational density, per Lambda 1392889859/1283988600
+bottom mean above 1/50 using old floor, per Lambda_d 649/111300
+G.38, per L 6849495/817036976
+G.32, per L 21559038/7294973
+G.38, per dE 153/640
+G.32, per dE 51/100
+low own, per log M 1/100
+high own, per log M 1/500
+least top incoming, per log M 299/1000
+target headroom 326953/4012464375
+G.12/17 decay power of M, internal 12987/32000
+G.12/17 decay power of M, low 10437/32000
+G.12/17 decay power of M, high 2283/8000
+finite n=2^96+1: clamp j=13; first-band tuple fits: False
+finite n=2^192+1: clamp j=24; first-band tuple fits: False
+finite n=2^384+1: clamp j=44; first-band tuple fits: False
+fixed-slack winner 79700976721/32099715000
+top-low raw                      [2.147455978558, 2.147455978559]
+top-low recognition              [2.137276641396, 2.137276641397]
+top-high raw                     [2.467772918449, 2.467772918450]
+top-high recognition             [2.457593581286, 2.457593581287]
+internal-1 raw                   [2.477006001984, 2.477006001985]
+internal-1 recognition           [2.145222591675, 2.145222591676]
+internal-2-on raw                [2.482918515662, 2.482918515663]
+internal-2-on recognition        [2.058268843488, 2.058268843489]
+setup                            [0.939000000000, 0.939000000000]
+probes                           [1.978666666666, 1.978666666667]
+retained eval                    [2.423000000000, 2.423000000000]
+assembly                         [1.878000000000, 1.878000000000]
+binary dependence                [2.347500000000, 2.347500000000]
+products and integral root       [2.427277440000, 2.427286830000]
+private maximum                  [2.437199241617, 2.437199241618]

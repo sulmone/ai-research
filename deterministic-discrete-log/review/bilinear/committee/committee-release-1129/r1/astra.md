@@ -1,0 +1,10 @@
+**FIX FIRST.** I rate the space and uniformity audit **MINOR**. I would accept the conditional prime-field bound after the edits below.
+
+1. **Space and uniformity.** The fixed \(x_0=18\) works because §6 verifies Lemma 8(ii) directly. The unknown piece constant affects only the asymptotic estimate. With \(t=\lceil\log_2(s+2)\rceil\), the chunk tables have polynomial size, every branch has \(Q=O(s)\), and the accumulated recursion overhead is \(o(s/\sqrt{\log s})\). Measured bit lengths and depth-first evaluation keep workspace polynomial. Mazor–Pass interpolation also fits: each monomial contributes at its first low coordinate, and the common denominator \((N!)^u\) has polynomial bit length. Correct §7, step 5: each fixed hint contributes its **hint-consistent subtotal**. Summing those subtotals gives \(Z(I)\).
+2. **Statement and limits.** The abstract gives the outputs, bit time, workspace, premise, asymptotic scope and absence of human review early. Replace its categorical curve sentence with “We obtain no D.1-free elliptic-curve bound.” This agrees with §8’s separate pairing result.
+3. **Novelty.** The scoped claim is justified. Factoring \(p-1\) already gives membership at the stated time. Wells and Meletiou supply the kernel. Liu–Zhang–Ren supply the framework and unconditional multiplier. The contribution is evaluating restricted sums to recover the least logarithm for every base with the claimed joint resources.
+4. **Release wording.** Replace the blanket acceptance claim in the README and site entry with “The earlier committees accepted the D.1 result and the Anthropic time transfer. A subsequent audit addressed polynomial space and uniformity.” This matches CHECKS.md.
+
+### Next steps
+
+- Formalize one chunked recursion level. The payoff is a kernel-checked bridge from the crossing identity to the resource proof. First milestone: prove exact scalar preservation and the child-volume inequality for arbitrary chunk widths.

@@ -1,0 +1,4 @@
+p / recovered query count / physical edges / maximum degree: 2 1 526 68
+p / recovered query count / physical edges / maximum degree: 5 0 562 68
+p / recovered query count / physical edges / maximum degree: 7 2 558 68
+Complete wire graphs / input traces / rejected single-gate corruptions: 55 3460 19

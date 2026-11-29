@@ -1,0 +1,72 @@
+%% history.tex -- body of Table 1 (history of the coefficient).
+%% One \histrow per round, newest LAST.  See ../UPDATE.md.
+%% \histrow{key}{label}{one-line lever}
+\newcommand{\histrow}[3]{%
+  #2 & $\cdec{#1}$ & #3 & \cstatus{#1} & \csource{#1}\\}
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}p{1.0cm}p{3.6cm}p{3.2cm}p{4.2cm}p{2.6cm}@{}}
+\caption{The coefficient $c$ in $L_N[1/3,c]$ for complete factorization,
+round by round. Decimals are displays of the exact values in the text.
+``Committee 3/3'' means an independent AI audit and all three seats of an
+AI committee found the argument established; no human referee has
+reviewed any row. For r08 one seat conditions on (6). ``Audited'' means researcher, checker and an independent
+AI audit, without a committee round of its own. One committee seat
+disputed r15--r23 from 28 to 29 November 2026; two further audits
+resolved the dispute and the committee reached 3/3 at r22
+(Section~\ref{sec:lowerrungs}). A later committee round, also on
+29 November 2026, accepted r41--r44 three of three
+(Section~\ref{sec:r41r44}). Rounds r24--r40 study the conditional route of
+Section~\ref{sec:conditional} and give no new unconditional coefficient, so
+they have no row. Guard (29) is checked against the
+KeyBreak text (Section~\ref{sec:r19}). Rows below $2.248$ rest on
+estimate~(6) (Section~\ref{sec:r08}). The headline of this paper is
+the round named by the macro \texttt{cBestRound} in \texttt{constants.tex},
+currently \cBestRound.}\label{tab:history}\\
+\toprule
+Round & $c$ (display) & Lever & Review status & Proof\\
+\midrule
+\endfirsthead
+\toprule
+Round & $c$ (display) & Lever & Review status & Proof\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\histrow{kb}{KB}{multilevel descent, genus-two test}
+\histrow{pub510}{[R]}{staged private screening, 128 bands}
+\histrow{pub495}{[B]}{two top widths, 512 bands}
+\histrow{r01}{r01}{revised slack and widths (T1)}
+\histrow{r02}{r02}{revised joint-density floor (T2)}
+\midrule
+\histrow{r03}{r03}{excess-contracting cutoffs; Jacobi signs}
+\histrow{r04}{r04}{fast arithmetic in probe proposals}
+\histrow{r05}{r05}{per-band first cutoff; short probes}
+\histrow{r06}{r06}{quantified diagonal, smaller terminal mean}
+\histrow{r07}{r07}{optimal finite private grid}
+\histrow{r08}{r08}{ECM private screen via estimate (6)}
+\histrow{r09}{r09}{ECM at the public top; sparse kernel}
+\histrow{r10}{r10}{necessary top width (no gain)}
+\histrow{r11}{r11}{cancel old ideal; auxiliary fields}
+\histrow{r12}{r12}{30 tiers of rational corrections}
+\histrow{r13}{r13}{exact chain infimum; 64 tiers}
+\histrow{r14}{r14}{one same-field ideal step}
+\histrow{r15}{r15}{floor of the r14 family; 147 tiers}
+\histrow{r16}{r16}{five successive bridges; divisor race}
+\histrow{r17}{r17}{exact floor of successive bridges}
+\histrow{r18}{r18}{one entry, same-field ideal cleanup}
+\histrow{r19}{r19}{one-bank floor; local guard (29)}
+\histrow{r20}{r20}{119-level witness at that floor}
+\histrow{r21}{r21}{size gate; recursive residual call}
+\histrow{r22}{r22}{fixed Hybrid R witness}
+\histrow{r23}{r23}{old-field record count (no gain)}
+\midrule
+\histrow{r41}{r41}{priced recovery branch; r22 on two residuals}
+\histrow{r42}{r42}{finish one coordinate before the other}
+\histrow{r43}{r43}{rectangular private lattice search}
+\histrow{r44}{r44}{shared base, two residual timers}
+%% NEW ROUNDS GO HERE (copy the line above and change the key).
+\end{longtable}
+\endgroup

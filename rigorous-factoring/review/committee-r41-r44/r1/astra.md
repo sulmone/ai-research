@@ -1,0 +1,11 @@
+**Vote: 1.9431417 (r44).** I accept all four rounds under the standing premises for complete factorization of each fixed input in expected bit cost. None requires (38), (71), (71′), or \(C_\sigma\). The bank coverage used here is proved for fixed numerical demands before adaptive draws. **GAP** remains in the original Variant B split probability. The revised proof permits that probability to be zero. [Supplement lines 2473–2497, 2530–2553, 2777–2796](unpublished:supplement-r30-to-r44-excerpt.tex:2473)
+
+**r41.** Every failed attempt pays through its last test, including abandoned searches, timed-out calls and verification on later-rejected draws. Fresh gated recovery gives \(p_N\ge\eta\alpha_N\). Summing the mean cost of each fresh tape times its reach probability gives \(\mathbb EW/p_N\), even with cost and success correlated within a tape. The restart coefficient is therefore at most \(7033/200000\). [Lines 2422–2455, 2499–2536](unpublished:supplement-r30-to-r44-excerpt.tex:2499)
+
+**r42–r44.** Deleting at most \(1/4+1/16+o(1)\) gives absolute character mean \(5/11+o(1)<1/2\). Orthogonality precedes subtraction of all label collisions. The scaled determinant exceeds the counted vector’s squared length, and primitivity gives uniqueness up to sign. Each residual passes its size gate before its timer starts. Only verified groups earn rebates. [Lines 2626–2655, 2846–2853, 2948–2978](unpublished:supplement-r30-to-r44-excerpt.tex:2626)
+
+I reproduced auxiliary depths 53, 36, 36 and 38 and r44’s second-timer charge of 1.94314161610838. The ledger covers failed work, probes, sorting, the solve and root reconstruction. **MINOR** — page 164 miscites (26). Direct field elimination validates the 1.9431365 exclusion within the shared-base two-timer model. [Audit lines 47–72, 90–105](../../rb-pair-audit-r44/RESULT.md:90)
+
+### Next steps
+
+Tighten the model bracket by jointly optimizing the two timer starts. The first milestone is a rational certificate excluding 1.9431370, which would narrow the remaining coefficient interval.

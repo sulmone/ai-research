@@ -1,0 +1,19 @@
+Lever B conditional floors (coverage (33) assumed with K = L[kap])
+  GNFS (64/9)^(1/3) = 1.9229994   current private-row floor (c2) = 1.9463663
+-- MNFS (L[delta] fields)
+   kap=0.000: floor 1.9105179  (public 1.9105179, one private target 1.1006 at T=0.778)  D=0.9280 r=0.9280 a=0.8277 delta=0.1003 kappa=1.4135
+   kap=0.002: floor 1.9135411  (public 1.9135411, one private target 1.1006 at T=0.778)  D=0.9274 r=0.9274 a=0.8331 delta=0.0943 kappa=1.4082
+   kap=0.005: floor 1.9180516  (public 1.9180516, one private target 1.1006 at T=0.778)  D=0.9266 r=0.9266 a=0.8229 delta=0.1037 kappa=1.4028
+   kap=0.010: floor 1.9255114  (public 1.9255114, one private target 1.1006 at T=0.778)  D=0.9252 r=0.9252 a=0.8274 delta=0.0978 kappa=1.4086
+   kap=0.020: floor 1.9405534  (public 1.9405534, one private target 1.1006 at T=0.778)  D=0.9226 r=0.9226 a=0.8391 delta=0.0834 kappa=1.4049
+   largest kap with floor < 1.9230 (MNFS): 0.00833
+-- single field, delta = 0
+   kap=0.000: floor 1.9240469  (public 1.9240469, one private target 1.1006 at T=0.778)  D=0.9345 r=0.9345 a=0.9345 delta=0.0000 kappa=1.4409
+   kap=0.002: floor 1.9267928  (public 1.9267928, one private target 1.1006 at T=0.778)  D=0.9339 r=0.9339 a=0.9339 delta=0.0000 kappa=1.4409
+   kap=0.005: floor 1.9310738  (public 1.9310738, one private target 1.1006 at T=0.778)  D=0.9329 r=0.9327 a=0.9329 delta=0.0000 kappa=1.4218
+   kap=0.010: floor 1.9377970  (public 1.9377970, one private target 1.1006 at T=0.778)  D=0.9312 r=0.9312 a=0.9312 delta=0.0000 kappa=1.4379
+   kap=0.020: floor 1.9515956  (public 1.9515956, one private target 1.1006 at T=0.778)  D=0.9279 r=0.9279 a=0.9279 delta=0.0000 kappa=1.4329
+   largest kap with floor < 1.9463663 (MNFS): 0.02387
+Cross-check with supplement r20 conditional target (b fixed, draw cost 1.09, kap = .005):
+   max = 1.937642213371 (supplement: 1.937642213371)
+Reference: script's hypothetical public-row design (kap=0): 1.9105179 / 1.9240467

@@ -1,0 +1,49 @@
+old near raw                                                 40878769/19065000   2.144178809336
+auxiliary raw                                                  8164847/3813000   2.141318384474
+private top recognition (upper)        929833174304563166063370954533/471481069649705378135408640000   1.972153781265
+all 128 private screens                                  9075898051/4608000000   1.969595931207
+private shape draws                                      9043312579/4608000000   1.962524431207
+old far recognition (upper)            170215469949232573798241333927/87647121922060615166197760000   1.942054299291
+old near recognition                                          12324173/6355000   1.939287647522
+old far raw                                          529753937011/276442500000   1.916325952091
+private top raw                                             147378823/82615000   1.783923294801
+expanded products / verified roots                                     287/170   1.688235294118
+assembly / expanded signs (allowance)                                    41/25   1.640000000000
+sparse dependence                                                        41/25   1.640000000000
+trial divisors to rational cutoff                                      164/125   1.312000000000
+admissions                                                          8201/10000   0.820100000000
+small-base table                                                         41/50   0.820000000000
+retained symbols / sparse sorting                                        41/50   0.820000000000
+bank and short probes                                                        0   0.000000000000
+gap to runner-up                                                  9089/3177500   0.002860424862
+room below 429/200                                                1957/2383125   0.000821190664
+improvement from audited r09                       398512109389/38130000000000   0.010451405964
+
+Analytic margins
+minimum of all top gaps                                         93/12800000000   0.000000007266
+old three-root Gaussian                                        595293/31250000   0.019049376000
+old raw height                                                  185957/1562500   0.119012480000
+old coefficient height                                         8418539/2979100   2.825866536874
+old internal width below high top                         795906741/3125000000   0.254690157120
+query numerator deletion                                         234541/381300   0.615108838185
+G.12 fixed                                                213369303/1000000000   0.213369303000
+G.17 bandwise                                              34837203/1000000000   0.034837203000
+old near G.15                                                  2677462/2383125   1.123508838185
+old far G.15                                             9143293741/9532500000   0.959170599633
+auxiliary G.18                                                 9537973/9532500   1.000574141096
+old absolute mean after 2 slacks                                80477/19065000   0.004221190664
+auxiliary mean after 2 slacks                                  135011/19065000   0.007081615526
+old far mean conservative surplus                     64155129989/276442500000   0.232074047909
+near height decreasing                                     108418287/394010000   0.275166333342
+width minus child at base, slope                                         11/50   0.220000000000
+area excess slope                                                         1/50   0.020000000000
+auxiliary denominator separation                                         1/100   0.010000000000
+point floor after quota slack                                 8470101/12710000   0.666412352478
+joint floor after quota slack                                    128041/101680   1.259254523997
+old G.38 in L bits                                           11378109/38132480   0.298383661383
+old G.32 in L bits                                               243313/192200   1.265936524454
+auxiliary G.38 in L bits                                      7780683/38132480   0.204043455868
+auxiliary G.32 in L bits                                             6601/6200   1.064677419355
+rounded paths 128 bit length of n 801 max depth 300 positive terminal excesses [1, 2, 3]
+toy exact incidences 87 maximum product multiplicity 3
+signed bridge checks 12

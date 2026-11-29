@@ -1,0 +1,414 @@
+% Replaces the two paragraphs after (22), ending before "First exclude own ...".
+\paragraph{Lemma (one fixed rational parent).}
+Under the hypotheses and parameters of (20)--(22), fix the prime
+$p\in(B(u),B(v)]$ before drawing the field. Use the comparison law of
+$g_0=(Q,r_0)$ and the actual finite coefficient law given $g_0$, before
+initialization. For each $B<q\le B(h)$ use the full residue average
+$q^{-1}\sum_{s\bmod q}$ on the rational side. On the coefficient side
+write $R_{q,s}$ for the event that the raw form has root $s$.
+At $s=r_0/Q\bmod q$ set the population and the rational failure
+indicator to zero. Then (23)--(25) below hold, and the expected
+number of entry incidences with a bad cleanup, divided by
+$\bar\tau_p$, tends to zero uniformly in $p$.
+
+\smallskip\noindent\textit{Proof.}
+Write $d=d_a$, $M=M_a$, $m_b=\bit(n)$, and
+$K=\lceil\exp(D^{1/6}(\log\log N)^2)\rceil$.
+The primes $p,q,Q$ are distinct, since $h<u$ and $B(v)=o(M)$.
+The preceding sweep makes every prime through $B(v)$ a unit modulo $N$.
+Use $V=V_e$, $x=MV/8$, $X_R=x/p$ and let $\rho X_R$ be the number
+of $B(u)$-smooth integers in $[X_R/2,X_R]$. Put
+\[
+ m_p=\frac{V^2\rho}{p\log V},\qquad m=m_p/q .
+\]
+Let $R'$ count the rationally eligible entry points also having slope
+$s\bmod q$. Rational success means that the full count is comparable
+to $m$ and every specified pair of cells has count at most a fixed
+multiple of $m/K^2$.
+
+\smallskip\noindent\textit{The rational second moment.}
+In the divided interval take the smooth integers $z$ with $q\nmid z$;
+call this list $\mathcal U$. Take the primes $V/2<b'\le3V/4$ as the
+list $\mathcal B$. Every such denominator exceeds $p,q$ eventually.
+The lists consist of units at $Q$ for every allowed $Q$, since
+$B(u),V<Q$. The numerator deletion costs at most $X_R/q+1$.
+By (B.26) and the Dickman asymptotic,
+$\rho^{-1}=\exp((d_R+o(1))\Lambda)$, with $d_R=1/(3kbu)<b$.
+Indeed $\log X_R=\log M+O(\log B)$ uniformly in $p$,
+$\log M\sim D^{2/3}\log\log N/k$, and $\log B\sim b\Lambda$.
+Thus $|\mathcal U|\sim\rho X_R$. The deletion applies also when
+$q\le B(u)$.
+
+For an admissible $s$, set $t=(r_0-Qs)p^{-1}\bmod Qq$. The condition
+$z\equiv t b'\bmod Qq$ recovers the integer
+$a=(r_0b'-pz)/Q$ and gives $a\equiv sb'\bmod q$.
+Conversely the two slope conditions and the rational interval give
+this congruence. The inequalities of (G.5) give $0<a<b'$.
+Primality of $b'$ makes the point primitive even if $b'$ is itself
+below a rational smoothness cutoff. For fixed $Q$, the image of
+$(r_0,s)\mapsto t$ on admissible pairs consists of units and is
+injective. Reduction of $pt$ modulo $Q$ determines $r_0$ in its
+interval of diameter $<Q$, and reduction modulo $q$ then determines $s$.
+
+For the full lists or one fixed pair of cells, write $C_Q(t)$ for the
+congruence count. Retaining the principal $Q$-component in (B.19)
+gives the following projection, including all characters at $q$:
+\[
+ L_Q(t)=\frac1{Q-1}\sum_{b'\in\mathcal B}
+       \#\{z\in\mathcal U:z\equiv t b'\bmod q\}.
+\]
+Here and in the next two formulas the lists can mean their restrictions
+to the specified cells. At a unit residue (G.8) gives
+$|\mathcal U|/(q-1)+O(X_R^{17/32}q^{1/32})$ in the braces.
+The main term already uses the list with the $q$-multiples removed.
+Relative to the full class scale the error is
+$O(q^{33/32}/(\rho X_R^{15/32}))=M^{-15/32+o(1)}$.
+It absorbs a factor $K$ on numerator cells. The relative cell width
+$\asymp K^{-1}$ is above the lower limit $B(u)^{-5/12}$ in (B.26).
+This gives $O(\rho X_R/K)$ numerators per cell before deletion.
+The RH prime count used above (G.13) gives
+$O(V/(K\log V))$ denominators per cell, since
+$K\log^2 V=o(\sqrt V)$, and $\asymp V/\log V$ on the full interval.
+Consequently $L_Q\asymp m$ on the full lists and $L_Q\ll m/K^2$ on
+each cell pair.
+
+Put $H_Q=C_Q-L_Q$, $S=\lceil X_R V\rceil$ and
+$c_l=\#\{(z,b'):zb'=l\}$.
+For each character the ratio transform has the same absolute value as
+the product transform, since $|A\overline B|=|AB|$ for the two
+character sums. Parseval gives
+\[
+ \sum_{t\in(\mathbb Z/Qq)^\times}|H_Q(t)|^2
+ =\frac1{(Q-1)(q-1)}
+ \sum_{\chi_q}\sum_{\chi_Q\ne1}
+ \left|\sum_{l\le S}c_l\chi_q(l)\chi_Q(l)\right|^2 .
+\]
+Each possible prime denominator divides $l$ and determines $z$.
+Thus $c_l\le\log_2 S=O(n)$ and
+$\sum_l c_l^2\ll nE$, where $E=|\mathcal U||\mathcal B|$.
+For fixed $\chi_q$ the vector $c_l\chi_q(l)$ is independent of $Q$.
+The primitive-character large sieve after (B.19) bounds the sum over
+$Q,\chi_Q\ne1$ by $O((M^2+S)nE)$. The $q-1$ twists cancel that
+denominator; $1/(Q-1)\ll1/M$ remains.
+There are $\gg M/\log M$ possible primes $Q$ after deleting divisors
+of $N$, and $\asymp M$ possible $r_0$. Injectivity and the uniform
+slope average give
+\[
+ \mathbb E_{g_0,s}{\bf1}_{\rm adm}|H_Q(t)|^2
+ \ll \frac{n\log M}{M^3q}(M^2+S)E .
+\]
+For the full lists $E\asymp Mqm$, $S\ll MV^2/p$. Division by $m^2$
+gives $O(n\log M\log V)\rho^{-1}(pq/V^2+q/M)$.
+Choose fixed thresholds strictly outside the preceding principal
+bounds. For a cell pair $E$ gains $K^{-2}$, its inverse squared
+threshold costs $K^4$, and there are $K^2$ pairs. Chebyshev thus gives
+\[
+ \Pr_{g_0,s}(E_{\rm in})\le\epsilon_{p,q}
+ \ll K^4 n\log M\log V\,\rho^{-1}(pq/V^2+q/M).
+ \tag{23}
+\]
+Here $E_{\rm in}$ denotes admissible incoming rational failure.
+The full principal square and the full error square also give
+$\mathbb E_{g_0,s}{\bf1}_{\rm adm}(R'/m)^2\ll1+\epsilon_{p,q}$,
+with no restriction to success.
+
+At the own entry remove $q$ from the argument (modulus $Q$, parameter
+$r_0/p$). The two error terms become $p/V_e^2+1/M$, as in (G.18).
+At cleanup use $p=1$, $V=V_c$ and its own full density at $MV_c/8$,
+still at cutoff $B(u)$. Its two terms are $q/V_c^2+q/M$.
+The smallest exponents of decay from the first terms at incoming
+entry and cleanup are $(2g_e-v-h)b-d_R>1.075$ and
+$(2g_c-h)b-d_R>.982$, in units of $\Lambda$. The $q/M$ term is
+$M^{-1+o(1)}$, including the inverse density. Mesh and polynomial
+factors are $\exp(o(\Lambda))$. All three failures cost
+$\exp(-\Omega(\Lambda))$ in their respective measures.
+The thin-pair consequence of (G.13)--(G.16) also transfers:
+$Q|\det(P_1,P_2)|=p|b'_1z_2-b'_2z_1|$ at entry.
+For $|\det|\ll V^2/K$ the permitted $z_2$-strip has thickness
+$O(X_R/K)$ at fixed $b'_2$, and its center moves by $O(X_R/K)$ over
+one denominator cell. For each first point it meets $O(K)$ cell
+pairs. Thus rational success bounds the number of thin ordered pairs
+by $O(m^2/K)$, with the corresponding own-box normalization as well.
+
+\smallskip\noindent\textit{Coefficient estimates at these scales.}
+Write $Y=B(y)$ for the algebraic smoothness cutoff ($y=h$ or $1$),
+$V=B(g)$ and $X=16(n+2)^{12}\sigma M V^d$ as in (G.25).
+Use root divisor $t_0=q$ at incoming entry and cleanup, and $t_0=1$
+at own entry. A point selected by $p\mid G(P)$ imposes no condition
+on the coefficients. Under the one root at $q$, (G.19) has the
+divided affine support and original center divided by $q$.
+On admissible slopes (G.20) gives $\nu_{g_0}(R_{q,s})\ll1/q$.
+The $\sigma$ of this field satisfies $\sigma/V_e^2\gg n^{10}$ and
+$\log_2\sigma\gg A^2d m_b+\log_2(B(h)^3 V_e^2)$, with
+$\log\sigma=o(\log M)$. These inequalities give the kernel and
+root flatness of G.4 and absorb the finite sampler error, even after
+the root division and proxy moment root. The height guard (G.57) has
+$k^{-3}<15/4$.
+
+For each point, $\gcd(G(P),N)=1$ by the sweep and (20),(21).
+In (G.27) treat primes of $G(P)$ above $Y$, including $p$ at entry,
+as avoidance primes. Their log correction is bounded by
+\[
+ O\!\left(\frac{\log|G(P)|}{Y^\beta\log Y}\right)=o(1).
+\]
+By (G.28) with ordinary test, its actual mean is comparable to
+$c(t_0)=\widehat\rho(2X/t_0,Y)$, uniformly even for a population
+of size one. Indeed the point endpoint $X_i=8n^{11}T_i$,
+$T_i=2\sigma |G_i|\|v(P_i)\|/t_0$, differs from $X/t_0$ by a
+factor with logarithm $O(d+\log n)$. The saddle shift of (B.27)
+and (G.26) keeps the density ratio bounded. More explicitly, the
+divided values occupy a unit progression with spacing $h_P=2|G(P)|$.
+Its central Gaussian mass per integer in the progression is
+$\asymp h_P/T_i$ by (G.19). On a central interval of length
+$\asymp T_i$, the principal smooth count from (G.8),(B.26),(G.27)
+is $\asymp (T_i/h_P)c(t_0)$, so the spacing cancels. For the
+upper bound sum dyadic intervals: below $T_i$ the (B.29) density
+gain on scale $T_i/2^j$ is $O(2^{j(1-\beta)})$, summable against
+$2^{-j}$. Above $T_i$ the Gaussian tail decays quadratically in
+the scaled radius. The fixed near-zero deletion and the progression
+error are negligible by the height and period bounds below.
+Put $L=d^2m_b$. The leading base-two logarithms of the retained
+value and separate period are respectively bounded below and above by
+\[
+ (k^{-3}+gb/k+o(1))L,\qquad (k^{-3}+o(1))L.
+\]
+In fact $|G_i|\asymp MV$, $\log_2 M\sim k^{-3}L$ and
+$d\log_2 V\sim (gb/k)L$. For a distinct pair set
+$\Delta=|\det|>0$, $k'=\Delta/t_0$,
+$m_i=2|G_i|k'$, $\vartheta=b'_1b'_2/\Delta$.
+Both $m_i$ and $m_i\vartheta$ are $O(MV^3)$ by (G.21).
+At entry $p\mid\Delta$ and $p\mid G_i$, so (G.22) removes its
+entire power from the variable common content. The same formula
+retains the shared content at the other primes. Divisions by the
+root, fixed near-zero powers of $Y$, and fixed powers of $V$ cost
+$O(e_B)$ bits. The extra factor $4k'$ of (G.32) fits this allowance.
+
+It follows that the positive endpoint surplus of (G.32) is $gb/k$,
+and the positive character surplus in (G.38) at $\epsilon=1/32$ is
+$[15(1+gbk^2)-33]/(32k^3)$, both in units of $L$. These are
+$3741/1750,\ 849781/1646400$ at entry and
+$3999/3500,\ 163559/3292800$ at cleanup, respectively.
+The same bound on $\max(m_i,m_i\vartheta)$ controls the tiles of G.9.
+For the pattern estimates (G.29)--(G.34), take the larger cutoff
+parameter in (G.29) of log size $\asymp e_B$ (it may be $B(v)$).
+Here $\log X\asymp d\log Y$, $\log K=o(\log Y)$,
+$A=O(\log^3 D)$ and $1000A\Lambda_d=o(L)$.
+In (G.29), $\log z=8A\log D$,
+$\log(U E_{\rm cut})=O(\log(2z)(\Lambda_d+A\log D))=o(L)$.
+Also $\log B_\nu=o(L)$ and $-\log E_\nu\gg1000A\Lambda_d$
+with ratio tending to infinity by the factorial in (G.29).
+The latter error has no period multiplier. The divided relative
+widths are $\gg Y^{-5/12}$; their common multiplicative grid
+has $\log\eta^{-1}=o(\log Y)$. These checks absorb the inverse
+densities in (G.32),(G.38) and the moment-root losses. They give the
+ordinary point and proxy estimates in the two new boxes by the proofs
+of G.6--G.10. In particular their use does not require the
+original numerical parameter choices of G.13.
+
+Here are explicit powers for the two uses of $D^C$.
+At the endpoints $x_*=X_i,\,2X$, one has $\log x_*=o(D)$.
+For $\beta_*=1-\log D/\log Y$, the defining saddle sum at $\beta_*$
+is $\gg D$: primes in $(Y/2,Y]$ alone contribute that much by the
+prime number theorem. Monotonicity gives
+$Y^{1-\beta(x_*,Y)}\le D$. The upper bound $\beta(x_*,Y)\le1$
+also follows from (G.26). Thus for $\gamma=1-\beta(2X_e,B(h))$
+and $W_q=q^{\gamma-1}$,
+\[
+ W=\sum_{B<q\le B(h)}W_q\le B(h)^\gamma(1+\log B(h))\le D^2 .
+\]
+For the ordinary pair estimate use radius $Y^{-4}\le R_0\le n$
+in G.9. Its deleted mass $O(Y^{-8}+e^{-\Omega(n^2)})$ is
+$o(c(t_0)^2)$: by (B.26) and the Dickman asymptotic
+$-\log c(t_0)=(a(g,y)+o(1))\Lambda$, with
+$a(g,y)=(kg/3+1/(3kb))/y<1$ in both boxes, and $8yb>2a(g,y)$.
+In detail, $d\sim kD^{1/3}$ and $\log\sigma=o(\log M)$ give
+\[
+ \frac{\log(2X/t_0)}{\log Y}
+ =\left(\frac{1/(kb)+kg}{y}+o(1)\right)D^{1/3},\qquad
+ \frac{\log X_R}{\log B(u)}
+ =\left(\frac1{kbu}+o(1)\right)D^{1/3}.
+\]
+For either argument $w$, $\log w\sim(\log\log N)/3$.
+Substitution in $-\log\rho_D(w)\sim w\log w$ gives $a$ and $d_R$.
+All shifts $\log t_0$ are $O(\log B)$.
+
+A G.9 tile has side $L_i=R_0T_i/(C_0\vartheta)$ for fixed $C_0$.
+Its length divided by $m_i$ exceeds every fixed power of $Y$
+eventually, by the endpoint surplus. On each supported phase let
+$\delta=\gcd(a_i,m_i)$ in (G.35). Since $\delta\le\Delta/t_0$,
+$\delta\vartheta\le V^2$ and $V^2\le Y^4$ eventually in both boxes.
+Consequently
+\[
+ C X_iY\delta/L_i\le C' n^{11}Y^{5}V^2\le Y^{10}.
+\]
+The dilation factor in (G.35) is at most $D^{10}$.
+The factors $\log(2Y)$ and $(m_i/\delta)/\varphi(m_i/\delta)$
+are each $\le D$ eventually (for the second use the usual
+$O(\log\log(3m_i))$ bound). Hence the principal phase average per
+coordinate is $O(D^{12}c(t_0))$. The ordinary (G.8) error divided
+by the progression length is
+$O(m_i^{33/32}X_i^{17/32}/L_i)$, exponentially small relative to
+$c(t_0)$ by the period surplus above. Indeed
+$m_i^{33/32}\vartheta\ll(MV^3)^{33/32}$.
+Within a phase pair the tile is a product of progressions. Their
+averages multiply there. Summation over the $k'$ phases cancels
+their number between the count and its normalization.
+The cover has area $O(1)$ times the ellipse area and (G.24)
+bounds its normalizer from below. Integrating in $R_0$, restoring
+the deleted mass, and applying (G.19)--(G.20) proves the ordinary
+distinct-pair upper bound $O(D^{24}c(t_0)^2)$, including thin pairs.
+
+\smallskip\noindent\textit{Own concentration and cleanup failure.}
+The mean on own rational success is comparable to $m_p c_e(1)$
+at entry, where $c_e(t)=\widehat\rho(2X_e/t,B(h))$; denote this
+deterministic reference by $\bar\tau_p$. At cleanup its reference
+is $V_c^2\rho_c c_c(q)/(q\log V_c)$ with the cleanup endpoints.
+From the two prices just derived and the rational price $d_R$,
+the least geometric log surplus after both allowances $2\xi$ is
+\[
+\begin{array}{c|c|c}
+ & (2g-\mathrm{charge})b-a(g,y)-d_R-2\xi &\mathrm{charge}\\ \hline
+ \text{incoming entry}&4085272347473/32596787475000&v+h\\
+ \text{cleanup}&1169402055629/39116144970000&h .
+\end{array}
+\]
+The own entry has still greater surplus since its charge is only $v$.
+Both displayed surpluses exceed $k/50=.021$.
+Thus even the original mean floor $\exp(\Lambda_d/50)$ of G.10
+holds for the own counts since $\Lambda_d\sim k\Lambda$.
+The point and joint prices with $\xi$ are below $36k/25$ and
+$25k/12$ in both boxes.
+
+For clarity, the tail comes from the proof of (G.36) on the fixed
+eligible set. For a rational-good own box let $Z$ be its count,
+$\mu$ its actual mean and $\widetilde Z$ its sum of retained proxies.
+Equation (G.33) and Minkowski give
+$\|\widetilde Z-\mu\|_{1000A}\le D^{-1/4}\mu$.
+For distinct nonthin pairs the phase principal part is (G.37)
+at their single shared gcd. To make its exponent independent of a
+choice of fourth-moment constant, use (C.40)--(C.45) as follows.
+On a retained residue cell of endpoint $x_i$ and length $\asymp\eta x_i$,
+use $T$ for the gcd with $k'_\perp$, $S$ for the capped prime
+pattern of (G.30), and $V_*=\gcd(S,T)$. For each content $\delta\mid k'_\perp$
+the actual population in the odd $G_i$-unit law before normalization
+is $\gg (|I|/\delta)/D$: count the $\varphi(m_i/\delta)$
+unit classes after division, with $O(1)$ endpoint error per class.
+If $\delta$ is smooth, (B.26) on $I/\delta$ upper bounds its
+smooth subpopulation by $O((|I|/\delta)\widehat\rho(x_i/\delta,Y))$.
+Otherwise it is empty. In (G.30) the near-zero cutoff exponent
+$C_X$ is fixed after the point-density lower bound. Here
+$X_i/(x_i/\delta)\ll Y^{C_X+4}$, since $\delta\le V^2\le Y^4$.
+Iteration of (B.27) at the smaller endpoints gives
+$\widehat\rho(x_i/\delta,Y)\ll D^{\lceil C_X\rceil+5}c(t_0)$.
+The same saddle-sum proof applies at every intermediate endpoint.
+Thus every conditional smooth mean is bounded by
+$H=D^{\lceil C_X\rceil+7}c(t_0)$ for large $N$.
+
+Use the ideal valuation law extended by the actual conditional
+test on retained joint fibres as in C.9. Equation (C.44), using
+the relative pattern counts (G.32), bounds the $T$-conditional
+mean of the retained test there by $2H$. In (C.40) the ideal
+residual conditional on $T$ is the difference between this mean and
+its conditional mean given $V_*$. On each $V_*$-fibre bound its
+variance by squared distance to the value at $T=V_*$. The latter
+vanishes when $T=V_*$ and is at most $4H^2$ elsewhere. The exceptional
+probability in (C.42) is
+$O((\log(2k')/\log z+\log\log(3z))/z)$, with $z=D^{8A}$.
+Equation (C.45) transfers the squared norm back at additive cost
+$O(\eta_{\rm ar,G}+B_U(|I|)+m_i/|I|)$, including restoration of
+the deleted patterns as in C.9. These errors divided by $c(t_0)^2$
+are $o(D^{-4A})$ by (G.29),(G.32) and the endpoint surplus.
+For the first term, $H^2/c(t_0)^2$ is a fixed power of $D$ and
+$\log(2k')=O(\log V)$. Hence its bound is $D^{-8A+O(1)}$.
+Cauchy--Schwarz on the one common gcd law in (G.37) gives the
+same normalized bound plus the additive errors for the two coordinates.
+The mesh variation costs $D^{-10A+O(1)}$ times the normalized
+positive majorant, which is polynomially bounded: the test's
+gcd-conditional mean is bounded above as just shown and the
+proxy mean differs from it by the bounded residual in squared norm.
+All nonprincipal terms use the separate periods in (G.38).
+For thin pairs drop both negative mixed products of test and proxy.
+The preceding $D^{24}$ bound and the proxy bound
+$\|\widetilde f_P\|_2\le2\mathbb E f_P$ give
+$O(D^{24}/K)$ after division by $\mu^2$, using the strip count
+and comparability of means. The diagonal costs at most $5/\mu$
+since $f_P^2\le f_P$. This proves the residual bound needed for the
+tail. Here $j_{\rm old}$ is the maximum old path depth, and
+$A=(j_{\rm old}+10)^3$ is common to the whole program.
+On a longest path the initial excess is of order $d_{\rm old}^2m_b$
+and decreases by $E\mapsto\lfloor .32E\rfloor$. Its $l$-th
+iterate lies between $.32^l E-1/(1-.32)$ and $.32^l E$.
+Thus $j_{\rm old}=\Theta(\log D)$, independently of the twelve
+rational tiers. In particular $A\to\infty$,
+$A\log D=o(\log K)$ and $A\log D=o(\Lambda)$.
+Markov and Chebyshev at $\mu/4$ give an own failure bound
+\[
+ (4D^{-1/4})^{1000A}
+   +O(D^{-4A}+D^{24}/K+1/\mu)\ll D^{-3A}.
+\]
+In particular the fixed power in the full-content bound is
+absorbed by $D^{-8A}$ even after allowing $D^{4A}$ for the residual.
+
+A nonterminal cleanup label is bad only on own rational failure
+$E_c$ or on failure of this coefficient tail. Terminal labels
+have zero bad indicator. Sum first over the actual root law, using
+$\nu_{g_0}(R_{q,s})\ll 1/q$ also on $E_c$. For each $q$,
+the rational term costs $O(\mathbb E_{g_0,s}{\bf1}_{E_c})$ and
+the good-rational term costs $O(D^{-3A})$. Therefore
+\[
+ \frac1W\sum_{q,s} W_q\,
+ \mathbb E[{\bf1}_{R_{q,s}}{\bf1}_{\rm bad\ cleanup}]
+ \ll D^{-3A}+\exp(-\Omega(\Lambda)).
+ \tag{24}
+\]
+This uses the slope average exactly once.
+
+\smallskip\noindent\textit{Fixed-parent incidence moment.}
+Count each distinct numerical child label of a point once, allowing
+even valuations and terminal labels as in (A.4). Put
+$H_q(s)=0$ off the root. On the root its incidence numerator is the
+sum over the $R'$ selected points of the indicators
+$I_P={\bf1}_{\{0<|F(P)|/q\ \in S_{B(h)}\}}$.
+Indeed $q\le B(h)$ and $q\mid F(P)$ there. Divide this sum by
+$\bar\tau_p$. Use (B.27) at the smaller endpoint $2X_e/q$.
+From (B.28) the exponent error obeys
+\[
+ |\beta(2X_e/q,B(h))-\beta(2X_e,B(h))|\log q
+ \ll \frac{(\log q)^2}{\log X_e\log B(h)}=O(1/d).
+\]
+Thus $c_e(q)/c_e(1)\asymp q^\gamma$ and
+$\bar\tau_p W_q\asymp m c_e(q)$.
+Write $\mathbb E_*$ for expectation conditional on $g_0,R_{q,s}$.
+Pointwise G.6 gives $\mathbb E_*H_q\ll W_q R'/m$ even on
+$E_{\rm in}$. Expanding the square on the same law, its diagonal
+costs $O(R'c_e(q))$ before division, and the ordered distinct pairs
+cost $O(D^{24}R'(R'-1)c_e(q)^2)$. On rational success this yields
+\[
+ \mathbb E_*\big[(H_q(s)/W_q)^2\big]
+ \ll D^{24}(R'/m)^2+\frac{R'/m}{m c_e(q)}
+ \ll D^{24}.
+ \tag{25}
+\]
+Indeed $R'/m\ll1$ there, and
+$\log(m c_e(q))/\Lambda\ge(2g_e-v-h)b-d_R-a_e+o(1)$,
+which includes both prime charges. In (25) one may take $C=C'=24$;
+in the profile estimate $C=2$ suffices. These choices are uniform
+in the label and in the two boxes. The twelve fixed rational-only
+tiers have no such child measure.
+
+On $E_{\rm in}$ use the first moment, the root bound and
+Cauchy--Schwarz under $(g_0,s)$ for each $q$. Even counting all its
+children as bad costs at most
+$O(W\max_q\sqrt{\epsilon_{p,q}(1+\epsilon_{p,q})})$.
+On its complement integrate $H_q/W_q$ and the bad indicator
+against the measure $W_q{\bf1}_{R_{q,s}}\,d\Pr(g_0,F)$ summed
+over $q,s$. Its mass is $O(W)$, its bad mass is bounded by (24)
+times $W$, and the restricted integral of $(H_q/W_q)^2$ is
+$O(WD^{24})$ by (25). Cauchy--Schwarz bounds this contribution by
+\[
+ O\!\left(D^{14}
+    \big[D^{-3A}+\exp(-\Omega(\Lambda))\big]^{1/2}\right)=o(1).
+\]
+In particular the polynomial term is $O(D^{14-3A/2})$.
+The entire comparison uses the same coefficient draw for incoming
+entry and cleanup, for each prescribed $p$.\hfill$\square$
