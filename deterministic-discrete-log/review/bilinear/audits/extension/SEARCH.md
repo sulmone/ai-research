@@ -1,0 +1,18 @@
+# Search ledger
+
+Times are local on 29 November 2026. The source reads below support the comparison with factoring. The analytic audit uses the primary engine texts supplied for this job.
+
+| time | engine | query | hits | top 3 | read? | decisive? |
+|---|---|---|---:|---|---|---|
+| 12:30 | j2 local_search, ours | extension field least discrete logarithm arithmetic reduction factorization group order polynomial space finite field | 5 | fpn-dlp-1129/RESULT.md, dlp-improve/RESULT.md, rb-bilinear-followup/codex.log | Read both results and the earlier extension note and audit in place. The remaining hits were two passages from the same committee packet. | yes, the earlier selector reduction also works with the §6 evaluator |
+| 12:32 | j2 Perplexity | Does factoring the multiplicative group order alone solve discrete logarithms in finite fields by the Pohlig Hellman reduction when there are large prime factors? Which primary papers state its dependence on the prime factors and generic group lower bounds? | 10 | Integer factorization and discrete logarithm problems, Algorithms for Computing Discrete Logarithms, MIT 18.783 Lecture 10 | Used the original Pohlig–Hellman paper below. Other hits were Odlyzko's historical discussion, three MIT lecture records, a group lower-bound paper, Structured Generic-Group Model, and Finding discrete logarithm in Fp*. | no |
+| 12:32 | j2 library_search | Pohlig Hellman An improved algorithm for computing logarithms over GF(p) 1978 | 4 | Author-hosted Pohlig–Hellman paper, Odlyzko archive PDF, OpenAI polynomial factorization PDF | Read the first paper, especially equations 34–41 and the prime-factor cost theorem. The fourth hit was a Math. Comp. DOI. | no, confirms the residual prime-order problem |
+| 12:34 | j2 library_search | Explicit form for the discrete logarithm over the field GF(p,k) Meletiou | 3 | Meletiou 1993, Archivum Mathematicum 2006, Odlyzko archive PDF | Read the 1993 paper, equations 7–10. | no, confirms the prior indicator |
+| 12:34 | j2 library_search | sqrtLogLog_factoring HalfTheorem.lean Davis smallest prime factor | 3 | Rudich–Rousseau PDF, pinned HalfTheorem.lean, pinned repository | Read the theorem source and checked the time conclusion. | no |
+
+## Sources used
+
+- The factorization of the group order exposes the prime-order digit problems. The cost estimate retains the size of the large prime. This comparison uses no generic-group lower bound. [Pohlig and Hellman](https://ee.stanford.edu/~hellman/publications/28.pdf)
+- An extension-field digit formula for a generator already uses the bilinear equality indicator. The earlier folder supplies the restricted-interval and coordinate-selector argument for arbitrary units under D.1. [Meletiou](https://www.dml.cz/bitstream/handle/10338.dmlcz/107463/ArchMathRetro_029-1993-1_5.pdf) · [Reviewed extension note](../../../../code/bilinear/reviewer/follow-up/EXTENSION-NOTE.md)
+- The pinned Davis statement supplies a time bound for factoring. The exact divisor-counting graph gives a separate polynomial-space route once the §6 evaluator is available. [Davis](https://github.com/1337isnot1337/integer-factoring/blob/1b331929bb774ae8dcb8f50cdd10a3243b7c649f/formal-appendix/HalfTheorem.lean) · [LZR Proposition 2.6](https://eprint.iacr.org/2026/3020)
+- The audit used the published prime-field paper, engine excerpts and full Anthropic text in place. The earlier committee packet and embedded session-log copies supplied no independent evidence. The full prior-art list of the submitted manuscript is available in its ledger. [Base paper](../../../../paper/bilinear.tex) · [Anthropic](https://hexagonmath.org/2610.00577v1) · [Submitted ledger](../extension-proof/SEARCH.md)

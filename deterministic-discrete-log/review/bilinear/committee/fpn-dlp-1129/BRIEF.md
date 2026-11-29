@@ -1,0 +1,9 @@
+# Deterministic least discrete logarithm in every F_{p^n}: correct, new, and worth a project?
+Attached: the proof (PROOF.md), wire tests, an independent adversarial audit (AUDIT-RESULT.md: AUDIT-PASS), a prior-art search (NOVELTY-fpn-dlp.md: closest is Long's 27 Nov note, fixed degree r only, at the slower 2^{O(b/sqrt(log log b))}), our published F_p note (our-fp-note.txt), Anthropic Theorems A/B excerpts and the ePrint 2026/3020 abstract.
+Claim: for an explicitly presented F_q, q = p^n, b = ceil(log2 q), uniformly in p and n (incl. p = 2, n up to b), a uniform deterministic algorithm returns the least x with a^x = h or reports nonmembership, in 2^{O(b/sqrt log b)} time and polynomial space, assuming Anthropic's counting theorems; doubling prefixes avoid factoring q−1; an explicit carry bound keeps Kronecker packing polynomial.
+Note the audit's last paragraph: "Factoring q−1 gives order and membership. Pohlig–Hellman leaves prime-order logarithms to solve. With the same counting engine, factoring plus the earlier coordinate-selector reduction also gives the target bound. Doubling and packing give a direct factorization-free proof."
+Each seat, under 400 words:
+(1) Correctness: any FATAL/GAP in the proof or audit (filter mod p and the doubling argument; packing/carry bound; O(b) wires at p = 2, n = b; poly space; premise is Anthropic's theorems, not OpenAI's D.1 — confirm which the proof needs).
+(2) Novelty: given the audit's remark, is the result already implied (by factoring q−1 at this rate + Pohlig–Hellman + a known prime-order step, or by our F_p note plus a routine field-coordinate extension)? What exactly is new vs Long, LZR 2026/3020, Tulsyan, Kleinjung–Wesolowski / GKZ (randomized), and our F_p note?
+(3) Presentation: separate project, a new version of the deterministic-discrete-log paper ("every finite field"), or a remark? Suggested title if any.
+(4) Verdict: ESTABLISHED / ESTABLISHED-BUT-MINOR / NOT-NEW / FLAWED.

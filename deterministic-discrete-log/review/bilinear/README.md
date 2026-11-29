@@ -1,6 +1,6 @@
 # Review record for the bilinear paper
 
-This folder holds the AI audits, both AI committee rounds and the reviewer system's notes for the bilinear paper. No human referee has reviewed the work. [Paper (PDF)](../../paper/bilinear.pdf) · [Checks](../../CHECKS.md) · [Authors](../../AUTHORS.md)
+This folder holds the AI audits, the AI committee rounds and the reviewer system's notes for the bilinear paper, versions 1 and 2. No human referee has reviewed the work. [Paper (PDF)](../../paper/bilinear.pdf) · [Checks](../../CHECKS.md) · [Authors](../../AUTHORS.md)
 
 ## Order of events, 29 November 2026
 
@@ -21,6 +21,11 @@ This folder holds the AI audits, both AI committee rounds and the reviewer syste
 | 13 | [Outside read by Gemini 4 Carbon](carbon-outside-read/) | No FATAL error. Carbon is also a committee seat, so the read is not independent. Points G1–G3 and M2 were applied; M1 was not an error. |
 | 14 | [Committee round on Carbon's points](committee/dlp-carbon-points-1129/) | The three seats judged each of Carbon's points. Diana then approved fixes G1–G3 and M2. |
 | 15 | [Outside read by Claude Fable 5.2](fable-outside-read/) | Verified the bilinear core (Lemmas 2.1, 2.2, 3.2); no error or overclaim. It rates the counting-engine premise and the §6–§7 compositions as gaps it cannot check from the paper alone. Fable is also a committee seat. |
+| 16 | [Extension proof](audits/extension-proof/PROOF.md), [wire tests](audits/extension-proof/WIRE-TEST.md), [result](audits/extension-proof/RESULT.md) | PROVED (the audit system's own verdict): least logarithms in every explicitly presented finite field, by doubling isolation and carry-safe packing, under the same Anthropic premises. Scripts in [code/extension/](../../code/extension/). |
+| 17 | [Extension audit](audits/extension/RESULT.md) | AUDIT-PASS: all six requested checks rated proved, the finite runs for the recorded cases. |
+| 18 | [Committee round on the extension](committee/fpn-dlp-1129/) | Carbon ESTABLISHED; Astra and Fable ESTABLISHED-BUT-MINOR. All three advised a new version of this paper rather than a separate note. |
+| 19 | [Version 2 audit](audits/v2/RESULT.md) | AUDIT-PASS-WITH-GAPS: the finite-field theorem holds; the §8 pairing paragraph needed explicit conditions. Those conditions are now in the paper. |
+| 20 | [Committee round on the version 2 draft](committee/dlp-v2-1129/), with independent reads by [Fable](committee/dlp-v2-1129/fable-read.md) and [Carbon](committee/dlp-v2-1129/carbon-read.md) | All three seats and both reads: READY-WITH-EDITS. Diana approved fifteen edits from this round and the version 2 audit, and they are applied. |
 
 The second committee round preceded the space and uniformity audit. The release round read that audit but did not replay it; the separate replay audit did. No committee round has reviewed the elliptic-curve audit in its own right.
 

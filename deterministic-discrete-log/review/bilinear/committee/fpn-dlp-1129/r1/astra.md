@@ -1,0 +1,13 @@
+**Verdict — ESTABLISHED-BUT-MINOR.** The conditional theorem holds for every explicitly presented finite field. I would make it the main theorem of a revised paper titled *Conditional deterministic least discrete logarithms in every finite field*.
+
+**Correctness.** I found no fatal error or proof gap. The geometric sum gives \(-c(I)\) in the prime subfield. For a member, the full count is \((q-1)/d\), coprime to \(p\), where \(d=\operatorname{ord}(a)\). For least log \(x>0\), the first doubled prefix ending beyond \(x\) has length \(x<L\le 2x<x+d\), even after capping. It contains exactly one hit, so bisection there is sound. Length one handles \(x=0\).
+
+Every unreduced coefficient is at most \((q-1)^2[n(p-1)]^{3b}<R\). Decoding before reduction modulo \(p,f\) therefore works. At \(p=2,n=b\), coordinates enlarge integer entries to polynomial bit length. The multiplier, comparisons and weight connections still use \(O(b)\) wires. Polynomial space follows from the chunked, depth-first evaluation and its separate bounds on signed entries and denominators. The proof uses Anthropic’s Lemma 8, A/B and explicit identities and pieces, plus LZR’s parsimonious multiplier. The novelty memo’s D.1 premise belongs to the earlier route. [Proof](../../../audits/extension-proof/PROOF.md)
+
+**Novelty.** Factoring gives order and membership. Pohlig–Hellman can still leave a large prime-order logarithm in the extension field. The audit’s stronger observation is decisive: factoring on the same engine, then applying earlier coordinate selectors on \([0,d)\), already attains both bounds. The prime-field note supplies the evaluator and rate. Doubling and carry-safe packing supply a short, factorization-free extension to arbitrary degree.
+
+On the supplied record, Long covers fixed degree at the slower \(\sqrt{\log\log b}\)-denominator rate under Appendix D. LZR covers prime fields and prime-order curves over prime fields. Tulsyan gives counted prefix search for other arithmetic problems. Kleinjung–Wesolowski achieve faster expected time in small characteristic using randomness, and GKZ prove such bounds for selected families. Meletiou already gives the extension-field indicator. These distinctions justify a full theorem section. Absolute priority remains open.
+
+### Next steps
+
+- Parameterize by a supplied subgroup order \(d\). The payoff is a smaller exponent for small subgroups in large fields. First milestone: prove a \(\mathrm{poly}(b)\,2^{O(s/\sqrt{\log s})}\) bound with \(s=\lceil\log_2 d\rceil\), including membership testing.

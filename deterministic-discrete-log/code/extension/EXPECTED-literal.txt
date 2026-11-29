@@ -1,0 +1,19 @@
+p n packed_queries input_traces physical_edges_per_graph
+2 1 2 8 532
+2 2 18 288 554
+2 3 98 6272 576
+2 4 3 75 1078
+3 1 8 128 554
+3 2 128 32768 1078
+3 3 3 156 1100
+3 4 3 480 1144
+5 1 32 2048 576
+5 2 3 192 1100
+5 3 3 992 1144
+5 4 3 4992 2266
+7 1 72 4608 576
+7 2 3 480 1122
+7 3 3 3420 2244
+7 4 3 24000 2310
+Exact unreduced coefficient vectors agreed in 4 additional networks.
+Undersized radix detected on F4, a=h=1, I=[0,1).

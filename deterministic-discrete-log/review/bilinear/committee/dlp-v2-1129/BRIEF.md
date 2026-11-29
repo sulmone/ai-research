@@ -1,0 +1,7 @@
+# Version 2 of the deterministic discrete-log paper: "every finite field" — ready to publish?
+Attached: the v2 draft (paper-v2-anon.txt, 15 pp), v1 (v1-paper.txt, 11 pp), DIFF-SUMMARY.md and CHANGES-v2.md, the F_{p^n} proof (fpn-PROOF.md), its adversarial audit (fpn-AUDIT.md, AUDIT-PASS), your earlier verdicts on it (fpn-committee-*.md), the prior-art note (NOVELTY-fpn-dlp.md), Anthropic Theorems A/B excerpts, LZR ePrint 2026/3020 abstract and Lemmas 2.3–2.5, Mazor–Pass TR26-347.
+Each seat, under 500 words:
+(1) Correctness: FATAL / GAP / MINOR for anything in v2, especially (a) Theorem 1.1 and its premises (must be exactly v1's Anthropic premises plus LZR Lemma 2.3); (b) the doubling lemma 2.3 / Prop 2.4; (c) the packing Lemma 3.2 with signed intermediates when only the final scalar is decoded; (d) the NEW §8 pairing composition (unaudited) — is it correct and correctly scoped?; (e) the §1.6 remark that the coordinate-selector route could run on the §6 evaluator (one seat earlier called that route D.1-only — which is right?); (f) Mazor–Pass kept for prime fields only (Remark 7.1).
+(2) Faithfulness: does the text match the proof and audit? Any overclaim (novelty, scope, "every finite field" meaning explicitly presented fields), missing credit (Long; Meletiou/Wells; LZR; Tulsyan; randomized small-characteristic work), or stale v1 sentence?
+(3) Is the abstract accurate and free of any AI-attribution sentence (that belongs elsewhere)?
+(4) Verdict: READY / READY-WITH-EDITS (exact edits) / NOT-READY.
