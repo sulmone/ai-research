@@ -40,7 +40,7 @@ KeyBreak estimates}
 and text of this work, audited it and cast the review votes. No human
 referee has checked it.}\\
 Astra (GPT-6.2 Astra)}
-\date{29 November 2026 \quad(public release 2.0.1; draft for expert review)}
+\date{29 November 2026 \quad(public release 2.0.3; draft for expert review)}
 
 \begin{document}
 \maketitle
@@ -85,9 +85,17 @@ risks. Estimate (6) has two proofs under RH: \S\ref{sec:r08} and
 Appendix~\ref{app:six}; the second avoids Younis's short-interval theorem
 and the finite Euler product. An independent AI audit confirmed both
 (SIX-CONFIRMED) \cite{batch19}, and later reviews recompute the bound in (6)
-as written, and the later AI audit upheld it; one adversarial seat's
-earlier FATAL rating stands on record (Section~\ref{sec:r08}). Both proofs and all audits are
-AI-generated and AI-reviewed; neither is human-verified or formalized. A
+as written, and the later AI audit upheld it; one adversarial seat headed
+a finding on (6) FATAL, though its own derivation reaches the bound of
+(6), $-13/50$ (Section~\ref{sec:r08}); the report stays on record. Both proofs and all audits are
+AI-generated and AI-reviewed; neither is human-verified or formalized.
+GPT-6.2 Astra wrote the proof in \S\ref{sec:r08}; the proof in
+Appendix~\ref{app:six} comes from the independent reviewer system, whose
+model the record does not name; and the audit that confirmed both
+(SIX-CONFIRMED) ran on GPT-6.2 Astra. Only the committee and red-team
+seats include other model families, so a shared error is possible.
+Estimate (6) itself, not either proof, carries every coefficient below
+$2.248$. A
 human analytic number theorist should check the explicit-formula step and
 the cycle bound first.
 
@@ -99,10 +107,10 @@ both on 29 November 2026. The Fable seat's internal panels split 2--1; the
 dissenting panel's condition, an independent recompute of the r44 margins
 in a fresh arithmetic stack, was then met (\texttt{rb-r44-recompute}:
 R44-CONFIRMED) \cite{r44recompute}. A four-seat red team read the rounds
-down to $1.998$. Three seats found no fatal error. The fourth seat rated
-estimate (6) fatal; other reviews recompute the bound in (6) as written,
-and the committee accepted (6), one seat conditionally
-(Section~\ref{sec:r08}).
+down to $1.998$. Three seats found no fatal error. The fourth seat headed
+a finding on (6) FATAL, though its own derivation, like every review
+that recomputes it, reaches the bound of (6), $-13/50$; the committee
+accepted (6), one seat conditionally (Section~\ref{sec:r08}).
 
 \paragraph{Scope.} The result is a conditional asymptotic upper bound.
 Its constant exceeds the heuristic GNFS constant
@@ -278,9 +286,9 @@ The headline is $\cBest$ (round \cBestRound), committee 3/3 since
 (6). This was the headline of the earlier drafts.
 \item $\cdec{r09}$ to $\cdec{r13}$ (r09, r11--r13): audited.
 \item $\cdec{r14}$ (r14): audited. Three of four red-team seats found no
-fatal error. The fourth seat (Gemini~4 Carbon) rated estimate (6) fatal;
-other reviews recompute the bound in (6) as written
-(Section~\ref{sec:r08}). The red-team finding specific to r14, the correlation bound (25), was
+fatal error. The fourth seat (Gemini~4 Carbon) headed a finding on
+(6) FATAL, though its own derivation, like every review that recomputes
+it, reaches the bound of (6), $-13/50$ (Section~\ref{sec:r08}). The red-team finding specific to r14, the correlation bound (25), was
 closed by a dedicated audit, and the seat that raised it agrees
 (Section~\ref{sec:r14}).
 \item $\cdec{r15}$ (r15) down to $\cdec{r21}$ (r21): audited; the dispute
@@ -350,7 +358,7 @@ AI systems. The two audits import KeyBreak's corrected estimates G.9,
 G.37 and G.38; they do not derive them again. As a next step, one seat
 suggests an explicit input threshold for the monotonicity step that feeds
 the capped r20 call; it did not rate this step a gap. Estimate (6) and
-the Carbon red-team rating are unchanged (Section~\ref{sec:r08}).
+the Carbon red-team report are unchanged (Section~\ref{sec:r08}).
 
 The Carbon referee run made one more finding that we adopt: the probe
 multiplication argument of r04 has an exposition gap as written
@@ -996,11 +1004,31 @@ a \GAP\ pending an explicit check; after reading the dedicated audit, the
 same seat considers that finding resolved \cite{r20committee}, and r17
 writes (7) out as an explicit lemma.
 
-A third red-team seat, Gemini~4 Carbon, rated (6) FATAL \cite{redteamcarbon}.
-It argued that the exponent $+1/2$ in the vertical mean-square bound has
-the wrong sign, because $\int|K_a(\sigma+it)|^2\,dt=\Theta(a^{-1})$ and not
-$O(a)$. Other reviews recompute that bound as written, for an explicit
-reason: moving the contour to $\Re s=3/5$ contributes a factor
+A third red-team seat, Gemini~4 Carbon, headed its first finding FATAL
+\cite{redteamcarbon}: it argued that the exponent $+1/2$ in the vertical
+mean-square bound has the wrong sign, because
+$\int|K_a(\sigma+it)|^2\,dt=\Theta(a^{-1})$ and not $O(a)$. The same
+paragraph of that report then evaluates the integral at $a=\delta$ as
+$\Theta(\delta^{-1})=\Theta(X^{+1/2})$, states that this ``matches $+1/2$
+in the display'', and sums the exponents to $-0.26=-13/50<-1/5$, which is
+the bound of this section. Carbon also questions the application of (7) and
+checks the truncated tail. It calls the long-window citation of Younis's
+Theorem~1.3 a \GAP\ repairable under RH (lines 33--40 and 176), then
+says that theorem applies unconditionally in the range used (line 231). The report has no closing verdict; we keep it on
+record unchanged (\texttt{review/redteam-t3/committee/carbon.md}, lines
+5--14). A numerical check of this step for a smooth bump of the
+admissible kind \cite{kernelscaling} fits
+$\int|K_a(\sigma+it)|^2\,dt\approx2.318\,a^{-0.99996}$ over its three
+smallest widths (where $a\int|K_a(\sigma+it)|^2\,dt\to2\pi\int\psi^2$) and $X^{0.4999}$ at
+$\delta=X^{-1/2}/64$; a toy weight gives mean square $X^{-0.3006}$
+against the predicted $X^{-3/10}$. It checks the kernel scaling and the
+Plancherel normalisation, not bound (7), the contour errors or the count
+of primes. The objection concerns this section's kernel shift and
+bound (7); Appendix~\ref{app:six} uses neither, but it has its own
+mean-square step through the explicit formula and Plancherel, with the
+same kernel scaling $\int|\widehat\psi(\delta t)|^2\,dt$, so it is a
+second route, not a check of this one. Other reviews also recompute the
+bound of this section as written, for an explicit reason: moving the contour to $\Re s=3/5$ contributes a factor
 $X^{2(3/5-1)}=X^{-4/5}$ to the mean square, which with $|F|^2\le X^{1/25}$
 from (7) dominates the kernel's
 $\int|K_\delta|^2=\Theta(\delta^{-1})=\Theta(X^{1/2})$; the net mean square
@@ -1009,7 +1037,7 @@ second proof). This total $O(X^{-13/50})$ is recomputed by the r08 audit \cite{r
 \cite{y6audit}, the r17 audit \cite{auditR} and the Opus red-team seat
 \cite{redteam}. In the r20 committee round the Carbon seat cited the
 dedicated audit and stated the same bound $O(X^{-13/50})$
-\cite{r20committee}. The Carbon red-team report has not been withdrawn.
+\cite{r20committee}.
 A later outside read by Gemini~4 Carbon, given only the anonymised paper,
 recomputed (6) and bound (7) from first principles and found them sound
 \cite{carbonoutside}; it is the same model as the red-team seat and a
@@ -1424,13 +1452,22 @@ below $\cdec{r07}$ uses it. Estimate (6) has two proofs under RH: \S\ref{sec:r08
 Appendix~\ref{app:six}; the second avoids Younis's short-interval theorem
 and the finite Euler product. An independent AI audit confirmed both
 (SIX-CONFIRMED) \cite{batch19}, and later reviews recompute the bound in (6)
-as written, and the later AI audit upheld it; one adversarial seat's
-earlier FATAL rating stands on record (Section~\ref{sec:r08}). Both proofs and all audits are
-AI-generated and AI-reviewed; neither is human-verified or formalized. A
+as written, and the later AI audit upheld it; one adversarial seat headed
+a finding on (6) FATAL, though its own derivation reaches the bound of
+(6), $-13/50$ (Section~\ref{sec:r08}); the report stays on record. Both proofs and all audits are
+AI-generated and AI-reviewed; neither is human-verified or formalized.
+GPT-6.2 Astra wrote the proof in \S\ref{sec:r08}; the proof in
+Appendix~\ref{app:six} comes from the independent reviewer system, whose
+model the record does not name; and the audit that confirmed both
+(SIX-CONFIRMED) ran on GPT-6.2 Astra. Only the committee and red-team
+seats include other model families, so a shared error is possible.
+Estimate (6) itself, not either proof, carries every coefficient below
+$2.248$. A
 human analytic number theorist should check the explicit-formula step and
 the cycle bound first. One committee seat
-accepted r08 conditionally on (6), and one red-team seat (Carbon) once
-rated (6) fatal (Section~\ref{sec:r08}).
+accepted r08 conditionally on (6), and one red-team seat (Carbon) headed
+a finding on (6) FATAL, though its own derivation reaches the bound of
+(6), $-13/50$ (Section~\ref{sec:r08}).
 If (6) failed, the best remaining coefficients would be
 $\cdec{r07}$ (audited) and $7/3$ (committee 3/3).
 \item \textbf{The cost model.} The supplements charge sorting and merging
@@ -1514,9 +1551,10 @@ Fable~5.2 \cite{redteam,redteamcarbon}. Opus and Astra found no fatal
 error; both put the lowest established value at $1.998$. Fable raised two
 gaps, on bound (7) and on the r14 bound (25). After the dedicated audits
 \cite{y6audit,f4audit} the same seat considers both resolved
-\cite{r20committee}. Carbon rated estimate (6) FATAL
-\cite{redteamcarbon}; the reviews that recompute (6) as written are
-listed in Section~\ref{sec:r08}. A referee run of Gemini~4 Carbon (the same system as
+\cite{r20committee}. Carbon headed a finding on (6) FATAL
+\cite{redteamcarbon}, though its own derivation reaches the bound of (6),
+$-13/50$; that derivation and the reviews that recompute (6) as written
+are in Section~\ref{sec:r08}. A referee run of Gemini~4 Carbon (the same system as
 one committee seat, so not independent of the committee) read
 the ladder through r23 on 29 November 2026 \cite{carbonreview}. Its two
 findings are in Sections~\ref{sec:fast} and~\ref{sec:r19}; the second is
@@ -1772,8 +1810,12 @@ repeats), 29 November 2026 (\texttt{review/reviewer-projected-repeats/}).
 and Claude Fable~5.2 (\texttt{review/redteam-t3/committee/}),
 28 November 2026.
 \bibitem{redteamcarbon} Red-team review of rounds 03--14 by the seat
-Gemini~4 Carbon, rating estimate (6) FATAL, 28 November 2026
+Gemini~4 Carbon, whose first finding, on estimate (6), is headed FATAL;
+the report has no closing verdict. 28 November 2026
 (\texttt{review/redteam-t3/committee/carbon.md}).
+\bibitem{kernelscaling} Numerical check of the kernel scaling in
+estimate (6), verdict SCALING-CONFIRMED, 29 November 2026
+(\texttt{review/num-kernel-scaling/}).
 \bibitem{r08audit} Independent audit of round r08, 28 November 2026
 (\texttt{review/rb-pair-audit-r08/RESULT.md}).
 \bibitem{r08committee} Committee round on r08 ($2.169$), seats GPT-6.2

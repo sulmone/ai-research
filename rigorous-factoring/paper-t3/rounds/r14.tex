@@ -40,11 +40,13 @@ the field draw, with entry margin $0.12533$ and cleanup margin $0.02990$
 closes its finding for the r14 step \cite{r20committee}. A second red-team
 seat (Claude Opus 5.5) found no fatal error and no gap through r14
 \cite{redteam}; a third (GPT-6.2 Astra) also put the lowest established
-value at $1.998$. The fourth seat (Gemini~4 Carbon) rated estimate (6),
-on which r14 depends, FATAL \cite{redteamcarbon}. Other reviews recompute
-the bound in (6) as written (Section~\ref{sec:r08}).
+value at $1.998$. The fourth seat (Gemini~4 Carbon) headed a finding on
+estimate (6), on which r14 depends, FATAL \cite{redteamcarbon}, though its
+own derivation, like every review that recomputes it, reaches the bound
+of (6), $-13/50$ (Section~\ref{sec:r08}).
 
 \paragraph{Status.} Audited. Three of four red-team seats found no fatal
-error; the fourth rated estimate (6) fatal (Section~\ref{sec:r08}). The
+error; the fourth headed a finding on (6) FATAL, though its own
+derivation reaches the bound of (6), $-13/50$ (Section~\ref{sec:r08}). The
 dissenting committee seat stopped here from 28 to 29 November 2026
 (Section~\ref{sec:lowerrungs}). No committee has voted on r14 alone.

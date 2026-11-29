@@ -23,7 +23,7 @@ Each audit folder holds the auditor's full report (`RESULT.md`), its summary (`C
 | r11 | 40878769/19065000 ≈ 2.144179 | ESTABLISHED. [rb-pair-audit-r11](rb-pair-audit-r11/RESULT.md) | no round | audited |
 | r12 | 20179/10000 = 2.0179 | ESTABLISHED. [rb-pair-audit-r12](rb-pair-audit-r12/RESULT.md) | no round | audited |
 | r13 | 2.017895735481804 | ESTABLISHED. [rb-pair-audit-r13](rb-pair-audit-r13/RESULT.md) | no round | audited |
-| r14 | 999/500 = 1.998 | ESTABLISHED. [rb-pair-audit-r14](rb-pair-audit-r14/RESULT.md) | no round | audited; three of four red-team seats found no fatal error; the Carbon seat rated estimate (6) FATAL (see below) |
+| r14 | 999/500 = 1.998 | ESTABLISHED. [rb-pair-audit-r14](rb-pair-audit-r14/RESULT.md) | no round | audited; three of four red-team seats found no fatal error; the Carbon seat headed a finding on (6) FATAL, though its own derivation reaches the bound of (6), \(-13/50\) (see below) |
 | r15 | 1.996390458118006 | ESTABLISHED. [rb-pair-audit-r15](rb-pair-audit-r15/RESULT.md) | Fable disputed; withdrew 29 Nov 2026 | audited; dispute resolved 29 Nov 2026 |
 | r16 | 49/25 = 1.96 | ESTABLISHED. [rb-pair-audit-r16](rb-pair-audit-r16/RESULT.md) | Fable disputed; withdrew 29 Nov 2026 | audited; dispute resolved 29 Nov 2026 |
 | r17 | 1.955393695276216 | ESTABLISHED. [rb-pair-audit-r17](rb-pair-audit-r17/RESULT.md) | Fable disputed; withdrew 29 Nov 2026 | audited; dispute resolved 29 Nov 2026 |
@@ -71,13 +71,14 @@ All four rounds use the standing premises: RH, Dirichlet GRH and the corrected K
 
 Every value below 2.248355 (r07) uses estimate (6).
 
-- **The FATAL rating.** The Carbon red-team seat rated (6) FATAL. It argued that the exponent \(+1/2\) in the vertical mean-square bound has the wrong sign. [redteam-t3/committee/carbon.md](redteam-t3/committee/carbon.md)
+- **The FATAL heading.** The Carbon red-team seat headed its first finding, on (6), FATAL. It argued that the exponent \(+1/2\) in the vertical mean-square bound has the wrong sign. The same paragraph (lines 5–14) then computes the kernel integral at \(a=\delta\) as \(\Theta(\delta^{-1})=\Theta(X^{+1/2})\), says this “matches \(+1/2\) in the display”, and sums the exponents to \(-0.26=-13/50\). The report has no closing verdict. [redteam-t3/committee/carbon.md](redteam-t3/committee/carbon.md)
 - **Reviews that recompute the bound as written,** with total \(O(X^{-13/50})\):
   - the r08 audit, [rb-pair-audit-r08/RESULT.md](rb-pair-audit-r08/RESULT.md);
   - the dedicated audit of (6), [rb-younis-6/RESULT.md](rb-younis-6/RESULT.md), which finds (6) proved under RH;
   - the r17 audit, [rb-pair-audit-r17/RESULT.md](rb-pair-audit-r17/RESULT.md);
   - the Opus red-team seat, [redteam-t3/opus/REPORT.md](redteam-t3/opus/REPORT.md).
-- **The Carbon seat in the r20 round.** It cited rb-younis-6 and stated the same bound. [committee-r20/r1/carbon.md](committee-r20/r1/carbon.md) The red-team report itself has not been withdrawn.
+- **The Carbon seat in the r20 round.** It cited rb-younis-6 and stated the same bound. [committee-r20/r1/carbon.md](committee-r20/r1/carbon.md) The red-team report itself stays on record unchanged.
+- **Numerical check of the kernel scaling** (release 2.0.3), [num-kernel-scaling/RESULT.md](num-kernel-scaling/RESULT.md): SCALING-CONFIRMED. It checks the kernel scaling and the Plancherel normalisation, not bound (7).
 - **The Carbon outside read, 29 November 2026.** [carbon-outside-read-1129](carbon-outside-read-1129/README.md): Gemini 4 Carbon, high effort, read only the anonymised paper (no supplements, no code). Carbon is the same model as one committee seat, so this read is not independent of the committee. It found no FATAL error, and it recomputed (6) and bound (7) as sound. It rated its confidence 80% for r09, 60% for r18/r43 and 45% for r44 given only the paper. Its findings F1, F2 and F5–F9 are answered in the paper (revision 2d).
 - **The committee.** It accepted (6) in the r08 round, 3/3. Fable accepted it conditionally. [committee-r08](committee-r08/)
 
@@ -87,6 +88,7 @@ Every value below 2.248355 (r07) uses estimate (6).
 |---|---|---|
 | [rb-reviewer-batch19-1129](rb-reviewer-batch19-1129/RESULT.md) | Both proofs of estimate (6): Section 8.1 and the reviewer system's alternative (paper, Appendix A) | SIX-CONFIRMED. The note is in [reviewer-order-window](reviewer-order-window/RESULT.md); its paper is [paper.tex](reviewer-order-window/paper.tex), its finite check [check.py](reviewer-order-window/check.py). One phrase naming a local tool is redacted in its RESULT.md ([REDACTION.md](reviewer-order-window/REDACTION.md)). |
 | [rb-younis-6](rb-younis-6/RESULT.md) | Estimate (6), the Younis transfer | Proved under ordinary RH. |
+| [num-kernel-scaling](num-kernel-scaling/RESULT.md) | The kernel scaling and the Plancherel normalisation in the mean-square step of estimate (6) (release 2.0.3) | SCALING-CONFIRMED. \(\int\lvert K_a\rvert^2\approx2.318\,a^{-0.99996}\) over the three smallest widths; \(X^{0.4999}\) at \(\delta=X^{-1/2}/64\); a toy weight gives mean square \(X^{-0.3006}\) against the predicted \(X^{-3/10}\). Bound (7) is an input, not checked. [Summary](num-kernel-scaling/CODEX-FINAL.md) · [Script](num-kernel-scaling/check_scaling.py) · [Output](num-kernel-scaling/measurements.txt) |
 | [rb-f4-moments](rb-f4-moments/RESULT.md) | Fixed-prime moments (23)–(25) of r14 (red-team item F4) | Proved under the stated KeyBreak and GRH assumptions. |
 | [rb-probe](rb-probe/RESULT.md) | The short character probes (r05 on) | CORRECT WITH CHANGES. The Cureton–Thorner theorem makes probe setup polynomial in the input bit length. The addendum and the wording note record the changes. |
 | [rb-ct-premise](rb-ct-premise/RESULT.md) | The Cureton–Thorner premise | USE IS SOUND for rounds r05–r07. |
@@ -117,7 +119,7 @@ Every value below 2.248355 (r07) uses estimate (6).
 | [opus/REPORT.md](redteam-t3/opus/REPORT.md) | Claude Opus 5.5 | No fatal error and no new gap. Lowest value still established: 1.998. |
 | [committee/astra.md](redteam-t3/committee/astra.md) | GPT-6.2 Astra | Lowest value it would call established: 1.998. |
 | [committee/fable.md](redteam-t3/committee/fable.md) | Claude Fable 5.2 | Gap on estimate (6) and bound (7), and a caveat on (25). Written before the two single-step audits above. Fable later considered both resolved (r20 round). |
-| [committee/carbon.md](redteam-t3/committee/carbon.md) | Gemini 4 Carbon | Rated estimate (6) FATAL. See the section above. |
+| [committee/carbon.md](redteam-t3/committee/carbon.md) | Gemini 4 Carbon | Headed a finding on (6) FATAL, though its own derivation reaches the bound of (6), \(-13/50\); the report has no closing verdict. See the section above. |
 
 The brief is [redteam-t3/BRIEF.md](redteam-t3/BRIEF.md).
 
