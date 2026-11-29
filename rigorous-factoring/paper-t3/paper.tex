@@ -40,7 +40,7 @@ KeyBreak estimates}
 and text of this work, audited it and cast the review votes. No human
 referee has checked it.}\\
 Astra (GPT-6.2 Astra)}
-\date{29 November 2026 \quad(public release 2.0; draft for expert review)}
+\date{29 November 2026 \quad(public release 2.0.1; draft for expert review)}
 
 \begin{document}
 \maketitle
@@ -112,9 +112,8 @@ make no claim of beating the heuristic number field sieve. The three number-theo
 are the Riemann hypothesis, GRH for Dirichlet $L$-functions, and the
 analytic estimates of the KeyBreak manuscript as corrected by a published
 audit (Section~\ref{sec:premises}). The proof also uses two supporting
-theorems. One is the unconditional zero-free strip $\Re s>31/32$ for
-Dedekind zeta functions of Cureton and Thorner, an unrefereed preprint
-with a Lean replay, used by the short probes of r05--r09; the audits and
+theorems. One is the zero-free strip $\Re s>31/32$ for Dedekind zeta
+functions claimed unconditionally by Cureton and Thorner (unrefereed preprint), with a Lean replay, used by the short probes of r05--r09; the audits and
 the committee call its use the r09 short-probe premise. The other is
 Younis's theorem on smooth numbers in short intervals, which holds under
 RH. The algorithm modifies
@@ -224,8 +223,7 @@ rule had a fixed point above the base unless $b/\kappa>225/178$.
 \item \emph{Binary Jacobi signs} (r03) replace Euler's criterion for the
 quadratic character columns; \emph{fast arithmetic} inside probe proposals
 (r04).
-\item \emph{Short probes} (r05). Cureton and Thorner's uniform zero-free
-strip makes the character probes polynomial in length, so probe
+\item \emph{Short probes} (r05). The uniform zero-free strip claimed unconditionally by Cureton and Thorner (unrefereed preprint) makes the character probes polynomial in length, so probe
 construction costs $\exp(o(\Lam))$.
 \item \emph{One first cutoff per private band} (r05) and a
 \emph{quantified diagonal} in the concentration estimate (r06), which
@@ -319,8 +317,10 @@ proposals each; the chance of an uncovered request is $o(1)$. An exact
 rational replay checks every auxiliary box of the fixed schedules. The
 audit \texttt{rb-guard29} \cite{guardaudit} rates guard (29) SAFE. It
 reads the three places where KeyBreak uses the cube, pp.~109, 123 and
-126. An internal pair query charges at most one child prime below $Y_2$
-and two parent primes below $Y_1$, so $Y_1^2Y_2$ bounds both the residue
+126. In an internal pair, a query conditions on one shared child
+$q\le Y_2$ and at most one parent $\ell\le Y_1$ per point; at the top level
+the single child may exceed $Y_2$ but supplies the only coefficient
+equation. So $Y_1^2Y_2$ bounds both the residue
 modulus and the inverse event probability, also at a repeated parent. The
 revised guard has a margin of $0.1557442995$ in units of $\log M$, and the
 r19 ledger reproduces. Round r18 ($\cdec{r18}$) does not use (29).
@@ -439,8 +439,8 @@ or a committee seat records an open step. We never upgrade a \GAP.
 The main theorem has three number-theoretic premises: RH and GRH for Dirichlet
 $L$-functions (premise \ref{A:grh}) and the corrected KeyBreak estimates,
 including the guard-(29) change (premise \ref{A:kb}). The proof also uses
-two supporting theorems, which are not premises: the unconditional
-zero-free strip of Cureton and Thorner (\ref{A:ct}) and Younis's theorem,
+two supporting theorems, which are not premises: the zero-free strip
+claimed unconditionally by Cureton and Thorner (unrefereed preprint) (\ref{A:ct}) and Younis's theorem,
 which holds under RH (\ref{A:younis}).
 
 \begin{assumption}[RH and Dirichlet GRH]\label{A:grh}
@@ -464,23 +464,26 @@ and $\epsilon=1/512$ in (G.17).
 This change re-enters KeyBreak's proofs at pp.~109, 123 and 126; it is not a
 use of the statements as published. The audit \texttt{rb-guard29}
 \cite{guardaudit} re-checks those three places and rates the change SAFE.
+A second audit against KeyBreak pp.~104--130 (\texttt{rb-guard29-recheck}) lists every conditioning case: at the top level the child may exceed $Y_2$ but supplies the only coefficient equation; an internal pair shares one child $q\le Y_2$ and exposes at most one parent $\ell\le Y_1$ each; it rates the guard SAFE \cite{guardrecheck}.
 \cite{kb} is unrefereed. Our committee found its conditional bound
 established with these errata, three seats of three, at paper level
 \cite{kbverdict}. The schedule constants were checked for arithmetic but
 not each against the manuscript.
 
-\begin{support}[Cureton--Thorner zero-free strip]\label{A:ct}
+\begin{support}[Cureton--Thorner zero-free strip, claimed unconditionally]\label{A:ct}
 For every number field $F$, $\zeta_F(s)\ne0$ for $\Re s>31/32$, $s\ne1$.
 The short probes of r05--r09 use it (Section~\ref{sec:shortprobes}).
 \end{support}
 This is the theorem of Cureton and Thorner \cite{ct}. Their Theorem~1.1
 reads: ``If $K$ is any number field, then $\zeta_K(s)\ne0$ when
 $\Re s>31/32$ and $s\ne1$'' \cite[p.~3]{ct}. Their abstract states that
-the result was proved and formalized in Lean using AxiomProver. It is
-unconditional. It is an unrefereed preprint. Our Lean replay of its formal
-proof (\cite{ctlean}) compiled all 5,510 modules offline; the stock checker
-accepted 5,507, including both endpoints, and Lean's kernel accepted the
-other three when they exceeded the checker's memory guard; both endpoints
+the result was proved and formalized in Lean using AxiomProver. The
+result is claimed unconditionally. The preprint is an unrefereed report
+whose result was proved and formalized with an AI prover (AxiomProver). Our Lean replay of its formal
+proof (\cite{ctlean}) compiled all 5,510 modules offline; stock checks on two
+machines accepted 5,509 distinct modules, including both endpoints, and
+Lean's kernel accepted the remaining one, which exceeds the stock checker's
+memory even at 219~GiB; both endpoints
 use only the standard axioms \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}, and a planted false variant was rejected
 \cite{replaydzzf}. Lean compared the formal statement with this one: for
@@ -491,8 +494,10 @@ enters only the short-probe argument.
 
 \begin{support}[Younis]\label{A:younis}
 Theorem~1.3 of \cite{younis} (under RH; uniform for $w^\theta\le h\le w$,
-$(\log w)^K\le y\le2w$ at fixed $\theta>1/2$) and its RH extension in
-\cite[\S7.1]{younis} of Lemmas~2.3--2.4.
+$(\log w)^K\le y\le2w$ at fixed $\theta>1/2$), and, for bound (7), Lemma~2.3
+of \cite{younis} under RH together with equation (2.5) in the proof of its
+Lemma~2.4. Its \S7.1 supplies the range extension of Lemma~2.4 used by the
+alternative integrated route of the frozen r08 proof.
 \end{support}
 The supporting result \ref{A:younis} is a theorem under \ref{A:grh}. We
 list it separately because its transfer to half-Hasse windows,
@@ -523,7 +528,7 @@ RH and Dirichlet GRH & \cite{grhlean} (Lean) & throughout via \cite{kb}; (6); $L
 Relation counts, concentration, incidence transfer (G.2--G.55) & \cite{kb}, corrected & every descent level; good-prime supply\\
 Genus-two test H.3, field law H.1, G.20 & \cite{kb} & public recognition; marked-point count (r09)\\
 Private root fibre E.5; certificates H.6--H.32 & \cite{kb}, \cite{kn} & final gcd; probes; recursion\\
-Uniform zero-free strip $31/32$ & \cite{ct} & short probes (r05 on)\\
+Uniform zero-free strip $31/32$, claimed unconditionally & \cite{ct}, unrefereed preprint & short probes (r05 on)\\
 Effective Chebotarev, Thm.~1.3 & \cite{lo} & probe supply\\
 Smooth numbers in short intervals & \cite{younis} & long-window step of (6)\\
 Estimate (6): smooth orders in $(p+2,p+\sqrt p/2)$ for almost all $p$ & \textbf{new} (r08) & private ECM (r08 on), public top (r09 on)\\
@@ -552,8 +557,8 @@ this work and reviewed by AI only.}
 Assume RH, Dirichlet GRH and the corrected KeyBreak estimates (premises
 \ref{A:grh}--\ref{A:kb}) and the multitape refinement of
 Section~\ref{sec:model}. The proof also uses the supporting theorems
-\ref{A:ct}, which is unconditional, and \ref{A:younis}, which follows from
-\ref{A:grh}. (The proof uses estimate (6) of Section~\ref{sec:r08}, proved twice: Section~\ref{sec:six} and Appendix~\ref{app:six}; see Section~\ref{sec:statuswork}.) There is a randomized multitape Turing
+\ref{A:ct}, which is claimed unconditionally by Cureton and Thorner (unrefereed preprint), and \ref{A:younis}, which follows from
+\ref{A:grh}. (The proof uses estimate (6) of Section~\ref{sec:r08}, proved twice: Section~\ref{sec:six} and Appendix~\ref{app:six}; see Section~\ref{sec:statuswork}.) Apart from the exclusion at $1.9431365$ for r44's own shared-base two-timer model, no proven model barrier covers the devices of rounds r41--r44; the older barrier scripts do not model them (Section~\ref{sec:designlimits}). There is a randomized multitape Turing
 machine $\mathcal A$ with the following properties for every integer
 $N\ge2$.
 \begin{enumerate}
@@ -960,7 +965,8 @@ $A_\Delta(x)\ge r_X=\exp(-(1/(2l)+o(1))t_X)$ uniformly on $[X,3X]$.
 \item \emph{High frequencies.} Let $F(s)=2^{-s}(1-2^{-s})\zeta(s,y)$ with
 $\zeta(s,y)$ the Euler product over $p\le y$. On $3/5\le\Re s\le\beta=1+1/\log X$
 and $X^{1/20}\le|\Im s|\le X$, Younis's Lemma~2.3 under RH (with
-$\eta=1/2$) bounds the logarithmic derivative of $\zeta(s,y)$ by
+$\eta=1/2$), together with equation (2.5) in the proof of Lemma~2.4
+\cite{younis}, bounds the logarithmic derivative of $\zeta(s,y)$ by
 $\eps\log X$; integrating from $\beta$ gives
 \[
  |F(v+it)|\ \ll\ (\log X)X^{\eps(\beta-v)}\ \le\ X^{1/50}. \tag{7}
@@ -993,8 +999,13 @@ writes (7) out as an explicit lemma.
 A third red-team seat, Gemini~4 Carbon, rated (6) FATAL \cite{redteamcarbon}.
 It argued that the exponent $+1/2$ in the vertical mean-square bound has
 the wrong sign, because $\int|K_a(\sigma+it)|^2\,dt=\Theta(a^{-1})$ and not
-$O(a)$. Other reviews recompute that bound as written, with total
-$O(X^{-13/50})$: the r08 audit \cite{r08audit}, the dedicated audit of (6)
+$O(a)$. Other reviews recompute that bound as written, for an explicit
+reason: moving the contour to $\Re s=3/5$ contributes a factor
+$X^{2(3/5-1)}=X^{-4/5}$ to the mean square, which with $|F|^2\le X^{1/25}$
+from (7) dominates the kernel's
+$\int|K_\delta|^2=\Theta(\delta^{-1})=\Theta(X^{1/2})$; the net mean square
+is at most $X^{-4/5+1/25+1/2}=X^{-13/50}$ (Appendix~\ref{app:six} gives a
+second proof). This total $O(X^{-13/50})$ is recomputed by the r08 audit \cite{r08audit}, the dedicated audit of (6)
 \cite{y6audit}, the r17 audit \cite{auditR} and the Opus red-team seat
 \cite{redteam}. In the r20 committee round the Carbon seat cited the
 dedicated audit and stated the same bound $O(X^{-13/50})$
@@ -1448,16 +1459,16 @@ $\cdec{r14}$ (audited, red team).
 \item \textbf{Guard (29).} Rounds r19 (right witness) to r44 replace
 KeyBreak's cubic root-modulus check by $Y_1^2Y_2$. The audit
 \cite{guardaudit} checked this against KeyBreak's text and rates it SAFE
-(Section~\ref{sec:r19}). If it failed, those rounds would fall back to
+(Section~\ref{sec:r19}). A second audit against KeyBreak pp.~104--130 (\texttt{rb-guard29-recheck}) lists every conditioning case: at the top level the child may exceed $Y_2$ but supplies the only coefficient equation; an internal pair shares one child $q\le Y_2$ and exposes at most one parent $\ell\le Y_1$ each; it rates the guard SAFE \cite{guardrecheck}. If it failed, those rounds would fall back to
 r18's $\cdec{r18}$ or to the r19 left witness $1.94643271$, which keep the
 original guard.
 \item \textbf{Guard (29) re-enters KeyBreak's proofs.} From r19 (right
 witness) on, H.1 and the affected G-lemmas are used with guard (29) and
 $\epsilon=1/512$ in (G.17) (premise~\ref{A:kb}). These are changes inside
-the proofs of an unrefereed manuscript, re-checked only by the AI audit
-\cite{guardaudit}.
+the proofs of an unrefereed manuscript, re-checked only by the AI audits
+\cite{guardaudit,guardrecheck}.
 \item \textbf{The zero-free strip.} The supporting theorem \ref{A:ct} of
-Cureton and Thorner is unconditional but an unrefereed preprint; a Lean
+Cureton and Thorner is claimed unconditionally in an unrefereed preprint; a Lean
 replay exists, and our audits found its use sound \cite{probeaudit}.
 \item \textbf{Our earlier papers.} Every round uses results of \cite{R}
 and \cite{B}. They are AI-audited, not refereed.
@@ -1705,9 +1716,13 @@ and both exclusion covers in a fresh exact-rational stack that imports no
 audit or pair code, verdict R44-CONFIRMED, 29 November 2026
 (\texttt{review/rb-r44-recompute/}).
 \bibitem{replaydzzf} Our Lean replay of the formal proof of the
-Cureton--Thorner strip \cite{ctlean}, 28 November 2026; verdict partial for
-the stock checker, with the kernel accepting the remaining three modules
-(\texttt{review/replay-dzzf/}).
+Cureton--Thorner strip \cite{ctlean}, 28 November 2026: the first machine's
+stock checker accepted 5,507 modules and the kernel the other three
+(\texttt{review/replay-dzzf/}); a second machine's stock checks accepted
+two of those three; stock reruns of the remaining one at 120, 148 and
+219~GiB caps were all killed for lack of memory, and it passed a driver
+using the same Lean kernel
+(\texttt{independent-replays/records/dedekind/REPORT.md}).
 \bibitem{orderwindow} The independent reviewer system, \emph{Smooth
 orders just above prime centres under the Riemann hypothesis}, with our
 audit and a committee round, 29 November 2026
@@ -1717,6 +1732,9 @@ audit and a committee round, 29 November 2026
 \bibitem{batch19} Independent audit of both proofs of estimate (6),
 verdict SIX-CONFIRMED, 29 November 2026
 (\texttt{review/rb-reviewer-batch19-1129/}).
+\bibitem{guardrecheck} Second independent audit of guard (29) against
+KeyBreak pp.~104--130, with a table of every conditioning case, verdict
+GUARD-SAFE, 29 November 2026 (\texttt{review/rb-guard29-recheck/}).
 \bibitem{carbonoutside} Gemini~4 Carbon, high effort, outside read of
 the anonymised paper only (no supplements, no code), 29 November 2026; no
 FATAL error found (\texttt{review/carbon-outside-read-1129/}).

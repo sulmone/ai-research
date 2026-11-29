@@ -97,6 +97,7 @@ Every value below 2.248355 (r07) uses estimate (6).
 | [rb-mnfs-exclusion](rb-mnfs-exclusion/RESULT.md) | The reviewer system's exclusion of costs at or below 1.923 in the private-row model | Certificate valid. The certificate is in [reviewer-mnfs-exclusion](reviewer-mnfs-exclusion/RESULT.md). |
 | [rb-recurrence-dispute](rb-recurrence-dispute/RESULT.md) | The same-field recurrence over 119 levels and stacked banks (r15–r20) | SOUND. |
 | [rb-guard29](rb-guard29/RESULT.md) | Guard (29) of r19 against KeyBreak pp. 109, 123 and 126 | SAFE. |
+| [rb-guard29-recheck](rb-guard29-recheck/RESULT.md) | Guard (29) again, against KeyBreak pp. 104–130, with a table of every conditioning case (release 2.0.1) | GUARD-SAFE. At the top level the child may exceed Y2 but supplies the only coefficient equation; an internal pair shares one child q ≤ Y2 and exposes at most one parent ℓ ≤ Y1 each. It also fixes the Younis citation for bound (7): Lemma 2.3 under RH with equation (2.5) in the proof of Lemma 2.4. [Summary](rb-guard29-recheck/CODEX-FINAL.md) |
 | [rb-h71-refute-r40](rb-h71-refute-r40/RESULT.md) | Hypothesis (71′) for Variant B's pools (r37–r40) | REFUTES-71P. |
 | [rb-reviewer-batch5-1129](rb-reviewer-batch5-1129/RESULT.md) | Three reviewer bundles, including the restart rate of Variant B | HOLDS-NO-CHANGE. |
 | [rb-reviewer-batch9-1129](rb-reviewer-batch9-1129/RESULT.md) | Early factors on balanced inputs, and the pilot | HOLDS-NO-CHANGE. PROVED: $D_N=O(L[-A])$ for every fixed $A$ when the smallest prime factor is at least $N^{H+\epsilon}$. |

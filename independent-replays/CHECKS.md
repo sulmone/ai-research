@@ -9,7 +9,7 @@ sha256sum --quiet -c SHA256SUMS
 python3 -IB tools/check_records.py
 ```
 
-The provenance table gives digests and extraction notes for 15 selected input records. During packaging, the record checker rejected a failed bridge row. The DetDLP linker rejected an incorrect input digest when it read the public source. The record checker also rejected failed, duplicated or missing Xu rows and a false stock pass for the Frobenius module. [Record provenance](records/provenance.tsv) · [Negative controls](records/release-negative.log)
+The provenance table gives digests and extraction notes for 16 selected input records. During packaging, the record checker rejected a failed bridge row. The DetDLP linker rejected an incorrect input digest when it read the public source. The record checker also rejected failed, duplicated or missing Xu rows and a false stock pass for the Frobenius module. [Record provenance](records/provenance.tsv) · [Negative controls](records/release-negative.log)
 
 The maintainers report that the packaging checks used one CPU, a 6 GiB cap, zero swap and offline Lean. The smoke log lists the accepted targets. [Smoke log](records/release-smoke.log)
 

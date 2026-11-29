@@ -149,8 +149,8 @@ dc8da16bf521320e4332bdf26b2e913370f9c78c2b144525d398994f1aed416f  ./paper/EDITS.
 ebc9eed894a2c280d0d67419878941d87e2be6a21c4def48f8abf8a78feb5e21  ./paper/supplement-two-widths.tex
 b808547993c40fe19b2f66052d202d1ce5cbadb41ee7d794385cee3f360a0b5d  ./paper-t3/constants.tex
 f44e17c0a5f6f929088f359d5786b84410ad4ccbf9299957a47327378b996107  ./paper-t3/history.tex
-2ba4757f0d57350410c148a4a775764da9c9c2784b7b21bf98a146eb86699a50  ./paper-t3/paper.pdf
-29b30c2ce3136ccbecfff074e711f9d701323f20518b60aca61e30b909ceb132  ./paper-t3/paper.tex
+92b4fc9fb0e737c881ef6c8f7a74510aa13ffdddfef96e83a17c14b24293021a  ./paper-t3/paper.pdf
+7ace8091773ce83af08d9392164b81424ad32d0b5b7c7fa183d27bb8d34f8225  ./paper-t3/paper.tex
 0a93af91d6f8d6066a7d73132f5171555369320503c67dab60256ec07b3e74c8  ./paper-t3/rounds/r10.tex
 ecf25ea2260e996469e01c05eac01e1789cd7af9e63ad50aefba8ce093ee95cc  ./paper-t3/rounds/r11.tex
 b3b32f5a4a9564a3cad6bad8917014cc30245a8a638dec29070a990994f60316  ./paper-t3/rounds/r12.tex
@@ -158,9 +158,9 @@ b3b32f5a4a9564a3cad6bad8917014cc30245a8a638dec29070a990994f60316  ./paper-t3/rou
 1546a6a666afff6cc718458e8938046e922533bcefb08290b5ce2f35b3219054  ./paper-t3/rounds/r14.tex
 93ec3ec2e2cc4bcdb133c3da2a69fe9016a7834e68641fb2a62b5c24027640a3  ./paper-t3/rounds/r15.tex
 3d0420ada0e5941340e1618cfde8e5d4d2f0bf0dfb34c17a6cbd05bdb9910ad4  ./paper-t3/rounds/r16.tex
-a407ff47111100ca34f054d78b5f594b0f14b9f41ad58dbcf9c57dd016ce267d  ./paper-t3/rounds/r17.tex
+d89a19212f67fd7f07a88fc2db51a02674501d19293a4151f567b6eb41e5fe7d  ./paper-t3/rounds/r17.tex
 1310836054f0370c4e5f9cda5a8064fe791faca791289c1056dc28a1eb5374df  ./paper-t3/rounds/r18.tex
-64ccbab800259df2702e575caa4c41592f86b7a2d9b5c1bf6ee30d2873bb75a7  ./paper-t3/rounds/r19.tex
+c85c5133c60d46f8cf3efd74ac27b6f4856f49589c98198a98a3eeb24bc05779  ./paper-t3/rounds/r19.tex
 7da320e266371508a0a2fe526a5b94176cc5ce79d1eff2e65b343275a607b00d  ./paper-t3/rounds/r20.tex
 dc5c92c0a39f7fc7b29de011c0800e0166b2d7750dbeeae2c1bb19c405095f6b  ./paper-t3/rounds/r21.tex
 8ee52817eac8558cf8a92f5f6435d2b73b20532600fbf6ba64ff0a96a7ecec75  ./paper-t3/rounds/r22.tex
@@ -256,6 +256,8 @@ fc47d2bd05666bd6ce67f5abb36c16e69b0a3d4c04f6f98eeeb1d1ad93743bce  ./review/rb-gu
 118ed7e0a10e11917c37e4d5f230d1171c72391877d06d1dbad0f098c980bdee  ./review/rb-guard29/ledger-r19.py
 c37a1e17d1cdf5b56613ad240eb9baa2225885632bc678412d7db0d5c6362056  ./review/rb-guard29/ledger-r23.out
 2fa4bc35f79021e415252ee5d4748b5e4b88b477530edc394ccfa472c77b287f  ./review/rb-guard29/ledger-r23.py
+1dfab6022dc8ec7c8815705130f9ddec137f6432c24a527d0fcfa42557201c13  ./review/rb-guard29-recheck/CODEX-FINAL.md
+4dc1b080cdd25222e34dd9de8c85db6d79142c6c06af26bc22316fba3b33de53  ./review/rb-guard29-recheck/RESULT.md
 78811eeaafa97f8c7450baa565bda7fe25075d9edb5c77f4dc3c2e6a3cd2f574  ./review/rb-guard29/RESULT.md
 50f88bd7fa3032760e76ac9c753d52fa1c23fa8d2088dd2a351f3f921b322f0a  ./review/rb-h71prime/check.out
 14a88c9b0c18793abd31a4e660e4ad4100df5b8c96ff9d7510e0558ec1164c42  ./review/rb-h71prime/check.py
@@ -448,7 +450,7 @@ f5566dab87f46dfd9b15a1c362b441d35547e01ff5314efa8b8f1fecbc0cac76  ./review/revie
 e60d156336ebe404108b3d41af61a5e35626e0b70a10d99a0dde1207492e08d4  ./review/reviewer-projected-repeats/check.py
 39e6975334e2c04fb8ec1635bced3180326b4009990df9b4fe97edca8007f8db  ./review/reviewer-projected-repeats/EXPECTED.txt
 8eeef94705b71de5251170a8d97044c0916fa53201258970a681df118ab8ce19  ./review/reviewer-projected-repeats/REVIEW.md
-8c75d797bc7a4a80ce7cbd927451937f6b41b3a12dee75b9d3fb0d321c62e795  ./review/REVIEW-INDEX.md
+98f6449fcb2563f29c33ed3d2239ededf5b67ffd7958de28816198d55a92dba8  ./review/REVIEW-INDEX.md
 9f29a3a25ad4bbb1e018a9b78b9a6a12ade9ed2e84a3213a57a3c59174a8d333  ./review/rounds/r01/astra-final.md
 e52f5c5a0e425e611569ae8adabef3aaa03c4493e47e41f252a883ade360ebeb  ./review/rounds/r01/astra.md
 603c8a540a1abf2b3038b3d16f1ff7d9937e0559ed25d07523eda9973a7420c2  ./review/rounds/r01/sol-final.md

@@ -15,8 +15,9 @@ the source replaces the check $\sigma\ge2^{20A^2t_d}Y_1^3$ of (H.1) by
 \[
  \sigma\ \ge\ 2^{20A^2t_d}\,Y_1^2Y_2,\qquad t_d=d\,\bit(n). \tag{29}
 \]
-The argument is that a single query conditions on at most one child below
-$Y_2$ and two parents below $Y_1$ \cite[\S24]{Sr}.
+The argument is that in an internal pair, a query conditions on one shared child $q\le Y_2$ and
+at most one parent $\ell\le Y_1$ per point; at the top level the single
+child may exceed $Y_2$ but supplies the only coefficient equation \cite[\S24]{Sr}.
 
 \paragraph{Parameters.} Two witnesses. With the original guards:
 $C=1.94643271$, $b=.84263054603$, $\kappa=.99834919867$,
@@ -44,9 +45,10 @@ linear root or parent equations are used together. The Carbon referee
 run could not verify (29) against KeyBreak's text and rated it a gap
 until someone did \cite{carbonreview}. The audit \cite{guardaudit} has
 since done so. It reads the three uses of the cube, KeyBreak pp.~109,
-123 and 126, and rates (29) SAFE: every query charges at most one child
-prime below $Y_2$ and two parent primes below $Y_1$. It reproduces this
-ledger. One committee seat (Fable) disputed the correlated same-field
+123 and 126, and rates (29) SAFE: in an internal pair, a query conditions on one shared child $q\le Y_2$ and
+at most one parent $\ell\le Y_1$ per point; at the top level the single
+child may exceed $Y_2$ but supplies the only coefficient equation. It reproduces this
+ledger. A second audit against KeyBreak pp.~104--130 (\texttt{rb-guard29-recheck}) lists every conditioning case: at the top level the child may exceed $Y_2$ but supplies the only coefficient equation; an internal pair shares one child $q\le Y_2$ and exposes at most one parent $\ell\le Y_1$ each; it rates the guard SAFE \cite{guardrecheck}. One committee seat (Fable) disputed the correlated same-field
 propagation until 29 November 2026 (Section~\ref{sec:lowerrungs}).
 Rounds r19 (right witness) through r23 depend on (29). The left witness
 $1.94643271$ and round r18 do not.

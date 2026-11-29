@@ -8,7 +8,7 @@ For every number field, the solution constructs a function holomorphic off 1. It
 
 | First-machine stock exceptions | Second machine | Compiler-visibility replay |
 |---|---|---|
-| `ClassFieldTheory.LubinTate.Padic.CompletedChangedStandardFrobenius` | The 120 GiB stock attempt ended after 647 seconds when the cgroup killed it. The requested 148 GiB attempt had not started at the audit cutoff. | The visibility-aware driver accepted the one local declaration. |
+| `ClassFieldTheory.LubinTate.Padic.CompletedChangedStandardFrobenius` | The 120 GiB stock attempt ended after 647 seconds when the cgroup killed it. Two later reruns, at a 148 GiB cap and at a 219 GiB cap, were both killed for lack of memory. The stock check needs more than 219 GB for this module on this toolchain. | The visibility-aware driver accepted the one local declaration. |
 | `DedekindZetaZeroFree.Arithmetic.Ideals.TraceQuotients.CodifferentGenerators` | Stock pass in 761.47 s | 29 local declarations accepted |
 | `DedekindZetaZeroFree.Metaplectic.Intertwining.CubicBruhatResidue` | Stock pass in 267.17 s | 157 local declarations accepted |
 
