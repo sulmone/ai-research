@@ -1,0 +1,20 @@
+import Step3
+#print axioms Step3.Main.main_r44
+#print axioms Step3.Main.main_r44_multitape
+#print axioms Step3.Main.correct
+#print axioms Step3.Main.halts_every_tape
+#print axioms Step3.Main.halts_ae
+#print axioms Step3.Main.epoch_cost
+#print axioms Step3.Main.rootFibre_draw
+#print axioms Step3.Main.fastEpoch_exit_proper
+#print axioms Step3.Main.fastEpoch_not_one
+#print axioms Step3.charges_le_cap
+#print axioms Step3.rowVal_le_c44
+#print axioms Step3.c44_eq_cap
+#print axioms Step3.Program.grid_matches_ledger
+#print axioms Step3.Vacuity.invShapeProb_pos
+#print axioms Step3.Vacuity.shape_bound_le_one
+#print axioms Step3.Vacuity.dead_not_fieldLaw29
+#print axioms Step3.Vacuity.dead_not_bankCover
+#print axioms Step3.Vacuity.dead_not_timedCall
+#print axioms Round44.roundMaximum

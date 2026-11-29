@@ -1,0 +1,22 @@
+r10 separate-field rows only raw near 56275187/28520000
+r10 separate-field rows only raw far 529753937011/276442500000
+r10 separate-field rows only raw top 147378823/82615000
+r10 separate-field rows only recognition near 5771848001/3507960000
+r10 separate-field rows only recognition far 281597873397215551/145000000000000000
+r10 separate-field rows only recognition top 769139974693375237499/390000000000000000000
+r10 separate-field rows only trial division and setup 41/50
+r10 separate-field rows only assembly 41/25
+r10 separate-field rows only dependence 41/25
+r10 separate-field rows only products and root upper 287/170
+r10 separate-field rows only private screens 9075898051/4608000000
+r10 separate-field rows only shape draws 9043312579/4608000000
+r10 separate-field rows only admissions 8201/10000
+r10 separate-field rows only short probes 0
+r10 separate-field rows only retained signs 41/50
+r10 separate-field rows only expanded signs 41/25
+r10 transition unpriced; factoring coefficient 21546302153/10000000000
+r10 rounded scale guards at bit length 2^800+37, maximum depth 300
+r10 top pair, image index, support size, comparison mass bound (2, 5) (3, 5) 5 2835 567/3125
+r10 top pair, image index, support size, comparison mass bound (3, 7) (4, 9) 1 2835 5/441
+r10 top pair, image index, support size, comparison mass bound (13, 63) (17, 61) 278 2835 5/100098621
+r10 discriminant leading term, shear and swap checked in degrees 3, 5, 7

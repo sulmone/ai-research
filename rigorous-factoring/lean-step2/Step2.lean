@@ -1,5 +1,9 @@
 import Step2.CostModel
 import Step2.Program
 import Step2.Hypotheses
+import Step2.Tape
+import Step2.Asymp
+import Step2.Controller
+import Step2.EpochRead
 import Step2.Main
 import Step2.Vacuity

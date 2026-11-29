@@ -48,6 +48,8 @@ Each round gives a smaller coefficient. The paper labels every value with its st
 
 "Audited" means an independent AI audit found the round established. It does not mean a committee round.
 
+Lean's kernel checks the finite ledger arithmetic of r09–r23 and r41–r44: every coefficient, runner-up, margin and exclusion cover. It does not check the analytic premises behind the charges. Estimate (6) is proved in Lean, by the route of the paper's Appendix A, from three named premises: RH, the Weil explicit formula and a count of zeros in unit windows. From the three premises, Lean proves r09 H01 directly and proves a restatement of r44 H01 in `lean-six`. A text comparison checks agreement with `lean-step3`. The r09 and r44 reductions are Lean interfaces; their expected-cost statements are not yet proved.
+
 ## The dispute and how it was resolved
 
 - **28 November 2026.** In the r20 committee round, two seats found r20 established. The third seat, Claude Fable 5.2, stopped at 1.998. For r15–r17 it asked for a uniformity argument across stacked banks. For r18–r20 it asked for an audit of how bad ideal mass propagates through up to 119 correlated levels of one field draw. r21–r23 inherited the dispute. A Carbon referee run also found that guard (29) had not been checked against KeyBreak's text.
@@ -118,7 +120,11 @@ The staged-screening paper proves $L_N[1/3,2.510]$ under Dirichlet GRH and the c
 | [review/](review/) | Every audit, the red team, the committee rounds (including the two rounds that resolved the dispute and the r41–r44 round), the (71′) refutation, the restart-rate referee report and the researcher and checker notes. Start at [REVIEW-INDEX.md](review/REVIEW-INDEX.md). |
 | [barriers/](barriers/) | Floor scripts and proofs for the limits of this design. |
 | [lean-ledger/](lean-ledger/) | Lean proof of the r09 ledger arithmetic, with build instructions and result. |
-| [lean-step2/](lean-step2/) | Lean interface for the r09 reduction, with H01–H11 as hypotheses. Seven lemmas are still open. |
+| [lean-ledgers-r10-r23/](lean-ledgers-r10-r23/) | Lean proof of the r10–r23 ledger arithmetic and exclusion covers. |
+| [lean-margins-r41-r44/](lean-margins-r41-r44/) | Lean proof of the r41–r44 ledger arithmetic and exclusion covers. |
+| [lean-step2/](lean-step2/) | Lean interface for the r09 reduction, with H01–H11 as hypotheses. Phase B: two lemmas are still open. |
+| [lean-step3/](lean-step3/) | Lean interface for the r44 reduction, with H01–H09 and H11–H14 as hypotheses. Phase A: the folder has eight open lemmas; six feed `main_r44`. |
+| [lean-six/](lean-six/) | Lean proof of estimate (6) by the route of Appendix A, from RH, the Weil explicit formula and a zero count, and of H01 of the r09 and r44 interfaces. No open lemmas. |
 | [paper/](paper/), [code/](code/) | The 2.510 paper, its supplement and their checks. |
 
 ## Checks

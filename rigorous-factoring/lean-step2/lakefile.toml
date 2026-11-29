@@ -1,8 +1,7 @@
 name = "r09step2"
 defaultTargets = ["Step2"]
 
-# The recorded build used prebuilt Mathlib at this commit for Lean v4.35.0
-# and the built Ledger library of ../lean-ledger.
+# Lean v4.35.0, Mathlib at the pinned commit, and the r09 Ledger library of ../lean-ledger.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"

@@ -5,13 +5,13 @@ This table is the interface between the paper and Lean. The Lean structures are 
 bundle `Bundle S` holding H01 to H11. The multitape corollary also takes `MultitapeRefinement`.
 
 Line numbers refer to the frozen supplement
-`../frozen/supplement-c2.15463.tex` (SHA-256 `4db41ccc…9d941`). `[K, p. N]` refers
+`publish/release-1.1/frozen/supplement-c2.15463.tex` (SHA-256 `4db41ccc…9d941`). `[K, p. N]` refers
 to the printed pages of the pinned KeyBreak primary, as the supplement cites them.
 
 ## Rules that every row obeys
 
 1. No hypothesis mentions `fastEpoch`, `factorR09`, `ctrlRun`, `totalCost`, `expectedCost`,
-   `cR09` or `Ledger.budget`. PHASE-A.md records the `grep` check. The one exception is
+   `cR09` or `Ledger.budget`. The `grep` check was run at each build (PHASE-B.md). The one exception is
    `MultitapeRefinement`, which must mention the program's cost because it transfers that cost
    to a machine. It never mentions `exp`, `Λ` or `c`.
 2. A stage hypothesis speaks about one call of one stage, or about the law of one stage. No
@@ -64,6 +64,16 @@ make that row empty. Each object has both sides here.
 | # | Lean name | Content (one field each) | Source | Consumed by | Risk |
 |---|---|---|---|---|---|
 | H11 | `StageContracts S valid` | `acceptSame` (acceptance keeps `F`); `shapeRoot` (the root is a reduced unit with `root² ≡ sq`); `rowSound` (rows are valid and carry `sq`); `passSound` and `passComplete` ([R] pass rule ⇔ `k_h` distinct band primes in each harvest); `assembleShape` (`h = C+1`, fewer than `C` columns); `columnCoef` (`C+1 ≤ e^{(b+η)Λ}`); `confidence` (`L_c` is polynomial and `n e^{−64 L_c} → 0`); `costField`, `costProbe`, `costShape`, `costRequest`, `costAssemble`, `costLift` (per-call bills by ledger tag; a request pays row − `(b+ξ)`); `finiteRead` (each call reads a bounded tape prefix); `finite` (each call is bounded for fixed `a`) | lines 168–170, 404–421, 464–486, 1852–1853, 1971–2107; [K, pp. 128–144] | `epoch_split`, `epoch_cost`, `epoch_bounded`, `cost_measurable`, `epoch_finiteRead` | Hides: no. Each field is a property of one stage's code, not a probability estimate. Vacuous: the bounds hold only on bounded inputs (`pubs.length ≤ C+1` and so on), so unbounded garbage inputs cannot falsify them (trap T5). The per-request coefficient "row − admission" is my decomposition of the ledger rows (trap T14). |
+
+### Amendment to H11 (2026-11-29, approved by Diana Sulmone)
+
+Two fields are added to `StageContracts`. H01–H10 do not change. Both fields are deterministic
+facts about the code of the cited stages.
+
+| Field | Statement | Source in the supplement | Why |
+|---|---|---|---|
+| `shapeSize` | `∃ k, ∀ᶠ a`, every accepted shape has `bit(coords) ≤ (bit a + 1)^k` | lines 2026–2029 ("all numerical values have polynomial bit length") | The screen charges `z (bit c + 1)^8` per trial with `4 bit c + 4` tree nodes (lines 1754–1808, 1971–1976). The screen row `τ w_h` (lines 394–400) assumes `bit c = poly(n)`. |
+| `entryCount` | `∀ η > 0, ∀ᶠ a`, the assembled matrix has at most `(C+1) exp(η Λ)` entries | lines 2031–2035 (`s_A ≤ h exp(o(Λ))`) | The Wiedemann charge `k h (s_A + h) poly(n)` and the `dependence` row `2b` assume it (lines 2036, 2081–2084). |
 
 ## D. Multitape cost transfer
 

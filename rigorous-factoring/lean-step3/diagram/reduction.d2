@@ -1,0 +1,55 @@
+direction: down
+title: "r44 interface: what feeds the main theorem" {near: top-center; shape: text; style.font-size: 22}
+
+nt: "Closed number theory (r09 verbatim)" {
+  H01: "H01 smooth orders\n(estimate (6), RH)"
+  H02: "H02 curve mass\n(Deuring + GRH)"
+}
+law: "Stage laws" {
+  H03: "H03' field law\nwith guard (29)"
+  H04: "H04 good supply"
+  H05: "H05 good request\n(given a bank)"
+  H06: "H06' rectangle\nshapes >= 1/P'"
+  H07: "H07' prefix\narrivals (116)"
+  H08: "H08 probe supply"
+  H09: "H09 backend square"
+  H12: "H12 H.3 batch\n(new)"
+  H13: "H13 timed r42 slice\n(new)"
+  H14: "H14 bank cover\n(new)"
+}
+H11: "H11 stage contracts\n(costs, soundness)"
+L44: "r44 ledger\nRound44.roundMaximum\n(kernel-checked)" {style.fill: "#e6f4ea"}
+caps: "Concrete caps in the program\n(116) counters, (119) slices" {style.fill: "#e6f4ea"}
+
+split: "epoch_split\nsplit prob >= p0" {style.fill: "#fff4e5"}
+tape: "epoch_cost_tape\ncost <= e^((c+eta)L)\non every tape" {style.fill: "#fff4e5"}
+cost: "epoch_cost\n(proved from tape bound)" {style.fill: "#e6f4ea"}
+ctrl: "controller_cost\n(generic)" {style.fill: "#fff4e5"}
+corr: "correct, halts_every_tape\n(proved, no hypotheses)" {style.fill: "#e6f4ea"}
+main: "main_r44" {style.fill: "#e8f0fe"; style.bold: true}
+tm: "MultitapeRefinement"
+cor: "main_r44_multitape" {style.fill: "#e8f0fe"}
+
+nt.H01 -> split
+nt.H02 -> split
+law.H03 -> split
+law.H04 -> split
+law.H05 -> split
+law.H06 -> split
+law.H07 -> split: "no overflow"
+law.H08 -> split
+law.H09 -> split
+law.H12 -> split
+law.H13 -> split
+law.H14 -> split
+H11 -> split
+H11 -> tape
+caps -> tape
+L44 -> tape
+tape -> cost
+split -> ctrl
+cost -> ctrl
+ctrl -> main
+corr -> main
+main -> cor
+tm -> cor

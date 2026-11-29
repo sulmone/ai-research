@@ -1,0 +1,7 @@
+{
+  "note": "guards.tsv is stored as guards.tsv.gz (gzip -9, no name or time) to keep every file under 5 MB. assemble.sh rebuilds guards.tsv and checks both digests. generate.py also regenerates guards.tsv.",
+  "files": {
+    "guards.tsv": "d5bb2e80ab657b08279a3f10b8e75c8caf4dcb0b4e52459985a658f517bef159",
+    "guards.tsv.gz": "58e5fe474478aed318830e5b2bfb80c9d8a6b545f80ad4aa658114a1cfa3ff3b"
+  }
+}

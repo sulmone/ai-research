@@ -1,0 +1,16 @@
+name = "r44step3"
+defaultTargets = ["Step3"]
+
+# Lean v4.35.0, Mathlib at the pinned commit, and the kernel-checked r41-r44 ledger
+# (modules Ledger and Round44) of ../lean-margins-r41-r44.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "r4144"
+path = "../lean-margins-r41-r44"
+
+[[lean_lib]]
+name = "Step3"

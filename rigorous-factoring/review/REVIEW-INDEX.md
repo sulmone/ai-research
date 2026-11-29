@@ -78,6 +78,7 @@ Every value below 2.248355 (r07) uses estimate (6).
   - the r17 audit, [rb-pair-audit-r17/RESULT.md](rb-pair-audit-r17/RESULT.md);
   - the Opus red-team seat, [redteam-t3/opus/REPORT.md](redteam-t3/opus/REPORT.md).
 - **The Carbon seat in the r20 round.** It cited rb-younis-6 and stated the same bound. [committee-r20/r1/carbon.md](committee-r20/r1/carbon.md) The red-team report itself stays on record unchanged.
+- **Density floor and Lean** (release 2.1.0). [six-density-floor/RESULT.md](six-density-floor/RESULT.md): FLOOR-PROVED for the floor step of Appendix A. [../lean-six/](../lean-six/) proves (6) in Lean by the route of Appendix A, from RH, the Weil explicit formula and a zero count in unit windows. §8.1's own route has no Lean replay.
 - **Numerical check of the kernel scaling** (release 2.0.3), [num-kernel-scaling/RESULT.md](num-kernel-scaling/RESULT.md): SCALING-CONFIRMED. It checks the kernel scaling and the Plancherel normalisation, not bound (7).
 - **The Carbon outside read, 29 November 2026.** [carbon-outside-read-1129](carbon-outside-read-1129/README.md): Gemini 4 Carbon, high effort, read only the anonymised paper (no supplements, no code). Carbon is the same model as one committee seat, so this read is not independent of the committee. It found no FATAL error, and it recomputed (6) and bound (7) as sound. It rated its confidence 80% for r09, 60% for r18/r43 and 45% for r44 given only the paper. Its findings F1, F2 and F5–F9 are answered in the paper (revision 2d).
 - **The committee.** It accepted (6) in the r08 round, 3/3. Fable accepted it conditionally. [committee-r08](committee-r08/)
@@ -88,6 +89,7 @@ Every value below 2.248355 (r07) uses estimate (6).
 |---|---|---|
 | [rb-reviewer-batch19-1129](rb-reviewer-batch19-1129/RESULT.md) | Both proofs of estimate (6): Section 8.1 and the reviewer system's alternative (paper, Appendix A) | SIX-CONFIRMED. The note is in [reviewer-order-window](reviewer-order-window/RESULT.md); its paper is [paper.tex](reviewer-order-window/paper.tex), its finite check [check.py](reviewer-order-window/check.py). One phrase naming a local tool is redacted in its RESULT.md ([REDACTION.md](reviewer-order-window/REDACTION.md)). |
 | [rb-younis-6](rb-younis-6/RESULT.md) | Estimate (6), the Younis transfer | Proved under ordinary RH. |
+| [six-density-floor](six-density-floor/RESULT.md) | The density floor of Appendix A within radius 3 (release 2.1.0) | FLOOR-PROVED: at least \(1/(8w\sqrt{k})\) once \(w\ge24\|\phi\|_\infty\), with no extra hypothesis on \(\phi\). [Proof](six-density-floor/PROOF.md) · [Numerics](six-density-floor/NUMERICS.txt) |
 | [num-kernel-scaling](num-kernel-scaling/RESULT.md) | The kernel scaling and the Plancherel normalisation in the mean-square step of estimate (6) (release 2.0.3) | SCALING-CONFIRMED. \(\int\lvert K_a\rvert^2\approx2.318\,a^{-0.99996}\) over the three smallest widths; \(X^{0.4999}\) at \(\delta=X^{-1/2}/64\); a toy weight gives mean square \(X^{-0.3006}\) against the predicted \(X^{-3/10}\). Bound (7) is an input, not checked. [Summary](num-kernel-scaling/CODEX-FINAL.md) · [Script](num-kernel-scaling/check_scaling.py) · [Output](num-kernel-scaling/measurements.txt) |
 | [rb-f4-moments](rb-f4-moments/RESULT.md) | Fixed-prime moments (23)–(25) of r14 (red-team item F4) | Proved under the stated KeyBreak and GRH assumptions. |
 | [rb-probe](rb-probe/RESULT.md) | The short character probes (r05 on) | CORRECT WITH CHANGES. The Cureton–Thorner theorem makes probe setup polynomial in the input bit length. The addendum and the wording note record the changes. |
@@ -152,8 +154,14 @@ Variant B has ledger coefficient 382107/200000 = 1.910535. Its hypothesis (71′
 
 ## Lean
 
+Each Lean folder has BUILD.md (pins and steps), AXIOMS.txt and SORRIES.md (every open lemma and premise).
+
 - [../lean-ledger/](../lean-ledger/): the r09 ledger arithmetic.
-- [../lean-step2/](../lean-step2/): the r09 reduction interface, phase A. It holds seven open lemmas.
+- [../lean-ledgers-r10-r23/](../lean-ledgers-r10-r23/): the r10–r23 ledgers, exclusion covers and rounded examples (release 2.1.0). LEDGERS-KERNEL-CHECKED; no open lemmas.
+- [../lean-margins-r41-r44/](../lean-margins-r41-r44/): the r41–r44 ledgers and exclusion covers (release 2.1.0). MARGINS-KERNEL-CHECKED; no open lemmas.
+- [../lean-step2/](../lean-step2/): the r09 reduction interface, phase B (release 2.1.0). It holds two open lemmas, `epoch_split` and `epoch_cost`. H11 has a new size contract.
+- [../lean-step3/](../lean-step3/): the r44 reduction interface, phase A (release 2.1.0). The folder has eight open lemmas; six feed `main_r44`. Lean proves that every epoch result of `some u` carries a proper divisor.
+- [../lean-six/](../lean-six/): estimate (6) by the route of Appendix A (release 2.1.0), from RH, the Weil explicit formula and a zero count in unit windows. No open lemmas. From the three premises, Lean proves r09 H01 directly and proves a restatement of r44 H01 in `lean-six`. A text comparison checks agreement with `lean-step3`.
 
 ## Earlier review
 

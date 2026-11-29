@@ -40,7 +40,7 @@ KeyBreak estimates}
 and text of this work, audited it and cast the review votes. No human
 referee has checked it.}\\
 Astra (GPT-6.2 Astra)}
-\date{29 November 2026 \quad(public release 2.0.3; draft for expert review)}
+\date{29 November 2026 \quad(public release 2.1.0; draft for expert review)}
 
 \begin{document}
 \maketitle
@@ -88,7 +88,8 @@ and the finite Euler product. An independent AI audit confirmed both
 as written, and the later AI audit upheld it; one adversarial seat headed
 a finding on (6) FATAL, though its own derivation reaches the bound of
 (6), $-13/50$ (Section~\ref{sec:r08}); the report stays on record. Both proofs and all audits are
-AI-generated and AI-reviewed; neither is human-verified or formalized.
+AI-generated and AI-reviewed. Both proofs await human review. Lean checks
+the Appendix~\ref{app:six} route from three stated premises \cite{leansix}.
 GPT-6.2 Astra wrote the proof in \S\ref{sec:r08}; the proof in
 Appendix~\ref{app:six} comes from the independent reviewer system, whose
 model the record does not name; and the audit that confirmed both
@@ -266,8 +267,12 @@ a second agent, and then audited independently, page by page against the
 primary sources, by a third agent with exact rational ledgers. The T3
 line's coefficients $7/3$, $2.169$ and $\cdec{r22}$, and the rungs of
 r41--r44 down to $\cBest$, were also confirmed by a three-seat AI
-committee. The finite ledger arithmetic of round 09 is
-checked in Lean. No human has refereed any of this work. We list the
+committee. Lean's kernel checks the finite ledger arithmetic of rounds
+r09--r23 and r41--r44. Estimate~(6) is proved in Lean, by the route of
+Appendix~\ref{app:six}, from RH, the Weil explicit formula and a count
+of zeros in unit windows. The r09 and r44 reductions are Lean interfaces
+whose expected-cost statements are not yet proved
+(Section~\ref{sec:record}). No human has refereed any of this work. We list the
 known risks in Section~\ref{sec:risks}. The most important is that every
 coefficient below $2.248$ rests on estimate~(6), a transfer of Younis's
 short-interval theorem. Every round from r10 to r23 and from r41 to r44
@@ -997,8 +1002,10 @@ $(p+2,p+\sqrt p/2)$, and the count is at least $\delta xr_X/2$.
 \paragraph{Status of estimate (6).} The supplement marks it PROVED. The
 r08 audit, the r08 committee and a dedicated audit \cite{y6audit} agree,
 the last with every constant tracked uniformly in $X$ and across dyadic
-cells. It is a paper proof; no Lean or numerical replay of the density
-exists. One committee seat accepted r08 \emph{conditional on (6)}. One
+cells. It is a paper proof; this route has no Lean or numerical replay
+of the density. The second proof (Appendix~\ref{app:six}) is checked in
+Lean from RH, the Weil explicit formula and a count of zeros in unit
+windows \cite{leansix}. One committee seat accepted r08 \emph{conditional on (6)}. One
 red-team seat, in an interim report, classified the uniform bound (7) as
 a \GAP\ pending an explicit check; after reading the dedicated audit, the
 same seat considers that finding resolved \cite{r20committee}, and r17
@@ -1455,7 +1462,8 @@ and the finite Euler product. An independent AI audit confirmed both
 as written, and the later AI audit upheld it; one adversarial seat headed
 a finding on (6) FATAL, though its own derivation reaches the bound of
 (6), $-13/50$ (Section~\ref{sec:r08}); the report stays on record. Both proofs and all audits are
-AI-generated and AI-reviewed; neither is human-verified or formalized.
+AI-generated and AI-reviewed. Both proofs await human review. Lean checks
+the Appendix~\ref{app:six} route from three stated premises \cite{leansix}.
 GPT-6.2 Astra wrote the proof in \S\ref{sec:r08}; the proof in
 Appendix~\ref{app:six} comes from the independent reviewer system, whose
 model the record does not name; and the audit that confirmed both
@@ -1473,8 +1481,9 @@ $\cdec{r07}$ (audited) and $7/3$ (committee 3/3).
 \item \textbf{The cost model.} The supplements charge sorting and merging
 for every table access and use only sequential scans. The red-team seat
 found no random-access step. But no step has been formally refined to a
-multitape machine; the Lean interface takes this refinement as a separate
-hypothesis.
+multitape machine. The r09 and r44 Lean interfaces take this refinement
+as a separate hypothesis, and neither yet proves its expected-cost
+statement.
 \item \textbf{KeyBreak's estimates.} Premise \ref{A:kb} is an unrefereed
 manuscript whose estimates (about thirty lemmas on concentration and
 incidence transfer in G.6--G.55) carry the whole descent. Our review is
@@ -1560,14 +1569,38 @@ the ladder through r23 on 29 November 2026 \cite{carbonreview}. Its two
 findings are in Sections~\ref{sec:fast} and~\ref{sec:r19}; the second is
 now closed by the audit \cite{guardaudit}.
 
-\paragraph{Lean.} (i) The r09 ledger arithmetic \cite{leanledger}.
+\paragraph{Lean.} Lean's kernel checks the following, with only the
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+(i) The finite ledgers of r09 \cite{leanledger}, r10--r23
+\cite{leanledgers} and r41--r44 \cite{leanmargins}: every coefficient,
+runner-up and margin, the exclusion covers and the rounded examples.
+The analytic premises behind the charges are outside these theorems.
 (ii) A Lean interface for the r09 reduction with eleven named analytic
 hypotheses H01--H11 (H01 is estimate (6), H02 the curve mass) plus a
-multitape refinement hypothesis \cite{leanstep2}. In its first phase,
-correctness and termination on every tape are proved without hypotheses;
-the expected-cost statement depends on seven lemmas that are not yet
-proved. It is therefore an interface, not yet a formal proof of the
-running time.
+multitape refinement hypothesis \cite{leanstep2}. Correctness and
+termination on every tape are proved without hypotheses. Phase B proves
+the measurability of the cost, the finite reads, the controller's cost
+bound, and derives the multitape corollary from the main statement; it adds a size contract to H11. The
+expected-cost statement still depends on two unproved lemmas: an epoch
+splits with probability bounded below, and the expected epoch cost fits
+the ledger.
+(iii) A Lean interface for the r44 reduction with thirteen named
+hypotheses plus the multitape refinement \cite{leanstep3}. Correctness
+and termination are proved without hypotheses, and every ledger row is at
+most $\cBest$ by (i). The r44 folder has eight open lemmas; six feed
+\texttt{main\_r44}.
+(iv) Estimate (6), by the route of Appendix~\ref{app:six}, for every
+rational scalar $l>0$ \cite{leansix}. From the three premises below, Lean
+proves the r09 H01 of (ii) directly and proves a restatement of the r44
+H01 of (iii) in \texttt{lean-six}. A text comparison checks agreement
+with \texttt{lean-step3}. Its premises are RH, the Weil explicit formula for $C^2$
+tests of compact support and a bound $O(\log(|T|+2))$ for the number of
+zeros in each window $|\gamma-T|\le1$. Alp\"oge's Lean development proves
+the zero count \cite{alpogelean}; its code is not included, because it
+has no licence. The two interfaces are therefore not yet formal proofs of
+the running times, and \S\ref{sec:r08}'s own proof of (6) has no Lean
+replay.
 
 \paragraph{Frozen supplements.} The audited supplements are frozen and
 committed by SHA-256 on a public page:
@@ -1650,8 +1683,9 @@ below is the reviewer's, adapted only for notation: its displayed equations
 Dirichlet-GRH variant in unit classes and the reviewer's audit of the
 proof in Section~\ref{sec:r08}, is in \texttt{review/reviewer-order-window/}.
 An independent AI audit confirmed both proofs (verdict SIX-CONFIRMED)
-\cite{batch19}. Both are AI-generated and AI-reviewed; neither is
-human-verified or formalized.
+\cite{batch19}. Both are AI-generated and AI-reviewed. Both await human
+review. Lean checks the Appendix A route from three stated premises
+\cite{leansix}.
 
 \subsection*{A local lower bound by prime products}
 \begin{theorem}\label{thm:sixalt}
@@ -1852,8 +1886,20 @@ Cureton--Thorner premise (\texttt{review/rb-probe/},
 \texttt{review/rb-ct-premise/}).
 \bibitem{leanledger} Lean certificate for the r09 fine-grid ledger
 (\texttt{lean-ledger/}).
-\bibitem{leanstep2} Lean interface for the r09 reduction, phase A, with
+\bibitem{leanledgers} Lean certificates for the r10--r23 ledgers
+(\texttt{lean-ledgers-r10-r23/}).
+\bibitem{leanmargins} Lean certificates for the r41--r44 ledgers and
+exclusion covers (\texttt{lean-margins-r41-r44/}).
+\bibitem{leanstep2} Lean interface for the r09 reduction, phase B, with
 hypotheses H01--H11 (\texttt{lean-step2/}).
+\bibitem{leanstep3} Lean interface for the r44 reduction, phase A, with
+hypotheses H01--H09 and H11--H14 (\texttt{lean-step3/}).
+\bibitem{leansix} Lean proof of estimate (6) by the route of
+Appendix~\ref{app:six}, from RH, the Weil explicit formula and a zero
+count (\texttt{lean-six/}).
+\bibitem{alpogelean} L. Alp\"oge, Lean development (archive SHA-256
+\texttt{9631b4f0\ldots f49c7fc}), declaration
+\texttt{GlobalTheory.ZeroWindow.count\_zeros\_window}.
 \bibitem{grhlean} grh-lean, Lean~4 proofs of RH and Dirichlet GRH,
 commit \texttt{72fead10}.
 \url{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}

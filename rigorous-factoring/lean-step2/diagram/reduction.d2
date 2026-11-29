@@ -1,5 +1,5 @@
 direction: down
-title: "Step 2 reduction: hypotheses to the main theorem" {near: top-center; shape: text; style.font-size: 22}
+title: "Step 2 reduction after phase B (green = proved, orange = open)" {near: top-center; shape: text; style.font-size: 22}
 
 nt: "Closed number theory" {
   H01: "H01 smooth orders\n(Younis + RH)"
@@ -15,16 +15,20 @@ law: "Stage laws" {
   H09: "H09 backend square"
   H10: "H10 root fibre"
 }
-H11: "H11 stage contracts\n(caps, soundness)"
+H11: "H11 stage contracts\n(only finiteRead used so far)"
+gap: "Missing size contract\n(shape coordinates,\nmatrix entries)" {style.stroke-dash: 4; style.fill: "#fce8e6"}
 L1: "Step 1 ledger\n(proved)" {style.fill: "#e6f4ea"}
 
-split: "epoch_split\nsplit prob >= p0" {style.fill: "#fff4e5"}
-cost: "epoch_cost\nE[cost] <= e^((c+eta)Lambda)" {style.fill: "#fff4e5"}
-ctrl: "controller_cost\n(generic, fine-grid free)" {style.fill: "#fff4e5"}
+split: "epoch_split\nsplit prob >= p0\n(open: B4-B6)" {style.fill: "#fff4e5"}
+cost: "epoch_cost\nE[cost] <= e^((c+eta)Lambda)\n(open: B3)" {style.fill: "#fff4e5"}
+read: "epoch_finiteRead\ncost_measurable\n(proved, B1)" {style.fill: "#e6f4ea"}
+ctrl: "controller_cost\n(proved, B2, any epoch family)" {style.fill: "#e6f4ea"}
 corr: "correct\n(proved, no hypotheses)" {style.fill: "#e6f4ea"}
-halt: "halts_every_tape" {style.fill: "#fff4e5"}
+halt: "halts_every_tape\n(proved, no hypotheses)" {style.fill: "#e6f4ea"}
+red: "main_r09_of_epochs\n(proved, no sorry)" {style.fill: "#e6f4ea"}
 main: "main_r09" {style.fill: "#e8f0fe"; style.bold: true}
-tm: "MultitapeRefinement" 
+tm: "MultitapeRefinement"
+tr: "multitape_transfer\n(proved, B8)" {style.fill: "#e6f4ea"}
 cor: "main_r09_multitape" {style.fill: "#e8f0fe"}
 
 nt.H01 -> split
@@ -39,11 +43,17 @@ law.H10 -> split
 law.H07 -> cost
 H11 -> split
 H11 -> cost
+H11 -> read
+gap -> cost {style.stroke-dash: 4}
 L1 -> cost
-split -> ctrl
-cost -> ctrl
-ctrl -> main
-corr -> main
-halt -> main
+read -> ctrl
+ctrl -> red
+corr -> red
+halt -> red
+read -> red
+split -> main
+cost -> main
+red -> main
 main -> cor
-tm -> cor
+tm -> tr
+tr -> cor

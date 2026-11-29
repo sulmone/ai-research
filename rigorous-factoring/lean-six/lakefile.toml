@@ -1,0 +1,17 @@
+name = "six"
+defaultTargets = ["Six"]
+
+# Lean v4.35.0, Mathlib at the pinned commit, and the r09 interface of ../lean-step2
+# (for the H01 field type `Step2.Hyp.SmoothOrders` and `Ledger.scalar`).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "r09step2"
+path = "../lean-step2"
+
+[[lean_lib]]
+name = "Six"
+roots = ["Six", "R44H01", "Floor", "Asymp", "Repeat", "A1Explicit", "AnalysisSix", "Cycle", "Conversion", "CountStatement", "Parameters", "Bridge", "Centre", "Count", "CycleBound", "Multiplicity", "ScaleCosts"]

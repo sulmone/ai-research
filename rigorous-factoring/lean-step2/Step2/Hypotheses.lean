@@ -6,7 +6,7 @@ import Step2.Program
 One structure per row of HYPOTHESES.md. Line numbers refer to the frozen supplement
 `supplement-c2.15463.tex`; `[K, p. N]` to the pinned KeyBreak primary.
 
-Rules enforced by the interface (checked by `grep` in STATUS.md):
+Rules enforced by the interface (checked by `grep`; see PHASE-B.md):
 * no hypothesis mentions `fastEpoch`, `factorR09`, `ctrlRun`, `totalCost`, `expectedCost`,
   `cR09` or `Ledger.budget`;
 * stage hypotheses speak about **one call** of one stage (`Stages` field) or about one stage
@@ -306,6 +306,22 @@ structure StageContracts (S : Stages) (valid : ℕ → FieldData → PublicRow �
     probes.length ≤ S.probeCount a → pubs.length ≤ S.columnBound a + 1 → BillBound assembleCoef η a (S.assemble a F probes pubs ω i).bill
   costLift : ∀ η : ℝ, 0 < η → ∀ᶠ a in atTop, ∀ F pubs dep ω i, IsDraw S a F →
     pubs.length ≤ S.columnBound a + 1 → dep.length ≤ S.columnBound a + 1 → BillBound liftCoef η a (S.liftRoot a F pubs dep ω i).bill
+  /-- **Size contract, part 1** (new H11 field, added 2026-11-29 with Diana's approval).
+  Shape coordinates have polynomial bit length ("all numerical values have polynomial bit
+  length", lines 2026–2029). The private screen charges `z (bit c + 1)^8` per trial and runs
+  `4 bit c + 4` tree nodes per coordinate `c` (lines 1754–1808, 1971–1976); the ledger's screen
+  row `τ w_h` (lines 394–400) assumes `bit c = poly(n)`. -/
+  shapeSize : ∃ k : ℕ, ∀ᶠ a in atTop, ∀ F ω i (sh : Shape), IsDraw S a F →
+    (S.drawShape a F ω i).val = .ok sh →
+    bitLen sh.pub.coords.1 ≤ (bitLen a + 1) ^ k ∧ bitLen sh.pub.coords.2 ≤ (bitLen a + 1) ^ k
+  /-- **Size contract, part 2** (new H11 field, added 2026-11-29 with Diana's approval).
+  The assembled matrix has `s_A ≤ h exp(o(Λ))` entries, `h = C + 1` (lines 2031–2035). The
+  Wiedemann charge `k h (s_A + h) poly(n)` and the `dependence` row `2b` assume it
+  (lines 2036, 2081–2084). -/
+  entryCount : ∀ η : ℝ, 0 < η → ∀ᶠ a in atTop, ∀ F probes pubs ω i, IsDraw S a F →
+    probes.length ≤ S.probeCount a → pubs.length ≤ S.columnBound a + 1 →
+    ((S.assemble a F probes pubs ω i).val.entries.length : ℝ) ≤
+      ((S.columnBound a : ℝ) + 1) * Real.exp (η * Λ a)
   /-- Every stage call reads a bounded tape prefix (gives measurability of the cost). -/
   finiteRead : ∀ a F h p probes pubs dep,
     (S.rawField a).FiniteRead ∧ (S.acceptField a F).FiniteRead ∧ (S.probeSample a F).FiniteRead ∧

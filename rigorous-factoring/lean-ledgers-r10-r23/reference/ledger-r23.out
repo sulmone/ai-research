@@ -1,0 +1,7 @@
+r23 cubic scan: retained records 3 projected rank 3
+r23 prefix lengths tested 2080 private law/subspace checks 499
+r23 exact projected syndrome probability 91433331/4294967296
+r23 main-field expected count exponent 10019380030060444178014093/21691405399854940160000000 Markov saving 175580507871377697185907/21691405399854940160000000
+r23 smallest log-M progression margin 2797633281698187494421/163840000000000000000000
+r23 conditional costs {'separate scans and prefix merges': '382107/200000', 'private rows': '190139/100000', 'field setup': '1003/10000', 'augmented solve': '92797/50000', 'products and verified roots': '649579/340000'}
+r23 standing coefficient 194571/100000 under (38) 95527/50000

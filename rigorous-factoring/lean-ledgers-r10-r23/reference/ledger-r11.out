@@ -1,0 +1,41 @@
+r11 raw near 40878769/19065000
+r11 raw far 529753937011/276442500000
+r11 raw top 147378823/82615000
+r11 recognition near 12324173/6355000
+r11 recognition far 281597873397215551/145000000000000000
+r11 recognition top 769139974693375237499/390000000000000000000
+r11 trial division and setup 41/50
+r11 assembly 41/25
+r11 dependence 41/25
+r11 products and root upper 287/170
+r11 private screens 9075898051/4608000000
+r11 shape draws 9043312579/4608000000
+r11 admissions 8201/10000
+r11 auxiliary raw 8164847/3813000
+r11 roughness test 164/125
+r11 field bank and short probes 0
+r11 retained signs 41/50
+r11 expanded signs 41/25
+r11 margin G.17 34781403/1000000000
+r11 margin G.12 213369303/1000000000
+r11 margin conditioning 595293/31250000
+r11 margin G.57 8418539/2979100
+r11 margin raw guard 185957/1562500
+r11 margin period L 11378109/38132480
+r11 margin endpoint L 243313/192200
+r11 margin variance 9143293741/9532500000
+r11 margin point floor 8470101/12710000
+r11 margin joint floor 128041/101680
+r11 margin near ratio monotone 108418287/394010000
+r11 margin numerator after removing modulus multiples 234541/381300
+r11 margin old mean after two allowances 80477/19065000
+r11 margin auxiliary mean after two allowances 135011/19065000
+r11 margin auxiliary G.18 9537973/9532500
+r11 margin auxiliary denominator above parents 1/100
+r11 margin auxiliary G.38 7780683/38132480
+r11 margin auxiliary G.32 6601/6200
+r11 margin auxiliary point floor 10068957/12710000
+r11 margin auxiliary joint floor 16041481/12710000
+r11 margin G.17 bandwise 34837203/1000000000
+r11 paths 128 maximum depth 300 claimed coefficient 40878769/19065000
+r11 cubic splice: old ideal (887, 81) rational prime 13 auxiliary norm 75 maximum test convolution multiplicity 3 unit-class incidences 27

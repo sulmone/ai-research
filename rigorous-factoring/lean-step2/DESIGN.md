@@ -3,7 +3,7 @@
 Status: phase A is complete. The project compiles. Correctness on every tape and termination
 on every tape are already proved, for every epoch family and with no hypothesis. The hypothesis table is frozen in
 [HYPOTHESES.md](HYPOTHESES.md). The main statement `Step2.Main.main_r09` type-checks. Every
-`sorry` is a phase-B reduction lemma (see [PHASE-A.md](PHASE-A.md)).
+`sorry` is a phase-B reduction lemma (phase B status: [PHASE-B.md](PHASE-B.md)).
 
 Diagram: [diagram/reduction.svg](diagram/reduction.svg) (source
 [diagram/reduction.d2](diagram/reduction.d2)). It shows which hypotheses feed which reduction
@@ -214,3 +214,15 @@ B1–B3, B4, B5 and B7 are independent.
 
 Step 3 (outside step 2) discharges H01–H10 from RH, Dirichlet GRH and the corrected KeyBreak
 estimates. The grh-lean theorems do not yet match any row statement.
+
+## 7. Phase B progress (2026-11-29)
+
+B1, B2 and B8 are done; B3–B7 and B9 are open. See [PHASE-B.md](PHASE-B.md). Two design
+changes came from phase B:
+
+* B2 uses a Lyapunov potential `W(a, t) = Φ (2 log a − 1) + [a < A₀] D (a² + 1 − t)` instead of
+  a geometric tail per node. It needs only independence of slice `k` from the state after `k`
+  steps, and it gives the bound for every epoch family with `0 ≤ c`.
+* Trap T16 (new). No hypothesis bounds the size of the shape coordinates or the number of matrix
+  entries, but the screen and Wiedemann charges grow with them. `epoch_cost` therefore needs a
+  deterministic size contract that the frozen bundle lacks (PHASE-B.md F3).
