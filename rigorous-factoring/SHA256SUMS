@@ -364,8 +364,8 @@ dc8da16bf521320e4332bdf26b2e913370f9c78c2b144525d398994f1aed416f  ./paper/EDITS.
 ebc9eed894a2c280d0d67419878941d87e2be6a21c4def48f8abf8a78feb5e21  ./paper/supplement-two-widths.tex
 830a250f2b2b8d0e08e3297c1cd30388924330a9c96b55b43c461ad53356f847  ./paper-t3/constants.tex
 f44e17c0a5f6f929088f359d5786b84410ad4ccbf9299957a47327378b996107  ./paper-t3/history.tex
-a15b70b82ad92c3ef10c14500619c717145ef66a4798615804d39b12ee81c31c  ./paper-t3/paper.pdf
-c7f08b055506c51a0b10ca2ffc8b6e3b48160498303a7ec44592e7c00a726181  ./paper-t3/paper.tex
+c7dd8d3d0e71ac50a87dfcb1fa49627f955cdadae22d71425933d507d21a8f4a  ./paper-t3/paper.pdf
+08de74e57f30c74f4701825c2f350b4bd80a285f5ee9fd71141783c1dd5d20f7  ./paper-t3/paper.tex
 0a93af91d6f8d6066a7d73132f5171555369320503c67dab60256ec07b3e74c8  ./paper-t3/rounds/r10.tex
 ecf25ea2260e996469e01c05eac01e1789cd7af9e63ad50aefba8ce093ee95cc  ./paper-t3/rounds/r11.tex
 b3b32f5a4a9564a3cad6bad8917014cc30245a8a638dec29070a990994f60316  ./paper-t3/rounds/r12.tex
@@ -381,7 +381,7 @@ dc5c92c0a39f7fc7b29de011c0800e0166b2d7750dbeeae2c1bb19c405095f6b  ./paper-t3/rou
 8ee52817eac8558cf8a92f5f6435d2b73b20532600fbf6ba64ff0a96a7ecec75  ./paper-t3/rounds/r22.tex
 3cefce7a7008f7dedfe403b968b20d40970e6f1b8094f2cd8b336cd5a2520090  ./paper-t3/rounds/r23.tex
 edd7c8150ad23017b22a8a4a1427b16c8d0abee5fa49632d7db227068a6c29a1  ./paper-t3/rounds/r41-r44.tex
-05a2518af64cba6c544eab5280b3453cf71c5e396c42f36baaa5c076aea8f3a5  ./README.md
+0fb5b63086733d43b97e663d6059a1d47f36dca4b69d2f55fa888a36d7adfbb1  ./README.md
 9c94f7de15168867a6d7e4a355d9e8db62aa58162a1268e0e78d300cfdf2f824  ./review/AUDIT.md
 21bdb07a3eadd7b0649530cd00d61c16bd9b62710053d593004f25c6bae743ef  ./review/carbon-outside-read-1129/BRIEF-factoring.md
 991bceb4be0edacf4a249c001f8b9f38d0883caa1df3e1da90885d6fbedb7885  ./review/carbon-outside-read-1129/carbon-cont-1.md
@@ -455,6 +455,12 @@ c0c7eb60e5ea67519dc53a8aacec6fa860044584a1b444d58e5575ac9917f334  ./review/h71-s
 2dcb39d83ebfd39702a5e2a3e840a63648e0cf9d355a72473460d6db93093fe8  ./review/h71-status/toy.py
 e97038b28e5a3986ba1695648990d563c18ec15352b9ef505a890e06d8070b6d  ./review/h71-status/toy_run2.out
 0176d9e0e5eff829408fd6d384dbc546b9684c04148f192651a68ee7a5dc59c5  ./review/h71-status/toy_run2.py
+56922d4726873b23d075fc921a25b7c6f74687b9b66c74cfa06e470c24d8f617  ./review/multitape-audit/check_ledger.py
+b680db3be6856c5183fd7a8f589cb875c5a11cc9dcc2f70a6397c24ff7c47f12  ./review/multitape-audit/CODEX-FINAL.md
+8a3cfadc558ee66b7dfcd17fb3add2e722ee286484da972e3a3809504238dcf3  ./review/multitape-audit/RESULT.md
+20dc3565710366a9bde7f78811d772ee19cca68643e437a8c9a33711f1a5dfbd  ./review/multitape-implementation/CODEX-FINAL.md
+5f50fa97c046c37bf7756095779fe4d3542d5fcea821ca85dc77d062352c765c  ./review/multitape-implementation/INVENTORY.md
+dd40b7ed927cc0d7c1adf33429e68713d47f4fbf8cee0dbb2dc7af404732ccf8  ./review/multitape-implementation/RESULT.md
 06965c09229390c3c843f1dacd8f42e5ff7c8a57516456016efab2837bc0afc2  ./review/num-kernel-scaling/check_scaling.py
 1a3cd81aae3357f500910b74cfa39bd2c47de1b36a6b5d2612df3a44d154f0df  ./review/num-kernel-scaling/CODEX-FINAL.md
 d0e75c2f92bb8e25da2110e484bfebc1914c8dfbf6c7deee94acbb9f38b5a605  ./review/num-kernel-scaling/measurements.txt
@@ -669,7 +675,7 @@ f5566dab87f46dfd9b15a1c362b441d35547e01ff5314efa8b8f1fecbc0cac76  ./review/revie
 e60d156336ebe404108b3d41af61a5e35626e0b70a10d99a0dde1207492e08d4  ./review/reviewer-projected-repeats/check.py
 39e6975334e2c04fb8ec1635bced3180326b4009990df9b4fe97edca8007f8db  ./review/reviewer-projected-repeats/EXPECTED.txt
 8eeef94705b71de5251170a8d97044c0916fa53201258970a681df118ab8ce19  ./review/reviewer-projected-repeats/REVIEW.md
-8fa1ec7497f61b8117c2a2392eb8b675231dfb4483f740223aadbea8b54bc1e7  ./review/REVIEW-INDEX.md
+7b1bf51620904831621c3cf908245f4f50dd9529af6013bdd10a5118c22c68d6  ./review/REVIEW-INDEX.md
 9f29a3a25ad4bbb1e018a9b78b9a6a12ade9ed2e84a3213a57a3c59174a8d333  ./review/rounds/r01/astra-final.md
 e52f5c5a0e425e611569ae8adabef3aaa03c4493e47e41f252a883ade360ebeb  ./review/rounds/r01/astra.md
 603c8a540a1abf2b3038b3d16f1ff7d9937e0559ed25d07523eda9973a7420c2  ./review/rounds/r01/sol-final.md

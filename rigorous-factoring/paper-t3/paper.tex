@@ -40,7 +40,7 @@ KeyBreak estimates}
 and text of this work, audited it and cast the review votes. No human
 referee has checked it.}\\
 Astra (GPT-6.2 Astra)}
-\date{29 November 2026 \quad(public release 2.1.0; draft for expert review)}
+\date{29 November 2026 \quad(public release 3.1.0; draft for expert review)}
 
 \begin{document}
 \maketitle
@@ -52,8 +52,9 @@ expected bit time $L_N[1/3,\cBest+o(1)]$. The bound assumes the Riemann
 hypothesis, GRH for Dirichlet $L$-functions and the analytic estimates of
 the KeyBreak manuscript with published errata; it also uses the
 zero-free strip $\Re s>31/32$ for Dedekind zeta functions claimed
-unconditionally by Cureton and Thorner (unrefereed preprint). The
-bit-time bound also assumes the multitape refinement of Section~\ref{sec:model}. KeyBreak's analysis of a
+unconditionally by Cureton and Thorner (unrefereed preprint).
+Appendix~\ref{app:multitape} proves that the algorithm runs on a
+multitape Turing machine within these costs. KeyBreak's analysis of a
 similar descent gives $2.97$; the heuristic constant of the number field
 sieve is $(64/9)^{1/3}\approx1.923$. We close most of that gap with three
 main ideas: a descent cutoff that shrinks the excess above the factor
@@ -78,10 +79,11 @@ exact-arithmetic ledgers and independent AI audits.
 \emph{Throughout, ``established'' (or ESTABLISHED) means that a result
 passed a frontier multi-model AI audit; no human has verified any step.}
 
-Theorems~\ref{thm:main} and~\ref{thm:later} assume a paper-level
-refinement to the multitape machine model (Section~\ref{sec:model}), and
-their proof rests on estimate (6); Section~\ref{sec:risks} lists both
-risks. Estimate (6) has two proofs under RH: \S\ref{sec:r08} and
+Appendix~\ref{app:multitape} supplies the machine implementation
+for Theorem~\ref{thm:main}. The individual claims for earlier
+rounds in Theorem~\ref{thm:later} carry the qualifications given
+there. The r44 proof uses estimate (6). Section~\ref{sec:risks}
+describes its status and the open Lean cost transfer. Estimate (6) has two proofs under RH: \S\ref{sec:r08} and
 Appendix~\ref{app:six}; the second avoids Younis's short-interval theorem
 and the finite Euler product. An independent AI audit confirmed both
 (SIX-CONFIRMED) \cite{batch19}, and later reviews recompute the bound in (6)
@@ -203,7 +205,9 @@ much lower (Section~\ref{sec:oldledger}).
 The main theorem is stated precisely in Section~\ref{sec:main}.
 
 \begin{theorem*}[informal]
-Under RH, Dirichlet GRH, the corrected KeyBreak estimates (premises \ref{A:grh}--\ref{A:kb}) and the multitape refinement of Section~\ref{sec:model} (the proof also uses the supporting theorems \ref{A:ct} and \ref{A:younis}) there is a randomized algorithm
+Under RH, Dirichlet GRH and the corrected KeyBreak estimates
+(premises \ref{A:grh}--\ref{A:kb}), using the supporting theorems
+\ref{A:ct} and \ref{A:younis}, there is a randomized algorithm
 that completely factors every $N\ge2$, halts on every random tape, and has
 expected multitape bit cost $L_N[1/3,\cBest+o(1)]$ for each fixed $N$.
 \end{theorem*}
@@ -414,6 +418,12 @@ of Sch\"onhage and Strassen costs $O(s\log s\log\log s)$ \cite{ss71};
 Section~\ref{sec:fast} uses it. Every factor that is polynomial in $n=\bit(N)$ is
 $\exp(o(\Lam))$, and we absorb it.
 
+\paragraph{Implementation of round r44.}
+Appendix~\ref{app:multitape} gives the tape layouts, prices the
+searches and sparse solve, and counts each transition of a timed
+subprogram. For each r44 ledger row, the tape implementation
+satisfies the stated upper-bound coefficient.
+
 \paragraph{The ledger.} A fixed program has a fixed finite list of
 operation classes (rows), independent of $N$. If row $i$ costs at most
 $\exp((c_i+o(1))\Lam)$ in expectation, the total is
@@ -567,9 +577,8 @@ this work and reviewed by AI only.}
 \section{Main results}\label{sec:main}
 
 \begin{theorem}\label{thm:main}
-Assume RH, Dirichlet GRH and the corrected KeyBreak estimates (premises
-\ref{A:grh}--\ref{A:kb}) and the multitape refinement of
-Section~\ref{sec:model}. The proof also uses the supporting theorems
+Assume RH, Dirichlet GRH and the corrected KeyBreak estimates
+(premises \ref{A:grh}--\ref{A:kb}). The proof also uses the supporting theorems
 \ref{A:ct}, which is claimed unconditionally by Cureton and Thorner (unrefereed preprint), and \ref{A:younis}, which follows from
 \ref{A:grh}. (The proof uses estimate (6) of Section~\ref{sec:r08}, proved twice: Section~\ref{sec:six} and Appendix~\ref{app:six}; see Section~\ref{sec:statuswork}.) Apart from the exclusion at $1.9431365$ for r44's own shared-base two-timer model, no proven model barrier covers the devices of rounds r41--r44; the older barrier scripts do not model them (Section~\ref{sec:designlimits}). There is a randomized multitape Turing
 machine $\mathcal A$ with the following properties for every integer
@@ -592,14 +601,20 @@ and Sections~\ref{sec:r11}--\ref{sec:\cBestRound} give the changes up to
 cumulative. In the r44 program the rational entry and all $38$ auxiliary
 ideal searches tie at the coefficient, and both residual coordinates are
 factored by timed calls of the fixed r42 program, which in turn calls the
-r22 program. The steps below $1.998$ also rest on the audits
+r22 program, which calls the r20 program. The steps below $1.998$ also rest on the audits
 \cite{recaudit,guardaudit} of Section~\ref{sec:lowerrungs}.
+Theorem~\ref{thm:mtr44} implements the fixed r44 witness and its
+timed subprograms in the machine model of Section~\ref{sec:model}.
 
 \begin{theorem}[fixed programs by round; claimed, status per round]\label{thm:later}
 For each round r03--r44 in Table~\ref{tab:history} that lists a
 coefficient, the corresponding section below and its supplement claim that,
-under the same premises and the multitape refinement of
-Section~\ref{sec:model} (for rounds from r08 onward, the proof uses estimate (6), proved in Section~\ref{sec:six} and Appendix~\ref{app:six}; see Section~\ref{sec:statuswork}), a fixed program with the properties of
+under the same number-theoretic premises and, for every round
+other than r44 and the rounds it calls (r42, r22 and r20), which
+Appendix~\ref{app:multitape} covers, the multitape refinement of
+Section~\ref{sec:model}: an implementation of that round's program
+on the machine of Section~\ref{sec:model} within its ledger costs
+(for rounds from r08 onward, the proof uses estimate (6), proved in Section~\ref{sec:six} and Appendix~\ref{app:six}; see Section~\ref{sec:statuswork}), a fixed program with the properties of
 Theorem~\ref{thm:main}(1) has expected bit cost at most
 $\exp((c+o(1))\Lam)$ with the $c$ of that row. Each claim carries exactly
 the review status of its row and no more. Theorem~\ref{thm:main} is the
@@ -1478,12 +1493,13 @@ a finding on (6) FATAL, though its own derivation reaches the bound of
 (6), $-13/50$ (Section~\ref{sec:r08}).
 If (6) failed, the best remaining coefficients would be
 $\cdec{r07}$ (audited) and $7/3$ (committee 3/3).
-\item \textbf{The cost model.} The supplements charge sorting and merging
-for every table access and use only sequential scans. The red-team seat
-found no random-access step. But no step has been formally refined to a
-multitape machine. The r09 and r44 Lean interfaces take this refinement
-as a separate hypothesis, and neither yet proves its expected-cost
-statement.
+\item \textbf{Formalization of the cost model.}
+Appendix~\ref{app:multitape} proves the paper-level implementation
+bound for r44. The Lean interfaces for r09 and r44 still assume
+\texttt{MultitapeRefinement}. Their statement requires one coin
+coupling for all inputs and a pointwise time bound against each
+run's own bill. Instantiating the stage implementations and
+proving that statement remain open.
 \item \textbf{KeyBreak's estimates.} Premise \ref{A:kb} is an unrefereed
 manuscript whose estimates (about thirty lemmas on concentration and
 incidence transfer in G.6--G.55) carry the whole descent. Our review is
@@ -1577,8 +1593,8 @@ axioms \texttt{propext}, \texttt{Classical.choice} and
 runner-up and margin, the exclusion covers and the rounded examples.
 The analytic premises behind the charges are outside these theorems.
 (ii) A Lean interface for the r09 reduction with eleven named analytic
-hypotheses H01--H11 (H01 is estimate (6), H02 the curve mass) plus a
-multitape refinement hypothesis \cite{leanstep2}. Correctness and
+hypotheses H01--H11 (H01 is estimate (6), H02 the curve mass) plus the
+hypothesis \texttt{MultitapeRefinement} \cite{leanstep2}. Correctness and
 termination on every tape are proved without hypotheses. Phase B proves
 the measurability of the cost, the finite reads, the controller's cost
 bound, and derives the multitape corollary from the main statement; it adds a size contract to H11. The
@@ -1586,7 +1602,10 @@ expected-cost statement still depends on two unproved lemmas: an epoch
 splits with probability bounded below, and the expected epoch cost fits
 the ledger.
 (iii) A Lean interface for the r44 reduction with thirteen named
-hypotheses plus the multitape refinement \cite{leanstep3}. Correctness
+hypotheses plus the hypothesis \texttt{MultitapeRefinement}
+\cite{leanstep3}. Appendix~\ref{app:multitape} proves the multitape
+implementation at paper level; it does not discharge this Lean
+hypothesis. Correctness
 and termination are proved without hypotheses, and every ledger row is at
 most $\cBest$ by (i). The r44 folder has eight open lemmas; six feed
 \texttt{main\_r44}.
@@ -1740,6 +1759,405 @@ For a good centre the contributing integers $h=2\prod p_i$ lie in $(xe^\delta,xe
 Now $\log k!=(1/(2\lambda)+o(1))t_X$, $k\log(Ca/w)=o(t_X)$, and $\log(w\sqrt k)=o(t_X)$. All estimates above are uniform for compact $\lambda$ as claimed. For an integer $n$ whose $[n,n+1)$ contains a good $x$, the window is contained in the theorem's interval: $x\delta\to\infty$ and $x(e^{2\delta}-1)+1<n^\theta/2$ eventually. The other disjoint unit intervals consume their total length in the exceptional set. Finally $k$ has only $O(\sqrt{\log X})$ possible integer values on the compact $\lambda$ interval. All measures and comparisons depend on $\lambda$ only through this integer. Taking the union over these values costs $X^{o(1)}$ and gives a simultaneous exception set. This proves the theorem.
 
 %% ======================================================================
+%% Appendix B: multitape implementation (release 3.1.0).
+\section{Multitape implementation}\label{app:multitape}
+
+The largest files in round r44 are the retained relations, the sparse
+matrix and the expanded field products. During a failed raw trial the
+machine touches none of them. The following construction prices head
+motion on a fixed number of tapes. It uses the counting, height and
+success estimates already used for r44.
+
+\begin{lemma}[Compilation of sorted streams]\label{lem:mtstreams}
+Fix a finite program with a fixed number of named streams, scratch
+streams and stacks over a finite alphabet. Streams have end and record
+markers. Bulk operators start at a specified end or at the current head.
+Charge a transfer to another position by the distance traversed. Let
+$w\ge1$ include the width of a record, its key and its delimiters.
+The following are sufficient charges, up to absolute constants.
+\begin{enumerate}
+\item Scan, copy, append, rewind or erase $s$ cells for $1+s$.
+Push or pop an $s$-cell activation record for $1+s$. Read $r$ fresh
+coin bits for $1+r$. Charge one for a branch or loop iteration.
+\item Sort $m$ records of maximum width $w$ for
+$(1+m)w(1+\lceil\log_2(1+m)\rceil)$. Merge two sorted lists of total
+length $m$ for $(1+m)w$. For a dictionary with one value per key and a
+sorted stream of queries, charge the same merge cost, including the
+width of the answer, once per input or output record.
+\item For integers of at most $s\ge 1$ bits, charge $O(s)$ for
+comparison, shifts of an $s$-bit buffer and addition, $O(s^2)$ for
+schoolbook product or quotient with remainder, or
+$M(s)=O(s\log(2+s)\log\log(4+s))$ for fast multiplication.
+\end{enumerate}
+Recursion accesses only the top frame. A call that saves an additional
+file pays for its length and for restoring it. A fixed program may
+also use local computations on $\operatorname{poly}(n)$ bits at
+$\operatorname{poly}(n)$ steps per charged operation, with a single
+fixed polynomial for the program. If a run on an $n$-bit input has
+total charge $T\ge n$, a fixed $k$-tape Turing machine executes it
+in $O(T\operatorname{poly}(n))$ steps with the same decisions on the
+same successive requested bits.
+\end{lemma}
+
+\begin{proof}
+Use a head per live stream or stack and a fixed pool of scratch heads.
+Scan and copy one symbol per step. Leave stack heads at the free ends
+and delimit frames in push order. On pop read back to the preceding
+marker. A push or pop crosses only its own frame. For sorting,
+distribute singleton runs alternately onto two tapes. Merge successive
+pairs onto two output tapes, alternating the output run. Buffer the two
+front records on scratch, compare their keys, emit the smaller, and
+replace only that record. For equal keys, emit from the left run. Boundaries of
+runs are marked. An unpaired run is copied. Rewind the tapes and
+interchange the two pairs. Each comparison, emission and head return
+within the two buffers costs $O(w)$, and one pass and its rewinds
+cost $O((m+1)w)$. The number of runs falls to its half rounded up on
+each pass. For the dictionary join hold one value until all queries
+with its key have passed. Emit a missing-value flag when appropriate.
+A query ordinal permits restoration of order by a second sort. A
+many-to-many expansion must pay separately for all emitted pairs.
+
+Align signed magnitudes on scratch tapes. Carry or borrow needs one
+pass, and a shifted row add or a trial subtraction for one quotient
+bit needs $O(s)$ moves, including the head returns. There are $O(s)$
+such rows or bits. For $M$ use the fixed multitape
+Sch\"onhage--Strassen multiplication theorem \cite{ss71}, including
+workspace and tape rearrangements. A scan of a local array of
+polynomial size in place of any indexed access within it adds at most
+a polynomial factor. Head positions of suspended streams survive
+calls. The finite control contains the operator routines and return
+labels. A larger fixed alphabet has a fixed-width encoding over four
+symbols with constant simulation overhead. Initialization and output
+are scans, with output volume charged. Summing these bounds proves
+the assertion. A physical transition counter can interrupt any primitive,
+including a sort pass or a multiplication, without finishing it. For fixed $D$,
+$\log (n+1)^D=O(\log n)=o(\Lam)$.
+\end{proof}
+
+\paragraph{Quantities used in the inventory.}
+Write $L[c]=\exp((c+o(1))\Lam)$, $h=C_{\rm col}+1=L[b]$,
+$A=A_{\rm occ}$ for the retained occurrence bound, and $H$ for the
+expanded height called $L$ in (H.30) of \cite{kb}. Both $A$ and $1+H$
+are at most $L[b]$. Let $s_A$ count nonzeros after cancellation.
+For this paragraph and the table, $P$ denotes an unspecified fixed
+polynomial in $n$, and $P_s$ is the total pending rebate at the start
+of a draw (the quantity $P$ in (115)--(116)). Write $o_b=b+\xi$,
+$c_b=b+2\xi$, $J=\cBest-c_b$. Row indices are zero-based indices of
+\texttt{Round44.charges} \cite{leanmargins}. The proof uses the actual
+integer quotas inside the $L[c]$ bounds. In particular, the old
+visit multiplier $\exp(O((\log n)^2))$ and the $2^{O(d)}$ arithmetic
+in the root procedure already belong to the corresponding budgets.
+
+\begin{small}
+\setlength{\tabcolsep}{3pt}
+\newcolumntype{V}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{longtable}{@{}V{.17\linewidth}V{.37\linewidth}V{.22\linewidth}V{.16\linewidth}@{}}
+\toprule
+Step & Tape operations & Work or coefficient & Row and source\\
+\midrule\endfirsthead
+\toprule Step & Tape operations & Work or coefficient & Row and source\\
+\midrule\endhead
+Preprocessing, base, setup & Increment trial divisors, generate base primes in order,
+scan local coefficients and compute the integer schedules. &
+$BP$ for a base enumeration, $2^{O(d)}P$ for field setup & 4, H.1, (29)\\
+Small-divisor batch & Count through $z_y$, then generate odd prime
+powers in order and apply checked genus-two formulas to the current point. &
+$z_y 2^{\lceil1.01 k_y\rceil}P$, coefficient $2.01T_{\rm grid}$ &
+12, H.3, (115)\\
+Shape and lower stages & Pad the private block, reduce the public
+rectangular lattice, enumerate prime powers, split a cofactor stack,
+verify and count each prefix. &
+$o_b+P_s$, $o_b+P_s+e$, $o_b+(D_0+1)e+r_2$ &
+15,16,18, (116)--(118)\\
+Residuals and admission & Divide, check size, count invocation,
+run fresh capped calls, verify prime lists and the full coordinate. &
+$o_b+(D_0-B_0)e+r_1+r_2+au_1$, $o_b+r_2+au_2$, $o_b$ &
+17,19,11, (116),(119)\\
+Old raw points & Invert a sampled rank by Euclidean floor sums, form
+values and cheap gcds, run the rational test, stream verified local factors. &
+$c_b+J_i$, $i=$ near, far, top &
+0--2, H.2--H.4, (29)\\
+Old algebraic recognition & Test only on rational opportunities,
+carry prime and slope on the stack, use bounded H.3 or top ECM and
+the H.3 cleanup. &
+$c_b+a_i+v_i$ (public test price) &
+3,13,14, \cite[\S13]{S09}\\
+Auxiliary bank & Try the stored fields in order per demand.
+Sample the entry and all ideal boxes locally and keep successful atoms. &
+$c_b+J$ raw, $c_b+3J/4$ recognition at each box &
+20--97, (28), r44\\
+Probes & Draw candidates, power and split polynomials, sort and check
+the short root list, select its sampled rank. &
+$P$ in total & 8, H.22--H.26, \cite{S05}\\
+Retained signs & Scan probes of the atom's field, compute Jacobi
+symbols, stream expanded operands in blocks when needed. &
+$AP$ on local atoms, at most $A(1+H)P$ expanded &
+9,10, H.27, \S\ref{sec:fast}\\
+Registration & Append public labels, sort by key, number the columns,
+sort by row and column, reduce parity, pad missing indices by zero. &
+$(A+h)P$ for sparse registration, within $L[2b]$ &
+5, E.27, H.21\\
+Dependence & Distribute vector bits by source index, sum by destination,
+scan observer vectors and Euclidean polynomials. &
+$O(\bit(8h)h(s_A+h)P)$, coefficient $2b$ &
+6, \cite[\S13]{S09}\\
+Products and root & Group selected occurrences by field, expand in its
+power basis, lift modulo powers of two, verify the exact square and
+evaluate at the common residue. &
+$P[A M(P(1+H))+2^{O(d)}(1+H) M(P(1+H))]$ &
+7, $35b/17$, \cite[\S9]{R}\\
+Gcd, restart, output & Scan the selected private slots by public position,
+multiply modulo $N$, verify gcd, advance persistent divisor, push children. &
+$hP$ on extraction, $P$ per controller visit plus paid cleanup &
+7 and control, E.5, (112)\\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\paragraph{Local searches and storage.}
+All grid constants are fixed before reading $N$. Store caps in binary,
+form degrees and integer roots by power comparisons, and use the
+integer $k_y$ of (H.5) for scalar schedules. A base list, if needed,
+is generated by testing successive integers for primality in
+polynomial bit time. Polynomial-time work on polynomial-size data
+transfers to tapes with polynomial cost even by a full scan per
+access. This applies to deterministic primality, perfect powers,
+rational interval arithmetic in the bounded Gaussian sampler,
+discriminants and planar Gauss reduction. For the irreducible parity
+polynomial, enumerate binary candidates successively with polynomial
+local work per candidate. Trial division through $B(v)$ would be too
+expensive at r44. Its small-divisor branch uses one first-node
+H.3 batch at $y=\min(N-1,\max(B(v),2^{E_m}))$ with its own initial
+trial divisions. $T_{\rm grid}=.73778$ is the terminal grid scale.
+The actual smoothness tests in a search produce the certified prime
+lists. A prime's comparison with $B$ and its divisibility in the
+exceptional integer decide its class locally. A good small ideal is
+named by field, prime and slope. No raw trial searches the base list.
+
+In H.2 the prefix count at a proposed ordinate is a fixed sum of
+Euclidean floor sums on polynomial-bit integers. Binary search is on
+the ordinate, recomputing the count at each comparison. Save the
+numerical parent, field, slope, signed atom, sibling list, counters
+and next trial number in a frame. H.15 counts raw draws, algebraic
+invocations after rational acceptance, and launched candidates
+separately. For H.3 use a stack of verified factors, the bounded
+Cantor formulas (H.10)--(H.14) and successive prime powers. For ECM
+use affine addition with checked gcds and binary scalar multiplication
+on the current curve. In either case a scan through the scalar cutoff
+$z$ produces its prime powers at cost $zP$ per trial, including the
+preliminary divisor scan in the node budget. The two-branch factor
+tree has $O(n)$ nodes. At the public top harvest above $U$ with ECM
+and finish the residual leaves with H.3 at $U$ as in \cite[\S13]{S09}.
+For cutoffs $\log y=O(\Lam)$, the H.3 cost is $\exp(o(\Lam))$ per
+invocation and is included in the raw or recognition budget at those
+cutoffs. In the table, $J_i$ and $a_i$ are the raw joint and
+algebraic point prices. For old recognition, $v_i=0$ near the base,
+$v_i=(201/100)\,u_{\rm far}$ for the far H.3 cutoff, and
+$v_i=(l+t')u_{\rm top}$ for the top ECM cutoff. Here $u_{\rm far}$ and
+$u_{\rm top}$ are the ledger's upper endpoints
+\texttt{farLedgerHi} and \texttt{topLedgerHi}.
+Indeed $\sqrt{\log U\log\log U}=o(\Lam)$, so (H.5) at $U$
+contributes zero coefficient even though this cleanup can exceed a
+polynomial in $n$.
+
+Perform depth-first search in the original retry order. Each child
+gets its prime, slope and field from the just-verified factorization.
+It returns to its suspended parent at the stack head. Terminal and
+pass-through edges use the same rule. No global cache is required:
+the quotas in H.4 count uncached calls. Retain reusable local factor
+lists with their candidate. Keep a separate append tape for provisional
+atoms, mark candidate boundaries, and discard a failed suffix by
+rewinding to its marker. Each discarded cell pays for its erasure
+from its own earlier write. A successful suffix is committed by popping
+a boundary on the control stack. For example, keep the current append
+length on a counter tape and the saved length in the frame. Rewind
+their difference on failure, leaving the committed prefix undisturbed.
+The counter widths are polynomial because the binary logarithms of
+the visit and raw quotas are polynomial.
+An ancestor need never copy a descendant's file. Private roots
+are fixed-width separate slots and each duplicate retained row gets
+a fresh slot. During raw trials leave retained file heads parked.
+
+The bank has at most $n$ auxiliary proposals, each with polynomial
+description and a polynomial short-probe table. Sequentially trying
+these fields, including failed fields and the capped retries in each
+initialized field, is priced in \cite[(28), \S49]{Sr}. A theorem about
+coverage of every $p\le B(v)$ does not construct that directory.
+The rational entry uses its rational slope with two area debits.
+Each of the 38 ideal levels uses the slope in the same field with its
+own parent debit. Failed prefixes count in the bound
+$39(1+q_s M_c)^{38}$ on nodes per try. The old depth is $O(\log n)$,
+with at most $q_sM_c$ children per node counting retries. These bounds
+already multiply local quotas. Attaching the signed results to the
+provisional rows costs one append per output occurrence. Signs,
+multiplicities and the discovery of exceptional labels all survive
+this representation.
+
+\paragraph{Long files.}
+For each retained public occurrence emit its tagged entries for rational
+sign and prime parities, field occurrence and good small ideals, shared
+norm signs and prime parities, and the field's probe columns. The latter
+are computed only on retained data. Propagate the verified signed
+multiplicities and field factors from the substitutions (13).
+Number sorted keys and cancel equal row--column pairs modulo two.
+E.27 identifies earlier entries of a newly discovered column as zero.
+A capacity check after sorting suffices. Count the retained rows without
+rescanning them on each raw attempt. Selecting a public dependence
+or reading a private slot by index is a batch operation: sort its
+support by public row number and scan the public rows or private slots
+in physical order. For the latter operation use only the public
+selection bit, after verifying the public square. No comparison,
+deduplication or data-dependent addressing uses a private root.
+
+For clarity, the solve is the scalar-projection Wiedemann variant
+of \cite[\S13]{S09}. Treat the transposed, padded matrix as triples
+(source, destination, bit). For a product, merge its source-sorted
+triples with the complete input vector, sort contributions by
+destination, xor each group, and merge with the index stream
+$0,\ldots,h-1$. This includes zero components. Induction on the
+Krylov index now gives exactly $wA^jv$ by dot-product scans for
+$0\le j<2h$. There are $\bit(8h)$ observers. Store vectors and
+scalar streams in sequential order. For each sequence use extended
+Euclid on its reversed polynomial and $X^{2h}$ as in the source,
+including the zero-stream case. The sum of the quotient degrees and
+the number of divisions are $O(h)$ by degree decrease. Each shifted
+xor of a remainder or Bezout coefficient costs $O(h)$, so each
+observer uses $O(h^2)$ extra work. Polynomial gcd and lcm satisfy
+the same quadratic bound per observer since all recovered polynomials
+divide the degree-$h$ vector annihilator. Horner products construct
+the candidate, followed by the nonzero test and one checking matvec.
+The source bound is $s_A\le h\exp(o(\Lam))$. Thus the complete solve,
+including logs for sorting and fresh bits, fits row 6. Dense Gaussian
+elimination in KeyBreak H.9 has a different price.
+
+For the integral root use \cite[\S9]{R} with the multiplier in
+Section~\ref{sec:fast}. There are $\operatorname{poly}(n)$ power-basis
+coefficients per operand. Even a full sweep to locate a coefficient
+costs only $P(1+H)$ moves, absorbed in one expanded multiplication
+allowance. Stream the selected atoms and the rational exponents.
+Construct the cleared product and the derivative correction of E.4.
+For each field strip the common power of two and handle zero directly.
+H.1 prescribes an irreducible reduction modulo two and an odd leading
+coefficient also in each initialized bank field. The monic transform
+has the same reduction, so the residue ring modulo two is a field. For a unit target, any two
+roots $x,y$ modulo $2^t$ agree modulo two and the two quantities $x+y$ and $x-y$ cannot both vanish
+modulo four, since their difference is $2y$ for a unit $y$. Their product
+vanishes modulo $2^t$, so the roots agree up to sign modulo
+$2^{t-1}$ for $t\ge3$. Hence at most $2^{d+1}$ survive a level.
+Stream each survivor and its $2^d$ next digits to the next tape,
+testing by squaring and truncation. Use exhaustive search at the first
+two levels. There are $P(1+H)$ levels by the coefficient-height bound.
+At final precision center and square exactly, including on false
+targets. Reduce expanded coefficients modulo $N$ by scanning into
+an $n$-bit remainder. Check units and the reconstructed modular square.
+Summation over the polynomial-size bank is absorbed in $P$.
+Since $M(s)=O(s^{18/17})$, this gives the frozen $35b/17$ charge.
+The logarithmic form of $M$ even gives coefficient $2b$.
+
+\paragraph{Timers, randomness and restarts.}
+For each lower stage and each residual keep a binary invocation
+counter (116). There are a fixed number of counters, and every cap has
+polynomial bit length. A full scan of this vector fits $P$ per test.
+Abort before work on overflow. After the exact division and size
+gate, start a clean copy of the fixed submachine. Store the slice
+$T_j=2^{\lceil au_jd\bit(n)/\kappa\rceil}$ in binary. Decrement once
+per simulated transition. Check halting also at the last permitted
+step. This takes $O(1+\log T_j)$ moves per transition. At interruption
+clear only the visited scratch span (mark extrema as they are reached)
+and rewind its heads, for $O(T_j+n)$ cost. A timeout discards that
+copy. At most $n$ fresh slices are tried on the reached side, and both
+timeouts and final verification are charged. Complete and verify
+side one before claiming its rebate on side two. The two timers are
+successive, with $a=1.94326$ and the two different $u_j$ of (119).
+
+Compile the fixed calls from the bottom up: r20 has the one-bank
+search and the bounded-genus split race, r22 calls r20, r42 calls
+r22, and r44 calls r42. The bank depth and private grid change by
+fixed constants only in these machines. Hybrid R at r22 checks both residual sizes before either r20 call,
+using (35)--(36) for both. The fixed auxiliary cleanup depths at r20,
+r22, r42 and r44 are respectively 119, 37, 36 and 38. R42
+uses the ordered two-coordinate schedule (116) with its own gates.
+A scheduled race alternates elementary transitions on disjoint fixed
+tape sets. Preserve the heads and control state of the inactive
+machine. This gives constant overhead per transition for a fixed
+number of competitors (cf.\ \cite[Lemma 7.1]{kb}). Separate work
+tapes for the fixed nesting of timers avoid saving a large parent
+relation file. Within one version use a stack of pending verified
+integer factors: an ordinary factor split ends the current epoch
+before either child starts. No additional tape set per cofactor is
+needed.
+
+Suppose a child of size $x\le N^{\mu}$ has the already established
+expected tape cost $L_x[c]$. For any fixed excess in its exponent,
+apply the bound beyond its threshold, and take the maximum expectation
+on the finite initial segment. Monotonicity and
+$\Lam(N^\mu)/\Lam(N)\to\mu^{1/3}$ give a uniform upper bound
+$\exp((c\mu^{1/3}+o(1))\Lam(N))$. The strict timer inequalities
+$\cexact{r20}<1.947$, $1.94571<1.94572$, and $7773/4000<1.94326$, together with the dyadic
+upper endpoints, imply timeout probability at most $1/2$ eventually
+by Markov's inequality. Control overhead of the parent sits outside
+the simulated child's transition count. The factor $n$ and this
+overhead are polynomial. Conditional on past public history each new
+slice has the same fresh-bit law. The union bound at r44 is
+$2R_s2^{-n}=o(1)$.
+
+Use one one-way random tape. At each requested draw take the next
+unused bit, retaining it in a local register if needed. Conditional
+on every finite history this bit is fair. Induction on finite
+histories gives exactly the joint law of fresh private blocks, public
+proposals, observers, and restarted computations. Unused branches consume no bits. Simulators can ignore a coin on deterministic steps.
+The initialization and clearing of a private $n$-bit register use a
+fixed polynomial schedule, padded as in E.5. All subsequent scheduling
+and tape movement before the private product use only public data
+and fresh coins. Thus the conditional root-fibre argument still
+applies, including for duplicate public records.
+
+\begin{theorem}[Paper-level multitape bound for r44]\label{thm:mtr44}
+The r44 program runs on a fixed multitape Turing machine within its
+ledger costs up to $\exp(o(\Lam))$. Hence Theorem~\ref{thm:main}
+holds without assuming the multitape refinement, under its stated
+number-theoretic premises and supporting results.
+\end{theorem}
+\begin{proof}
+The table and the tape constructions supply a polynomial overhead on
+the full work budgets for each of the 98 tags. Take their finite sum.
+For the fixed grid $b=.85058$, $\xi=10^{-8}$, the 39 raw auxiliary
+prices equal $c_b+J=19431417/10^7$. All other prices fit below it
+by the r44 ledger. The fresh-epoch success argument of (116)--(119)
+therefore gives the same bounded expected number of epochs at each
+large composite. On other tapes every finite epoch ends and a
+persistent trial divisor eventually splits the cofactor. Deterministic
+primality and perfect-power tests and exact proper-divisor checks
+give correct leaves. There are at most $2\lfloor\log_2 N\rfloor-1$
+visits with multiplicities. Apply the uniform smaller-input bound
+and sum conditional expectations as in (112). This preserves the
+exponent for each fixed input.
+\end{proof}
+
+\paragraph{Scope of the Lean interface.}
+The paper theorem constructs a particular machine for the frozen
+algorithm. In \cite{leanstep3}, \texttt{MultitapeRefinement} asks for
+one machine, one measure-preserving tape map chosen before the input,
+and a pointwise inequality against the natural-number bill of
+\texttt{factorR44 S} on the paired tape, with exactly the specified
+ordered output. The stream lemma supplies this kind of pointwise
+estimate against a stream bill. In the exact interface, with $E=\texttt{factorR44}\ S$, the target is
+one $M,\phi,c,k$ such that $\phi$ preserves the fair product measure
+and for all $N\ge2,\omega,fs$ with $\texttt{output}\ E\ N\ \omega
+=\texttt{some}\ fs$, some halting time $t$ satisfies
+\[
+ t\le c(n+1)^k(1+\texttt{totalCost}\ E\ N\ \omega),\qquad
+ \text{tape 1 of }M(N,\phi(\omega))\text{ at }t
+ \text{ holds }\texttt{encodeList}(fs).
+\]
+The tagged upper budgets do not imply that per-run inequality. For
+example, the natural divisor scan in \texttt{ecmTree} reaches a
+successful \texttt{smallFactor} branch before the first charge
+proportional to its cutoff. The stream construction uses the paper's
+full per-node allowance there. Relating the particular stage
+implementations to their bills and supplying the single tape map for
+the indexed epoch slices remain open.
+
 \begin{thebibliography}{99}\small
 \bibitem{kb} The KeyBreak Cryptanalysis Agent, \emph{Provable integer
 factorization via multilevel descent: approaching heuristic bounds},

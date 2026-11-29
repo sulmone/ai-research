@@ -62,6 +62,14 @@ All four rounds use the standing premises: RH, Dirichlet GRH and the corrected K
 - **Frozen inputs.** `frozen/supplement-r44.tex`, `frozen/ledger-r44.py` and `frozen/check-sol-r44.py` are byte-identical to the snapshot that the r44 audit read. The verifier replays six of their entry points against the r41–r44 audits' recorded outputs ([CHECKS.md](../CHECKS.md)).
 - **Round notes.** [rounds/r41](rounds/r41/) to [rounds/r44](rounds/r44/).
 
+## Multitape implementation of r44 (release 3.1.0)
+
+Theorem 1 of the paper no longer assumes the multitape refinement. Appendix B proves that the r44 program, with its timed calls of the fixed r42, r22 and r20 programs, runs on a fixed multitape Turing machine within its ledger. The number-theoretic premises and the coefficient 1.9431417 are unchanged.
+
+- [multitape-implementation](multitape-implementation/RESULT.md): REFINEMENT-PROVED-WITH-GAPS. The paper-level proof covers all 98 ledger rows; the gaps are in the Lean refinement only. The text of Appendix B is the job's appendix. [Row inventory](multitape-implementation/INVENTORY.md) · [Summary](multitape-implementation/CODEX-FINAL.md)
+- [multitape-audit](multitape-audit/RESULT.md): AUDIT-PASS. An adversarial audit checked the tape implementations against the sources and recomputed all 98 row headrooms with exact rationals ([check_ledger.py](multitape-audit/check_ledger.py)). The closest row after the ties is the second timer at 1.943141616108376. [Summary](multitape-audit/CODEX-FINAL.md)
+- **Lean is unchanged.** The r09 and r44 interfaces still take `MultitapeRefinement` as a hypothesis. Both reports state what remains open there: concrete stage implementations, one charge in `ecmTree` that comes after a size-dependent scan, and one coin coupling for all inputs.
+
 ## The (71′) refutation and the restart rate
 
 - [rb-h71-refute-r40](rb-h71-refute-r40/RESULT.md): REFUTES-71P. Supply is proved (round r37). On balanced semiprimes the chance of an early factor or a dependent batch is o(1) (rounds r38 and r40). The theorem "(71′) and supply imply 1.910535" is still valid, but its hypothesis fails for Variant B's pools. With $L^*(.845)$ private rows, private collection alone costs about 1.998109. [Summary](rb-h71-refute-r40/CODEX-FINAL.md) · [Exact checks](rb-h71-refute-r40/audit.out) · Round notes: [r37](rounds/r37/), [r38](rounds/r38/), [r39](rounds/r39/), [r40](rounds/r40/)
@@ -106,6 +114,8 @@ Every value below 2.248355 (r07) uses estimate (6).
 | [rb-reviewer-batch5-1129](rb-reviewer-batch5-1129/RESULT.md) | Three reviewer bundles, including the restart rate of Variant B | HOLDS-NO-CHANGE. |
 | [rb-reviewer-batch9-1129](rb-reviewer-batch9-1129/RESULT.md) | Early factors on balanced inputs, and the pilot | HOLDS-NO-CHANGE. PROVED: $D_N=O(L[-A])$ for every fixed $A$ when the smallest prime factor is at least $N^{H+\epsilon}$. |
 | [rb-r44-recompute](rb-r44-recompute/RESULT.md) | The r44 witness, margins and both exclusion covers, in a fresh arithmetic stack | R44-CONFIRMED. |
+| [multitape-implementation](multitape-implementation/RESULT.md) | Multitape implementation of r44, the paper's Appendix B (release 3.1.0) | REFINEMENT-PROVED-WITH-GAPS: proved at paper level; the Lean refinement stays open. |
+| [multitape-audit](multitape-audit/RESULT.md) | Adversarial audit of Appendix B and the paper edits (release 3.1.0) | AUDIT-PASS. |
 
 ## Outside read
 

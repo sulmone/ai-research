@@ -1,0 +1,5 @@
+**REFINEMENT-PROVED-WITH-GAPS.** The paper-level proof covers all 98 ledger entries. Theorem 1 can drop its multitape assumption and retain the coefficient **1.9431417** under its stated number-theoretic premises. The [appendix](../../paper-t3/paper.tex) and [proposed manuscript edits](unpublished:EDITS.md) compiled together.
+
+The exact Lean refinement remains open. Several stages still need concrete implementations, the elliptic screen can complete a divisor scan before recording its size-dependent charge, and the interface requires one coin coupling that works for every input. The [result](RESULT.md) states these obligations precisely.
+
+I checked that the [inventory](INVENTORY.md) covers rows 0–97 exactly once and verified both timer prices with exact arithmetic. All deliverables are in the job folder.
