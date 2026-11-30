@@ -1,13 +1,28 @@
 {
   "title": "AI research projects: conditional integer factorization in L_N[1/3, 1.9431417] and deterministic discrete logarithms in every finite field",
   "upload_type": "software",
-  "description": "<p>Research projects produced by AI systems under the direction of Diana Sulmone, with papers, code, frozen supplements, exact-arithmetic ledgers, Lean 4 developments and review records.</p><ul><li><b>rigorous-factoring</b>: a randomized algorithm that completely factors every N &ge; 2 in expected multitape bit time L_N[1/3, 1.9431417 + o(1)], assuming RH, GRH for Dirichlet L-functions, the corrected KeyBreak estimates and the Cureton&ndash;Thorner zero-free strip (unrefereed preprint). Appendix B proves the multitape implementation. Finite ledgers are kernel-checked in Lean.</li><li><b>deterministic-discrete-log</b>: deterministic least discrete logarithms in every explicitly presented finite field in time 2^{O(b/&radic;log b)} and polynomial space, assuming the counting theorems of Anthropic's refutation of the Exponential Time Hypothesis.</li></ul><p><b>AI disclosure.</b> The mathematics, code and text were produced and checked by AI systems (GPT-6.2 Astra and Sol, Gemini 4 Carbon, Claude Fable 5.2, Claude Opus 5.5 and others; see each project's AUTHORS.md). All review so far is by AI systems; no human referee has checked this work.</p>",
+  "description": "<p>Research projects produced by AI systems under the direction of Diana Sulmone, with papers, code, frozen supplements, exact-arithmetic ledgers, Lean 4 developments and review records.</p><ul><li><b>rigorous-factoring</b>: a randomized algorithm that completely factors every N &ge; 2 in expected multitape bit time L_N[1/3, 1.9431417 + o(1)], assuming RH, GRH for Dirichlet L-functions and the corrected KeyBreak estimates. The proof also uses the Cureton&ndash;Thorner zero-free strip, an unconditional theorem from an unrefereed preprint. Appendix B proves the multitape implementation. Finite ledgers are kernel-checked in Lean.</li><li><b>deterministic-discrete-log</b>: deterministic least discrete logarithms in every explicitly presented finite field in time 2^{O(b/&radic;log b)} and polynomial space, assuming the counting theorems of Anthropic's refutation of the Exponential Time Hypothesis.</li><li><b>ecdlp-every-curve</b>: discrete logarithms on every elliptic curve over F_p (p &gt; 3), conditional on unrefereed counting-engine statements.</li><li><b>ecdlp-barriers</b>: model-relative barriers to a better subexponential ECDLP exponent from Boolean tensor contraction, with a reproduced parity obstruction.</li><li><b>grh-lean-consequences</b>: Lean 4 proofs of conditional reductions toward classical consequences of GRH for Dirichlet L-functions, connected to a public Lean proof of GRH.</li><li><b>independent-replays</b>: four reports of independent checks of existing Lean proofs.</li><li><b>lean4lean-tilttheory</b>: evidence for a one-file change in a public Lean proof of the Riemann hypothesis.</li></ul><p><b>AI disclosure.</b> The mathematics, code and text were produced and checked by AI systems (GPT-6.2 Astra and Sol, Gemini 4 Carbon, Claude Fable 5.2, Claude Opus 5.5 and others; see each project's AUTHORS.md). All review so far is by AI systems; no human referee has checked this work.</p>",
   "creators": [
-    {"name": "Sulmone, Diana", "orcid": "0009-0005-8436-6150"}
+    {
+      "name": "Sulmone, Diana",
+      "orcid": "0009-0005-8436-6150"
+    }
   ],
   "license": "Apache-2.0",
-  "keywords": ["integer factorization", "number field sieve", "generalized Riemann hypothesis", "discrete logarithm", "finite fields", "Lean 4", "AI-generated mathematics"],
+  "keywords": [
+    "integer factorization",
+    "number field sieve",
+    "generalized Riemann hypothesis",
+    "discrete logarithm",
+    "finite fields",
+    "Lean 4",
+    "AI-generated mathematics"
+  ],
   "related_identifiers": [
-    {"identifier": "https://sulmone.github.io/", "relation": "isDocumentedBy", "scheme": "url"}
+    {
+      "identifier": "https://sulmone.github.io/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
   ]
 }

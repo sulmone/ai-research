@@ -128,3 +128,7 @@ Each project states exactly which systems did what, what is machine-checked, and
 ## License
 
 Apache License 2.0; see [`LICENSE`](LICENSE). Projects that reuse statements from other Apache-2.0 work say so in their own `NOTICE` files.
+
+## How to cite
+
+Cite the repository with its Zenodo concept DOI, [10.5281/zenodo.24670213](https://doi.org/10.5281/zenodo.24670213), which resolves to the latest release. Each release also has its own version DOI on Zenodo. The factoring paper is on Hexagon as [hexagon:2611.01427](https://hexagonmath.org/2611.01427). GitHub's "Cite this repository" box reads [CITATION.cff](CITATION.cff).

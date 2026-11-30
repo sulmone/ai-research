@@ -9,6 +9,14 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/sulmone/ai-research"
 url: "https://sulmone.github.io/"
+doi: "10.5281/zenodo.24670213"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24670213"
+    description: "Zenodo concept DOI (all releases; resolves to the latest)"
+  - type: url
+    value: "https://hexagonmath.org/2611.01427"
+    description: "Factoring paper on Hexagon (hexagon:2611.01427)"
 keywords:
   - integer factorization
   - discrete logarithm
