@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. The mathematics, code and text were produced and checked by AI systems; see each project's AUTHORS.md. No human referee has checked this work."
+title: "AI research projects: conditional integer factorization in L_N[1/3, 1.9431417] and deterministic discrete logarithms in every finite field"
+type: software
+authors:
+  - family-names: "Sulmone"
+    given-names: "Diana"
+    orcid: "https://orcid.org/0009-0005-8436-6150"
+license: Apache-2.0
+repository-code: "https://github.com/sulmone/ai-research"
+url: "https://sulmone.github.io/"
+keywords:
+  - integer factorization
+  - discrete logarithm
+  - Lean 4
+  - AI-generated mathematics
