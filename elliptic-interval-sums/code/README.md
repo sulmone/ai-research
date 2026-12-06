@@ -2,12 +2,12 @@
 
 This directory contains the Apache-2.0 Lean 4.35.0 formalization accompanying
 `elliptic_interval_sums.tex`. It consists of **67** `EllipticCoverage` Lean
-files (**64** core production modules totaling **41,744 LOC**, plus **3**
-`#print axioms` audit modules totaling **59 LOC**; **41,803 LOC** overall),
+files (**64** core production modules totaling **44,888 LOC**, plus **3**
+`#print axioms` audit modules totaling **59 LOC**; **44,947 LOC** overall),
 together with a 2-file `native_decide`-free standalone port of Chebyshev's
 30-method (`PrimeNumberTheoremAnd/IEANTN/ChebyshevStandalone.lean` + shim,
 753 LOC) and the 23-LOC `Submission/CubefreeBurgess.lean` wrapper (**70** Lean
-files / **42,579 LOC** in total).
+files / **45,723 LOC** in total).
 
 Every theorem in the 67-file `EllipticCoverage` closure compiles with
 `-DautoImplicit=false` and `-DwarningAsError=true`, contains zero `sorry`,
