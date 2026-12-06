@@ -1,0 +1,120 @@
+name = "elliptic_interval_sums"
+version = "0.2.0"
+defaultTargets = ["EllipticCoverage", "EllipticCoverage.Challenge", "EllipticCoverage.Solution"]
+
+[leanOptions]
+maxRecDepth = 4000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "ccdn_dimension_growth"
+git = "https://github.com/jasondavies/ccdn-dimension-growth"
+rev = "70b1c222cafbfd1631b8656b51a3f516b8768015"
+
+[[lean_lib]]
+name = "TauCeti"
+roots = ["TauCeti"]
+globs = ["TauCeti.+"]
+
+[[lean_lib]]
+name = "Submission"
+roots = ["Submission"]
+globs = ["Submission.+"]
+
+[[lean_lib]]
+name = "IEANTN"
+srcDir = "PrimeNumberTheoremAnd"
+roots = ["IEANTN.Chebyshev", "IEANTN.ChebyshevStandalone"]
+
+[[lean_lib]]
+name = "EllipticCoverage"
+roots = [
+  "EllipticCoverage.Composition",
+  "EllipticCoverage.M1CleanTransfer",
+  "EllipticCoverage.M1FactorialWords",
+  "EllipticCoverage.M1SemaevEval",
+  "EllipticCoverage.M1SemaevSn",
+  "EllipticCoverage.M1TwoTorsionSemaev",
+  "EllipticCoverage.M2GoodRedTorsion",
+  "EllipticCoverage.M2PVClose",
+  "EllipticCoverage.M2PlanarBucketB",
+  "EllipticCoverage.M2PlanarBucketUncond",
+  "EllipticCoverage.M2PlanarCubicDet",
+  "EllipticCoverage.M2PlanarDetClose",
+  "EllipticCoverage.M2PolyaVinogradov",
+  "EllipticCoverage.M2SizeVarianceModel",
+  "EllipticCoverage.M3Char0Dyadic",
+  "EllipticCoverage.M3DensityAssembly",
+  "EllipticCoverage.M3Final",
+  "EllipticCoverage.M3HasseChebyshev",
+  "EllipticCoverage.M3SmallDBucket",
+  "EllipticCoverage.M4Bucket",
+  "EllipticCoverage.M4Capstone",
+  "EllipticCoverage.M4Char0",
+  "EllipticCoverage.M4Collisions",
+  "EllipticCoverage.M4Core",
+  "EllipticCoverage.M4Energy",
+  "EllipticCoverage.M4Semaev",
+  "EllipticCoverage.M4Size",
+  "EllipticCoverage.M4Torsion",
+  "EllipticCoverage.UnconditionalTheorems",
+  "EllipticCoverage.FinalTheorems",
+  "EllipticCoverage.UnconditionalCheck",
+  "EllipticCoverage.FinalCheck",
+  "EllipticCoverage.CompositionCheck",
+]
+globs = [
+  "EllipticCoverage.Composition.+",
+  "EllipticCoverage.M1CleanTransfer.+",
+  "EllipticCoverage.M1FactorialWords.+",
+  "EllipticCoverage.M1SemaevEval.+",
+  "EllipticCoverage.M1SemaevSn.+",
+  "EllipticCoverage.M1TwoTorsionSemaev.+",
+  "EllipticCoverage.M2GoodRedTorsion.+",
+  "EllipticCoverage.M2PVClose.+",
+  "EllipticCoverage.M2PlanarBucketB.+",
+  "EllipticCoverage.M2PlanarBucketUncond.+",
+  "EllipticCoverage.M2PlanarCubicDet.+",
+  "EllipticCoverage.M2PlanarDetClose.+",
+  "EllipticCoverage.M2PolyaVinogradov.+",
+  "EllipticCoverage.M2SizeVarianceModel.+",
+  "EllipticCoverage.M3Char0Dyadic.+",
+  "EllipticCoverage.M3DensityAssembly.+",
+  "EllipticCoverage.M3Final.+",
+  "EllipticCoverage.M3HasseChebyshev.+",
+  "EllipticCoverage.M3SmallDBucket.+",
+  "EllipticCoverage.M4Bucket.+",
+  "EllipticCoverage.M4Capstone.+",
+  "EllipticCoverage.M4Char0.+",
+  "EllipticCoverage.M4Collisions.+",
+  "EllipticCoverage.M4Core.+",
+  "EllipticCoverage.M4Energy.+",
+  "EllipticCoverage.M4Semaev.+",
+  "EllipticCoverage.M4Size.+",
+  "EllipticCoverage.M4Torsion.+",
+  "EllipticCoverage.UnconditionalTheorems",
+  "EllipticCoverage.FinalTheorems",
+  "EllipticCoverage.UnconditionalCheck",
+  "EllipticCoverage.FinalCheck",
+  "EllipticCoverage.CompositionCheck",
+]
+[lean_lib.leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "EllipticCoverage.Challenge"
+roots = ["EllipticCoverage.Challenge"]
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "EllipticCoverage.Solution"
+roots = ["EllipticCoverage.Solution"]
+[lean_lib.leanOptions]
+autoImplicit = false
+warningAsError = true

@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction"
+  description: >-
+    Unconditional Lean 4.35.0 formalization of short-interval sumset size,
+    additive-energy, inverse-polylogarithmic coverage, sharp critical exponent,
+    one-extra-summand, and exact factorial-obstruction asymptotics on a natural
+    density-one set of good-reduction primes for any fixed nonsingular integral
+    short Weierstrass elliptic curve E : y^2 = x^3 + Ax + B.
+  authors:
+    - "Diana Sulmone"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Diana Sulmone"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11G05"
+    - "11G20"
+    - "11B13"
+    - "11L40"
+    - "68V20"
+
+sources:
+  - title: "Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction"
+    authors:
+      - "Diana Sulmone"
+    contributors:
+      - name: "Jarvis"
+        role: "autonomous AI research system directed by Diana Sulmone"
+    id: "https://doi.org/10.5281/zenodo.24670213"
+    type: "article"
+    location: "https://github.com/sulmone/ai-research/releases/tag/4.0.0 (elliptic-interval-sums/paper/elliptic_interval_sums.pdf)"
+    relationship: "formalizes"
+    note: >-
+      Accompanying paper in sulmone/ai-research Release 4.0.0; Diana Sulmone
+      directed the research, reviewed the proofs and formalization, and is the
+      responsible maintainer.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Theorems 1-3 (thm:main, t:factorial, t:extra), Corollary 11 (cor:upper), and
+    the c > 1 critical factorial corollary are formalized 100% unconditionally
+    end-to-end in EllipticCoverage.UnconditionalTheorems and exposed through
+    EllipticCoverage.Challenge / EllipticCoverage.Solution using strictly the
+    standard Lean axioms [propext, Classical.choice, Quot.sound] (zero custom
+    axioms, zero sorry, zero admit, zero native_decide, zero GPL dependencies).
+    The probabilistic random-list covering, subset-sum, and signed-sum
+    applications in Section 6 (thm:signed, cor:common, prop:allwords) remain
+    proved in the manuscript only. All results hold on a natural-density-one
+    set of good-reduction primes for a fixed integral short Weierstrass curve
+    and do not yield an ECDLP algorithm or a single-prime guarantee.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "EllipticCoverage.Challenge.theorem_main_unconditional"
+      file: "EllipticCoverage/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "EllipticCoverage.Challenge.corollary_sharp_critical_exponent_unconditional"
+      file: "EllipticCoverage/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "EllipticCoverage.Challenge.theorem_factorial_unconditional"
+      file: "EllipticCoverage/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "EllipticCoverage.Challenge.corollary_factorial_critical_c_gt_one_unconditional"
+      file: "EllipticCoverage/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "EllipticCoverage.Challenge.theorem_extra_unconditional"
+      file: "EllipticCoverage/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "GLM-5.3-Flash"
+        - "GPT-6.2 Astra"
+        - "Gemini 4 Carbon"
+      framework: "Jarvis autonomous research system"
+      tool_setup: >-
+        Multi-milestone Lean 4.35.0 formalization orchestrated by Jarvis under
+        Diana Sulmone's direction, compiled with -DautoImplicit=false and
+        -DwarningAsError=true and audited via #print axioms checks.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation and API-only hosted models"
+      prompting_notes: "Structured milestone specifications for M1-M4 modules and end-to-end unconditional closure."
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human mathematical direction, scope review, and final verification sign-off by Diana Sulmone."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "n/a"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Directed by Diana Sulmone with autonomous Lean 4 formalization, proof
+    decomposition, and review support from the Jarvis system.
+
+fidelity:
+  divergences: >-
+    (1) Refined factorial threshold in Theorem 2 (t:factorial): formalization
+    of the dyadic block union bound over 2 <= m <= K log log p revealed that
+    summing m * 2^m * 16^m / m! for arbitrarily slowly growing v(p) -> infinity
+    requires replacing 16^m by 64^m in the hypothesis
+    v(p) * 64^m * log(2p) <= m!, making the dyadic error series converge
+    geometrically as O(1/v(p)) while leaving all c > 1 and Lambert-W corollaries
+    unchanged (the paper Release 4.0.0 was updated to match).
+    (2) M4Collisions.uniqueMultisetTargetFraction formalizes the paper's
+    unordered-multiset target uniqueness fraction (distinct from
+    M4Core.uniqueTargetFraction, which counts ordered representations).
+    (3) Section 6 random-list applications (thm:signed, cor:common,
+    prop:allwords) are omitted from the Lean development and remain
+    manuscript-only.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Diana Sulmone"
+    - "Jarvis AI committee (GPT-6.2 Astra, Gemini 4 Carbon, Kimi stand-in)"
+  notes: >-
+    Two AI committee review rounds and author-directed audits checked the
+    manuscript proofs, all 15 references, and the Lean 4.35.0 verification
+    boundary (EllipticCoverage.UnconditionalCheck, FinalCheck, CompositionCheck).
+    No external human peer referee has reviewed this formalization.
+
+alignment:
+  namespace: "EllipticCoverage.Challenge"
+  statements:
+    - source: "Theorem 1 (thm:main)"
+      lean: "EllipticCoverage.Challenge.theorem_main_unconditional"
+      module: "EllipticCoverage.Challenge"
+      status: "proved"
+      note: "Exact unconditional end-to-end formalization via EllipticCoverage.Unconditional.theorem_main_unconditional."
+    - source: "Corollary 11 (cor:upper)"
+      lean: "EllipticCoverage.Challenge.corollary_sharp_critical_exponent_unconditional"
+      module: "EllipticCoverage.Challenge"
+      status: "proved"
+      note: "Exact unconditional critical exponent -c for c >= 1 via EllipticCoverage.Unconditional.corollary_sharp_critical_exponent_unconditional."
+    - source: "Theorem 2 (t:factorial)"
+      lean: "EllipticCoverage.Challenge.theorem_factorial_unconditional"
+      module: "EllipticCoverage.Challenge"
+      status: "proved"
+      note: "Unconditional factorial asymptotic and uniqueness with refined threshold v(p) * 64^m * log(2p) <= m!, plus m - 1 regime."
+    - source: "Theorem 2 c > 1 Corollary"
+      lean: "EllipticCoverage.Challenge.corollary_factorial_critical_c_gt_one_unconditional"
+      module: "EllipticCoverage.Challenge"
+      status: "proved"
+      note: "Unconditional instantiation of Theorem 2 at m = floor(c log log p / log log log p) for c > 1."
+    - source: "Theorem 3 (t:extra)"
+      lean: "EllipticCoverage.Challenge.theorem_extra_unconditional"
+      module: "EllipticCoverage.Challenge"
+      status: "proved"
+      note: "Exact unconditional one-extra-summand (m + 1)F energy and coverage bounds."
+    - source: "Section 6 (thm:signed, cor:common, prop:allwords)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Random-list covering and signed-sum applications remain manuscript-only."
+
+acknowledgements: >-
+  Built on Lean 4.35.0 and Mathlib4 (56a00585), using Apache-2.0 components
+  from jasondavies/ccdn-dimension-growth (70b1c222), TauCetiProject/TauCeti
+  (f0db0fdb / AxiomMath Lean 4.35.0 snapshot 0d9be0a3), AlexKontorovich/PrimeNumberTheoremAnd
+  (471f10c8, adapted without native_decide in IEANTN.ChebyshevStandalone), and
+  SkidanovAlex/leaneval-deepseek (896822d0, Submission.CubefreeBurgess).

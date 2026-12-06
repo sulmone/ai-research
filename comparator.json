@@ -1,0 +1,18 @@
+{
+  "challenge_module": "EllipticCoverage.Challenge",
+  "solution_module": "EllipticCoverage.Solution",
+  "theorem_names": [
+    "EllipticCoverage.Challenge.theorem_main_unconditional",
+    "EllipticCoverage.Challenge.corollary_sharp_critical_exponent_unconditional",
+    "EllipticCoverage.Challenge.theorem_factorial_unconditional",
+    "EllipticCoverage.Challenge.corollary_factorial_critical_c_gt_one_unconditional",
+    "EllipticCoverage.Challenge.theorem_extra_unconditional"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
