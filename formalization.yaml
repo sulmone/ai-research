@@ -1,0 +1,281 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Deterministic discrete logarithms in every finite field in time 2^{O(b/sqrt(log b))} and polynomial space"
+  description: >-
+    Unconditional Lean 4.35.0 end-to-end formalization of a single uniform
+    deterministic finite-alphabet multitape Turing machine (Mathlib TM2) that
+    decides discrete-logarithm subgroup membership and returns the least
+    nonnegative discrete logarithm in every explicitly presented finite field
+    F_p[T]/(f) (Theorem 1.1) and in every prime field F_p = ZMod p
+    (Corollary 1.2), running in time 2^{O(b / sqrt(log_2 b))} for b >= 2 and
+    using poly(b) total stack cells across every reachable configuration,
+    uniformly in prime characteristic p and extension degree n >= 1.
+  authors:
+    - "Diana Sulmone"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Diana Sulmone"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "cs.CC"
+    - "cs.LO"
+  msc2020:
+    - "11Y16"
+    - "11T06"
+    - "68Q15"
+    - "68V20"
+
+sources:
+  - title: "Deterministic discrete logarithms in every finite field in time 2^{O(b/sqrt(log b))} and polynomial space: Unconditional proof and end-to-end formal verification in Lean 4"
+    authors:
+      - "Diana Sulmone"
+    contributors:
+      - name: "Jarvis"
+        role: "autonomous AI research system directed by Diana Sulmone"
+    id: "https://hexagonmath.org/2612.00587"
+    type: "preprint"
+    location: "https://hexagonmath.org/2612.00587"
+    relationship: "formalizes"
+    note: >-
+      Primary paper source (Version 3, hexagon:2612.00587). Also archived in
+      sulmone/ai-research Release 4.0.0 under Zenodo DOI
+      https://doi.org/10.5281/zenodo.24670213
+      (deterministic-discrete-log/paper/bilinear.pdf). Diana Sulmone directed
+      the research, reviewed the proofs and formalization, and is the
+      responsible maintainer.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "AI research projects: unconditional Lean-verified finite-field discrete logarithms, elliptic interval coverage, and conditional integer factorization (Release 4.0.0)"
+    authors:
+      - "Diana Sulmone"
+    contributors:
+      - name: "Jarvis"
+        role: "autonomous AI research system directed by Diana Sulmone"
+    id: "https://doi.org/10.5281/zenodo.24670213"
+    type: "software"
+    location: "https://github.com/sulmone/ai-research/releases/tag/4.0.0"
+    relationship: "formalizes"
+    note: >-
+      Zenodo archive of the accompanying manuscript, source code, and review
+      records.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Both main unconditional results of Section 1.2 of hexagon:2612.00587 —
+    Theorem 1.1 (thm:main, all finite fields F_p[T]/(f)) and Corollary 1.2
+    (cor:prime, prime fields F_p = ZMod p) — are formalized 100%
+    unconditionally end-to-end and exposed via DLP.Challenge / DLP.Solution
+    using strictly the standard Lean axioms
+    [propext, Classical.choice, Quot.sound] (zero custom axioms, zero sorry
+    outside DLP.Challenge, zero admit, zero native_decide, zero GPL
+    dependencies).
+    Model and codecs: The computational model is Mathlib's deterministic
+    multi-stack Turing machine TM2ComputableAux Bool Bool (finitely many
+    stacks K, labels Lambda, and internal states sigma; binary input and
+    output alphabets), augmented with the explicit finite-alphabet condition
+    (forall k, Finite (machine.tm.Gamma k)) so every stack cell holds O(1)
+    bits. FitsCells machine x s requires that every configuration reachable
+    from initList machine.tm (x.map inputAlphabet.invFun) uses at most s total
+    stack cells summed across all stacks. TM2OutputsInTime witnesses clean
+    halting within t steps with the encoded answer on the output stack and
+    all other stacks empty.
+    Canonical input/output encoding: encodeInstance normalizes an irreducible
+    modulus f in (ZMod p)[T] of degree n = f.natDegree >= 1 to its monic
+    associate f * C f.leadingCoeff^{-1}, writes the prime p in little-endian
+    binary (Nat.bits p), and writes the n lower coefficients of the monic
+    associate together with the n power-basis (1, alpha, ..., alpha^{n-1})
+    least-residue coordinates of a and h in {0, ..., p-1} as fixed-width
+    w = Nat.size p little-endian bit words, separated by self-delimiting
+    unary-length frames frame u = 1^{|u|} 0 u (total input length <= 12 b + 5
+    bits, i.e., O(b)). For prime fields, encodePrimeInstance specializes this
+    to f = T (lower coefficient [0], coordinates [a.val] and [h.val]).
+    Output answerBits maps none (h not in <a>, including h = 0) to [false]
+    and some x (least nonnegative integer x with a^x = h when h in <a>) to
+    true :: Nat.bits x.
+    Exact scope of the two selected theorems in comparator.json:
+    (1) DLP.Challenge.unconditional_theorem_1_1_time_space (Theorem 1.1 /
+    thm:main): There exist a single uniform finite-alphabet deterministic TM2
+    machine, a real constant C > 0, and natural constants c, d : Nat
+    (completely independent of p, n, f, a, h) such that uniformly for EVERY
+    prime p, EVERY irreducible f : Polynomial (ZMod p) (not required to be
+    monic; degree n >= 1 may grow arbitrarily with b, including characteristic
+    p = 2), EVERY nonzero base a : AdjoinRoot f (a != 0), and EVERY target
+    h : AdjoinRoot f (including h = 0, members h in <a>, and nonmembers
+    h not in <a>), with b = Nat.clog 2 (p ^ f.natDegree) >= 1 and
+    x = encodeInstance p hp f hf a h: (i) for ALL b >= 1, FitsCells machine x
+    (c * b^d) holds on every reachable configuration; (ii) for ALL b >= 1,
+    there exists t : Nat such that machine halts on x in at most t steps
+    outputting answerBits (dlp a h); and (iii) for every b >= 2 (equivalently
+    q = p^n >= 3), (t : Real) <= 2^(C * (b / sqrt(log_2 b))). At b = 1
+    (q = 2, where log_2 1 = 0), halting with the exact answer and space <= c
+    holds unconditionally (only finitely many canonical q = 2 inputs exist, so
+    their halting time is bounded by a constant).
+    (2) DLP.Challenge.corollary_prime_fields (Corollary 1.2 / cor:prime):
+    Direct specialization of Theorem 1.1 to prime fields ZMod p ~= F_p[T]/(T),
+    stating the identical uniform finite-alphabet TM2, space bound c * b^d
+    (for all primes p), exact halting output answerBits (dlpPrime a h) (for
+    all primes p, nonzero a : ZMod p, and arbitrary h : ZMod p), and time
+    bound t <= 2^(C * (b / sqrt(log_2 b))) for all odd primes p >= 3
+    (where b = Nat.clog 2 p >= 2).
+    Unformalized manuscript material: The secondary conditional prime-field
+    routes of Section 1.2 (Theorem 1.3 / Mazor-Pass and Theorem 1.4 / OpenAI
+    Theorem D.1), the pairing discussion (Section 8), and the earlier
+    archived one-sixth/one-eighth conditional papers remain manuscript-only.
+    The exponents are asymptotic upper bounds with unspecified constants and
+    yield no practical speed-up at concrete cryptographic key sizes, nor any
+    bound from bare elliptic-curve inputs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "DLP.Challenge.unconditional_theorem_1_1_time_space"
+      file: "DLP/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DLP.Challenge.corollary_prime_fields"
+      file: "DLP/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "GPT-6.2 Astra"
+        - "Gemini 4 Carbon"
+        - "Claude Fable 5.2"
+        - "Claude Opus 5.5"
+      framework: "Jarvis autonomous research system"
+      tool_setup: >-
+        End-to-end Lean 4 formalization developed on Lean 4.33.1 and ported
+        to Lean 4.35.0 / Mathlib 56a00585 with Lean 4 module headers, compiled
+        with autoImplicit=false and warningAsError=true across all Path B
+        modules and DLP.Solution, and audited with lake comparator --paranoid
+        (Lean kernel, leanchecker-paranoid, lean4lean, nanoda, con-leche,
+        con-ron).
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation and API-only hosted models"
+      prompting_notes: >-
+        Structured milestone development covering field/filter, doubling
+        isolation, carry-safe Kronecker packing, parsimonious multiplier,
+        polynomial-space clique solver, half-piece oracle, binary frontend,
+        and Lean 4.35.0 / Palomar packaging.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human mathematical direction, scope review, and final verification sign-off by Diana Sulmone."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "n/a"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Directed by Diana Sulmone with autonomous Lean 4 formalization, proof
+    decomposition, and committee review support from the Jarvis system.
+
+fidelity:
+  divergences: >-
+    (1) Modulus normalization: The manuscript notes that normalizing a raw
+    dense non-monic irreducible polynomial f to its monic associate takes
+    poly(b) time; in Lean, encodeInstance directly presents the canonical
+    monic associate f * C f.leadingCoeff^{-1} together with power-basis
+    coordinates (which define the identical quotient field and discrete
+    logarithms).
+    (2) Base case b = 1 (q = 2): Because log_2 1 = 0 makes b / sqrt(log_2 b)
+    singular at b = 1, the Lean theorem guards the exponential time formula by
+    2 <= b, while still proving exact halting in finite time t : Nat and space
+    FitsCells machine x (c * b^d) for b = 1 (since only finitely many q = 2
+    inputs exist, their halting time is trivially bounded by a constant).
+    (3) Lean 4.35.0 port and vendored eth subset: The original paper
+    (hexagon:2612.00587 v3) built on Lean 4.33.1 against Mathlib 0df444a3 and
+    external dependency anthropics/formal-math (eth/, commit 6bb031d7). To
+    satisfy Palomar's supported toolchain range (v4.35.0+) and module-system
+    requirements, this branch ports Path B to Lean 4.35.0 / Mathlib 56a00585
+    and vendors the exact 597-module Apache-2.0 eth subset imported by Path B
+    (with minimal Lean 4.35.0 / Mathlib 56a00585 API patches in 40 eth files;
+    557 eth files unchanged).
+    (4) Compiler option allowUnsafeReducibility: Two internal frontend proof
+    modules (DLP/Frontend.lean and DLP/Frontend/Graph.lean) set
+    allowUnsafeReducibility true to attach local reducibility attributes to
+    imported definitions during elaboration; this affects elaboration only and
+    never bypasses the Lean kernel or external checkers.
+    (5) Unformalized sections: Theorems 1.3 (Mazor-Pass) and 1.4 (OpenAI D.1),
+    Section 8 (pairing-friendly curves), and the archived earlier papers
+    remain manuscript-only.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Diana Sulmone"
+    - "Jarvis AI committee (GPT-6.2 Astra, Gemini 4 Carbon, Claude Fable 5.2, Claude Opus 5.5)"
+  notes: >-
+    Seven AI committee rounds and an independent offline clean-room audit
+    checked the manuscript, Lean 4.33.1 proof closure, and claim-to-Lean
+    alignment; this Lean 4.35.0 Palomar package was additionally verified via
+    full lake build (warningAsError=true on all Path B modules and
+    DLP.Solution) and lake comparator --paranoid. No external human peer
+    referee has reviewed the manuscript or formalization.
+
+alignment:
+  namespace: "DLP.Challenge"
+  statements:
+    - source: "Theorem 1.1 (thm:main)"
+      lean: "DLP.Challenge.unconditional_theorem_1_1_time_space"
+      module: "DLP.Challenge"
+      status: "proved"
+      note: >-
+        Single uniform finite-alphabet deterministic TM2 solving least
+        discrete logarithms (and deciding subgroup membership, rejecting h = 0)
+        in every finite field F_p[T]/(f) (p prime, f irreducible of any degree
+        n >= 1, a != 0, arbitrary h) under canonical O(b)-bit encoding
+        encodeInstance and output codec answerBits, with total stack cells
+        <= c * b^d for all b >= 1 and halting time <= 2^(C * b / sqrt(log_2 b))
+        for all b = ceil(log_2(p^n)) >= 2 (and clean finite-time halting at
+        b = 1).
+    - source: "Corollary 1.2 (cor:prime)"
+      lean: "DLP.Challenge.corollary_prime_fields"
+      module: "DLP.Challenge"
+      status: "proved"
+      note: >-
+        Direct prime-field specialization over ZMod p (identifying F_p with
+        F_p[T]/(T)) with direct codec encodePrimeInstance, least discrete log
+        dlpPrime, total stack cells <= c * b^d for all primes p, and halting
+        time <= 2^(C * b / sqrt(log_2 b)) for all odd primes p >= 3 where
+        b = ceil(log_2 p) >= 2.
+    - source: "Theorem 1.3 (thm:mp, Mazor-Pass prime-field route)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Conditional secondary prime-field route; manuscript-only."
+    - source: "Theorem 1.4 (thm:d1, OpenAI D.1 prime-field route)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Conditional secondary prime-field route; manuscript-only."
+    - source: "Section 8 (pairing-friendly curves)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Discussion of composition with supplied pairing data; manuscript-only."
+
+acknowledgements: >-
+  Built on Lean 4.35.0 and Mathlib4 (56a00585), vendoring the 597-module
+  Apache-2.0 eth counting-engine subset from anthropics/formal-math
+  (6bb031d7ecd6f25331359cd20e5d4333f389da9b, Copyright 2026 Anthropic, PBC,
+  with minimal Lean 4.35.0 / Mathlib 56a00585 compatibility patches in 40
+  files) and adapting the Apache-2.0 Liu-Zhang-Ren Lemma 2.3 parsimonious
+  multiplier modules from Prove2me / Formalpedia (@Bingsheng) in
+  DLP/Net/Multiplier/.

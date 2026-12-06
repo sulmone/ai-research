@@ -1,0 +1,15 @@
+{
+  "challenge_module": "DLP.Challenge",
+  "solution_module": "DLP.Solution",
+  "theorem_names": [
+    "DLP.Challenge.unconditional_theorem_1_1_time_space",
+    "DLP.Challenge.corollary_prime_fields"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,47 @@
+deterministic-discrete-log (Path B Lean 4.35.0 formalization)
+Copyright 2026 Diana Sulmone
+
+Original contributions in this package are licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Vendored and adapted third-party Apache-2.0 code included in this package:
+
+* eth/proof/ (597 Lean files):
+  Vendored subset of `eth` from `anthropics/formal-math`
+  (https://github.com/anthropics/formal-math, subdirectory `eth/proof/`,
+  commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b), containing the exact
+  597 modules transitively imported by Path B.
+  Copyright 2026 Anthropic, PBC.
+  Licensed under the Apache License, Version 2.0.
+  Upstream NOTICE preserved verbatim:
+    "eth: a Lean 4 formalization of 'A 2^o(n) Time Algorithm for 3-SAT'
+     Copyright 2026 Anthropic, PBC.
+     This product is licensed under the Apache License, Version 2.0."
+  Modifications: 557 files are unchanged from commit 6bb031d7; 40 files carry
+  minimal Lean 4.35.0 / Mathlib 56a00585 API compatibility patches
+  (`prod_le_prod` -> `prod_le_prod₀`, `MvPowerSeries.pderiv` implicit ring
+  argument, `MvPolynomial.coeff` argument order, `Real.exp_one_pow`,
+  `Nat.testBit_eq_inth`, explicit `Mathlib.Analysis.PSeries` import, `bif`/`if`
+  simplification, and removing `@[fun_prop]` from `decide_eq_true` /
+  `decide_eq_false` in `ToTuring/Lib/Bool.lean`). All original Anthropic
+  copyright and SPDX headers are preserved.
+
+* DLP/Net/Multiplier/ (parsimonious two-layer Fermat-ring multiplier modules):
+  Adapted from Apache-2.0 Prove2me / Formalpedia contributions by `@Bingsheng`
+  formalizing Lemma 2.3 of S. Liu, B. Zhang, and K. Ren, "A Deterministic
+  Subexponential-time Algorithm for the Discrete Logarithm Problem" (2026).
+  Original provenance headers, URLs, and author notices are preserved in each
+  file; modified for Path B integration, Lean 4 `module` headers, and Lean
+  4.35.0 / Mathlib 56a00585 compatibility.
+
+External Apache-2.0 dependencies pinned in lakefile.toml / lake-manifest.json
+(not bundled in this repository):
+
+* Lean 4 (`leanprover/lean4:v4.35.0`), Apache License, Version 2.0.
+  https://github.com/leanprover/lean4
+
+* Mathlib 4 (`leanprover-community/mathlib4`, commit
+  56a005855ea17e0b0958f73ec801ae140b0a1679) and its standard Apache-2.0
+  package dependencies (`batteries`, `aesop`, `Qq`, `proofwidgets`,
+  `importGraph`, `LeanSearchClient`, `plausible`, `Cli`).
+  https://github.com/leanprover-community/mathlib4
