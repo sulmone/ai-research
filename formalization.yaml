@@ -1,0 +1,363 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "grh-lean-consequences: conditional reductions toward consequences of GRH and standalone steps of IACR ePrint 2026/3020 in Lean 4"
+  description: >-
+    Self-contained Mathlib-only Lean 4.35.0 formalization of (1) unconditional
+    and conditional primitive-root constructions via complete factorization and
+    oracle-call accounting, (2) Miller's group-theoretic primality reduction
+    and conditional small Miller witness bounds, and (3) standalone algebraic
+    and combinatorial steps of IACR ePrint 2026/3020 (Lemma 4.4(a)-(b),
+    Proposition 4.1, Lemma 3.2, Lemma 5.1(ii) algebraic recombination, Bézout
+    extraction, parity descent, and finite second-moment isolation). All GRH,
+    analytic character-sum/subgroup, and Rudich-Rousseau factoring assumptions
+    appear strictly as explicit Prop theorem hypotheses (zero custom axioms).
+  authors:
+    - "Diana Sulmone"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Diana Sulmone"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "cs.CC"
+    - "cs.CR"
+  msc2020:
+    - "11Y11"
+    - "11Y16"
+    - "11A07"
+    - "11M26"
+    - "68V20"
+
+sources:
+  - title: "grh-lean-consequences: conditional reductions toward consequences of GRH, in Lean 4"
+    authors:
+      - "Diana Sulmone"
+    contributors:
+      - name: "Jarvis"
+        role: "autonomous AI research system directed by Diana Sulmone"
+    id: "https://github.com/sulmone/ai-research/tree/main/grh-lean-consequences"
+    type: "article"
+    location: "https://github.com/sulmone/ai-research/tree/main/grh-lean-consequences/paper/paper.pdf"
+    relationship: "formalizes"
+    note: >-
+      Accompanying technical report (grh-lean-consequences/paper/paper.pdf) in
+      sulmone/ai-research; Diana Sulmone directed the research, reviewed scope
+      and claims, and is the responsible maintainer. Claims no new theorem of
+      mathematics.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Twenty core theorems across PrimRoot (7 theorems), Miller (4 theorems), and
+    Eprint3020 (9 theorems) are formalized in the self-contained Mathlib-only
+    library GrhConsequences and exposed via GrhConsequences.Challenge /
+    GrhConsequences.Solution using strictly the standard Lean axioms
+    [propext, Classical.choice, Quot.sound] (0 sorry in proofs, 0 custom axioms,
+    0 admit, 0 native_decide, 0 GPL dependencies).
+    Honest scope disclosure: (1) No GRH theorem here is yet a consequence of GRH
+    alone — every GRH theorem keeps both DirichletLNonvanishingRightOfHalf and
+    an explicit open analytic implication (BachLemma21, BachFromGRH,
+    SmoothedPsiBound, or Step A + Steps B/C) as explicit Prop hypotheses.
+    (2) Rudich-Rousseau's factoring bound enters RR_factorize_cost_bits as the
+    explicit Prop hypothesis RRTheorem1, and bounds oracle-query machine steps
+    only (not an end-to-end Turing machine for primRoot).
+    (3) The optional code/bridge/ wrapper in sulmone/ai-research (which imports
+    lsernau/grh-lean and IsaacRudich/SubexponentialDeterministicFactoring to
+    discharge GRH and RRTheorem1 while keeping the analytic implications open)
+    is omitted from this standalone Palomar branch.
+    (4) The Miller section is weaker than prior Lean work (senamakel/lls-grh,
+    senamakel/conjectures-lean).
+    (5) Eprint3020 formalizes standalone algebraic/combinatorial steps under
+    explicit hypotheses (coverage, HashHyp, (D.12)); it does not formalize the
+    main theorem or full algorithm of IACR ePrint 2026/3020, does not construct
+    a nonzero instance of (D.12), and says nothing about the correctness of
+    OpenAI's Appendix D contraction theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "GrhConsequences.Challenge.orderOf_prod_witnesses_of_factorization"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.primRoot_orderOf"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.primRoot_orderOf_full"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.RR_factorize_cost_bits"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.deterministic_primRoot_bach"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.deterministic_primRoot_subgroup"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.deterministic_primRoot_of_skeleton"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.strongLiars_le_proper_subgroup"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.bachSubgroupBound_of_unit"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.miller_witness_of_grh"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.miller_witness_of_grh_smoothed"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.coset_update_lemma_4_4_a"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.coset_update_lemma_4_4_b"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.fixed_shift_prop_4_1"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.coverage_lemma_3_2"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.bezout_combine"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.primitive_form_fiber_card"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.parity_descent_mem"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.second_moment_main_A"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GrhConsequences.Challenge.recombination_lemma51_ii"
+      file: "GrhConsequences/Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Claude Opus 5.5"
+        - "Claude Sonnet 5.5"
+        - "Claude Haiku 5.5"
+        - "GLM-5.3-Flash"
+      framework: "Jarvis autonomous research system"
+      tool_setup: >-
+        Lean 4.35.0 formalization orchestrated by Jarvis under Diana Sulmone's
+        direction, compiled with -DautoImplicit=false and -DwarningAsError=true
+        and verified by lake comparator --paranoid.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation and API-only hosted models"
+      prompting_notes: "Modular specifications for PrimRoot, Miller, and Eprint3020 core components."
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human mathematical direction, scope review, and release sign-off by Diana Sulmone."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "n/a"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Directed by Diana Sulmone with autonomous Lean 4 formalization, packaging,
+    and multi-round AI committee review coordinated by Jarvis.
+
+fidelity:
+  divergences: >-
+    (1) Optional code/bridge/ subproject (importing lsernau/grh-lean and
+    IsaacRudich/SubexponentialDeterministicFactoring) is excluded from this
+    standalone Palomar package so all dependencies remain strictly Mathlib;
+    GRH and RRTheorem1 stay explicit Prop hypotheses on the Challenge surface.
+    (2) Three non-proof #eval lines in GrhConsequences/PrimRoot/Algorithm.lean
+    were removed for clean silent Lean 4 module compilation, and minor
+    deprecation/unused-section-variable linter warnings were cleaned up to pass
+    warningAsError = true without altering mathematical statements (in
+    Eprint3020.SecondMoment, an unused [DecidableEq S] typeclass parameter was
+    dropped, strictly strengthening the statement).
+    (3) Eprint3020.Recombination.NodeData.lemma51_ii is exposed on the Challenge
+    surface with its NodeData fields passed explicitly as parameters so
+    Challenge.lean introduces zero custom inductive types.
+    (4) All Eprint3020 theorems formalize standalone cores under explicit
+    hypotheses (no HNF bit cost, no concrete affine hash family, no nonzero
+    (D.12) instance, no Appendix D contraction theorem).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Diana Sulmone"
+    - "Jarvis AI committee (GPT-6.2 Astra, Gemini 4 Carbon, Claude Fable 5.2)"
+    - "Independent AI reviewer (2026-11-27 audit)"
+  notes: >-
+    Three publication review rounds plus an independent AI review audit and
+    release confirmation round checked statement fidelity, scope disclosures,
+    and build/axiom replay (recorded in sulmone/ai-research/grh-lean-consequences/review/).
+    No external human peer referee has reviewed this formalization.
+
+alignment:
+  namespace: "GrhConsequences.Challenge"
+  statements:
+    - source: "Report §3.1 — Group theorem (orderOf_prod_witnesses_of_factorization)"
+      lean: "GrhConsequences.Challenge.orderOf_prod_witnesses_of_factorization"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional finite commutative group theorem: given factorization |G| = ∏ ℓ^{e(ℓ)} and witnesses a(ℓ)^{|G|/ℓ} ≠ 1, the projected product has order |G|."
+    - source: "Report §3.1 — Executable primitive root correctness (primRoot_orderOf)"
+      lean: "GrhConsequences.Challenge.primRoot_orderOf"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional correctness of primRoot spf p B for any prime p, valid SPF oracle on [2, p-1], and scan bound B containing a witness per prime ℓ | (p-1)."
+    - source: "Report §3.1 — Full-scan primitive root correctness (primRoot_orderOf_full)"
+      lean: "GrhConsequences.Challenge.primRoot_orderOf_full"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional correctness of primRoot spf p p for every prime p and valid SPF oracle on [2, p-1]."
+    - source: "Report §3.1 — Oracle-call accounting under Rudich-Rousseau Theorem 1"
+      lean: "GrhConsequences.Challenge.RR_factorize_cost_bits"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Conditional on explicit Prop hypothesis RRTheorem1: total TM2 steps over oracleCalls Nat.minFac (log₂ N) N are ≤ log₂ N · C_k · 2^{size(N)/k} for every k ≥ 1 (oracle queries only)."
+    - source: "Report §3.1 — Deterministic primitive root (Bach 1997 Lemma 2.1 form)"
+      lean: "GrhConsequences.Challenge.deterministic_primRoot_bach"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Conditional on explicit GRH and (GRH → ∃ A, BachLemma21 A): yields primitive root with scan bound ⌊4A²(1+log p)²+1⌋+1 and ≤ log₂(p-1) scans and oracle calls."
+    - source: "Report §3.1 — Deterministic primitive root (subgroup-bound form)"
+      lean: "GrhConsequences.Challenge.deterministic_primRoot_subgroup"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Conditional on explicit GRH and BachFromGRH C: yields primitive root with scan bound ⌊C(log p)²⌋+1 and ≤ log₂(p-1) scans and oracle calls."
+    - source: "Report §3.1 — Deterministic primitive root (two-step skeleton form)"
+      lean: "GrhConsequences.Challenge.deterministic_primRoot_of_skeleton"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Conditional on explicit GRH, Step A (GRHtoLogDerivBound), and Steps B/C (LogDerivToSmoothed): yields primitive root with scan bound ⌊(324 C log p)⁴+1⌋+1."
+    - source: "Report §3.2 — Miller (1976) strong-liars proper-subgroup reduction"
+      lean: "GrhConsequences.Challenge.strongLiars_le_proper_subgroup"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional: for every odd composite n > 1 with n - 1 = 2^s d (d odd), strong liars in (ZMod n)ˣ lie in a proper subgroup H ≠ ⊤."
+    - source: "Report §3.2 — Unit-form to Theorem-2-form subgroup bound reduction"
+      lean: "GrhConsequences.Challenge.bachSubgroupBound_of_unit"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional: UnitSubgroupBound C implies BachSubgroupBound C with the exact same constant C."
+    - source: "Report §3.2 — Small Miller witness (2 (log n)² bound)"
+      lean: "GrhConsequences.Challenge.miller_witness_of_grh"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Conditional on explicit GRH and BachFromGRH 2: every odd composite n > 1 has a Miller witness 0 < a ≤ 2 (log n)²."
+    - source: "Report §3.2 — Small Miller witness (smoothed prime-sum route)"
+      lean: "GrhConsequences.Challenge.miller_witness_of_grh_smoothed"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Conditional on explicit GRH and (GRH → ∃ C, SmoothedPsiBound C): every odd composite n > 1 has a Miller witness 0 < a ≤ 16 C² (log n)² + 1."
+    - source: "Report §3.3 — ePrint 2026/3020 Lemma 4.4(a) algebraic core"
+      lean: "GrhConsequences.Challenge.coset_update_lemma_4_4_a"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional cardinality identity |A'| · M = |A| · g* for nonempty affine coset intersection modulo M ≠ 0 (no HNF bit cost)."
+    - source: "Report §3.3 — ePrint 2026/3020 Lemma 4.4(b) algebraic core"
+      lean: "GrhConsequences.Challenge.coset_update_lemma_4_4_b"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional halving g* < M and 2 |A'| ≤ |A| whenever the base representative x0 violates the new congruence modulo M ≠ 0."
+    - source: "Report §3.3 — ePrint 2026/3020 Proposition 4.1 (fixed-shift soundness)"
+      lean: "GrhConsequences.Challenge.fixed_shift_prop_4_1"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Soundness and uniqueness of discrete-log labels mod M ≠ 0 in cyclic G = ⟨P⟩ under explicit coverage hypothesis hcover and relations (4.1)-(4.2)."
+    - source: "Report §3.3 — ePrint 2026/3020 Lemma 3.2 (373/336 and 7/8 coverage)"
+      lean: "GrhConsequences.Challenge.coverage_lemma_3_2"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Under HashHyp Ω F θ and 4096 m ≤ |Ω|θ, 16|G| ≤ (|Ω|θ)^m, |G|/|Ω| ≤ 64/63: E[Φ] ≤ 373/336 < 64/57 and some seed gives > 7/8 coverage and 2m-term decomposition (averaging only)."
+    - source: "Report §3.3 — Bézout relation combination"
+      lean: "GrhConsequences.Challenge.bezout_combine"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional extraction d • P = Q from two relations U_i • P + V_i • Q = 0 with gcd(V₁, V₂, M) = 1 in any additive group annihilated by M."
+    - source: "Report §3.3 — Primitive linear form uniform fibre cardinality"
+      lean: "GrhConsequences.Challenge.primitive_form_fiber_card"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional: for M ≠ 0 and primitive w : Fin n → ℤ (gcd w = 1), every fibre of v ↦ wᵀ v on (ZMod M)^n satisfies |fibre| · M = M^n."
+    - source: "Report §3.3 — Greedy parity descent"
+      lean: "GrhConsequences.Challenge.parity_descent_mem"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional: for any S ⊆ (Fin n → Bool) with Odd #S, greedy prefix-parity descent ends in S."
+    - source: "Report §3.3 — Finite second-moment isolation bound"
+      lean: "GrhConsequences.Challenge.second_moment_main_A"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Unconditional finite non-asymptotic lower bound Pr[X_R = 1] ≥ sol(Ω, m, R) θ^m - (|Ω|θ)^m((|Ω|θ+1)^m - 1)/|Ω|² under marginal θ and pairwise ≤ θ²."
+    - source: "Report §3.3 — ePrint 2026/3020 Lemma 5.1(ii) algebraic recombination core"
+      lean: "GrhConsequences.Challenge.recombination_lemma51_ii"
+      module: "GrhConsequences.Challenge"
+      status: "proved"
+      note: "Conditional ring-generic pointwise recombination modulo I for J^p ≤ I under explicit (D.12) congruence hypothesis; no nonzero instance of (D.12) constructed."
+    - source: "Optional external bridge (code/bridge/ in sulmone/ai-research)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Excluded from this standalone Mathlib-only Palomar branch; discharges GRH and RRTheorem1 externally while leaving all analytic implications open."
+
+acknowledgements: >-
+  Built on Lean 4.35.0 and Mathlib4 (56a00585). Reproduces the GRH statement
+  DirichletLNonvanishingRightOfHalf verbatim from lsernau/grh-lean (72fead10,
+  Apache-2.0, Copyright 2026 Anthropic, PBC, derived from Levent Alpöge's
+  Statements.lean) and restates RRTheorem1 from
+  IsaacRudich/SubexponentialDeterministicFactoring (c91cc3f4, Apache-2.0).

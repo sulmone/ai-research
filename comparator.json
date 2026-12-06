@@ -1,0 +1,33 @@
+{
+  "challenge_module": "GrhConsequences.Challenge",
+  "solution_module": "GrhConsequences.Solution",
+  "theorem_names": [
+    "GrhConsequences.Challenge.orderOf_prod_witnesses_of_factorization",
+    "GrhConsequences.Challenge.primRoot_orderOf",
+    "GrhConsequences.Challenge.primRoot_orderOf_full",
+    "GrhConsequences.Challenge.RR_factorize_cost_bits",
+    "GrhConsequences.Challenge.deterministic_primRoot_bach",
+    "GrhConsequences.Challenge.deterministic_primRoot_subgroup",
+    "GrhConsequences.Challenge.deterministic_primRoot_of_skeleton",
+    "GrhConsequences.Challenge.strongLiars_le_proper_subgroup",
+    "GrhConsequences.Challenge.bachSubgroupBound_of_unit",
+    "GrhConsequences.Challenge.miller_witness_of_grh",
+    "GrhConsequences.Challenge.miller_witness_of_grh_smoothed",
+    "GrhConsequences.Challenge.coset_update_lemma_4_4_a",
+    "GrhConsequences.Challenge.coset_update_lemma_4_4_b",
+    "GrhConsequences.Challenge.fixed_shift_prop_4_1",
+    "GrhConsequences.Challenge.coverage_lemma_3_2",
+    "GrhConsequences.Challenge.bezout_combine",
+    "GrhConsequences.Challenge.primitive_form_fiber_card",
+    "GrhConsequences.Challenge.parity_descent_mem",
+    "GrhConsequences.Challenge.second_moment_main_A",
+    "GrhConsequences.Challenge.recombination_lemma51_ii"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

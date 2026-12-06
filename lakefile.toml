@@ -1,0 +1,52 @@
+name = "grh_lean_consequences"
+version = "1.0.0"
+defaultTargets = ["GrhConsequences", "GrhConsequences.Challenge", "GrhConsequences.Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "GrhConsequences"
+roots = [
+  "GrhConsequences",
+  "GrhConsequences.CharSum",
+  "GrhConsequences.PrimRoot.Group",
+  "GrhConsequences.PrimRoot.Factor",
+  "GrhConsequences.PrimRoot.Algorithm",
+  "GrhConsequences.PrimRoot.Analytic",
+  "GrhConsequences.PrimRoot.Skeleton",
+  "GrhConsequences.PrimRoot.FromSubgroup",
+  "GrhConsequences.Miller.Group",
+  "GrhConsequences.Miller.Bach",
+  "GrhConsequences.Miller.Analytic",
+  "GrhConsequences.Miller.Checks",
+  "GrhConsequences.Eprint3020.CosetUpdate",
+  "GrhConsequences.Eprint3020.CosetUpdateExample",
+  "GrhConsequences.Eprint3020.FixedShift",
+  "GrhConsequences.Eprint3020.Bezout",
+  "GrhConsequences.Eprint3020.ParityDescent",
+  "GrhConsequences.Eprint3020.SecondMoment",
+  "GrhConsequences.Eprint3020.Coverage",
+  "GrhConsequences.Eprint3020.CoverageExample",
+  "GrhConsequences.Eprint3020.Recombination.Basic",
+  "GrhConsequences.Eprint3020.Recombination.BTN",
+  "GrhConsequences.Eprint3020.Recombination.Packet",
+]
+[lean_lib.leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "GrhConsequences.Challenge"
+roots = ["GrhConsequences.Challenge"]
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "GrhConsequences.Solution"
+roots = ["GrhConsequences.Solution"]
+[lean_lib.leanOptions]
+autoImplicit = false
+warningAsError = true
