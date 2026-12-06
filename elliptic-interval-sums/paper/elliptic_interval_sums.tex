@@ -42,7 +42,7 @@ $m=\lfloor c\log\log p/\log\log\log p\rfloor$ is exactly $-c$ for every
 fixed $c\ge 1$.
 Second, on the fixed model ($u=1$), for any prescribed $v(p)\to\infty$,
 simultaneously over all $2\le m\le K\log\log p$ satisfying
-$m!\ge v(p)16^m\log p$, the $m$-fold sumset satisfies the exact
+$m!\ge v(p)64^m\log(2p)$, the $m$-fold sumset satisfies the exact
 factorial asymptotic $|mF|=(1+o(1))p/m!$ in prime density, and a
 $1-o(1)$ fraction of unordered $m$-multisets from $F$ have unique sum.
 For sufficiently slowly growing $v(p)\to\infty$, this range includes
@@ -101,7 +101,7 @@ We use three distinct uniformity ranges across our main results:
       $2\le m\le c\log\log p/\log\log\log p$ (Theorem~\ref{thm:main},
       Corollary~\ref{cor:upper}, and Theorem~\ref{thm:signed});
 \item the \emph{factorial tail} inside $2\le m\le K\log\log p$ satisfying
-      $m!\ge v(p)16^m\log p$ (Theorem~\ref{t:factorial}), together with
+      $m!\ge v(p)64^m\log(2p)$ (Theorem~\ref{t:factorial}), together with
       the full range $2\le m\le K\log\log p$ for the extra-summand and
       $(m-1)$-fold estimates (Theorems~\ref{t:extra} and~\ref{t:factorial});
 \item an arbitrary sub-double-logarithmic range $2\le m\le M(p)$ with
@@ -128,7 +128,7 @@ Writing $X_p=\lfloor p^{1/m}\rfloor$ and $F=F_{p,u}(X_p)$, we have
 \begin{theorem}[Factorial leading term and uniqueness on the fixed model]\label{t:factorial}
 Fix $K>0$ and any prescribed function $v(p)\to\infty$.
 On a density-one set of primes, simultaneously over all integers
-$2\le m\le K\log\log p$ satisfying $m!\ge v(p)16^m\log p$, writing
+$2\le m\le K\log\log p$ satisfying $m!\ge v(p)64^m\log(2p)$, writing
 $X_p=\lfloor p^{1/m}\rfloor$ and $F=F_{p,1}(X_p)$, one has
 \[
  |mF|=(1+o(1))\frac{|F|^m}{m!}=(1+o(1))\frac{p}{m!}.
@@ -583,17 +583,15 @@ $r\le K\log\log(2P)$.
 For $r=m-1\ge 2$, the second term is $O_E(16^r\log P/(r! X_-))$, which also
 sums to $o(1)$ over $m\le K\log\log(2P)$ (and $r=1$ is exact).
 
-For $r=m$ in the factorial tail, put $v_-=\inf_{P\le p<2P}v(p)\to\infty$
-(over primes $p$) and let $m_0$ be the smallest integer with
-$m_0!\ge v_- 16^{m_0}\log P$.
-Eventually $m_0\ge 32$, so for every $m\ge m_0$ the consecutive ratio
-satisfies $\frac{16^{m+1}/(m+1)!}{16^m/m!}=\frac{16}{m+1}\le\frac{1}{2}$.
-Summing the geometric tail explicitly gives
+For $r=m$ in the factorial tail, put $v_-=\inf_{P<p\le 2P}v(p)\to\infty$.
+For every eligible $m$ with $m!\ge v_- 64^m\log(2P)$, we have
+$m 2^m 16^m \log(2P)/m! \le m/(2^m v_-)$, and summing over all eligible
+$m\le K\log\log(2P)$ gives
 \[
- \sum_{m=m_0}^{\lfloor K\log\log(2P)\rfloor}\frac{16^m\log P}{m!}
-  \le \frac{16^{m_0}\log P}{m_0!}\sum_{j=0}^{\infty} 2^{-j}
-  = 2\,\frac{16^{m_0}\log P}{m_0!}
-  \le \frac{2}{v_-}=o(1).
+ \sum_{\substack{2\le m\le K\log\log(2P)\\ m!\ge v_- 64^m\log(2P)}}
+   \frac{m\,2^m\,16^m\log(2P)}{m!}
+  \le \frac{1}{v_-}\sum_{m=2}^{\infty}\frac{m}{2^m}
+  = \frac{3}{2\,v_-}=o(1).
 \]
 Multiplying by the implied $O_E(1)$ factor keeps the mean sum $\delta_P$ of
 normalized upper-cutoff collision counts over all eligible orders $O_E(1/v_-)+o(1)=o(1)$.
@@ -771,91 +769,94 @@ Babai--Erd\H{o}s \cite{be}, and Klopsch--Lev \cite{kl}.
 
 \section{Formal verification in Lean~4}\label{sec:lean}
 
-We accompany this manuscript with a partial formalization in Lean~4.35.0
-(Mathlib commit \leanid{56a00585}) released alongside this manuscript under
-the Apache-2.0 license in the public repository
+We accompany this manuscript with an \emph{unconditional end-to-end}
+formalization of Theorems~\ref{thm:main}, \ref{t:factorial},
+and~\ref{t:extra}, together with Corollary~\ref{cor:upper} and the $c>1$
+critical factorial corollary, in Lean~4.35.0 (Mathlib commit
+\leanid{56a00585}) released alongside this manuscript under the Apache-2.0
+license in the public repository
 \url{https://github.com/sulmone/ai-research} (Zenodo concept DOI
-\leanid{10.5281/zenodo.24670213}). The formalization comprises 35 Lean
-source files---33 core modules (11,728 lines) plus 2 axiom-audit modules
-(\leanid{EllipticCoverage.FinalCheck} and
-\leanid{EllipticCoverage.CompositionCheck}, 47 lines; 11,775 lines
-total)---with the audited capstone and composition builds compiled under
-\leanid{-DautoImplicit=false} and \leanid{-DwarningAsError=true}, zero
-\leanid{sorry}, zero \leanid{admit}, zero custom \leanid{axiom}, zero
-\leanid{opaque} definitions, and zero \leanid{native_decide}. All 26
-checked top-level theorems (10 in \leanid{EllipticCoverage.FinalTheorems}
-and 16 in \leanid{EllipticCoverage.Composition.Coverage} and
-\leanid{EllipticCoverage.Composition.PaperComposition}) depend strictly on
-the standard Lean~4 axioms
+\leanid{10.5281/zenodo.24670213}). The formalization comprises 67
+\leanid{EllipticCoverage} Lean source files---64 core production modules
+(41,744 lines) plus 3 axiom-audit modules
+(\leanid{EllipticCoverage.UnconditionalCheck},
+\leanid{EllipticCoverage.FinalCheck}, and
+\leanid{EllipticCoverage.CompositionCheck}, 59 lines; 41,803 lines total;
+70 Lean files and 42,579 lines including the vendored
+\leanid{native_decide}-free Chebyshev port and cubefree Burgess wrapper)---all
+compiled under \leanid{-DautoImplicit=false} and
+\leanid{-DwarningAsError=true}, with zero \leanid{sorry}, zero
+\leanid{admit}, zero custom \leanid{axiom}, zero \leanid{opaque}
+definitions, and zero \leanid{native_decide}. All 5 unconditional
+end-to-end paper theorems in \leanid{EllipticCoverage.Unconditional} (as
+well as the 26 Milestone~1--3 checkpoint theorems in
+\leanid{FinalCheck} and \leanid{CompositionCheck}) depend strictly on the
+standard Lean~4 axioms
 [\leanid{propext}, \leanid{Classical.choice}, \leanid{Quot.sound}].
 Transitive external dependencies are purely Apache-2.0 (\leanid{Mathlib},
 the \leanid{CCDN} dimension-growth formalization of~\cite{ccdn}, the
-\leanid{TauCeti} Hasse-bound formalization, and a
-\leanid{native_decide}-free port of \leanid{IEANTN.Chebyshev}), with zero
-GPL dependencies.
+\leanid{TauCeti} elliptic-curve Hasse-bound, good-reduction, and torsion
+modules, the cubefree Burgess character-sum and divisor-bound closure from
+\leanid{leaneval-deepseek}, and a \leanid{native_decide}-free port of
+\leanid{IEANTN.Chebyshev}), with zero GPL dependencies.
 
-\paragraph{What is proved unconditionally in Lean~4.}
+\paragraph{Unconditional end-to-end theorems proved in Lean~4.}
+The capstone module \leanid{EllipticCoverage/UnconditionalTheorems.lean}
+exports five zero-hypothesis theorems (taking only $A,B\in\Z$ with
+$4A^3+27B^2\ne 0$ and the statement parameters):
 \begin{enumerate}
-\item \emph{Planar integral-point buckets and second moment}
-(\leanid{theorem_1_1_elliptic_interval_coverage}): for fixed height
-$|a|,|b|\le H_0$, the uniform $O(X^{1/2})$ bound, the $\delta=1/48$ power
-saving $O(X^{23/48})$ for $|d|>X^{1/4}$ (also proved under the scaled
-bounds $|a|\le H_0 X^2$, $|b|\le H_0 X^3$ in \leanid{GoodPrimeAndBucket}),
-and the squareclass bucket second moment $\sum_d |S_d|^2 \ll X^{3/2}$ from
-Lemma~\ref{lem:bucket} via \leanid{CCDN}.
-\item \emph{Factorial thresholds and multiset obstruction}
-(\leanid{theorem_1_2_factorial_diameter},
-\leanid{theorem_1_3_obstruction_threshold},
-\leanid{theorem_1_4_lambert_w_threshold},
-\leanid{coverage_upper_obstruction}): Stirling domination
-$16^m e^\Lambda \le m!$, the multiset upper bound
-$\binom{f+m-1}{m}/|G|\le 2(3e/m)^m$ of Proposition~\ref{prop:obstruction},
-and the Lambert-$W$ sufficient threshold of Theorem~\ref{t:factorial}.
-\item \emph{Hasse bound and dyadic Chebyshev variance}
-(\leanid{theorem_1_5_size_chebyshev},
-\leanid{theorem_1_5_bucket_variance_mean},
-\leanid{theorem_1_6_hasse}): Hasse's inequality
-$|\#E_{\mathrm{aff}}(\F_p)-p|\le 2\sqrt{p}$ and dyadic Markov/Chebyshev
-variance bounds for the bucket character sum over dyadic prime blocks.
-\item \emph{Combinatorial coverage, exponent transfer, and density-one
-assembly} (\leanid{cs_coverage}, \leanid{card_mF_le_choose},
-\leanid{card_mF_ge_choose_sub_collisions},
-\leanid{coverage_lower_bound_finite},
-\leanid{sixteen_pow_le_log_pow}, \leanid{m_log_m_le},
-\leanid{coverage_lower_main_finite},
-\leanid{factorial_two_sided_finite},
-\leanid{theorem_1_9_prime_density_one},
-\leanid{block_fractions_to_density_one},
-\leanid{diagonalized_finite_intersections}): the Cauchy--Schwarz
-coverage inequality $|F|^{2m}\le |mF|\,E_m(F)$, stars-and-bars and
-multiset-uniqueness bounds, finite-form coverage and factorial assembly
-from per-prime size/energy/collision inputs, dyadic-block density-one
-transfer, and countable diagonalization.
+\item \emph{Theorem~\ref{thm:main}}
+(\leanid{theorem_main_unconditional}): simultaneous short-interval size,
+additive-energy, and inverse-polylogarithmic coverage lower bounds across
+$2\le m\le c\log\log p/\log\log\log p$ and $1\le u\le (\log p)^L$ on a
+natural-density-one set of good primes.
+\item \emph{Corollary~\ref{cor:upper}}
+(\leanid{corollary_sharp_critical_exponent_unconditional}): the exact
+limiting logarithmic coverage exponent $-c$ at
+$m=\lfloor c\log\log p/\log\log\log p\rfloor$ for every fixed $c\ge 1$.
+\item \emph{Theorem~\ref{t:factorial}}
+(\leanid{theorem_factorial_unconditional}): exact factorial leading-term
+asymptotic $|mF|=(1+o(1))|F|^m/m!=(1+o(1))p/m!$ and $1-o(1)$ word and
+multiset-target uniqueness across all $2\le m\le K\log\log p$ with
+$m!\ge v(p)64^m\log(2p)$, together with the $(m-1)$-fold regime across all
+$2\le m\le K\log\log p$.
+\item \emph{Critical $c>1$ factorial corollary}
+(\leanid{corollary_factorial_critical_c_gt_one_unconditional}): exact
+factorial asymptotic and uniqueness at
+$m=\lfloor c\log\log p/\log\log\log p\rfloor$ for every fixed $c>1$.
+\item \emph{Theorem~\ref{t:extra}}
+(\leanid{theorem_extra_unconditional}): one-extra-summand normalized energy
+and coverage lower bounds across $2\le m\le K\log\log p$.
 \end{enumerate}
 
-\paragraph{What remains open in Lean~4.}
-The Lean formalization is \emph{not} yet an end-to-end mechanized proof of
-Theorems~\ref{thm:main}--\ref{t:extra}. Specifically,
-\leanid{theorem_1_7_dyadic_energy} and
-\leanid{theorem_1_8_nonpaired_collisions} are conditional averaging
-wrappers whose per-prime energy and non-paired collision bounds enter as
-explicit hypotheses. Four discharge steps remain unformalized in Lean and
-rest on the mathematical proofs in Sections~\ref{sec:char0}--\ref{sec:proofs}:
-(i)~deriving the dyadic and per-prime additive-energy bounds
-(Lemma~\ref{lem:zero} and Proposition~\ref{prop:dyadic}, which use
-Mazur's rational torsion theorem and Semaev's summation-polynomial height
-and prime-divisor averaging) from the formalized bucket estimates,
-(ii)~extending the formalized P\'olya--Vinogradov bucket variance to
-Burgess's cubefree character-sum bound (Proposition~\ref{prop:size}),
-identifying the bucket character sum with the centered interval point
-count, and applying the mesh argument of Section~\ref{sec:proofs},
-(iii)~discharging the multiset collision count for Theorem~\ref{t:factorial}
-by combining distinct-abscissa (Lemma~\ref{l:nonpaired} and Semaev
-reduction), same-abscissa, and nonclean-word collision estimates, and
-(iv)~instantiating the concrete per-block $(m,u)$ exception and union
-bounds inside the diagonalization framework. Theorem~\ref{t:extra} and the
-random-list results of Section~\ref{sec:lists} are likewise proved
-mathematically in the text and not yet wired into the Lean capstone.
+\paragraph{Key mechanized proof refinements and scope.}
+Two features of the Lean~4 proof merit explicit record:
+\begin{itemize}
+\item \emph{Elementary Mazur-free uniform quadratic-field torsion}
+(\leanid{M4Torsion.QbarQuadraticTorsion} and
+\leanid{M4Torsion.UniformBlockTorsion}): rather than formalizing Mazur's
+theorem~\cite{mazur} or $p$-adic formal groups, the Lean proof fixes a
+single odd prime $\ell\nmid 4A^3+27B^2$, verifies directly from the
+Weierstrass duplication formula that the good-reduction map at any prime
+$\mathfrak{p}\mid\ell$ is injective on the $2$-primary torsion subgroup of
+$E(\Q(\sqrt{d}))$ (giving the uniform exponent $M_E = 2^{2\ell^2+1}$
+independent of $d$), and combines this with multiquadratic Galois character
+orthogonality over $\overline{\Q}$ to discharge the block-sum torsion
+hypothesis unconditionally.
+\item \emph{Convergent factorial-tail threshold $64^m$}: formalizing the
+dyadic union bound for Theorem~\ref{t:factorial} over arbitrarily slowly
+growing $v(p)\to\infty$ showed that keeping the $m$ factor from
+Proposition~\ref{prop:dyadic} together with the $2^m$ upper/lower cutoff
+ratio requires replacing $16^m\log p$ by $64^m\log(2p)$ so that
+$\sum_m m\cdot 2^m\cdot 16^m\log(2P)/m!\le \frac{3}{2}v_-^{-1}=o(1)$
+converges geometrically for every $v(p)\to\infty$; Theorem~\ref{t:factorial}
+and its proof in Section~\ref{sec:proofs} have been updated accordingly,
+leaving the $c>1$ critical corollary and Lambert-$W$ threshold unchanged.
+\end{itemize}
+The probabilistic random-list covering and signed-sum applications of
+Section~\ref{sec:lists} (Theorem~\ref{thm:signed},
+Corollary~\ref{cor:common}, and Proposition~\ref{prop:allwords}) remain
+proved mathematically in the manuscript and are not formalized in Lean.
 
 \begin{thebibliography}{99}
 \bibitem{be} L. Babai and P. Erd\H{o}s, Representation of group elements

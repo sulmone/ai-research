@@ -1,5 +1,5 @@
 name = "elliptic_interval_sums"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["EllipticCoverage"]
 
 [leanOptions]
@@ -29,12 +29,20 @@ name = "IEANTN"
 srcDir = "PrimeNumberTheoremAnd"
 roots = ["IEANTN.Chebyshev", "IEANTN.ChebyshevStandalone"]
 
-# Main 35-file EllipticCoverage library (33 core production modules + 2 axiom-check modules).
+# Thin wrapper for cubefree Burgess character sums from SkidanovAlex/leaneval-deepseek
+# (`linnik/` at commit 896822d055dbaee35de1ca04cf46c2bf203000c9, Apache-2.0; see NOTICE).
+[[lean_lib]]
+name = "Submission"
+roots = ["Submission.CubefreeBurgess"]
+
+# Main 67-file EllipticCoverage library (64 core production modules + 3 axiom-check modules).
 [[lean_lib]]
 name = "EllipticCoverage"
 roots = [
+  "EllipticCoverage.UnconditionalTheorems",
   "EllipticCoverage.FinalTheorems",
   "EllipticCoverage.Composition.PaperComposition",
+  "EllipticCoverage.UnconditionalCheck",
   "EllipticCoverage.FinalCheck",
   "EllipticCoverage.CompositionCheck",
 ]

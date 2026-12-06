@@ -1,10 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
 /-
-Copyright (c) 2026 Diana Sulmone. All rights reserved.
+Copyright (c) 2026 Diana's overnight Lean jobs. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+Authors: local-brain (GLM-5.3-Flash), job ec-cov-m3-composition-brain
 
-Combinatorial sumset estimates used in the finite-form compositions for
-Theorem 1.1 (`thm:main`) and Theorem 1.2 (`t:factorial`):
+Composition stage 1, part A: the purely combinatorial sumset estimates that the
+paper's Theorem 1.1 (`thm:main`) and Theorem 1.2 (`t:factorial`) compositions
+need and that the upstream M3 capstone blocks do not supply.
 
 * `cs_coverage` : the Cauchy-Schwarz coverage inequality
   `|F|^(2m) ≤ |mF| · E_m(F)`, where `E_m(F) = ∑_y N(y)^2` is the second moment
