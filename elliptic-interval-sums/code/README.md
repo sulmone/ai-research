@@ -20,7 +20,7 @@ Every theorem in the 67-file `EllipticCoverage` closure compiles with
 ## Scope: What Is Proved Unconditionally in Lean 4
 
 `EllipticCoverage/UnconditionalTheorems.lean` (`EllipticCoverage.Unconditional`)
-closes **all four main theorems and critical corollaries** of the paper
+closes **Theorems 1–3, Corollary 11, and the $c > 1$ critical factorial corollary** of the paper
 **100% unconditionally end-to-end** (zero open discharge hypotheses):
 
 1. **Paper Theorem 1 (`thm:main`) —

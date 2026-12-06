@@ -65,10 +65,15 @@ asymptotics on a density-one set of reduction primes for the fixed-model
 ($u=1$) plain-box problem; they do not yield an algorithm or runtime
 improvement for elliptic-curve discrete logarithms, nor a guarantee for a
 single prescribed prime.
-Core analytic building blocks and combinatorial/density-one composition
-theorems are formalized in Lean~4.35.0 under the standard axioms
-(Section~\ref{sec:lean}); the concrete per-prime and block estimates have
-not yet been assembled into end-to-end Lean proofs.
+Theorems~\ref{thm:main}, \ref{t:factorial}, and~\ref{t:extra}, together with
+Corollary~\ref{cor:upper} and the $c>1$ critical factorial corollary, are
+formally proved end-to-end in Lean~4.35.0 (67 Apache-2.0
+\texttt{EllipticCoverage} modules, zero \texttt{sorry}, zero \texttt{admit},
+zero custom axioms, zero \texttt{native\_decide}, zero GPL dependencies)
+strictly under the standard Lean axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound} (Section~\ref{sec:lean});
+the Section~\ref{sec:lists} random-list applications remain proved in the
+manuscript only.
 \end{abstract}
 
 \section{Statements and overview}\label{sec:statements}
