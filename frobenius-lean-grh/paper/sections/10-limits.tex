@@ -1,0 +1,55 @@
+\section{Limits, and what was not done}\label{ss:limits}
+
+\begin{itemize}
+\item \emph{No new theorem of the first rank.} The unit at the Frobenius partner, the normal
+  form, the count, the mechanism of Theorem \ref{thm:T} and its mean form are known. The analogy with Stepanov and Bombieri at the top
+  level is known (Section \ref{ss:knownanalogy}). Sections
+  \ref{ss:prior1} and \ref{ss:prior2} say what this paper adds.
+\item \emph{Review.} The supplementary texts S1, S2 and S3 were read by two AI models as
+  referees, in five rounds, and the Lean library by two independent AI audits. The reports
+  found errors, which were corrected; the supplement lists them. The last revisions of S1, S2
+  and S3 apply the conditions of the last rounds and correct the statements on prior art. The
+  referees did not read these revisions, and they did not read S4. An earlier version of this
+  paper, with the three notes and without the thesis and Sections \ref{sec:mirror} and
+  \ref{sec:question}, had one round with the same two AI models as referees. Each gave the verdict ``accept with conditions'',
+  with a list of concrete edits. Both lists are applied in this version; one edit is the
+  full proof of Lemma \ref{lem:model}\,(b), which was a sketch. The review tool rejected the
+  first two answers of one referee for a reason of format, before any review; we ran this
+  referee again once, on the same files. The referees did not read this revised version.
+  They could not run Lean, and they did not have the texts S1 to S5. None of this is peer
+  review by mathematicians.
+\item \emph{The thesis and the new sections.} The thesis, the introduction around it,
+  Section \ref{sec:mirror} and Section \ref{sec:question} are the work of AI agents. Their
+  statements come from two rounds of tests; in each round an AI verifier ran the scripts
+  again, read the cited Lean lines again, checked the quotes against the consulted sources, and
+  lowered labels. The combined paper then underwent one further AI referee round, whose
+  conditions are applied in this version; none of this is peer review by mathematicians. The
+  thesis is a reading; it is not a theorem.
+\item \emph{Scope of the mirror.} The proof of Proposition \ref{prop:mirrorgain} is for genus
+  $0$ only. Genus $1$ is one curve over $\F_2$, with $n\le10$ and places of degree at most
+  $3$ (Example \ref{ex:genus1}); there is no case of genus $2$. The computation on Bombieri's
+  kernel is one curve over $\F_{16}$. The comparison with legs uses unitary shtukas only, and
+  the comparison with Kudla and Rapoport only small cases (supplement, S6). We did not test a
+  transfer with coefficients in a function field, or any model of the field with one
+  element.
+\item \emph{The Lean copy of the new readings.} The readings of the Lean proof in Section
+  \ref{sec:mirror} use the readable edition of \cite{grhlean}. We did not check again, for
+  these readings, that this copy is the commit of \cite{grhlean}.
+\item \emph{Sources that were not read}, or were read in part: the long paper of Cristante
+  and the papers of Candilera and Cristante and of Norman on theta functions in characteristic
+  $p$; the papers of Hida and of Hsieh \cite{hida,hsieh}; most of \cite{clw} and of \cite{bhko};
+  parts of \cite{axiom}; the Lean library
+  \cite{axiomlean}, which we did not build; most of \cite{adriazola}, \cite{dupuy},
+  \cite{fyz} and \cite{thakur}; the text of \cite{bombieri}, which we read in a poor scan. For
+  the mirror in genus $1$, the shtuka-divisor factorization of Green and Papanikolas
+  \cite{greenpapanikolas} ($\divv(f)=(V^{(1)})-(V)+(\Xi)-(\infty)$) and the resulting valuation
+  formulas of Chung \cite{chung} provide the direct framework for deriving the genus-$1$
+  correction of Example \ref{ex:genus1}; we did not carry out or verify that derivation in this
+  paper.
+\item \emph{Not proved.} Hypothesis 4.1.4 of \cite{huang} in its literal form; the hypotheses
+  (N1) and (N2) for the target lattice of the Lean proof; the generalization of Remark
+  \ref{rem:general} in detail; any step towards a strip $\operatorname{Re}s>2/3$.
+\item \emph{Not checked by machine.} The proofs of Sections \ref{sec:pcurv} to
+  \ref{sec:normal} and of Section \ref{sec:mirror}; the identification of \lean{F1.sum_form} with an Arakelov degree; the
+  build of the library with \texttt{lake}.
+\end{itemize}

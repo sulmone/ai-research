@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. The mathematics, code and text were produced and checked by AI systems; see each project's AUTHORS.md. No human referee has checked this work."
-title: "AI research projects: conditional integer factorization in L_N[1/3, 1.9431417] and deterministic discrete logarithms in every finite field"
+title: "AI research projects: unconditional Lean-verified finite-field discrete logarithms, elliptic interval coverage, and conditional integer factorization"
 type: software
 authors:
   - family-names: "Sulmone"
@@ -20,5 +20,7 @@ identifiers:
 keywords:
   - integer factorization
   - discrete logarithm
+  - elliptic curves
+  - additive combinatorics
   - Lean 4
   - AI-generated mathematics

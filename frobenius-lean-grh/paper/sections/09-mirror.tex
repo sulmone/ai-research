@@ -1,0 +1,332 @@
+\section{The mirror over a function field}\label{sec:mirror}
+
+This section tests the clauses (a) to (d) of the thesis over a function field. It uses four
+labels. A \emph{proposition} has a complete proof here. A \emph{computation} is an exact
+computation in PARI/GP; we name its script, which is in part S6 of the supplement
+\cite{supp}. A \emph{reading of the Lean proof} gives the file and the lines in the readable
+edition of \cite{grhlean}. \emph{Not found} reports a search. AI agents found these
+statements, and an AI verifier checked them.
+
+\emph{Notation of this section.} Here $q$ is a power of a prime $p=\operatorname{char}(\F_q)$,
+$A=\F_q[t]$, and $\tau$ is the $q$-th power map. For a monic irreducible $P\in A$ of degree $d$
+put $\abs{P}=q^d$, and let $v_P$ be its valuation. For a power $Q$ of $q$ and $n\ge0$ put
+\[
+  D^{(Q)}_n=\prod_{0\le j<n}\bigl(t^{Q^n}-t^{Q^j}\bigr)\in\F_p[t],\qquad D_n=D^{(q)}_n .
+\]
+The polynomial $D_n$ is the Carlitz factorial of the exponents $q^n$. In Section
+\ref{ss:mlocal}, $m\ge1$ denotes the factorial index, distinct from the chain length $m$ of the
+Lean proof in Section \ref{ss:mmult}.
+
+\subsection{The local gain}\label{ss:mlocal}
+
+\begin{lemma}\label{lem:carlitz}
+Let $Q$ be a power of $q$ and $k\ge1$. In $\F_Q[t]$ the polynomial $t^{Q^k}-t$ is the
+product of the monic irreducible polynomials whose degree divides $k$, each to the power $1$.
+For a monic irreducible $\varpi\in\F_Q[t]$ of degree $\delta$,
+\[
+  v_\varpi\bigl(D^{(Q)}_n\bigr)=\sum_{e\ge1,\ e\delta\le n}Q^{\,n-e\delta}.
+\]
+\end{lemma}
+
+\begin{proof}
+The roots of $t^{Q^k}-t$ are the elements of $\F_{Q^k}$. Its derivative is $-1$, so the roots
+are simple. A monic irreducible polynomial of degree $\delta$ has its roots in $\F_{Q^k}$ if
+and only if $\delta\mid k$. This gives the first part. In characteristic $p$,
+$t^{Q^n}-t^{Q^j}=(t^{Q^{n-j}}-t)^{Q^j}$. So $v_\varpi(D^{(Q)}_n)$ is the sum of $Q^j$ over the
+$j<n$ with $\delta\mid n-j$. Put $n-j=e\delta$.
+\end{proof}
+
+Lemma \ref{lem:carlitz} and the formula $e_m=1/D'_m$ below are classical for the Carlitz module
+\cite[Section~1.1]{thakur}; see also \cite{carlitz,goss,hayes}.
+
+Let $\phi$ be the Drinfeld $A$-module of rank $2$ with $\phi_t=t+\tau^2$. The scalars
+$\F_{q^2}$ commute with $\tau^2$, so $\phi$ has complex multiplication by $A'=\F_{q^2}[t]$; it
+is the Carlitz module of $A'$, restricted to $A$. Its exponential is the series
+$e(z)=\sum_{m\ge0}e_mz^{q^{2m}}$ with $e_0=1$ and $e(tz)=t\,e(z)+e(z)^{q^2}$. Comparison of
+coefficients gives $e_m(t^{q^{2m}}-t)=e_{m-1}^{\,q^2}$. Since
+$D^{(q^2)}_m=(t^{q^{2m}}-t)\,\bigl(D^{(q^2)}_{m-1}\bigr)^{q^2}$, we get $e_m=1/D'_m$ with
+$D'_m=D^{(q^2)}_m$. A prime $P$ of $A$ is inert in $A'$ if its degree is odd, and it splits
+if its degree is even.
+
+\begin{proposition}[the mirror of the local gain]\label{prop:mirrorgain}
+Let $P\in A$ be monic irreducible of degree $d$, and $m\ge1$. Then
+\[
+  v_P\Bigl(\frac{D_{2m}}{D'_m}\Bigr)=
+  \begin{cases}
+    \sum_{e\ \mathrm{odd},\ ed\le 2m}q^{\,2m-ed} & \text{if $d$ is odd ($P$ inert in $A'$)},\\[2pt]
+    0 & \text{if $d$ is even ($P$ split in $A'$)}.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Lemma \ref{lem:carlitz} with $Q=q$ gives $v_P(D_{2m})=\sum_{e\ge1,\,ed\le2m}q^{2m-ed}$. If $d$
+is odd, $P$ stays irreducible in $\F_{q^2}[t]$, with degree $d$. Lemma \ref{lem:carlitz} with
+$Q=q^2$ gives $v_P(D'_m)=\sum_{k\ge1,\,kd\le m}q^{2(m-kd)}$, which is the sum over the even
+$e=2k$. The difference is the sum over the odd $e$. If $d$ is even, $P=\mathfrak P\mathfrak P'$
+in $\F_{q^2}[t]$ with $\deg\mathfrak P=d/2$, and $v_P(D'_m)=v_{\mathfrak P}(D'_m)
+=\sum_{k\ge1,\,kd/2\le m}q^{2(m-kd/2)}=v_P(D_{2m})$.
+\end{proof}
+
+At an inert place the rate of the gain is
+$q^{-2m}v_P(D_{2m}/D'_m)\to\sum_{e\ \mathrm{odd}}\abs{P}^{-e}
+=\frac1{\abs P-1}-\frac1{\abs P^2-1}$: the rate of a factorial minus the rate of a factorial
+of height two. Over $\Z$ the gain at an inert prime has the same form: the route notes write
+it as ``the credit $\alpha_s\,p/(p^2-1)=\sum_{i\ \mathrm{odd}}\alpha_s/p^i$''
+\cite{adriazola}, and the set $I_p$ of exponents in Theorem \ref{thm:N} is the set of odd
+$e$. So $q^{2m}$ plays the role of the weight $a$ (the exact truncation $ed\le2m$ applies to
+weights $q^{2m}$, not arbitrary weights), and $\abs P$ plays the role of $p$. Over $A$
+there is no error term $O(\log a)$; only the cut-off $ed\le 2m$ is left. Proposition
+\ref{prop:mirrorgain} is an elementary specialization of Carlitz-factorial factorization
+(Legendre's formula for $A\subset A'$, folklore), not a priority claim and not evidence of one
+mechanism.
+
+For a ramified quadratic extension $A'=\F_q[u]$ with $u^2=t$ and \emph{$q$ odd}, the
+analogous quotient is
+$D_n(u^2)/D_n(u)=\prod_{k=1}^n(u^{q^k}+u)^{q^{n-k}}$. At $u=0$, each factor $u^{q^k}+u$ has
+derivative $1$ and hence a simple zero, so on $A'=\F_q[u]$ we have
+$v_{(u)}(D_n(u^2)/D_n(u))=\sum_{e=1}^n q^{n-e}$; dividing by $2$ gives the valuation
+$v_{(t)}=\frac12 v_{(u)}$ normalized by $v_{(t)}(t)=1$ on $A=\F_q[t]$. This matches the
+\emph{positive} ramified exponents $e\ge1$ in the case $p=d$ of Theorem \ref{thm:N} (where $I_d$
+also includes $e=0$). The computation \texttt{w1\_genus0\_check.gp} performs $781$ checks with
+no failure ($38$ checks of Proposition \ref{prop:mirrorgain} for $q=2,3$, $m\le2$ and
+$\deg P\le3$, and $743$ checks of the ramified law for $q=3,5$). Full details are in part S6
+of the supplement \cite{supp}.
+
+\begin{remark}[Frobenius in the mirror]\label{rem:mirrorfrob}
+In characteristic $p$,
+\[
+  \frac{D_{2m}}{D'_m}=\prod_{k\ \mathrm{odd},\ k<2m}\bigl(t^{q^k}-t\bigr)^{q^{2m-k}} .
+\]
+The factor $t^{q^k}-t$ is the value of the function $t\otimes1-1\otimes t$, which is zero on
+the diagonal of $\mathbb A^1\times\mathbb A^1$, on the graph of $\Frob^k$. A geometric point of
+$\Spec A'$ is a pair $(x,\iota)$ of a point $x$ of the line and an embedding
+$\iota\colon\F_{q^2}\to\overline{\F}_q$. Let $s$ act by the conjugation of $\F_{q^2}$. Then
+$\Frob^k(x,\iota)=s(x,\iota)$ if and only if $x\in\F_{q^k}$ and $k$ is odd. Thus the geometric
+support of the gain pulled back to the constant cover $\Spec A'$ is the union
+$\bigcup_{1\le k<2m\text{ odd}}\{\Frob^k(x,\iota)=s(x,\iota)\}$ of \emph{twisted fixed
+points}; downstairs on $\Spec A$ one takes its image. This geometric interpretation mirrors the
+partner $-p^e\tau$ of Theorem \ref{thm:N} (Theorem \ref{thm:G} for $e=1$), which is complex
+conjugation composed with $\Frob_p^{\,e}$ for odd $e$. The graphs are global while their
+contributions are measured locally: individual factors $(t^{q^k}-t)^{q^{2m-k}}$ carry
+Frobenius-power multiplicities $q^{2m-k}$ (though total valuations across factors need not be
+powers of $q$; for instance, a linear prime in $D_2$ has valuation $q+1$).
+\end{remark}
+
+\begin{remark}[supersingular reduction]\label{rem:hasse}
+The polynomial $\phi_t$ has only even powers of $\tau$, and so has $\phi_P$. If $d$ is odd,
+the coefficient of $\tau^{d}$ in $\phi_P$ is zero. In this sense the reduction of $\phi$ at an
+inert place is supersingular. For rank-$2$ Drinfeld modules over $\F_q[t]$ with complex
+multiplication and good reduction, the reduction of the $j$-invariant is supersingular if and
+only if the prime is ramified or inert in the field of complex multiplication
+\cite[Theorem~7(c)]{schweizer}, due to Gekeler \cite{gekeler}. This is the mirror of the
+vanishing of $D^{[p]}$ in Theorem \ref{thm:G}. The literal mirror of the identity $D^p\equiv0$
+is empty: a Drinfeld exponential is $\F_q$-linear, so its \emph{ordinary} $z$-derivatives
+satisfy $e'(z)=1$ and $e^{(r)}(z)=0$ identically for all $r\ge2$ at every place (whereas Hasse
+derivatives do not vanish, and this neither requires integral reduction nor disposes of the
+restricted Lie operation on an abelian variety).
+\end{remark}
+
+\begin{example}[computation; genus $1$]\label{ex:genus1}
+Let $E$ be the elliptic curve $y^2+y=x^3+x+1$ over $\F_2$ (cf.\ \cite{dummithayes} for
+rank-$1$ Drinfeld modules on elliptic curves). Since $\#E(\F_2)=1$ (only the rational point at
+infinity), we have $\operatorname{Pic}^0(E)(\F_2)=0$, so the coordinate ring
+$A'=\F_2[x,y]/(y^2+y+x^3+x+1)$ has class number $1$; the coordinate $x$ has pole order $2$ at
+infinity, so infinity is ramified in $A'$ over $A=\F_2[x]$. Put
+$\phi_x=x+(x^2+x)\tau+\tau^2$. The script \texttt{w3\_h2.gp} finds
+$\phi_y=y+(x^3+x+1)\tau+(x^4+x^2+x)\tau^2+\tau^3$, with coefficients in $A'$, that commutes
+with $\phi_x$. To verify the defining ring relation $R=\phi_y^2+\phi_y+\phi_x^3+\phi_x+1=0$:
+since $\phi_y$ commutes with $\phi_x$, so does $R$, and its constant coefficient is
+$y^2+y+x^3+x+1=0$ in $A'$; if $b\tau^i$ ($i\ge1$, $b\ne0$) were its lowest nonzero term, then
+$R\phi_x=\phi_x R$ would give $b(x^{2^i}-x)=0$, impossible in $A'$. Thus $R=0$, and the
+$\tau$-degrees $2$ and $3$ match the pole orders of $x$ and $y$, so $\phi$ is a Drinfeld
+$A'$-module of rank $1$, and $\phi_x$ has complex multiplication by $A'$. Let $d_n$ be the
+inverse of the coefficient of $z^{2^n}$ in the exponential of $\phi_x$. The script
+\texttt{w3\_h1.gp} computes $v_P(D_n/d_n)$ for $n\le10$ and the five places $P$ of $A$ of
+degree at most $3$. At the inert places $x$ and $x+1$ and at the split places $x^3+x+1$ and
+$x^3+x^2+1$, the valuation matches the extrapolated odd-exponent sum
+$\sum_{e\text{ odd},\,ed\le n}2^{n-ed}$ (or $0$). At the inert place $x^2+x+1$ it exceeds that
+sum by $1$ at the two \emph{odd} indices $n=3$ ($3$ vs.\ $2$) and $n=7$ ($35$ vs.\ $34$), and
+agrees for all other $n\le10$ (so there is no counterexample at the even indices $n=2m$ of
+Proposition \ref{prop:mirrorgain}). The shtuka-divisor factorization of Green and Papanikolas
+\cite{greenpapanikolas} and Chung \cite{chung} provides the framework for deriving this
+genus-$1$ correction; we have not written out a proof in genus $1$ here.
+\end{example}
+
+\subsection{The count}\label{ss:mcount}
+
+The fourth step of Bombieri's proof is the count of zeros against poles: a nonzero rational
+function on a curve has as many zeros as poles. Over $A$ this is the product formula,
+$\deg f=\sum_Pv_P(f)\deg P$ for a nonzero polynomial $f$. The route notes give the parallel
+with a slope inequality: ``Part (iii) is the count of zeros against poles'' \cite{adriazola}.
+In the Lean proof, Theorem \ref{thm:T} is a product-formula inequality in which each finite
+place uses its own twist, using the product formula for one number $\Gram_1(y)$ (Remark
+\ref{rem:family}); Proposition \ref{prop:slope} writes an Arakelov-degree form under
+number-field lattice hypotheses not checked for the target. So the count has a mirror (the
+product formula), and it needs no Frobenius. We claim nothing new here. In the mirror the gain
+of Proposition \ref{prop:mirrorgain} is a quotient of two forced products, so its count is an
+identity; Bombieri's strength is a free choice of the auxiliary function.
+
+\subsection{Multiplicity}\label{ss:mmult}
+
+\emph{Over a finite field.} In Bombieri's proof the auxiliary function $f$ is an $M$-th power,
+because it lies in the image of the $M$-th power map: ``Moreover
+$f=\big(\sum_ia_i\,b_i^{\,q/M}\big)^M$, so $f$ vanishes to order at least $M$ at $P$''
+\cite{adriazola}. The comparison takes place in $L((\ell M+n)P_0)$ against a pole budget
+$\ell M+nq$ (Section \ref{ss:question0}). An algebraic power $f_0^m$ of one function does not
+help: ``A power of the polynomial raises the degree in the same proportion as the order of
+vanishing, so the ratio that decides the constant does not move'' \cite{adriazola}. In the
+factorials of Section \ref{ss:mlocal}, by Lemma \ref{lem:carlitz},
+$D_n=\prod_{k=1}^n(t^{q^k}-t)^{q^{n-k}}$: each individual factor has simple zeros raised to a
+Frobenius power $q^{n-k}$ (though total valuations across factors need not be powers of $q$).
+
+\emph{In the Lean proof} (reading of the Lean proof). The main-term gain at a prime $p$ is
+\[
+  \mathrm{gain}(p)=m\Bigl(\sum_{\tau\in\text{a-places}}s_p(a,\tau)+k\,F(p)\Bigr),\qquad
+  s_p(y,\sigma)=v(\pi_p)\sum_{e\in I_p}\Bigl(\frac y{p^e}-w\bigl(u(-p^e)\sigma\bigr)\Bigr)^+,
+\]
+with $F(p)=\sum_\sigma s_p(w(\sigma),\sigma)$, where $w(\sigma)$ is the weight at the CM place
+$\sigma$, $u(-p^e)\sigma$ is its Frobenius partner, $\pi_p$ is the local uniformizer
+($v(\pi_p)=1$ if $p$ is inert and $1/2$ if $p=d$), and $I_p$ is the set of odd $e\ge1$ if $p$
+is inert, all positive $e\ge1$ if $p=d$ (matching the positive exponents of $I_d$ in Theorem
+\ref{thm:N}), and empty if $p$ splits (\lean{New/UpperBound/Size/ShortColumns.lean}, lines
+66--83). The factor $m$ is the number of lifts. If lift $j$ multiplies $p$-adic gauges by at
+most $p^{r_j}$, the chain of $m$ lifts has gauge at most $p^{\sum_{j<m}r_j}$
+(\lean{New/UpperBound/Divisibility/LocalDivisibility.lean}, lines 140--153). Subject to
+conductor coprimality, the prime cutoff $p<x_1$, and lattice restrictions, each lift receives
+$\mathrm{gain}(p)/m$ as the common main term in a lower bound after collision and small losses
+(\lean{le_divisibilityBound}, \lean{New/UpperBound/Divisibility/JetExponent.lean}, lines
+500--508)---not equal measured valuations. A gauge is a valuation of values: ``A form
+\emph{has valuation at least} $v$ if its gauge at the base point $1$ is at most $p^{(-v)}$''
+(\lean{LocalDivisibility.lean}, line 16). Along the upper chain, lift $j+1$ goes from forms on
+$U(X_j)$ to forms on $U(X_{j+1})$, with ranks $n_j=k+j(t+1)$ and $t=5r$
+(\lean{New/UpperBound/Objects/Weights.lean}, lines 25--29;
+\lean{New/Reduction/Data/AdmissibleData.lean}, lines 200--203, 225); separately, the single
+lifts of the lower bound go from $U(W_j)$ of rank $r$ to $U(V_j)$ of rank $r+t$
+(\lean{New/UpperBound/Objects/Rows.lean}, lines 299--320). For the lower bound the chain
+determinant factors: $Z(1)/Z(\vartheta)$ is a product of $m$ quotients for single lifts,
+pairwise factors for pairs of lifts, and a modulus factor
+(\lean{exists_chainDeterminant_one_div_eq}, \lean{New/Determinant/Twist/LongForms.lean}, lines
+162--176). So the multiplicity of the Lean proof enters as a sum of $m$ equal main-term shares
+in lower bounds (after losses), across different unitary groups.
+
+\emph{The mirror: not found.} We looked for a characteristic-$p$ geometric construction over a
+function field that gets multiplicity $m$ from $m$ different factors, at a pole-cost-per-order
+below that of an algebraic power $f_0^m$ of one function (as opposed to $\C$- or
+$\Qlbar$-valued automorphic forms). We found none. Three pieces of evidence point the same way.
+None of them is a proof that no mirror exists.
+\begin{enumerate}[label=(\roman*)]
+\item In the factorials of Section \ref{ss:mlocal}, the step from $n$ to $n+1$ adds one graph
+  of Frobenius and raises the rest to the power $q$. The multiplicity comes from these powers,
+  and an algebraic power of one function gives nothing in a balance of Stepanov's kind.
+\item \emph{Computation} (\texttt{w3\_h2.gp}). Take the curve $E$ of Example \ref{ex:genus1}
+  over $\F_{16}$ (here $q=16=(g_E+1)^4$ sits at the boundary of Bombieri's strict range
+  $q>(g_E+1)^4$), $M=4$, the functions $1,x,y$ in the role of $a_i$, and $b_i$ with poles of
+  order at most $\mu$ at infinity. The kernel of Bombieri's comparison map (defined over $\F_2$,
+  so its rank survives scalar extension) is zero for $\mu\le5$ and has dimension $2$ for
+  $\mu=6$. A first kernel tensor over $\F_2$ is
+  $T=1\otimes(y+x^3+x^2+x)+x\otimes x^2+y\otimes1$. The computed root
+  $g=\sum_i a_i b_i^{\,4}$ has pole order $24$ at infinity and $24$ simple affine zeros on
+  $E(\F_{16})$; the auxiliary function $f=g^4$ of Bombieri's proof has pole order $96$ and
+  vanishes to order $4$ at each of those $24$ points. Let $\Frob_4$ denote the relative $4$-th
+  power Frobenius acting on the second tensor factor (with the tensor taken over $\F_2$). The
+  tensor $T$ is not of the form $(1\otimes\Frob_4)(S)$ for a function $S$ with poles only at
+  infinity that vanishes on the diagonal: in the basis $1,x,y$ of the first factor, each second
+  factor of such a twist is a fourth power of a function regular off infinity, so its pole
+  order is $0$ or at least $4\cdot2=8$, whereas in $T$ the second factor of $1$ has pole order
+  $6$. In genus $0$ the smallest kernel tensor admits such a factorization. Thus in genus $1$
+  this excludes the proposed tensor factorization $T=(1\otimes\Frob_4)(S)$ (not every possible
+  representation of $g$ or $f$ by some other graph evaluation). In this computation we found no
+  shared mechanism beyond the trivial fact that a function that is zero on the diagonal is zero
+  at the fixed points of a graph; the one shared statement that survives is a renaming (the
+  verdict of the first round of the test, part S6 of the supplement \cite{supp}).
+\item \emph{Legs.} A shtuka with $r$ legs is a candidate for $r$ different modifications.
+  For unitary shtukas attached to an \'etale double cover in odd characteristic, rank $n$, and
+  an injective (non-singular) Hermitian index $a$, Feng, Yun and Zhang prove that the degree of
+  a \emph{virtual} special cycle with $r$ legs equals the normalized central derivative
+  $(\log q)^{-r}\partial_s^r(q^{ds}\widetilde E_a)\big|_{s=0}$ of the corresponding
+  Siegel--Eisenstein Fourier coefficient, and they express this degree as ``the trace of
+  Frobenius composed with the rth power of an endomorphism C on the direct image complex''
+  \cite[Section~1]{fyz} (the operator $C^r$ computes the degree under a trace; it does not make
+  the geometric modifications identical). Moreover, conditional on their Conjecture~1.2.1
+  (modularity), Chen and Howard \cite{chenhoward} construct a \emph{single} arithmetic theta
+  lift on $\mathrm{Sht}^r_{U(n)}$ carrying $r$ legs, showing directly that leg count $r$ is a
+  parameter even for one arithmetic lift rather than a mirror of chain length $m$. One lift of
+  the Lean proof changes the group, and its gain is a valuation of values (above). In our
+  reading these are different types. For coincident legs in the Carlitz tensor power tested,
+  Thakur notes that ``the matrix $\Phi$ for $C^{\otimes n}$ is just the scalar matrix
+  $(t-\theta)^n$'' \cite{thakur} (this describes one tensor power, not every collision of
+  legs). Over number fields, Feng, Yun and Zhang remark at the time of writing that ``When
+  $r>1$, no analogue of the spaces $\mathrm{Sht}^r_{U(n)}$ is presently known'' \cite{fyz}.
+  Finally, our jet valuations are not presented as Kudla--Rapoport intersection lengths, and the
+  tested index assignment does not match (part S6 of the supplement \cite{supp}); different
+  variables rule out a literal identification, though not a comparison theorem.
+\end{enumerate}
+
+\subsection{Twists}\label{ss:mtwist}
+
+\begin{proposition}[elementary fibre count for a double cover]\label{prop:twistcount}
+Let $\pi\colon X\to\mathbb P^1$ be a separable double cover of smooth projective curves over
+$\F_q$ with nontrivial deck involution $s$ defined over $\F_q$, and let $F$ be the
+$q$-Frobenius on $X(\overline\F_q)$. For an automorphism $g$ put
+$N(g)=\#\{x\in X(\overline\F_q):F(x)=g(x)\}$. Then $N(\mathrm{id})+N(s)=2(q+1)$.
+\end{proposition}
+
+\begin{proof}
+The maps $F$ and $s$ commute, $\pi\circ F=F\circ\pi$ and $\pi\circ s=\pi$. If $F(x)=x$ or
+$F(x)=s(x)$, then $\pi(x)$ is fixed by $F$, so $\pi(x)\in\mathbb P^1(\F_q)$. Fix
+$y\in\mathbb P^1(\F_q)$ (including infinity, and in any characteristic including $2$). Its fibre
+$\{x,s(x)\}$ is stable under $F$. If $x\ne s(x)$, then $F$ fixes both points or exchanges them:
+the fibre contributes $(2,0)$ or $(0,2)$ to $(N(\mathrm{id}),N(s))$. If $x=s(x)$ (a branched
+fibre), then $F(x)=x=s(x)$, and the fibre contributes $(1,1)$. So every fibre adds $2$, and
+there are $q+1$ fibres.
+\end{proof}
+
+\begin{remark}[one twist suffices for a double cover]\label{rem:onetwist}
+Let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over $\F_q$ with
+$q=p^{2a}>(g+1)^4$, $M=p^a=\sqrt q$, and a separable double cover $\pi\colon X\to\mathbb P^1$
+as in Proposition \ref{prop:twistcount}. Assume that $s$ fixes a rational pole $P_0\in X(\F_q)$
+(for example, the unique point over infinity). In Bombieri's proof \cite{bombieri,vanbommel},
+one chooses $a_i\in L(\ell P_0)$ and $b_i\in L(nP_0)$ (defined over $\F_q$) to form the
+auxiliary function $f=\bigl(\sum_i a_i b_i^{\,q/M}\bigr)^M=\sum_i a_i^M b_i^{\,q}$, and applies
+the comparison map $\delta(f)=\sum_i a_i^M b_i\in L((\ell M+n)P_0)$. Replace $\delta$ by
+$\delta_s(f)=\sum_i a_i^M\,(b_i\circ s)$. Since $s(P_0)=P_0$, $b_i\circ s$ has the same target
+pole bound as $b_i$, so $\delta_s$ lands in $L((\ell M+n)P_0)$ and the dimension count does not
+change. If $F(x)=s(x)$ and $x\ne P_0$, then $b(x)^q=b(Fx)=b(sx)$ for every $b$ defined over
+$\F_q$, so $f(x)=\delta_s(f)(x)$; hence a function $f$ in $\ker\delta_s$ vanishes at $x$, and
+because $f$ is an $M$-th power it vanishes there to order \emph{at least} $M$. Thus Bombieri's
+upper bound $N(s)\le q+1+(2g+1)\sqrt q$ \cite{vanbommel} holds for $N(s)$, and subtracting from
+$2(q+1)$ in Proposition \ref{prop:twistcount} gives the lower bound
+$N(\mathrm{id})\ge q+1-(2g+1)\sqrt q$. This one-twist argument is specific to double covers:
+for general Galois covers, Section~III of \cite{bombieri} (see also \cite{vanbommel}) sums
+twisted upper bounds over the Galois group using Frobenius substitutions, not a single
+involution. We claim nothing new here. The point is the shape in the double-cover case:
+\emph{one} twist, $s\circ\Frob$, fixed by the geometry.
+\end{remark}
+
+\emph{In the Lean proof} (reading of the Lean proof). A regular family has one $m$-fold twist
+$\theta(\iota)$ for each pair $\iota$ of a prime $l$ and an isomorphism $\C\simeq\Qlbar$
+(\lean{IsRegularFamily}, \lean{New/Determinant/Twist/FitTwists.lean}, lines 215--229). In this
+definition, coprimality of the norm of the modulus of $\theta(\iota)$ to $l$
+(\lean{HasSmallRatios.coprime}, line 220) is the \emph{allowance} condition linking
+$\theta(\iota)$ to $l$, while the height bounds (\lean{HasSmallRatios}) and the shared prime
+budgets (\lean{IsDenominatorBound}) constrain the choices across places. The existence proof
+chooses one twist for each $\iota$ separately (\lean{New.exists_isRegularFamily},
+\lean{New/Congruences/FitTwistsExist.lean}, lines 515--536: \texttt{choose $\theta$ \dots\
+using h\_twist}); this proves existence, not canonicity or distinctness across places. Each
+choice comes with a bound for denominators in terms of a bound for the length of Selmer groups
+(the term \lean{twistError} in the same lines). The auxiliary primes come from Chebotarev's
+theorem in a form of which the file says: ``Only existence is proved''
+(\lean{Lib/ClassField/Global/Chebotarev.lean}, line 17).
+
+\emph{The mirror: not found.} For a double cover, Bombieri's lower bound uses one twist,
+$s\circ\Frob$, and the geometry fixes it (Remark \ref{rem:onetwist}). The Lean proof of the
+lower bound uses a place-indexed regular family of twists, found by existence. In our reading,
+Bombieri's twist $s\circ\Frob$ is the mirror of the \emph{partner} $-p^e\tau$ of the gain
+(Remark \ref{rem:mirrorfrob}), not of the regular family: both are Frobenius composed with an
+involution, and both are fixed by the place. Section \ref{sec:trivial} shows that the trivial
+family is not regular, so Theorem \ref{thm:C} does not apply to it. We found no object over a
+function field that does the work of the regular family. A transfer of the Lean proof to a
+function field $\F_q(X)$ that keeps coefficients in $\C$ or $\Qlbar$ still carries a product
+formula over the coefficient primes $l$ (a separate regime from characteristic-$p$ curve
+geometry); we did not test a transfer with coefficients in a function field.

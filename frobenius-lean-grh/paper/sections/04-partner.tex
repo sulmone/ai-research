@@ -1,0 +1,457 @@
+\section{First note: the unit at the Frobenius partner}\label{sec:partner}
+
+\emph{Place in the question.} This section is clause (a): the unit sits at the place
+$-p\tau$, which is complex conjugation composed with the Frobenius of $p$. Its mirror is the
+set of twisted fixed points $\Frob^k=s$ (Remark \ref{rem:mirrorfrob}). Bombieri's one twist
+$s\circ\Frob$ (Remark \ref{rem:onetwist}) has the same shape.
+
+We apply Theorems \ref{thm:pcurv}, \ref{thm:B} and \ref{thm:lift} to the theta functions of the
+Lean proof. The setting is that of \cite{grhlean}, in our notation.
+
+\subsection{One curve}\label{ss:onecurve}
+
+Let $d$ be a prime with $d\equiv7\pmod 8$, $K=\Q(\sqrt{-d})\subset\C$, and $p\ge5$ a prime that
+is inert in $K$. Let $\Lambda_0=\Omega_0\cO_K$ be a lattice with complex multiplication by
+$\cO_K$, and $t$ a point of $\tfrac12\Lambda_0$ that is not in $\Lambda_0$. We fix the scale
+$\Omega_0$ by $\wp''(t)=2$. Put $e=\wp(t)$ and
+\[
+  x(z)=\wp(z+t)-e,\qquad Y(z)=\tfrac12\wp'(z+t).\qquad\text{Then}\quad
+  Y^2=x^3+3e\,x^2+x. \tag{$E_0$}
+\]
+The point $z=0$ is $(0,0)$, the point $z=t$ is the point at infinity, and $dx/(2Y)=dz$. As
+a group, ($E_0$) has the point $(0,0)$ as its origin; the point at infinity of the cubic is
+the point $t$ of order $2$.
+
+\begin{lemma}[an unramified model]\label{lem:model}
+\textup{(a)} The number $u=9e^2$ is integral over $\Z[\tfrac12]$, and
+$(u-4)\bigl(j-256(u^2-5u+7)\bigr)=256$ with $j=j(\cO_K)$. So $u-4$ is a unit at every odd
+prime.
+\textup{(b)} For every embedding $\varepsilon$ of the field of algebraic numbers in an
+algebraic closure of $\Q_p$, the number $\varepsilon(e)$ lies in the maximal unramified
+extension of $\Q_p$.
+\end{lemma}
+
+\begin{proof}
+(a) The $j$-invariant of ($E_0$) is $256(u-3)^3/(u-4)$, and $j$ is an algebraic integer. So
+$256(u-3)^3=j\,(u-4)$. This is a monic equation for $u$ over $\Z[\tfrac12][j]$. With
+$(u-3)^3=(u-4)^3+3(u-4)^2+3(u-4)+1$ it becomes the stated identity.
+
+(b) \emph{A model with good reduction.} Let $H=K(j)$, and let $\mathfrak P$ be the prime of
+$H$ above $p$ that $\varepsilon$ defines. The field $H$ is the Hilbert class field of $K$. So
+$H_{\mathfrak P}$ is unramified over $\Q_p$. Let $v$ be its valuation, with $v(p)=1$. Take a
+curve $E'\colon y^2=x^3+ax+b$ over $H$ with invariant $j$, with $a$ and $b$ integral at
+$\mathfrak P$, and with the least possible $\mu=v(\Delta)$ (scale by powers of $p$). Its
+complex multiplication by $\cO_K$ is defined over $H$. Because $j$ is integral and $p\ge5$,
+$v(a^3)\ge\mu$ and $v(b^2)\ge\mu$; and $\mu<12$, because $\mu$ is the least. Let
+$\varpi^{12}=p$, and let $H'$ be the maximal unramified extension of $H_{\mathfrak P}$ with
+$\varpi$ adjoined. Over $H'$ the curve $Y^2=X^3+(a/\varpi^{4\mu})X+b/\varpi^{6\mu}$, with
+$x=\varpi^{2\mu}X$ and $y=\varpi^{3\mu}Y$, has integral coefficients and a unit discriminant.
+Let $\tilde E$ be its reduction. Let $\zeta$ be a primitive $12$-th root of unity. The
+generator $\varpi\mapsto\zeta\varpi$ of the Galois group
+of $H'$ over the maximal unramified extension acts on $\tilde E$ by the automorphism
+$\gamma\colon(X,Y)\mapsto(\xi^2X,\xi^3Y)$ with $\xi=\zeta^{-\mu}$. Its order is
+$12/\gcd(12,\mu)$. The automorphism $\gamma$ commutes with the reductions of the
+endomorphisms of $E'$, because these are defined over $H_{\mathfrak P}$. The centralizer of
+$K$ in $\End(\tilde E)\otimes\Q$ is $K$, because this algebra is $K$ or a quaternion algebra.
+So $\gamma$ is a root of unity of $K$, that is $\gamma=\pm1$. Hence $\mu=0$ or $\mu=6$. If
+$\mu=6$, the twist $y^2=x^3+(a/p^2)x+b/p^3$ of $E'$ by $\sqrt p$ has integral coefficients
+and a unit discriminant. In both cases there is an elliptic curve $E_1$ over $H$ with the
+invariant $j$ and an equation $y^2=x^3+a_4x+a_6$ whose coefficients are integral at
+$\mathfrak P$ and whose discriminant is a unit at $\mathfrak P$. (This is a case of the
+theorem of Serre and Tate on good reduction and complex multiplication \cite{serretate}.)
+
+\emph{Comparison with ($E_0$).} This step is algebra; no period enters. Over an algebraically
+closed field of characteristic not $2$, a cubic curve with the point at infinity as origin
+and a point $P$ of order $2$ has an equation $y^2=x^3+a'x^2+b'x$ with $P=(0,0)$. The equation
+is unique up to $x\mapsto\lambda^2x$, $y\mapsto\lambda^3y$, which replaces $(a',b')$ by
+$(a'/\lambda^2,b'/\lambda^4)$. So if $b'=1$, then $a'$ is unique up to the sign. For ($E_0$)
+with the point $(0,0)$ this number is $3e$. The curves ($E_0$) and $E_1$ have the same
+invariant. So there is an isomorphism $\psi$ of ($E_0$) to $E_1$ over the field of algebraic
+numbers that respects the points at infinity. Let $\psi((0,0))=(r,0)$. The number $r$ is a
+root of $x^3+a_4x+a_6$. This polynomial is separable modulo $\mathfrak P$, because its
+discriminant is a unit. So $\varepsilon(r)$ is integral and lies in the maximal unramified
+extension of $\Q_p$. The translation $x\mapsto x+r$ gives the equation
+$y^2=x^3+3r\,x^2+b_1x$ for $E_1$ with the point $(r,0)$, where $b_1=3r^2+a_4$ is the
+derivative of the cubic at $r$. So $\varepsilon(b_1)$ is a unit. Let $w^4=b_1$. Then
+$\varepsilon(w)$ lies in the maximal unramified extension, because $p$ is odd. By the
+uniqueness, $3e=\pm3r/w^2$. So $\varepsilon(e)=\pm\varepsilon(r/w^2)$ lies in the maximal
+unramified extension. (In this step the cubic ($E_0$) has the point at infinity, the point
+$t$, as its origin, and the group origin $z=0$ is the marked point of order $2$. The
+translation by $t$ exchanges the two points.) The supplement has the same proof
+\cite[S1, Lemma~1.0]{supp}.
+\end{proof}
+
+Part (b) matters. For $d=9239$ and $p=19$, $48$ of the $139$ conjugates of $j(\cO_K)$ are
+congruent to $1728$ modulo $19$, and then one of the three values of $u$ is $0$ modulo $19$.
+Its valuation is $2$, an even number, as (b) predicts (computation B2).
+
+Let $A_0$ be the area of $\C/\Lambda_0$ and $H_0(l,z)=(\pi/A_0)\,\conj{l}\,z$. Let $\sigma_H$
+be the odd entire function with $\sigma_H'(0)=1$ and
+$\sigma_H(z+l)=\epsilon(l)\exp\bigl(H_0(l,z)+\tfrac12H_0(l,l)\bigr)\sigma_H(z)$ for
+$l\in\Lambda_0$, with $\epsilon(l)=\pm1$. It is the sigma function of Weierstrass times
+$\exp(-s_0z^2/2)$ for a constant $s_0$. The theta function of one curve in the Lean proof is
+\[
+  \theta_0(z)=\exp(-H_0(t,z))\cdot\sigma_H(z+t)/\sigma_H(t).
+\]
+It satisfies $\theta_0(z+l)=\chi_0(l)\exp\bigl(H_0(l,z)+\tfrac12H_0(l,l)\bigr)\theta_0(z)$ for
+$l\in\Lambda_0$ with $\chi_0(l)=\pm1$; $\theta_0(0)=1$; its zeros are simple and are the points
+of $t+\Lambda_0$; and $\theta_0(-z)=\theta_0(z)$.
+
+\subsection{The abelian scheme and its theta function}\label{ss:scheme}
+
+Let $q_1\ge1$ be an integer all of whose prime divisors divide $d+1$. These primes split in
+$K$. So $p\nmid q_1$ and $d\nmid q_1$. Let $E=K(\zeta_{q_1})$. The prime $p$ is unramified in
+$E$, and $K$ is linearly disjoint from $\Q(\zeta_{q_1})$. The set $\Phi=\Hom_K(E,\C)$ is a CM
+type of $E$, and $\Phi\cong(\Z/q_1)^\times$: the place $a$ sends $\zeta_{q_1}$ to
+$\zeta_{q_1}^a$. Fix $n\ge1$. Let $V=E^n$ with the Hermitian form
+$h(v,w)=\sum_cv_c\conj{w_c}$, and $V_\C=\C^{\Phi\times[n]}$ with the coordinates $z_x$,
+$x=(\tau,c)$. Let $\jmath\colon V\to V_\C$, $\jmath(v)_{\tau,c}=\tau(v_c)$.
+
+A \emph{$p$-integral resolution} is a finite family of vectors $u_j\in V$ with integers
+$m_j\ge0$ such that
+\begin{itemize}[leftmargin=3.2em]
+\item[(R1)] every coordinate of every $u_j$ is integral at all places of $E$ above $p$;
+\item[(R2)] $\sum_jm_j\,\jmath(u_j)_x\,\conj{\jmath(u_j)_y}=\delta_{xy}$ for all
+  $x,y\in\Phi\times[n]$.
+\end{itemize}
+(In the Lean proof these are \lean{IsIntegralAbove} and \lean{IsResolution}.) Put
+$u_j^\dagger(z)=\sum_x\conj{\jmath(u_j)_x}\,z_x$. The theta function of the resolution
+(\lean{thetaProd} in the Lean proof) is
+\[
+  \theta(z)=\prod_j\theta_0\bigl(u_j^\dagger(z)\bigr)^{m_j},\qquad z\in V_\C .
+\]
+Let $\fd$ be the different of $E/K$, and
+\[
+  M=\{v\in V:\ h(v,u_j)\in\fd^{-1}\text{ for all }j\},\qquad\Lambda=\Omega_0\cdot\jmath(M),
+  \qquad H(\lambda,z)=\frac{\pi}{A_0}\sum_x\conj{\lambda_x}\,z_x .
+\]
+
+\begin{lemma}\label{lem:law}
+\textup{(a)} $M$ is an $\cO_E$-lattice in $V$, and $M\otimes\Z_{(p)}=\cO_{E,(p)}^n$.
+\textup{(b)} For $v\in V$: $u_j^\dagger(\jmath(v))=\Tr_{E/K}h(v,u_j)$. So
+$u_j^\dagger(\Lambda)\subseteq\Lambda_0$.
+\textup{(c)} $\theta(z+\lambda)=\chi(\lambda)\exp\bigl(H(\lambda,z)+\tfrac12H(\lambda,\lambda)
+\bigr)\theta(z)$ for $\lambda\in\Lambda$, with $\chi(\lambda)=\pm1$.
+\textup{(d)} $\theta(0)=1$ and $\theta(-z)=\theta(z)$.
+\end{lemma}
+
+\begin{proof}
+(b) $\sum_{\tau,c}\conj{\tau(u_{j,c})}\,\tau(v_c)=\sum_\tau\tau(h(v,u_j))$. The trace of an
+element of $\fd^{-1}$ is in $\cO_K$.
+(a) By (R2) and (b), $v=\sum_jm_j\Tr_{E/K}h(v,u_j)\cdot u_j$ for all $v\in V$. So the $u_j$
+span $V$, and $M$ is a lattice. The different $\fd$ is trivial at $p$. If
+$v\in\cO_{E,(p)}^n$, then $h(v,u_j)$ is $p$-integral by (R1). If $v\in M$, then the formula
+for $v$ and (R1) give $v\in\cO_{E,(p)}^n$.
+(c) By (b) and the law of $\theta_0$, the exponent is
+$\sum_jm_jH_0(u_j^\dagger\lambda,u_j^\dagger z)=(\pi/A_0)\sum_{x,y}\bigl[\sum_jm_j\,
+\jmath(u_j)_x\conj{\jmath(u_j)_y}\bigr]\conj{\lambda_x}\,z_y$, and (R2) makes it
+$H(\lambda,z)$. (d) follows from the properties of $\theta_0$.
+\end{proof}
+
+\emph{The integral model.} Let $F=E(e,\sqrt{u-4})\subset\C$. It contains $j$ and the
+coordinates of the points of order $2$ of ($E_0$). The field $F$ is unramified at $p$, by
+Lemma \ref{lem:model}. Fix a place of $F$ above $p$, and let $R$ be the completion of $\cO_F$
+there, with residue field $k$. So $R=W(k)$. The coefficients of ($E_0$) are in $R$, and its
+discriminant $16(u-4)$ is a unit. So ($E_0$) is an elliptic curve over $R$, with the section
+$(0,0)$ as its origin; the section at infinity, the point $t$, does not meet the origin, also
+modulo $p$. All its
+endomorphisms are defined over $F$, because $K\subseteq F$. Let $\cA=M\otimes_{\cO_K}E_0$ (the tensor construction of
+Serre). It is an abelian scheme over $R$ with $\cA(\C)=V_\C/\Lambda$. The $\cO_K$-linear map
+$v\mapsto\Tr_{E/K}h(v,u_j)$, $M\to\cO_K$, gives a homomorphism $u_j^\dagger\colon\cA\to E_0$.
+Put $\Theta=\sum_jm_j\,(u_j^\dagger)^*[t]$, a relative effective Cartier divisor on $\cA/R$. It
+is symmetric, and $\divv\theta=\Theta$ on $\cA(\C)$. The zero section of $\cA$ does not meet
+$\Theta$, also modulo $p$. Let $L=\cO(\Theta)$; then $\varphi_L$ is the polarization with the
+Riemann form $H$. On $\Lambda=\Omega_0\,\jmath(M)$ this form is the Riemann form $H_0$ of the
+principal polarization of $E_0$, composed with the Hermitian form $\Tr_{E/K}h$ on $M$; this
+form has values in $\cO_K$ on $M$, by (R2). It is unimodular on
+$M\otimes\Z_{(p)}=\cO_{E,(p)}^n$ (Lemma \ref{lem:law}\,(a)), because the different of $E/K$
+is prime to $p$ (duality for the trace). So the degree
+of $\varphi_L$ is prime to $p$, and
+\[
+  \Lie(\cA/R)=M\otimes_{\cO_K}\Lie(E_0/R)=\bigoplus_{x\in\Phi\times[n]}R\cdot\partial_x,
+  \qquad\partial_x=\partial/\partial z_x .
+\]
+So the coordinate derivations $\partial_{\tau,c}$ are generators of the eigenlines of
+$\Lie(\cA/R)$, and the coordinates $z_x$ are coordinates as in Section \ref{sec:lift}.
+
+\emph{Endomorphisms and adjoints.} Let
+$\fA=\End_{\cO_K}(\cO_{E,(p)}^n)=\End_{\cO_K}(M)\otimes\Z_{(p)}$. It acts on $\Lie(\cA/R)$ and
+on $\Lie(A_k)$. For $\alpha\in\fA$ let $\alpha^*$ be the adjoint for the $\cO_K$-Hermitian
+form $\Tr_{E/K}h$. (In Section \ref{sec:pcurv} this adjoint is written $\alpha^\dagger$, and
+$\alpha^*$ is the pull-back of extensions there. In this section $\alpha^*$ is always the
+adjoint.) This form is unimodular on $\cO_{E,(p)}^n$, so $\alpha^*\in\fA$, and
+$H(\alpha\lambda,z)=H(\lambda,\alpha^*z)$ on $V_\C$. Three cases matter: a scalar
+$a\in\cO_E$, with $a^*=\bar a$ and $a\,\partial_{\tau,c}=\tau(a)\,\partial_{\tau,c}$; the
+coordinate projector $P_c$, with $P_c^*=P_c$; and a unitary $U\in\fA$ ($U^*U=1$), which need
+not be $E$-linear.
+
+\subsection{The hypotheses hold}
+
+\begin{lemma}\label{lem:units}
+Let $N\ge1$. For $i=1,\dots,r$ let $L_i(z_1,\dots,z_N)=\sum_k\alpha_{ik}z_k$ with
+$\alpha_{ik}\in\End_{\cO_K}(M)$, and let $\epsilon_i=\pm1$. Assume that
+$f=\prod_i\theta(L_i(z))^{\epsilon_i}$ is periodic for $\Lambda^N$. Then $f$ is a rational
+function on $\cA^N$, it is a unit of $\cO_{\cA^N,o}$, and $f(0)=1$.
+\end{lemma}
+
+\begin{proof}
+The function $f$ is meromorphic on the complex torus $\cA^N(\C)$. So it is a rational function
+over $\C$. Its divisor $\sum_i\epsilon_iL_i^*\Theta$ is defined over $F$, and $f(0)=1$. So $f$
+is defined over $F$. On the regular scheme $\cA^N$ the special fibre is the only vertical prime
+divisor. So $\divv f=\sum_i\epsilon_iL_i^*\Theta+m\cdot[\cA^N_k]$ for an integer $m$. No
+$L_i^*\Theta$ contains $o$, because $L_i(o)$ is the origin and the origin is not on $\Theta$.
+So $f=p^m\cdot(\text{unit})$ at $o$. The zero section passes through $o$, and $f=1$ on it. So
+$m=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:units}
+Put $B(X,Z)=\theta(X+Z)/(\theta(X)\theta(Z))$.
+\textup{(a)} The cube quotient
+$G(x,y,z)=B(x+y,z)/(B(x,z)B(y,z))$ of $\theta$ is a rational function on $\cA^3$ and a unit of
+$\cO_{\cA^3,o}$.
+\textup{(b)} For $\alpha\in\End_{\cO_K}(M)$ with $\alpha^*\in\End_{\cO_K}(M)$, the function
+$R_\alpha(X,Z)=B(\alpha X,Z)/B(X,\alpha^*Z)$ is a rational function on $\cA^2$ and a unit of
+$\cO_{\cA^2,o}$.
+\end{corollary}
+
+\begin{proof}
+By Lemma \ref{lem:law}\,(c), $B(X+\lambda,Z)=\exp(H(\lambda,Z))B(X,Z)$, and $B$ is symmetric.
+(a) The factor $\exp(H(\lambda,\cdot))$ of a translation in $x$ cancels, because
+$(x+y+z)+x-(x+y)-(x+z)=0$. The same holds for $y$ and $z$.
+(b) $B(\alpha X+\alpha\lambda,Z)/B(X+\lambda,\alpha^*Z)
+=\exp\bigl(H(\alpha\lambda,Z)-H(\lambda,\alpha^*Z)\bigr)R_\alpha=R_\alpha$, and in the same
+way for a translation in $Z$. Apply Lemma \ref{lem:units}.
+\end{proof}
+
+\begin{lemma}[the Hessian is integral]\label{lem:hessian}
+$\kappa_2(\partial_x,\partial_y)\in R$ for all $x,y\in\Phi\times[n]$.
+\end{lemma}
+
+\begin{proof}
+Let $x=(\sigma,c)$, $y=(\tau,c')$ and $a\in\cO_E$. By Corollary \ref{cor:units}\,(b),
+$R_a$ is a unit of $\cO_{\cA^2,o}$. So
+$(\partial_x^{(X)}\partial_y^{(Z)}\log R_a)(0,0)\in R$. Now
+$\log R_a=\ell(aX+Z)-\ell(aX)-\ell(Z)-\ell(X+\bar aZ)+\ell(X)+\ell(\bar aZ)$, and
+$(aX)_x=\sigma(a)X_x$, $(\bar aZ)_y=\conj{\tau(a)}Z_y$. So the value is
+$\bigl(\sigma(a)-\conj{\tau(a)}\bigr)\cdot\kappa_2(\partial_x,\partial_y)$. The embeddings
+$\sigma$ and $\conj{\tau}$ of $E$ are different, because $\sigma\in\Phi$ and
+$\conj\tau\notin\Phi$. The prime $p$ is unramified in $E$. So their reductions
+$\cO_E\to k$ are different, and we can choose $a$ with $\sigma(a)-\conj{\tau(a)}\in R^\times$.
+\end{proof}
+
+So $\theta$ satisfies (H1) by Lemma \ref{lem:law}\,(d), (H2) by Corollary
+\ref{cor:units}\,(a), and (H3) by Lemma \ref{lem:hessian}. The reduction of its cube quotient
+is the cube function of the canonical section of $\cO(\Theta_k)$ on $A_k$: both are rational
+functions on $A_k^3$ with the divisor $\sum_I(-1)^{\abs I+1}m_I^*\Theta_k$ and with the value
+$1$ at the origin. (The divisor of $G$ on $\cA^3$ has no vertical component, by Lemma
+\ref{lem:units}; so its restriction to the special fibre is the divisor of the reduction.)
+The argument of
+Lemma \ref{lem:hessian} and the integrality of the third logarithmic derivatives from the cube
+are in \cite[Lemma~4.8]{axiom}. We write them here for the classical function $\theta$,
+because (H3) is a statement about this normalization.
+
+\subsection{The theorem}
+
+For $x=(\tau,c)$ and $y=(\sigma,c')$ in $\Phi\times[n]$ put
+\[
+  J(x,y)=(\partial_x^{\,p}\,\partial_y\,\theta)(0).
+\]
+We write $-p\tau$ for the product in $\Phi\cong(\Z/q_1)^\times$. Let
+$\beta=\beta_s$ be the pairing of Theorem \ref{thm:pcurv} on $A_k$, for the canonical section
+$s$ of $\cO(\Theta_k)$.
+
+\begin{theorem}[the first mixed jet at an inert prime]\label{thm:G}
+Let $\theta$ be the theta function of a $p$-integral resolution.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $J(x,y)\in R$.
+\item $J(x,y)\equiv0\pmod p$ unless $\sigma=-p\tau$ and $c'=c$.
+\item $J\bigl((\tau,c),(-p\tau,c)\bigr)\in R^\times$.
+\item $J(x,y)\bmod p=\beta(\bar\partial_x,\bar\partial_y)$. This number depends only on
+  $(A_k,\varphi_L)$ and on the two tangent vectors. Two $p$-integral resolutions give
+  abelian schemes that are connected by isogenies of degree prime to $p$, and these
+  isogenies respect the coordinates $z_x$ and the form $H$. So the number is the same for
+  every $p$-integral resolution. For a unitary
+  $U\in\fA$: $\bigl((U\partial_x)^p(U\partial_y)\theta\bigr)(0)\equiv J(x,y)\pmod p$.
+\end{enumerate}
+\end{theorem}
+
+The place $-p\tau$ is the \emph{Frobenius partner} of $\tau$: it is the place
+$a\mapsto\conj{\tau(\Frob_p(a))}$. Here $-\tau$ is the product in
+$\Phi\cong(\Z/q_1)^\times$: the $K$-linear place that agrees with the complex conjugate of
+$\tau$ on $\Q(\zeta_{q_1})$. (The complex conjugate embedding $\bar\tau$ itself is not
+$K$-linear, and it is not in $\Phi$.) The partner $-p\tau$ is the place $-\tau$ only when
+$p\equiv1\pmod{q_1}$.
+
+\begin{proof}
+\emph{The $p$-power map is zero on $\Lie(A_k)$.} This map is $p$-semilinear, and it commutes
+with $\fA$. For $a\in\cO_E$:
+$a\cdot\bar\partial_{\tau,c}^{[p]}=(a\bar\partial_{\tau,c})^{[p]}
+=\tau(a)^p\,\bar\partial_{\tau,c}^{[p]}$. The character $a\mapsto\tau(a)^p\bmod p$ of $\cO_E$
+is the reduction of the embedding $\tau\circ\Frob_p$. In
+$\Gal(E/\Q)=\Gal(K/\Q)\times(\Z/q_1)^\times$ the Frobenius of the inert prime $p$ is
+$(c_K,p)$. So $\tau\circ\Frob_p$ is not $K$-linear, and it is not in $\Phi$. The characters of
+$\cO_E$ on $\Lie(A_k)=\bigoplus_xk\,\bar\partial_x$ are the reductions of the elements of
+$\Phi$, and the reductions of different embeddings are different. So
+$\bar\partial_{\tau,c}^{[p]}=0$ for all $(\tau,c)$.
+
+\emph{The adjoint rule.} For $\alpha\in\End_{\cO_K}(M)$ with $\alpha^*\in\End_{\cO_K}(M)$,
+Corollary \ref{cor:units} gives, in $\cO_{\cA^3,o}$,
+\[
+  G(\alpha x,\alpha y,z)=G(x,y,\alpha^*z)\cdot
+  \frac{R_\alpha(x+y,z)}{R_\alpha(x,z)\,R_\alpha(y,z)} .
+\]
+Reduce modulo $p$, and take the logarithmic derivative in $z$ at $0$ in the direction $D'$:
+$g_{D'}(\alpha x,\alpha y)=g_{\alpha^*D'}(x,y)+\delta r(x,y)$, with
+$r(x)=(D'^{(z)}\log\bar R_\alpha)(x,0)$ regular at the origin. The left side is the factor
+system of the pull-back of the extension $P_{\cl(D')}$ by $\alpha$. So this pull-back has the
+class $\cl(\alpha^*D')$, where $\alpha^*$ is the adjoint, and Theorem \ref{thm:B}\,(2) gives
+$\beta(\alpha D,D')=\beta(D,\alpha^*D')$. For $\alpha\in\fA$ choose an integer $m$ prime to
+$p$ with $m\alpha,m\alpha^*\in\End_{\cO_K}(M)$. Then
+$m^p\beta(\alpha D,D')=\beta(m\alpha D,D')=\beta(D,m\alpha^*D')=m\,\beta(D,\alpha^*D')$, and
+$m^p\equiv m$. So
+\begin{equation}\label{eq:adjoint}
+  \beta(\alpha D,D')=\beta(D,\alpha^*D')\qquad
+  \text{for all }\alpha\in\fA\text{ and }D,D'\in\Lie(A_k).
+\end{equation}
+
+\emph{Parts (1) and (4).} Theorem \ref{thm:lift} gives $J(x,y)\in R$ and
+$J(x,y)\equiv\beta(\bar\partial_x,\bar\partial_y)\pmod p$, where
+$\beta=-B(\cdot,\cl(\cdot))$ depends only on $A_k$ and on $\cl=\pm d\varphi_L$. Let $\theta'$ come
+from a second $p$-integral resolution, with the lattices $M'$ and $\Lambda'$. By Lemma
+\ref{lem:law}, $M'_{(p)}=M_{(p)}$, and $\theta'$ has the same Hermitian form $H$. Let
+$\cA''=(M\cap M')\otimes_{\cO_K}E_0$. The isogenies $\cA''\to\cA$ and $\cA''\to\cA'$ have
+degree prime to $p$. They are isomorphisms on Lie algebras and on formal groups, they respect
+the coordinates $z_x$, and the two pulled-back polarizations of $\cA''$ are equal. So both
+$\theta$ and $\theta'$ satisfy (H1) to (H3) on $\cA''$, and both jets are congruent to the
+same $\beta$ of $(A''_k,\varphi)$. For a unitary $U\in\fA$, Theorem \ref{thm:lift} applies to
+$D=U\partial_x$ and $D'=U\partial_y$, and \eqref{eq:adjoint} gives
+$\beta(U\bar\partial_x,U\bar\partial_y)=\beta(\bar\partial_x,U^*U\bar\partial_y)
+=\beta(\bar\partial_x,\bar\partial_y)$.
+
+\emph{Part (2).} By \eqref{eq:adjoint} with $\alpha=a\in\cO_E$,
+\[
+  \tau(a)^p\,\beta(\bar\partial_{\tau,c},\bar\partial_{\sigma,c'})
+  =\beta(a\bar\partial_{\tau,c},\bar\partial_{\sigma,c'})
+  =\beta(\bar\partial_{\tau,c},\bar a\,\bar\partial_{\sigma,c'})
+  =\sigma(\bar a)\,\beta(\bar\partial_{\tau,c},\bar\partial_{\sigma,c'}).
+\]
+Here $\bar\sigma$ is the embedding $a\mapsto\sigma(\bar a)=\conj{\sigma(a)}$. If
+$\beta\ne0$, then $\tau\circ\Frob_p$ and $\bar\sigma$ have the same reduction. So they are
+equal, and $\sigma=\conj{\tau\circ\Frob_p}=(c_K,p)(c_K,-1)\tau=-p\tau$. By
+\eqref{eq:adjoint} with the projector $P_c$,
+$\beta(\bar\partial_{\tau,c},\bar\partial_{\sigma,c'})
+=\beta(P_c\bar\partial_{\tau,c},\bar\partial_{\sigma,c'})
+=\beta(\bar\partial_{\tau,c},P_c\bar\partial_{\sigma,c'})=0$ for $c'\ne c$.
+
+\emph{Part (3).} We have $\bar\partial_{\tau,c}\neq0$, and its $p$-th power is zero. By
+Theorem \ref{thm:B}\,(4) there is a class $c_*$ with $B(\bar\partial_{\tau,c},c_*)\neq0$. The
+degree of $\varphi_L$ is prime to $p$. So $c_*=\cl(D')$ for some
+$D'=\sum_y\lambda_y\bar\partial_y$ (Theorem \ref{thm:B}\,(3)). Then
+$\sum_y\lambda_y\,\beta(\bar\partial_{\tau,c},\bar\partial_y)\neq0$. By part (2) only
+$y=(-p\tau,c)$ contributes. So $\beta(\bar\partial_{\tau,c},\bar\partial_{-p\tau,c})\neq0$.
+\end{proof}
+
+\emph{The residue is the same for all coordinates.} A permutation of the $n$ coordinates of
+$\cO_{E,(p)}^n$, and an element $g$ of $\Gal(E/K)$ that acts on each coordinate, are unitary
+elements of $\fA$. They act on $V_\C$ by permutations of the coordinates:
+$\jmath(gv)_{\tau,c}=\jmath(v)_{\tau g,c}$. These permutations are transitive on
+$\Phi\times[n]$, and they respect the partner relation, because $\Gal(E/K)$ is commutative.
+So, by Theorem \ref{thm:G}\,(4), the residue of $J\bigl((\tau,c),(-p\tau,c)\bigr)$ modulo
+$p$ is the same for all $(\tau,c)$.
+
+\begin{example}[the benchmark]\label{ex:benchmark}
+Let $d=9239$, $p=19$, and let $q_1$ be a multiple of $18480=2(d+1)$ with the prime divisors
+$2,3,5,7,11$. The prime $19$ is inert in $K$, and $-19\not\equiv-1\pmod{q_1}$. So, at every
+place above $19$ and for every $c$, the number
+$\partial_{1,c}^{\,19}\partial_{-19,c}\theta(0)$ is a $19$-adic unit, and
+$\partial_{1,c}^{\,19}\partial_{-1,c}\theta(0)$ is divisible by $19$.
+\end{example}
+
+\begin{remark}\label{rem:general}
+The proof uses the resolution only through Lemma \ref{lem:law}. It uses no normal form of the
+theta function, no coordinates of Lubin and Tate, no logarithm of the formal group beyond the
+choice of the coordinates $z_x$, and no classification of $p$-divisible groups. We expect
+that the same proof gives the partner $\sigma=c\circ\Frob_p\circ\tau$ in this situation: an
+abelian scheme with complex multiplication by $\cO_E$ and good reduction at an unramified
+$p$; a polarization of degree prime to $p$ whose Rosati involution is the complex conjugation
+of $E$; a symmetric theta function of this polarization that satisfies (H1) to (H3), and
+whose cube quotient reduces to the cube function of a section on the special fibre; and a
+place $\tau$ such that $\Frob_p\circ\tau$ is not in the CM type. Here $c$ is the complex
+conjugation. To define $\Frob_p\circ\tau$, fix an embedding $\varepsilon$ of the field of
+algebraic numbers in an algebraic closure of $\Q_p$. The embedding $\varepsilon\circ\tau$
+of $E$ has values in the maximal unramified extension of $\Q_p$, and $\Frob_p\circ\tau$
+is the embedding $\tau_1$ of $E$ in $\C$ such that $\varepsilon\circ\tau_1$ is
+$\varepsilon\circ\tau$ followed by the Frobenius of that extension. We did not write this
+generalization in detail, and we do not claim it.
+\end{remark}
+
+\subsection{Computations}\label{ss:computations}
+
+All computations are exact (PARI/GP 2.15.4). They are checks; no proof uses them. The scripts
+and logs are in \cite{supp}.
+
+\begin{center}
+\begin{tabular}{@{}lL{0.86\textwidth}@{}}
+\toprule
+B1 & The $139$ conjugates of $j(\cO_K)$ for $d=9239$ reduce at $19$ to the two supersingular
+  invariants: the class polynomial is $(X-18)^{48}(X-7)^{91}$ modulo $19$.\\
+B2 & Lemma \ref{lem:model}\,(b): Newton polygons at $p$ of $j-1728$, $u$ and $u-4$ over all
+  conjugates, in $97$ runs ($d=9239$ with several inert primes; all prime $d\equiv7\bmod8$,
+  $d<200$, with inert $p\equiv3\bmod4$, $p<120$). No odd valuation occurs.\\
+V1 & $D^{p-1}x=\mathsf A\,x+c_0$ on every curve $y^2=x^3+ax+b$ over $\F_p$, $5\le p\le47$,
+  with $c_0\ne0$ on every supersingular model.\\
+V2 & Three CM curves over $\Q$ and four inert primes each: the cumulants $\kappa_n$,
+  $4\le n\le52$, are $p$-integral; $\kappa_{p+1}$ and $\theta_0^{(p+1)}(0)$ are units and
+  congruent; the first Taylor coefficient that is not integral has degree $p+1$.\\
+V3 & A small model ($K=\Q(i)$, $E=\Q(\zeta_{28})$, $p=19$, four frames, exact arithmetic in
+  $E$): valuation $0$ at the partner $\sigma=2=-19\bmod7$ in all frames; for the other $\sigma$
+  the number is $0$ (two frames) or has valuation exactly $1$ (two frames).\\
+V4 & The Jacobian of $y^2=x^5+1$ (CM by $\Z[\zeta_5]$, not a product), $7\le p\le29$:
+  $D_a^{\,p}=0$ exactly when $p\cdot a\notin\Phi$, and then $D_a^{\,p-1}\wp_{ab}$ is a constant
+  that is not zero exactly when $b=-pa\bmod5$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Prior art, and what this note adds}\label{ss:prior1}
+
+\emph{The partner rule is known.} It is in the Lean proof (\lean{Parameters.partner},
+\lean{exists_hasNormalForm}), and in words in \cite{zhang}, \cite{eto}, \cite{wang}, \cite{workbook} and
+\cite{axiom}. Huang \cite{huang} writes ``the conjugate place'' and leaves the local bound as
+his Hypothesis 4.1.4.
+
+\emph{The unit at the partner is known.} For products of one CM elliptic curve, the Lean
+proof gets it from a recurrence for the coefficients on one curve and from tight frames
+(\lean{CMLattice.norm_coeff_exponentSeries_eq_one}). Without a product structure, the preprint
+\cite{axiom} proves it, in Step~4 of the proof of its Proposition~4.10, for an abelian scheme
+with multiplication by the ring of integers of a CM field at an odd unramified prime. Its
+argument has the same three geometric inputs as ours: integrality from the cube identity; a
+pairing that is identified with the Weil pairing on the kernel of $p$ and is carried by the
+principal polarization to a tangent vector of the Cartier dual with non-zero reduction; and
+the Rosati involution, which puts the coefficient at the conjugate local factor. The preprint
+works on the formal $p$-kernel modulo $p$, with the equations of Raynaud, and it gets the units
+of all exponents at once. So parts (2) and (3) of Theorem \ref{thm:G}, and their explanation
+by the cube, the polarization and the Rosati involution, are prior art. An earlier version of
+our text said that no unit was stated in the part of \cite{axiom} that we had read. That was
+true of the part and wrong as a picture; we corrected it when we read Section~4.6 of
+\cite{axiom}.
+
+\emph{The framework is that of Barsotti and Cristante.} Cristante \cite{cristante} defines
+theta series by the cube equation, and his formulas 3.4 and 3.5 are our $g_{D'}$ and
+$h_{D,D'}$. He proves integrality when the reduction is ordinary. Barsotti \cite{barsotti}
+sketches the theory in characteristic $p$. Our case is not ordinary. The identification of
+the de Rham cohomology with extensions by $\Ga$, and of its Frobenius with a $p$-power map, is
+classical \cite{katz81,oda,abv,bost06}. Theorem \ref{thm:B}\,(4) is classical in two forms
+(the sequence (13) of Serre; the injectivity of Frobenius of Oda).
+
+\emph{What we did not find.} We did not find the identity \eqref{eq:pcurv}, or the
+description of its constant by the $p$-power map in an extension by $\Ga$, in these sources.
+The preprint \cite{axiom} gets the same residue from the Weil pairing; we did not compare the
+two constructions step by step. ``Not found'' is not ``new'': several sources could not be
+read (Section \ref{ss:limits}).
+
+\emph{What this note adds.} A second proof of a known result, by another technique: the
+identity for $D^{p-1}h$ on the Lie algebra (Theorem \ref{thm:pcurv}), its lift to the ordinary
+jet (Theorem \ref{thm:lift}), and the exact computations. Theorems \ref{thm:pcurv} and
+\ref{thm:B} hold for every abelian variety over a perfect field of characteristic $p$. We do
+not claim the result, the partner rule, or the principle of non-degeneracy.

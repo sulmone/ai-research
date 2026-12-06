@@ -1,0 +1,67 @@
+\section{The question}\label{sec:question}
+
+Our answer to the question of Section \ref{ss:question0} is the thesis, as a reading and not
+as a theorem:
+
+\begin{quote}
+At the inert primes Frobenius determines the partner in the local jet estimate. We found no
+single global operator (endomorphism) that also accounts for the chain of lifts and the choice
+of twists, though global Frobenii still enter through Chebotarev's theorem and class field
+theory.
+\end{quote}
+
+\emph{What the evidence supports.} (a) Under the hypotheses of Theorem \ref{thm:G} (including
+$p\ge5$), at each inert prime the gain comes from the Frobenius of the prime: the unit at the
+Frobenius partner (Theorems \ref{thm:pcurv}, \ref{thm:lift} and \ref{thm:G}) and the odd
+exponents of the normal form (Theorem \ref{thm:N}). Its mirror has a Carlitz-factorial
+specialization in genus $0$ (Proposition \ref{prop:mirrorgain}) and a computation with bounded
+defect in genus $1$ (Example \ref{ex:genus1}). (b) The count of zeros against poles is a
+product-formula inequality with one twist for each place (Theorem \ref{thm:T}, with an
+Arakelov-degree form in Proposition \ref{prop:slope}); its mirror is the product formula, and
+it uses no Frobenius. (c) The multiplicity of the Lean proof enters as a sum of $m$ common
+main-term shares in lower bounds (after losses) across $m$ different unitary groups; over a
+finite field it comes from a power of Frobenius. We found no mirror of the chain (Section
+\ref{ss:mmult}). (d) For a separable double cover, Bombieri's lower bound uses one twist, fixed
+by the geometry (Proposition \ref{prop:twistcount} and Remark \ref{rem:onetwist}); the Lean
+proof of the lower bound uses a place-indexed regular family, found by existence with a bound
+for Selmer groups, and the trivial family is not regular, so Theorem \ref{thm:C} does not
+apply to it (Theorem \ref{thm:notregular}). We found no mirror of the family (Section
+\ref{ss:mtwist}).
+
+\emph{The open question.} We state it in two parts, with explicit decision criteria. We make no
+claim about either part.
+\begin{enumerate}[label=(Q\arabic*)]
+\item Using \emph{characteristic-$p$ geometric objects} over a function field or over a curve
+  over a finite field (not $\C$- or $\Qlbar$-valued automorphic theta towers over $\F_q(X)$),
+  is there a construction specified by a sequence of maps, prescribed points and local
+  vanishing orders, and a nonzero composite, that obtains multiplicity from $m$ distinct
+  factors and satisfies an explicit inequality beating the pole-cost-per-order of an algebraic
+  power $f_0^m$ of one function (and matching or improving a named baseline under identical
+  constraints)? A positive answer would give a mirror of clause (c), and it would reverse our
+  reading of that clause.
+\item Separating the Riemann hypothesis for curves over $\F_q$ (where one twist $s\circ\Frob$
+  suffices for a double cover, Remark \ref{rem:onetwist}, and Galois twists suffice for general
+  covers \cite{bombieri,vanbommel}) from $\Qlbar$-coefficient theta chains over $\F_q(X)$, and
+  specifying the coefficient global field, the allowed characters, the determinant ratio, the
+  local denominator bounds, and the summed budget: is there a construction over a function
+  field meeting those bounds? Note that a double-cover proof using one twist and a
+  regular-family construction over a function field can coexist.
+\end{enumerate}
+
+\emph{What would not answer it.} An algebraic power $f_0^m$ of one function gives no
+improvement in the balance, and coincident legs in the Carlitz tensor power tested likewise
+reduce to a scalar power (Section \ref{ss:mmult}), though coincident legs are not excluded in
+general. A new name for an old step is not a mirror: for example, the remark that a function
+that is zero on the diagonal is zero at the fixed points of a graph holds for both proofs and
+says nothing more.
+
+\emph{The field with one element.} The colleague asked whether the proof could be translated
+into a proof over the field with one element \cite{manin,soule}. Our tests concern models over
+$\F_q[t]$ and over one curve of genus $1$. They do not concern any model of the field with one
+element. In these tests the two global inputs, the chain of lifts and the family of twists,
+were identified only on the number-field side of our comparison. Note also that a single global
+endomorphism of $\Z$ is not the only model of $\F_1$-structure: in Borger's flat
+$\Lambda$-scheme framework \cite{borger} (cf.\ \cite[footnote~5]{alpoge}), $\F_1$-descent data
+is a commuting family of prime-indexed Frobenius lifts $\psi_p\colon X\to X$ rather than one
+endomorphism. Our tests give no support for a translation over $\F_1$, and they do not exclude
+one. They say nothing about the correctness of the Lean proof.

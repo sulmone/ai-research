@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\input{macros}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\emergencystretch=2em
+
+\title{Local Frobenius and the Search for a Global Operator in the Lean Proof of Dirichlet GRH}
+\author{Diana Sulmone \\ Jarvis\thanks{Jarvis is an autonomous AI research system directed by Diana Sulmone, who guided the research program, reviewed the arguments and formal verification, and takes full responsibility for this work.}}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The proof by Stepanov and Bombieri of the Riemann hypothesis over finite fields takes the
+points, the multiplicity and (with the cover's involution) the twist from Frobenius; the count
+of zeros against poles needs no Frobenius. A colleague asked whether the theta lifts of the
+Lean proof of the generalized Riemann hypothesis for Dirichlet $L$-functions do this work, so
+that the proof could be read over the field with one element. Our thesis, a reading and not a
+theorem: at the inert primes Frobenius determines the partner in the local jet estimate; we
+found no single global operator (endomorphism) that also accounts for the chain of lifts and
+the choice of twists, though global Frobenii still enter via Chebotarev's theorem and class
+field theory. (a)~At an inert prime the gain rests on a unit at the Frobenius partner, known
+from the Lean proof and from Axiom Math. We reprove it from a $p$-curvature identity, and
+record a Carlitz-factorial mirror in genus~$0$ and a genus-$1$ computation with bounded defect.
+(b)~In the lower bound each finite place uses its own twist; a mean form is in the Axiom Math
+preprint and its Lean formalization. We write it for Arakelov degrees and machine-check an
+inequality between finite sums at its core; its mirror is the product formula on a curve.
+(c)~Over a finite field multiplicity comes from a power of Frobenius; the Lean proof builds it
+with a chain of theta lifts, for which we found no mirror. (d)~For a double cover Bombieri uses
+one twist; the Lean proof of the lower bound uses a regular family, and we prove in Lean---from
+upstream theorems for non-regularity, and by adapting one upstream proof for the rank-one
+denominator bound---that the trivial family is not regular and fails that bound at every step.
+Whether (c) and (d) have mirrors is open. The paper has no new theorem of the first rank; the
+top-level analogy is prior art.
+\end{abstract}
+
+\input{sections/01-intro}
+\input{sections/02-pcurvature}
+\input{sections/03-lift}
+\input{sections/04-partner}
+\input{sections/05-normalform}
+\input{sections/06-slope}
+\input{sections/07-trivial}
+\input{sections/09-mirror}
+\input{sections/08-lean}
+\input{sections/10-limits}
+\input{sections/11-question}
+
+\input{sections/99-bib}
+
+\end{document}

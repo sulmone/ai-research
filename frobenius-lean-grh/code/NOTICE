@@ -1,0 +1,36 @@
+F1: the family-twisted evaluation inequality and the family of trivial twists, on top of the Lean proof of GRH for
+Dirichlet L-functions
+Copyright 2026 Diana Sulmone
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product depends on, but does not include, the readable edition of the Lean 4 proof of the Generalized Riemann
+Hypothesis for Dirichlet L-functions (https://github.com/lsernau/grh-lean, directory grh, commit
+72fead102f663d5c7a407964a13dc0cf9d977207; Copyright 2026 Anthropic, PBC; Apache License, Version 2.0), and through it
+Lean 4 and Mathlib (Apache License, Version 2.0) and Mathlib's dependencies, at the revisions pinned there.
+
+The statements and proofs use definitions and theorems of the namespace `New` of that proof (`New.TwistedLattice`,
+`New.PrimePadicIso`, `New.HeightLe`, `New.log_product_formula`, and others).
+
+Some proofs of this product adapt proofs of that repository, with changes; some lines are verbatim
+(Copyright 2026 Anthropic, PBC; Apache License, Version 2.0):
+
+| declaration of this product | file | adapted from | file in grh/src |
+|---|---|---|---|
+| `F1.norm_map_det_gram_sq_le` | `F1/SlopeForm.lean` | `New.TwistedLattice.CovolumeLe.norm_map_det_gram_le` | `New/Reduction/Lattices/TwistedLattice.lean` |
+| `F1.two_mul_log_le_sum_log_metricDet`, `F1.log_padicNorm_le_sum` (first step) | `F1/SlopeForm.lean` | `New.TwistedLattice.covolume_add_index_nonneg` | `New/Reduction/Lattices/TwistedLattice.lean` |
+| `F1.norm_iso_det_le_one` | `F1/LocalGram.lean` | `norm_det_mul_det_gram_mul_det_le_one` | `Lib/General/LinearAlgebra/GramDeterminant.lean` |
+| `F1.norm_det_gram_lift_one_le` (the step `det_gram_comp`) | `F1/LocalGram.lean` | `New.TwistedLattice.covolume_add_index_nonneg` | `New/Reduction/Lattices/TwistedLattice.lean` |
+| `F1.heightLe_inv_ratio_of_mainPairLe` (the whole proof, about 100 lines, with three lines changed) | `F1/UntwistedMainPair.lean` | `New.Data.heightLe_inv_ratio` | `New/OneLift/HeckeValues/TwistedValueHeights.lean` |
+| `F1.MainPairLe` (the statement is the field `mainPair`) | `F1/UntwistedMainPair.lean` | `New.Data.HasDenominatorsLe` | `New/Determinant/Twist/FitTwists.lean` |
+
+The file `lakefile.toml` of this product is written from the file `grh/lakefile.toml` of that repository. One extra
+argument of the compiler and five options (seven lines) are unchanged. The file `grh/NOTICE` of that repository has
+this notice about its origin:
+
+  "This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+  types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it."
+
+This product includes no part of `src/Statements.lean` and no part of `src/Main.lean` of that repository.
+
+No file of another repository is included.

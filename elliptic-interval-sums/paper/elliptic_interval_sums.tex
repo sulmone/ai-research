@@ -1,0 +1,905 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+            pdftitle={Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction},
+            pdfauthor={Diana Sulmone; Jarvis}}
+\setlength{\emergencystretch}{3em}
+\newcommand{\leanid}[1]{\texttt{\small\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cO}{\mathcal O}
+
+\title{Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction}
+\author{Diana Sulmone \\ Jarvis\thanks{Jarvis is an autonomous AI research system directed by Diana Sulmone, who guided the research program, reviewed the arguments and formal verification, and takes full responsibility for this work.}}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a nonsingular integral short Weierstrass model $E:y^2=x^3+Ax+B$.
+For a prime $p>3$ of good reduction and an integer order $m\ge 2$, let
+$F=F_{p,1}(\lfloor p^{1/m}\rfloor)$ consist of all affine points of
+$E(\F_p)$ with abscissa in $[1,\lfloor p^{1/m}\rfloor]$.
+We prove unconditional size, additive-energy, and sumset-coverage
+estimates on a set of primes of natural density one.
+First, simultaneously over all orders $2\le m\le c\log\log p/\log\log\log p$
+and all small integral dilations $1\le u\le(\log p)^L$, the $m$-fold
+sumset satisfies $|mF_{p,u}(\lfloor p^{1/m}\rfloor)|/|E_u(\F_p)|\gg_{E,c,L,\epsilon}(\log p)^{-b}$
+with $b=L+\max(1,c)+\epsilon$.
+On the fixed model ($u=1$), the limiting logarithmic coverage exponent at
+$m=\lfloor c\log\log p/\log\log\log p\rfloor$ is exactly $-c$ for every
+fixed $c\ge 1$.
+Second, on the fixed model ($u=1$), for any prescribed $v(p)\to\infty$,
+simultaneously over all $2\le m\le K\log\log p$ satisfying
+$m!\ge v(p)16^m\log p$, the $m$-fold sumset satisfies the exact
+factorial asymptotic $|mF|=(1+o(1))p/m!$ in prime density, and a
+$1-o(1)$ fraction of unordered $m$-multisets from $F$ have unique sum.
+For sufficiently slowly growing $v(p)\to\infty$, this range includes
+$m=\lfloor c\log\log p/\log\log\log p\rfloor$ for every fixed $c>1$ as well as
+the sharper Lambert-$W$ sufficient threshold.
+Third, adding one extra summand on the same interval yields the lower bound
+$|(m+1)F|/|E(\F_p)|\gg_{E,K,\epsilon} 16^{-(m+1)}(\log p)^{-1-\epsilon}$
+simultaneously for $2\le m\le K\log\log p$.
+Finally, we derive signed-sum, subset-sum, and common-list covering
+bounds for lists from $F$: for each eligible $m\le M(p)=o(\log\log p)$,
+there exists a list of $(\log p)^{1+o(1)}$ interval points whose subset sums
+cover the entire subgroup $\langle F\rangle$, while with probability tending
+to one over the sampled list, a random list sampled from $F$ of length
+$\lfloor\log_2 p-a\log_2\log p\rfloor$ ($a>\max(1,c)$ in the critical range)
+has almost all signed sums distinct, and a random list of length
+$\lfloor\log_3 p-a\log_3\log p\rfloor$ ($a>1$ and $m\le M(p)=o(\log\log p)$)
+has all signed sums distinct.
+These results establish inverse-polylogarithmic coverage and factorial
+asymptotics on a density-one set of reduction primes for the fixed-model
+($u=1$) plain-box problem; they do not yield an algorithm or runtime
+improvement for elliptic-curve discrete logarithms, nor a guarantee for a
+single prescribed prime.
+Core analytic building blocks and combinatorial/density-one composition
+theorems are formalized in Lean~4.35.0 under the standard axioms
+(Section~\ref{sec:lean}); the concrete per-prime and block estimates have
+not yet been assembled into end-to-end Lean proofs.
+\end{abstract}
+
+\section{Statements and overview}\label{sec:statements}
+
+Fix $E:y^2=x^3+Ax+B$ with $A,B\in\Z$ and $4A^3+27B^2\ne 0$.
+For a positive integer $u$, put $E_u:y^2=x^3+Au^4x+Bu^6$.
+For a prime $p>3$ of good reduction for the displayed equation of $E$ with
+$p\nmid u$ and $1\le Y<p$, define the small-abscissa affine point set
+\[
+ F_{p,u}(Y)=\{(x\bmod p,y)\in E_u(\F_p): x\in\Z\cap[1,Y]\}.
+\]
+An abscissa with ordinate zero contributes one point to $F_{p,u}(Y)$.
+For any finite subset $F$ of a finite abelian group $G$ and an
+integer $r\ge 1$, let $r_{r,F}(R)$ count ordered $r$-tuples in $F^r$
+summing to $R$. Define the unnormalized $r$-fold additive energy and the
+$r$-fold sumset by
+\[
+ E_r(F)=\sum_{R\in G} r_{r,F}(R)^2,\qquad
+ rF=\{R\in G: r_{r,F}(R)>0\},
+\]
+and when $F$ is nonempty define the normalized $r$-fold additive energy by
+$e_r(F)=E_r(F)/|F|^{2r}$.
+Tuples may repeat points. All logarithms are natural unless written
+$\log_2$ or $\log_3$. Prime density means natural density among all
+primes.
+
+We use three distinct uniformity ranges across our main results:
+\begin{enumerate}
+\item the \emph{critical logarithmic range}
+      $2\le m\le c\log\log p/\log\log\log p$ (Theorem~\ref{thm:main},
+      Corollary~\ref{cor:upper}, and Theorem~\ref{thm:signed});
+\item the \emph{factorial tail} inside $2\le m\le K\log\log p$ satisfying
+      $m!\ge v(p)16^m\log p$ (Theorem~\ref{t:factorial}), together with
+      the full range $2\le m\le K\log\log p$ for the extra-summand and
+      $(m-1)$-fold estimates (Theorems~\ref{t:extra} and~\ref{t:factorial});
+\item an arbitrary sub-double-logarithmic range $2\le m\le M(p)$ with
+      $M(p)=o(\log\log p)$ for the common-list covering and full-injectivity
+      results (Corollary~\ref{cor:common} and Proposition~\ref{prop:allwords}).
+\end{enumerate}
+
+\begin{theorem}[Simultaneous size, energy, and coverage]\label{thm:main}
+Fix $c>0$, $L\ge 0$, $\epsilon>0$, and put $b=L+\max\{1,c\}+\epsilon$.
+On a density-one set of primes, the following estimates hold
+simultaneously for every pair of integers
+\[
+ 2\le m\le c\,\frac{\log\log p}{\log\log\log p},
+ \qquad 1\le u\le(\log p)^L.
+\]
+Writing $X_p=\lfloor p^{1/m}\rfloor$ and $F=F_{p,u}(X_p)$, we have
+\[
+ |F|=X_p\bigl(1+O_E((\log p)^{-2})\bigr),\qquad
+ E_m(F)\ll_{E,c,L,\epsilon} p(\log p)^b,\qquad
+ \frac{|mF|}{|E_u(\F_p)|}\gg_{E,c,L,\epsilon} (\log p)^{-b}.
+\]
+\end{theorem}
+
+\begin{theorem}[Factorial leading term and uniqueness on the fixed model]\label{t:factorial}
+Fix $K>0$ and any prescribed function $v(p)\to\infty$.
+On a density-one set of primes, simultaneously over all integers
+$2\le m\le K\log\log p$ satisfying $m!\ge v(p)16^m\log p$, writing
+$X_p=\lfloor p^{1/m}\rfloor$ and $F=F_{p,1}(X_p)$, one has
+\[
+ |mF|=(1+o(1))\frac{|F|^m}{m!}=(1+o(1))\frac{p}{m!}.
+\]
+Moreover, at the \emph{word level}, a proportion $1-o(1)$ of all unordered
+size-$m$ multisets from $F$ have no other unordered size-$m$ multiset from
+$F$ with the same sum; at the \emph{target level}, a proportion $1-o(1)$
+of covered elements of $mF$ have a unique unordered representation.
+In particular, for every fixed $c>1$, choosing $v(p)\to\infty$ sufficiently
+slowly (for instance $v(p)=o(\log\log p)$) includes
+$m=\lfloor c\log\log p/\log\log\log p\rfloor$ by Stirling's formula, and
+likewise includes the Lambert-$W$ sufficient threshold below for
+sufficiently slowly growing $v(p)\to\infty$.
+
+Furthermore, for any fixed $K>0$, on a density-one set of primes,
+simultaneously for all $2\le m\le K\log\log p$ at order $r=m-1$ on the
+same $m$-interval $F=F_{p,1}(\lfloor p^{1/m}\rfloor)$, the unique-word
+and unique-target fractions tend to $1$ and
+$|rF|=(1+o(1))|F|^r/r!$.
+\end{theorem}
+
+\begin{theorem}[One extra summand on the same interval]\label{t:extra}
+Fix $K>0$ and $\epsilon>0$. On a density-one set of primes,
+simultaneously for all integers $2\le m\le K\log\log p$, with
+$F=F_{p,1}(\lfloor p^{1/m}\rfloor)$,
+\[
+ p\,e_{m+1}(F)\ll_{E,K,\epsilon} 16^{m+1}(\log p)^{1+\epsilon},
+ \qquad
+ \frac{|(m+1)F|}{|E(\F_p)|}\gg_{E,K,\epsilon}
+   16^{-(m+1)}(\log p)^{-1-\epsilon}.
+\]
+Here $(m+1)F$ uses the exact same interval set $F$ as $mF$.
+\end{theorem}
+
+Small-abscissa point sets arise as factor bases in index-calculus
+approaches to elliptic-curve discrete logarithms
+\cite{semaev,pkm,kaarelson}. Theorems~\ref{thm:main}--\ref{t:extra}
+establish the size and uniqueness of their group sumsets on a density-one
+set of reduction primes for a prescribed model. They do not bound the
+cost of finding a representation or solving discrete logarithms, nor do
+they apply to a single prescribed prime.
+
+\section{Integer squareclasses and characteristic-zero relations}\label{sec:char0}
+
+Fix a height constant $H_0\ge 1$. Throughout Sections~\ref{sec:char0}--\ref{sec:size},
+the integral short Weierstrass model $y^2=g(x)=x^3+ax+b$ is nonsingular
+and satisfies
+\[
+ |a|\le H_0 X^2,\qquad |b|\le H_0 X^3
+\]
+for a positive integer $X$. For each signed squarefree integer $d\ne 0$,
+let $n_d$ count $x\in[1,X]$ with $g(x)=dw^2\ne 0$ for some positive
+integer $w$, so $\sum_d n_d\le X$. Set $N_d=2n_d$ for the count of
+nonzero-ordinate geometric points in class $d$, and add the at most
+three zero-ordinate points ($g(x)=0$) to $N_1$; hence $\sum_d N_d\le 2X$.
+
+\begin{lemma}[Squareclass bucket bound]\label{lem:bucket}
+There is a constant $C_{H_0}$ depending only on $H_0$ such that
+$\max_d N_d\le C_{H_0}\sqrt X$ and $\sum_d n_d^2\ll_{H_0} X^{3/2}$.
+\end{lemma}
+
+\begin{proof}
+Apply the uniform integral-point bound of Castryck, Cluckers, Dittmann,
+and Nguyen \cite[Corollary 4.2.5]{ccdn} to the primitive, absolutely
+irreducible polynomial $x^3-dw^2+ax+b=0$ (irreducible over $\overline\Q$
+since the nonsingular cubic $g(x)$ is not a square in $\overline\Q(x)$).
+Under weights $2$ on $x$ and $3$ on $w$, the leading monomials $x^3$ and
+$-dw^2$ have weight $6$ with coprime exponents $D=3,D'=2$ and leading
+coefficient product $c_Dc_{D'}=-d$, while $ax$ and $b$ have weights
+strictly below $6$. Every solution with $x\in[1,X]$ satisfies
+$|x|,|w|\le H_d$, where
+\[
+ H_d=\left\lceil\max\bigl\{X,\,\sqrt{1+2H_0}\,X^{3/2}/\sqrt{|d|}\bigr\}\right\rceil.
+\]
+Hence \cite[Corollary 4.2.5]{ccdn} gives
+$n_d\ll (1+\log|d|)H_d^{1/3}$ with an absolute implied constant before
+substituting $H_d$.
+When $|d|\le X$, we have $H_d\ll_{H_0} X^{3/2}|d|^{-1/2}$, so
+$n_d\ll_{H_0} X^{1/2}(1+\log|d|)|d|^{-1/6}\ll_{H_0}\sqrt X$ because
+$(1+\log t)t^{-1/6}$ is bounded for $t\ge 1$.
+When $|d|>X$ and class $d$ is occupied, $|d|\le (1+2H_0)X^3$ and
+$H_d\ll_{H_0} X$, giving $n_d\ll_{H_0} X^{1/3}\log(2X)\ll_{H_0}\sqrt X$.
+Enlarging $C_{H_0}$ absorbs the at most three zero ordinates, and
+$\sum_d n_d^2\le (\max_d n_d)\sum_d n_d\ll_{H_0} X^{3/2}$.
+\end{proof}
+
+\begin{lemma}[Characteristic-zero relation count]\label{lem:zero}
+For $n\ge 4$, the number of ordered $n$-tuples of abscissas in $[1,X]$
+admitting geometric points on $y^2=g(x)$ with sum zero is at most
+$X^{n/2}\exp(n\log n+O_{H_0}(n))$.
+For $n=2m$, with $\delta=1/48$, there is a constant $D_{H_0}$ depending
+only on $H_0$ such that the count is at most
+\[
+ D_{H_0}^{2m} X^m\bigl((2m-1)!! + (2m)^{2m} X^{-\delta}\bigr),
+\]
+where $(2m-1)!!=(2m)!/(2^m m!)$.
+\end{lemma}
+
+\begin{proof}
+Fix a signed zero-sum $n$-tuple and let $H/\Q$ be the multiquadratic
+extension generated by its ordinates. Group positions by the quadratic
+Galois character $\chi_d:\operatorname{Gal}(H/\Q)\to\{\pm 1\}$ of their
+squareclass $d$ (with zero-ordinate rational two-torsion placed in the
+trivial block $d=1$). Distinct squareclasses determine distinct characters
+even when multiplicatively dependent.
+
+For any block with point sum $T$, every $\sigma\in\operatorname{Gal}(H/\Q)$
+satisfies $\sigma(T)=\chi_d(\sigma)T$. Applying
+$\sum_{\sigma}\chi_d(\sigma)\sigma$ to the zero-sum relation annihilates
+every other block by character orthogonality and multiplies $T$ by
+$[H:\Q]$, giving $[H:\Q]T=O$. Thus $T$ has $2$-power order. The twist
+isomorphism $E\to E^{(d)}$,
+\[
+ (x,y)\longmapsto(x',y')=(dx,\,d\sqrt d\,y),\qquad
+ E^{(d)}:\ y'^2=x'^3+ad^2x'+bd^3,
+\]
+maps $T$ to a rational point of $2$-power order on $E^{(d)}$.
+By Mazur's theorem \cite[Theorem~(8)]{mazur}, its order divides $8$, so
+every block sum belongs to the fixed $64$-element subgroup
+$E[8](\overline\Q)$.
+
+For a block of size $\ell\ge 2$, choosing the block sum $T\in E[8]$ and
+$\ell-1$ signed points in a single bucket determines the last point,
+yielding at most
+\[
+ 64\sum_d N_d^{\ell-1}\le 128 X (C_{H_0}\sqrt X)^{\ell-2}
+\]
+choices by Lemma~\ref{lem:bucket}. A singleton block has at most $64$
+choices. Multiplying across blocks gives at most $C'_{H_0}{}^n X^{n/2}$
+per partition, and there are at most $n^n$ partitions of $\{1,\dots,n\}$.
+
+For the $\delta=1/48$ refinement at $n=2m$, suppose $|d|>X^{1/4}$ and
+class $d$ is occupied, so $|d|\le(1+2H_0)X^3$. From the proof of
+Lemma~\ref{lem:bucket},
+\[
+ N_d\ll_{H_0} (1+\log|d|)\bigl(X^{1/3}+X^{1/2}|d|^{-1/6}\bigr)
+    \ll_{H_0} \log(2X)\bigl(X^{1/3}+X^{1/2-1/24}\bigr)
+    \ll_{H_0} X^{1/2-1/48},
+\]
+since $\log(2X)\ll X^{1/48}$ absorbs the logarithm cleanly against the
+exponent gap $1/24-1/48=1/48$ (and $1/3<1/2-1/48$).
+Therefore, for any block of size $s\ge 3$: the $O(X^{1/4})$ squarefree
+classes with $|d|\le X^{1/4}$ contribute
+$O(X^{1/4}(C_{H_0}\sqrt X)^{s-1})=O(C_{H_0}^s X^{s/2-1/4})$ to
+$\sum_d N_d^{s-1}$, while the classes with $|d|>X^{1/4}$ contribute at
+most $(\sum_d N_d)(\max_{|d|>X^{1/4}} N_d)^{s-2}\ll_{H_0}
+X(C''_{H_0} X^{1/2-\delta})^{s-2}=O((C''_{H_0})^s X^{s/2-\delta})$.
+Thus every block of size $s\ge 3$ saves $X^\delta$ relative to
+$C^s X^{s/2}$, and every singleton saves $X^{1/2}$. Every partition of
+$\{1,\dots,2m\}$ other than the $(2m-1)!!$ perfect pairings has a
+singleton or a block of size $\ge 3$. Summing over partitions yields the
+refined bound.
+\end{proof}
+
+\begin{lemma}[Nonpaired characteristic-zero tuples on the fixed model]\label{l:nonpaired}
+Fix the integral model $E:y^2=g(x)=x^3+Ax+B$. For $r\ge 2$ and $X\ge 1$,
+the number of ordered $2r$-tuples of abscissas in $[1,X]$ that admit a
+signed relation in characteristic zero and have at least one abscissa of
+odd multiplicity is
+\[
+ \ll X^{r-1/48}\exp\bigl(O_E(r\log(2r))\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By the proof of Lemma~\ref{lem:zero}, every partition containing a
+singleton or a block of size $\ge 3$ already contributes at most
+$C_E^{2r}X^{r-1/48}$. It remains to bound partitions into $r$ pairs.
+Since some abscissa has odd multiplicity, not every pair can consist of
+opposite points summing to $O$; hence at least one pair $\{P,Q\}$ has
+nonidentity block sum $T=P+Q\in E[8](\overline\Q)\setminus\{O\}$ (at most
+$63$ choices for $T$).
+
+If $2T\ne O$, then $y(T)\ne 0$ and $\sigma(y(T))=\chi_d(\sigma)y(T)$, so
+$y(T)/\sqrt d\in\Q^\times$; thus $T$ determines at most one squareclass
+$d$, giving $O_E(\sqrt X)$ choices for $P$, which determines $Q=T-P$.
+
+If $2T=O$, then $-T=T$ gives $\sigma(T)=\chi_d(\sigma)T=T$ for all
+$\sigma\in\operatorname{Gal}(\overline\Q/\Q)$, so $T=(t,0)\in E(\Q)$ and
+$t\in\Z$ is a simple root of $g(x)=0$ (since $g$ is monic integral and
+nonsingular, so $g'(t)=3t^2+A\ne 0$).
+We verify that for any affine points $P=(x_1,y_1),Q=(x_2,y_2)$ with
+$P+Q=T$,
+\begin{equation}\label{eq:chord}
+ (x_1-t)(x_2-t)=g'(t).
+\end{equation}
+\emph{Case 1 ($P\ne Q$):} Since $P+Q=(t,0)$ and $P,Q$ are affine,
+$x_1\ne x_2$ (otherwise $P=-Q$ gives $P+Q=O$). The line through $P,Q$
+passes through $-T=T=(t,0)$ with slope $\lambda=(y_2-y_1)/(x_2-x_1)$, so
+$g(x)-\lambda^2(x-t)^2=(x-t)(x-x_1)(x-x_2)$. Dividing by $x-t$ and
+evaluating at $x=t$ gives $g'(t)=(t-x_1)(t-x_2)=(x_1-t)(x_2-t)$.
+\emph{Case 2 ($P=Q$, tangent/doubling):} Here $2P=T=(t,0)$ so $y_1\ne 0$,
+and the tangent line at $P$ passes through $T=(t,0)$ with slope
+$\lambda=g'(x_1)/(2y_1)$, giving $g(x)-\lambda^2(x-t)^2=(x-t)(x-x_1)^2$.
+Dividing by $x-t$ and evaluating at $x=t$ yields
+$g'(t)=(x_1-t)^2=(x_1-t)(x_2-t)$.
+
+In both cases $x_1-t$ and $x_2-t$ are nonzero integers dividing the fixed
+nonzero integer $g'(t)$, leaving at most $2\tau(|g'(t)|)=O_E(1)$ pairs
+$(x_1,x_2)$. Each of the remaining $r-1$ pairs costs $O_E(X)$, and
+summing over choices of the exceptional pair and at most $(2r)^{2r}$
+partitions proves the lemma.
+\end{proof}
+
+\section{Summation polynomials and dyadic energy}\label{sec:dyadic}
+
+We use Semaev's integral summation polynomials $S_n$ \cite[Theorem 1]{semaev}.
+Over an algebraic closure of characteristic $\ne 2,3$, $S_n(x_1,\dots,x_n)=0$
+if and only if there exist affine points with abscissas $x_1,\dots,x_n$
+summing to $O$ (allowing repeated abscissas and zero ordinates); cf.\
+\cite[Lemmas 3.7--3.8]{bcm} and \cite[Section 5]{kaarelson}.
+Starting from
+\[
+ S_3=(x-y)^2 z^2 - 2\bigl((x+y)(xy+a)+2b\bigr)z + (xy-a)^2 - 4b(x+y),
+\]
+whose $\ell^1$ coefficient norm is $H_3=28$, we define $S_n$ recursively
+as the resultant of $S_{n-1}$ (degree $2^{n-3}$ in the shared variable)
+and $S_3$ (degree $2$). Bounding the Sylvester determinant by the product
+of row $\ell^1$-norms gives
+\[
+ H_n\le H_{n-1}^2 28^{2^{n-3}},\qquad \log H_n\le (n-2)2^{n-3}\log 28.
+\]
+With weights $1$ on abscissas, $2$ on $a$, and $3$ on $b$ (equivalent to
+the $(2,4,6)$ weights in \cite[Lemma 5.2]{kaarelson}), $S_3$ has
+weighted degree $W_3=4$, and weighted homogeneity of the resultant yields
+$W_n=2W_{n-1}+2^{n-3}W_3-2\cdot 2^{n-3}=(n-1)2^{n-2}$. Thus every nonzero
+integer evaluation $N$ on the box $|x_i|\le X$, $|a|\le H_0 X^2$,
+$|b|\le H_0 X^3$ ($H_0\ge 1$) satisfies
+\begin{equation}\label{eq:height}
+ |N|\le H_n(X\sqrt{H_0})^{W_n},\qquad
+ \log|N|\ll_{H_0} n 2^n \log(2X).
+\end{equation}
+
+\begin{proposition}[Dyadic average energy]\label{prop:dyadic}
+Let $P$ be sufficiently large in terms of $H_0$, let $1\le X<P$, and fix
+one height-bounded integral model $y^2=x^3+ax+b$ across $P\le p<2P$.
+For each prime $p\in[P,2P)$ of good reduction for this displayed equation,
+write $F_p(X)=\{(x\bmod p,y)\in\F_p^2: y^2=x^3+ax+b,\ x\in\Z\cap[1,X]\}$.
+For $n=2m$ ($m\ge 2$), the average over good primes $p\in[P,2P)$ satisfies
+\[
+ \EE_p E_m(F_p(X))\ll_{H_0}
+   X^m D_{H_0}^{2m}\bigl((2m-1)!! + (2m)^{2m} X^{-1/48}\bigr)
+   + \frac{m 16^m X^{2m}\log(2X)}{P}.
+\]
+In particular, since $(2m-1)!!\le (2m)^m$, the first term is also bounded
+by $X^m\exp(2m\log m+O_{H_0}(m))$.
+\end{proposition}
+
+\begin{proof}
+At most $O_{H_0}(1)$ primes in $[P,2P)$ divide the nonzero discriminant
+factor $4a^3+27b^2=O_{H_0}(X^6)$, so by the prime number theorem there
+are $\gg P/\log P$ good primes in $[P,2P)$. Since $F_p(X)=-F_p(X)$,
+$E_m(F_p(X))$ counts ordered zero-sum $2m$-tuples. For each ordered
+abscissa tuple in $[1,X]^{2m}$, evaluate $N=S_{2m}$ once in $\Z$.
+When $N=0$, Lemma~\ref{lem:zero} bounds the abscissa tuples and at most
+$2^{2m}$ ordinate choices occur at each prime.
+When $N\ne 0$, the product of distinct primes $p\in[P,2P)$ dividing $N$
+is at most $|N|$, so at most $\log|N|/\log P$ block primes divide $N$;
+multiplying by $2^{2m}X^{2m}$, using \eqref{eq:height}, and dividing by
+$\gg P/\log P$ good primes yields the second term.
+\end{proof}
+
+\section{Unconditional size variance}\label{sec:size}
+
+\begin{proposition}[Dyadic point-count variance]\label{prop:size}
+For $P$ sufficiently large in terms of $H_0,C$, under the height bounds
+of Section~\ref{sec:char0}, suppose $1\le X\le C P^{1/j}$ for fixed $C>0$
+and integer $j\ge 2$. For any integer $r\ge 2$ and any fixed
+$0<\sigma<1/r - 3(r+1)/(2jr^2)$, the mean over good primes $p\in[P,2P)$
+satisfies
+\[
+ \EE_p\bigl||F_p(X)|-X-n_1\bigr|^2
+   \ll_{H_0,C,j,r,\sigma} \log P\bigl(X^{3/2} + X^2 P^{-\sigma}\bigr).
+\]
+In particular, $j=2,r=6$ permits any $\sigma<1/48$, including
+$\sigma=1/128$.
+\end{proposition}
+
+\begin{proof}
+For $g(x)=dw^2\ne 0$ we have $0<w\ll_{H_0} X^{3/2}<P$ eventually, so
+$(g(x)/p)=(d/p)$ for every $p\in[P,2P)$ (including $p\mid d$). Thus
+$|F_p(X)|=X+n_1+A(p)$ with $A(p)=\sum_{d\ne 1} n_d (d/p)$.
+Write $d=\kappa e$ with $\kappa\in\{1,-1,2,-2\}$ and $e\ge 1$ odd
+squarefree, and split into $8$ classes by $\kappa$ and $e\bmod 4$.
+For each fixed prime $p$ and class, quadratic reciprocity pulls out a factor
+of modulus $1$ independent of $e$, leaving $(p/e)$. Applying Cauchy--Schwarz
+across the $8$ classes and extending the sum from primes $p\in[P,2P)$ to all
+integers $1\le t\le 2P$ yields
+\[
+ \sum_{P\le p<2P} |A(p)|^2
+   \le 8\sum_{\text{classes}}\sum_{1\le t\le 2P}
+       \left|\sum_{\substack{e\\ \kappa e\ne 1}} n_{\kappa e}(t/e)\right|^2.
+\]
+The diagonal contributes at most $2P\sum_d n_d^2$ per class.
+Off the diagonal ($e\ne f$), put $h=\gcd(e,f)$ and $s=ef/h^2>1$ (odd
+squarefree with $\gcd(s,h)=1$). Then $(t/e)(t/f)=\mathbf 1_{(t,h)=1}(t/s)$,
+and M\"obius inversion rewrites the inner sum as
+\[
+ \sum_{k\mid h}\mu(k)(k/s)\sum_{1\le v\le 2P/k}(v/s).
+\]
+Because $(\cdot/s)$ is primitive of cubefree modulus
+$s\ll_{H_0,C} X^6\ll_{H_0,C} P^{6/j}$ and $h\ll_{H_0,C} P^{3/j}$,
+Burgess's inequality \cite{burgess} bounds each inner interval sum by
+$O_{r,\eta}(P^{1-1/r} s^{(r+1)/(4r^2)+\eta})$, and
+$\tau(h)\ll_\eta h^\eta$ gives an off-diagonal correlation bound
+$O_{H_0,C,j,r,\sigma}(P^{1-\sigma})$ for sufficiently small $\eta>0$.
+Multiplying by the total off-diagonal weight $\le X^2$, dividing by
+$\gg P/\log P$ good primes, and applying Lemma~\ref{lem:bucket} finishes
+the proof.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:main}--\ref{t:extra}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In each dyadic block $[P,2P)$, let
+$M=\lfloor c\log\log(2P)/\log\log\log(2P)\rfloor$ and
+$U=\lfloor(\log(2P))^L\rfloor$. Set $X_-=\lfloor P^{1/m}\rfloor$ and
+$X_+=\lfloor(2P)^{1/m}\rfloor$. Over $2\le m\le M$, $X_-$ exceeds every
+fixed power of $\log P$, so $u^2\le X_-$ and the height hypotheses hold
+uniformly with $H_0=\max(1,|A|,|B|)$.
+At $X_+$, Proposition~\ref{prop:dyadic} gives
+\[
+ \EE_p E_m(F_{p,u}(X_+))\ll_E P\bigl(\exp(m\log m+O_E(m))+16^m\log P\bigr)
+   \ll_E P(\log P)^{\max(1,c)+\epsilon/3},
+\]
+since $(2m)^{2m}X_+^{-1/48}=o(1)$ uniformly and
+$m\log m+O_E(m)\le (c+o(1))\log\log P$. Markov at threshold
+$P(\log P)^b$ and a union bound over the $O_c((\log P)^L\log\log P)$
+pairs $(m,u)$ leave an $o(1)$ exceptional fraction; monotonicity of
+energy transfers the bound from $X_+$ to $X_p$.
+
+For the size estimate, place a mesh in $[X_-,X_+]$ of spacing at most
+$\max(1,\lfloor X_-/(\log P)^2\rfloor)$ ($O((\log P)^2)$ points since
+$X_+/X_-\le 2$). At each mesh point $Y$, Lemma~\ref{lem:bucket} gives
+$n_1=O_E(\sqrt Y)$, and Proposition~\ref{prop:size} ($j=2,r=6,\sigma=1/128$)
+plus Chebyshev bounds the exception to
+$\bigl||F_{p,u}(Y)|-Y\bigr|\ll_E Y/(\log P)^2$ by
+$O_E((\log P)^5(Y^{-1/2}+P^{-1/128}))$. Summing over the mesh and all
+pairs $(m,u)$ leaves an $o(1)$ exceptional fraction; sandwiching $X_p$
+between adjacent mesh points yields $|F|=X_p(1+O_E((\log p)^{-2}))$.
+Finally, Cauchy--Schwarz $|mF|\ge |F|^{2m}/E_m(F)$,
+$X_p^m\ge p(1-m p^{-1/m})=(1-o(1))p$, and Hasse's bound $|E_u(\F_p)|\asymp p$
+give the coverage fraction, and summing dyadic block exceptions yields
+natural prime density one.
+\end{proof}
+
+\begin{corollary}[Polynomial dilation range]\label{cor:many}
+Fix $m\ge 2$, $\epsilon>0$, and $0<\theta<\theta_m$, where
+$\theta_2=1/48$, $\theta_3=1/8$, and $\theta_m=1/(2m)$ for $m\ge 4$.
+On a density-one set of primes, simultaneously for all
+$1\le u\le p^\theta$,
+\[
+ |F_{p,u}(X_p)|\asymp_m X_p,\qquad
+ \frac{|mF_{p,u}(X_p)|}{|E_u(\F_p)|}
+   \gg_{E,m,\theta,\epsilon} p^{-\theta}(\log p)^{-1-\epsilon}.
+\]
+\end{corollary}
+
+\begin{proof}
+In $[P,2P)$, take all $u\le(2P)^\theta$. Since $2\theta<1/m$,
+$u^2\le X_-$ eventually. Apply Proposition~\ref{prop:size} at $X_-$ with
+$j=m$ ($r=6$ for $m=2$, $r=2$ for $m\ge 3$, giving supremum saving
+$\theta_m$ or larger), choose $\sigma>\theta$, and apply Markov to
+Proposition~\ref{prop:dyadic} at threshold $P^{1+\theta}(\log P)^{1+\epsilon}$.
+\end{proof}
+
+\begin{proposition}[Multiset upper bound]\label{prop:obstruction}
+For all sufficiently large primes $p$ of good reduction for $E$, any
+integer $u\ge 1$ with $p\nmid u$, and any integer $2\le m\le X_p$,
+\[
+ \frac{|mF_{p,u}(X_p)|}{|E_u(\F_p)|}\le 2(3e/m)^m.
+\]
+Hence along any sequence with $m\le X_p$ and
+$m/(\log\log p/\log\log\log p)\to\infty$, no fixed inverse power of
+$\log p$ bounds $|mF_{p,u}(X_p)|/|E_u(\F_p)|$ from below.
+\end{proposition}
+
+\begin{proof}
+If $F$ is nonempty, $f=|F|\le 2X_p$ gives
+$|mF|\le \binom{f+m-1}{m}\le (3e X_p/m)^m$. Dividing by Hasse's lower
+bound $|E_u(\F_p)|\ge p/2$ and using $X_p^m\le p$ yields the bound.
+\end{proof}
+
+\begin{corollary}[Sharp critical exponent]\label{cor:upper}
+Fix $c\ge 1$ and put $m=\lfloor c\log\log p/\log\log\log p\rfloor$,
+$F=F_{p,1}(X_p)$, $s_p=|mF|/|E(\F_p)|$. Then
+$\log s_p / \log\log p \to -c$ in prime density.
+\end{corollary}
+
+\begin{proof}
+Combine Theorem~\ref{thm:main} ($L=0$) with Proposition~\ref{prop:obstruction}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:extra}]
+In $[P,2P)$, let $r=m+1$, $X_-=\lfloor P^{1/m}\rfloor$, and
+$X_+=\lfloor(2P)^{1/m}\rfloor$ for $2\le m\le K\log\log(2P)$.
+Since $\log X_-\gg_K \log P/\log\log P$, Proposition~\ref{prop:size}
+(with $j=2$, Burgess parameter $6$, and $\sigma=1/128$) at $X_-$ gives
+$|F_{p,1}(X_-)|\ge X_-(1-O_E((\log P)^{-2}))$ outside a relative exception
+$O_E((\log P)^5(X_-^{-1/2}+P^{-1/128}))$, which sums to $o(1)$ over
+$O_K(\log\log P)$ orders; also $(X_+/X_-)^{2r}=O(1)$ uniformly.
+By Proposition~\ref{prop:dyadic} at $X_+$, multiplying by $P/X_-^{2r}$
+turns the characteristic-zero term into
+$O_E(\exp(2r\log r+O_E(r))/X_-)=o(1)$ (the saving from the extra summand)
+and the nonzero-evaluation term into $O_E(16^r\log P)$. Markov at factor
+$(\log P)^\epsilon$ and a union over $m\le K\log\log(2P)$ leave an
+$o(1)$ exception; Cauchy--Schwarz $|(m+1)F|\ge 1/e_{m+1}(F)$ and Hasse
+complete the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:factorial}]
+In each dyadic block $[P,2P)$, extending the mesh size estimate from the
+proof of Theorem~\ref{thm:main} across all $2\le m\le K\log\log(2P)$
+defines a \emph{size-good} event of relative density $1-o(1)$ on which
+$f=|F|=X_p(1+O_E((\log p)^{-2}))$ holds simultaneously for every
+$2\le m\le K\log\log p$; on this event, since $r/(\log P)^2=o(1)$ for
+$r\le K\log\log(2P)$, we have $D_r:=f^r/r!\gg X_-^r/r!$ uniformly and
+$f^m/p=1+o(1)$.
+
+Call an unordered $r$-multiset from $F$ \emph{clean} if its $r$ abscissas
+are pairwise distinct. On the size-good event, the number of clean words is
+$(1+O(r^2/f))D_r$ and the total number of unordered $r$-multisets is
+$\binom{f+r-1}{r}=(1+O(r^2/f))D_r$, so nonclean words number $o(D_r)$
+uniformly across $r\le K\log\log p$.
+
+Consider ordered pairs $(W_1,W_2)$ of distinct clean $r$-words with the
+same sum.
+\emph{Same-abscissa collisions:} If $W_1$ and $W_2$ have the same set of
+abscissas, they differ at some abscissa with nonzero ordinate (where the
+two points have opposite signs); fixing the other $r-1$ points and sign
+choices fixes twice the remaining point, whose fiber under $[2]$ has size
+$\le 4$. Thus such pairs number at most $O(r 2^r f^{r-1})=o(D_r)$ on the
+size-good event.
+
+\emph{Distinct-abscissa collisions:} Otherwise, the combined $2r$-multiset
+of abscissas has at least one abscissa of odd multiplicity. Independently
+permuting $W_1$ and $W_2$ and negating $W_2$ produces $(r!)^2$ distinct
+ordered zero-sum $2r$-tuples. Splitting into $N=S_{2r}=0$ (bounded by
+Lemma~\ref{l:nonpaired}) and $N\ne 0$ (bounded by \eqref{eq:height} as in
+Proposition~\ref{prop:dyadic}), the mean count of distinct-abscissa
+clean-word collisions at upper cutoff $X_+$ over all good primes in $[P,2P)$
+is
+\[
+ \ll_E \frac{X_+^{r-1/48}\exp(O_E(r\log(2r)))
+             + r 16^r X_+^{2r}\log(2X_+)/P}{(r!)^2}.
+\]
+Divide this count by the deterministic scale $X_-^r/r!$ before averaging
+over all good block primes:
+the first term is $O_E(X_-^{-1/48}\exp(O_E(r\log(2r)))/r!)$, which decays
+faster than every inverse power of $\log P$ and sums to $o(1)$ over all
+$r\le K\log\log(2P)$.
+For $r=m-1\ge 2$, the second term is $O_E(16^r\log P/(r! X_-))$, which also
+sums to $o(1)$ over $m\le K\log\log(2P)$ (and $r=1$ is exact).
+
+For $r=m$ in the factorial tail, put $v_-=\inf_{P\le p<2P}v(p)\to\infty$
+(over primes $p$) and let $m_0$ be the smallest integer with
+$m_0!\ge v_- 16^{m_0}\log P$.
+Eventually $m_0\ge 32$, so for every $m\ge m_0$ the consecutive ratio
+satisfies $\frac{16^{m+1}/(m+1)!}{16^m/m!}=\frac{16}{m+1}\le\frac{1}{2}$.
+Summing the geometric tail explicitly gives
+\[
+ \sum_{m=m_0}^{\lfloor K\log\log(2P)\rfloor}\frac{16^m\log P}{m!}
+  \le \frac{16^{m_0}\log P}{m_0!}\sum_{j=0}^{\infty} 2^{-j}
+  = 2\,\frac{16^{m_0}\log P}{m_0!}
+  \le \frac{2}{v_-}=o(1).
+\]
+Multiplying by the implied $O_E(1)$ factor keeps the mean sum $\delta_P$ of
+normalized upper-cutoff collision counts over all eligible orders $O_E(1/v_-)+o(1)=o(1)$.
+Applying Markov's inequality at threshold $\sqrt{\delta_P}$ to this sum over
+all good block primes, and then intersecting with the size-good event (where
+$D_r\gg X_-^r/r!$ uniformly), shows that simultaneously for all eligible $m$
+the number of clean-word collisions is $o(D_r)$ outside an $o(1)$ fraction
+of block primes.
+
+Hence all but $o(D_r)$ clean words are unique among clean words. Each of
+the $o(D_r)$ nonclean words can collide with at most one previously
+unique clean word, leaving $(1-o(1))D_r$ uniquely represented words and
+$|rF|=(1+o(1))D_r$, so both word-level and target-level uniqueness
+fractions tend to $1$. Since $f^m/p=1+o(1)$ on the size-good event,
+$|mF|=(1+o(1))p/m!$.
+\end{proof}
+
+\paragraph{Lambert-$W$ sufficient threshold.}
+Writing $\Lambda=\log\log p$ and letting $W(x)>0$ solve $We^W=x$, the
+sufficient threshold $m=\lceil \Lambda/W(\Lambda/(16e))\rceil$ reaches
+limiting coefficient $c=1$ while retaining $m!/(16^m\log p)\gg\sqrt m\to\infty$
+by Stirling's formula, so any sufficiently slowly growing $v(p)\to\infty$
+(for instance $v(p)=\log(2+m(p))$) makes this order eligible in
+Theorem~\ref{t:factorial}.
+By contrast, the uncorrected order $\lfloor \Lambda/\log \Lambda\rfloor$ does not
+force $16^m\log p/m!\to 0$.
+
+\section{Signed sums, subset sums, and common covering lists}\label{sec:lists}
+
+Let $G$ be a finite abelian group and $F=-F\subseteq G$ a nonempty
+symmetric subset of size $f$. Draw $\mathbf P=(P_1,\dots,P_k)$
+independently and uniformly from $F$. Let $\mu_{\mathbf P}$ be the law of
+$\sum_{i=1}^k \epsilon_i P_i$ for independent uniform signs
+$\epsilon_i\in\{\pm 1\}$ (or bits $\epsilon_i\in\{0,1\}$), with support
+size $D_{\mathbf P}=|\operatorname{supp}\mu_{\mathbf P}|$ and collision
+probability $C_{\mathbf P}=\sum_x \mu_{\mathbf P}(x)^2$. Put
+$\nu=\mathbf 1_F/f$, so $\sum_x \nu^{*m}(x)^2=e_m(F)$.
+
+\begin{lemma}[Collision transfer]\label{l:transfer}
+Let $m\ge 1$ be an integer, $H=G[2]$, $h=|H|$, and $\nu^{*0}=\delta_0$. For uniform signs,
+\[
+ \EE_{\mathbf P} C_{\mathbf P}
+  = 2^{-k}\sum_{j=0}^{k}\binom{k}{j}\nu^{*j}(H)
+  \le 2^{-k}\left(1+\frac{h}{f}\sum_{1\le j<2m}\binom{k}{j}\right)
+      + h\,e_m(F).
+\]
+For uniform bits $\epsilon_i\in\{0,1\}$, the same holds with $H=\{0\}$
+and $h=1$.
+\end{lemma}
+
+\begin{proof}
+Two independent sign vectors differ at $j\sim\operatorname{Bin}(k,1/2)$
+positions; conditioned on $j$, their sum difference equals $2$ times a
+sum of $j$ independent $\nu$-samples by symmetry of $F$ (for bits, the
+multiplier is $1$), giving the identity. For $j\ge 1$, convolution
+contracts the $\ell^\infty$ mass, so $\nu^{*j}(H)\le h/f$. For $j\ge 2m$,
+Cauchy--Schwarz on $\nu^{*m}*\nu^{*m}$ bounds the maximum point mass by
+$e_m(F)$, and further convolutions preserve this bound.
+\end{proof}
+
+\begin{theorem}[Random signed and subset sums from the interval]\label{thm:signed}
+Fix $c>0$, put $b_c=\max(1,c)$, and let $2\le m\le c\log\log p/\log\log\log p$
+with $F=F_{p,1}(\lfloor p^{1/m}\rfloor)$ on $G=E(\F_p)$. Both assertions
+hold for signed sums and for subset sums, uniformly in $m$:
+\begin{enumerate}
+\item Fix $a>b_c$ and $k=\lfloor\log_2 p-a\log_2\log p\rfloor$. On a
+      density-one set of primes, $D_{\mathbf P}/2^k\to 1$ in probability
+      over $\mathbf P$.
+\item At $k=\lceil\log_2 p\rceil$, for every $\eta>0$, on a density-one
+      set of primes, $D_{\mathbf P}/|G|\gg_{E,c,\eta}(\log p)^{-b_c-\eta}$
+      with probability tending to $1$ over $\mathbf P$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:main} ($L=0$), $f\asymp_E p^{1/m}$ and
+$e_m(F)\ll_{E,c,\xi}(\log p)^{b_c+\xi}/p$ for any $\xi>0$. Here $h\le 4$
+and $\sum_{1\le j<2m}\binom{k}{j}\le(1+k)^{2m}=o(f)$, so the first term
+of Lemma~\ref{l:transfer} is $2^{-k}(1+o(1))$.
+In (1), taking $0<\xi<a-b_c$ gives $2^k e_m(F)=o(1)$, so
+$2^k C_{\mathbf P}\ge 1$ has mean $1+o(1)$; Markov on $2^k C_{\mathbf P}-1$
+and $1/C_{\mathbf P}\le D_{\mathbf P}\le 2^k$ yield $D_{\mathbf P}/2^k\to 1$.
+In (2), taking $\xi=\eta/2$ and applying Markov, Cauchy--Schwarz, and
+Hasse yields the coverage bound.
+\end{proof}
+
+\begin{lemma}[Diameter and shift-doubling cover]\label{l:grow}
+Let $F=-F\ne\varnothing$ in a finite abelian group, $r\ge 1$ an integer, $J=\langle F\rangle$,
+$A=rF$, $H=\langle F-F\rangle$, $a=|A|$, $h=|H|$. Every element of $J$ is
+a sum of at most $W=4rh/a+1$ entries of $F$. If $|J|\ge 2$ and an initial
+list from $F$ has $s$ distinct subset sums in $J$, then appending at most
+$W\lceil\log_2((|J|/s)(1+\log|J|))\rceil$ entries of $F$ produces a list
+whose subset sums cover all of $J$ (and whose signed sums fill a coset of
+$2J$).
+\end{lemma}
+
+\begin{proof}
+In the Cayley graph on $H$ with generators $A-A$, even vertices along a
+geodesic of length $D$ have disjoint translates of $A$, so
+$(\lfloor D/2\rfloor+1)a\le h$ and $D<2h/a$; each edge costs $2r$ entries
+of $F$, and at most one entry reaches the other coset of $H$ in $J$.
+For any unseen set $U\subseteq J$, $\EE_{t\in J}|U\cap(U+t)|=|U|^2/|J|$;
+appending a word of length $\le W$ realizing a shift with intersection at
+most the average squares the unseen fraction, reducing $|U|<1$ after
+$v=\lceil\log_2((|J|/s)(1+\log|J|))\rceil$ steps.
+Finally, since $\sum\sigma_i P_i=2\sum\epsilon_i P_i-\sum P_i$ for
+$\sigma_i=2\epsilon_i-1$, any subset-sum support $S$ yields signed-sum
+support $2S-\sum P_i$, which fills a coset of $2J$ when $S=J$.
+\end{proof}
+
+\begin{corollary}[Common covering list]\label{cor:common}
+Let $M(p)=o(\log\log p)$ and $\epsilon>0$. On a density-one set of
+primes, simultaneously for $2\le m\le M(p)$ with $G=E(\F_p)$,
+$F=F_{p,1}(\lfloor p^{1/m}\rfloor)$, and $J=\langle F\rangle$, we have
+$[G:J]\ll_{E,\epsilon,M}(\log p)^{1+\epsilon}$, and the shortest length
+$\ell(F)$ of a list from $F$ whose subset sums cover $J$ satisfies
+\[
+ (1-o(1))\log_2 p\le \ell(F)\ll_{E,\epsilon,M}(\log p)^{1+\epsilon}.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix $0<\eta<\epsilon$ and set $r=m+1$, so $16^{m+1}\le 16^{M(p)+1}=(\log p)^{o(1)}$.
+Theorem~\ref{t:extra} gives $a=|(m+1)F|\gg_{E,\eta,M} p/(\log p)^{1+\eta}$
+and hence $[G:J]\le |G|/a\ll_{E,\eta,M}(\log p)^{1+\eta}$.
+Applying Lemma~\ref{l:transfer} at $k=\lceil\log_2 p\rceil$ yields an
+initial list with $s\gg_{E,\eta,M} p/(\log p)^{1+\eta}$ distinct subset
+sums. In Lemma~\ref{l:grow}, the word-length bound satisfies
+$W=4rh/a+1\ll_{E,\eta,M} r(\log p)^{1+\eta}$ and the number of appended
+words is $O(\log\log p)$; absorbing $r\log\log p\le(M(p)+1)\log\log p$
+into $(\log p)^{\epsilon-\eta}$ gives $\ell(F)\ll_{E,\epsilon,M}(\log p)^{1+\epsilon}$.
+Conversely, $2^{\ell(F)}\ge |J|\ge a$ forces $\ell(F)\ge(1-o(1))\log_2 p$.
+Diagonalizing over $\epsilon\downarrow 0$ yields the $(\log p)^{1+o(1)}$
+bound on a single density-one set of primes.
+\end{proof}
+
+\begin{proposition}[Full injectivity on a shorter random list]\label{prop:allwords}
+Let $M(p)=o(\log\log p)$ and fix $a>1$. For
+$k=\lfloor\log_3 p-a\log_3\log p\rfloor$, on a density-one set of primes
+and uniformly for $2\le m\le M(p)$, a random $k$-list from
+$F=F_{p,1}(\lfloor p^{1/m}\rfloor)$ has all $2^k$ signed sums (and all
+$2^k$ subset sums) distinct with probability tending to $1$.
+\end{proposition}
+
+\begin{proof}
+A signed collision yields a nonzero ternary word whose point sum lies in
+$G[2]$. Taking $r=m+1$, a union bound over ternary words gives failure
+probability at most
+$|G[2]|\bigl(|F|^{-1}\sum_{1\le j<2r}\binom{k}{j}2^j + 3^k e_r(F)\bigr)$,
+which is $o(1)$ by Theorem~\ref{t:extra}.
+\end{proof}
+
+\section{Related work and scope}\label{sec:related}
+
+Semaev \cite{semaev} introduced summation polynomials and small-abscissa
+factor bases; Petit, Kosters, and Messeng \cite[\S 3.2]{pkm} articulated
+the $1/m!$ mean-count decomposition heuristic. Kaarelson
+\cite[Proposition 5.6, Theorem 3, and Open Problem 1]{kaarelson} proved
+energy and coverage bounds at a fixed prime by averaging over random
+dilations $E_u$ and explicitly posed coverage of the plain box ($u=1$) on
+a prescribed model as an open problem. Here the model ($u=1$, or a
+prescribed polylogarithmic family) is fixed before varying reduction
+primes, establishing inverse-polylogarithmic coverage on a density-one
+set of reduction primes. On the fixed model ($u=1$) in the factorial tail,
+the same framework yields both the exact $(1+o(1))p/m!$ leading term and
+almost-everywhere unordered uniqueness.
+Directly in our proofs we use the uniform planar integral-point bound of
+Castryck--Cluckers--Dittmann--Nguyen \cite{ccdn}, Mazur's rational
+torsion theorem \cite{mazur}, Burgess's character-sum estimate
+\cite{burgess}, and Semaev's summation polynomials \cite{semaev}. Related
+resultant and character-sum methods appear in \cite{bcm,kms,bgks,ks,mssx},
+and related random-list and group-diameter arguments appear in
+Erd\H{o}s--R\'enyi \cite{er}, Bisson--Sutherland \cite{bs},
+Babai--Erd\H{o}s \cite{be}, and Klopsch--Lev \cite{kl}.
+
+\section{Formal verification in Lean~4}\label{sec:lean}
+
+We accompany this manuscript with a partial formalization in Lean~4.35.0
+(Mathlib commit \leanid{56a00585}) released alongside this manuscript under
+the Apache-2.0 license in the public repository
+\url{https://github.com/sulmone/ai-research} (Zenodo concept DOI
+\leanid{10.5281/zenodo.24670213}). The formalization comprises 35 Lean
+source files---33 core modules (11,728 lines) plus 2 axiom-audit modules
+(\leanid{EllipticCoverage.FinalCheck} and
+\leanid{EllipticCoverage.CompositionCheck}, 47 lines; 11,775 lines
+total)---with the audited capstone and composition builds compiled under
+\leanid{-DautoImplicit=false} and \leanid{-DwarningAsError=true}, zero
+\leanid{sorry}, zero \leanid{admit}, zero custom \leanid{axiom}, zero
+\leanid{opaque} definitions, and zero \leanid{native_decide}. All 26
+checked top-level theorems (10 in \leanid{EllipticCoverage.FinalTheorems}
+and 16 in \leanid{EllipticCoverage.Composition.Coverage} and
+\leanid{EllipticCoverage.Composition.PaperComposition}) depend strictly on
+the standard Lean~4 axioms
+[\leanid{propext}, \leanid{Classical.choice}, \leanid{Quot.sound}].
+Transitive external dependencies are purely Apache-2.0 (\leanid{Mathlib},
+the \leanid{CCDN} dimension-growth formalization of~\cite{ccdn}, the
+\leanid{TauCeti} Hasse-bound formalization, and a
+\leanid{native_decide}-free port of \leanid{IEANTN.Chebyshev}), with zero
+GPL dependencies.
+
+\paragraph{What is proved unconditionally in Lean~4.}
+\begin{enumerate}
+\item \emph{Planar integral-point buckets and second moment}
+(\leanid{theorem_1_1_elliptic_interval_coverage}): for fixed height
+$|a|,|b|\le H_0$, the uniform $O(X^{1/2})$ bound, the $\delta=1/48$ power
+saving $O(X^{23/48})$ for $|d|>X^{1/4}$ (also proved under the scaled
+bounds $|a|\le H_0 X^2$, $|b|\le H_0 X^3$ in \leanid{GoodPrimeAndBucket}),
+and the squareclass bucket second moment $\sum_d |S_d|^2 \ll X^{3/2}$ from
+Lemma~\ref{lem:bucket} via \leanid{CCDN}.
+\item \emph{Factorial thresholds and multiset obstruction}
+(\leanid{theorem_1_2_factorial_diameter},
+\leanid{theorem_1_3_obstruction_threshold},
+\leanid{theorem_1_4_lambert_w_threshold},
+\leanid{coverage_upper_obstruction}): Stirling domination
+$16^m e^\Lambda \le m!$, the multiset upper bound
+$\binom{f+m-1}{m}/|G|\le 2(3e/m)^m$ of Proposition~\ref{prop:obstruction},
+and the Lambert-$W$ sufficient threshold of Theorem~\ref{t:factorial}.
+\item \emph{Hasse bound and dyadic Chebyshev variance}
+(\leanid{theorem_1_5_size_chebyshev},
+\leanid{theorem_1_5_bucket_variance_mean},
+\leanid{theorem_1_6_hasse}): Hasse's inequality
+$|\#E_{\mathrm{aff}}(\F_p)-p|\le 2\sqrt{p}$ and dyadic Markov/Chebyshev
+variance bounds for the bucket character sum over dyadic prime blocks.
+\item \emph{Combinatorial coverage, exponent transfer, and density-one
+assembly} (\leanid{cs_coverage}, \leanid{card_mF_le_choose},
+\leanid{card_mF_ge_choose_sub_collisions},
+\leanid{coverage_lower_bound_finite},
+\leanid{sixteen_pow_le_log_pow}, \leanid{m_log_m_le},
+\leanid{coverage_lower_main_finite},
+\leanid{factorial_two_sided_finite},
+\leanid{theorem_1_9_prime_density_one},
+\leanid{block_fractions_to_density_one},
+\leanid{diagonalized_finite_intersections}): the Cauchy--Schwarz
+coverage inequality $|F|^{2m}\le |mF|\,E_m(F)$, stars-and-bars and
+multiset-uniqueness bounds, finite-form coverage and factorial assembly
+from per-prime size/energy/collision inputs, dyadic-block density-one
+transfer, and countable diagonalization.
+\end{enumerate}
+
+\paragraph{What remains open in Lean~4.}
+The Lean formalization is \emph{not} yet an end-to-end mechanized proof of
+Theorems~\ref{thm:main}--\ref{t:extra}. Specifically,
+\leanid{theorem_1_7_dyadic_energy} and
+\leanid{theorem_1_8_nonpaired_collisions} are conditional averaging
+wrappers whose per-prime energy and non-paired collision bounds enter as
+explicit hypotheses. Four discharge steps remain unformalized in Lean and
+rest on the mathematical proofs in Sections~\ref{sec:char0}--\ref{sec:proofs}:
+(i)~deriving the dyadic and per-prime additive-energy bounds
+(Lemma~\ref{lem:zero} and Proposition~\ref{prop:dyadic}, which use
+Mazur's rational torsion theorem and Semaev's summation-polynomial height
+and prime-divisor averaging) from the formalized bucket estimates,
+(ii)~extending the formalized P\'olya--Vinogradov bucket variance to
+Burgess's cubefree character-sum bound (Proposition~\ref{prop:size}),
+identifying the bucket character sum with the centered interval point
+count, and applying the mesh argument of Section~\ref{sec:proofs},
+(iii)~discharging the multiset collision count for Theorem~\ref{t:factorial}
+by combining distinct-abscissa (Lemma~\ref{l:nonpaired} and Semaev
+reduction), same-abscissa, and nonclean-word collision estimates, and
+(iv)~instantiating the concrete per-block $(m,u)$ exception and union
+bounds inside the diagonalization framework. Theorem~\ref{t:extra} and the
+random-list results of Section~\ref{sec:lists} are likewise proved
+mathematically in the text and not yet wired into the Lean capstone.
+
+\begin{thebibliography}{99}
+\bibitem{be} L. Babai and P. Erd\H{o}s, Representation of group elements
+as short products, \emph{Ann. Discrete Math.} 12 (1982), 27--30.
+\bibitem{bcm} F. Barroero, L. Capuano, L. M\'erai, A. Ostafe, and M. Sha,
+Multiplicative and linear dependence in finite fields and on elliptic
+curves modulo primes, \url{https://arxiv.org/abs/2008.00389}.
+\bibitem{bs} G. Bisson and A. V. Sutherland, A low-memory algorithm for
+finding short product representations in finite groups,
+\emph{Des. Codes Cryptogr.} 63 (2012), 1--13,
+\url{https://arxiv.org/abs/1101.0564}.
+\bibitem{bgks} J. Bourgain, M. Z. Garaev, S. V. Konyagin, and
+I. E. Shparlinski, Multiplicative congruences with variables from short
+intervals, \url{https://arxiv.org/abs/1210.6429}.
+\bibitem{burgess} D. A. Burgess, On character sums and $L$-series. II,
+\emph{Proc. London Math. Soc. (3)} 13 (1963), 524--536.
+\bibitem{ccdn} W. Castryck, R. Cluckers, P. Dittmann, and K. H. Nguyen,
+The dimension growth conjecture, polynomial in the degree and without
+logarithmic factors, \emph{Algebra \& Number Theory} 14 (2020),
+2261--2294.
+\bibitem{er} P. Erd\H{o}s and A. R\'enyi, Probabilistic methods in group
+theory, \emph{J. Analyse Math.} 14 (1965), 127--138.
+\bibitem{kaarelson} K. Kaarelson, \emph{A fast algorithm for
+elliptic-curve discrete logarithms}, preprint, version 2, 1 November 2026
+(Section 5 and Section 11, Open Problem 1).
+\bibitem{kms} B. Kerr, J. Mello, and I. E. Shparlinski, On elements of
+large order of elliptic curves and multiplicative dependent images of
+rational functions over finite fields, \url{https://arxiv.org/abs/2008.00433}.
+\bibitem{kl} B. Klopsch and V. F. Lev, Generating abelian groups by
+addition only, \url{https://arxiv.org/abs/0911.2966}.
+\bibitem{ks} S. V. Konyagin and I. E. Shparlinski, Quadratic non-residues
+in short intervals, \emph{Proc. Amer. Math. Soc.} 143 (2015), 4261--4269,
+\url{https://arxiv.org/abs/1311.7016}.
+\bibitem{mazur} B. Mazur, Modular curves and the Eisenstein ideal,
+\emph{Publ. Math. IH\'ES} 47 (1977), 33--186.
+\bibitem{mssx} M. Munsch, I. E. Shparlinski, Y.-C. Sun, and Y. Xiao,
+A large sieve inequality for sums of Legendre symbols over short
+intervals, \url{https://arxiv.org/abs/2604.23661v3}.
+\bibitem{pkm} C. Petit, M. Kosters, and A. Messeng, Algebraic approaches
+for the elliptic curve discrete logarithm problem over prime fields,
+\emph{PKC 2016}, LNCS 9615, 3--18.
+\bibitem{semaev} I. Semaev, Summation polynomials and the discrete
+logarithm problem on elliptic curves, Cryptology ePrint Archive
+2004/031, 2004.
+\end{thebibliography}
+
+\end{document}

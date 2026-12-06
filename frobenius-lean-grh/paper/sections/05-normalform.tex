@@ -1,0 +1,198 @@
+\section{The normal form, the count, and Hypothesis 4.1.4 of Huang}\label{sec:normal}
+
+\emph{Place in the question.} This report is clause (a) for all exponents: the partner
+is $-p^e\cdot x$, with $e$ odd at an inert prime and all $e$ at $p=d$. The mirror of these sets
+of exponents is Proposition \ref{prop:mirrorgain} and the ramified case after it. Subsection
+\ref{ss:chain} is where the chain of $m$ correspondences enters, the source of multiplicity of
+clause (c).
+
+This section is a report. It states what the Lean proof has, what the supplement \cite{supp}
+proves in words, and what is not proved. It has no new theorem.
+
+\subsection{The normal form}
+
+We keep the setting of Section \ref{sec:partner}. Now $p\ge5$ is a prime that does not split
+in $K$: it is inert, or $p=d$. Put $\pi=p$, $q=p^2$ in the inert case and $\pi=\sqrt{-d}$,
+$q=p$ in the case $p=d$. Let $v$ be the valuation with $v(p)=1$, and $\rho_p=v(\pi)/(q-1)$.
+The set $I_p$ of \emph{exponents} is the set of the odd $e\ge1$ in the inert case, and of all
+$e\ge0$ in the case $p=d$. For $x=(\tau,c)$ and an integer $r$ prime to $q_1$ put
+$r\cdot x=(r\tau,c)$. The \emph{partner} of $x$ for the exponent $e$ is $-p^e\cdot x$, and the
+\emph{coupling} is
+\[
+  \Gamma_e(z)=\sum_{x\in\Phi\times[n]}z_x^{\,p^e}\,z_{-p^e\cdot x}.
+\]
+Let $\cO$ be the ring of integers of $\C_p$.
+
+\begin{theorem}[normal form; {\cite[S2, Theorem~N]{supp}}]\label{thm:N}
+Let $\theta$ be the theta function of a $p$-integral resolution. There are a number
+$\varpi\in\C_p$ with $v(\varpi)=\rho_p$ and a power series $W\in\cO[[z]]$ with $W(0)=1$
+such that, with $c_\varpi=\varpi^{p+1}/p$,
+\[
+  \theta(\varpi z)=W(z)\cdot\exp\Bigl(c_\varpi\sum_{e\in I_p}\sum_{m\ge0}l_{e,m}\,
+  \Gamma_e(z)^{p^m}\Bigr),
+\]
+with the following numbers $l_{e,m}\in\cO$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $p$ is inert: $l_{e,m}=l$ for all odd $e$ and all $m\ge0$, where $l$ is a lift of
+  $-J(x,-p\cdot x)\bmod p$. This residue is a unit, and it is the same for all $x$
+  (Theorem \ref{thm:G} and the paragraph after its proof).
+\item If $p=d$: $l_{0,0}=l/4$, $l_{0,m}=l/2$ for $m\ge1$, and $l_{e,m}=l$ for $e\ge1$, with
+  one integral number $l$. (We do not claim that this $l$ is a unit.)
+\end{enumerate}
+\end{theorem}
+
+The valuation of $c_\varpi$ is $(p+1)\rho_p-1<0$. At an inert $p$ the number $l$ is a unit.
+So the term $c_\varpi\,l\,\Gamma_1(z)$ of the lowest degree is not integral, and the
+exponential factor is not integral. (At $p=d$ we do not claim this, because we do not claim
+that $l$ is a unit.) The series $W$ is integral. So all denominators of the series
+$\theta(\varpi z)$ come from the exponential factor. The numbers $l_{e,m}$ matter
+only modulo $\pi$: a change by a multiple of $\pi$ changes $W$ by an integral factor.
+
+\emph{Status.} Two things must be kept apart. The \emph{shape} of the statement is a theorem
+of the Lean proof (\lean{exists_hasNormalForm}): there are integral $l_{e,m}$ and an integral
+series $W$, and $l_{e,0}$ is a unit for odd $e$ at an inert $p$. There, the proof is for one
+curve and passes to products through tight frames. The \emph{values} of the coefficients in
+(1) and (2), and the value $W(0)=1$, are not statements of the Lean proof. They are proved in
+words in the supplement, and that proof is not machine-checked. The supplement
+\cite[S2, Part~A]{supp} gives a proof in
+words that works on the abelian scheme $\cA$ for all places at once. It uses the theorem of
+the cube for the classical theta function, the complex multiplication by $\cO_K$, the
+coordinates of Lubin and Tate of the formal group, and Theorem \ref{thm:G} for the leading
+coefficient. Its three steps (an average over the roots of unity of the local field, a
+Frobenius congruence, a functional equation) are also the steps of the Lean proof for one
+curve. It gives the values of all coefficients and $W(0)=1$. The units of the normal form and
+their explanation by the cube, the polarization and the Rosati involution are also in
+\cite[Section~4]{axiom}. We do not repeat the proof here. It is long, and its result is
+known.
+
+\subsection{Consequences of the normal form}
+
+The following statements are proved in \cite[S2, A8]{supp}. The first is known: the preprint
+\cite{axiom} gets the units of all exponents at once (proof of its Proposition~4.10). We did
+not find the other three in the sources that we read. For (N2), a scout reports that the Lean
+proof for one curve has a congruence of this kind inside a proof; we did not compare the two
+line by line.
+
+\begin{enumerate}[label=\textup{(N\arabic*)}]
+\item \emph{All odd exponents, $p$ inert.} Let $e$ be odd, $x,y\in\Phi\times[n]$, and
+  $v_e=p^2(p^{e-1}-1)/(p^2-1)$. Then
+  \[
+    v\bigl((\partial_x^{\,p^e}\partial_y\log\theta)(0)\bigr)=v_e\ \text{ if }y=-p^e\cdot x,
+    \qquad\ge v_e+1\ \text{ if not.}
+  \]
+  For $e=1$ this is Theorem \ref{thm:G}\,(2), (3) for the logarithmic derivative.
+\item \emph{One curve.} Let $-\log\theta_0=\sum_ng_nz^n$ and $p$ inert. For
+  $n\equiv p+1\pmod{p^2-1}$ put $N_n=(n-p-1)/(p^2-1)$. Then $p^{1+N_n}g_n$ is integral, and
+  $p^{1+N_n}g_n\equiv C^{N_n}\,\tilde\beta\,\varepsilon_n\pmod p$, where $C$ and
+  $\tilde\beta$ are units that do not depend on $n$, and $\varepsilon_n=1$ if
+  $n=p^{2j+1}+p^{2k}$ for some $j,k\ge0$, $\varepsilon_n=0$ if not. There is a similar formula
+  for $p=d$.
+\item \emph{Other theta functions of the same polarization.} Let $s\ne0$ be a classical theta
+  function for a sublattice $\Lambda'\subseteq\Lambda$ of index prime to $p$, with the Riemann
+  form $H$ and a character with values $\pm1$. Assume that the divisor of $s$ is defined over
+  the field of algebraic numbers. Then $s=\lambda_s\cdot r\cdot\theta$ with a constant
+  $\lambda_s$ and a series $r$ with integral coefficients, not all divisible by the
+  uniformizer. The constant term $r(0)$ is a unit if and only if the closure of the divisor of
+  $s$ does not pass through the origin of the special fibre. The assumption on the divisor is
+  necessary.
+\item \emph{Frame law.} For every unitary $U\in\fA$, the quotient $\theta(Uz)/\theta(z)$ is
+  an integral power series in the parameters of the formal group, with constant term $1$. So
+  $\theta\circ U$ has the normal form of Theorem \ref{thm:N} with the same exponent.
+\end{enumerate}
+
+\subsection{The count}
+
+Now the variables are $X_{\tau,b,a}$, for a place $\tau\in\Phi$, a \emph{row} $b$ and a
+coordinate $a$. Let $f=\abs\Phi$, and let $N$ be the number of rows. A \emph{shape} $\kappa$
+gives the number $\kappa(\tau,h)$ of columns of height $h$ at the place $\tau$, for the
+heights $1\le h<N$. (So a shape with a column needs $N\ge2$.) A \emph{filling} gives every
+column a list of $h$ rows. An integral
+\emph{frame} $y$ gives directions at every place. The \emph{product of minors} $P_y$ is the
+product, over the columns, of the minors of the matrix of variables times the frame, on the
+rows of the column and the first $h$ directions. It is homogeneous of degree $B$, the number
+of boxes.
+
+\begin{theorem}[the count; \cite{grhlean},
+\lean{New.Parameters.norm_jet_minorProd_le_of_hasNormalForm}; {\cite[S2,
+Theorem~B]{supp}}]\label{thm:count}
+Let $p$ be a prime that does not split in $K$, and let $F$ be a power series with
+$F(\varpi z)=W(z)\exp\bigl(c_\varpi\sum_{e,m}l_{e,m}\Gamma_e(z)^{p^m}\bigr)$ as in Theorem
+\ref{thm:N}, with $v(\varpi)=\rho_p$, with any integral numbers $l_{e,m}$ and with an
+integral series $W$ (the value $W(0)=1$ is not needed). Then for every shape, every filling
+and every integral frame,
+\[
+  v_p\bigl(P_y(\partial)F(0)\bigr)\ \ge\ \operatorname{pred}(\kappa)
+  -f\,N^3\bigl(1+\log_p\max(B,1)\bigr).
+\]
+\end{theorem}
+
+The Lean theorem is this statement for the fillings of a chosen finite set, the
+\emph{standard fillings} (\lean{WeylIndex}); it has the heights below the number of rows, as
+here. The proof in words in the supplement \cite[S2, Part~B]{supp} does not use that the
+filling is standard. So the statement for the standard fillings is machine-checked in
+\cite{grhlean}, and the statement for every filling rests on the supplement.
+
+Here $\operatorname{pred}(\kappa)$ is the function \lean{predictedDivisibility} of the Lean
+proof. For an inert $p$ and a shape that has columns of height one only, $a_u$ of them at the
+place $u$, it is
+\[
+  \operatorname{pred}=\sum_{e\ \mathrm{odd}}\ \sum_{u\in\Phi}\bigl(a_u/p^e-a_{-p^eu}\bigr)^+ .
+\]
+Take $a$ columns at $\tau$, $w$ columns at $\sigma\ne\tau$, and none at the other places.
+For an exponent $e$ with $-p^e\tau\ne\tau$, the term of $\tau$ is
+$\bigl(a/p^e-w\cdot[\sigma=-p^e\tau]\bigr)^+$. So the order $w$ at $\sigma$ reduces the gain
+of $\tau$ only at the exponents $e$ with $\sigma=-p^e\tau$. A place can be its own partner:
+this is the case when $p^e\equiv-1\pmod{q_1}$, for example for $q_1=4$ and
+$p\equiv3\pmod4$ (so for $d=7$ and $p=19$). Then the term of $\tau$ is $(a/p^e-a)^+=0$. Huang's formula (4.1.2) in
+\cite{huang} is
+$\sum_{e\ \mathrm{odd}}\max(a/p^e-w,0)$, with ``the conjugate place'' for $\sigma$; in our
+coordinates and in our reading this is the place $-\tau$. The partner $-p^e\tau$ is the place
+$-\tau$ exactly when $p^e\equiv1\pmod{q_1}$; this holds for all odd $e$ when
+$p\equiv1\pmod{q_1}$. In general the place is the
+Frobenius partner $-p^e\tau$, and it can change with $e$. This is the first amendment to
+\cite{huang} (Section \ref{sec:dictionary}).
+
+The supplement \cite[S2, Part~B]{supp} has a proof of Theorem \ref{thm:count} in words, with
+the smaller error $f\,N\cdot\tfrac12N(N-1)\cdot(\lfloor\log_pB\rfloor+1)$ for $B\ge1$ (for
+$B=0$ the product of minors is $1$). This error counts the new variables of the proof; there
+are at most $f\cdot N\cdot\tfrac12N(N-1)$ of them, because the heights are below $N$. The
+supplement also has a proof of the form with
+marked places and charges that the chain needs
+(\lean{norm_jet_minorProd_le_of_charges}). With Theorem \ref{thm:N} the bound holds for
+$F=\theta\cdot H$, where $H$ is any integral power series in the parameters of the formal
+group. The partner in $\operatorname{pred}$ is $-p^e\tau$.
+
+\subsection{The chain of correspondences, and what is not proved}\label{ss:chain}
+
+Hypothesis 4.1.4 of \cite{huang} asks for a bound for the finite height of an evaluation map
+$\mathrm{ev}_u$ on the full lattices: $h_{\mathrm{fin}}(\mathrm{ev}_u)\le-B_u+
+\mathrm{err}_{\mathrm{fin}}$. The supplement \cite[S2, Part~C]{supp} reads the Lean proof of
+the chain of the $m$ correspondences and writes its accounting in words. The result is as
+follows. In this subsection the letters are those of the Lean proof (Section
+\ref{ss:thmC}): the scales $x$ and $b$, the number $a=xb$, the number $f$ of the infinite
+places of the CM field, and the level $N$, which is a prime. They are not the letters $a$,
+$b$ and $N$ of the count above.
+
+\begin{itemize}
+\item At every prime $p$ that is prime to the level of the twist, the composite of the $m$
+  correspondences is divisible by $p^{\mathrm{gain}_p-\mathrm{err}_p}$ on a lattice of source
+  forms. This lattice is the full lattice of integral source forms when $p$ is not
+  \emph{exceptional} and is not the level $N$. At the exceptional primes and at $N$ it is a
+  sublattice of small colength. The number
+  $\mathrm{gain}_p$ is formed with the Frobenius partner, and
+  $\sum_p\mathrm{err}_p\log p\le f\,a\,(\log b)^3$.
+\item At the exceptional primes and at $N$ we do \textbf{not} have the divisibility on the
+  full lattice.
+\item So the literal bound of Hypothesis 4.1.4 is not proved. What the Lean proof has, and
+  what its final inequality uses, is an \emph{index form}
+  (\lean{indexLe_normalizedPoincare}): after the normalization that carries the gain, the
+  family of forms is integral up to matrices whose determinants cost at most
+  $\delta=\#t\cdot r_0\cdot2f\,a\,(\log b)^3$. Here $t$ is the finite set of translates that
+  index the family, and $r_0$ is the dimension of the space of the ramified source forms.
+  This is the number $\delta$ of Section
+  \ref{sec:slope}. The index form is a statement on determinants. It is not a statement on
+  the smallest ideal of the evaluation map.
+\item A height bound in the form of Huang holds after the lattice of values is replaced by a
+  larger lattice whose slope is larger by at most $2\,\mathrm{err}_{\mathrm{fin}}$. This form
+  is conditional on four assumptions on global lattices \cite[S2, Proposition~C.16]{supp}.
+\end{itemize}

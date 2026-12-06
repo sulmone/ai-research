@@ -1,0 +1,108 @@
+\section{First note: the lift to characteristic zero}\label{sec:lift}
+
+\emph{Place in the question.} This section serves clause (a). It carries the identity of
+Section \ref{sec:pcurv}, a statement in characteristic $p$, to a $p$-adic statement on a jet in
+characteristic $0$, which is the form that the Lean proof uses. We did not look for a mirror of
+this step.
+
+Let $k$ be a perfect field of characteristic $p>0$, $R=W(k)$ its ring of Witt vectors, and
+$\cA$ an abelian scheme over $R$ with special fibre $A_k$. Let $o$ be the origin of $A_k$, and
+$\cO_{\cA^N,o}$ the local ring of $\cA^N$ at $o$. We use coordinates $z=(z_1,\dots,z_g)$ that
+are dual to an $R$-basis of $\Lie(\cA/R)$. They are the coordinates of the logarithm of the
+formal group of $\cA$. In these coordinates the elements of $\Lie(\cA/R)$ are the derivations
+with constant coefficients in $R$, and $\cO_{\cA,o}$ is a subring of
+$\operatorname{Frac}(R)[[z]]$. For $D\in\Lie(\cA/R)$ we write $\bar D\in\Lie(A_k)$ for its
+reduction.
+
+Let $\vartheta\in\operatorname{Frac}(R)[[z]]$ be a power series with $\vartheta(0)=1$, and
+$\ell=\log\vartheta$. The \emph{cumulants} of $\vartheta$ are the symmetric multilinear forms
+\[
+  \kappa_n(D_1,\dots,D_n)=(D_1\cdots D_n\,\ell)(0),\qquad D_i\in\Lie(\cA/R).
+\]
+The cube quotient of $\vartheta$ is the series $G$ of \eqref{eq:cube} with $\vartheta$ in the
+place of $s$. We use three hypotheses:
+\begin{itemize}[leftmargin=3.2em]
+\item[(H1)] $\vartheta(0)=1$ and $\vartheta(-z)=\vartheta(z)$;
+\item[(H2)] the cube quotient $G$ of $\vartheta$ is the expansion of a unit of
+  $\cO_{\cA^3,o}$;
+\item[(H3)] $\kappa_2(D,D')\in R$ for all $D,D'\in\Lie(\cA/R)$.
+\end{itemize}
+
+\begin{theorem}[lift to characteristic $0$]\label{thm:lift}
+Assume \textup{(H1)}, \textup{(H2)} and \textup{(H3)}, and let $D,D'\in\Lie(\cA/R)$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\kappa_n(D_1,\dots,D_n)\in R$ for every $n\ge3$ and all $D_i\in\Lie(\cA/R)$.
+\item $(D^pD'\vartheta)(0)\in R$, and
+  $(D^pD'\vartheta)(0)\equiv\kappa_{p+1}(D,\dots,D,D')\pmod p$.
+\item $\kappa_{p+1}(D,\dots,D,D')\bmod p=(\bar D^{p-1}h_{\bar D,\bar D'})(0)$, where $h$ is
+  formed as in \eqref{eq:gh} with the reduction $\bar G$ of $G$ on $A_k$. If $\bar G$ is the
+  cube function of a section $s$ of a line bundle on $A_k$, this number is the constant
+  $\beta_s(\bar D,\bar D')$ of Theorem \ref{thm:pcurv}.
+\item Let $p$ be odd and $\bar D^{[p]}=0$. Then, for every power series $F\in R[[T]]$ in
+  formal parameters $T$ of $\cA$ at the origin,
+  \[
+    (D^pD'(F\vartheta))(0)\equiv F(0)\cdot\kappa_{p+1}(D,\dots,D,D')\pmod p .
+  \]
+  In the situation of (3) the right side is $F(0)\cdot\beta_s(\bar D,\bar D')$.
+\end{enumerate}
+\end{theorem}
+
+Part (1) is integrality of the symmetric multilinear form $\kappa_n$ on $\Lie(\cA/R)$. It is
+not integrality of the Taylor coefficients of $\ell$: these have the denominators of the
+factorials.
+
+\begin{proof}
+(1) We have $\log G=\sum_I\pm\,\ell(m_I)$, the sum over the subsets $I$ of the three
+variables. Only $I=\{1,2,3\}$ survives three derivations in three different variables:
+\[
+  D_1^{(x)}D_2^{(y)}D_3^{(z)}\log G=(D_1D_2D_3\,\ell)(x+y+z).
+\]
+The left side is $D_1^{(x)}D_2^{(y)}\bigl(D_3^{(z)}G/G\bigr)$, an element of $\cO_{\cA^3,o}$ by
+(H2). Apply more invariant derivations, and take the value on the zero section.
+
+(2) Let $S=\{1,\dots,p\}\cup\{\infty\}$. We attach $D$ to $1,\dots,p$ and $D'$ to $\infty$.
+Then
+\[
+  (D^pD'e^{\ell})(0)=\sum_{\cP}\ \prod_{B\in\cP}\kappa_{\abs{B}}(D_B),
+\]
+the sum over all partitions $\cP$ of the set $S$. The cyclic group $\Z/p$ rotates
+$1,\dots,p$ and fixes $\infty$. It permutes the partitions and does not change the summand. An
+orbit has $1$ or $p$ elements. In a fixed partition the block of $\infty$ is $\{\infty\}$ or
+$S$. In the first case the other blocks form a system of blocks of a cycle of prime length. So
+they are $p$ singletons or one block. The three fixed partitions give
+$\kappa_1(D')\kappa_1(D)^p$, $\kappa_1(D')\kappa_p(D,\dots,D)$ and
+$\kappa_{p+1}(D,\dots,D,D')$. We have $\kappa_1=0$ by (H1). Every other orbit gives $p$
+times a product of cumulants of orders at most $p$. These are in $R$ by (1) and (H3).
+
+(3) The function $(D^{(x)}D'^{(z)}\log G)(0,y,0)$ is in $\cO_{\cA,o}$, by (H2). Its expansion
+is $(DD'\ell)(y)-(DD'\ell)(0)$, and its reduction modulo $p$ is $h_{\bar D,\bar D'}$. Apply
+$D^{p-1}$ and take the value at the origin. The expansion gives
+$\kappa_{p+1}(D,\dots,D,D')$. The reduction gives $(\bar D^{p-1}h_{\bar D,\bar D'})(0)$. By
+Theorem \ref{thm:pcurv} this is $h_{\bar D^{[p]},\bar D'}(0)+\beta_s=\beta_s$, because
+every function $h_{\cdot,\cdot}$ is $0$ at the origin ($g_{D'}(x,0)=0$ for all $x$).
+
+(4) By the rule of Leibniz,
+\[
+  D^pD'(F\vartheta)=\sum_{j=0}^{p}\binom pj\Bigl[(D^jD'F)(D^{p-j}\vartheta)
+  +(D^jF)(D^{p-j}D'\vartheta)\Bigr].
+\]
+All the values at the origin are in $R$: the jets of $F$ are, and the jets of $\vartheta$ of
+order at most $p$ are polynomials with integer coefficients in the cumulants of order at most
+$p$. For $0<j<p$ the binomial coefficient is divisible by $p$. The terms $j=0$ and $j=p$ give
+\[
+  F(0)(D^pD'\vartheta)(0)+(D'F)(0)(D^p\vartheta)(0)+(D^pD'F)(0)+(D^pF)(0)(D'\vartheta)(0).
+\]
+The series $\vartheta$ is even and $p$ is odd. So $(D^p\vartheta)(0)=0$ and
+$(D'\vartheta)(0)=0$. Also $(D^pD'F)(0)\equiv0\pmod p$, because $\bar D^p=\bar D^{[p]}=0$ on
+$k[[T]]$. Part (2) gives the first term.
+\end{proof}
+
+The hypothesis (H3) does not follow from (H1) and (H2): if $Q$ is a quadratic form, then
+$\exp(Q)\,\vartheta$ is even, it has the same cube quotient as $\vartheta$, and its Hessian
+differs from that of $\vartheta$ by an arbitrary symmetric form. So Theorem \ref{thm:lift} is
+a statement about a normalized theta function. Theorem \ref{thm:lift} does not say that the
+number of part (4) is a unit. A sufficient condition, for $\bar D\neq0$ and a suitable $D'$,
+is that the degree
+of the polarization is prime to $p$ (Theorem \ref{thm:B}\,(3) and (4)) and that $F(0)$ is a
+unit. Some condition is needed: if $\vartheta$ is replaced by $\vartheta^p$, then (H1) to
+(H3) still hold, and the number $\beta_s$ becomes $0$.

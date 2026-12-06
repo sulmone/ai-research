@@ -1,0 +1,251 @@
+\section{Third note: the trivial twist}\label{sec:trivial}
+
+\emph{Place in the question.} This note is clause (d). For a separable double cover, Bombieri's
+lower bound uses one twist, fixed by the geometry (Proposition \ref{prop:twistcount} and Remark
+\ref{rem:onetwist}). The Lean proof of the lower bound uses a place-indexed regular family of
+twists; this section shows that the trivial family is not regular, so Theorem \ref{thm:C} does
+not apply to it. Section \ref{ss:mtwist} compares the two.
+
+Theorem \ref{thm:C} takes, at each finite place $\iota$, a twist $\theta_\iota$ of a
+\emph{regular family}. Among the inputs of Theorem \ref{thm:C}, the existence of a regular
+family is the one whose Lean proof depends on the modules on Galois representations (Section
+\ref{ss:hs}). So it is natural to ask what the
+mechanism gives without twists. The answer is: no main term. If the trivial twist is allowed
+at every prime and $\theta_\iota=1$ for all $\iota$, then $Z(1)/Z(\theta_\iota)=1$, and
+Theorem \ref{thm:T} gives only $0\le c+2\delta$ for a basis $y$ (in our library:
+\lean{F1.covolume_add_index_nonneg_of_one_allowed}). This is an immediate consequence of the
+product formula, and it was noted in the planning of this work. We make it exact for the Lean
+proof: we find the hypothesis that fails, and we machine-check the statements. They hold for
+all admissible data $D$ of \cite{grhlean}.
+
+\subsection{Regular families}
+
+Let $\beta=U/(mk)$ be the budget for denominators (Section \ref{ss:thmC}). A family
+$\theta=(\theta_\iota)$ of $m$-fold twists is \emph{regular}
+(\lean{New.Data.IsRegularFamily}) if it has two properties.
+\begin{itemize}
+\item \emph{Small ratios} (\lean{HasSmallRatios}): the modulus of $\theta_\iota$ is prime to
+  the prime of $\iota$; and for every step $1\le j\le m$, every ramified pair $(\nu,z)$ and
+  each sign $s=\pm1$, the family of the inverse ratios at the characters
+  $\vartheta=\theta_\iota^{\,j}$ has height at most $x_1$. The \emph{ratio} of a pair at a
+  character $\vartheta$ is the quotient of absolute values
+  $\abs{L(z,(\nu\vartheta^{s})^{-1})}/\abs{L(z,\nu^{-1})}$. Both $L$-functions omit the Euler
+  factors at the chosen places and their conjugates; the numerator also omits those at the
+  places of the modulus of $\vartheta$ and their conjugates.
+\item \emph{A bound for the denominators at every step}
+  (\lean{IsDenominatorBound}): for every step $1\le j\le m$ there are numbers $\gamma_l$ with
+  $\sum_{l\in\Sigma}\gamma_l\le\beta$ for every finite set $\Sigma$ of primes, such that at
+  every place
+  $\iota\mid l$ the twist $\theta_\iota^{\,j}$ \emph{has denominators at most $\gamma_l$}
+  (\lean{HasDenominatorsLe}).
+\end{itemize}
+The predicate \lean{HasDenominatorsLe} has two fields. The first, \lean{ClearsProjection}, is
+a bound in higher rank: an operator clears the denominators of the projection to the lifts.
+The second, \lean{mainPair}, is a bound in rank one. For every \emph{main pair} $p$ of the
+step $j$, with the lift $\varphi$ from $U(1)$ for the twist, and for every two \emph{test
+forms} $\Xi$, $\Xi'$ at $l$, it says
+\begin{equation}\label{eq:few}
+  \bigl\lvert\inner{\mathrm{pr}_\varphi\,\Xi}{\mathrm{pr}_\varphi\,\Xi'}\bigr\rvert_\iota
+  \le e^{\gamma_l},
+\end{equation}
+where $\mathrm{pr}_\varphi$ is the orthogonal projection to the line of $\varphi$. A comment
+in the Lean proof calls this bound ``few congruences''. We write
+$\mathrm{Few}(\iota,\vartheta,j,\gamma_l)$ for the statement that \eqref{eq:few} holds, with
+the number $\gamma_l$ of the prime $l$ of $\iota$, for all
+main pairs of the step $j$ and all test forms (in our library: \lean{F1.MainPairLe}).
+
+The main theorem on single lifts (\lean{heightLe_liftDeterminant_ratio}) says: for a regular
+family $\theta$ and a step $j$, the family $Z_j(1)/Z_j(\theta_\iota)$ has height at most
+$d_T\,k\,(\beta\log b-\mathrm{Dir})$. This number is negative and large. The statement is a
+bound for the height of a family (Definition \ref{def:height}): it allows a multiplier that
+is common to all places, and it gives no divisibility at one place. Summed over the $m$
+steps, this is the main amount $A$ of Theorem
+\ref{thm:C}.
+
+In rank one, the Lean proof (\lean{heightLe_inv_ratio}) bounds the height of the inverse
+ratio of the twisted and the untwisted $L$-value of a main pair by $6\beta-\mathrm{Dir}$. It
+writes this number, up to an integer, as a product of four factors. Let $\varphi_1$ be the
+untwisted lift, $\varphi$ the twisted lift, and $\rho$ the ratio of an auxiliary pair:
+\begin{equation}\label{eq:four}
+  \frac{\norm{\varphi_1}^2}{\norm{\varphi}^2}
+  =\norm{\varphi_1}^2\cdot\inner{\mathrm{pr}_\varphi\Xi}{\mathrm{pr}_\varphi\Xi'}\cdot\rho^{-2}
+  \cdot\frac{\rho^{2}}{\inner{\Xi}{\varphi}\inner{\varphi}{\Xi'}} .
+\end{equation}
+
+\begin{center}
+\begin{tabular}{@{}llL{0.36\textwidth}@{}}
+\toprule
+Factor & bound for the height & uses a regular family?\\
+\midrule
+$\norm{\varphi_1}^2$ & $\beta-\sum(\text{sizes of jets})$ & no\\
+$\inner{\mathrm{pr}_\varphi\Xi}{\mathrm{pr}_\varphi\Xi'}$ & $\beta$ (``few congruences'')
+  & yes: it is the field \lean{mainPair}\\
+$\rho^{-2}$ & $2x_1$ & yes (small ratios)\\
+$\rho^{2}/(\inner{\Xi}{\varphi}\inner{\varphi}{\Xi'})$ & $2\beta+\sum(\text{prime sums})$
+  & no: it holds for every twist of modulus prime to $l$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The statements}
+
+Let $\mathbf 1$ be the family that takes the trivial twist at every finite place.
+
+\begin{theorem}[\lean{F1.not_isRegularFamily_one}, \lean{F1.hasSmallRatios_one}]
+\label{thm:notregular}
+The family $\mathbf 1$ is not regular. It has small ratios. So the property that fails is the
+bound for the denominators.
+\end{theorem}
+
+\begin{proof}
+Suppose that $\mathbf 1$ is regular. Then, for $j=1$, the constant family
+$Z_1(1)/Z_1(1)=1$ has height at most $d_T\,k\,(\beta\log b-\mathrm{Dir})$. By Lemma
+\ref{lem:product} the height of the number $1$ is at least $0$. So
+$\mathrm{Dir}\le\beta\log b$, and then $A=mk\cdot\mathrm{Dir}\le f\,a\,(\log b)^4$. But the
+scales of the Lean proof satisfy $x^4f\,a\le A$ and $\log b<x$. For the small ratios: the
+modulus of the trivial twist is empty, and every ratio of $L$-values at a power of the trivial
+twist is a quotient of a number by itself.
+\end{proof}
+
+\begin{theorem}[\lean{F1.heightLe_inv_ratio_of_mainPairLe}]\label{thm:weaker}
+Let $\theta$ be a family of $m$-fold twists with small ratios, and $j$ a step. Let
+$\gamma_l$ be numbers with $\sum_{l\in\Sigma}\gamma_l\le\beta$ for every finite set $\Sigma$
+of primes, such that
+$\mathrm{Few}(\iota,\theta_\iota^{\,j},j,\gamma_l)$ holds at every place $\iota\mid l$. Then for
+every
+main pair of the step $j$ the family of the inverse ratios of $L$-values has height at most
+$6\beta-\mathrm{Dir}$.
+\end{theorem}
+
+This is the theorem \lean{heightLe_inv_ratio} of the Lean proof with the hypotheses that its
+proof uses. The bound in higher rank is not used. The proof is the proof of \cite{grhlean}
+with three lines changed.
+
+\begin{theorem}[\lean{F1.exists_not_mainPairLe_one}, \lean{F1.not_isDenominatorBound_one}]
+\label{thm:fails}
+Let $j$ be a step, $1\le j\le m$, and let $\gamma_l$ be real numbers with
+$\sum_{l\in\Sigma}\gamma_l\le\beta$ for every finite set $\Sigma$ of primes. Then there is a
+finite
+place $\iota\mid l$ at which the bound ``few congruences'' fails for the trivial twist:
+$\mathrm{Few}(\iota,1,j,\gamma_l)$ is false. So, for the family $\mathbf 1$ and for every step
+$j$, no numbers $\gamma_l$ within the budget bound the denominators.
+\end{theorem}
+
+\begin{proof}
+Every step has a main pair (\lean{F1.exists_isMainPair}). Suppose that
+$\mathrm{Few}(\iota,1,j,\gamma_l)$ holds at every place $\iota\mid l$. The family $\mathbf 1$
+has small
+ratios. By Theorem \ref{thm:weaker} the family of the inverse ratios of a main pair has height
+at most $6\beta-\mathrm{Dir}$. At the trivial twist this ratio is a quotient of a number by
+itself, and the number is not zero, because the $L$-values of the pairs do not vanish
+(\lean{ratio_ne_zero}). So the ratio is $1$. By Lemma \ref{lem:product},
+$\mathrm{Dir}\le6\beta$. Then
+$A=mk\cdot\mathrm{Dir}\le6f\,a\,(\log b)^3<x^4f\,a\le A$, because the scales satisfy
+$6(\log b)^3<x^4$. This is a contradiction. The second
+claim follows, because \lean{HasDenominatorsLe} contains the bound ``few congruences''.
+\end{proof}
+
+\subsection{Limits of these statements}
+
+\begin{itemize}
+\item They do not say at which place the bound fails, and they give no size at one place.
+\item They do not decide the bound in higher rank (\lean{ClearsProjection}) for the trivial
+  twist. They say nothing about numbers $\gamma_l$ outside the budget: the budget is a part of
+  the definition of a bound for the denominators.
+\item They are statements about the mechanism of Theorem \ref{thm:C} with the budget of the
+  Lean proof. They do not exclude a lower bound for untwisted lifts by another method.
+\item They are statements for the budget $\beta$ of the Lean proof. We make no statement for
+  another budget. (The last inequality of the proof of Theorem \ref{thm:fails} has room of a
+  factor $x^4/(6(\log b)^3)$. But a larger budget changes the bounds for all four factors of
+  \eqref{eq:four}, and we did not redo this estimate with a free budget, in Lean or in
+  words.)
+\item They prove nothing about a zero-free region.
+\end{itemize}
+
+\subsection{A reading of the result}
+
+This subsection is an interpretation. It is not machine-checked.
+
+For the untwisted lift $\varphi_1$ of a main pair, the squared norm is very divisible (first
+row of the table). The content of $\varphi_1$ is small (last row, which holds for the trivial
+twist). So the primitive vector on the line of $\varphi_1$ has a very divisible norm, and such
+a vector has congruences with its orthogonal complement. What is proved is only this: for
+some place, the bound within the budget fails (Theorem \ref{thm:fails}). The rest of this
+paragraph is a heuristic. We expect that the size of these congruences is about the
+direction amount, the main term of the proof. In this reading the denominators of the
+projections to the untwisted lifts are not an error term that a weaker theorem can afford;
+they are as large as the main term. For the twisted lifts of a regular family the proof has
+the opposite property, few congruences. In this reading the twisted $L$-value is close to a
+unit at $\iota$, the product formula moves the divisibility of the untwisted value to the
+infinite place, and the comparison between the untwisted lift and the twisted lift is the
+source of the main term. That the Lean proof uses a prime-by-prime family of twists is noted in the literature: an
+explanatory text says of the lattices that they are ``assembled prime by prime, using the
+freedom to twist the lift by characters'' \cite{rubinstein}.
+
+\subsection{The strip \texorpdfstring{$\operatorname{Re}s>2/3$}{Re s > 2/3}}\label{ss:strip}
+
+The announcement \cite{alpoge} has a timeline of the work. One item of the timeline contains
+the words ``showing that one would stop at 2/3 a priori, attempt to get a main term and
+transfer constant to a function field or kill via twisting''. The timeline states the
+result of a computation and does not give it. Several public texts reconstruct the arithmetic
+\cite{rubinstein,flamandzki,dixit}. In these reconstructions the error of the method is
+about $x/m+m^{\nu}$, where $m$ is the number of lifts and $m^{\nu}$ is the cost of the chain
+after division by the main term. With $\nu=1$ the two terms balance at $m=\sqrt x$, and the
+error is of the size $\sqrt x$: no zero with $\operatorname{Re}s>1/2$. With $\nu=2$ they
+balance at $m=x^{1/3}$ (the exact minimum of $x/m+m^2$ is at $m=(x/2)^{1/3}$), and the error
+would be of the size $x^{2/3}$: no zero with $\operatorname{Re}s>2/3$. This is a balance of
+two terms under the assumption of a cost $m^2$. It is a reconstruction of the remark, not
+the one possible explanation of it, and it is not a theorem on a strip. An inequality of a
+related shape is visible in the Lean proof: the cost of one step there is
+$A'=f\,m\,b\,(\log b)^2$, and the inequality
+$3A'+r\beta+10mx_1+6k\beta\le k\beta\log b$ between the scales forces
+$3m^2\le x(\log b)^2$. This is an upper bound for $m^2$ in the proof with twists. It is not
+an estimate for untwisted lifts.
+
+The plan of this work asked whether the strip $\operatorname{Re}s>2/3$ can be proved without
+the bounds for Galois cohomology, by a direct lower bound for untwisted lifts with a larger
+cost. The plan named three estimates that would be sufficient for such a proof: a direct
+bound for the untwisted periods; a bound for the denominators of the projections to the
+untwisted lifts; and a family of parameters with $m$ of the size $x^{1/3}$ and a cost of
+$m^2f\,b$ for each lift. They are targets. Another proof may not need them. We searched
+the literature and the Lean proof for these three estimates. We found no proof without
+Galois cohomology by this route.
+
+\begin{itemize}
+\item We found no source that proves the strip, and no source that has the three estimates.
+  Two texts leave the question aside in words: ``Whether such an inequality can be proved
+  without the estimate for Galois cohomology is a separate question, which we do not
+  address'' \cite[Section~I.8]{rubinstein}; ``We do not reconstruct the $2/3$ here''
+  \cite{flamandzki}. A text that does not address a question does not say that the question
+  is open; we read these sentences only as evidence that the two texts have no such proof.
+  A trace of the original archive found ``no trace of a weaker $2/3$ route'' \cite{dixit}.
+\item The texts do not agree on the source of the second factor $m$. Every text says that its
+  explanation is a reconstruction.
+\item The second of the three estimates is a bound, within the budget, for the denominators
+  of the projections to the untwisted lifts. In the form that the Lean proof uses, it is
+  false at every step: its part in rank one fails (Theorem \ref{thm:fails}). Its part in higher rank
+  is not decided.
+\item The budget for the denominators is not the term that sets the exponent. In the Lean
+  proof the whole budget $mk\beta=U$ has the size of the errors that are made once. The bound
+  for Galois cohomology is reported to be far below this budget \cite{rubinstein}, and it is
+  used only through the budget \cite[Remark~7.1]{eto}. So ``the same proof with a weaker bound
+  for Galois cohomology'' does not lead to $2/3$; the exponent $2/3$ belongs to a proof with a
+  larger cost of one step.
+\end{itemize}
+
+So the statement ``no zero with $\operatorname{Re}s>2/3$, without Galois cohomology'' stays
+conditional. A proof by this route would need a new estimate. One possible route is a direct lower bound
+for the discriminant of the lattice of untwisted lifts; it needs an upper bound for the index
+by which untwisted lifts are divisible beyond the expected amount, for the whole lattice and
+not for one line. In rank one, two theorems of \cite{grhlean} give the inputs without a
+regular family (rows one and four of the table). The step to higher rank is missing. A second
+possible route keeps the twists and asks for a proof of the bound ``few congruences'' without
+Galois cohomology. Theorems on the non-vanishing modulo $p$ of Hecke $L$-values for the
+twists of a family \cite{hida,hsieh} concern numbers of this kind. A caution is necessary.
+These theorems were stated for almost all twists of the family. A gap was found in the proof
+of a key theorem of Hida, and the argument that repairs it gives the non-vanishing only for
+infinitely many twists \cite{clw,bhko}. The paper \cite{bhko} gets results of this kind by
+another method, with a theta correspondence to a definite unitary group. We know the papers
+of Hida and Hsieh from their reviews only, and we read only the introductions of the two
+other texts. We do not know if the hypotheses of any of them fit. We proved no step of
+either route.

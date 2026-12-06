@@ -1,0 +1,377 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{ss:question0}
+
+This paper is built around one question.
+
+\begin{quote}
+\textbf{Question.} Where is Frobenius in the Lean proof? Is there one object over the
+integers that does the work that Frobenius does over a finite field: it fixes the points that
+are counted, it supplies the multiplicity, and (together with the cover's involution) it gives
+the twist for the lower bound?
+\end{quote}
+
+Let $X$ be a smooth projective geometrically irreducible curve of genus $g$ over a finite field
+$\F_q$. The proof of Stepanov and Bombieri \cite{bombieri} bounds the number $N$ of rational
+points of $X$ by $N\le q+1+(2g+1)\sqrt q$ when $q=p^{2a}>(g+1)^4$ \cite{vanbommel}, with
+$M=p^a=\sqrt q$ chosen by balancing parameters. This proof takes the points, the multiplicity
+and (with the cover's involution) the twist from Frobenius; only the ensuing degree-zero
+divisor identity needs no Frobenius. The points that it counts are the fixed points of
+Frobenius. Taking a rational pole $P_0$, an auxiliary function $f$ agrees at the counted points
+with a comparison function in a smaller space $L((\ell M+n)P_0)$, so vanishing of the
+comparison function forces $f$ to vanish there; because $f$ is an $M$-th power, each such zero
+then has order at least $M$, against a pole budget $\ell M+nq$ (as \cite{adriazola} summarizes,
+``the order of vanishing $M$ is paid for by the dimension of $L(\ell M+n)$ and not by the
+degree of $f$''). The count of zeros against poles then gives the upper bound. The lower bound
+uses the same argument for twists of Frobenius: for a separable double cover with nontrivial
+deck involution $s$, one twist $s\circ\Frob$ is enough (Proposition \ref{prop:twistcount} and
+Remark \ref{rem:onetwist}); for general Galois covers, Bombieri's Section~III sums twisted
+upper bounds over the Galois group \cite{bombieri,vanbommel}.
+
+The repository \cite{grhlean} contains a proof in Lean~4 of the generalized Riemann
+hypothesis for Dirichlet $L$-functions, which we call \emph{the Lean proof}. Its author writes
+about the method: ``This argument is a descendant of Stepanov's, but multiplicity is hard to
+find over the integers'' \cite{alpoge}. The Lean proof builds its multiplicity with a chain of
+$m$ theta lifts. A question put to us by a colleague asks whether these lifts play the role of
+Frobenius, and whether the proof could then be translated into a proof ``over the field with
+one element'', which would give other results.
+The question above is the first part, made exact; we do not answer the second.
+
+\subsection{The thesis}\label{ss:thesis}
+
+Our answer is a reading of the Lean proof with labels. It is not a theorem.
+
+\begin{quote}
+\textbf{Thesis.} At the inert primes Frobenius determines the partner in the local jet
+estimate. We found no single global operator (endomorphism) that also accounts for the chain
+of lifts and the choice of twists, though global Frobenii still enter through Chebotarev's
+theorem and class field theory.
+\end{quote}
+
+The thesis has five clauses. Each clause names the place in this paper and the kind of
+evidence.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Local.} Under the hypotheses of Theorem \ref{thm:G} (including $p\ge5$) at a prime
+  $p$ inert in the imaginary quadratic field of the proof, the local credit comes from the
+  Frobenius of $p$: a first mixed jet of the theta function is a unit at the \emph{Frobenius
+  partner} of a place (Sections \ref{sec:pcurv} to \ref{sec:partner}; proofs), and the higher
+  exponents of the normal form are the odd exponents (Theorem \ref{thm:N}, Section
+  \ref{sec:normal}). Its mirror: the Carlitz-factorial quotient for the Drinfeld module
+  $\phi_t=t+\tau^2$ (genus $0$) has, at an inert place, a gain matching the odd-exponent
+  credit (Proposition \ref{prop:mirrorgain}, a specialization of factorial factorization). On
+  one curve of genus $1$ the computation shows a bounded defect of $1$ at one inert place at
+  two odd indices (Example \ref{ex:genus1}).
+\item \emph{The count.} The comparison of zeros and poles is a product-formula inequality in
+  which each finite place uses its own map (Theorem \ref{thm:T}, Note 2, Section
+  \ref{sec:slope}). We also write an Arakelov-degree form (Proposition \ref{prop:slope}, whose
+  number-field lattice hypotheses were not checked for the target of the Lean proof) and
+  machine-check an inequality between finite sums at its core. Its mirror is the product
+  formula on a curve (Section \ref{ss:mcount}). This part is prior art at the level of the
+  analogy \cite{adriazola,atlas}.
+\item \emph{Multiplicity.} Over a finite field it comes from an $M$-th power of Frobenius,
+  balancing the comparison space $L((\ell M+n)P_0)$ against a pole budget $\ell M+nq$. The
+  Lean proof builds it with a chain of $m$ theta lifts across different unitary groups. We
+  found no mirror of the chain (Section \ref{ss:mmult}; a reading of the Lean proof, two
+  computations and a comparison with the legs of shtukas).
+\item \emph{Twists.} For a separable double cover, Bombieri's lower bound uses one twist
+  $s\circ\Frob$, determined by the cover's involution. The Lean proof of the lower bound uses
+  a place-indexed regular family of twists, found by an existence argument with a bound for
+  Selmer groups. The trivial family is not regular, so Theorem \ref{thm:C} does not apply to
+  it (Note 3, Section \ref{sec:trivial}; machine-checked). We found no mirror of the family
+  (Section \ref{ss:mtwist}).
+\item \emph{The open question} (Section \ref{sec:question}). Is there a mirror of (c) and
+  (d)? We state it as a question. We make no claim about it.
+\end{enumerate}
+
+This is not a clean local-versus-global split: the count in (b) and the $\sqrt x$ balance are
+global, while locally in genus~$1$ the odd-exponent law already acquires $O(1)$ defects
+(Example \ref{ex:genus1}) and the literal $D^p\equiv0$ mirror is empty (Remark
+\ref{rem:hasse}). Rather, ``not found'' reports our search for a single global operator
+accounting for (c) and (d); it is not a proof that no mirror exists.
+
+\begin{center}
+\small
+\begin{tabular}{@{}L{0.22\textwidth}L{0.28\textwidth}L{0.21\textwidth}L{0.19\textwidth}@{}}
+\toprule
+Role in Stepanov and Bombieri & Corresponding role in the Lean proof & Mirror over $\F_q(t)$ & Where in this paper\\
+\midrule
+Counted points ($\mathrm{Fix}(\Frob)$) and twisted fixed points ($\mathrm{Fix}(s\circ\Frob)$)
+  & non-split primes in $K$; zero gain at split primes
+  & for the gain, yes: supported on $\mathrm{Fix}(s\circ\Frob^k)$ (odd $k$, inert places), not $\mathrm{Fix}(\Frob)$
+  & Sections \ref{sec:normal}, \ref{ss:mlocal}\\
+\addlinespace
+Vanishing at one point, from $\Frob$
+  & unit at the Frobenius partner; odd-exponent credit
+  & yes in genus $0$ (specialization); in genus $1$ computation differs by $1$ at one place
+  & Sections \ref{sec:pcurv} to \ref{sec:normal}, \ref{ss:mlocal}\\
+\addlinespace
+Zeros against poles
+  & slope/product-formula inequality, one twist per finite place
+  & yes: the product formula on a curve
+  & Sections \ref{sec:slope}, \ref{ss:mcount}\\
+\addlinespace
+Order $M$ from a power of $\Frob$; comparison space $L((\ell M+n)P_0)$ vs.\ pole budget $\ell M+nq$
+  & the chain of $m$ theta lifts
+  & not found
+  & Section \ref{ss:mmult}\\
+\addlinespace
+Balance $M\approx\sqrt q$
+  & balance $m\approx\sqrt x$
+  & yes (prior art \cite{adriazola})
+  & Section \ref{ss:strip}\\
+\addlinespace
+Lower bound (double cover): one twist $s\circ\Frob$, fixed by the geometry
+  & uses a place-indexed regular family and Selmer bounds; the trivial family is not regular, so Theorem \ref{thm:C} does not apply
+  & not found
+  & Sections \ref{sec:trivial}, \ref{ss:mtwist}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Context}
+
+The proof in \cite{grhlean} is that of Alp\"oge, with Claude \cite{alpoge}; the repository is
+a shorter rewriting of his Lean proof. We take it as given: we did not build it, we used a
+prebuilt copy, and we checked the axioms of the theorems that we cite.
+
+Huang \cite{huang} reads the proof as a slope inequality of Bost \cite{bost01} for an
+evaluation map of jets of theta functions with complex multiplication; some of his steps are
+hypotheses. The preprint \cite{axiom} extends the method to Dedekind zeta functions of totally
+real fields, with proofs in words and with a Lean formalization \cite{axiomlean}. The guide
+\cite{wang} follows the Lean proof step by step. Several texts compare the proof with the
+method of Stepanov and Bombieri (Section \ref{ss:knownanalogy}).
+
+The three notes of this paper first compared the frame of Huang with the Lean proof at three
+steps (Section \ref{sec:dictionary}). Here we order them by the question. It is a commentary
+with proofs and machine checks. \textbf{It has no new theorem of the first rank.} At two of
+the three notes we found, during the work, that our main statement was already in
+\cite{axiom}. We say this in each place, and Section \ref{ss:limits} lists the limits.
+
+\subsection{The three notes and their roles}
+
+\emph{First note (Sections \ref{sec:pcurv} to \ref{sec:partner}): the unit at the Frobenius
+partner. Its role is clause (a): Frobenius at one prime.} The local bound of the proof at a
+prime $p$ that is inert in the field $K=\Q(\sqrt{-d})$ rests on one fact about the theta
+function $\theta$ of an abelian scheme with complex multiplication by a cyclotomic extension
+$E$ of $K$. Let $\partial_{\tau,c}$ be the coordinate derivations, for the places $\tau$ of
+the CM type. Then the jet $\partial_{\tau,c}^{\,p}\,\partial_{\sigma,c'}\,\theta(0)$ is a
+$p$-adic unit when $(\sigma,c')=(-p\tau,c)$, and it is divisible by $p$ in all other cases
+(Theorem \ref{thm:G}). The place $-p\tau$ is the \emph{Frobenius partner} of $\tau$. Huang's
+note has ``the conjugate place'' here. In our reading this is the place $-\tau$ of the CM
+type. It is the partner only when $p\equiv1\pmod{q_1}$, where $E=K(\zeta_{q_1})$ (the case
+$E=K$ is $q_1=1$). The fact is known: the Lean proof has it for products of one CM elliptic
+curve, and \cite{axiom} proves it for abelian schemes with complex multiplication. We give a
+second proof. It rests on an identity that holds on every abelian variety $A$ over a perfect
+field of characteristic $p$ (Theorem \ref{thm:pcurv}): if $D$ is an invariant derivation with
+$D^{[p]}=0$, and $s$ is a section of a line bundle, then a function that is formally
+$D^{p}D'\log s$ (it is defined through the cube function of $s$, Section \ref{ss:cube}) is a
+\emph{constant}, and the constant is minus the vertical part of the $p$-th power of a lift of
+$D$ to an extension of $A$ by the additive group. The pairing $(D,D')\mapsto$ constant is
+compatible with adjoints for the polarization, and for a polarization of degree prime to $p$
+it has no kernel on the left (Theorem \ref{thm:B}). Complex multiplication then forces the
+partner. The proof uses no normal form, no coordinates of Lubin and Tate, and no
+classification of $p$-divisible groups. We did not find the identity in the literature that
+we read.
+
+\emph{A report (Section \ref{sec:normal}). Its role is clause (a) at all exponents: the
+partner $-p^e\tau$ for every odd $e$.} We state the normal form of the theta function at the
+primes that do not split, the count for products of minors that follows from it, and what the
+Lean proof does and does not give for Hypothesis 4.1.4 of \cite{huang}. The literal
+hypothesis, a bound for the height of an evaluation map on full lattices, is not proved. The
+Lean proof has, and uses, a form with an index.
+
+\emph{Second note (Section \ref{sec:slope}): the lower bound as a slope inequality. Its role
+is clause (b): the count, which needs no Frobenius.} The lower bound of the Lean proof
+(Theorem~C) follows from an abstract inequality about a vector space with one metric and, at
+each finite place, one lattice: the intersection of the pull-backs of integral lattices under
+a family of maps $\Theta_\xi$, the \emph{twists} (Theorem \ref{thm:T}). We write the
+inequality for a Hermitian lattice $\overline{\mathcal E}$ over the integers of a number field
+(Proposition \ref{prop:slope}):
+\[
+  \degh\,\overline{\mathcal E}\ \le\ \frac12\sum_{\iota}
+  \log\,\Bigl\lvert\frac{Z(1)}{Z(\theta_\iota)}\Bigr\rvert_\iota ,
+  \qquad Z(\xi)=\det(\Theta_\xi^*\Theta_\xi),
+\]
+where the sum has one finite place $\iota$ for each prime $l$ and each embedding of the number
+field in $\Qlbar$, and \emph{each finite place $\iota$ uses its own twist} $\theta_\iota$.
+With one twist for all places, and under the hypotheses of Remark \ref{rem:bost} (rational
+coordinates for this twist, and a number field whose embeddings commute with complex
+conjugation), this is the determinant form of the slope inequality of Bost for the map
+$\Theta_\xi$. The mechanism is in \cite{grhlean}, as a theorem with bounds that are uniform
+over the places (Theorem \ref{thm:T}). A form with means over the places of a number field is
+in \cite{axiom}, with a proof in words, and in \cite{axiomlean}. Ours are the statement for
+Arakelov degrees, its proof, the comparison with Bost, and a machine check of the core: an
+inequality between finite sums (\lean{F1.sum_form}), whose identification with the Arakelov
+degree is on paper only. We also record that the arithmetic theorem of Hilbert and Samuel, a
+hypothesis in \cite{huang}, has no counterpart in the Lean proof, and we measure what the Lean
+proof uses in its place.
+
+\emph{Third note (Section \ref{sec:trivial}): the trivial twist. Its role is clause (d): the
+proof of the lower bound does not apply with the trivial family, and the family that it uses is not fixed by a
+geometry.} With the trivial twist at every place the mechanism has no main term: Theorem
+\ref{thm:T} gives only $0\le c+2\delta$. We prove in Lean that the family of trivial twists is
+not a regular family (Theorem \ref{thm:notregular}). More exactly, the bound in rank one that
+the Lean proof calls ``few congruences'' fails for the trivial twist at every step of the
+chain, for every distribution of the budget over the primes (Theorem \ref{thm:fails}). Theorem
+\ref{thm:notregular} specializes theorems of \cite{grhlean}; Theorem \ref{thm:weaker}, used to
+prove Theorem \ref{thm:fails}, adapts one of its proofs. They answer one part of a question about a weaker result: whether
+the method gives a zero-free strip $\operatorname{Re}s>2/3$ without the bounds for Galois
+cohomology. We find no proof of this in the sources that we read or in the Lean proof, and one
+of the three estimates that the plan of this work named for such a proof is false in the form
+in which the Lean proof uses it. The question stays open (Section \ref{ss:strip}).
+
+\emph{The mirror and the question.} Section \ref{sec:mirror} tests the four clauses over a
+function field, with two small propositions, exact computations, and readings of the Lean
+proof. Section \ref{sec:question} states the open question.
+
+\subsection{What is known, and what this paper adds}
+
+\begin{center}
+\begin{tabular}{@{}L{0.22\textwidth}L{0.35\textwidth}L{0.36\textwidth}@{}}
+\toprule
+Statement & Known from & This paper\\
+\midrule
+The analogy with Stepanov and Bombieri at the top level; no endomorphism of $\Z$ plays
+  the role of Frobenius
+  & \cite{alpoge}; \cite{adriazola}; \cite{atlas}; \cite{roadmap}; \cite[Sections 2.13, 2.14
+    and 3.13]{dupuy}
+  & the thesis, as a reading clause by clause, with evidence for each clause\\
+\addlinespace
+The unit at the Frobenius partner (Theorem \ref{thm:G})
+  & \cite{grhlean} for products of one CM curve; \cite[Prop.~4.10]{axiom} for abelian schemes
+    with multiplication by the integers of a CM field and a principal polarization, at an odd
+    unramified prime
+  & a second proof (Theorems \ref{thm:pcurv}, \ref{thm:B}, \ref{thm:lift}); exact
+    computations\\
+\addlinespace
+The normal form and the count (Theorems \ref{thm:N}, \ref{thm:count})
+  & \cite{grhlean}; \cite[Section~4]{axiom}
+  & a report; a proof in words in the supplement; three corollaries, stated here and proved
+    in the supplement\\
+\addlinespace
+The abstract inequality (Theorem \ref{thm:T}) and its mean form
+  & \cite{grhlean} (bounds that are uniform over the places); \cite[Section~5.6]{axiom} (the
+    mean form, with a proof in words); \cite{axiomlean}
+  & the form for Arakelov degrees (Proposition \ref{prop:slope}) and its proof; the Lean
+    statement \lean{F1.sum_form}\\
+\addlinespace
+Theorem~C without a Hilbert--Samuel hypothesis
+  & \cite{grhlean}; the accounting in words in \cite[Chapter~5]{wang} and, in a mean form,
+    in \cite[proof of Prop.~5.4]{axiom}
+  & the comparison with the Hilbert--Samuel hypothesis of \cite{huang} (Section
+    \ref{ss:hs}); measured dependencies\\
+\addlinespace
+The trivial twist (Theorems \ref{thm:notregular}, \ref{thm:fails})
+  & an immediate remark on the product formula; the theorems
+    \lean{heightLe_liftDeterminant_ratio} and \lean{heightLe_inv_ratio} of \cite{grhlean}:
+    we specialize the first and adapt the proof of the second
+  & exact statements, machine-checked; the hypothesis that fails\\
+\addlinespace
+The mirror of the local gain (Proposition \ref{prop:mirrorgain})
+  & the gain over $\Z$ as a factorial minus a factorial of height two \cite{adriazola};
+    Carlitz factorials \cite{carlitz,goss,hayes,thakur}; rank-$1$ elliptic Drinfeld modules
+    \cite{dummithayes}; supersingular reduction at inert places \cite{gekeler,schweizer};
+    exponential-coefficient factorizations \cite{chung,greenpapanikolas}
+  & specialization of Carlitz-factorial factorization in genus~$0$ (folklore), its geometric
+    interpretation (Remark \ref{rem:mirrorfrob}), an elementary fibre count (Proposition
+    \ref{prop:twistcount}), and a computation in genus~$1$ (Example \ref{ex:genus1})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The analogy is prior art}\label{ss:knownanalogy}
+
+The top-level analogy of the question is public. The author calls the proof a descendant of
+Stepanov's \cite{alpoge}. A roadmap says that the main bound ``is proved in the spirit of
+Stepanov's method for curves over finite fields'' \cite{roadmap}. The route notes of Adriazola
+give Bombieri's proof in five steps ``because each of its five steps has a counterpart in the
+later sections'', and they say that the chain of theta lifts ``plays the role of the
+high-order vanishing, and Bost's slope inequality for the lattices of the chain plays the role
+of the count of zeros against poles on the curve'' \cite{adriazola}. The Riemann Atlas writes:
+``A chain of theta lifts replaces the auxiliary polynomial vanishing to high order at the
+points to be counted, and slopes of lattices replace the degree bound'' \cite{atlas}. The notes
+printed by Dupuy, marked as generated by AI, have a function-field model and a table of
+roles. In the table, ``The $M$-th power map (Frobenius), the source of multiplicity'' stands
+beside the chain of $m$ theta lifts, and a list of the places where the analogy breaks begins
+with Frobenius \cite[Sections~2.13 and~3.13]{dupuy}. Among their heuristic remarks: ``No
+endomorphism of $\Z$ is known that plays the role of Frobenius'' \cite[Section~2.14]{dupuy}.
+They say of their table: ``The table is a guide to roles. It asserts no implication between its
+two columns'' \cite[Section~3.13]{dupuy}.
+
+So the following are not ours: the analogy itself, the place of multiplicity in it, the slope
+inequality in the role of the count, the balance of $m$ with $\sqrt x$, the observation that
+Frobenius selects the shifted position at inert primes (see e.g.\ \cite{adriazola}), and the
+remark that no endomorphism of $\Z$ plays the role of Frobenius. What this paper adds to them
+is an alternative derivation of the partner unit via $p$-curvature under the hypotheses of
+Theorem \ref{thm:G} (including $p\ge5$; higher exponents use Theorem \ref{thm:N}, and an inert
+prime need not give a positive contribution for every shape, e.g.\ at a self-partner, Section
+\ref{ss:chain}); a specialization and comparison over function fields that matches the
+odd-exponent \emph{credit} in genus~$0$ (not partner-weight subtraction, collisions, or the
+full divisibility estimate) together with a genus-$1$ computation; and evidence, clause by
+clause, that our search found no single global operator accounting for the chain of lifts and
+the family of twists. The AI verifier of the test found little that is new.
+We read only parts of these texts (Section \ref{ss:limits}).
+
+\subsection{How the work was done and checked}
+
+The proofs in words, the Lean code and the computations of this paper were produced by an AI
+research system, the second author, in a program that the first author directed. The checks
+of Sections \ref{sec:pcurv} to \ref{sec:trivial}, \ref{sec:lean} and \ref{sec:dictionary} were
+of four kinds. (1) Every Lean statement of Sections \ref{sec:slope}, \ref{sec:trivial} and
+\ref{sec:lean} is machine-checked, with the standard
+axioms only. (2) The proofs in words of the supplement were read by two other AI models, as
+referees, in five rounds; their reports led to corrections, and one referee found that the
+mean form of Theorem \ref{thm:T} is in \cite{axiom}. The same two models then read an earlier
+version of this paper in one round. Each gave the verdict ``accept with conditions''. The
+notes apply the conditions; the referees did not read the result. (3) Two independent AI
+audits read the Lean library. (4) The statements of Sections \ref{sec:pcurv} to
+\ref{sec:normal} were tested by exact computations. The supplement \cite{supp} has the full
+texts, the reports and the logs.
+
+The thesis, Section \ref{sec:mirror} and Section \ref{sec:question} are newer. They come from
+a test of the question of the colleague, in two rounds, by AI agents: one round on the mirror
+of each step over $\F_q[t]$, and one round on a comparison of one theta lift with one leg of a
+shtuka. In each round an AI verifier ran every script again, read the cited Lean lines again,
+checked the quotes against the consulted sources (subject to the unread or partially read
+sources listed in Section \ref{ss:limits}), and lowered the labels that were too strong. Both
+rounds found that the specific identifications tested---a single diagonal-twist mechanism for
+all steps, or identifying one theta lift with one leg of a unitary shtuka---did not match.
+This text uses only the labels of these two verdicts. The AI verifier of the test found
+little that is new. The combined paper then underwent one further AI referee round, whose
+conditions are applied here; none of this is peer review by mathematicians. The reports,
+scripts and logs are part S6 of the supplement \cite{supp}. Section \ref{ss:limits} says what
+was not checked.
+
+\subsection{Notation}
+
+Sections \ref{sec:pcurv} to \ref{sec:normal} use the notation of Section \ref{sec:partner}:
+$d$, $K$, $p$, $E$, $\Phi$, $\theta$. Sections \ref{sec:slope} and \ref{sec:trivial} use the
+notation of the Lean proof: the scales $x$, $x_1$, $b$, the number $m$ of lifts, and the
+places $\iota$. Section \ref{sec:mirror} has its own notation, which it states. A name in
+typewriter type is a Lean name of \cite{grhlean}, or of our library when it begins with
+\lean{F1}. The logarithm $\log$ is the natural logarithm. In a bound for a height, an index or
+a budget, a sum over the primes means: the bound holds for the sum over every finite set of
+primes. This convention does not apply to the sums over the places in Proposition
+\ref{prop:slope} and in its proof; they are explained there.
+
+Some letters have more than one meaning across sections. The letter $B$ is the pairing of
+Section \ref{sec:pcurv}, a quotient of theta functions in Section \ref{sec:partner}, and the
+number of boxes in Section \ref{sec:normal}. In Section \ref{sec:pcurv}, $\alpha^*$ is the
+pull-back of extensions and $\alpha^\dagger$ is the adjoint for the polarization; in Section
+\ref{sec:partner}, $\alpha^*$ is the adjoint. The letters $a$, $b$ and $N$ of the count
+(Theorem \ref{thm:count}) are not the scales $a$ and $b$ and the level $N$ of the Lean proof,
+which Sections \ref{ss:chain}, \ref{sec:slope} and \ref{sec:trivial} use. The letter $\tau$ is
+a CM place in Sections \ref{sec:partner}, \ref{sec:normal} and \ref{ss:mmult}, an embedding
+$K_0\hookrightarrow\Qlbar$ in Section \ref{sec:slope}, and the $q$-Frobenius operator in
+Section \ref{ss:mlocal}. The letter $F$ is the function $E(e,\sqrt{u-4})$ in Section
+\ref{sec:partner}, a series in Section \ref{sec:normal}, the quantity $U\log b$ in Section
+\ref{sec:slope}, the sum $F(p)$ in Section \ref{ss:mmult}, and the $q$-Frobenius map in
+Section \ref{ss:mtwist}. The letter $E$ is the CM field in Sections \ref{sec:partner} and
+\ref{sec:normal}, and the elliptic curve in Example \ref{ex:genus1}. The letter $\delta$ is a
+coboundary in Sections \ref{sec:pcurv} and \ref{sec:partner}, an index bound in Sections
+\ref{sec:normal} to \ref{sec:trivial}, the degree $\deg\varpi$ in Lemma \ref{lem:carlitz}, and
+Bombieri's comparison map in Remark \ref{rem:onetwist}. The letter $d$ is the discriminant prime
+in Sections \ref{sec:partner}, \ref{sec:normal} and \ref{ss:mmult}, the dimension $\dim V$ in
+Section \ref{sec:slope}, and $\deg P$ in Section \ref{ss:mlocal}. The letter $m$ is the chain
+length in the Lean proof, and the factorial index in Section \ref{ss:mlocal}. In Section
+\ref{sec:mirror} the letters $q$, $P$, $s$ and $M$ have the meaning of a function field.

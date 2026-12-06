@@ -1,0 +1,26 @@
+name = "F1"
+defaultTargets = ["F1", "F1Audit"]
+# The same extra argument as in the lakefile of grh-lean.
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+# The readable edition of the Lean proof of GRH for Dirichlet L-functions (Apache-2.0).
+# It pins Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean v4.35.0.
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh"
+
+[[lean_lib]]
+name = "F1"
+
+# This library prints the axioms of all declarations of `F1`.
+[[lean_lib]]
+name = "F1Audit"

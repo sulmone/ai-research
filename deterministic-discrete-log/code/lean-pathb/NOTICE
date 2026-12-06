@@ -1,0 +1,28 @@
+dlp-pathb (Path B Lean 4 formalization of deterministic discrete logarithm)
+Copyright 2026 Diana Sulmone
+
+Original contributions in this package are licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+This package depends on, and does not redistribute, the following external
+Lean 4 projects (pinned by Git commit in lakefile.toml and README.md):
+
+* Lean 4 (leanprover/lean4, v4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+  Licensed under the Apache License, Version 2.0.
+  https://github.com/leanprover/lean4
+
+* Mathlib4 (leanprover-community/mathlib4, commit 0df444a360eaa60ab8c11dca51a86af692955474)
+  Licensed under the Apache License, Version 2.0.
+  Standard Mathlib4 package dependencies used in this proof closure
+  (batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient,
+  plausible) are licensed under the Apache License, Version 2.0.
+  https://github.com/leanprover-community/mathlib4
+
+* eth (anthropics/formal-math, subdirectory eth/, commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b)
+  Copyright 2026 Anthropic, PBC.
+  Licensed under the Apache License, Version 2.0.
+  https://github.com/anthropics/formal-math
+  Upstream NOTICE retained by reference:
+  "eth: a Lean 4 formalization of 'A 2^o(n) Time Algorithm for 3-SAT'
+   Copyright 2026 Anthropic, PBC.
+   This product is licensed under the Apache License, Version 2.0."

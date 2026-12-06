@@ -1,0 +1,234 @@
+\section{First note: the \texorpdfstring{$p$}{p}-curvature of a theta function}\label{sec:pcurv}
+
+\emph{Place in the question.} This section serves clause (a) of the thesis, at one prime.
+At an inert prime we have $D^{[p]}=0$ on $\Lie(A)$, so the constant---the $p$-curvature of a
+theta function---is minus the vertical part of the $p$-power map applied to a lift of $D$ to
+$\Lie(P_c)$, which Remark \ref{rem:frob} relates to the Frobenius of de Rham cohomology. At an
+inert prime this constant is what makes the jet of Section \ref{sec:partner} a unit. Its mirror
+over a function field is the supersingular reduction of Remark \ref{rem:hasse}.
+
+In this section $k$ is a perfect field of characteristic $p>0$, $A$ is an abelian variety over
+$k$ of dimension $g$, and $L$ is a line bundle on $A$. The Lie algebra $\Lie(A)$ is the space of
+the invariant derivations of $A$. The $p$-th iterate of an invariant derivation $D$ is again an
+invariant derivation. We write $D^{[p]}$ for it. The map $D\mapsto D^{[p]}$ is additive and
+$p$-semilinear, because $\Lie(A)$ is commutative. For a function of several variables,
+$D^{(x)}$ is the derivation $D$ in the variable $x$.
+
+\subsection{The cube function}\label{ss:cube}
+
+Let $s$ be a rational section of $L$ that is regular and not zero at the origin. For
+$I\subseteq\{1,2,3\}$ let $m_I\colon A^3\to A$ be the sum of the coordinates with index in $I$.
+By the theorem of the cube \cite{mumford} the line bundle
+$\bigotimes_I m_I^*L^{\otimes(-1)^{\abs{I}+1}}$ on $A^3$ is trivial. A trivialization is unique
+up to a constant. So the product of the sections $m_I^*s^{\otimes(-1)^{\abs{I}+1}}$ is a
+rational function $G$ on $A^3$, up to a constant. We fix the constant by $G(0,0,0)=1$, and we
+write
+\begin{equation}\label{eq:cube}
+  G(x,y,z)=\frac{s(x+y+z)\,s(x)\,s(y)\,s(z)}{s(x+y)\,s(y+z)\,s(x+z)\,s(0)} .
+\end{equation}
+We call $G$ the \emph{cube function} of $(L,s)$. It is regular and not zero at the origin. It
+is symmetric, and it is $1$ when one argument is $0$. For each $z$ it satisfies the identity of
+a $2$-cocycle,
+$G(x,y,z)\,G(x+y,w,z)=G(y,w,z)\,G(x,y+w,z)$. (Both sides are rational functions on $A^4$ with
+the same divisor and with the value $1$ at the origin.)
+
+For $D,D'\in\Lie(A)$ put
+\begin{equation}\label{eq:gh}
+  g_{D'}(x,y)=\Bigl(\frac{D'^{(z)}G}{G}\Bigr)(x,y,0),\qquad
+  h_{D,D'}(y)=\bigl(D^{(x)}g_{D'}\bigr)(0,y).
+\end{equation}
+Formally, $g_{D'}(x,y)=f(x+y)-f(x)-f(y)+f(0)$ with $f=D'\log s$, and
+$h_{D,D'}=DD'\log s-(DD'\log s)(0)$. The functions $g_{D'}$ and $h_{D,D'}$ are rational
+functions on $A^2$ and on $A$, and they are regular at the origin.
+The word ``formally'' matters. The expressions with $\log s$ are exact for a theta function
+in characteristic $0$ (Section \ref{sec:lift}). On $A$ they are a guide only: $s$ is a
+section of a line bundle. For a rational function $f_0$ in the place of $s$, the function
+$D^{p-1}\bigl(D(D'f_0/f_0)\bigr)=D^{[p]}(D'f_0/f_0)$ is zero when $D^{[p]}=0$; the constant
+of Theorem \ref{thm:pcurv} comes from the line bundle. The definitions are those of
+\eqref{eq:gh}.
+
+The function $g_{D'}$ is a symmetric rational factor system on $A$ with values in the additive
+group $\Ga$, in the sense of Serre \cite[Ch.~VII, no.~4]{serre}. It defines a commutative
+extension
+\[
+  0\to\Ga\to P\xrightarrow{\ \pi\ }A\to 0
+\]
+with a rational section $\rho$ such that $\rho(x+y)-\rho(x)-\rho(y)=g_{D'}(x,y)$
+\cite[Ch.~VII, no.~4, Prop.~4]{serre}. If $s$ is replaced by $fs$ for a rational function $f$
+that is regular and not zero at the origin,
+then $g_{D'}$ changes by the coboundary of the rational function $D'f/f-(D'f/f)(0)$. So the
+class $\cl(D')\in\Ext(A,\Ga)$ of $P$ depends only on $L$ and $D'$. For a class
+$c\in\Ext(A,\Ga)$ we write $P_c$ for the extension and $\partial_a$ for the invariant derivation
+of $\Ga\subseteq P_c$ with $\partial_a(a)=1$.
+
+Serre assumes in that chapter that the base field is algebraically closed. For the perfect
+field $k$ we read the definitions as follows. The group $\Ext(A,\Ga)$ is the $k$-vector
+space $H^1(A,\cO_A)$, which commutes with extension of scalars. The extensions $P_c$ and the
+numbers $B(D,c)$ of Theorem \ref{thm:pcurv} are formed over an algebraic closure of $k$. A
+class or a number that is formed from data over $k$ is invariant under the Galois group of
+the algebraic closure over $k$. So $\cl(D')$ lies in $H^1(A,\cO_A)$ for $D'\in\Lie(A)$, and
+$B(D,c)$ lies in $k$ when $D$ and $c$ are defined over $k$.
+
+\subsection{The identity}
+
+\begin{theorem}[the $p$-curvature of a theta function]\label{thm:pcurv}
+Let $s$ be a rational section of $L$, regular and not zero at the origin, and let
+$D,D'\in\Lie(A)$. Then
+\begin{equation}\label{eq:pcurv}
+  D^{p-1}h_{D,D'}=h_{D^{[p]},D'}+\beta_s(D,D')\qquad\text{with a constant }\beta_s(D,D')\in k .
+\end{equation}
+If $D^{[p]}=0$, the constant depends only on $D$ and on the class $\cl(D')$:
+$\beta_s(D,D')=-B(D,\cl(D'))$. Here $B(D,c)\in k$ is defined by
+$\tilde D^{[p]}=B(D,c)\cdot\partial_a$ in $\Lie(P_c)$, for any lift $\tilde D\in\Lie(P_c)$ of
+$D$.
+\end{theorem}
+
+In words: when $D^{[p]}=0$, the function $D^{p-1}h_{D,D'}$, which is formally
+$D^{p}D'\log s$, is a constant, and the constant is minus the vertical part of the $p$-th
+power of a lift of $D$ to an extension of $A$ by the additive group.
+
+\begin{proof}
+The claim \eqref{eq:pcurv} says that a rational function on $A$ is constant. So we may extend
+the scalars, and we assume that $k$ is algebraically closed, as Serre does.
+
+\emph{Regularity at the origin.} Let $P=P_{\cl(D')}$, with the rational section $\rho$ and
+$g=g_{D'}$. The map $P\to A$ is a torsor for $\Ga$. So it has a section $\rho_0$ that is regular
+near the origin, and $\rho=\rho_0+r$ with a rational function $r$ on $A$. The function
+$\delta r(x,y)=r(x+y)-r(x)-r(y)$ is regular near $(0,0)$, because $g$ and $\delta\rho_0$ are.
+Suppose that $r$ has a pole along a prime divisor $Z$ through the origin. At the generic point
+of $Z\times A$ the function $r(x)$ has a pole, and $r(y)$ and $r(x+y)$ have none. So $\delta r$
+has a pole along $Z\times A$, which passes through $(0,0)$. This is a contradiction. So $r$ and
+$\rho$ are regular at the origin, because $A$ is normal.
+
+\emph{The function $u$.} For a point $X$ of $P$ let $u(X)\in\Ga$ be the difference of the
+points $X$ and $\rho(\pi X)$ of the fibre through $X$. Then $u$ is a rational function on $P$,
+regular at the origin, with
+\begin{equation}\label{eq:u}
+  u(X+a)=u(X)+a\ \ (a\in\Ga),\qquad u(X+Y)-u(X)-u(Y)=-g(\pi X,\pi Y),
+\end{equation}
+and $u(0)=0$ because $g(0,0)=0$.
+
+\emph{First derivative.} Let $\tilde D\in\Lie(P)$ be a lift of $D$. Invariant derivations
+commute with translations. Apply $\tilde D$ in the variable $X$ to the second identity of
+\eqref{eq:u} and put $X=0$:
+\begin{equation}\label{eq:Du}
+  (\tilde Du)(Y)=(\tilde Du)(0)-h_{D,D'}(\pi Y).
+\end{equation}
+So $\tilde Du$ is a constant minus a function that is pulled back from $A$.
+
+\emph{The $p$-th power.} The $p$-th iterate of $\tilde D$ is the invariant derivation
+$\tilde D^{[p]}$, and it is a lift of $D^{[p]}$. By \eqref{eq:Du} for $\tilde D$ and for
+$\tilde D^{[p]}$,
+\[
+  -\pi^*\bigl(D^{p-1}h_{D,D'}\bigr)=\tilde D^{p}u=\tilde D^{[p]}u
+  =(\tilde D^{[p]}u)(0)-\pi^*h_{D^{[p]},D'} .
+\]
+This is \eqref{eq:pcurv}, with $\beta_s(D,D')=-(\tilde D^{[p]}u)(0)$. A second lift
+$\tilde D+\lambda\partial_a$ has the same $p$-th power: the two summands commute, and
+$\partial_a^{\,p}=0$ on $\Ga$. If $D^{[p]}=0$, then $\tilde D^{[p]}$ is vertical,
+$\tilde D^{[p]}=B\cdot\partial_a$, and $(\tilde D^{[p]}u)(0)=B$ because $\partial_au=1$ by
+\eqref{eq:u}. The number $B$ depends only on the extension $P$ and on $D$.
+\end{proof}
+
+\subsection{Properties of the pairing}
+
+\begin{theorem}\label{thm:B}
+Let $N\subseteq\Lie(A)$ be the kernel of the $p$-power map $D\mapsto D^{[p]}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The map $B\colon N\times\Ext(A,\Ga)\to k$ is $p$-semilinear in the first variable and
+  linear
+  in the second.
+\item For a homomorphism $f\colon A_1\to A_2$ of abelian varieties:
+  $B_{A_1}(D,f^*c)=B_{A_2}(df\cdot D,c)$.
+\item The map $\cl\colon\Lie(A)\to\Ext(A,\Ga)=H^1(A,\cO_A)$, $D'\mapsto\cl(D')$, is
+  $\pm d\varphi_L$, where
+  $\varphi_L\colon A\to A^t$ is the homomorphism that belongs to $L$. So $\cl$ is linear and
+  depends only on $\varphi_L$. If $\alpha,\alpha^\dagger\in\End(A)$ satisfy
+  $\alpha^t\varphi_L=\varphi_L\alpha^\dagger$, then $\alpha^*\cl(D')=\cl(\alpha^\dagger D')$, and
+  hence
+  \[
+    \beta_s(\alpha D,D')=\beta_s(D,\alpha^\dagger D')\qquad(D\in N,\ D'\in\Lie(A)).
+  \]
+  If $p\nmid\deg\varphi_L$, then $\cl$ is an isomorphism.
+\item If $D\in N$ and $D\neq0$, then $B(D,c)\neq0$ for some $c$.
+\end{enumerate}
+\end{theorem}
+
+Parts (3) and (4) give: if $p\nmid\deg\varphi_L$, then for every $D\neq0$ in $N$ there is
+a $D'$ with $\beta_s(D,D')\neq0$. This is non-degeneracy on the left, on $N$. The theorem
+does not give a perfect pairing on $\Lie(A)$, and for a general $L$ the map $\cl$ can have
+a kernel.
+
+\begin{proof}
+(1) The $p$-power map is $p$-semilinear and additive on the commutative restricted Lie algebra
+$\Lie(P)$. The Baer sum $P_{c_1+c_2}$ is the push-out of $P_{c_1}\times_AP_{c_2}$ by the sum
+map $\Ga\times\Ga\to\Ga$, and $P_{\lambda c}$ is the push-out of $P_c$ by $\lambda$. These maps
+respect the $p$-power map.
+
+(2) The map $f^*P_c\to P_c$ is a homomorphism over $f$. It is the identity on $\Ga$, and it
+carries lifts to lifts.
+
+(3) The function $b_z(x)=s(x+z)s(0)/(s(x)s(z))$ is a rational section of the line bundle
+$t_z^*L\otimes L^{-1}$ with its rigidification at the origin: the constant $s(0)/s(z)$ lies
+in the line $L_0\otimes L_z^{-1}$, and $b_z(0)=1$. We have
+$G(x,y,z)=b_z(x+y)/(b_z(x)b_z(y))$. So $G(\cdot,\cdot,z)$ is a
+rational factor system of the extension of $A$ by $\Gm$ that belongs to the point
+$\varphi_L(z)$ of $A^t=\Ext(A,\Gm)$ \cite[Ch.~VII, no.~16]{serre}, up to the sign convention.
+The first-order part of this family at $z=0$ in the direction $D'$ is the factor system
+$g_{D'}$: over the dual numbers $k[\epsilon]$ the family is $1+\epsilon\,g_{D'}$, and a line
+bundle with the transition functions $1+\epsilon\,u_{ij}$ has the additive class of
+$(u_{ij})$ in $H^1(A,\cO_A)$. So $\cl=\pm d\varphi_L$ under the identifications
+$T_0(A^t)=H^1(A,\cO_A)$ \cite{mumford} and $H^1(A,\cO_A)=\Ext(A,\Ga)$
+\cite[Ch.~VII, no.~17, Th.~7]{serre}. The map $\alpha^*$ on
+$H^1(A,\cO_A)=\Lie(A^t)$ is $d(\alpha^t)$. So
+$\alpha^*\cl(D')=\pm d(\alpha^t\varphi_L)(D')=\pm d(\varphi_L\alpha^\dagger)(D')
+=\cl(\alpha^\dagger D')$, and by (2)
+\[
+  \beta_s(\alpha D,D')=-B(\alpha D,\cl(D'))=-B(D,\alpha^*\cl(D'))=\beta_s(D,\alpha^\dagger D').
+\]
+If $p\nmid\deg\varphi_L$, then $\varphi_L$ is \'etale and $d\varphi_L$ is an isomorphism.
+
+(4) The map $B(D,\cdot)$ is linear, and $\Ext(A,\Ga)=H^1(A,\cO_A)$ commutes with extension of
+scalars. So we may assume that $k$ is algebraically closed. We work with commutative group
+schemes over $k$ and their fppf extensions. An extension of $A$ by $\Ga$ is a torsor for $\Ga$
+over $A$. So it is a smooth group, and the group of these extensions is the $\Ext(A,\Ga)$ of
+Serre. We use, here and for $P_c$ below, the correspondence between the restricted
+subalgebras of the Lie algebra of a smooth group and the subgroup schemes of its Frobenius
+kernel (finite group schemes of height one correspond to restricted Lie algebras of finite
+dimension). The restricted Lie algebra $kD$, with $D^{[p]}=0$, is the Lie algebra of a
+subgroup scheme $H\cong\alpha_p$ of the Frobenius kernel of $A$. Suppose that $B(D,c)=0$. Then a lift
+$\tilde D$ has $\tilde D^{[p]}=0$. It spans the Lie algebra of a subgroup scheme
+$\alpha_p\subseteq P_c$, which maps isomorphically onto $H$. So $P_c$ splits over $H$. The
+sequence $0\to H\to A\to A/H\to0$ gives the exact sequence
+\[
+  \Hom(A,\Ga)\to\Hom(H,\Ga)\to\Ext(A/H,\Ga)\to\Ext(A,\Ga)\to\Ext(H,\Ga).
+\]
+Here $\Hom(A,\Ga)=0$ and $\Hom(H,\Ga)\neq0$, and the two spaces in the middle have dimension
+$g$: for an abelian variety $X$ of dimension $g$, the space $\Ext(X,\Ga)=H^1(X,\cO_X)$ has
+dimension $g$. The maps of the sequence are $k$-linear. So the map between the two spaces in
+the middle is not injective. Then it is not surjective, and the restriction
+$\Ext(A,\Ga)\to\Ext(H,\Ga)$ is not zero. So some $P_c$ does not split over $H$, and
+$B(D,c)\neq0$ for it. (The same sequence, for the isogeny $A\to A/H$ of height one and in
+terms of $p$-Lie algebras, is the sequence (13) of \cite[Ch.~VII, no.~3, Remark~1]{serre}.)
+\end{proof}
+
+\begin{remark}[the de Rham Frobenius; not used below]\label{rem:frob}
+Every $P_c$ is a push-out of the universal vector extension of $A$, and the Lie algebra of the
+universal vector extension of the dual of an abelian variety $X$ is $H^1_{\mathrm{dR}}(X)$.
+Bost uses that the $p$-power map on the reduction of this Lie algebra is the reduction of the
+crystalline Frobenius \cite[Section~6]{bost06}. So $B$ is given by the Frobenius of $H^1_{\mathrm{dR}}(A^t)$ in this way: lift $D\in N$
+from the quotient $\Lie(A)$ to $H^1_{\mathrm{dR}}(A^t)$ and apply the $p$-power map; the
+result lies in the vertical part and does not depend on the lift. (This is not the
+restriction of the Frobenius to a subspace.) For $\beta_s$ the second variable is read
+through the polarization. With this
+dictionary, Theorem \ref{thm:B}\,(4) is the injectivity of the Frobenius map
+$H^1(X,\cO_X)\to H^1_{\mathrm{dR}}(X)$, which Oda proves for normal $X$ \cite{oda}. For an
+elliptic curve $y^2=x^3+ax+b$ in characteristic $p\ge5$ and an invariant derivation
+$D\neq0$, the identity
+\eqref{eq:pcurv} reads $D^{p-1}x=\mathsf{A}\cdot x+c_0$, where $\mathsf{A}$ is the Hasse
+invariant for $D$. By Theorem \ref{thm:B}\,(3) and (4), $c_0\neq0$ on every supersingular
+curve. This agrees with the classical description of the Frobenius matrix of
+$H^1_{\mathrm{dR}}$: its entries are the Hasse invariant and the reduction of $E_{p+1}/12$,
+and they have no common zero \cite{katzzannier}. We checked the identity by computer for all
+models over $\F_p$ with $5\le p\le47$ (Section \ref{ss:computations}, V1).
+\end{remark}

@@ -1,0 +1,115 @@
+\section{The Lean library}\label{sec:lean}
+
+The library \lean{F1} is a small Lean~4 library on top of the Lean proof \cite{grhlean}
+(directory \lean{grh}, commit \lean{72fead1}). It uses the pins of that project: Lean
+\lean{v4.35.0} and Mathlib at commit \lean{56a00585}. Its licence is Apache-2.0. It has no
+\lean{sorry}, no \lean{admit}, no \lean{native_decide} and no declared axiom. The file
+\lean{F1Audit.lean} prints the axioms of all $28$ declarations; each line is
+\texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{center}
+\begin{tabular}{@{}L{0.27\textwidth}L{0.69\textwidth}@{}}
+\toprule
+File & Content\\
+\midrule
+\lean{F1/TwistedEvaluation.lean} & Theorem \ref{thm:T} without a completion of the family
+  ($n'=0$): if $Z(1)/Z(\theta_\iota)$ has height at most $t$, then $-t\le c+2\delta$; the case
+  of one twist that is allowed at every prime; the trivial twist, $0\le c+2\delta$.\\
+\lean{F1/LocalGram.lean} & Step (iii) of the proof of Proposition \ref{prop:slope}: two bases
+  at one finite place (\lean{F1.norm_det_gram_lift_one_le}).\\
+\lean{F1/SlopeForm.lean} & The inequality as a sum over places (\lean{F1.sum_form}), with the
+  infinite places (\lean{F1.two_mul_log_le_sum_log_metricDet}) and one prime
+  (\lean{F1.log_padicNorm_le_sum}).\\
+\lean{F1/UntwistedFamily.lean} & Theorem \ref{thm:notregular}.\\
+\lean{F1/UntwistedMainPair.lean} & Theorems \ref{thm:weaker} and \ref{thm:fails}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{What the library does not prove.} It proves no new mechanism: \lean{F1.sum_form} is a
+new statement of the mechanism of \lean{covolume_add_index_nonneg}, with sums in place of
+suprema and with explicit local indices. The identification with an Arakelov degree is on
+paper only. The inputs of Theorem \ref{thm:C} are theorems of \cite{grhlean}; the library does
+not restate them. Some hypotheses are stronger than the proofs need: the statements assume
+that $\Theta_\xi$ is injective for every twist, as the theorem of \cite{grhlean} does.
+
+\emph{How it was checked.} Each module was compiled with \lean{lean} against a prebuilt copy
+of \cite{grhlean}, in a sandbox without network, in the order of the dependencies, with the
+default options and with the options of the lakefile of \cite{grhlean}. The command
+\texttt{lake build} was \emph{not} run, because the checks were not allowed to rebuild Mathlib
+or \cite{grhlean} on the machine; the lakefile of the library is untested, and there is no
+manifest. No independent kernel check was run on the library or on the prebuilt copy.
+
+\emph{Audits.} Two independent AI audits read the sources and ran the checks again. Each gave
+the verdict ``pass with defects''. The first audit read the first three files; its main
+defect is named after Proposition \ref{prop:slope}. The second audit read the corrected files
+and the two files of Section \ref{sec:trivial}. It found no defect in Lean code. It found
+eight defects of low severity in comments and in the documentation; most of them were
+sentences that said more than the Lean statements. They are corrected. After the second audit
+only comments and documentation changed, in two revisions; the second corrects one comment
+that a referee of this paper found. The library was compiled again each time. No audit read
+these two last revisions.
+
+\emph{Reuse of code.} The library adapts six proofs and one statement of \cite{grhlean},
+which is licensed under Apache-2.0. Five of the proofs are short, or adapt one step. The
+sixth is the proof of
+Theorem \ref{thm:weaker}: about $100$ lines of the proof of
+\lean{New.Data.heightLe_inv_ratio}, with three lines changed. The statement is the predicate
+\lean{F1.MainPairLe}, which is a field of a structure of \cite{grhlean}. The file
+\lean{NOTICE} of the library lists them. The lakefile takes its compiler options from the
+lakefile of \cite{grhlean}. We copied no code from \cite{axiomlean}, and none from sources
+with other licences.
+
+\section{Three amendments to the Arakelov reading of Huang}\label{sec:dictionary}
+
+Huang \cite{huang} reads the proof as a slope inequality of Bost for an evaluation map of
+jets of theta functions. His note states its own limits: ``several of our hypotheses are
+schematic, and some of our descriptions are our own reading'' of the original, and ``We have
+not verified them against the Lean documents beyond the definitions.'' The plan of this work
+was to compare his frame with the Lean proof \cite{grhlean}. The comparison gives three
+amendments. The table is our reading of how the two texts correspond. It is a correspondence
+of roles. It is not a theorem.
+
+\begin{center}
+\begin{tabular}{@{}L{0.31\textwidth}L{0.31\textwidth}L{0.31\textwidth}@{}}
+\toprule
+Huang \cite{huang} & The Lean proof \cite{grhlean} & Remark\\
+\midrule
+Hypothesis 4.1.4: finite height of the evaluation, with a jet ``at the conjugate place''
+  & the count with the Frobenius partner $-p^e\tau$ (Theorem \ref{thm:count}); the index form
+  (Section \ref{ss:chain})
+  & \emph{Amendment 1.} The partner can change with $e$. The literal height bound is not
+  proved; the index form is.\\
+\addlinespace
+Lemma 2.1.1 (an index and a determinant); Theorem 2.3.3 (a slope inequality in the mean)
+  & Lemmas \ref{lem:gramZ}, \ref{lem:integral}; Theorem \ref{thm:T}; Proposition
+  \ref{prop:slope}
+  & In Theorem 2.3.3 the family is a family of codomains for one integral structure. It is
+  not a family of maps that define the integral structure.\\
+\addlinespace
+The domain $R$ of the theta lifts of integral forms, with the Petersson norm
+  & plays the role of a dual of the target $T$, for the trivial twist
+  & An analogy by transposition. We did not prove a duality of lattices. The twists and the
+  intersection are not in \cite{huang}.\\
+\addlinespace
+Hypothesis 4.4.2 (a norm identity over the inner forms)
+  & (I4): the factorization of $Z(1)/Z(\vartheta)$ into single lifts
+  & The Lean proof factors only quotients for two twists.\\
+\addlinespace
+Hypotheses 4.4.7 and 4.4.8 (quantitative arithmetic Hilbert--Samuel; heights of Shimura
+  varieties)
+  & no counterpart
+  & \emph{Amendment 2.} Section \ref{ss:hs}.\\
+\addlinespace
+4.4.9: the index that compares two integral structures, ``the least established input''
+  & the denominators of the projections to the lifts; the existence of a regular family
+  & A comparison of costs. In the Lean proof the modules on Galois representations enter
+  through this input.\\
+\addlinespace
+(no counterpart) & each finite place has its own twist
+  & \emph{Amendment 3.} Without twists the mechanism has no main term (Section
+  \ref{sec:trivial}); the strip $\operatorname{Re}s>2/3$ stays conditional.\\
+\bottomrule
+\end{tabular}
+\end{center}
+

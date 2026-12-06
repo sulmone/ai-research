@@ -2,13 +2,13 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{amsmath,amssymb,amsthm,booktabs,alltt}
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage[colorlinks=true,allcolors=blue!60!black,hyperfootnotes=false]{hyperref}
 \setlength{\emergencystretch}{3em}
 \raggedbottom
-% Version 2. Build the anonymous review copy with:
+% Version 3. Build the anonymous review copy with:
 %   pdflatex -jobname=bilinear-review '\def\reviewcopy{}\input{bilinear}'
 \newif\ifreview
 \ifdefined\reviewcopy\reviewtrue\fi
@@ -24,66 +24,93 @@
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\res}[1]{[#1]_p}
 \newcommand{\lift}[1]{\widetilde{#1}}
-\newcommand{\paperauthors}{\ifreview Anonymous authors (review copy)\else Diana Sulmone and Astra (GPT-6.2 Astra)\fi}
+\newcommand{\paperauthors}{\ifreview Anonymous authors (review copy)\else Diana Sulmone \\ Jarvis\thanks{Jarvis is an autonomous AI research system directed by Diana Sulmone, who guided the research program, reviewed the arguments and formal verification, and takes full responsibility for this work.}\fi}
 \newcommand{\papertitle}{Deterministic discrete logarithms in every finite field in time $2^{O(b/\sqrt{\log b})}$ and polynomial space}
-\newcommand{\papersubtitle}{assuming the counting theorems of Anthropic's refutation of the Exponential Time Hypothesis}
+\newcommand{\papersubtitle}{Unconditional proof and end-to-end formal verification in Lean~4}
 \title{\papertitle\\[4pt]\large \papersubtitle}
 \author{\paperauthors}
-\date{Version 2, 29 November 2026}
-\hypersetup{pdftitle={Deterministic discrete logarithms in every finite field in time 2\^{}O(b/sqrt(log b)) and polynomial space: assuming the counting theorems of Anthropic's refutation of the Exponential Time Hypothesis},
-            pdfauthor={\paperauthors}, pdfcreator={pdfLaTeX}, pdfproducer={pdfLaTeX}}
+\date{Version 3, 4 December 2026}
+\hypersetup{pdftitle={Deterministic discrete logarithms in every finite field in time 2\^{}O(b/sqrt(log b)) and polynomial space: Unconditional proof and end-to-end formal verification in Lean 4},
+            pdfauthor={\ifreview Anonymous authors\else Diana Sulmone; Jarvis\fi}, pdfcreator={pdfLaTeX}, pdfproducer={pdfLaTeX}}
 \begin{document}
 \maketitle
-{\renewcommand{\thefootnote}{}\footnotetext{\small AI systems produced and checked this work. No human referee has reviewed it.}}
 
 \begin{abstract}
 Let $\F$ be a finite field of $q=p^n$ elements, given by a prime $p$ and an
 irreducible polynomial of degree $n$ over $\F_p$, and put $b=\lceil\log_2q\rceil$.
-For units $a,h\in\F$ we give a uniform deterministic algorithm that decides
-whether $h\in\langle a\rangle$ and, if so, returns the least $x\ge0$ with
-$a^x=h$, in $2^{O(b/\sqrt{\log b})}$ time and polynomial space. One machine
+For elements $a,h\in\F$ with $a\ne0$ we prove unconditionally that a single uniform
+deterministic multitape Turing machine decides whether $h\in\langle a\rangle$
+(rejecting $h=0$ immediately) and, if so, returns the least $x\ge0$ with $a^x=h$, in
+$2^{O(b/\sqrt{\log b})}$ bit operations (for $b\ge2$, and constant time at
+$q=2$) and $\poly(b)$ space. One machine
 serves every $p$ and $n$, including characteristic two and degrees that grow
-with $b$. It needs no factorization of $q-1$. Its only premise is the
-correctness of the counting theorems in Anthropic's refutation of the
-Exponential Time Hypothesis (Lemma~8, Theorems~A and~B, Eq.~(26),
-Eqs.~(34)--(35) and the piece definitions of Appendix~B). The case $n=1$ is the
-prime-field theorem of the first version. Two new lemmas carry the extension.
-A restricted count is known only modulo $p$, and doubling the prefix length
-isolates the least solution before the count can wrap. Kronecker packing of the
-field coordinates, with an explicit carry-safe radix, lets the integer counting
-engine contract one network with $O(b)$ wires. The underlying identity is the
-classical bilinear identity of Wells and Meletiou. The bound improves the
-$2^{O(b/\sqrt{\log\log b})}$ of Liu, Zhang and Ren for prime fields and of Long
-for fixed degree, both of which assume OpenAI's Appendix~D. In small
-characteristic, randomized algorithms are much faster, and our result is new
-there only as a deterministic bound. For prime fields, an elementary second
-route gives $2^{O(b(\log\log b)^2/\sqrt{\log b})}$ under the results of Mazor and
-Pass. We obtain no bound from bare elliptic-curve inputs. These asymptotic bounds establish no
-speed-up at a concrete key size.
+with $b$, and needs no factorization of $q-1$.
+Version~2 proved this result conditionally on the counting theorems of
+Anthropic's refutation of the Exponential Time Hypothesis~\cite{anth}.
+In Version~3, we remove that premise: building on Anthropic's Apache-2.0
+Lean~4 formalization of its counting engine~\cite{anthlean} (597 compiled
+modules), we give an end-to-end, kernel-checked Lean~4.33.1 proof
+(\texttt{DLP.unconditional\_theorem\_1\_1\_time\_space}, 96 imported Path~B
+modules plus the capstone, 97 modules / 22{,}132~LOC, standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} only)
+establishing both the time bound and the total stack-cell bound for one
+concrete finite-alphabet Turing machine, verified by an independent offline
+clean-room audit and a full clean-room source build of the Path~B closure.
+The case $n=1$ is the prime-field theorem of the first version. Two lemmas
+carry the extension: doubling isolation separates the least solution before a
+modulo-$p$ restricted count can wrap, and carry-safe Kronecker packing maps
+field coordinates into a single integer counting network with $O(b)$ wires.
+The underlying identity is the classical bilinear identity of Wells and
+Meletiou. The proved upper bound improves the $2^{O(b/\sqrt{\log\log b})}$ of Liu, Zhang
+and Ren for prime fields and of Long for fixed degree (under explicit
+sparse-encoding hypotheses), both of which assume
+OpenAI's Appendix~D. In small characteristic, randomized algorithms are much
+faster, and our result is new there only as a deterministic worst-case bound.
+For completeness we retain the conditional prime-field routes under
+Mazor--Pass ($2^{O(b(\log\log b)^2/\sqrt{\log b})}$) and OpenAI's
+Theorem~D.1. We obtain no analogous subexponential bound from bare
+elliptic-curve inputs, and these asymptotic bounds establish no speed-up at a
+concrete key size.
 \end{abstract}
 
 \section{Introduction}
 
 \paragraph{Status of this work.}
-The results are paper proofs with finite checks. AI systems produced and
-reviewed them, and no human referee has reviewed them. The time bound includes
-all preparation for the input. Polynomial space and uniformity rest on two
-independent AI audits of the prime-field construction, whose key inequalities
-are checked in Lean. The extension to every finite field (Sections~2--3) rests
-on one further AI audit and one AI committee round. Its two new lemmas are not
-checked in Lean. All routes use the parsimonious multiplier of Liu, Zhang and
-Ren, whose proof uses no unproved premise. We obtain no D.1-free elliptic-curve
-bound for bare curve inputs. The refutation of the Exponential Time Hypothesis
-has several claimed proofs (OpenAI, Anthropic, Mazor--Pass), none refereed. We
-know of no second-party check of the quantitative rate in Anthropic's
-Theorems~A and~B that we use. All bounds are asymptotic, with unspecified
-constants.
+Theorem~\ref{thm:main} (the main unconditional time-and-space theorem for
+every finite field) is formally verified end-to-end in Lean~4.33.1 against
+Mathlib (\texttt{0df444a3}) using only the three standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with
+zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}
+(Section~\ref{sec:lean}). The Lean proof discharges the counting-engine
+premises of Version~2 by compiling and linking directly against Anthropic's
+Apache-2.0 Lean~4 formalization of its ETH counting theorems~\cite{anthlean},
+together with our formalization of the bilinear filter, doubling isolation,
+carry-safe Kronecker packing, the Liu--Zhang--Ren parsimonious multiplier,
+the polynomial-space clique solver, the half-piece machine, and the explicit
+binary finite-field input/output codec. An independent offline clean-room audit resolved and inventoried the full
+11{,}192-module transitive closure (96 imported Path~B modules plus the
+27-line capstone \texttt{DLP/FullPathB.lean}, 97 Path~B modules / 22{,}132~LOC,
+built above 597 ETH modules, 1{,}808 Lean core modules, and 8{,}690 Mathlib-store
+modules (including its packages)), scanned all Path~B and ETH sources, replayed the six frontend
+modules from source byte for byte, and checked the capstone axioms; a
+subsequent standalone clean-room build compiled all 97 Path~B modules from
+scratch under \texttt{-DwarningAsError=true} against prebuilt Lean, Mathlib,
+and ETH caches (Section~\ref{sec:lean}).
+The secondary prime-field routes (Theorems~\ref{thm:mp} and~\ref{thm:d1}) and
+the pairing discussion (Section~8) remain unformalized paper arguments
+conditional on their stated premises. No human referee has reviewed the prose
+manuscript. We obtain no D.1-free elliptic-curve bound for bare curve inputs,
+and all bounds are asymptotic with unspecified constants.
 
 \subsection{Problem and model}
-The input is a prime $p$, a polynomial $f\in\F_p[T]$ of degree $n\ge1$ and two
-nonzero elements $a,h$ of $\F=\F_p[T]/(f)$. The promise is that $p$ is prime and
-$f$ is irreducible. We take $f$ monic; otherwise we normalize it by multiplying
-by $\mathrm{lc}(f)^{p-2}\bmod p$, in $\poly(b)$ time. Coefficients are least residues in binary, and an element is
+The input is a prime $p$, a polynomial $f\in\F_p[T]$ of degree $n\ge1$ and
+elements $a,h$ of $\F=\F_p[T]/(f)$ with $a\ne0$ (if $h=0$, the machine
+immediately outputs ``$h\notin\langle a\rangle$'' since $a^x\ne0$ for all
+$x\ge0$; we assume $a,h\in\F^\times$ in the filter below). The promise is that $p$ is prime and
+$f$ is irreducible. We take $f$ monic; for a raw dense non-monic presentation,
+normalizing by multiplying by $\mathrm{lc}(f)^{p-2}\bmod p$ is a $\poly(b)$-time
+wrapper (in the Lean capstone of Section~\ref{sec:lean}, \texttt{Frontend.encode}
+already presents the canonical monic associate and power-basis coordinates). Coefficients are least residues in binary, and an element is
 the list of its $n$ coordinates in the basis $1,\alpha,\ldots,\alpha^{n-1}$,
 where $\alpha=T\bmod f$. Put $q=p^n$, $M=q-1$ and $b=\lceil\log_2q\rceil$. The
 input has $O(b)$ bits. The output is either ``$h\notin\langle a\rangle$'' or the
@@ -92,7 +119,9 @@ $p,a,h$ as in the first version. Every finite field has such a presentation. We
 do not construct $f$.
 
 We count bit operations and tape cells of a fixed deterministic multitape
-Turing machine. All preparation for the input is charged. The algorithm gets no
+Turing machine. Starting from the canonical monic presentation, all preparation
+inside the algorithm is charged (and normalizing a raw dense non-monic input
+costs $\poly(b)$ additional time and space). The algorithm gets no
 primitive element, no order, no factorization of $M$ and no advice that depends
 on the input. Multiplication and division of polynomials, coefficient
 arithmetic and powering with $O(b)$-bit exponents cost $\poly(b)$ time and
@@ -106,24 +135,29 @@ a constant that a cited paper proves to exist but does not give.
 
 \subsection{Results}
 
-\begin{theorem}[Anthropic route, every finite field]\label{thm:main}
-Assume that the following parts of Claude (Anthropic)~\cite{anth} are correct
-as printed: Lemma~8, Theorems~A and~B, the merged-entry formula (Eq.~(26)),
-the clique decomposition and pair-load relations (Eqs.~(34)--(35)) and the
-explicit piece definitions of Appendix~B (Eqs.~(53)--(55)), with Definitions~2,
-3 and~7 of~\cite{anth}. Then there is a
-uniform deterministic algorithm that, given $p,f,a,h$, decides whether
-$h\in\langle a\rangle$ and, if so, returns the least nonnegative logarithm. It
-uses $2^{O(b/\sqrt{\log b})}$ bit operations and $\poly(b)$ space, uniformly in
-$p$ and in $1\le n\le b$.
+\begin{theorem}[Unconditional deterministic discrete logarithms in every finite field]\label{thm:main}
+There is a single uniform deterministic finite-alphabet multitape Turing
+machine that, given a prime $p$, an irreducible polynomial $f\in\F_p[T]$ of
+degree $n\ge1$ (normalized to its monic associate), and elements
+$a,h\in\F=\F_p[T]/(f)$ with $a\ne0$, decides whether $h\in\langle a\rangle$
+and, if so, returns the least nonnegative integer $x$ with $a^x=h$. With
+$b=\lceil\log_2(p^n)\rceil$, the machine halts in $2^{O(b/\sqrt{\log b})}$
+steps for $b\ge2$ (and constant time when $q=2$, $b=1$) and uses $\poly(b)$
+total tape cells, uniformly in $p$ and in $1\le n\le b$.
 \end{theorem}
 
-The proof also uses Lemma~2.3 of Liu, Zhang and Ren~\cite{lzr}, which is proved
-without any unproved premise (Section~3.1). This is the only other input.
+The proof combines our bilinear filter, doubling isolation, carry-safe
+Kronecker packing, and polynomial-space uniform schedule with Lemma~2.3 of
+Liu, Zhang and Ren~\cite{lzr} and the counting-engine theorems of Claude
+(Anthropic)~\cite{anth} (Lemma~8, Theorems~A and~B, Eqs.~(26), (34)--(35),
+and Appendix~B). Every component of the formal proof---including the counting-engine theorems
+via~\cite{anthlean} and the polynomial-space half-piece machine---is formally
+proved in Lean~4.33.1 with no unproved premises (Section~\ref{sec:lean}).
 
 \begin{corollary}[Prime fields]\label{cor:prime}
-Under the premise of Theorem~\ref{thm:main}, the same holds for $\F_p$ with
-$b=\lceil\log_2p\rceil$. This is Theorem~1.1 of the first version.
+Unconditionally, the same time and polynomial-space bounds hold for $\F_p$
+with $b=\lceil\log_2p\rceil$ (recovering Theorem~1.1 of the first version
+without external premises).
 \end{corollary}
 
 \begin{theorem}[Mazor--Pass route, prime fields]\label{thm:mp}
@@ -143,8 +177,8 @@ deterministic algorithm with $2^{O(b/\sqrt{\log b})}$ bit operations and
 $\poly(b)$ space.
 \end{theorem}
 
-All four statements use the same filter (Section~2) and the same network
-(Section~3). Only the counting engine changes. Theorem~\ref{thm:d1} came first.
+All four statements use the same filter (Section~2) and the same constrained
+multiplication network (Section~3). Only the counting engine changes. Theorem~\ref{thm:d1} came first.
 A source audit then found that D.1 is proved only in OpenAI's own paper, with no
 independent check of its ring, time and space guarantees. The reduction needs
 only closed scalar counts of networks with integer entries. Anthropic's clique
@@ -202,7 +236,7 @@ Theorem~\ref{thm:d1} & $\F_p$ & $O(b/\sqrt{\log b})$ & $\poly(b)$ & OpenAI D.1 \
 Theorem~\ref{thm:mp} & $\F_p$ & $O(b(\log\log b)^2/\sqrt{\log b})$ & $\poly(b)$ & Mazor--Pass \\
 Long~\cite{long} & $\F_{p^n}$, fixed $n$ & $O(b/\sqrt{\log\log b})$ & $2^{O(b\log\log b/\sqrt{\log b})}$ & OpenAI's construction \\
 Version~1 follow-up, \S4.1 & $\F_{p^n}$ & $O(b/\sqrt{\log b})$ & $\poly(b)$ & OpenAI D.1 \\
-Theorem~\ref{thm:main} & $\F_{p^n}$ & $O(b/\sqrt{\log b})$ & $\poly(b)$ & Anthropic, Thm.~\ref{thm:main} \\
+Theorem~\ref{thm:main} & $\F_{p^n}$ & $O(b/\sqrt{\log b})$ & $\poly(b)$ & Unconditional (Lean~4 verified) \\
 \bottomrule
 \end{tabular}
 \caption{Deterministic bounds for least logarithms for arbitrary bases, with
@@ -235,7 +269,6 @@ deterministic worst-case bound, and it is far slower. We found no source that
 states a deterministic unconditional worst-case bound for $n>1$ better than the
 generic $q^{1/2+o(1)}$ of baby-step giant-step. We have not confirmed that none
 exists.
-% TODO(unsure): no primary source located for the deterministic generic baseline for n>1.
 
 \subsection{What is new and what is known}
 The bilinear identity is classical. Meletiou~\cite{meletiou}, Eqs.~(7)--(10),
@@ -252,11 +285,12 @@ Liu, Zhang and Ren under OpenAI's Appendix~D. It computes finite abelian
 presentations, which give orders, subgroup membership and discrete logarithms.
 It ``transfers to fixed-degree extension fields under explicit sparse-encoding
 hypotheses'', at time $2^{O(b/\sqrt{\log\log b})}$ and space
-$2^{O(b\log\log b/\sqrt{\log b})}$. It states that ``growing extension degree
+$2^{O(b\log\log b/\sqrt{\log b})}$. It states: ``Growing extension degree
 is not established by this argument''. We credit Long for the first transfer
-to fixed-degree extension fields. Theorem~\ref{thm:main} adds
+to fixed-degree extension fields known to us. Theorem~\ref{thm:main} adds
 growing degree, which is the only nontrivial case in characteristics two and
-three, a faster rate, polynomial space and a premise without Appendix~D.
+three, a faster proved upper bound, polynomial space, and an unconditional
+proof without Appendix~D.
 
 Liu, Zhang and Ren~\cite{lzr}, Theorem~1.1, treat only prime fields and
 prime-order elliptic curves over prime fields. Their ePrint entry of
@@ -273,8 +307,8 @@ no finite-field discrete logarithm.
 A priority search through 29 November 2026 found no earlier source that
 combines this input class (every explicitly presented finite field, including
 growing degree and characteristic two), deterministic recovery of the least
-logarithm for every base, polynomial space and a premise without OpenAI's
-Appendix~D. For prime fields, apart from version~1 of this paper, it found no public paper
+logarithm for every base, polynomial space, and an unconditional proof without
+OpenAI's Appendix~D. For prime fields, apart from version~1 of this paper, it found no public paper
 that does so in
 deterministic subexponential time without Appendix~D. The search did not
 inspect the full Wells article. It cannot exclude unindexed work. Absolute
@@ -284,8 +318,8 @@ priority remains open.
 This subsection records weaker or alternative routes. The main proof does not
 use them.
 
-\emph{Order and membership.} Using Anthropic's evaluator, the same premise as
-ours, deterministic integer factoring already runs in $2^{O(b/\sqrt{\log b})}$
+\emph{Order and membership.} Using Anthropic's counting engine~\cite{anth,anthlean}
+(the same engine used in our proof), deterministic integer factoring already runs in $2^{O(b/\sqrt{\log b})}$
 time without D.1. Davis~\cite{davis} proves this for the smallest prime factor,
 as the pinned Lean theorem \texttt{sqrtLogLog\_factoring} in
 \texttt{HalfTheorem.lean}, and repeated division gives the full factorization.
@@ -305,8 +339,7 @@ uniform bound of our form when $M$ has a large prime factor.
 \emph{The coordinate-selector route.} The first version's release contained a
 follow-up for $n>1$ under OpenAI's D.1 (Section~4.1). It factors $M$, computes
 the order, and expands each grouped field weight over a coordinate and a bit
-per block. This route was audited only under D.1. An independent AI audit
-rated this route correct without OpenAI's D.1; we do not rely on it. Doubling and packing give a direct proof that needs no
+per block. This route was audited only under D.1; we do not rely on it. Doubling and packing give a direct proof that needs no
 factorization and no digit selectors.
 
 \subsection{Outline}
@@ -316,11 +349,14 @@ Theorem~\ref{thm:d1} and recalls the D.1 follow-up for $n>1$. Section~5
 transfers the time bound to Anthropic's engine. Section~6 gives the uniform
 polynomial-space algorithm and proves Theorem~\ref{thm:main}. Section~7 proves
 Theorem~\ref{thm:mp}. Section~8 discusses elliptic curves and pairings.
-Sections~9 and~10 list what is not established and the finite checks.
+Section~\ref{sec:lean} presents the end-to-end Lean~4 formal verification and
+independent offline audit of Theorem~\ref{thm:main}. Sections~10 and~11 list
+remaining scope limits and finite checks.
 
 \section{The bilinear filter and doubling isolation}
 
-For a set $I$ of integers in $[0,M)$ put
+Throughout this section let $a,h\in\F^\times$; the case $h=0$ is rejected
+upfront before invoking the filter. For a set $I$ of integers in $[0,M)$ put
 \[
   S(I)=\sum_{i\in I}\sum_{j=0}^{M-1}h^j\,(a^{-1})^{ij}\in\F,
   \qquad c(I)=\#\{i\in I: a^i=h\}.
@@ -417,7 +453,7 @@ only the constraints $i<L$ and $j<M$.
 \begin{remark}[Relation to Meletiou]
 For a primitive root $a$ and $p$ odd, Meletiou's identity reads
 $\sum_{i=1}^{M} i\,\mathbf 1_{a^i=h}=M^{-1}\sum_{j<M}h^j\sum_{i=1}^{M} i\,a^{-ij}$
-in $\F_p$. Its weight $i$ needs a generator. Meletiou's Eqs.~(7)--(10) give
+in $\F_p$. Primitivity makes the weighted sum select a single exponent in this range. Meletiou's Eqs.~(7)--(10) give
 digit formulas of the same kind in $\mathrm{GF}(p,k)$, again for a generator.
 For a nongenerator the closed form $\sum_jh^j/(1-a^j)$ has zero denominators.
 The prefix restrictions above replace the weight by indicators. They keep the
@@ -526,7 +562,7 @@ internal bit lengths. One may also fuse contiguous weight bits into blocks of
 width at most $4\lceil b^{3/4}\rceil$. A block at offset $s_0$ with local value
 $v$ has weight $\lift{h^{2^{s_0}v}}(R)$ on $j$, and similarly on $z$, computed
 on demand by powering. Use the actual number of blocks for $k$. The edge and
-degree bounds persist. The exhaustive tests of Section~10 use this version.
+degree bounds persist. The exhaustive tests of Section~\ref{sec:checks} use this version.
 \end{remark}
 
 \subsection{\texorpdfstring{Boolean digit selections (D.1 route, $n=1$)}{Boolean digit selections (D.1 route, n=1)}}
@@ -590,7 +626,8 @@ $\prod_aW_a\prod_{\{a,b\}}\Psi_{a,b}$. Its \emph{total} is
 $U=2\sum_{\{a,b\}}c_{a,b}$. A $(K,\lambda)$-clique (Definition~3) has $K$ nodes,
 one $\lambda$-bit string per edge and tables queried at unit cost.
 
-\textbf{Lemma 8} of~\cite{anth} (numbered as in that paper): let $K,g\ge2$ and $0<\zeta\le1$, and either
+\textbf{Lemma 8} of~\cite{anth} (numbered as in that paper): on a network of
+$g$ nodes, let $K,g\ge2$ and $0<\zeta\le1$, and either
 (i) $g=3K^8$, $\zeta=1/(2K)$, or (ii) $K\mid g$, $c_{a,b}\le P/g$ for all
 $a\ne b$, and $2\zeta^2g\ge K\ln(2gK)$. Put $L=\lceil(U+2\zeta gP)/K^2\rceil$ and
 $B'=\lceil2gP/K\rceil+g^2B$. If an algorithm evaluates every $(K,L)$-clique with
@@ -687,14 +724,16 @@ root. At the root, pack whole vertices into $3K_j^8$ bins as in Section~5.2 and
 apply Lemma~8(i). The top volume is $Q_{\rm top}=K_j^2w=O(s)$. The root grouping
 and entry evaluation cost $O(K_j^8\log K_j+s/K_j+\log s)$ on the log scale.
 
-The argument of this section is a paper proof from one AI audit. A second,
-independent AI audit replayed it without the first audit's code. Lean checks
-that the chunk error stays below half the contraction margin for every
-$N\ge2^{1048576}$, and that the accumulated error is $o(N/\sqrt{\log N})$ with
-an explicit threshold for each tolerance. The network, the Appendix~B
-identities and the Hoeffding step remain paper arguments. The finite checks
-stay far below the asymptotic regime. The audit of the extension-field version
-checked that this section applies unchanged to the packed weights.
+In Version~2 this section was a paper proof supported by two independent AI
+audits and a partial Lean check of the chunk-error inequalities. In Version~3
+the full uniform time-and-space composition---including the clique-room
+transfer (\texttt{DLP.Space.exists\_poly\_room\_cliqueSolver}), the half-piece
+contract (\texttt{DLP.Space.polynomialHalfPieces}, witnessed by the executable
+machine \texttt{halfPieceMachine}), and the
+complete finite-field machine (\texttt{DLP.unconditional\_theorem\_1\_1\_time\_space})---is
+formally proved in Lean~4.33.1 (Section~\ref{sec:lean}). The audited Lean composition
+proves the same one-machine time-and-space conclusion; the particular schedule and
+thresholds in this section are not clauses of the capstone statement.
 
 We do not invoke Theorem~A(b) with $x_0=18$, since its hypothesis
 $2^{x_0}\ge c+5$ may fail. We rebuild its recursion from Lemma~8(ii) and the
@@ -706,8 +745,8 @@ $w$, volume $Q=g^4w$ and at most $r=\binom g2^2\le g^4/4$ rectangles. For each
 rectangle, split all four strings at the same positions into
 $m=\lceil w/t\rceil$ chunks of widths $v\le t$. Equality of whole strings is the
 product of chunk equalities. At each width $v$ use Appendix~B's explicit pieces
-(Eqs.~(53)--(55) of~\cite{anth}) and truncate each directional factorization at
-$2v$ bits, as Definition~7 allows. For a fixed tuple of chunk labels, multiply
+(Eqs.~(53)--(55) of~\cite{anth}) and replace any overwide directional
+factorization by the trivial $2v$-bit factorization, as Definition~7 allows. For a fixed tuple of chunk labels, multiply
 the chunk factors and concatenate their indices in each direction. The product
 of the chunk denominators, raised to the power $r$, does not depend on the
 labels. Equation~(34) of~\cite{anth} therefore gives exact division \emph{after}
@@ -932,58 +971,180 @@ inputs. Generic curves have large $k$, and the pairing route then gives nothing.
 
 \emph{Obstacles for coordinates.} A chain of $\Theta(b)$ point additions
 passes whole point records and needs $\Theta(b^2)$ edges. A polynomial in the
-affine coordinates that agrees with one bit of the logarithm on $\langle
-P\rangle$ has degree at least $\lceil(\ell-1)/6\rceil$, by B\'ezout on the cubic.
+affine coordinates that agrees with a nonconstant bit of the logarithm on
+$\langle P\rangle\setminus\{O\}$ (for $\ell\ge3$) has degree at least
+$\lceil(\ell-1)/6\rceil$, by B\'ezout on the cubic.
 Shoup's generic lower bound~\cite{shoup} concerns algorithms that do not use
 the coordinates. None of these is a lower bound for every network.
 Liu, Zhang and Ren's elliptic-curve theorem~\cite{lzr} uses factor bases and
 terminal-preserving contraction. It stays conditional on OpenAI's construction.
 
-\section{What is not established}
+\section{End-to-end formal verification in Lean~4}\label{sec:lean}
+
+Theorem~\ref{thm:main} has been formally proved end-to-end in Lean~4.33.1
+(commit \texttt{819816b2}) against Mathlib (\texttt{0df444a3}) and Anthropic's
+Apache-2.0 Lean~4 ETH engine~\cite{anthlean}, with zero \texttt{sorry}, zero
+\texttt{admit}, zero \texttt{native\_decide}, and strictly the three standard
+Lean axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.
+
+\subsection{Formal capstone statement}
+The top-level declaration \texttt{DLP.unconditional\_theorem\_1\_1\_time\_space}
+(module \texttt{DLP/FullPathB.lean}, Apache-2.0) has no outstanding
+counting-engine or complexity-theoretic premises (only the prime,
+irreducibility, and nonzero-base input promises) and states in formatted
+notation:
+\begin{quote}\small
+\begin{alltt}
+theorem unconditional\_theorem\_1\_1\_time\_space :
+  \(\exists\) (machine : TM2ComputableAux Bool Bool) (C : \(\mathbb{R}\)) (c d : \(\mathbb{N}\)), 0 < C \(\wedge\)
+    (\(\forall\) k, Finite (machine.tm.\(\Gamma\) k)) \(\wedge\)
+    \(\forall\) (p : \(\mathbb{N}\)) (hp : p.Prime) (f : Polynomial (ZMod p)) (hf : Irreducible f)
+      (a h : AdjoinRoot f) (ha : a \(\ne\) 0),
+      letI : Fact p.Prime := \(\langle\)hp\(\rangle\)
+      letI : Fact (Irreducible f) := \(\langle\)hf\(\rangle\)
+      let x := Frontend.encode \(\langle\)p, hp, f, hf, a, h, ha\(\rangle\)
+      let b := Nat.clog 2 (p \textasciicircum{} f.natDegree)
+      FitsCells machine x (c * b \textasciicircum{} d) \(\wedge\)
+      \(\exists\) t : \(\mathbb{N}\),
+        Nonempty (TM2OutputsInTime machine.tm
+          (x.map machine.inputAlphabet.invFun)
+          (some ((PrefixCodec.answerBits (DLP.dlp ha h)).map
+            machine.outputAlphabet.invFun)) t) \(\wedge\)
+        (2 \(\le\) b \(\to\) (t : \(\mathbb{R}\)) \(\le\) (2 : \(\mathbb{R}\)) \textasciicircum{} (C * ((b : \(\mathbb{R}\)) / Real.sqrt (Real.logb 2 b))))
+\end{alltt}
+\end{quote}
+Here \texttt{machine} is one fixed finite-alphabet Mathlib
+\texttt{TM2ComputableAux} input/output bundle (with underlying \texttt{FinTM2}
+machine \texttt{machine.tm}) quantified outside all field and operand
+parameters; \texttt{TM2OutputsInTime ... t} witnesses halting in at most
+\texttt{t} iterations of Mathlib's label-transition function
+\texttt{FinTM2.step} (each executing a fixed finite block of primitive stack
+instructions, equivalent to primitive multitape steps up to a machine-wide
+constant factor) at a configuration whose output stack holds
+\texttt{PrefixCodec.answerBits (DLP.dlp ha h)} (encoding \texttt{[false]} when
+$h\notin\langle a\rangle$, \texttt{[true]} when $x=0$, and
+\texttt{true :: Nat.bits x} for the least $x$ with $a^x=h$) and whose other
+stacks are empty; and \texttt{FitsCells} bounds the sum of the lengths of all
+stacks---including input and output stacks---across every reachable
+configuration from initialization through halting by $c b^d$. The guard
+\texttt{2 $\le$ b} avoids $\log_2 1 = 0$ when $q=2$ ($b=1$); halting,
+correctness, and the cell bound still hold unconditionally at $b=1$.
+
+\subsection{Answer-free binary input encoding}
+Write $s=\lfloor\log_2 p\rfloor+1$ (\texttt{Nat.size p}) and $n=\deg(f)$. Let
+$P,F,A,H$ denote the little-endian binary payloads of $p$, the $n$ lower
+coefficients of the monic associate of $f$, and the $n$ dense power-basis
+coordinates of $a$ and $h$ (each in $s$ bits). The serializer
+\texttt{DLP.Frontend.encode} outputs
+$\operatorname{frame}(P)\operatorname{frame}(F)\operatorname{frame}(A)\,H$
+(with $H$ unframed), of exact bit length $2s+5ns+3\le 12b+5$. No factorization
+of $q-1$, subgroup order, membership bit, or logarithm enters the input word.
+As a map out of Mathlib's abstract quotient \texttt{AdjoinRoot f},
+\texttt{DLP.Frontend.encode} is declared \texttt{noncomputable} (using
+\texttt{Classical.choice} to project to canonical monic coefficients and
+power-basis coordinates), whereas the numerical binary serializer and parser
+carry \texttt{PolyT} polynomial-time certificates. Consequently, raw-tuple
+injectivity fails on non-monic scalar associates (such as $X$ and $2X$ over
+$\F_5$), which normalize to the same canonical monic modulus without changing
+the quotient field or discrete logarithm, while \texttt{parse\_encode} recovers
+the prime, the canonical monic modulus, and both operand coordinate vectors
+injectively on canonical monic inputs.
+
+\subsection{Independent offline clean-room audit and cold build}
+An independent offline audit ran inside a read-only bubblewrap sandbox (with a
+writable audit bind) under seccomp network blocking (\texttt{EPERM} on sockets)
+and compiled both an independent driver (\texttt{AuditMain.lean},
+\texttt{AuditEncoding.lean}, \texttt{AuditTier2.lean}) and the capstone
+\texttt{DLP/FullPathB.lean} under \texttt{-DwarningAsError=true} against
+read-only prebuilt Lean, Mathlib, ETH, and upstream Path~B \texttt{.olean}
+caches. The audit findings and subsequent standalone cold-build results are:
 \begin{itemize}
-\item \textbf{No human referee.} AI audits and AI committee rounds reviewed the
-arguments. The earlier committees accepted the D.1 result and the Anthropic
-time transfer. A subsequent audit addressed polynomial space and uniformity.
-For the extension to every finite field, one AI audit rated the filter and
-doubling, the packing, the network and rate, space and uniformity, and
-nonmembership as proved, and a committee of three AI seats returned one
-ESTABLISHED and two ESTABLISHED-BUT-MINOR verdicts. No human has refereed any
-of them.
-\item \textbf{Paper proofs.} The transfers to Anthropic's and Mazor and Pass's
-engines, the chunked construction, the workspace bounds, doubling isolation and
-carry-safe packing are paper proofs. Finite scripts check identities, small
-cases and the schedule arithmetic. A seven-theorem Lean module checks the
-prime-field filter, the count recovery and the bit expansion. No Lean proof
-covers doubling isolation, the packing bound, the network sizes, the engines or
-the full composition.
-\item \textbf{Conditional.} Theorem~\ref{thm:main} is only as sound as
-Anthropic's Lemma~8, Theorems~A and~B, Eq.~(26), Eqs.~(34)--(35) and the
-piece definitions (Eqs.~(53)--(55)) of Appendix~B. We know of no second-party
-check of the quantitative rate in those theorems. Its polynomial-space and
-uniformity parts also rest on two independent AI audits, with the key
-inequalities checked in Lean. Theorem~\ref{thm:mp} relies on Mazor and Pass's
-construction. Theorem~\ref{thm:d1} relies on OpenAI's D.1, which no second
-author has checked in print.
-\item \textbf{Asymptotic.} All bounds have unspecified constants. The uniform
-algorithm uses exhaustive search unless the port count is at least $2^{1800}$.
-We establish \textbf{no concrete speed-up}. In small
-characteristic, randomized algorithms are much faster (Section~1.4).
-\item \textbf{Scope.} The results cover the multiplicative group of an
-explicitly presented finite field. We do not construct an irreducible
-polynomial, and we do not transfer logarithms between two presentations. The
-Mazor--Pass route is established for prime fields only
-(Remark~\ref{rem:mpext}). The pairing composition of Section~8 was rated correct under its stated
-hypotheses by an independent AI audit. We
-obtain no D.1-free elliptic-curve bound for bare curve inputs.
-\item \textbf{Priority.} The identity is classical, and Meletiou already
-states it in extension fields. Long first transferred the D.1 framework to
-fixed-degree extension fields. Membership alone follows from deterministic
-factoring. The priority search has the limits stated in Section~1.5.
+\item \textbf{Closure size:} 96 imported Path~B modules (22{,}105~LOC,
+  Apache-2.0) plus the 27-line capstone \texttt{DLP/FullPathB.lean} (97 Path~B
+  modules, 22{,}132~LOC), built above the 597-module compiled Anthropic ETH
+  engine (89{,}161~LOC, Apache-2.0~\cite{anthlean}), 1{,}808 Lean~4.33.1 core
+  modules, and 8{,}690 Mathlib-store modules including its packages (11{,}192 modules total, zero unresolved
+  modules, zero external \texttt{lean-lib} dependencies; Path~B, ETH, Lean~4,
+  and Mathlib are released under Apache-2.0).
+\item \textbf{Axioms and keyword scan:} \texttt{\#print axioms} on
+  \texttt{DLP.unconditional\_theorem\_1\_1\_time\_space},
+  \texttt{PathBAudit.unconditional\_time\_space},
+  \texttt{DLP.Space.polynomialHalfPieces}, and 19 additional audited
+  declarations reports only axioms in
+  \texttt{\{propext, Classical.choice, Quot.sound\}} (with
+  \texttt{PathBAudit.answer\_injective} using only
+  \texttt{[propext, Quot.sound]}). Lexical scanning of every module in the
+  Path~B and ETH closures found zero active occurrences of \texttt{sorry},
+  \texttt{sorryAx}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide},
+  \texttt{unsafe}, \texttt{implemented\_by}, \texttt{@[extern]},
+  \texttt{ofReduceBool}, or \texttt{debug.skipKernelTC}. Two frontend modules
+  (\texttt{DLP/Frontend.lean} and \texttt{DLP/Frontend/Graph.lean}) enable
+  local \texttt{allowUnsafeReducibility true} for reducibility attributes on
+  imported definitions; the audit verified that this does not bypass Lean's
+  kernel typechecker.
+\item \textbf{Replay, cold source build, and spot checks:} Rebuilding all six
+  frontend modules from source in a clean overlay produced byte-identical
+  \texttt{.olean} artifacts. A subsequent standalone clean-room build compiled
+  all 97 Path~B modules from source from scratch under
+  \texttt{-DwarningAsError=true} (202.5~s, zero warnings, against prebuilt
+  Lean, Mathlib, and ETH caches) and reproduced
+  \texttt{[propext, Classical.choice, Quot.sound]} on the capstone. Explicit
+  encoding and distinctness theorems were kernel-checked on concrete fields
+  $\F_2$, $\F_5$, $\F_{2^3}$, and $\F_{7^2}$, together with both
+  \texttt{DLP.dlp ha h = some x} and \texttt{DLP.dlp ha h = none}
+  specifications.
 \end{itemize}
 
-\section{Finite checks and reproduction}
-The release bundles sixteen Python scripts with recorded outputs. Two drivers
-rerun them with \texttt{python3 -I} and compare each output byte for byte.
+\section{What is not established}
+\begin{itemize}
+\item \textbf{No human referee.} AI systems produced, audited, and formally
+  verified this work; no human referee has reviewed the prose manuscript.
+  For Theorem~\ref{thm:main}, however, mathematical soundness of the complete
+  time-and-space proof is checked mechanically by the Lean~4.33.1 kernel
+  against standard axioms (Section~\ref{sec:lean}).
+\item \textbf{Lean trust boundary and encoding convention.} Formal
+  verification trusts the Lean~4.33.1 kernel, prebuilt Lean/Mathlib~\texttt{0df444a3}
+  and ETH~\cite{anthlean} \texttt{.olean} caches (and, in the initial offline
+  audit before the 97-module cold source build, prebuilt upstream Path~B
+  \texttt{.olean} caches), and the fidelity of \texttt{FinTM2},
+  \texttt{FitsCells}, \texttt{DLP.dlp}, \texttt{PrefixCodec.answerBits}, and
+  \texttt{Frontend.encode} to the informal multitape Turing machine model. As
+  noted in Section~\ref{sec:lean}, \texttt{Frontend.encode} is a
+  \texttt{noncomputable} specification map out of \texttt{AdjoinRoot f} that
+  presents the canonical monic associate and power-basis coordinates (so
+  raw-tuple injectivity fails on scalar associates while holding on canonical
+  monic inputs), and two frontend modules use local
+  \texttt{allowUnsafeReducibility true} without kernel bypass.
+\item \textbf{Secondary routes remain conditional paper proofs.}
+  Theorem~\ref{thm:mp} relies on Mazor and Pass's construction~\cite{mp}, and
+  Theorem~\ref{thm:d1} relies on OpenAI's Theorem~D.1~\cite{oai}; neither
+  secondary route is formally verified in Lean.
+\item \textbf{Asymptotic.} All bounds have unspecified constants. In the
+  counting schedule of Section~6, the algorithm uses exhaustive search unless
+  the port count is at least $2^{1800}$ (this schedule threshold is a feature
+  of the Section~6 construction rather than a clause in the existential
+  capstone type). We establish \textbf{no concrete speed-up}. In small
+  characteristic, randomized algorithms are much faster (Section~1.4).
+\item \textbf{Scope.} The results cover the multiplicative group of an
+  explicitly presented finite field. We do not construct an irreducible
+  polynomial, and we do not transfer logarithms between two presentations. The
+  Maz\-or--Pass route is established for prime fields only
+  (Remark~\ref{rem:mpext}). The pairing composition of Section~8 (unformalized
+  in Lean) was rated correct under its stated hypotheses by an earlier AI
+  audit. We obtain no D.1-free elliptic-curve bound for bare curve inputs.
+\item \textbf{Priority.} The identity is classical, and Meletiou already
+  states it in extension fields. Long first transferred the D.1 framework to
+  fixed-degree extension fields, to our knowledge. Membership alone follows
+  from deterministic factoring. The priority search has the limits stated in
+  Section~1.5.
+\end{itemize}
+
+\section{Finite checks and reproduction}\label{sec:checks}
+The Version~2 release bundled sixteen Python scripts with recorded outputs
+(re-runnable via two drivers with \texttt{python3 -I} and byte-for-byte
+comparison); Version~3 adds the standalone 97-module Lean~4.33.1 formalization
+and verification scripts in the companion code release.
 
 \begin{center}
 \small
@@ -1019,19 +1180,19 @@ vanished modulo $p$. The test uses a generator only to share work between pairs.
 \texttt{literal\_test.py} builds the closed circuits from the published
 multiplier, comparators, equality trees and subdivisions with the packed unary
 weights of Section~3.3. It checks four circuits coefficient by coefficient
-before reduction and detects an undersized radix. The audit of this version
-reran both and added two checks that are not bundled: $528$ complete physical
+before reduction and detects an undersized radix. The Version~2 extension-field
+audit reran both and added two checks that are not bundled: $528$ complete physical
 traces at $q=3^8$, $251^2$ and $2^{16}$, and an independent brute force over all
 $122$ unit pairs at $q=4,8,9$ and all $1{,}542{,}444$ prefixes of $24$ pairs at
 $q=63{,}001$ and $65{,}536$. It also checked the packing bound on inputs whose
 factors all have coefficients $p-1$.
 
-The Lean module \texttt{Bilinear.lean} compiles with Lean~4.33.1 and the pinned
-Mathlib. Its seven theorems use only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. A second module,
-\texttt{Replay.lean}, compiles with Lean~4.35.0 and checks the two key
-inequalities of Section~6 from the one-level recurrence, with the same
-axioms. None of these checks runs a counting engine at an asymptotic size.
+In addition to the finite checks above, the earlier helper modules
+\texttt{Bilinear.lean} (Lean~4.33.1) and \texttt{Replay.lean} (Lean~4.35.0)
+are superseded for Theorem~\ref{thm:main} by the complete 97-module (96
+imported modules plus capstone) end-to-end formalization and independent
+offline audit described in Section~\ref{sec:lean}. None of the Python finite
+checks runs a counting engine at an asymptotic size.
 
 \section{Contributions and AI statement}
 \ifreview
@@ -1044,10 +1205,14 @@ polynomial-space chunked construction, the elliptic-curve limitation, the
 priority search and, building on the reviewer system's D.1 follow-up, the
 extension to every finite field with doubling isolation and carry-safe packing.
 A separate audit by the same system checked the extension. Claude Opus 5.5
-coordinated the AI work and drafted this manuscript from the reviewed sources.
-An AI committee of GPT-6.2 Astra, Gemini~4 Carbon and Claude Fable~5.2 reviewed
-the D.1 route, the transfer and the extension. No human referee has reviewed the
-work.
+coordinated the earlier versions and drafted the prose from reviewed sources.
+For Version~3, the AI research system coordinated the 97-module (96 imported
+modules plus capstone) end-to-end Lean~4.33.1 formalization of
+Theorem~\ref{thm:main} above Anthropic's Apache-2.0 Lean~4 ETH
+repository~\cite{anthlean} and its independent offline clean-room audit. An AI
+committee of GPT-6.2 Astra, Gemini~4 Carbon and Claude Fable~5.2 reviewed the
+D.1 route, the transfer, the extension, and Version~3. No human referee has
+reviewed the prose manuscript.
 \else
 Diana Sulmone directed two separately configured AI agent systems. The reviewer
 system used GPT-6.2 Astra to develop the bilinear-filter reduction, the packed
@@ -1059,17 +1224,22 @@ limitation, the priority search and, building on the reviewer system's D.1
 follow-up, the extension to every finite field with doubling isolation and
 carry-safe packing. A separate audit by the audit system checked the extension.
 Gemini~4 Carbon raised the extension-field question in an earlier committee
-round. System coordination: Jarvis, Diana Sulmone's self-hosted home AI system.
-AI coordination: Claude Opus 5.5, which also drafted this manuscript from the
-reviewed sources. AI committee: GPT-6.2 Astra, Gemini~4 Carbon and Claude
-Fable~5.2. No human referee has reviewed the work.
+round. Claude Opus 5.5 coordinated the earlier versions and drafted the prose
+from reviewed sources. System coordination: Jarvis, an autonomous AI research
+system directed by Diana Sulmone.
+For Version~3, Jarvis coordinated the 97-module (96 imported modules plus
+capstone, 22{,}132~LOC) end-to-end Lean~4.33.1 formalization of
+Theorem~\ref{thm:main} (building above Anthropic's Apache-2.0 Lean~4 ETH
+repository~\cite{anthlean}) and its independent offline clean-room audit. AI
+committee: GPT-6.2 Astra, Gemini~4 Carbon and Claude Fable~5.2. No human referee
+has reviewed the prose manuscript.
 \fi
 
 Prior work supplies the ingredients. Wells~\cite{wells} and
 Meletiou~\cite{meletiou} gave the bilinear identity, Meletiou already over
 $\mathrm{GF}(p,k)$. Liu, Zhang and Ren~\cite{lzr} gave the reduction framework
-and the multiplier of Lemma~2.3. Long~\cite{long} gave the first transfer to
-fixed-degree extension fields. Anthropic~\cite{anth} gave Theorems~A and~B.
+and the multiplier of Lemma~2.3. Long~\cite{long} gave a transfer to
+fixed-degree extension fields under explicit sparse-encoding hypotheses. Anthropic~\cite{anth} gave Theorems~A and~B.
 Mazor and Pass~\cite{mp} gave geographic information retrieval and the rate of
 Remark~9. OpenAI~\cite{oai} gave Appendix~D and Theorem~D.1, used in the D.1
 route.
@@ -1083,9 +1253,12 @@ S.~Nooripoor, N.~Tittelbach and E.~Wiedijk, \emph{A subexponential time
 algorithm for elliptic curve discrete logarithm}, preprint v0.2, 29 October
 2026, \url{https://github.com/bochum-crypto/subexponential-ecdl}.
 \bibitem{anth} Claude (Anthropic), \emph{A $2^{o(n)}$ time algorithm for
-3-SAT}, 26 October 2026, Hexagon 2610.00577,
+3-SAT}, 26 October 2026, Hexagon 2610.00577v1,
 \url{https://hexagonmath.org/2610.00577v1}. Lemma~8, Theorems~A and~B,
 Definitions~2, 3 and~7, Appendix~B.
+\bibitem{anthlean} Anthropic, \emph{formal-math (\texttt{eth})}, Apache-2.0
+Lean~4.33.1 formalization of~\cite{anth}, commit \texttt{6bb031d7},
+\url{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/eth}.
 \bibitem{bgjt} R.~Barbulescu, P.~Gaudry, A.~Joux and E.~Thom\'e, \emph{A
 heuristic quasi-polynomial algorithm for discrete logarithm in finite fields of
 small characteristic}, IACR ePrint 2013/400,
@@ -1106,7 +1279,7 @@ discrete logarithm problem in finite fields of fixed characteristic},
 \url{https://arxiv.org/abs/1507.01495}.
 \bibitem{kw} T.~Kleinjung and B.~Wesolowski, \emph{Discrete logarithms in
 quasi-polynomial time in finite fields of fixed characteristic}, J.\ Amer.\
-Math.\ Soc., \url{https://doi.org/10.1090/jams/985};
+Math.\ Soc.\ 35 (2022), 581--624, \url{https://doi.org/10.1090/jams/985};
 \url{https://arxiv.org/abs/1906.10668}.
 \bibitem{long} C.~D.~Long, \emph{Conditional extensions of deterministic
 discrete logarithm algorithms}, research working note, 27 November 2026,
@@ -1127,7 +1300,7 @@ curve logarithms to logarithms in a finite field}, IEEE Trans.\ Inform.\ Theory
 39 (1993), 1639--1646, \url{https://doi.org/10.1109/18.259647}.
 \bibitem{niederreiter} H.~Niederreiter, \emph{A short proof for explicit
 formulas for discrete logarithms in finite fields}, Appl.\ Algebra Engrg.\
-Comm.\ Comput.\ 1 (1990), \url{https://doi.org/10.1007/BF01810847}.
+Comm.\ Comput.\ 1 (1990), 55--57, \url{https://doi.org/10.1007/BF01810847}.
 \bibitem{oai} OpenAI, \emph{The Exponential Time Hypothesis is false},
 preprint, 25 October 2026, Appendix~D, Theorem~D.1,
 \url{https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}.
@@ -1144,9 +1317,11 @@ computing logarithms over $\mathrm{GF}(p)$ and its cryptographic significance},
 IEEE Trans.\ Inform.\ Theory 24 (1978), 106--110,
 \url{https://ee.stanford.edu/~hellman/publications/28.pdf}.
 \bibitem{shoup} V.~Shoup, \emph{Lower bounds for discrete logarithms and
-related problems}, EUROCRYPT 1997, \url{https://doi.org/10.1007/3-540-69053-0_18}.
+related problems}, Advances in Cryptology---EUROCRYPT~'97, Lecture Notes in
+Comput.\ Sci.\ 1233 (1997), 256--266,
+\url{https://doi.org/10.1007/3-540-69053-0_18}.
 \bibitem{shunia} J.~Shunia, \emph{An improved subexponential bound for
-deterministic integer factorization}, Hexagon 2610.00711,
+deterministic integer factorization}, Hexagon 2610.00711v1,
 \url{https://hexagonmath.org/2610.00711v1}.
 \bibitem{tulsyan} V.~Tulsyan, \emph{Class numbers, square roots and quadratic
 non-residues in time $2^{O(n/\sqrt{\log n})}$, assuming the new \#SAT

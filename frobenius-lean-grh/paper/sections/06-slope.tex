@@ -1,0 +1,457 @@
+\section{Second note: the lower bound as a slope inequality}\label{sec:slope}
+
+\emph{Place in the question.} This note is clause (b). The count of zeros against poles
+is the step of Bombieri's proof that needs no Frobenius, and its mirror is the product formula
+(Section \ref{ss:mcount}). In this note each finite place uses its own twist; that part belongs
+to clause (d) and to Section \ref{sec:trivial}.
+
+The final inequality of the Lean proof (\lean{star_inequality}) compares an upper bound and a
+lower bound for the covolume of one family of integral forms. The lower bound is
+\lean{integral_forms_long}; the guide \cite{wang} calls it Theorem~C. It follows from an
+abstract inequality, \lean{TwistedLattice.covolume_add_index_nonneg}. We state this inequality
+(Theorem \ref{thm:T}), we write it as an inequality for the Arakelov degree of a Hermitian
+lattice (Proposition \ref{prop:slope}), and we compare it with the slope inequality of Bost.
+In this section the letters are independent of Sections \ref{sec:pcurv} to \ref{sec:normal}.
+
+\subsection{Places and heights}
+
+A \emph{finite place} is a pair $\iota=(l,\iota)$ of a prime $l$ and an isomorphism of fields
+$\iota\colon\C\to\Qlbar$. We write $\iota\mid l$. Put $\abs{x}_\iota=\abs{\iota(x)}_l$, with
+$\abs{l}_l=1/l$, and $\cO_\iota=\{x\in\C:\abs{x}_\iota\le1\}$. The \emph{conjugate place}
+$\ib$ is $\iota$ composed with complex conjugation. The archimedean side is the group
+$\Aut(\C)$ of all field automorphisms of $\C$. For $\sigma\in\Aut(\C)$ put
+$\sigma'(z)=\conj{\sigma(\bar z)}$. This setting replaces the choice of a number field: for an
+algebraic number $x$, the numbers $\sigma(x)$ are the conjugates of $x$, and the numbers
+$\abs{x}_\iota$, $\iota\mid l$, are the $l$-adic absolute values of the conjugates.
+
+\begin{definition}[\lean{HeightLe}]\label{def:height}
+Let $\eta=(\eta_\iota)$ be a family of complex numbers, one for each finite place. The family
+has
+\emph{height at most $t$} if there are a number $H\ne0$, a real $\alpha$, and reals $h_l\ge0$
+for the primes $l$, such that $\abs{\sigma(H)}\le e^{\alpha}$ for all $\sigma\in\Aut(\C)$;
+$\abs{H\cdot\eta_\iota}_\iota\le l^{h_l}$ for all $\iota\mid l$; and
+$\alpha+\sum_{l\in\Sigma}h_l\log l\le t$ for every finite set $\Sigma$ of primes.
+\end{definition}
+
+The multiplier $H$ does not depend on $\iota$. The number $\eta_\iota$ may depend on $\iota$, and
+only its $\iota$-adic size enters. This is the property that lets each place use its own
+twist. Heights add under products. If $\abs{\eta_\iota}_\iota\le1$ for all $\iota$, the height is
+at most $0$. The product formula is the following fact
+(\lean{HeightLe.neg_le_of_norm_map_le}).
+
+\begin{lemma}[product formula]\label{lem:product}
+Let $z\ne0$. If the constant family $z$ has height at most $t$, and
+$\abs{\sigma(z)}\le e^{c'}$ for all $\sigma\in\Aut(\C)$, then $t+c'\ge0$.
+\end{lemma}
+
+The proof reduces to the case $z=1$. There the multiplier $H$ is algebraic, because a
+transcendental number has unbounded conjugates under $\Aut(\C)$, and the claim is the product
+formula for the norm of $H$ \cite[S3, Lemma~T.3]{supp}.
+
+\subsection{Twisted lattices}
+
+\begin{definition}[\lean{TwistedLattice}]\label{def:twisted}
+Let $V$ be a complex vector space. A \emph{twisted lattice} on $V$ consists of:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item a set of \emph{twists} with a marked element $1$, the trivial twist;
+\item for each twist $\xi$, a complex inner product space $S_\xi$ and a linear map
+  $\Theta_\xi\colon V\to S_\xi$;
+\item a relation ``the twist $\xi$ is \emph{allowed} at the prime $l$'';
+\item for each twist $\xi$ and each finite place $\iota$, an $\cO_\iota$-submodule
+  $\fL_{\xi,\iota}$ of $S_\xi$ (the vectors that are integral at $\iota$);
+\item \emph{integral pairing}: if $\xi$ is allowed at $l$ and $\iota\mid l$, then
+  $\abs{\inner{\varphi}{\varphi'}}_\iota\le1$ for all $\varphi\in\fL_{\xi,\ib}$ and
+  $\varphi'\in\fL_{\xi,\iota}$;
+\item \emph{rational coordinates for the trivial twist}: a finite set $C$, a linear map
+  $\coord\colon S_1\to\C^C$, and a positive definite matrix $\mathsf G$ with rational
+  entries, such that $\inner{\varphi}{\varphi'}=\coord(\varphi)^*\,\mathsf G\,\coord(\varphi')$.
+\end{enumerate}
+\end{definition}
+
+Inner products are conjugate-linear in the first variable. This is why the conjugate place
+stands in (5). Let a twisted lattice on $V$ be given, and write
+$\coord_1(v)=\coord(\Theta_1v)$.
+\begin{itemize}
+\item \emph{The lattice at $\iota$.} For $\iota\mid l$,
+  $\Lambda_\iota=\{y\in V:\ \Theta_\xi(y)\in\fL_{\xi,\iota}\text{ for every twist }\xi
+  \text{ that is allowed at }l\}$. It is the intersection of the pull-backs over the allowed
+  twists.
+\item \emph{Index.} A family $y=(y_1,\dots,y_n)$ in $V$ has \emph{index at most $\delta$} if
+  there are reals $\delta_l\ge0$ with $\sum_{l\in\Sigma}\delta_l\log l\le\delta$ for every
+  finite set $\Sigma$ of primes, such that for every $\iota\mid l$ there is a matrix
+  $u\in M_n(\cO_\iota)$ with
+  $\sum_ku_{ik}y_k\in\Lambda_\iota$ for all $i$ and $\abs{\det u}_\iota\ge l^{-\delta_l}$. The
+  matrix must serve all the allowed twists at once.
+\item \emph{The metric at $\sigma$.} For $\sigma\in\Aut(\C)$ put
+  $h^\sigma(v,w)=(\sigma\coord_1(v))^*\,\mathsf G\,(\sigma\coord_1(w))$. For $\sigma$ other
+  than the identity this is not a Hermitian form on $V$ itself:
+  $h^\sigma(v,\lambda w)=\sigma(\lambda)\,h^\sigma(v,w)$. It is a Hermitian form on the space
+  $V\otimes_{\C,\sigma}\C$, in which the scalars act through $\sigma$. A family $y$ has
+  \emph{covolume at most $c$} if $\det\bigl(h^\sigma(y_i,y_k)\bigr)\le e^{c}$ for all
+  $\sigma\in\Aut(\C)$.
+\item \emph{The number $Z(\xi)$.} Let $V$ have finite dimension and an inner product. Put
+  $Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)$. If $\Theta_\xi$ is injective, then $Z(\xi)>0$. The
+  quotient $Z(1)/Z(\xi)$ does not depend on the inner product of $V$.
+\end{itemize}
+So the structure on $V$ is this: at infinity, \emph{one} metric, that of the trivial twist,
+with all its conjugates; at a finite place $\iota\mid l$, \emph{one} lattice, the intersection
+over the twists that are allowed at $l$.
+
+\begin{theorem}[the abstract inequality; \cite{grhlean}]\label{thm:T}
+Let a twisted lattice on a finite-dimensional inner product space $V$ be given, with all maps
+$\Theta_\xi$ injective. Let $y_1,\dots,y_n,z_1,\dots,z_{n'}$ be a basis of $V$. Let $\theta$
+be a choice of a twist $\theta_\iota$ for each finite place $\iota$, such that $\theta_\iota$
+is allowed at the prime of $\iota$. Let $\gamma(\xi)\ne0$ be a complex number for each twist
+$\xi$. Suppose:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $y$ has covolume at most $c$ and index at most $\delta$;
+\item $\gamma(\xi)\,\Theta_\xi(z_i)\in\fL_{\xi,\iota}$ for all $i$, all $\iota\mid l$ and all
+  $\xi$ that are allowed at $l$;
+\item $h^\sigma(z_i,z_i)\le e^{b_{\mathrm{short}}}$ for all $i$ and all $\sigma$;
+\item the family $\iota\mapsto\abs{\gamma(\theta_\iota)}^{-2}$ has height at most
+  $b_{\mathrm{denom}}$;
+\item the family $\iota\mapsto Z(1)/Z(\theta_\iota)$ has height at most $b_{\mathrm{volume}}$.
+\end{enumerate}
+Then $0\le c+2\delta+n'\,(b_{\mathrm{short}}+b_{\mathrm{denom}})+b_{\mathrm{volume}}$.
+\end{theorem}
+
+In Lean this is \lean{TwistedLattice.covolume_add_index_nonneg}, with the same hypotheses.
+The supplement \cite[S3, Part~T]{supp} has a complete proof in words. The
+proof applies the
+product formula to \emph{one} number, the Gram determinant
+$\Gram_1(w)=\det\bigl(\inner{\Theta_1w_i}{\Theta_1w_k}\bigr)$ of the basis $w=(y,z)$. Its size
+at infinity is bounded by the metric of the trivial twist. Its size at a finite place $\iota$
+is bounded through the twist $\theta_\iota$, by the two lemmas that follow. A shorter proof in
+words, for a form with means over the places of a number field, is in
+\cite[proof of Proposition~5.4, Steps~5 and~6]{axiom}.
+
+For a family $w=(w_1,\dots,w_d)$ in $V$ and a twist $\xi$ put
+$\Gram_\xi(w)=\det\bigl(\inner{\Theta_\xi w_i}{\Theta_\xi w_k}\bigr)_{i,k}$.
+
+\begin{lemma}[\lean{det_gram_comp}]\label{lem:gramZ}
+Let $w$ be a basis of $V$ and $\Theta_\xi$ injective. Then
+$\Gram_1(w)=\Gram_\xi(w)\cdot Z(1)/Z(\xi)$.
+\end{lemma}
+
+\begin{proof}
+Let $e$ be an orthonormal basis of $V$ and $w_k=\sum_jg_{jk}e_j$. The Gram matrix of
+$\Theta_\xi w$ is $g^*M_\xi g$, where $M_\xi$ is the matrix of $\Theta_\xi^*\Theta_\xi$ in the
+basis $e$. Its determinant is $\abs{\det g}^2Z(\xi)$.
+\end{proof}
+
+\begin{lemma}[\lean{norm_det_mul_det_gram_le_one}]\label{lem:integral}
+Let $\xi$ be allowed at $l$ and $\iota\mid l$. Let $u$ and $u'$ be complex $d\times d$
+matrices such that $\sum_ku_{ik}\Theta_\xi w_k\in\fL_{\xi,\iota}$ and
+$\sum_ku'_{ik}\Theta_\xi w_k\in\fL_{\xi,\ib}$ for all $i$. Then
+$\abs{\det u'}_{\ib}\cdot\abs{\Gram_\xi(w)}_\iota\cdot\abs{\det u}_\iota\le1$.
+\end{lemma}
+
+\begin{proof}
+Put $P_{ij}=\inner{\sum_ku'_{ik}\Theta_\xi w_k}{\sum_mu_{jm}\Theta_\xi w_m}$. By the integral
+pairing, $\abs{P_{ij}}_\iota\le1$. So $\abs{\det P}_\iota\le1$, because $\abs{\cdot}_\iota$ is
+non-archimedean. The inner product is conjugate-linear in the first variable. So
+$\det P=\conj{\det u'}\cdot\Gram_\xi(w)\cdot\det u$, and
+$\abs{\conj{\det u'}}_\iota=\abs{\det u'}_{\ib}$.
+\end{proof}
+
+\subsection{The slope form}
+
+\emph{Setting.} Let a twisted lattice on $V$ be given, with $d=\dim V$ finite and all
+$\Theta_\xi$ injective. Let $K_0\subset\C$ be a number field that is Galois over $\Q$. Let
+$\mathcal E\subset V$ be a finitely generated $\cO_{K_0}$-submodule such that
+$\mathcal E\otimes_{\cO_{K_0}}\C\to V$ is an isomorphism. Assume:
+\begin{itemize}[leftmargin=3.2em]
+\item[(N1)] $\mathcal E\subseteq\Lambda_\iota$ for every finite place $\iota$;
+\item[(N2)] $\coord_1(x)\in K_0^{\,C}$ for every $x\in\mathcal E$.
+\end{itemize}
+For an embedding $\sigma\colon K_0\to\C$ let $h_\sigma$ be the Hermitian form on
+$\mathcal E\otimes_{\cO_{K_0},\sigma}\C$ with
+$h_\sigma(x,x')=(\sigma\coord_1(x))^*\,\mathsf G\,(\sigma\coord_1(x'))$ for
+$x,x'\in\mathcal E$. It is positive definite, and $h_{\bar\sigma}=\conj{h_\sigma}$. So
+$\overline{\mathcal E}=(\mathcal E,(h_\sigma)_\sigma)$ is a Hermitian vector bundle over
+$\Spec\cO_{K_0}$. Its Arakelov degree is
+\begin{equation}\label{eq:degree}
+  \degh\,\overline{\mathcal E}=\log\#\bigl(\mathcal E/\textstyle\bigoplus_i\cO_{K_0}y_i\bigr)
+  -\tfrac12\sum_\sigma\log\det\bigl(h_\sigma(y_i,y_k)\bigr),
+\end{equation}
+for any $K_0$-basis $y_1,\dots,y_d$ of $\mathcal E\otimes K_0$ that lies in $\mathcal E$. The
+sum is over all $[K_0:\Q]$ embeddings.
+
+\begin{proposition}[slope form]\label{prop:slope}
+In this setting, let $\theta_\iota$ be a twist that is allowed at the prime of $\iota$, for
+every finite place $\iota$. For every prime $l$ and every embedding $\tau\colon K_0\to\Qlbar$,
+choose a finite place $\iota_\tau\mid l$ whose restriction to $K_0$ is $\tau$. Then
+\[
+  \degh\,\overline{\mathcal E}\ \le\ \frac12\sum_l\ \sum_{\tau\colon K_0\to\Qlbar}
+  \log\,\Bigl\lvert\frac{Z(1)}{Z(\theta_{\iota_\tau})}\Bigr\rvert_{\iota_\tau}.
+\]
+For all but finitely many $l$ the inner sum is $\ge0$. So the right side is a well-defined
+element of $(-\infty,+\infty]$.
+\end{proposition}
+
+In words: the degree of the lattice is at most one half of the finite height of the quotient
+of discriminants $Z(1)/Z(\theta)$, where each finite place takes the quotient for its own
+twist.
+
+\begin{proof}
+Fix a $K_0$-basis $y_1,\dots,y_d$ of $\mathcal E\otimes K_0$ in $\mathcal E$.
+
+(i) \emph{Infinite places.} The number
+$\Gram_1(y)=\det\bigl(\coord_1(y_i)^*\,\mathsf G\,\coord_1(y_k)\bigr)$ lies in $K_0$, by (N2)
+and because $K_0$ is stable under complex conjugation. It is not $0$. Let
+$\sigma\colon K_0\to\C$ be an embedding, and let $\sigma'$ be the embedding
+$z\mapsto\conj{\sigma(\bar z)}$. The
+matrix $\mathsf G$ is rational. So $\sigma(\Gram_1(y))=\det(a_i^*\,\mathsf G\,b_k)$ with
+$a_i=\sigma'\coord_1(y_i)$ and $b_k=\sigma\coord_1(y_k)$. For a positive definite
+$\mathsf G$ and two families of $d$ vectors, the inequality of Cauchy and Schwarz in the
+exterior power gives
+$\abs{\det(a_i^*\mathsf Gb_k)}^2\le\det(a_i^*\mathsf Ga_k)\cdot\det(b_i^*\mathsf Gb_k)$. So
+\[
+  \abs{\sigma(\Gram_1(y))}^2\le\det h_{\sigma'}(y_i,y_k)\cdot\det h_\sigma(y_i,y_k).
+\]
+The map $\sigma\mapsto\sigma'$ is a bijection of the set of embeddings. So
+$\sum_\sigma\log\abs{\sigma(\Gram_1(y))}\le\sum_\sigma\log\det h_\sigma(y_i,y_k)$.
+
+(ii) \emph{Finite places, the index.} For a finite place $v$ of $K_0$ let $B_v$ be a basis of
+the free module $\mathcal E\otimes\cO_{K_0,(v)}$ over the local ring $\cO_{K_0,(v)}$, and write
+$y=g_v\cdot B_v$ with a matrix $g_v$ over $\cO_{K_0,(v)}$. The normalized absolute value at
+$v$ is the product of $\abs{\tau(\cdot)}_l$ over the embeddings $\tau\colon K_0\to\Qlbar$ that
+induce $v$. So
+\[
+  \log\#\bigl(\mathcal E/\textstyle\bigoplus_i\cO_{K_0}y_i\bigr)
+  =-\sum_l\sum_\tau\log\abs{\tau(\det g_{v(\tau)})}_l .
+\]
+
+(iii) \emph{Finite places, the Gram determinant.} Fix $l$, $\tau$, and $\iota=\iota_\tau$,
+$\xi=\theta_\iota$. The place $\ib$ restricts on $K_0$ to $\bar\tau=\tau\circ\mathrm{conj}$.
+Let $v=v(\tau)$ and $\bar v=v(\bar\tau)$. We have $\cO_{K_0,(v)}\subseteq\cO_\iota$ and
+$\cO_{K_0,(\bar v)}\subseteq\cO_{\ib}$. By (N1) the members of $B_v$ lie in $\Lambda_\iota$,
+and the members of $B_{\bar v}$ lie in $\Lambda_{\ib}$. The twist $\xi$ is allowed at $l$. So
+$\Theta_\xi B_v\subseteq\fL_{\xi,\iota}$ and $\Theta_\xi B_{\bar v}\subseteq\fL_{\xi,\ib}$.
+Write $y=g_{\bar v}\cdot B_{\bar v}$ in the first variable and $y=g_v\cdot B_v$ in the second
+variable of the inner product. As in Lemma \ref{lem:integral},
+\[
+  \Gram_\xi(y)=\conj{\det g_{\bar v}}\cdot
+  \det\bigl(\inner{\Theta_\xi B_{\bar v,j}}{\Theta_\xi B_{v,m}}\bigr)\cdot\det g_v,
+\]
+and the determinant in the middle has $\abs{\cdot}_\iota\le1$. So
+$\abs{\Gram_\xi(y)}_\iota\le\abs{\bar\tau(\det g_{\bar v})}_l\cdot\abs{\tau(\det g_v)}_l$. By
+Lemma \ref{lem:gramZ},
+\[
+  \log\abs{\tau(\Gram_1(y))}_l\le\log\Bigl\lvert\frac{Z(1)}{Z(\xi)}\Bigr\rvert_\iota
+  +\log\abs{\bar\tau(\det g_{v(\bar\tau)})}_l+\log\abs{\tau(\det g_{v(\tau)})}_l .
+\]
+Sum over $\tau$. The map $\tau\mapsto\bar\tau$ is a bijection of the embeddings
+$K_0\to\Qlbar$. So
+\begin{equation}\label{eq:star}
+  \frac12\sum_\tau\log\abs{\tau(\Gram_1(y))}_l\le
+  \frac12\sum_\tau\log\Bigl\lvert\frac{Z(1)}{Z(\theta_{\iota_\tau})}\Bigr\rvert_{\iota_\tau}
+  +\sum_\tau\log\abs{\tau(\det g_{v(\tau)})}_l .
+\end{equation}
+For all but finitely many $l$, the left side and the last sum are $0$. This proves the claim
+about the sign of the inner sums.
+
+(iv) The product formula for the number $\Gram_1(y)$ of $K_0$ says
+\[
+  \sum_\sigma\log\abs{\sigma(\Gram_1(y))}+\sum_l\sum_\tau\log\abs{\tau(\Gram_1(y))}_l=0 .
+\]
+Now, by \eqref{eq:degree} and (ii), then (i), then (iv), then \eqref{eq:star},
+\begin{align*}
+  \degh\,\overline{\mathcal E}
+  &=-\sum_l\sum_\tau\log\abs{\tau(\det g_{v(\tau)})}_l
+    -\tfrac12\sum_\sigma\log\det h_\sigma(y_i,y_k)\\
+  &\le-\sum_l\sum_\tau\log\abs{\tau(\det g_{v(\tau)})}_l
+    -\tfrac12\sum_\sigma\log\abs{\sigma(\Gram_1(y))}\\
+  &=-\sum_l\sum_\tau\log\abs{\tau(\det g_{v(\tau)})}_l
+    +\tfrac12\sum_l\sum_\tau\log\abs{\tau(\Gram_1(y))}_l\\
+  &\le\frac12\sum_l\sum_\tau
+    \log\Bigl\lvert\frac{Z(1)}{Z(\theta_{\iota_\tau})}\Bigr\rvert_{\iota_\tau}. \qedhere
+\end{align*}
+\end{proof}
+
+\emph{Machine check of the core.} Steps (i), (iii) and (iv) are machine-checked in our Lean
+library (Section \ref{sec:lean}). Step (iii) is \lean{F1.norm_det_gram_lift_one_le}. The three
+steps together are \lean{F1.sum_form}. That statement has no number field. In its place it has
+a rational number $q$ and finite sets of automorphisms of $\C$: one set $\Gamma$ for the
+infinite places and one set $\Gamma_l$ for every prime $l$, such that the product of the
+conjugates of $\Gram_1(y)$ under the elements of each set is $q$. The places above $l$ in the
+sums are the composites of one given place $\iota_0(l)$ with the elements of $\Gamma_l$. The
+sums over the primes are finite: they run over the primes below a bound $M$ that exceeds the
+numerator and the denominator of $q$. Proposition
+\ref{prop:slope} follows when $\Gamma$ has one extension of each embedding of $K_0$,
+$\Gamma_l$ is the set of the automorphisms $\iota_0(l)^{-1}\circ\iota_\tau$, and the bound
+$M$ also exceeds every prime that divides the index of $\bigoplus_i\cO_{K_0}y_i$ in
+$\mathcal E$. Then the left side of \lean{F1.sum_form} is the Arakelov degree, and the
+primes $l\ge M$, which the right side leaves out, have inner sums $\ge0$ by step (iii). The
+identification of the left side of \lean{F1.sum_form} with the Arakelov degree (step (ii) and
+the two bijections) is on paper only. An independent audit found that the first form of
+\lean{F1.sum_form}, with one set $\Gamma$ for all primes, covered only special choices of the
+places; the present form covers every choice.
+
+\begin{remark}[one twist: the determinant identity of Bost]\label{rem:bost}
+Let one twist $\xi$ be allowed at all primes, and $Z(1)/Z(\xi)\in K_0$. By the product
+formula, the right side of Proposition \ref{prop:slope} is
+$\tfrac12\sum_\sigma\log\abs{\sigma(Z(\xi)/Z(1))}$. Assume in addition that $S_\xi$ has
+rational coordinates like $S_1$, that the coordinates of $\Theta_\xi\mathcal E$ lie in $K_0$,
+and that every embedding of $K_0$ commutes with complex conjugation. Then the right side is
+the sum, over the embeddings $\sigma$ of $K_0$, of the logarithms of the norms of the top
+exterior power of $\Theta_\xi$, from the metric of $\Theta_1$ to the metric of $S_\xi$. This is the determinant
+form of the slope inequality for the injective map $\Theta_\xi$ from $\overline{\mathcal E}$
+to a lattice with an integral Hermitian pairing; such a lattice, and each of its
+sublattices, has degree $\le0$. The proof
+of Proposition 4.5 of \cite{bost01} has this shape. Without the condition on $K_0$ the
+identification is false. Example: $K_0$ the splitting field of $X^3-2$, $\zeta_3$ a primitive
+cube root of unity, $d=1$, $\Theta_1(x)=(x,\zeta_3\sqrt[3]{2}\,x)$ and $\Theta_\xi(x)=x$ with
+standard metrics. Then $Z(1)/Z(\xi)=1+\sqrt[3]{4}$ has the norm $25$, so
+$\tfrac12\sum_\sigma\log\abs{\sigma(Z(\xi)/Z(1))}=-\log5$, but the sum of the logarithms of
+the norms of $\Theta_\xi$ is $-3\log(1+\sqrt[3]{4})\approx-2.85$. (Proposition
+\ref{prop:slope} itself
+does not need the condition.)
+\end{remark}
+
+\begin{remark}[a family: what is different]\label{rem:family}
+In the inequality of Bost one map is measured at all places. Here the metric at infinity is
+that of $\Theta_1$, and the lattice at $\iota$ is controlled by $\Theta_{\theta_\iota}$. No
+single global evaluation map is supplied whose height is the right side of Proposition
+\ref{prop:slope}. The product formula is applied to $\Gram_1(y)$, not to a quantity of the
+family. So Proposition \ref{prop:slope} is not a formal consequence of Proposition 4.5 of
+\cite{bost01}. It is a consequence of the same proof, used place by place.
+\end{remark}
+
+\begin{remark}[supremum and mean]\label{rem:supmean}
+The \emph{hypotheses} of Theorem \ref{thm:T} are upper bounds for suprema over the places:
+all $\sigma$, all $\iota\mid l$. Its conclusion is an inequality between these bounds: it
+bounds from below the bound $c$ for the supremum at infinity.
+Proposition \ref{prop:slope} is an inequality between sums over the places. A bound that is
+uniform over the places gives a bound for the sum. So, for a basis $y$ of $V$ in
+$\mathcal E$, after a base change to a number field that contains the multiplier of the
+height, and after division by the degree of the field, Proposition \ref{prop:slope} implies
+the conclusion of Theorem \ref{thm:T} with $n'=0$ and $\delta=0$. In the other direction,
+Theorem \ref{thm:T} does not give Proposition \ref{prop:slope}. At the infinite places a
+lower bound for a mean does not follow from a lower bound for a supremum. At the finite
+places Theorem \ref{thm:T} needs an upper bound for the supremum over $\iota\mid l$, where
+Proposition \ref{prop:slope} has the sum.
+Theorem \ref{thm:T} is more general in three ways: the family $y$ is any complex family, an
+index is allowed, and the family may be completed by vectors $z$ with denominators. We did
+not check (N1) and (N2) for the target lattice of the Lean proof. Theorem~C does not need
+them.
+\end{remark}
+
+\subsection{Theorem C from Theorem \ref{thm:T}}\label{ss:thmC}
+
+Let $D$ be admissible data of the Lean proof: the scales $x$, $x_1$, $b$, the number $m$ of
+lifts, the rank $r$, and choices of places, weights and primes. Let $a=xb$, $k=r+1-m$, and
+let $f$ be the number of infinite places of the CM field. The twisted lattice of Theorem~C is
+\lean{D.targetLattice}: $V$ is the space $T$ of the \emph{target forms}, of dimension $d_T$;
+the twists are the $m$-fold twists $\vartheta$, characters with a modulus $Q_\vartheta$;
+$\Theta_\vartheta$ is the chain of $m$ theta lifts for the twist $\vartheta$, into a space of
+forms on a definite Hermitian space; $\vartheta$ is allowed at $l$ when $l$ is prime to the
+norm of $Q_\vartheta$; and $\fL_{\vartheta,\iota}$ is the module of the forms whose values are
+integral at $\iota$. The file says why: ``The target forms \lean{D.targetForms} have no
+evident integral structure, so a target form is called integral if its lifts are.''
+
+Write
+\[
+  U=f\,a\,(\log b)^3,\qquad F=U\log b,\qquad\beta=U/(mk).
+\]
+The number $\beta$ is the budget for denominators (\lean{denominatorBudget}). Let
+$\mathrm{Dir}$ be the \emph{direction amount} (\lean{directionAmount}): the sum over the
+infinite places of the size of a jet less its forced divisibility. The forced divisibility is a sum over primes with the Frobenius partner
+of Section \ref{sec:normal}. The \emph{main amount} is $A=m\,k\cdot\mathrm{Dir}$.
+
+\begin{theorem}[Theorem C; \cite{grhlean}, \lean{integral_forms_long}]\label{thm:C}
+Let $y_1,\dots,y_n$ be linearly independent target forms with $n\ge(1-4/b^2)\,d_T$, of index
+at most $\delta$ and covolume at most $c$ in the target lattice. Then
+$c+2\delta\ge d_T\,(A-3F)$.
+\end{theorem}
+
+The Lean proof gets Theorem \ref{thm:C} from Theorem \ref{thm:T} and four inputs. We name them
+as in \cite[S3, Part~C]{supp}, where the accounting is written in full. The accounting is
+not new: it is in words in \cite[Chapter~5]{wang} and, in a mean form, in \cite[proof of
+Proposition~5.4, Step~6]{axiom}.
+\begin{itemize}[leftmargin=3.2em]
+\item[(I1)] The lifts $\Theta_\vartheta$ are injective (\lean{injective_lift_targetLattice}).
+\item[(I2)] Auxiliary forms span $T$: short forms $z$ such that $\gamma(\vartheta)\Theta_\vartheta
+  z$ is integral, where $\abs{\gamma(\vartheta)}$ is a power of the norm of $Q_\vartheta$ times
+  a product of ratios of Hecke $L$-values.
+\item[(I3)] There is a family $\theta=(\theta_\iota)$ of twists, allowed at the prime of
+  $\iota$, with small ratios of $L$-values, such that for $1\le j\le m$ the family
+  $Z_j(1)/Z_j(\theta_\iota)$ has height at most $d_T\,(F/m-k\cdot\mathrm{Dir})$. Here
+  $Z_j(\vartheta)$ is the Gram determinant of the $j$-th single lift.
+\item[(I4)] The quotient $Z(1)/Z(\vartheta)$ is the product of the $m$ quotients
+  $Z_j(1)/Z_j(\vartheta)$ and of a factor that is a power of a product of ratios of Hecke
+  $L$-values and of the norm of $Q_\vartheta$.
+\end{itemize}
+The completion of $y$ to a basis by (I2) costs $d_T\,b$; the factor of (I4) costs $d_T\,b$;
+the $m$ single lifts give $d_T\,(F-A)$ by (I3). Theorem \ref{thm:T} then gives
+$0\le c+2\delta+d_T\,(2b+F-A)$, and $b\le F$.
+
+\emph{The same lattice on both sides.} The statement of \lean{star_inequality} is an
+inequality between numbers. Its \emph{proof} builds one family $y$ of target forms, proves
+for it the two bounds \lean{D.targetLattice.CovolumeLe y} and \lean{D.targetLattice.IndexLe
+y} (the upper bounds), and applies \lean{integral_forms_long} to this same family and to
+these two bounds (the lower bound). The index $\delta$ of the upper bound is the index form
+of Section \ref{ss:chain}. So the question of the plan, whether the two sides measure the
+same lattice, has the answer yes for the Lean proof: the proof term applies one theorem to
+one family in one twisted lattice, and the Lean kernel checks this. This identifies no
+geometric lattice of \cite{huang}.
+
+\subsection{No Hilbert--Samuel hypothesis, and what is used in its place}\label{ss:hs}
+
+In \cite{huang} the lower bound uses a quantitative arithmetic theorem of Hilbert and Samuel
+for lattices of holomorphic forms on Shimura varieties (his Hypothesis 4.4.7). The Lean proof
+has no such statement. Three choices make it unnecessary \cite[S3, Part~H]{supp}. The lattice
+of the target is defined by pull-back from a definite unitary group, where integrality is a
+condition on finitely many values; so the only fact about slopes that Theorem \ref{thm:T}
+needs is that a lattice with an integral Hermitian pairing has degree $\le0$. Only quotients
+between twists occur, so the absolute constants of the lifts cancel. And the comparison of
+integral structures moves to the denominators of the projections to the lifts, which are
+bounded for a suitable twist at each place.
+
+``No Hilbert--Samuel'' does not mean ``elementary''. We counted, for several theorems of the
+Lean proof, the constants on which the proof term depends, by package. The five heavy packages
+are those on Shimura varieties, Galois representations, cohomology, $p$-adic Hodge theory and
+the $p$-adic comparison theorems.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Theorem & all constants & project & heavy packages\\
+\midrule
+Theorem \ref{thm:T} & 67{,}557 & 118 & 15\\
+(I1), (I2), (I4) & 142{,}402--150{,}004 & 13{,}602--17{,}127 & 378--387\\
+(I3), given a regular family & 163{,}664 & 26{,}587 & 405\\
+a regular family exists & 198{,}588 & 32{,}560 & 10{,}017\\
+Theorem \ref{thm:C} & 213{,}839 & 44{,}945 & 10{,}017\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The columns give the constants in the whole closure, in the project itself, and in the five
+heavy packages. The existence of a regular family is \lean{exists_isRegularFamily}. The $15$
+constants of Theorem \ref{thm:T} are general notions that are stored in those packages. All inputs except one use a small, fixed part of the heavy packages. The rest of the count
+belongs to the existence of the family of twists: in each of the five packages,
+Theorem \ref{thm:C} depends on the same number of constants as the existence theorem alone.
+By module, these constants are in integral models, the congruence relation, Galois
+representations and $p$-adic Hodge theory. The header of the Lean file names the method:
+``This file states the conclusion of the Selmer group argument.'' These counts measure this
+implementation. They do not show that a dependency is logically necessary.
+
+\subsection{Prior art, and what this note adds}\label{ss:prior2}
+
+Three things are prior art: the lattice as an intersection over twists, the own evaluation map
+of each finite place, and a form of Theorem \ref{thm:T} with means over the places of a number
+field. The first two are in the Lean proof \cite{grhlean}, whose theorem has bounds that are
+uniform over the places (Theorem \ref{thm:T}), and in the preprint \cite[Sections~2
+and~5.6]{axiom}. The mean form is in that preprint, with a proof in words and with the
+accounting of Theorem~C in words \cite[proof of Proposition~5.4, Steps~5 and~6]{axiom}, and
+in the Lean formalization \cite{axiomlean} of that preprint. The guide
+\cite[Chapter~5]{wang} has the accounting of Theorem~C in words for the Lean proof. A referee of our text found the passage in \cite{axiom}; our first search had read
+only a part of the preprint. In the Arakelov literature that we read
+\cite{bost01,chambertloir,gaudron,huang} we did not find these three things.
+
+So Proposition \ref{prop:slope} is a translation. It writes a known mechanism as an inequality
+for the Arakelov degree of a Hermitian lattice, and Remarks \ref{rem:bost} and
+\ref{rem:family} compare it with the inequality of Bost. The Lean statement
+\lean{F1.sum_form} is ours; it is not the first machine-checked mean form. This is a statement
+about our search. It is not a claim of novelty.

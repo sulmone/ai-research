@@ -1,0 +1,36 @@
+== module F1.TwistedEvaluation
+== module F1.LocalGram
+== module F1.SlopeForm
+== module F1.UntwistedFamily
+== module F1.UntwistedMainPair
+== module F1
+== module F1Audit
+'F1.neg_le_covolume_add_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.neg_le_covolume_add_index_of_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.covolume_add_index_nonneg_of_one_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.norm_iso_det_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.norm_det_gram_lift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.norm_det_gram_lift_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.norm_map_det_gram_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.two_mul_log_le_sum_log_metricDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.log_padicNorm_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.sum_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.heightLe_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.metricDet_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.covolumeLe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.PrimePadicIso.precomp_iso_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.metricDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.PrimePadicIso.precomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.directionAmount_le_of_isRegularFamily_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.mainAmount_le_of_isRegularFamily_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.not_isRegularFamily_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.exists_ratio_one_eq_div_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.hasSmallRatios_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.exists_forall_not_isDenominatorBound_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.MainPairLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.hasDenominatorsLe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.heightLe_inv_ratio_of_mainPairLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.exists_isMainPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.exists_not_mainPairLe_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1.not_isDenominatorBound_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+pkg exit 0
