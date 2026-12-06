@@ -53,11 +53,34 @@ status:
     EllipticCoverage.Challenge / EllipticCoverage.Solution using strictly the
     standard Lean axioms [propext, Classical.choice, Quot.sound] (zero custom
     axioms, zero sorry, zero admit, zero native_decide, zero GPL dependencies).
+    For any fixed nonsingular integral short Weierstrass curve E : y^2 = x^3 + Ax + B,
+    all five results hold on a natural-density-one set S of good-reduction primes p
+    with base interval X_p = floor(p^(1/m)) and F = F_{u, X_p}:
+    (1) Theorem 1 (thm:main) is the only dilated result: for c > 0, L >= 0, eps > 0
+    and b = L + max(1, c) + eps, uniformly over 2 <= m <= c log log p / log log log p
+    and 1 <= u <= (log p)^L, ||F| - X_p| <= C_size X_p / (log p)^2,
+    E_m(F) <= C_en p (log p)^b, and |mF| / |E_u(F_p)| >= C_cov (log p)^(-b);
+    (2) Corollary 11 (cor:upper, undilated u = 1, c >= 1) evaluates at the critical
+    scale m = floor(c log log p / log log log p) and proves
+    log(|mF| / |E(F_p)|) / log log p -> -c along S;
+    (3) Theorem 2 (t:factorial, undilated u = 1, K > 0, v(p) -> infinity) gives two
+    uniform regimes: for 2 <= m <= K log log p with v(p) * 64^m * log(2p) <= m!,
+    |mF| ~ |F|^m / m! ~ p / m! and both unordered-multiset uniqueness fractions
+    (uniqueWordFraction and uniqueMultisetTargetFraction) are >= 1 - eta; and in a
+    separate (m - 1)-summand regime uniformly over all 2 <= m <= K log log p without
+    any factorial threshold, |(m-1)F| ~ |F|^(m-1)/(m-1)! and both unordered-multiset
+    uniqueness fractions for r = m - 1 are >= 1 - eta;
+    (4) the c > 1 critical corollary (undilated u = 1, c > 1) specializes the full
+    m-summand factorial asymptotics and both multiset uniqueness bounds to
+    m = floor(c log log p / log log log p);
+    (5) Theorem 3 (t:extra, undilated u = 1, K > 0, eps > 0) uses one extra summand
+    (m + 1)F uniformly over 2 <= m <= K log log p, giving normalized energy
+    p * E_{m+1}(F) / |F|^(2(m+1)) <= C_en 16^(m+1) (log p)^(1+eps) and coverage
+    |(m+1)F| / |E(F_p)| >= C_cov 16^(-(m+1)) (log p)^(-(1+eps)).
     The probabilistic random-list covering, subset-sum, and signed-sum
     applications in Section 6 (thm:signed, cor:common, prop:allwords) remain
-    proved in the manuscript only. All results hold on a natural-density-one
-    set of good-reduction primes for a fixed integral short Weierstrass curve
-    and do not yield an ECDLP algorithm or a single-prime guarantee.
+    proved in the manuscript only. None of these results yields an ECDLP
+    algorithm or a single-prime guarantee.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -153,27 +176,27 @@ alignment:
       lean: "EllipticCoverage.Challenge.theorem_main_unconditional"
       module: "EllipticCoverage.Challenge"
       status: "proved"
-      note: "Exact unconditional end-to-end formalization via EllipticCoverage.Unconditional.theorem_main_unconditional."
+      note: "Unconditional uniform interval size (||F| - X_p| <= C_size X_p/(log p)^2), additive energy (E_m(F) <= C_en p (log p)^b), and coverage (|mF|/|E_u(F_p)| >= C_cov (log p)^(-b)) with b = L + max(1, c) + eps uniformly over 2 <= m <= c log log p / log log log p and dilations 1 <= u <= (log p)^L on a density-1 prime set."
     - source: "Corollary 11 (cor:upper)"
       lean: "EllipticCoverage.Challenge.corollary_sharp_critical_exponent_unconditional"
       module: "EllipticCoverage.Challenge"
       status: "proved"
-      note: "Exact unconditional critical exponent -c for c >= 1 via EllipticCoverage.Unconditional.corollary_sharp_critical_exponent_unconditional."
+      note: "Unconditional exact critical limit log(|mF|/|E(F_p)|)/log log p -> -c along a density-1 prime set on the undilated curve (u = 1) at critical scale m = floor(c log log p / log log log p) for c >= 1."
     - source: "Theorem 2 (t:factorial)"
       lean: "EllipticCoverage.Challenge.theorem_factorial_unconditional"
       module: "EllipticCoverage.Challenge"
       status: "proved"
-      note: "Unconditional factorial asymptotic and uniqueness with refined threshold v(p) * 64^m * log(2p) <= m!, plus m - 1 regime."
+      note: "Unconditional undilated (u = 1) factorial asymptotics and unordered-multiset domain/target uniqueness (>= 1 - eta) in two uniform regimes over 2 <= m <= K log log p: (i) full m summands under v(p)*64^m*log(2p) <= m! giving |mF| ~ |F|^m/m! ~ p/m! and both uniqueness fractions; (ii) separate r = m - 1 regime without factorial threshold giving |(m-1)F| ~ |F|^(m-1)/(m-1)! and both uniqueness fractions."
     - source: "Theorem 2 c > 1 Corollary"
       lean: "EllipticCoverage.Challenge.corollary_factorial_critical_c_gt_one_unconditional"
       module: "EllipticCoverage.Challenge"
       status: "proved"
-      note: "Unconditional instantiation of Theorem 2 at m = floor(c log log p / log log log p) for c > 1."
+      note: "Unconditional undilated (u = 1) specialization of all four full-m conclusions of Theorem 2 (|mF| ~ |F|^m/m! ~ p/m! and both unordered-multiset uniqueness fractions >= 1 - eta) at m = floor(c log log p / log log log p) for any c > 1."
     - source: "Theorem 3 (t:extra)"
       lean: "EllipticCoverage.Challenge.theorem_extra_unconditional"
       module: "EllipticCoverage.Challenge"
       status: "proved"
-      note: "Exact unconditional one-extra-summand (m + 1)F energy and coverage bounds."
+      note: "Unconditional undilated (u = 1) one-extra-summand (m + 1)F bounds uniformly over 2 <= m <= K log log p (from X_p = floor(p^(1/m))): normalized energy p * E_{m+1}(F)/|F|^(2(m+1)) <= C_en 16^(m+1) (log p)^(1+eps) and coverage |(m+1)F|/|E(F_p)| >= C_cov 16^(-(m+1)) (log p)^(-(1+eps))."
     - source: "Section 6 (thm:signed, cor:common, prop:allwords)"
       lean: "none"
       module: "none"

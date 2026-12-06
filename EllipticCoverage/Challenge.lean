@@ -132,9 +132,27 @@ noncomputable def uniqueMultisetTargetFraction {G : Type*} [AddCommGroup G] [Fin
     [DecidableEq G] (F : Finset G) (r : ℕ) : ℝ :=
   ((globallyUniqueMultisets F r).card : ℝ) / ((mSumset F r).card : ℝ)
 
-/-! ## Challenge theorem statements -/
+/-! ## Challenge theorem statements
 
-/-- **Paper Theorem 1 (`thm:main`), unconditional.** -/
+Throughout all five theorems below, `E : y² = x³ + A x + B` is a fixed nonsingular integral
+short Weierstrass elliptic curve (`4 A³ + 27 B² ≠ 0`). Only Theorem 1 (`theorem_main_unconditional`)
+varies a dilation `u ∈ [1, (log p)^L]` on the dilated curve `E_u : y² = x³ + A u⁴ x + B u⁶`;
+all four remaining theorems specialize to the undilated curve `u = 1` (`E(𝔽_p)`).
+-/
+
+/-- **Paper Theorem 1 (`thm:main`), unconditional: uniform interval size, additive energy, and
+inverse-polylogarithmic coverage across summand counts and dilations.**
+
+Fix a nonsingular integral short Weierstrass curve `E : y² = x³ + A x + B` (`4 A³ + 27 B² ≠ 0`)
+and parameters `c > 0`, `L ≥ 0`, `ε > 0`, and set `b := L + max 1 c + ε`. Then there exist a set
+`S` of primes of natural prime density `1`, constants `C_size, C_en, C_cov > 0`, and a cutoff
+`P₀ ∈ ℕ` (all depending only on `A, B, c, L, ε`) such that every `p ∈ S` with `p ≥ P₀` is a
+good-reduction prime for `E` (`p > 3`, `p ∤ 4 A³ + 27 B²`) and, **uniformly** over all summand
+counts `m ∈ ℕ` with `2 ≤ m ≤ c · log(log p) / log(log(log p))` and all dilations `u ∈ ℕ` with
+`1 ≤ u ≤ (log p)^L`, writing `X_p = ⌊p^(1/m)⌋` and `F = dilatedIntervalPoints A B p u X_p`:
+1. **Interval size:** `||F| - X_p| ≤ C_size · X_p / (log p)²`.
+2. **Additive energy:** `E_m(F) ≤ C_en · p · (log p)^b`.
+3. **Coverage:** `|mF| / |E_u(𝔽_p)| ≥ C_cov · (log p)^(-b)`. -/
 theorem theorem_main_unconditional (A B : ℤ) (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0)
     (c L ε : ℝ) (hc : 0 < c) (hL : 0 ≤ L) (hε : 0 < ε) :
     let b : ℝ := L + max 1 c + ε
@@ -155,7 +173,15 @@ theorem theorem_main_unconditional (A B : ℤ) (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠
                 (shortWeierstrassMod p (A * (u : ℤ) ^ 4) (B * (u : ℤ) ^ 6)).Point : ℝ) := by
   sorry
 
-/-- **Paper Corollary (`cor:upper`), unconditional.** -/
+/-- **Paper Corollary 11 (`cor:upper`), unconditional: exact sharp critical exponent `-c`.**
+
+Fix a nonsingular integral short Weierstrass curve `E : y² = x³ + A x + B` and a real parameter
+`c ≥ 1`. On the undilated curve (`u = 1`) at the single critical summand scale
+`m = ⌊c · log(log p) / log(log(log p))⌋`, with `X_p = ⌊p^(1/m)⌋` and `F = intervalPoints p A B X_p`,
+there exists a prime set `S` of natural density `1` such that for every `δ > 0`, all sufficiently
+large `p ∈ S` are good-reduction primes for `E` and satisfy
+`|log(|mF| / |E(𝔽_p)|) / log(log p) - (-c)| ≤ δ`.
+Thus the normalized log-coverage converges along `S` to the exact critical limit `-c`. -/
 theorem corollary_sharp_critical_exponent_unconditional (A B : ℤ)
     (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0) (c : ℝ) (hc : 1 ≤ c) :
     ∃ S : Set ℕ, HasPrimeDensityOne S ∧
@@ -169,7 +195,27 @@ theorem corollary_sharp_critical_exponent_unconditional (A B : ℤ)
           Real.log (Real.log (p : ℝ)) - (-c)| ≤ δ := by
   sorry
 
-/-- **Paper Theorem 2 (`t:factorial`), unconditional.** -/
+/-- **Paper Theorem 2 (`t:factorial`), unconditional: exact factorial sumset asymptotics and
+unordered-multiset uniqueness in both the thresholded `m`-summand regime and the unthresholded
+`(m - 1)`-summand regime.**
+
+Fix a nonsingular integral curve `E : y² = x³ + A x + B`, a real constant `K > 0`, and any
+diverging function `v : ℕ → ℝ` (`v(p) → +∞` as `p → ∞`). On the undilated curve (`u = 1`),
+there exists a prime set `S` of natural density `1` such that for every `η > 0`, there is a
+cutoff `P₀ ∈ ℕ` such that every `p ∈ S` with `p ≥ P₀` is good for `E` and satisfies two uniform
+asymptotic regimes (each with `X_p = ⌊p^(1/m)⌋` and `F = intervalPoints p A B X_p`):
+1. **Full `m`-summand regime** (uniform over all `2 ≤ m ≤ K · log(log p)` satisfying the
+   convergent factorial threshold `v(p) · 64^m · log(2p) ≤ m!`):
+   - `||mF| / (|F|^m / m!) - 1| ≤ η` and `||mF| / (p / m!) - 1| ≤ η`;
+   - `uniqueWordFraction F m ≥ 1 - η` (at least `1 - η` of size-`m` unordered multisets in
+     `F.sym m` have a sum uniquely achieved by that multiset);
+   - `uniqueMultisetTargetFraction F m ≥ 1 - η` (at least `1 - η` of elements in `mF` have a
+     unique unordered size-`m` multiset representation from `F`).
+2. **Separate `(m - 1)`-summand regime** (uniform over all `2 ≤ m ≤ K · log(log p)` with **no**
+   factorial lower bound on `m!`, setting `r = m - 1` while keeping `X_p = ⌊p^(1/m)⌋`):
+   - `||rF| / (|F|^r / r!) - 1| ≤ η` (here `|F|^(m-1) ≈ p^(1 - 1/m) = o(p)`, so there is no
+     `p / r!` comparison);
+   - `uniqueWordFraction F r ≥ 1 - η` and `uniqueMultisetTargetFraction F r ≥ 1 - η`. -/
 theorem theorem_factorial_unconditional (A B : ℤ) (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0)
     (K : ℝ) (hK : 0 < K) (v : ℕ → ℝ) (hv : Filter.Tendsto v Filter.atTop Filter.atTop) :
     ∃ S : Set ℕ, HasPrimeDensityOne S ∧
@@ -192,7 +238,17 @@ theorem theorem_factorial_unconditional (A B : ℤ) (hΔ : 4 * A ^ 3 + 27 * B ^ 
           1 - η ≤ uniqueMultisetTargetFraction F r)) := by
   sorry
 
-/-- **Paper Theorem 2 `c > 1` Critical Corollary, unconditional.** -/
+/-- **Paper Theorem 2 `c > 1` Critical Corollary, unconditional: specialization of the full
+`m`-summand factorial asymptotics and multiset uniqueness at the critical scale.**
+
+Fix a nonsingular integral curve `E : y² = x³ + A x + B` and a real parameter `c > 1` (strictly
+greater than `1`, so `m!` outgrows `64^m · log(2p)` automatically). On the undilated curve
+(`u = 1`) at the single critical summand count `m = ⌊c · log(log p) / log(log(log p))⌋`, with
+`X_p = ⌊p^(1/m)⌋` and `F = intervalPoints p A B X_p`, there exists a prime set `S` of natural
+density `1` such that for every `η > 0`, all sufficiently large `p ∈ S` are good for `E` and
+satisfy all four full-`m` conclusions of Theorem 2:
+`||mF| / (|F|^m / m!) - 1| ≤ η`, `||mF| / (p / m!) - 1| ≤ η`,
+`uniqueWordFraction F m ≥ 1 - η`, and `uniqueMultisetTargetFraction F m ≥ 1 - η`. -/
 theorem corollary_factorial_critical_c_gt_one_unconditional (A B : ℤ)
     (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0) (c : ℝ) (hc : 1 < c) :
     ∃ S : Set ℕ, HasPrimeDensityOne S ∧
@@ -207,7 +263,18 @@ theorem corollary_factorial_critical_c_gt_one_unconditional (A B : ℤ)
         1 - η ≤ uniqueMultisetTargetFraction F m := by
   sorry
 
-/-- **Paper Theorem 3 (`t:extra`), unconditional.** -/
+/-- **Paper Theorem 3 (`t:extra`), unconditional: normalized additive energy and coverage with
+one extra summand (`(m + 1)F`).**
+
+Fix a nonsingular integral curve `E : y² = x³ + A x + B` and real parameters `K > 0`, `ε > 0`.
+There exist a prime set `S` of natural density `1`, constants `C_en, C_cov > 0`, and a cutoff
+`P₀ ∈ ℕ` (depending only on `A, B, K, ε`) such that every `p ∈ S` with `p ≥ P₀` is good for `E`
+and, on the undilated curve (`u = 1`) **uniformly** over all `m ∈ ℕ` with `2 ≤ m ≤ K · log(log p)`
+(taking `m + 1` summands from the `m`-scale interval `X_p = ⌊p^(1/m)⌋`, `F = intervalPoints p A B X_p`):
+1. **Normalized `(m + 1)`-fold additive energy:**
+   `p · (E_{m+1}(F) / |F|^(2(m+1))) ≤ C_en · 16^(m+1) · (log p)^(1 + ε)`.
+2. **`(m + 1)`-fold sumset coverage:**
+   `|(m + 1)F| / |E(𝔽_p)| ≥ C_cov · 16^(-(m+1)) · (log p)^(-(1 + ε))`. -/
 theorem theorem_extra_unconditional (A B : ℤ) (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0)
     (K ε : ℝ) (hK : 0 < K) (hε : 0 < ε) :
     ∃ S : Set ℕ, HasPrimeDensityOne S ∧
