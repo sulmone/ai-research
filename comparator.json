@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Section7.Challenge.summand_iff",
+    "Section7.Challenge.isCompl_iff_isComplement'",
+    "Section7.Challenge.labels_lift",
+    "Section7.Challenge.prop_7_2",
+    "Section7.Challenge.prop_7_2_system",
+    "Section7.Challenge.prop_7_3",
+    "Section7.Challenge.prop_7_3_decode",
+    "Section7.Challenge.thm_7_5_core",
+    "Section7.Challenge.thm_7_5_only_if_abstract",
+    "Section7.Challenge.thm_7_5",
+    "Section7.Challenge.cor_7_6",
+    "Section7.Challenge.klein_not_coprime",
+    "Section7.Challenge.klein_summand",
+    "Section7.Challenge.z4_not_summand",
+    "Section7.Challenge.z4z2_not_summand",
+    "Section7.Challenge.z4z2_modulus4",
+    "Section7.Challenge.z4z2_summand'"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

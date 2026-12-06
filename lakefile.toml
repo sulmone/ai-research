@@ -1,0 +1,28 @@
+name = "ecdlp_every_curve"
+version = "1.3.0"
+defaultTargets = ["Section7", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Section7"
+roots = ["Section7", "Section7.GroupTheory", "Section7.AxiomsCheck"]
+[lean_lib.leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+[lean_lib.leanOptions]
+autoImplicit = false
+warningAsError = true

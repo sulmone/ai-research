@@ -1,0 +1,328 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Engine-free group theory of Section 7: Discrete logarithms on every elliptic curve over F_p (p > 3)"
+  description: >-
+    Unconditional Lean 4.35.0 formalization of the engine-free finite abelian
+    group theory in Section 7 of "Discrete logarithms on every elliptic curve
+    over F_p (p > 3), conditional on counting-engine hypotheses": existence and
+    decoding soundness of anchored Stage II label systems (Propositions 7.2 and
+    7.3), exact characterization of unmodified Stage II feasibility via direct
+    summands under 7/8 sumset density (Theorem 7.5), and the coprime-cofactor
+    criterion with four finite-group instances (Corollary 7.6).
+  authors:
+    - "Diana Sulmone"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Diana Sulmone"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.NT"
+    - "cs.CR"
+  msc2020:
+    - "20K01"
+    - "11G20"
+    - "11T71"
+    - "68V20"
+
+sources:
+  - title: "Discrete logarithms on every elliptic curve over F_p (p > 3), conditional on counting-engine hypotheses"
+    authors:
+      - "Diana Sulmone"
+    contributors:
+      - name: "Jarvis"
+        role: "autonomous AI research system directed by Diana Sulmone"
+    id: "https://doi.org/10.5281/zenodo.24670213"
+    type: "article"
+    location: "https://github.com/sulmone/ai-research/tree/main/ecdlp-every-curve (ecdlp-every-curve/paper/paper.pdf, version 1.3)"
+    relationship: "formalizes"
+    note: >-
+      Accompanying paper in sulmone/ai-research (ecdlp-every-curve, version 1.3,
+      Zenodo concept DOI 10.5281/zenodo.24670213); Diana Sulmone directed the
+      research, reviewed the scope and release, and is the responsible
+      maintainer. This formalization covers only the engine-free finite abelian
+      group theory of Section 7, not the conditional running-time theorems.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Propositions 7.2 and 7.3, Theorem 7.5 (abstract density >= 7/8 core and
+    both directions on the blocked factor-base Stage II system), Corollary 7.6's
+    general coprime-cofactor implication, Corollary 7.6's four listed finite
+    group instances (C_2 x C_2, Z/4, Z/4 x Z/2 at (2,0) with modulus-4 repair,
+    and Z/4 x Z/2 at (0,1)), and the direct-summand and integer-lift
+    equivalences are formalized unconditionally in Section7.GroupTheory and
+    exposed through Challenge / Solution using strictly the standard Lean axioms
+    [propext, Classical.choice, Quot.sound] (zero custom axioms, zero sorry
+    outside Challenge.lean, zero admit, zero native_decide). None of the paper's
+    conditional subexponential running-time theorems (Theorems 3.1 and 7.1),
+    counting-engine hypotheses (OpenAI Theorem D.1, parity form H-par,
+    Anthropic E), ePrint 2026/3020 Stage I/II reductions, Lemma 7.4 filter and
+    precision bounds, wire-level gadget tests, or the general Z/r^2 family and
+    exponent-e repair remarks of Corollary 7.6 are formalized in this branch.
+    Other standalone finite algebraic steps of the paper live in the sibling
+    folder grh-lean-consequences/ (GrhConsequences/Eprint3020/) of
+    sulmone/ai-research.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "Section7.Challenge.summand_iff"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.isCompl_iff_isComplement'"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.labels_lift"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.prop_7_2"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.prop_7_2_system"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.prop_7_3"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.prop_7_3_decode"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.thm_7_5_core"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.thm_7_5_only_if_abstract"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.thm_7_5"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.cor_7_6"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.klein_not_coprime"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.klein_summand"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.z4_not_summand"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.z4z2_not_summand"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.z4z2_modulus4"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Section7.Challenge.z4z2_summand'"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Claude Opus 5.5"
+        - "Claude Sonnet 5.5"
+        - "Claude Haiku 5.5"
+        - "GLM-5.3-Flash"
+        - "GPT-6.2 Astra"
+      framework: "Jarvis autonomous research system"
+      tool_setup: >-
+        Lean 4.35.0 formalization of Section 7 written by Claude agents under
+        Jarvis orchestration and Diana Sulmone's direction, compiled with
+        -DautoImplicit=false and -DwarningAsError=true and audited via #print
+        axioms and lake comparator --paranoid.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation and API-only hosted models"
+      prompting_notes: "Formalization of Section 7 finite abelian group theory (Propositions 7.2-7.3, Theorem 7.5, Corollary 7.6 and instances) from the reviewed version 1.2/1.3 manuscript."
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human mathematical direction, scope review, and final release decision by Diana Sulmone."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "n/a"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Directed by Diana Sulmone with autonomous Lean 4 formalization and AI
+    committee review coordinated by the Jarvis system.
+
+fidelity:
+  divergences: >-
+    (1) Corollary 7.6 (cor_7_6) uses a different proof from the manuscript: it
+    reduces Proposition 7.2's homomorphism psi modulo r and multiplies by c^{-1}
+    in ZMod r rather than arguing via Sylow subgroups.
+    (2) Proposition 7.2 (prop_7_2) extends the character of <P> into
+    UnitAddCircle (R/Z, injective via Module.Baer.of_divisible) rather than Q/Z;
+    both have identical M-torsion isomorphic to ZMod M.
+    (3) The label identity in prop_7_2_system (and labels_of_hom) holds for
+    every count vector, not only tuple count vectors (slightly stronger).
+    (4) Proposition 7.3 (prop_7_3, prop_7_3_decode) is stated over an abstract
+    tuple type T with a surjective value map val : T -> G (coverage as a
+    hypothesis, as in the manuscript).
+    (5) In Theorem 7.5 (thm_7_5), the anchor tuples UP, UQ, and U i a in Sys41
+    are not constrained to respect the factor-base blocks (slightly more
+    general; tuple_cover supplies block-respecting choices), and Sys41 encodes
+    our reading of [LZR]'s (4.1) since the paper quotes only (4.1').
+    (6) Corollary 7.6's counterexamples and non-summand cases are proved only
+    as the four listed concrete instances (C_2 x C_2, Z/4 with P = 2, and
+    Z/4 x Z/2 with P = (2, 0) and P = (0, 1)), not for the general family Z/r^2
+    or the general exponent-e repair remark.
+    (7) All conditional running-time results (Theorems 3.1 and 7.1), counting
+    engine hypotheses, Lemma 7.4 filter/precision, and wire-level tests remain
+    outside this Lean development.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Diana Sulmone"
+    - "Jarvis AI committee (GPT-6.2 Astra, Gemini 4 Carbon, Claude Fable 5.2)"
+  notes: >-
+    The version 1.3 Lean proofs of Section 7 passed one AI committee review
+    round (GPT-6.2 Astra checked statement faithfulness and narrowed the
+    Corollary 7.6 and cover claims) plus the 27 November 2026 correction and
+    release review rounds. No external human peer referee has reviewed this
+    formalization.
+
+alignment:
+  namespace: "Section7.Challenge"
+  statements:
+    - source: "Section 7 direct-summand characterization"
+      lean: "Section7.Challenge.summand_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Equivalence between a retraction phi : G ->+ ZMod (ord P) with phi P = 1 and a subgroup complement IsCompl (zmultiples P) K."
+    - source: "Section 7 internal direct sum"
+      lean: "Section7.Challenge.isCompl_iff_isComplement'"
+      module: "Challenge"
+      status: "proved"
+      note: "Equivalence between lattice complement IsCompl H K and internal direct sum H.IsComplement' K in an abelian group."
+    - source: "Section 7 integer-lift label identity"
+      lean: "Section7.Challenge.labels_lift"
+      module: "Challenge"
+      status: "proved"
+      note: "Shows integer-lifted labels y_j in {0,...,n-1} agree with ZMod n homomorphic labels."
+    - source: "Proposition 7.2 (homomorphism)"
+      lean: "Section7.Challenge.prop_7_2"
+      module: "Challenge"
+      status: "proved"
+      note: "Existence of psi : G ->+ ZMod |G| with psi(P) = |G|/ord(P) for any finite abelian group G and P in G."
+    - source: "Proposition 7.2 (anchored system (4.1') and (4.2'))"
+      lean: "Section7.Challenge.prop_7_2_system"
+      module: "Challenge"
+      status: "proved"
+      note: "Shows y*_j = psi(A_j) satisfies every (4.1') and (4.2') over all count vectors."
+    - source: "Proposition 7.3 (anchored soundness)"
+      lean: "Section7.Challenge.prop_7_3"
+      module: "Challenge"
+      status: "proved"
+      note: "For surjective val, shift condition (4.2'), and anchor U with val U = P and Lambda U = c, gives Lambda X = t*c whenever val X = t*P."
+    - source: "Proposition 7.3 (anchored decoding)"
+      lean: "Section7.Challenge.prop_7_3_decode"
+      module: "Challenge"
+      status: "proved"
+      note: "With c*r = M, recovers (Lambda X).val = c*(t mod r), c | (Lambda X).val, and (Lambda X).val / c = t mod r."
+    - source: "Theorem 7.5 (abstract density >= 7/8 core)"
+      lean: "Section7.Challenge.thm_7_5_core"
+      module: "Challenge"
+      status: "proved"
+      note: "Abstract necessity argument constructing additive delta : G ->+ ZMod r with delta(P) = 1 from |D| >= (7/8)|G|."
+    - source: "Theorem 7.5 (abstract only-if direct summand)"
+      lean: "Section7.Challenge.thm_7_5_only_if_abstract"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct-summand conclusion from the abstract density >= 7/8 core at r = ord(P)."
+    - source: "Theorem 7.5 (both directions on blocked Stage II system)"
+      lean: "Section7.Challenge.thm_7_5"
+      module: "Challenge"
+      status: "proved"
+      note: "Feasibility of unmodified (4.1)+(4.2) with modulus ord(P) and RHS 1 iff <P> is a direct summand of G, for |F_1+...+F_m| >= (7/8)|G|."
+    - source: "Corollary 7.6 (coprime cofactor implies direct summand)"
+      lean: "Section7.Challenge.cor_7_6"
+      module: "Challenge"
+      status: "proved"
+      note: "General implication gcd(c, r) = 1 => <P> is a direct summand (proved via Prop 7.2 mod r and c^{-1})."
+    - source: "Corollary 7.6 (C_2 x C_2 counterexample to converse)"
+      lean: "Section7.Challenge.klein_not_coprime"
+      module: "Challenge"
+      status: "proved"
+      note: "Instance P = (1, 0) in ZMod 2 x ZMod 2 has c = r = 2 not coprime."
+    - source: "Corollary 7.6 (C_2 x C_2 splits)"
+      lean: "Section7.Challenge.klein_summand"
+      module: "Challenge"
+      status: "proved"
+      note: "Instance <(1, 0)> is a direct summand of ZMod 2 x ZMod 2."
+    - source: "Corollary 7.6 (Z/4 non-summand instance)"
+      lean: "Section7.Challenge.z4_not_summand"
+      module: "Challenge"
+      status: "proved"
+      note: "Instance <2> is not a direct summand of ZMod 4."
+    - source: "Corollary 7.6 (Z/4 x Z/2 non-summand instance)"
+      lean: "Section7.Challenge.z4z2_not_summand"
+      module: "Challenge"
+      status: "proved"
+      note: "Instance <(2, 0)> is not a direct summand of ZMod 4 x ZMod 2."
+    - source: "Corollary 7.6 (Z/4 x Z/2 modulus-4 repair instance)"
+      lean: "Section7.Challenge.z4z2_modulus4"
+      module: "Challenge"
+      status: "proved"
+      note: "Projection to ZMod 4 gives a homomorphism mapping (2, 0) to 2."
+    - source: "Corollary 7.6 (Z/4 x Z/2 shared-prime summand instance)"
+      lean: "Section7.Challenge.z4z2_summand'"
+      module: "Challenge"
+      status: "proved"
+      note: "Instance <(0, 1)> is a direct summand of ZMod 4 x ZMod 2 despite c = 4, r = 2 sharing prime 2."
+    - source: "Theorems 3.1 and 7.1, Lemma 7.4, general Z/r^2 and exponent-e remarks"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "Conditional running-time theorems, counting-engine hypotheses, filter/precision bounds, and general family remarks remain manuscript-only (or tested via scripts)."
+
+acknowledgements: >-
+  Built on Lean 4.35.0 and Mathlib4 (commit 56a005855ea17e0b0958f73ec801ae140b0a1679).
