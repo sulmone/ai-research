@@ -58,4 +58,4 @@ lake comparator --config comparator.json --paranoid
 
 ## Licensing & Attribution
 
-Released under the **Apache License, Version 2.0** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Metadata is recorded in [`formalization.yaml`](formalization.yaml).
+Released under the **Apache License, Version 2.0** (see [`LICENSE`](../LICENSE) and [`NOTICE`](../NOTICE)). Metadata is recorded in [`formalization.yaml`](formalization.yaml).
