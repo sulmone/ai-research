@@ -65,7 +65,22 @@ sources:
     license: "Apache-2.0"
     author_endorsement: "participated"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/eth"
+    relationship: "builds-on"
+    note: >-
+      Vendored 597-module Apache-2.0 ETH counting-engine subset from
+      anthropics/formal-math (commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b,
+      eth/proof/, Copyright 2026 Anthropic, PBC), with minimal Lean 4.35.0 /
+      Mathlib 56a00585 compatibility patches in 40 files.
+  - id: "https://prove2.me/submissions/36c80d8a-0719-4cea-ae02-ad5bf461f911"
+    relationship: "adapts"
+    note: >-
+      Apache-2.0 Prove2me / Formalpedia parsimonious Fermat-ring multiplier
+      formalization by @Bingsheng (with companion theorem definitions
+      https://prove2.me/theorems/04ac6773-c0e4-4529-ae4e-9574f99d56a9 and
+      https://prove2.me/theorems/4c24c978-e80e-4fec-a646-93f1f34988c3),
+      adapted in DLP/Net/Multiplier/ for Lean 4.35.0 Path B integration.
 
 status:
   scope: >-

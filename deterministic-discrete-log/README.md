@@ -56,7 +56,7 @@ Both theorems in [`comparator.json`](comparator.json) are stated in the self-con
 
 - **Core mathematical ingredients:** Wells–Meletiou bilinear identity (`DLP.Filter`), doubling isolation (`DLP.Doubling`, separating the least solution before a mod-$p$ count can wrap, even in characteristic $2$), carry-safe Kronecker packing (`DLP.Pack`), two-layer Fermat-ring parsimonious multiplier (`ParsimoniousMultiplier`, `DLP.Net.*`, adapting Liu–Zhang–Ren Lemma 2.3), polynomial-space clique solver and half-piece oracle (`DLP.Space.*`), and explicit binary frontend (`DLP.Frontend.*`), linked directly against the vendored 597-module Apache-2.0 subset of Anthropic's ETH counting-engine formalization (`eth/proof/*`).
 - **What is NOT formalized here:** The secondary conditional prime-field routes in Section 1.2 of the manuscript (Theorem 1.3 via Mazor–Pass and Theorem 1.4 via OpenAI Theorem D.1), the pairing discussion in Section 8, and the earlier superseded one-sixth/one-eighth conditional papers remain manuscript-only.
-- **Asymptotic caveats:** The constants $C, c, d$ are unspecified asymptotic upper bounds (the underlying counting engine falls back to exhaustive search below $2^{1800}$ ports); these theorems establish **no speed-up at concrete cryptographic key sizes** and give **no analogous bound from bare elliptic-curve inputs**.
+- **Asymptotic caveats:** The constants $C, c, d$ are unspecified asymptotic upper bounds (the implemented clique solver selects a recursion level from the padded mass and a parameter chosen in the clique-solver construction, enumerating clique labelings at level zero); these theorems establish **no speed-up at concrete cryptographic key sizes** and give **no analogous bound from bare elliptic-curve inputs**.
 - **Compiler options:** `DLP/Frontend.lean` and `DLP/Frontend/Graph.lean` set `set_option allowUnsafeReducibility true` to attach local reducibility attributes during elaboration; this affects elaboration only and does not weaken kernel typechecking or any external checker.
 
 ---
@@ -89,4 +89,4 @@ lake comparator --config comparator.json --paranoid
 
 ## License and Attribution
 
-Original files in this package are licensed under the Apache License, Version 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) for full third-party copyright and modification notices (including the vendored Apache-2.0 `eth` subset from Anthropic, PBC and the adapted Apache-2.0 Prove2me / Formalpedia multiplier modules).
+Original files in this package are licensed under the Apache License, Version 2.0. See [`LICENSE`](../LICENSE) and [`NOTICE`](../NOTICE) for full third-party copyright and modification notices (including the vendored Apache-2.0 `eth` subset from Anthropic, PBC and the adapted Apache-2.0 Prove2me / Formalpedia multiplier modules).
