@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,microtype,hyperref,bookmark}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\gpf}{\operatorname{gpf}}
+\newcommand{\codim}{\operatorname{codim}}
+
+\title{Factoring every integer $N \ge 2$ in expected randomized bit time $L_N[1/3,\, C_m + o(1)] = L_N[1/3,\, 1.901883612\dots]$ assuming RH and Dirichlet GRH}
+
+\author{Diana Sulmone}
+
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming the Riemann Hypothesis ($\mathrm{RH}$) for $\zeta(s)$ and the Generalized Riemann Hypothesis ($\mathrm{GRH}$) for primitive Dirichlet $L$-functions $L(s,\chi)$, and taking as given the external results of \cite{CT26,Bro26,Sul26} (see Section~\ref{sec:ai})---without any bulk matrix-rank or random-hypergraph corank hypothesis---we prove that every integer $N \ge 2$ can be completely factored into primes by a single Las Vegas randomized Turing machine in expected bit complexity
+\[
+  L_N\!\left[\frac{1}{3},\, C_m + o(1)\right]
+  \;=\; \exp\!\Big(\big(C_m + o(1)\big)(\log N)^{1/3}(\log\log N)^{2/3}\Big),
+\]
+where
+\[
+  C_m
+  \;=\; \left(\frac{92 + 26\sqrt{13}}{27}\right)^{1/3}
+  \;=\; 1.9018836118648394\dots
+\]
+is Coppersmith's multiple-polynomial number-field sieve constant. This closes $100\%$ of the exponent gap below the single-field special-$\mathfrak{q}$ number-field sieve bound $L_N[1/3,\, (64/9)^{1/3} + o(1)] = L_N[1/3,\, 1.922999427076\dots]$ of \cite{Bro26} with $\mathrm{RH}$ and primitive Dirichlet $\mathrm{GRH}$ as the only unproved analytic hypotheses (relying on the same unrefereed supporting infrastructure of \cite{CT26,Bro26,Sul26}), while eliminating the dense cross-field $\FF_2$-corank hypothesis previously required by multi-field relation pooling.
+
+The proof combines two complementary multi-field mechanisms that preserve a strictly upper-triangular $\FF_2$ high-prime pivot block throughout:
+\begin{enumerate}
+  \item \emph{Algebraic/rational cutoff decoupling ($M = 0$ baseline $C_{\triangle}$):} Relaxing the rational cofactor cutoff of single-field auxiliary special-$\mathfrak{q}$ descent from $L_N[1/3,B]$ to $L_N[1/3,R_{\mathrm{aux}}]$ ($R_{\mathrm{aux}} > B$) weakens $9B^3 \ge 8$ to $1/B + 1/R_{\mathrm{aux}} \le \frac{9}{4}B^2$. Contracting rational primes in $(L_N[1/3,B], L_N[1/3,R_{\mathrm{aux}}]]$ across a single shared-root pool of $K = \lceil L_N[1/3,\mu]\rceil$ number fields directly into terminal algebraic bases of size $L_N[1/3,a_0]$ ($\mu + a_0 = B$) achieves the exact depressed-cubic constant $C_{\triangle} = 1.903812586242\dots$ ($z_*^3 - 36z_* + 27 = 0$), which we prove is optimal among unpeeled ($M = 0$) schedules.
+  \item \emph{One-pass ($M = 1$) bulk unary anchor peeling with lazy minimum-$\gpf$ instantiation:} Evaluating one Cartesian prime-denominator bulk strip of width $V_{\mathrm{bulk}} = \lceil L_N[1/3,B]\rceil$ upfront across the single universal Coppersmith shared-root pool $(\kappa_u, \eta_{\mathrm{copp}})$ ($a_0 = B - \eta_{\mathrm{copp}}$) harvests valuation-$1$ unary anchor rows for degree-$1$ algebraic prime ideals up to $L_N[1/3, a_1(P_{j-1})]$ ($a_1 > a_0$). Ordering each hit ideal by its minimum rational cofactor greatest-prime-factor bound $\gpf_{\min}$ and instantiating \emph{only} those unary anchor rows referenced by odd-valuation shell primes of the $\le L_N[1/3, B + o(1)]$ Stage-3 rational pivots keeps the matrix strictly upper-triangular of dimension $L_N[1/3, B + o(1)]$ while closing the remaining $C_{\triangle} - C_m = 0.001929$ gap in a \emph{single} peeling pass ($M = 1$).
+\end{enumerate}
+We also establish a matching lower bound $C_m \le \max(2B_{\mathrm{col}}, 2e_{\mathrm{bulk}})$ (with unique equality at Coppersmith's tuple) for the terminal bulk fixed-point smoothness balance governing multi-pass bulk-peeling schedules, certify an explicit $12$-step rational schedule at $2B_{\mathrm{peel}} = 1.9019 < C_{\triangle}$, and exhibit deterministic zero-export obstructions for dense $\FF_2$ block pooling. Nine companion Lean~4.35 modules ($54$ standard-axiom checks, zero \texttt{sorry}) certify the algebraic, variational, rational-schedule, quadratic-order switch, and upper-triangular $\FF_2$-linear-algebra skeleton only; Links~1--4 (Section~\ref{sec:ledger} and Appendix~\ref{app:analytic}), Propositions~\ref{prop:ecap}(a), \ref{prop:f2-obs}, and~\ref{prop:preproc}, and all character-sum, probe-table, genus-two, and multitape Turing-machine bounds are paper proofs without formal or human verification.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\ell(N) := (\log N)^{1/3}(\log\log N)^{2/3}$, $L_N[1/3, c] := \exp(c\,\ell(N))$ (abbreviated $L[c]$ for counts, cutoffs, and probabilities), and $\Lambda_N[2/3, \alpha] := \exp(\alpha(\log N)^{2/3}(\log\log N)^{1/3})$ (abbreviated $\Lambda[\alpha]$ for polynomial norm scales). For over three decades, the two landmark heuristic asymptotic complexity benchmarks for factoring general composite integers via the General Number Field Sieve (GNFS) have been $L_N[1/3, (64/9)^{1/3} + o(1)] \approx L_N[1/3, 1.9229994]$ for single-polynomial relation collection \cite{BLP93} and $L_N[1/3, C_m + o(1)]$ with
+\begin{equation}\label{eq:Cm}
+  C_m \;=\; \left(\frac{92 + 26\sqrt{13}}{27}\right)^{1/3} \;=\; 1.9018836118648394\dots
+\end{equation}
+for Coppersmith's multiple-polynomial factory sharing a common linear polynomial on the rational side \cite{Cop93,LV18}. Turning these heuristic exponents into unconditional or standard-$L$-function complexity theorems without unproved matrix-rank or character-independence assumptions required overcoming two fundamental barriers:
+\begin{enumerate}
+  \item \emph{Linear-algebraic rank defect:} In dense two-sided sieving, smooth pairs $(a,b)$ produce a sparse relation matrix over $\FF_2$ whose rows could concentrate inside a proper subspace of large codimension, either failing to yield an even-weight dependency or producing only trivial squares $X \equiv \pm Y \pmod N$.
+  \item \emph{Smoothness and splitting in growing-degree number fields:} Number fields $K_f = \QQ(\alpha_f)$ of growing degree $d_f \asymp (\log N / \log\log N)^{1/3}$ and discriminant $|D_f| = N^{\Theta(d_f)}$ do not enjoy unconditional GRH, and assuming Dedekind GRH across $L[\eta]$ generated fields goes far beyond Dirichlet GRH over $\QQ$.
+\end{enumerate}
+
+Recent work resolved both obstacles in the \emph{single-field} regime with $\mathrm{RH}$ and primitive Dirichlet $\mathrm{GRH}$ as the only unproved $L$-function hypotheses (together with the Cureton--Thorner zero-free strip \cite{CT26} and, in \cite{Sul26}, the corrected KeyBreak estimates) \cite{Sul26,Bro26} (alongside Alp\"oge's formalization program for Dirichlet $L$-functions \cite{Alp26}). Sampling near-uniform ideal classes $[T_i] \in \Pic(\ZZ[\sqrt{-3N}])$ using only $N$ and reducing their squared cosets $I T_i^2 = (\gamma_i^{-1}) J_i$ allows the analysis to couple $[T_i] = [I_i \cdot U^{c_i}]$ via a hidden non-maximal $2$-torsion switch ideal $U = (u + \theta, -3v + \theta)$, providing blind CRT sign-flip invariance without requiring $N$ to be squarefree or normalized modulo $4$ or $8$; Cureton--Thorner unconditional Dedekind zero-free regions ($\Re s > 31/32$) \cite{CT26} supply upfront prime-splitting probe tables without Dedekind GRH; and special-$\mathfrak{q}$ descent builds an explicit \emph{upper-triangular} pivot row for each encountered large prime. Because an upper-triangular pivot matrix with $1$s on its diagonal is invertible over $\FF_2$ by construction, pure vector-space dimension pigeonhole replaces all heuristic bulk-matrix rank assumptions, yielding $L_N[1/3, 1.9431417]$ \cite{Sul26} and then the sharp single-field constant $L_N[1/3, (64/9)^{1/3} + o(1)] = L_N[1/3, 1.922999427076\dots]$ \cite{Bro26}.
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Algorithm / Regime & Exponent $c$ & Analytic Hypotheses & Matrix-Corank Hypothesis & Gap Closed \\
+\midrule
+Single-field descent \cite{Sul26} & $1.9431417$ & $\mathrm{RH} + \text{Dirichlet }\mathrm{GRH}$ (+ KeyBreak) & None (upper-triangular) & --- \\
+Single-field optimal \cite{Bro26} & $1.9229994$ & $\mathrm{RH} + \text{Dirichlet }\mathrm{GRH}$ & None (upper-triangular) & $0.00\%$ \\
+Unpeeled $25$-step schedule ($M=0$, Thm.~\ref{thm:unpeeled}) & $1.9040000$ & $\mathrm{RH} + \text{Dirichlet }\mathrm{GRH}$ & None (upper-triangular) & $89.98\%$ \\
+Unpeeled infimum $C_{\triangle}$ ($M=0$, Thm.~\ref{thm:unpeeled}) & $1.9038126$ & $\mathrm{RH} + \text{Dirichlet }\mathrm{GRH}$ & None (upper-triangular) & $90.86\%$ \\
+\textbf{Peeled $12$-step schedule ($M=1$, Thm.~\ref{thm:peeling})} & $\mathbf{1.9019000}$ & \textbf{RH + Dirichlet GRH} & \textbf{None (upper-triangular)} & $\mathbf{99.92\%}$ \\
+\textbf{One-pass limit $C_m$ ($M=1$, Thm.~\ref{thm:main})} & $\mathbf{1.9018836}$ & \textbf{RH + Dirichlet GRH} & \textbf{None (upper-triangular)} & $\mathbf{100.00\%}$ \\
+Dense multi-field bank \cite{Cop93} (cf.\ \cite{LV18}) & $1.9018836$ & Heuristic smoothness \cite{Cop93} & $\corank_{\FF_2} \le L[0.75]$ (open) & $100.00\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Randomized $L_N[1/3, c + o(1)]$ integer factoring complexity bounds, hypotheses, and fraction $(c_0 - c)/(c_0 - C_m)$ of the single-field gap $c_0 = (64/9)^{1/3} \to C_m$ closed (in row~1, ``+ KeyBreak'' denotes the auxiliary lattice smoothness estimates assumed in \cite{Sul26} and eliminated in \cite{Bro26}; row~7 reflects Coppersmith's heuristic smoothness model \cite{Cop93}, whereas \cite{LV18} analyzes single-field square-congruence collection under separate randomization assumptions).}\label{tab:overview}
+\end{table}
+
+\subsection{From \texorpdfstring{$(64/9)^{1/3}$ to $C_{\triangle}$ to Coppersmith's $C_m$}{(64/9)\^{}(1/3) to C\_tri to Coppersmith's C\_m}: main results}
+
+Which unproved analytic hypotheses are required to push corank-free factoring from $(64/9)^{1/3} = 1.9229994271$ down to Coppersmith's $C_m = 1.9018836119$? Throughout this work, the only unproved analytic hypotheses are $\mathrm{RH}$ for $\zeta(s)$ and $\mathrm{GRH}$ for primitive Dirichlet $L$-functions, while the construction additionally takes as given the unrefereed supporting results of \cite{CT26,Bro26,Sul26} (see Section~\ref{sec:ai}). Pushing below $(64/9)^{1/3}$ faces a sharp structural dilemma:
+\begin{itemize}
+  \item Any single-field special-$\mathfrak{q}$ descent tree whose terminal internal box forces both its algebraic norm and its rational cofactor down to $L[B]$ incurs smoothness loss at least $\frac{2}{3\delta_u B} + \frac{\delta_u}{3} \ge \frac{2}{3}\sqrt{2/B}$, forcing $2B \ge (64/9)^{1/3}$.
+  \item Conversely, Coppersmith's dense multi-field pool evaluates $K = \lceil L[\eta_{\mathrm{copp}}] \rceil$ ($\eta_{\mathrm{copp}} \approx 0.12503$) shared-root polynomials on $L[2b_{\mathrm{copp}} - 2\eta_{\mathrm{copp}}]$ rationally $L[b_{\mathrm{copp}}]$-smooth pairs ($b_{\mathrm{copp}} = C_m / 2 \approx 0.950942$). With $R_k, A_k$ denoting field $k$'s shared-rational and private-algebraic $\FF_2$ incidence matrices and $T_k = R_k^\top$ the projection of $\ker_{\FF_2}(A_k^\top)$ onto the $B_R$ shared rational columns, bounding the dual rational annihilator space
+  \begin{equation}\label{eq:annihilator}
+    \mathcal{A}_K \;:=\; \left(\sum_{k=1}^K R_k^\top\!\left(\ker_{\FF_2} A_k^\top\right)\right)^{\!\perp} \;\subseteq\; \FF_2^{B_R}
+  \end{equation}
+  by union bounds fails across an exponential entropy gap $2^{L[b_{\mathrm{copp}}]} \gg \exp(L[\eta_{\mathrm{copp}}])$---and in Section~\ref{sec:obstructions} we construct explicit $w$-sparse block matrices with every active column in the $2$-core, pairwise row overlap $\le 1$, and prescribed arbitrarily large Tanner girth $2g \ge 6$ that nevertheless export \emph{zero} shared vectors ($\mathcal{A}_K = \FF_2^{B_R}$).
+\end{itemize}
+
+In this paper we bypass dense $\FF_2$ block pooling altogether and prove that \emph{Coppersmith's constant $C_m$ is achievable upper-triangularly and corank-free} under $\mathrm{RH}$ and primitive Dirichlet $\mathrm{GRH}$ together with the supporting results of \cite{CT26,Bro26,Sul26} (Table~\ref{tab:overview}), via one-pass ($M = 1$) bulk unary anchor peeling with lazy minimum-$\gpf$ instantiation. Throughout, write the universal Coppersmith parameters as
+\begin{equation}\label{eq:copp-params}
+  x_c \;:=\; \frac{\sqrt{13} - 1}{3},
+  \quad
+  b_{\mathrm{copp}} \;:=\; \frac{C_m}{2},
+  \quad
+  a_{\mathrm{copp}} \;:=\; x_c\,b_{\mathrm{copp}},
+  \quad
+  \eta_{\mathrm{copp}} \;:=\; b_{\mathrm{copp}} - a_{\mathrm{copp}},
+  \quad
+  \kappa_u \;:=\; \sqrt{\frac{1 + x_c}{b_{\mathrm{copp}}}}.
+\end{equation}
+
+\begin{theorem}[Main corank-free factoring bound at Coppersmith's constant $C_m$]\label{thm:main}
+Assuming $\mathrm{RH}$ for $\zeta(s)$ and $\mathrm{GRH}$ for primitive Dirichlet $L$-functions $L(s,\chi)$, and taking as given the cited results of \cite{CT26,Bro26,Sul26} (Section~\ref{sec:ai}), there exists a single randomized Turing machine that on every input integer $N \ge 2$ outputs the complete prime factorization of $N$ with zero error probability (Las Vegas) in expected bit operations
+\[
+  L_N\!\left[\frac{1}{3},\, C_m + o(1)\right],
+  \qquad
+  C_m \;=\; \left(\frac{92 + 26\sqrt{13}}{27}\right)^{1/3} \;=\; 1.9018836118648394\dots
+\]
+\end{theorem}
+
+\begin{theorem}[Explicit $1.9019$ schedule, single-pass $C_m + \varepsilon$ achievability, and global polynomial-sieve lower bound]\label{thm:peeling}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Constructive $12$-step rational certificate at $2 B_{\mathrm{peel}} = 1.9019 < C_{\triangle}$:} At $B_{\mathrm{peel}} = \frac{19019}{20000} = 0.95095$ ($C_m < 2B_{\mathrm{peel}} = 1.9019 < C_{\triangle} < (64/9)^{1/3}$), relaxed auxiliary cutoff $R_{\mathrm{peel}} = \frac{10173}{10000} = 1.0173$, auxiliary degree $\delta_u = \frac{3}{2}B_{\mathrm{peel}}$, and single shared-root pool $(\kappa_{\mathrm{peel}}, \mu_{\mathrm{peel}}) = (\frac{5607}{4000}, \frac{125033}{1000000})$ ($a_0 = B_{\mathrm{peel}} - \mu_{\mathrm{peel}} = \frac{825917}{1000000}$), there is an explicit $12$-step one-pass ($M = 1$) bulk-peeling ladder $B_{\mathrm{peel}} = P_0 < P_1 < \dots < P_{12} = R_{\mathrm{peel}}$ (Table~\ref{tab:peel12}) satisfying all Stage~1--2 bounds, pass-$1$ bulk-peeling and Stage-3 source-hit smoothness bounds with slack $\ge 10^{-6}$, and work-cap, progression-room, and source-to-bulk slope-coupling margins $\ge 10^{-2}, 6.65,$ and $0.70$.
+  \item[\textup{(b)}] \emph{Single-pass ($M = 1$) sufficiency for arbitrary $\varepsilon > 0$:} For every $\varepsilon > 0$, setting $\delta = \min(\varepsilon/4, \frac{1}{2000})$, $B = b_{\mathrm{copp}} + \delta$ ($C_m < 2B < C_m + \varepsilon$), $B_1 = b_{\mathrm{copp}} + \delta/2$, $R_{\mathrm{aux}} = (\frac{9}{4}B_1^2 - B_1^{-1})^{-1} \in (1.01, 1.03)$, and reusing the \emph{single} universal Coppersmith pool $(\kappa_u, \eta_{\mathrm{copp}})$ ($a_0 = B - \eta_{\mathrm{copp}} = a_{\mathrm{copp}} + \delta$) with one-pass bulk anchor thresholds
+  \[
+    a_1(P_{j-1}) \;:=\; 2B - \frac{1}{3\kappa_u P_{j-1}} - \frac{1/\kappa_u + \kappa_u B}{3(B - \eta_{\mathrm{copp}})} - \frac{\delta}{2}
+  \]
+  across $L = O(1 + 1/\varepsilon)$ uniform bands $P_j = B + \frac{j}{L}(R_{\mathrm{aux}} - B)$ yields a strictly feasible corank-free schedule with uniform positive slack $\ge \delta/10$ at every stage.
+  \item[\textup{(c)}] \emph{Global polynomial-sieve and multi-pass bulk-peeling lower bound:} For any positive parameters $(B_{\mathrm{col}}, e_{\mathrm{bulk}}, \kappa, a)$ satisfying the terminal bulk fixed-point smoothness balance
+  \begin{equation}\label{eq:global-poly-sieve}
+    a + \frac{1}{3\kappa B_{\mathrm{col}}} + \frac{1/\kappa + \kappa e_{\mathrm{bulk}}}{3a} \;\le\; 2 e_{\mathrm{bulk}}
+  \end{equation}
+  \textup{(}governing both dense multi-field sieving and arbitrary $M$-pass bulk peeling as $P \downarrow B_{\mathrm{col}}$\textup{)}, the overall bit-complexity exponent $C = \max(2B_{\mathrm{col}}, 2e_{\mathrm{bulk}})$ satisfies $C \ge C_m$, with equality uniquely at $(B_{\mathrm{col}}, e_{\mathrm{bulk}}, \kappa, a) = (b_{\mathrm{copp}}, b_{\mathrm{copp}}, \kappa_u, a_{\mathrm{copp}})$.
+\end{enumerate}
+\end{theorem}
+
+To make transparent why one-pass ($M = 1$) bulk unary anchor peeling is both necessary and sufficient to cross the final $0.001929$ gap to $C_m$, we also establish the exact global infimum $C_{\triangle}$ of the \emph{unpeeled} ($M = 0$) architecture:
+
+\begin{theorem}[Exact unpeeled $M = 0$ baseline $C_{\triangle}$, $1.9040$ schedule, and five-way optimality]\label{thm:unpeeled}
+Let $z_* = 0.7623050650951572\dots$ be the unique root in $[-3,3]$ of $z^3 - 36z + 27 = 0$, and put $G(z_*) := \frac{(2 - z_*)(6 - z_*)}{8 z_*} \approx 1.0630043$ and
+\begin{equation}\label{eq:Ctri}
+  B_{\triangle} \;:=\; \left(\frac{4(z_*^2 + 12)}{9(2 - z_*)(6 - z_*)}\right)^{1/3},
+  \qquad
+  C_{\triangle} \;:=\; 2 B_{\triangle} \;=\; 1.903812586242358\dots
+\end{equation}
+Then $C_m < 2B_{\mathrm{peel}} = 1.9019 < C_{\triangle} < (64/9)^{1/3}$ with $10(C_{\triangle} - C_m) < (64/9)^{1/3} - C_m$ ($90.86\%$ gap closure). Within the unpeeled ($M = 0$) architecture ($a_1 = a_0 = B - \mu$):
+\begin{enumerate}
+  \item[\textup{(a)}] There is an explicit $25$-step rational schedule at $2B_{\mathrm{sched}} = 1.9040 < (64/9)^{1/3}$ ($R_{\mathrm{aux}} = 1.013$, margin $\ge 2 \times 10^{-5}$, Table~\ref{tab:ladder25}) and arbitrary-$\varepsilon$ single-pool schedules with $2B < C_{\triangle} + \varepsilon$.
+  \item[\textup{(b)}] Every positive unpeeled tuple $(B, R, a, \kappa, \mu, 2T)$ satisfying $\frac{1}{B} + \frac{1}{R} \le \frac{9}{4}B^2$, $\mu + a \le B$, $0 < 2T \le B$, $0 < \kappa < 6a$, and $\frac{1/\kappa + \kappa(R + 2T)/2}{3a} \le 2T - \frac{1}{3\kappa R} + \mu$ obeys $2B \ge C_{\triangle}$; furthermore, asymmetric $(B_{\mathrm{col}}, W_{\mathrm{piv}})$ budgets obey $\max(2B_{\mathrm{col}}, B_{\mathrm{col}} + W_{\mathrm{piv}}) \ge C_{\triangle}$, and under the standard loss accountings of Section~\ref{sec:obstructions}, higher-degree sieve elements ($r \ge 3$), skewed sublattices, hybrid single-field internal recursion to $a < B$, and unconfined pools ($\mu + a > B$) do not reduce the unpeeled exponent below $C_{\triangle}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Mathematical Progression: Four Structural Insights}\label{sec:process}
+
+\subsection{Step 1: Private class-group descent is already strictly below \texorpdfstring{$C_m$}{Cm}}
+
+Private relation sampling in the imaginary quadratic class group $\Pic(\ZZ[\sqrt{-3N}])$ (reduced norms $a_i \le 2\sqrt{N}$) does not limit the overall exponent: a $10$-screen quadratic-order norm filter ($t_j = j/10$, $z_j = j^2/385$ for $j = 1,\dots,10$) with main-field degree $\delta_{10} = \frac{409}{500} = 0.818$, $\theta_{\mathrm{hi}} = \frac{61}{50}$, and $\theta_{\mathrm{lo}} = \frac{69}{20}$ (see Appendix~\ref{app:screen10} for the complete schedule definitions) brings the per-slot screening and main-field descent rate strictly below $0.945$ (continuous multi-screen limit $(2/3)^{1/3} \approx 0.87358 < b_{\mathrm{copp}}$). Collecting $L[B]$ private rows and descending them in $f_{\mathrm{main}}$ to algebraic cutoff $L[B]$ and rational cutoff $L[100]$ therefore takes $L[B + 0.945] < L[1.896] < L[C_m]$ near $b_{\mathrm{copp}}$ (\texttt{TenScreenSchedule.lean}). Moreover, Minkowski's reduced-norm log-mass exponent $(k-1)/2$ for degree-$k$ wrappers of discriminant scale $N^{k-1}$ is uniquely minimized at quadratic orders $k = 2$.
+
+\subsection{Step 2: Why naive multi-field bridges stall above \texorpdfstring{$1.911$}{1.911} or require dense corank}
+
+Eliminating the $L[B]$ rational primes $p \in (L[B], L[100]]$ emitted by Stage~1 via a single jump from $P = 1.45$ into an $L[\eta]$-field pool inflates index-$p$ coordinates to $|x|, |y| \asymp \sqrt{p\,L[2T]} = L[(P + 2T)/2]$, leaving a minimax floor $> 1.911$. Conversely, descending a sublinear private pool of $L[0.75]$ rows directly into Coppersmith's dense $2L[b_{\mathrm{copp}}]$-column matrix runs in time $< L[1.90] < L[C_m]$, but extracting an even-private dependency from $L[0.75]$ rows requires bounding $\dim_{\FF_2}\mathcal{A}_K \le L[0.75]$ in \eqref{eq:annihilator}.
+
+\subsection{Step 3: Algebraic/rational cutoff decoupling reaches \texorpdfstring{$C_{\triangle} = 1.9038126$}{C\_tri = 1.9038126}}
+
+An algebraic prime ideal $\mathfrak{q} \triangleleft \OO_{K_f}$ is confined to its defining field $K_f$, whereas a rational prime $p \in \ZZ$ lies in $\QQ^\times$, which is shared across all fields in a shared-root pool. Requiring Stage-2 single-field auxiliary descent to push algebraic leaves to $L[B]$ while relaxing rational cofactors to $L[R_{\mathrm{aux}}]$ ($R_{\mathrm{aux}} > B$) replaces $9B^3 \ge 8$ by $\frac{1}{B} + \frac{1}{R_{\mathrm{aux}}} \le \frac{9}{4}B^2$. Because $R_{\mathrm{aux}} \approx 1.012$ is close to $B \approx 0.952$, coordinate inflation $(P_j - B)/2 \le 0.030$ in an index-$q$ strip is tiny, allowing an unpeeled ($M = 0$) $L$-step shared-root rational ladder ($\mu + a_0 = B$) to jump directly to $L[a_0]$-smooth algebraic norms and achieve $C_{\triangle} = 1.903812586\dots$.
+
+\subsection{Step 4: Why one-pass (\texorpdfstring{$M = 1$}{M = 1}) lazy bulk unary anchor peeling reaches \texorpdfstring{$C_m$}{Cm}}
+
+Why did the unpeeled ($M = 0$) ladder stop at $C_{\triangle} = 1.9038126$ instead of $C_m = 1.9018836$? Because in $M = 0$, every field $F_{m,k}$ in the $K = \lceil L[\mu] \rceil$ shared-root pool could only use its base terminal algebraic factor base up to $L[a_0]$ ($a_0 = B - \mu \approx 0.831$ at $C_{\triangle}$), paying denominator $3 a_0$ on the entire Stage-3 source norm exponent $\frac{1}{\kappa} + \kappa\frac{P_j + B}{2}$.
+
+Observe, however, that we have an $L[2B]$ bit-operation budget. Scanning \emph{one} Cartesian prime-denominator bulk strip of width $V_{\mathrm{bulk}} = \lceil L[B]\rceil$ upfront (at coordinate scale $|a|, |b| \asymp L[B]$, with no $(P_j - B)/2$ source inflation) and filtering rational numerators $v = r_{3,m} b - Q_{3,m} a$ to $L[P_{j-1}]$-smoothness ($P_{j-1} = B + s$, $s \ge 0$) across the universal Coppersmith pool $(\kappa_u, \eta_{\mathrm{copp}})$ at $B = b_{\mathrm{copp}} + \delta$ ($a_0 = B - \eta_{\mathrm{copp}} = a_{\mathrm{copp}} + \delta$) produces $L[2B - \frac{1}{3\kappa_u P_{j-1}} + \eta_{\mathrm{copp}}]$ field evaluations. An algebraic norm $|F_{m,k}(a,b)|$ on this bulk strip is ``pass-$1$ unary''---equal to a single degree-$1$ prime ideal $\mathfrak{p}$ of prime norm $q' \in (L[a_0], L[a_1]]$ times an $L[a_0]$-smooth cofactor---with probability $L[-(1/\kappa_u + \kappa_u B)/(3 a_0) + o(1)]$. Hence a \emph{single} bulk pass covers \emph{all} non-exceptional degree-$1$ prime ideals up to $L[a_1(P_{j-1})]$, where as $\delta \downarrow 0$:
+\[
+  a_1(P_{j-1}) \;\longrightarrow\; a_{\mathrm{copp}} + \frac{2\eta_{\mathrm{copp}}\,s}{P_{j-1}},
+  \qquad
+  \mathrm{RHS}(P_{j-1}) \;:=\; B - \frac{1}{3\kappa_u P_{j-1}} + \eta_{\mathrm{copp}} \;\longrightarrow\; a_{\mathrm{copp}} + \frac{2\eta_{\mathrm{copp}}\,s}{P_{j-1}}.
+\]
+Filtering the pass-$1$ bulk strip at $P_{j-1} = B + s$ (rather than at $B$) increases \emph{both} $a_1(P_{j-1})$ and $\mathrm{RHS}(P_{j-1})$ by $+\frac{2\eta_{\mathrm{copp}} s}{P_{j-1}}$, doubling the effective algebraic capacity growth. At $\delta \downarrow 0$, using $P_{j-1} \le 1.03$, the Stage-3 source slack against $a_1(P_{j-1})$ satisfies
+\begin{align*}
+  3 a_1(P_{j-1})\!\left(\mathrm{RHS}(P_{j-1}) - \frac{1/\kappa_u + \kappa_u(P_{j-1} + B)/2}{3 a_1(P_{j-1})}\right)
+  &\;=\; s\!\left(\frac{12 a_{\mathrm{copp}}\eta_{\mathrm{copp}}}{P_{j-1}} - \frac{\kappa_u}{2}\right)
+  + \frac{12\eta_{\mathrm{copp}}^2 s^2}{P_{j-1}^2} \\
+  &\;\ge\; s\!\left(\frac{12 a_{\mathrm{copp}}\eta_{\mathrm{copp}}}{1.03} - \frac{\kappa_u}{2}\right) \;\ge\; +0.50\,s \;\ge\; 0
+\end{align*}
+across the entire interval $P_{j-1} \in [b_{\mathrm{copp}}, 1.03]$ because $\frac{12 a_{\mathrm{copp}}\eta_{\mathrm{copp}}}{1.03} \approx 1.203 > 0.701 \approx \frac{\kappa_u}{2}$. Thus \emph{one single pass ($M = 1$) suffices for every $\varepsilon > 0$}, and lazily instantiating only the $\le L[B + o(1)]$ pass-$1$ unary anchor rows referenced by the Stage-3 rational pivots (ordered by each ideal's minimum rational cofactor greatest-prime-factor bound $\gpf_{\min}$) keeps the matrix strictly upper-triangular of size $L[B + o(1)]$.
+
+\section{The 4-Stage Corank-Free Multi-Field Algorithm at \texorpdfstring{$C_m$}{Cm}}\label{sec:alg}
+
+Fix an admissible composite integer $N > 1$ that is odd, coprime to $6$, has at least two distinct prime factors, and has no prime factor $\le Y_0 := L[1/3]$ (Proposition~\ref{prop:preproc} reduces arbitrary $N \ge 2$ to this case in expected bit time $L[1/3 + o(1)] \ll L[C_m]$ without any $N \bmod 4$ or $N \bmod 8$ congruence restriction). Fix a computable rational schedule index $k \ge 1$ obtained by rounding the single-pass universal-pool tuple of Theorem~\ref{thm:peeling}(b) at $\varepsilon_k = 2^{-k}$ to rationals within $\frac{1}{8}\mathrm{margin}_k$, giving target half-exponent $B = B_k > b_{\mathrm{copp}}$ ($2B_k < C_m + 2^{-k}$), $R_0 = 100$, $R_{\mathrm{aux}} = R_{\mathrm{aux},k} \in (1.01, 1.03)$, ladder length $L = L_k = O(2^k)$, certified step slack $m_k \ge \frac{1}{2}\mathrm{margin}_k > 0$, ladder cutoffs $B = P_0 < P_1 < \dots < P_L = R_{\mathrm{aux}}$, pass-$1$ anchor cutoffs $a_{1,j} = a_1(P_{j-1})$, and $n_b = \lceil \log_2 N \rceil$. Because each step of `PeelingChainValidAt` already carries strict positive slack $m_k > 0$ at exact strip widths $L[B]$ and $L[(P_j + B)/2]$, no extra strip inflation is needed and every epoch executes in $L_N[1/3, 2B + o(1)]$ bit operations.
+
+\subsection{Upfront public fields, probe tables, and terminal discriminant columns}\label{sec:alg-setup}
+
+We prepare three public field families before sampling any private class (checking $\gcd(\cdot, N) \in (1, N)$ on every chosen base prime, leading coefficient, and polynomial discriminant for an immediate split):
+\begin{enumerate}
+  \item \textbf{Main field $f_{\mathrm{main}}$ (Stage~1):} Fix a reduced invertible auxiliary ideal $I$ of $\ZZ[\sqrt{-3N}]$ of prime norm $m_{\mathrm{quad}} = \mathcal{N}I \le 2\sqrt{N}$ coprime to $6N$, degree $d_{\mathrm{main}} = \lfloor \delta_{10}(\log N/\log\log N)^{1/3}\rfloor$ ($\delta_{10} = \frac{409}{500}$), scale $M_{\mathrm{main}} = \lfloor N^{1/(d_{\mathrm{main}}+1)}\rfloor$, and a base-$Q_{\mathrm{main}}$ polynomial $f_{\mathrm{main}}(X,Y)$ ($Q_{\mathrm{main}} \in (\frac{3}{4}M_{\mathrm{main}}, M_{\mathrm{main}}]$) with terminal algebraic factor base up to $L[B]$ and Cureton--Thorner ($\Re s > 31/32$) prime-splitting probe table \cite{CT26,Bro26}.
+  \item \textbf{Relaxed-rational auxiliary fields $f_{\mathrm{aux},1},\dots,f_{\mathrm{aux},n_b}$ (Stage~2):} Choose auxiliary degree $d_{\mathrm{aux}} = \lfloor \delta_u(\log N/\log\log N)^{1/3}\rfloor$ ($\delta_u = \frac{3}{2}B$) and scale $M_{\mathrm{aux}} = \lfloor N^{1/(d_{\mathrm{aux}}+1)}\rfloor$, draw independent prime/offset linear forms $G_{\mathrm{aux},m}(X,Y) = Q_{\mathrm{aux},m} X - r_{\mathrm{aux},m} Y$ with prime $Q_{\mathrm{aux},m} \in (\frac{3}{4}M_{\mathrm{aux}}, M_{\mathrm{aux}}]$ and offset $r_{\mathrm{aux},m} \in (\frac{1}{2}M_{\mathrm{aux}}, \frac{3}{4}M_{\mathrm{aux}}]$, and build the base-$Q_{\mathrm{aux},m}$ expansion $F_{\mathrm{aux},m}$ satisfying $F_{\mathrm{aux},m}(r_{\mathrm{aux},m}, Q_{\mathrm{aux},m}) = N$, terminal algebraic cutoff $L[B]$, and Cureton--Thorner probe tables.
+  \item \textbf{Universal Coppersmith shared-root pool $\mathcal{F}^{(1)},\dots,\mathcal{F}^{(n_b)}$ (Stage~3):} Fix rational approximations $(\kappa, \mu)$ to $(\kappa_u, \eta_{\mathrm{copp}})$, degree $d_3 = \lfloor \kappa(\log N/\log\log N)^{1/3}\rfloor$, scale $M_3 = \lfloor N^{1/(d_3+1)}\rfloor$, base terminal algebraic cutoff $L[a_0]$ with $a_0 := B - \mu$, and field count $K = \lceil L[\mu] \rceil$. For each sub-pool $m \in \{1,\dots,n_b\}$, draw one linear form $G_{3,m}(X,Y) = r_{3,m} Y - Q_{3,m} X$ with prime $Q_{3,m} \in (\frac{3}{4}M_3, M_3]$ and offset $r_{3,m} \in (\frac{1}{2}M_3, \frac{3}{4}M_3]$, construct the base-$Q_{3,m}$ homogeneous polynomial $F_{0,m}(X,Y)$ satisfying $F_{0,m}(r_{3,m}, Q_{3,m}) = N$, and sample $K$ independent binary-irreducible shifted forms
+  \begin{equation}\label{eq:shared-root}
+    F_{m,k}(X,Y) \;=\; F_{0,m}(X,Y) + 2\,G_{3,m}(X,Y)\sum_{i=0}^{d_3 - 1} Z_{m,k,i}\,X^i Y^{d_3 - 1 - i}
+    \qquad (1 \le k \le K),
+  \end{equation}
+  where each shift vector $Z_{m,k} \in \ZZ^{d_3}$ is drawn from the discrete Gaussian $D_{\ZZ^{d_3}, \sigma_Z}$ of width $\sigma_Z := \lceil \exp((\log N)^{3/5})\rceil$ clipped at $\|Z_{m,k}\|_\infty \le R_{\mathrm{clip}}\sigma_Z$ with $R_{\mathrm{clip}} := n_b$ (since $\log\sigma_Z = (\log N)^{3/5} = o((\log N)^{2/3}(\log\log N)^{1/3})$ is smooth and monotone in $N$, $|F_{m,k}(a,b)|$ retains exact norm scale $\Lambda[\frac{1}{\kappa} + \kappa e_V + o(1)]$ while total-variation distance to the untruncated discrete Gaussian $D_{\ZZ^{d_3}, \sigma_Z}$ is at most $2 d_3 e^{-\pi n_b^2} \ll 2^{-2 n_b}$, and $|\Res(F_{m,k}, G_{3,m})| = N$). Build each $F_{m,k}$'s base algebraic factor base up to $L[a_0]$ and Cureton--Thorner probe table. In addition, because local root simplicity $f_{m,k}'(s) \not\equiv 0 \pmod{q'}$ does not exclude ramified or index-dividing primes $q' \mid a_{F_{m,k}}\operatorname{disc}(F_{m,k})$ of higher-degree factors, we extract all prime divisors $q' \le L[a_{1,L}]$ of $a_{F_{m,k}}$ and $\operatorname{disc}(F_{m,k})$ via the all-input genus-two extractor in $L[o(1)]$ time per field, compute a $q'$-maximal overorder $\OO^{(q')} \supseteq \ZZ[\alpha_{m,k}]$ via the Round-2/Pohst--Zassenhaus algorithm in $\operatorname{poly}(d_3, \log N)$ bit operations per prime (total setup $L[\mu + o(1)] \ll L[B]$), and place the resulting $O(d_3 n_b)$ exact $\mathfrak{p}$-adic valuation and index-correction columns directly into the base dictionary $\mathcal{D}_0$ \cite[Appendix~E.1]{Bro26}.
+\end{enumerate}
+
+Let $W_{\mathrm{low}} \cong \FF_2^{d_{\mathrm{col}}}$ be the terminal base column space $\mathcal{D}_0$ across $\QQ$ up to $L[B]$, $f_{\mathrm{main}}$ up to $L[B]$, $\{f_{\mathrm{aux},m}\}_{m=1}^{n_b}$ up to $L[B]$, and $\{F_{m,k}\}_{m,k}$ up to $L[a_0]$, including for each field $f$ its $c_{\mathrm{obs}}(f) = O(d_f \log N)$ Adleman quadratic-character, sign/unit, non-monic leading-coefficient, and $\le L[a_{1,L}]$ discriminant-prime columns \cite[Appendix~E.1--E.3]{Bro26}. Since $a_0 + \mu = B$ and $n_b K \cdot O(d_3 n_b) = L[\mu + o(1)] \ll L[B]$, we retain
+\begin{equation}\label{eq:dcol}
+  d_{\mathrm{col}}
+  \;=\; L[B + o(1)] + n_b L[B + o(1)] + n_b \lceil L[\mu]\rceil \cdot \big(L[a_0 + o(1)] + O(d_3 n_b)\big)
+  \;=\; L_N\!\left[\frac{1}{3},\, B + o(1)\right],
+\end{equation}
+and set the retained private row count to $M_{\mathrm{priv}} := 2^{\lceil \log_2(8(d_{\mathrm{col}} + 1))\rceil} = L[B + o(1)]$.
+
+\subsection{Stages 1--4 execution with one-pass bulk unary anchor peeling}
+
+\paragraph{Stage 1 ($10$-screen private $\Pic(\ZZ[\sqrt{-3N}])$ sampling and main descent).}
+For each slot $i \in \{1,\dots,M_{\mathrm{priv}}\}$, sample a near-uniform invertible class $[T_i] \in \Pic(\ZZ[\sqrt{-3N}])$ using only $N$ via a $\operatorname{poly}(\log N)$-step split-prime random walk under Dirichlet $\mathrm{GRH}$ ($\delta_{\mathrm{TV}} \le 2^{-2 n_b} = o(1/M_{\mathrm{priv}})$) \cite[Section~3]{Bro26}, compute the canonical Gauss-reduced representative $J_i$ of $I T_i^2 = (\gamma_i^{-1}) J_i$ of norm $a_i = \mathcal{N}(J_i) \le 2\sqrt{N}$ satisfying $a_i \equiv m_{\mathrm{quad}} h_i^2 \pmod N$, and retain slots passing the $10$-screen norm filter and main-field special-$\mathfrak{q}$ descent to algebraic cutoff $L[B]$ and rational cutoff $L[100]$.
+
+\paragraph{Stage 2 (Relaxed-rational single-field auxiliary descent on $(L[R_{\mathrm{aux}}], L[100]]$).}
+For each distinct rational prime $p \in \mathcal{Q}_2 \subset (L[R_{\mathrm{aux}}], L[100]]$ occurring with odd valuation in Stage~1, pick the first rational-address-good auxiliary field $f_{\mathrm{aux},m}$ and execute single-field special-$\mathfrak{q}$ descent with \emph{terminal algebraic cutoff $L[B]$} and \emph{relaxed rational cofactor cutoff $L[R_{\mathrm{aux}}]$}, recording each internal tree edge and root step as an upper-triangular valuation-$1$ pivot row whose emitted rational primes and internal special-$\mathfrak{q}$ children are strictly smaller in norm than its parent node, and whose leaf rows emit only algebraic primes $\le L[B]$ and rational primes $q \le L[R_{\mathrm{aux}}]$. Write $\mathcal{Q}_{2,\mathrm{alg}}$ for the set of internal auxiliary-field special-$\mathfrak{q}$ prime ideals of norm $> L[B]$ instantiated across Stage~2.
+
+\paragraph{Stage 3A (Upfront one-pass Cartesian prime-denominator bulk strip and minimum-$\gpf$ anchor table).}
+Set $V_{\mathrm{bulk}} := \lceil L[B] \rceil$. For each sub-pool $m \in \{1,\dots,n_b\}$:
+\begin{enumerate}
+  \item Enumerate all $N_{\mathrm{bulk}} = L[2B + o(1)]$ primitive pairs $(a, b) \in \ZZ^2$ on the \emph{Cartesian prime-denominator strip}
+  \begin{equation}\label{eq:cartesian-bulk}
+    \tfrac{1}{2} V_{\mathrm{bulk}} < b \le \tfrac{3}{4} V_{\mathrm{bulk}} \; (b \text{ prime}),
+    \quad
+    \tfrac{1}{16} M_3 V_{\mathrm{bulk}} \le v := r_{3,m} b - Q_{3,m} a \le \tfrac{1}{8} M_3 V_{\mathrm{bulk}},
+  \end{equation}
+  extract all prime factors $\le L[P_{L-1}]$ of $v$ via the genus-two smoothness extractor in $L[o(1)]$ time per pair, and keep $L[P_{L-1}]$-smooth pairs together with their greatest prime factor $\gpf(v) := \max(\{1\} \cup \{p \text{ prime} : p \mid v\})$.
+  \item Across the $|\mathcal{S}_{\mathrm{bulk},m}| = L[2B - \frac{1}{3\kappa P_{L-1}} + o(1)]$ rational survivors, evaluate $F_{m,k}(a,b)$ for $k = 1,\dots,K = \lceil L[\mu] \rceil$ (total evaluations $L[2B - \frac{1}{3\kappa P_{L-1}} + \mu + o(1)] \le L[2B - \frac{1}{10} + o(1)] \ll L[2B]$ by the step-$L$ work-cap inequality $B - \frac{1}{3\kappa P_{L-1}} + \mu + \frac{1}{10} \le B$ of Theorem~\ref{thm:peeling}) and extract prime factors $\le L[a_{1,L}]$ via the genus-two extractor.
+  \item Whenever $|F_{m,k}(a,b)| = q' \cdot S$ where $q' \in (L[a_0], L[a_{1,L}]]$ is a prime not dividing $a_{F_{m,k}}\allowbreak\operatorname{disc}(F_{m,k})\,b$ and $S$ is $L[a_0]$-smooth (because $q' > L[a_0]$ and $S$ is $L[a_0]$-smooth, $q' \nmid S$ and exact valuation $v_{q'}(F_{m,k}(a,b)) = 1$ holds automatically), let $\mathfrak{p} = (m, k, q', s' := a b^{-1} \bmod q')$ be the unique degree-$1$ prime ideal dividing $(F_{m,k}(a,b))$, and update $\mathfrak{p}$'s stored witness $(a_{\min}(\mathfrak{p}), b_{\min}(\mathfrak{p}))$ whenever $\gpf(v)$ is smaller than any previously seen witness for $\mathfrak{p}$. Let $\gpf_{\min}(\mathfrak{p})$ denote the minimum $\gpf(v)$ achieved for $\mathfrak{p}$, and assign $\mathfrak{p}$ to band tier
+  \[
+    j(\mathfrak{p}) \;:=\; \min\big\{j \in \{1,\dots,L\} : \gpf_{\min}(\mathfrak{p}) \le L[P_{j-1}]\big\}.
+  \]
+\end{enumerate}
+The external Stage-3A anchor table stores at most $n_b K \pi(L[a_{1,L}]) = L[\mu + a_{1,L} + o(1)] \le L[2B - \frac{1}{10} + o(1)]$ records (merge-sorted once on tape by key $(m, k, q', s')$ in $L[\mu + a_{1,L} + o(1)] \ll L[2B]$ bit operations); only lazily activated anchors enter the linear-algebra matrix.
+
+\paragraph{Stage 3B (Top-down $L$-band rational contraction ladder with lazy anchor instantiation).}
+Initialize active anchor sets $\mathcal{A}_{1,j}^{\mathrm{act}} \leftarrow \emptyset$ ($1 \le j \le L$) and process bands $j = L, L-1, \dots, 1$ \emph{top-down}. At band $j$, let $\mathcal{Q}_{3,j} \subset (L[P_{j-1}], L[P_j]]$ be the set of distinct primes in $(L[P_{j-1}], L[P_j]]$ appearing with odd valuation in Stage-1 rows, Stage-2 pivots, or higher-band ($j' > j$) Stage-3 rational pivots and activated anchor rows $\mathcal{A}_{1,j'}^{\mathrm{act}}$. For each $q \in \mathcal{Q}_{3,j}$:
+\begin{enumerate}
+  \item Select the first sub-pool $\mathcal{F}^{(m)}$ ($1 \le m \le n_b$) that is rational-address good at $q$ (meaning $q \nmid Q_{3,m} r_{3,m}$, shortest sublattice vector $\lambda_1(\Lambda_{q,m}) \ge \sqrt{q}/n_b^2$ for $\Lambda_{q,m} := \{(a,b) \in \ZZ^2 : q \mid G_{3,m}(a,b)\}$, and $(q, m)$ passes the non-exceptional strip density check).
+  \item Set $V_j := \lceil L[(P_j + B)/2] \rceil$, enumerate via $2$-dimensional Gauss lattice reduction of $\Lambda_{q,m}$ all $N_{\mathrm{src}} = L[B + o(1)]$ primitive lattice pairs $(a, b) \in \Lambda_{q,m}$ on the index-$q$ Cartesian prime-denominator strip
+  \begin{equation}\label{eq:cartesian-source}
+    \frac{1}{2} V_j < b \le \frac{3}{4} V_j \;\; (b \text{ prime}),
+    \qquad
+    q \mid G_{3,m}(a,b),
+    \qquad
+    \frac{1}{16} M_3 V_j \;\le\; G_{3,m}(a,b) \;\le\; \frac{1}{8} M_3 V_j,
+  \end{equation}
+  and filter $v_q := G_{3,m}(a,b)/q$ for \emph{$L[P_{j-1}]$-smoothness} via the genus-two extractor ($q > L[P_{j-1}]$ forces $q \nmid v_q$, hence $q$-adic valuation $\operatorname{ord}_q(G_{3,m}(a,b)) = 1$).
+  \item Across the $L[B - \frac{1}{3\kappa P_{j-1}} + o(1)]$ rational survivors, evaluate $F_{m,k}(a,b)$ for $k = 1,\dots,K$ (checking candidate anchor keys across all $q \in \mathcal{Q}_{3,j}$ simultaneously on a multitape Turing machine via one merge-sort and linear merge-join pass against the sorted Stage-3A table in $L[2B - \frac{1}{10} + o(1)]$ bit operations) to select a first hit $(a^*, b^*, k^*)$ whose norm $|F_{m,k^*}(a^*, b^*)|$ is $L[a_{1,j}]$-smooth and Cureton--Thorner probe-admissible, and every \emph{odd-valuation} prime factor $q' \in (L[a_0], L[a_{1,j}]]$ ($2 \nmid \operatorname{ord}_{q'}(F_{m,k^*}(a^*, b^*))$) with $q' \nmid a_{F_{m,k^*}}\operatorname{disc}(F_{m,k^*})$ has degree-$1$ ideal $\mathfrak{p} = (m, k^*, q', a^* (b^*)^{-1} \bmod q')$ present in the Stage-3A table with $\gpf_{\min}(\mathfrak{p}) \le L[P_{j-1}]$ (equivalently, $j(\mathfrak{p}) \le j$; note that $b^* > \frac{1}{2}V_j > L[a_{1,j}]$ is prime so $q' \nmid b^*$, and $\gcd(a^*, b^*) = 1$ with $q' \nmid a_{F_{m,k^*}}\operatorname{disc}(F_{m,k^*}) b^*$ forces $a^* - b^*\alpha_{m,k^*}$ modulo $q'$ to vanish solely at the unique degree-$1$ factor $X - a^*(b^*)^{-1} \bmod q'$ with ideal valuation equal to $\operatorname{ord}_{q'}(F_{m,k^*}(a^*, b^*))$ and valuation $0$ at every other prime ideal above $q'$). Record $(a^*, b^*, k^*)$ as the pivot row $P_q$ for $q$, and lazily insert each odd-valuation $\mathfrak{p}$ of $P_q$ into $\mathcal{A}_{1, j(\mathfrak{p})}^{\mathrm{act}}$ (pushing any rational primes $\in (L[B], L[P_{j(\mathfrak{p})-1}]]$ of $\mathfrak{p}$'s stored witness $(a_{\min}(\mathfrak{p}), b_{\min}(\mathfrak{p}))$ into their corresponding lower bands $j' < j(\mathfrak{p}) \le j$).
+\end{enumerate}
+
+\paragraph{Stage 4 (Interleaved strictly upper-triangular sparse Wiedemann, Hensel roots, and $U$-switch).}
+Order all instantiated pivot columns $\mathcal{H} = \{h_0, h_1, \dots, h_{H-1}\}$ in ascending interleaved topological order:
+\begin{equation}\label{eq:interleaved-order}
+  \mathcal{A}_{1,1}^{\mathrm{act}} \;\prec\; \mathcal{Q}_{3,1} \;\prec\; \mathcal{A}_{1,2}^{\mathrm{act}} \;\prec\; \mathcal{Q}_{3,2} \;\prec\; \dots \;\prec\; \mathcal{A}_{1,L}^{\mathrm{act}} \;\prec\; \mathcal{Q}_{3,L} \;\prec\; \mathcal{Q}_{2,\mathrm{alg}} \;\prec\; \mathcal{Q}_2.
+\end{equation}
+By construction, every anchor row in $\mathcal{A}_{1,j_0}^{\mathrm{act}}$ has $1$ on its own diagonal column in $\mathcal{A}_{1,j_0}^{\mathrm{act}}$, $0$ on all other anchor columns, base algebraic entries only in $\mathcal{D}_0$, and rational entries $\le \gpf_{\min}(\mathfrak{p}) \le L[P_{j_0 - 1}]$ lying strictly to the left in $\mathcal{D}_0 \cup \bigcup_{j' < j_0} \mathcal{Q}_{3,j'}$; likewise every band-$j$ rational pivot $P_q$ ($q \in \mathcal{Q}_{3,j}$) has $1$ at $q$ and nonzero entries only in $\mathcal{D}_0 \cup \bigcup_{j' < j} \mathcal{Q}_{3,j'} \cup \bigcup_{j_0 \le j} \mathcal{A}_{1,j_0}^{\mathrm{act}}$, all strictly to the left of $\mathcal{Q}_{3,j}$. Furthermore, Stage~2 instantiates at most $|\mathcal{Q}_2|\,n_b^{O(k)}$ tree pivots, and each prime in $\mathcal{Q}_{3,j}$ activates $1$ rational pivot plus at most $d_3 n_b$ anchor rows, each emitting at most $n_b$ rational primes to strictly lower bands, so across $L = L_k = O(2^k)$ bands
+\[
+  H \;\le\; |\mathcal{Q}_2|\,n_b^{O(k)} + (1 + d_3 n_b)\big(2 d_3 n_b^2\big)^L \big(M_{\mathrm{priv}} + |\mathcal{Q}_2|\,n_b^{O(k)}\big) n_b \;=\; n_b^{O(L)} L[B + o(1)] \;=\; L[B + o(1)]
+\]
+whenever $L = o((\log N/\log\log N)^{1/3})$. Augment the $M_{\mathrm{priv}}$ private rows by a single parity bit $1 \in \FF_2$ ($0$ on pivot rows), extract a nonempty even-private-weight dependency via sparse Wiedemann over $\FF_2$, compute rational and Couveignes--Montgomery $2$-adic Hensel square roots modulo $N$, and output $\gcd(X - Y, N)$.
+
+\section{Variational Proofs for \texorpdfstring{$C_m$ and $C_{\triangle}$}{C\_m and C\_tri}}\label{sec:variational}
+
+We now establish the algebraic and variational theorems formalized in our Lean~4.35 modules \texttt{Coppersmith}\allowbreak\texttt{Constants}, \texttt{Coppersmith}\allowbreak\texttt{Unary}\allowbreak\texttt{Peeling}, \texttt{CorankFree}\allowbreak\texttt{Constant}, \texttt{Relaxed}\allowbreak\texttt{Auxiliary}\allowbreak\texttt{Tree}, \texttt{Multi}\allowbreak\texttt{Field}\allowbreak\texttt{Rational}\allowbreak\texttt{Ladder}, and \texttt{CorankFree}\allowbreak\texttt{Optimality}\allowbreak\texttt{Audit} (together with Proposition~\ref{prop:ecap}(a), proved analytically below).
+
+\subsection{Bounded-multiplicity smooth-number rate \texorpdfstring{$E_{\mathrm{cap}}$}{E\_cap}}
+
+In Stage~3B, a source norm $|F_{m,k}(a,b)| \le \Lambda[\alpha]$ ($\alpha = \frac{1}{\kappa} + \kappa\frac{P_j + B}{2}$) is accepted when all its prime factors are $\le L[a_1]$, with up to $c\,(\log N/\log\log N)^{1/3}$ prime factors (counted with multiplicity) lying in the pass-$1$ peeled shell $(L[a_0], L[a_1]]$. Let $\Omega_{(y_0, y_1]}(n) := \sum_{y_0 < p \le y_1,\, p^k \parallel n} k$.
+
+\begin{proposition}[Bounded-multiplicity smooth-number saddle-point rate]\label{prop:ecap}
+Fix $0 < a_0 < a_1$, $\alpha > 0$, and $c \ge 0$, and let $X = \Lambda[\alpha] = \exp(\alpha(\log N)^{2/3}(\log\log N)^{1/3})$, $y_0 = L[a_0]$, $y_1 = L[a_1]$, and $m_{\mathrm{cap}} = \lfloor c(\log N/\log\log N)^{1/3}\rfloor$.
+\begin{enumerate}
+  \item[\textup{(a)}] The count $\Psi_{\le m_{\mathrm{cap}}}(X; y_1, y_0) := \#\{n \le X : P^+(n) \le y_1,\; \Omega_{(y_0, y_1]}(n) \le m_{\mathrm{cap}}\}$ satisfies $\Psi_{\le m_{\mathrm{cap}}}(X; y_1, y_0) = X\,L_N[1/3,\, -E_{\mathrm{cap}}(\alpha, a_0, a_1, c) + o(1)]$, where
+  \begin{equation}\label{eq:ecap}
+    E_{\mathrm{cap}}(\alpha, a_0, a_1, c)
+    \;:=\; \max\!\left\{\frac{\alpha}{3 a_1},\; \frac{\alpha - (a_1 - a_0)c}{3 a_0}\right\}.
+  \end{equation}
+  \item[\textup{(b)}] \textup{(\texttt{E\_cap\_nonbinding\_iff}, \texttt{E\_cap\_strictly\_improves\_unpeeled})} The multiplicity cap $c$ is non-binding ($E_{\mathrm{cap}}(\alpha, a_0, a_1, c) = \frac{\alpha}{3 a_1}$) if and only if $c \ge \alpha / a_1$; in particular, in Stage~3B where no explicit multiplicity cap is imposed ($c = \alpha / a_0 > \alpha / a_1$), the full $L[a_1]$-smooth rate $\frac{\alpha}{3 a_1}$ is achieved, and for every $c > 0$ one has $E_{\mathrm{cap}}(\alpha, a_0, a_1, c) < \frac{\alpha}{3 a_0}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (a), set $L_0 := (\log N/\log\log N)^{1/3}$, so $\log X = \alpha L_0\ell(N)$, $\log y_i = a_i\ell(N)$, and $\log L_0 = (\frac{1}{3} + o(1))\log\log N$. Factor each $n \le X$ uniquely as $n = n_0 n_1$ with $P^+(n_0) \le y_0$, all prime factors of $n_1$ in $(y_0, y_1]$, and $j = \Omega(n_1) \le m_{\mathrm{cap}}$. Writing $j = \xi L_0$ ($\xi \in [0, c]$) and partitioning $n_1 \le X$ into $O(\log X)$ dyadic shells $n_1 \asymp \exp(\tau L_0\ell(N))$ with $a_0\xi \le \tau \le \min(\alpha, a_1\xi)$, standard Canfield--Erd\H{o}s--Pomerance smooth-number estimates give $\Psi(X/n_1, y_0) = (X/n_1)\exp(-(\frac{\alpha - \tau}{3 a_0} + o(1))\ell(N))$, while
+\[
+  \sum_{\substack{\Omega(n_1) = j\\ P^-(n_1) > y_0,\; P^+(n_1) \le y_1}} \frac{1}{n_1}
+  \;\le\; \frac{1}{j!}\!\left(\sum_{y_0 < p \le y_1} \frac{1}{p}\right)^{\!j}
+  \;=\; \frac{(\log(a_1/a_0) + o(1))^j}{j!}
+  \;=\; \exp\!\left(-\Big(\frac{\xi}{3} + o(1)\Big)\ell(N)\right).
+\]
+For fixed $\xi$, the exponent loss $\frac{\alpha - \tau}{3 a_0} + \frac{\xi}{3}$ is minimized at $\tau = \min(\alpha, a_1\xi)$, giving $\frac{\alpha - (a_1 - a_0)\xi}{3 a_0}$ for $\xi \le \alpha/a_1$ and $\frac{\xi}{3} > \frac{\alpha}{3 a_1}$ for $\xi > \alpha/a_1$; minimizing over $\xi \in [0, c]$ proves the upper bound $E_{\mathrm{cap}}(\alpha, a_0, a_1, c)$. For the matching lower bound, fix $\eta \in (0,1)$, set $j = \lfloor \min(c, \alpha/a_1)L_0\rfloor$, and restrict all $j$ prime factors of $n_1$ to distinct primes in $[y_1^{1-\eta}, y_1]$ (where $\sum_{y_1^{1-\eta} \le p \le y_1} p^{-1} = \log\frac{1}{1-\eta} + o(1) > 0$), then let $\eta \downarrow 0$. Part~(b) follows by clearing $3 a_0 a_1 > 0$ in $\frac{\alpha - (a_1 - a_0)c}{3 a_0} \le \frac{\alpha}{3 a_1} \Longleftrightarrow (a_1 - a_0)\alpha \le (a_1 - a_0)c a_1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:peeling}: \texorpdfstring{$1.9019$}{1.9019} table, single-pass \texorpdfstring{$C_m + \varepsilon$}{C\_m + epsilon}, and global \texorpdfstring{$C_m$}{C\_m} lower bound}
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlllllrlllll@{}}
+\toprule
+$j$ & $P_{j-1}$ & $P_j$ & $a_{1,j}$ & bulk slack & src slack & $j$ & $P_{j-1}$ & $P_j$ & $a_{1,j}$ & bulk slack & src slack \\
+\midrule
+1 & $19019/20000$    & $951031/1000000$ & $825929/1000000$ & $1.91\times 10^{-6}$ & $2.99\times 10^{-6}$ &  7 & $477121/500000$  & $956909/1000000$ & $103349/125000$  & $1.59\times 10^{-6}$ & $6.68\times 10^{-5}$ \\
+2 & $951031/1000000$ & $475589/500000$  & $825951/1000000$ & $1.21\times 10^{-6}$ & $4.71\times 10^{-6}$ &  8 & $956909/1000000$ & $961649/1000000$ & $827487/1000000$ & $1.14\times 10^{-6}$ & $1.17\times 10^{-4}$ \\
+3 & $475589/500000$  & $951439/1000000$ & $825989/1000000$ & $1.85\times 10^{-6}$ & $7.53\times 10^{-6}$ &  9 & $961649/1000000$ & $970017/1000000$ & $103589/125000$  & $1.04\times 10^{-6}$ & $2.06\times 10^{-4}$ \\
+4 & $951439/1000000$ & $951907/1000000$ & $413029/500000$  & $1.43\times 10^{-6}$ & $1.27\times 10^{-5}$ & 10 & $970017/1000000$ & $984627/1000000$ & $166169/200000$  & $1.25\times 10^{-6}$ & $3.58\times 10^{-4}$ \\
+5 & $951907/1000000$ & $190549/200000$  & $826181/1000000$ & $1.31\times 10^{-6}$ & $2.16\times 10^{-5}$ & 11 & $984627/1000000$ & $63103/62500$    & $417241/500000$  & $1.78\times 10^{-6}$ & $6.10\times 10^{-4}$ \\
+6 & $190549/200000$  & $477121/500000$  & $826401/1000000$ & $1.03\times 10^{-6}$ & $3.81\times 10^{-5}$ & 12 & $63103/62500$    & $10173/10000$    & $840467/1000000$ & $1.88\times 10^{-6}$ & $1.04\times 10^{-2}$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Explicit $12$-step one-pass ($M = 1$) bulk-peeling rational ladder at $B_{\mathrm{peel}} = 19019/20000 = 0.95095$ ($2B_{\mathrm{peel}} = 1.9019 < C_{\triangle}$) sharing the single pool $(\kappa_{\mathrm{peel}}, \mu_{\mathrm{peel}}) = (5607/4000,\, 125033/1000000)$ ($a_0 = 825917/1000000$), kernel-verified in \texttt{Coppersmith\allowbreak UnaryPeeling.lean} (\texttt{stage3\_\allowbreak peeling\_\allowbreak feasible\_\allowbreak at\_\allowbreak 19019}) with pass-$1$ bulk-peeling slack and Stage-3 source-hit slack reproduced from \texttt{results/corank\_free\_experiments.json} (both $\ge 1.034 \times 10^{-6}$ at every step).}\label{tab:peel12}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:peeling}]
+\emph{Part~(a):} Exact rational decision procedures (\texttt{norm\_num} inside the Lean module \texttt{Coppersmith\-Unary\-Peeling.lean}: \texttt{two\_\allowbreak B\_\allowbreak peel\_\allowbreak separation}, \texttt{stage1\_\allowbreak feasible\_\allowbreak at\_\allowbreak 19019}, \texttt{stage2\_\allowbreak feasible\_\allowbreak at\_\allowbreak 19019}, and \texttt{stage3\_\allowbreak peeling\_\allowbreak feasible\_\allowbreak at\_\allowbreak 19019}) certify $C_m < 1.901884 < 2 B_{\mathrm{peel}} = 1.9019 < 1.903812 < C_{\triangle}$, Stage-1 rate $< 1.896 < 1.9019$, Stage-2 terminal slack $> 2 \times 10^{-5}$ with contraction slope $< 2/5$, and all $12$ steps of Table~\ref{tab:peel12} with uniform slack $\ge 10^{-6}$.
+
+\emph{Part~(b):} Fix $\varepsilon > 0$ and set $\delta := \min(\varepsilon/4, \frac{1}{2000}) > 0$, $B := b_{\mathrm{copp}} + \delta$, and $B_1 := b_{\mathrm{copp}} + \delta/2$. Then $C_m < 2B = C_m + 2\delta < C_m + \varepsilon$, $A_{10} = 0.950941 < b_{\mathrm{copp}} < B$, and $\frac{9}{4}B_1^2 - \frac{1}{B_1} \in (\frac{98}{100}, \frac{99}{100})$, so $R_{\mathrm{aux}} := (\frac{9}{4}B_1^2 - \frac{1}{B_1})^{-1} \in (\frac{101}{100}, \frac{103}{100})$. At $\delta_u = \frac{3}{2}B$, we have $\frac{1}{B} + \frac{1}{R_{\mathrm{aux}}} < \frac{1}{B_1} + \frac{1}{R_{\mathrm{aux}}} = \frac{9}{4}B_1^2$, giving Stage-2 terminal slack
+\[
+  B - \mathcal{L}_2\!\left(B, R_{\mathrm{aux}}, \tfrac{3}{2}B\right)
+  \;\ge\; B - \left(\frac{B_1^2}{2B} + \frac{B}{2}\right)
+  \;=\; \frac{B^2 - B_1^2}{2B}
+  \;\ge\; \frac{\delta}{10}.
+\]
+Now fix the universal Coppersmith pool $(\kappa_u, \eta_{\mathrm{copp}})$ from \eqref{eq:copp-params}, so $a_0 := B - \eta_{\mathrm{copp}} = a_{\mathrm{copp}} + \delta$. In \texttt{CoppersmithConstants.lean}, $(\kappa_u, b_{\mathrm{copp}}, a_{\mathrm{copp}}, \eta_{\mathrm{copp}})$ satisfy the exact balance identities $\frac{1}{3\kappa_u b_{\mathrm{copp}}} = 2\eta_{\mathrm{copp}}$ and $1/\kappa_u + \kappa_u b_{\mathrm{copp}} = 3 a_{\mathrm{copp}}^2$. For any band $[P, P + \Delta P] \subset [B, R_{\mathrm{aux}}]$ with $P = B + s$ ($s \ge 0$, $P + \Delta P \le \frac{103}{100}$) and $0 < \Delta P \le \delta/2$, set $\mathrm{rhs} := B - \frac{1}{3\kappa_u P} + \eta_{\mathrm{copp}}$ and $a_1 := 2B - \frac{1}{3\kappa_u P} - \frac{1/\kappa_u + \kappa_u B}{3 a_0} - \frac{\delta}{2}$. Using $\frac{1}{3\kappa_u P} = \frac{2\eta_{\mathrm{copp}} b_{\mathrm{copp}}}{P}$ and $1/\kappa_u + \kappa_u B = 3 a_{\mathrm{copp}}^2 + \kappa_u\delta$, direct algebra (\texttt{universal\_peeling\_step\_valid}) yields
+\[
+  \mathrm{rhs} \;=\; a_{\mathrm{copp}} + \delta + \frac{2\eta_{\mathrm{copp}}(\delta + s)}{P} \;\ge\; a_0,
+  \qquad
+  a_1 \;=\; \mathrm{rhs} + \frac{\delta}{2} + \frac{(3 a_{\mathrm{copp}} - \kappa_u)\delta}{3 a_0} \;>\; \mathrm{rhs} + \frac{\delta}{2},
+\]
+whence $a_1 \ge a_0 + \delta/2 \ge a_0 + \delta/10$, pass-$1$ bulk slack equals $\delta/2 \ge \delta/10$, and $a_1 + \delta/10 \le B$ (since $\frac{1}{3\kappa_u P} \ge 0.230 > \eta_{\mathrm{copp}} + \frac{1}{10}$, which also gives the work cap $\mathrm{rhs} + \frac{1}{10} \le B$). For the Stage-3 source slack at margin $m = \delta/10$, since $a_1 \ge \mathrm{rhs} + \delta/2$ and $\mathrm{rhs} > a_{\mathrm{copp}} > 0.8259$, we have
+\[
+  3 a_1(\mathrm{rhs} - m)
+  \;\ge\; 3\left(\mathrm{rhs} + \frac{\delta}{2}\right)\!\left(\mathrm{rhs} - \frac{\delta}{10}\right)
+  \;\ge\; 3\,\mathrm{rhs}^2 + \frac{11}{10}\,\mathrm{rhs}\,\delta.
+\]
+Lower-bounding $\mathrm{rhs} \ge a_{\mathrm{copp}} + \delta + \frac{2\eta_{\mathrm{copp}}}{1.03} s$ gives $3\,\mathrm{rhs}^2 \ge 3 a_{\mathrm{copp}}^2 + 6 a_{\mathrm{copp}}\delta + \frac{12 a_{\mathrm{copp}}\eta_{\mathrm{copp}}}{1.03} s$, while
+\[
+  \frac{1}{\kappa_u} + \kappa_u\,\frac{P + \Delta P + B}{2}
+  \;=\; 3 a_{\mathrm{copp}}^2 + \kappa_u\delta + \frac{\kappa_u}{2} s + \frac{\kappa_u}{2}\Delta P.
+\]
+Because $6 a_{\mathrm{copp}} > 4.95 > 1.402 > \kappa_u$, $\frac{12 a_{\mathrm{copp}}\eta_{\mathrm{copp}}}{1.03} > 1.20 > 0.701 > \frac{\kappa_u}{2}$, and $\frac{\kappa_u}{2}\Delta P \le \frac{1.402}{4}\delta < 0.36\delta < 0.90\delta < \frac{11}{10}\mathrm{rhs}\,\delta$, we obtain $\frac{1/\kappa_u + \kappa_u(P + \Delta P + B)/2}{3 a_1} + \frac{\delta}{10} \le \mathrm{rhs}$, together with progression room $15\kappa_u B - 18/\kappa_u > 19 - 13 > \frac{1}{2}$ and slope-coupling margin $3B - 2 a_1 - \frac{2}{3\kappa_u P} \ge B - 4\eta_{\mathrm{copp}} > 0.45 > \frac{2}{5}$. Choosing $L \ge 1$ so $\Delta P = \frac{R_{\mathrm{aux}} - B}{L} \le \frac{\delta}{2}$ completes part~(b) (\texttt{exists\_\allowbreak corank\_\allowbreak free\_\allowbreak peeling\_\allowbreak schedule\_\allowbreak lt\_\allowbreak C\_m\_\allowbreak add\_\allowbreak eps}).
+
+\emph{Part~(c):} Let $(B_{\mathrm{col}}, e_{\mathrm{bulk}}, \kappa, a)$ be positive reals satisfying \eqref{eq:global-poly-sieve}, and put $B := \max(B_{\mathrm{col}}, e_{\mathrm{bulk}})$. Notice first that \eqref{eq:global-poly-sieve} forces $\frac{\kappa}{3a} e_{\mathrm{bulk}} < \frac{1/\kappa + \kappa e_{\mathrm{bulk}}}{3a} < 2 e_{\mathrm{bulk}}$, so $\kappa < 6a$. Raising $B_{\mathrm{col}}$ to $B$ decreases $\frac{1}{3\kappa B_{\mathrm{col}}}$ to $\frac{1}{3\kappa B}$, while raising $e_{\mathrm{bulk}}$ to $B$ increases $2 e_{\mathrm{bulk}} - \frac{\kappa}{3a} e_{\mathrm{bulk}} = \frac{6a - \kappa}{3a} e_{\mathrm{bulk}}$, so $a + \frac{1}{3\kappa B} + \frac{1/\kappa + \kappa B}{3a} \le 2B$. If $B < b_{\mathrm{copp}}$, set $\mu_s := \sqrt{b_{\mathrm{copp}}/B} > 1$, $\kappa' := \kappa / \mu_s > 0$, and $a' := \mu_s^2 a > 0$; writing $L_{\mathrm{loss}} := \frac{1}{3\kappa B} + \frac{1/\kappa + \kappa B}{3a} \in (0, 2B - a]$ and $b_{\mathrm{copp}} = \mu_s^2 B$, homogeneous rescaling (\texttt{global\_\allowbreak polynomial\_\allowbreak sieve\_\allowbreak coppersmith\_\allowbreak lower\_\allowbreak bound}) gives
+\[
+  2 b_{\mathrm{copp}} - a' - \frac{1}{3\kappa' b_{\mathrm{copp}}} - \frac{1/\kappa' + \kappa' b_{\mathrm{copp}}}{3 a'}
+  \;=\; \mu_s^2(2B - a) - \frac{1}{\mu_s}\,L_{\mathrm{loss}}
+  \;>\; \mu_s^2 L_{\mathrm{loss}} - \mu_s^2 L_{\mathrm{loss}} \;=\; 0,
+\]
+contradicting Coppersmith's global variational inequality $\mathrm{bulk\_margin}(\kappa', a') \le 0$ (\texttt{bulk\_\allowbreak margin\_\allowbreak nonpos} in \texttt{Coppersmith\allowbreak Constants.lean}). Hence $\max(B_{\mathrm{col}}, e_{\mathrm{bulk}}) \ge b_{\mathrm{copp}}$ and $\max(2B_{\mathrm{col}}, 2e_{\mathrm{bulk}}) \ge 2 b_{\mathrm{copp}} = C_m$. Finally, if $\max(2B_{\mathrm{col}}, 2e_{\mathrm{bulk}}) = C_m$, then $B = b_{\mathrm{copp}}$ and
+\[
+  0 \;\ge\; \mathrm{bulk\_margin}(\kappa, a)
+  \;\ge\; \left(\frac{1}{3\kappa B_{\mathrm{col}}} - \frac{1}{3\kappa b_{\mathrm{copp}}}\right) + \frac{6a - \kappa}{3a}\big(b_{\mathrm{copp}} - e_{\mathrm{bulk}}\big) \;\ge\; 0,
+\]
+forcing $B_{\mathrm{col}} = e_{\mathrm{bulk}} = b_{\mathrm{copp}}$ (since $\kappa < 6a$) and $\mathrm{bulk\_margin}(\kappa, a) = 0$, whence $(\kappa, a) = (\kappa_u, a_{\mathrm{copp}})$ by \texttt{bulk\_\allowbreak margin\_\allowbreak eq\_\allowbreak zero\_\allowbreak iff} (\texttt{global\_\allowbreak polynomial\_\allowbreak sieve\_\allowbreak coppersmith\_\allowbreak eq\_\allowbreak iff}).
+\end{proof}
+
+\subsection{Stage-2 barrier, cubic \texorpdfstring{$z_*^3 - 36z_* + 27 = 0$}{z\_* cubed - 36 z\_* + 27 = 0}, and Theorem~\ref{thm:unpeeled}}
+
+\begin{lemma}[Stage-2 variational barrier and tightness]\label{lem:stage2}
+For $B, R_{\mathrm{aux}}, \delta_u > 0$, set $\mathcal{L}_2(B, R_{\mathrm{aux}}, \delta_u) := \frac{1}{3\delta_u R_{\mathrm{aux}}} + \frac{1/\delta_u + \delta_u B}{3B}$.
+\begin{enumerate}
+  \item[\textup{(a)}] If $\mathcal{L}_2(B, R_{\mathrm{aux}}, \delta_u) \le B$, then $\frac{1}{B} + \frac{1}{R_{\mathrm{aux}}} \le \frac{9}{4}B^2$; conversely, whenever $\frac{1}{B} + \frac{1}{R_{\mathrm{aux}}} \le \frac{9}{4}B^2$, $\delta_u^* = \frac{3}{2}B$ achieves $\mathcal{L}_2(B, R_{\mathrm{aux}}, \delta_u^*) \le B$.
+  \item[\textup{(b)}] At $R_{\mathrm{aux}} = B\,G(z_*)$ and $\delta_u = \frac{3}{2}B$, $B - \mathcal{L}_2(B, B\,G(z_*), \frac{3}{2}B) = \frac{B^3 - B_{\triangle}^3}{2 B^2}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Clearing $3\delta_u B R_{\mathrm{aux}} > 0$ and completing the square gives $9(B + R_{\mathrm{aux}}) + B R_{\mathrm{aux}}(3\delta_u - \frac{9}{2}B)^2 \le \frac{81}{4}B^3 R_{\mathrm{aux}}$, proving (a); substituting $\frac{4}{9}(1 + 1/G(z_*)) = B_{\triangle}^3$ yields (b).
+\end{proof}
+
+In the unpeeled ($M = 0$) architecture ($a_1 = a_0 = a$), writing $t := R_{\mathrm{aux}}/B$, $z := \frac{1}{\kappa B R_{\mathrm{aux}}} \in (0,6)$, and $A(z) := 6z - 2z^2 + \frac{1}{6}z^3$ reduces Stage-3 feasibility at $2T \le B$ and $\mu \le B - a$ to $t + 1 \le B^3(A(z)\,t - 2z^2 t^2)$. Equating with Stage~2's tight boundary $B^3 = \frac{4}{9}(1 + 1/t)$ yields $t = G(z) := \frac{A(z) - 9/4}{2z^2} = \frac{z}{12} - 1 + \frac{3}{z} - \frac{9}{8z^2}$, whose derivative $G'(z) = \frac{z^3 - 36z + 27}{12 z^3}$ vanishes uniquely on $(0,\infty)$ at the root $z_* \in (\frac{7623050}{10^7}, \frac{7623051}{10^7})$ of $z^3 - 36z + 27 = 0$. Moreover, $G$ obeys the exact double-root polynomial identity (\texttt{double\_root\_G\_identity})
+\begin{equation}\label{eq:double-root}
+  24\,z_*^2 z^2\big(G(z_*) - G(z)\big) \;=\; (z - z_*)^2\big(27 - 2 z_*^2 z\big),
+\end{equation}
+so $G(z) \le G(z_*)$ across all $z \in (0,6)$. If $t \le G(z_*)$, Stage~2 gives $B^3 \ge \frac{4}{9}(1 + 1/t) \ge B_{\triangle}^3$; if $t > G(z_*)$, the quadratic $Q_z(t) := (t + 1) - B_{\triangle}^3(A(z) t - 2z^2 t^2)$ is non-negative across $z \in (0,6)$ (strictly positive on $[1/4, 73/100]$ by negative discriminant except at $(z_*, G(z_*))$ in $(73/100, 6)$ where $Q_{z_*}(G(z_*)) = 0$ and $Q_z'(G(z_*)) > 0$; \texttt{corank\_\allowbreak free\_\allowbreak global\_\allowbreak lower\_\allowbreak bound}), proving $2B \ge C_{\triangle}$. Conversely, Table~\ref{tab:ladder25} certifies the explicit $25$-step unpeeled ladder at $2B_{\mathrm{sched}} = 1.9040$, and \texttt{single\_\allowbreak pool\_\allowbreak progress\_\allowbreak identity} proves single-pool unpeeled achievability below $C_{\triangle} + \varepsilon$ (\texttt{exists\_\allowbreak single\_\allowbreak pool\_\allowbreak schedule\_\allowbreak lt\_\allowbreak C\_tri\_\allowbreak add\_\allowbreak eps}).
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rllllrllll@{}}
+\toprule
+$j$ & $P_{j-1}$ & $P_j$ & $a_j$ & $\kappa_j$ & $j$ & $P_{j-1}$ & $P_j$ & $a_j$ & $\kappa_j$ \\
+\midrule
+1  & $119/125$        & $95829/100000$  & $82677/100000$ & $699/500$ & 14 & $50113/50000$   & $100393/100000$ & $41513/50000$  & $683/500$ \\
+2  & $95829/100000$   & $96413/100000$  & $41353/50000$  & $174/125$ & 15 & $100393/100000$ & $100541/100000$ & $83047/100000$ & $683/500$ \\
+3  & $96413/100000$   & $96953/100000$  & $82763/100000$ & $139/100$ & 16 & $100541/100000$ & $100671/100000$ & $83047/100000$ & $341/250$ \\
+4  & $96953/100000$   & $12181/12500$   & $82797/100000$ & $693/500$ & 17 & $100671/100000$ & $50393/50000$   & $41531/50000$  & $341/250$ \\
+5  & $12181/12500$    & $979/1000$      & $10353/12500$  & $691/500$ & 18 & $50393/50000$   & $100887/100000$ & $20769/25000$  & $341/250$ \\
+6  & $979/1000$       & $98311/100000$  & $5179/6250$    & $69/50$   & 19 & $100887/100000$ & $4039/4000$     & $83071/100000$ & $681/500$ \\
+7  & $98311/100000$   & $49341/50000$   & $518/625$      & $172/125$ & 20 & $4039/4000$     & $101053/100000$ & $83081/100000$ & $681/500$ \\
+8  & $49341/50000$    & $99017/100000$  & $41463/50000$  & $172/125$ & 21 & $101053/100000$ & $101121/100000$ & $83073/100000$ & $34/25$   \\
+9  & $99017/100000$   & $99317/100000$  & $20733/25000$  & $343/250$ & 22 & $101121/100000$ & $101181/100000$ & $83099/100000$ & $681/500$ \\
+10 & $99317/100000$   & $19917/20000$   & $82951/100000$ & $137/100$ & 23 & $101181/100000$ & $101233/100000$ & $5193/6250$    & $34/25$   \\
+11 & $19917/20000$    & $6239/6250$     & $10373/12500$  & $137/100$ & 24 & $101233/100000$ & $101279/100000$ & $41547/50000$  & $34/25$   \\
+12 & $6239/6250$      & $100037/100000$ & $16599/20000$  & $171/125$ & 25 & $101279/100000$ & $1013/1000$     & $5187/6250$    & $337/250$ \\
+13 & $100037/100000$  & $50113/50000$   & $83021/100000$ & $171/125$ &    &                 &                 &                &           \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Baseline unpeeled ($M = 0$) $25$-step rational contraction ladder at $B_{\mathrm{sched}} = 119/125 = 0.9520$ ($2B_{\mathrm{sched}} = 1.9040$, $\mu_j = B_{\mathrm{sched}} - a_j$), kernel-verified in \texttt{MultiFieldRationalLadder.lean} with hit slack $\ge 2 \times 10^{-5}$ at every step.}\label{tab:ladder25}
+\end{table}
+
+\section{Unpeeled Optimality Audit and Dense \texorpdfstring{$\FF_2$}{F\_2} Block-Pooling Obstructions}\label{sec:obstructions}
+
+\subsection{Five-way optimality of \texorpdfstring{$C_{\triangle}$}{C\_tri} within unpeeled (\texorpdfstring{$M = 0$}{M = 0}) schedules}
+
+The algebraic and combinatorial inequalities underlying the five clauses of Theorem~\ref{thm:unpeeled}(b) are formalized in \texttt{CorankFree\allowbreak OptimalityAudit.lean}:
+(i) under asymmetric column versus pivot-search budgets $(B_{\mathrm{col}}, W_{\mathrm{piv}}) = ((1-\delta)B, (1+\delta)B)$, Stage-3 reach drops strictly faster than the Stage-2 crossover ($Q_z(t) + \delta \ge 0$), unconditionally forcing $\max(2B_{\mathrm{col}}, B_{\mathrm{col}} + W_{\mathrm{piv}}) \ge C_{\triangle}$ (\texttt{asymmetric\_\allowbreak budget\_\allowbreak global\_\allowbreak lower\_\allowbreak bound});
+(ii) under the standard degree-$(r-1)$ algebraic sieve-element loss scaling ($r \ge 3$), the squared terminal factor satisfies $(r-1)/r > 1/2$ (\texttt{linear\_\allowbreak sieve\_\allowbreak elements\_\allowbreak optimal});
+(iii) aspect-ratio skewness $L[\sigma]$ cancels identically against Minkowski-balanced polynomial coefficient log-heights $c_{\tilde{j}} = \frac{1}{\kappa} - (\tilde{j} - \frac{\kappa}{2})\sigma$ (\texttt{skewed\_\allowbreak box\_\allowbreak monomial\_\allowbreak invariance});
+(iv) internal special-$\mathfrak{q}$ recursion inside a single winning field at $a < B$ satisfies $\frac{1/\kappa + \kappa(a+B)/2}{3a} > \frac{1/\kappa + \kappa B}{3B}$ (\texttt{internal\_\allowbreak tree\_\allowbreak subcutoff\_\allowbreak strictly\_\allowbreak worse}); and
+(v) whenever drawing $H > 0$ unpeeled pivots from an unconfined pool ($\mu + a_0 > B$) introduces $c_{\mathrm{new}} \ge 2$ unshared algebraic columns per pivot, net column growth strictly exceeds pivot count (\texttt{oversized\_\allowbreak pool\_\allowbreak column\_\allowbreak deficit}), whereas lazy one-pass unary anchor instantiation introduces exact $1$-for-$1$ upper-triangular anchor row/column pairs without any column deficit.
+
+\subsection{Deterministic obstructions to dense \texorpdfstring{$\FF_2$}{F\_2} block-matrix corank bounds}
+
+Why did we close the $C_{\triangle} \to C_m$ gap via lazy upper-triangular unary anchor peeling rather than proving $\dim_{\FF_2}\mathcal{A}_K \le L[0.75]$ in \eqref{eq:annihilator} for dense Coppersmith pooling? Consider $K$ blocks $[R_k \mid A_k]$ over $\FF_2$, where $R_k = R_{\mathrm{full}}|_{\Omega_k}$ restricts a fixed shared dictionary $R_{\mathrm{full}} \in \FF_2^{U \times V}$ to subset $\Omega_k \subseteq U$ ($U = \bigcup_{k=1}^K \Omega_k$), $A_k \in \FF_2^{\Omega_k \times N_k}$ is block $k$'s private algebraic matrix, and $W = \sum_{k=1}^K W_k \subseteq \FF_2^V$ with $W_k = \{u^\top R_k : u^\top A_k = 0\}$ is the pooled exported rational subspace.
+
+\begin{proposition}[Exact shared-dictionary codimension and deterministic zero-export obstructions]\label{prop:f2-obs}
+\leavevmode
+\begin{enumerate}
+  \item[\textup{(a)}] Let $Q := R_{\mathrm{full}}|_U$ ($r_U := \operatorname{rank}_{\FF_2} Q$) and $L_U := \{f \in \FF_2^U : f|_{\Omega_k} \in \operatorname{col}_{\FF_2}(A_k)\;\forall k \le K\}$. Then
+  \begin{equation}\label{eq:codim-exact}
+  \begin{aligned}
+    \codim_{\FF_2}(W) &\;=\; V - r_U + \dim_{\FF_2}\!\big(\operatorname{col}_{\FF_2}(Q) \cap L_U\big), \\
+    \dim_{\FF_2}(W_k) &\;\ge\; \big(\operatorname{rank}_{\FF_2}(R_k) - \operatorname{rank}_{\FF_2}(A_k)\big)_+.
+  \end{aligned}
+  \end{equation}
+  \item[\textup{(b)}] For every row weight $w \ge 2$, every prescribed target Tanner girth $2g \ge 6$, and arbitrarily large dimensions $M, N_k, V$ in the subcritical-aspect regime $N_k > \frac{w}{2}M$ (matching Coppersmith's $L[2b_{\mathrm{copp}} - 3\eta_{\mathrm{copp}}] \ll L[a_{\mathrm{copp}}]$ relations versus active algebraic columns per field), there exist explicit $w$-regular private matrices $A_k$ and $w$-sparse shared blocks $R_k$ such that every active column of $A_k$ has weight $2$ ($100\%$ in the $2$-core), any two rows overlap in $\le 1$ private coordinate, the bipartite Tanner graph of $A_k$ has girth $\ge 2g$, and $\operatorname{rank}_{\FF_2}(A_k) = M - \lfloor M / m_0(w,g)\rfloor$ (with $m_0(w,3) = w + 1$, giving $\operatorname{rank}_{\FF_2}(A_k) = M - \lfloor M/(w+1)\rfloor$ at girth $6$, and $m_0(w,g) = \Theta_{w,g}(1)$ via even-order $w$-regular graphs of girth $\ge g$), yet $W_k = \{0\}$ for every $k$ ($\codim_{\FF_2}(W) = V$).
+  \item[\textup{(c)}] Even when $\operatorname{rank}_{\FF_2}(Q) = V$ and every block of row weight $\le w$ operates in the supercritical regime $M > N_k$ with $\dim_{\FF_2}(W_k) = \lfloor V/w \rfloor = \Theta(M)$ ($M \asymp V$), deterministic private-column alignment across all $K$ blocks can trap $\dim_{\FF_2}(\sum_{k=1}^K W_k) = \lfloor V/w \rfloor$ ($\codim_{\FF_2}(W) = V - \lfloor V/w \rfloor$). Moreover, if $F_0$ and $G$ in $F_k = F_0 + G\cdot H_k$ share a nonconstant primitive binary factor $D(X,Y)$ whose prime divisors $p \in \mathcal{P}_D \subset \{1,\dots,V\}$ appear only through $D(a,b)$ on $\Omega_k$, then every $u \in \ker_{\FF_2}(A_k^\top)$ satisfies $\sum_{x \in \Omega_k} u_x \operatorname{ord}_p(D(x)) \equiv 0 \pmod 2$ for each unramified $p \in \mathcal{P}_D$, forcing $\codim_{\FF_2}(W) \ge |\mathcal{P}_D|$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (a), $\psi \in W^\perp \Longleftrightarrow (Q\psi)|_{\Omega_k} = R_k\psi \in (\ker A_k^\top)^\perp = \operatorname{col}_{\FF_2}(A_k)$ for all $k \Longleftrightarrow Q\psi \in \operatorname{col}_{\FF_2}(Q) \cap L_U$; apply rank--nullity to $Q : \FF_2^V \to \operatorname{col}_{\FF_2}(Q)$, and apply $\dim(R_k^\top(\ker A_k^\top)) \ge \dim\ker A_k^\top - \dim\ker R_k^\top \ge (|\Omega_k| - \operatorname{rank} A_k) - (|\Omega_k| - \operatorname{rank} R_k)$ per block. For (b), let $G_0$ be a connected $w$-regular graph of girth $\ge g$ on an even number $m_0(w,g)$ of vertices (taking $G_0 = K_{w+1}$ with $m_0 = w+1$ when $w+1$ is even and $g = 3$, or a bipartite $w$-regular Erd\H{o}s--Sachs graph of girth $\ge g$ on $m_0(w,g)$ vertices for general $(w,g)$); take $B = \lfloor M / m_0(w,g)\rfloor$ vertex-disjoint copies of the vertex--edge incidence matrix of $G_0$ in $A_k$ (row weight $w$, column weight $2$, pairwise row overlap $\le 1$, Tanner girth $\ge 2g$, and unique component left-kernel vector $1_{V(G_{0,b})}$), pad any $< m_0(w,g)$ remainder rows with disjoint weight-$w$ rows on fresh columns, and pair the $m_0(w,g)$ rows of each copy in $R_k$ into $m_0(w,g)/2$ identical pairs so $1_{V(G_{0,b})}^\top R_k = 0$ for every $b$. For (c), set $N_k := V$ and partition $\{1,\dots,V\}$ into $\lfloor V/w\rfloor$ pairwise disjoint $w$-blocks $S_1,\dots,S_{\lfloor V/w\rfloor}$. In each block $k$, form $M = 2\lfloor V/w\rfloor + V$ rows of $[R_k \mid A_k]$ as follows: first, for each $j \in \{1,\dots,\lfloor V/w\rfloor\}$, place two rows equal to $1_{S_j}$ in $R_k$ with \emph{no} private entries (all zeros) in $A_k$, so each of these $2\lfloor V/w\rfloor$ rows has weight $w$ in $R_k$ and $0$ in $A_k$, lies individually in $\ker_{\FF_2}(A_k^\top)$, and exports $1_{S_j} \in W_k$; second, append the $V$ unit rows $e_1,\dots,e_V$ of weight $1 \le w$ in $R_k$ paired with the $V \times V$ identity matrix $I_V$ across the $N_k = V$ private columns of $A_k$ (each killed in $\ker_{\FF_2}(A_k^\top)$ by its unique private singleton column). Because $I_V$ has full rank $V$ while the first $2\lfloor V/w\rfloor$ rows of $A_k$ vanish, $\ker_{\FF_2}(A_k^\top)$ is supported purely on those first $2\lfloor V/w\rfloor$ coordinates, yielding $W_k = R_k^\top(\ker_{\FF_2} A_k^\top) = \operatorname{span}_{\FF_2}\{1_{S_1},\dots,1_{S_{\lfloor V/w\rfloor}}\}$ and $\dim_{\FF_2}(W_k) = \lfloor V/w\rfloor$ for every $k$. Across all $K$ blocks, $\operatorname{rank}_{\FF_2}(Q) = V$ and $M = 2\lfloor V/w\rfloor + V > V \ge N_k$, yet $W = \sum_{k=1}^K W_k = \operatorname{span}_{\FF_2}\{1_{S_1},\dots,1_{S_{\lfloor V/w\rfloor}}\}$ has $\dim_{\FF_2}(W) = \lfloor V/w\rfloor$ and $\codim_{\FF_2}(W) = V - \lfloor V/w\rfloor$. The final statement follows because $D(x) \mid F_k(x)$ forces each prime $p \mid D(x)$ unramified in $F_k / D$ to contribute identical parity in $R_k$ and in $A_k$'s $D$-factor columns.
+\end{proof}
+
+Proposition~\ref{prop:f2-obs} shows that no purely combinatorial $2$-core, bounded-overlap, or high-girth condition on dense $\FF_2$ blocks implies small shared corank. By contrast, lazy one-pass unary anchor peeling extracts only valuation-$1$ upper-triangular pivots and requires \emph{zero} kernel cycles inside any $A_k$.
+
+\section{Analytic, Probabilistic, and Bit-Complexity Proofs under \texorpdfstring{$\mathrm{RH} + \text{Dirichlet }\mathrm{GRH}$}{RH + Dirichlet GRH}}\label{sec:ledger}
+
+We now establish that Stages~1--4 of Section~\ref{sec:alg} succeed with probability $\ge 1/2$ per outer epoch and execute within $L_N[1/3,\, 2B + o(1)]$ bit operations assuming $\mathrm{RH}$ and primitive Dirichlet $\mathrm{GRH}$ together with the cited results of \cite{CT26,Bro26,Sul26}.
+
+\subsection{Input reduction, Cureton--Thorner probes, and genus-two smoothness extraction}
+
+\begin{proposition}[Input reduction from arbitrary $N \ge 2$ to admissible composites]\label{prop:preproc}
+Every integer $N \ge 2$ is reduced to finitely many admissible odd composites $M$ ($\gcd(M,6) = 1$, $\omega(M) \ge 2$, and smallest prime divisor $> Y_0 := L_M[1/3, 1/3]$) plus certified prime factors in expected bit operations $L_N[1/3, 1/3 + o(1)] \ll L_N[1/3, C_m]$. Moreover, every coprime nontrivial split $M = uv$ ($1 < u, v < M$, $\gcd(u,v) = 1$) admits an invertible $2$-torsion switch ideal $U = (u + \theta, -3v + \theta)$ in $\Pic(\ZZ[\sqrt{-3M}])$ without any $M \bmod 4$ or $M \bmod 8$ congruence restriction.
+\end{proposition}
+\begin{proof}
+Strip factors of $2$ and $3$ and trial-divide up to $Y_0 = L_N[1/3, 1/3]$ in $L_N[1/3, 1/3 + o(1)]$ bit operations; at each recursive node $M > 1$, run exact-$k$-th-root extraction ($2 \le k \le \lceil\log_2 M\rceil$) and deterministic polynomial-time primality testing (AKS \cite[Section~7]{Bro26}). For any coprime split $M_0 = uv$, Proposition~\ref{prop:switch} gives $U^2 = (\alpha)$ in $\ZZ[\theta] = \ZZ[\sqrt{-3M_0}]$ with $\alpha = u - 3v + 2\theta \ne 0$, so $U^{-1} = \alpha^{-1} U$ is an explicit fractional inverse in $\Pic(\ZZ[\sqrt{-3M_0}])$.
+\end{proof}
+
+Upfront prime-splitting probe tables across all $1 + n_b + n_b K$ fields of growing degree $d_f = \lfloor \kappa_f(\log N/\allowbreak\log\log N)^{1/3}\rfloor$ ($\kappa_f \le 1.45$) use the unconditional Cureton--Thorner zero-free region $\Re s > 31/32$ \cite{CT26} at total setup cost $(1 + n_b)L[B + o(1)] + n_b L[\mu]\allowbreak(d_3!\operatorname{poly}(n_b) + L[a_0 + o(1)]) = L[B + o(1)] \ll L[2B]$ (since $d_3! = L[\kappa/3 + o(1)] \le L[0.49 + o(1)]$). Smoothness extraction at all $L_N[1/3, c]$-scale cutoffs ($L[R_{\mathrm{aux}}]$, $L[P_{L-1}]$, $L[P_{j-1}]$, and $L[a_{1,L}]$ in Section~\ref{sec:alg}) invokes solely the all-input Lenstra--Pila--Pomerance genus-two Jacobian extractor \cite{LPP93,LPP02} (\cite[Appendix~C.3]{Bro26}) under primitive Dirichlet $\mathrm{GRH}$ at cost $\exp(O((\log N)^{1/6}(\log\log N)^{5/6})) = L_N[1/3, o(1)]$ per call, avoiding elliptic-curve Hasse-interval estimates altogether. In Stage~1's $L_N[2/3]$-scale $10$-screen norm filter and high-cutoff main-field step (Appendix~\ref{app:screen10}), the $\sqrt{2/(3 x_{10})}$ exponent invokes \cite[Appendix~C.2 and~C.4]{Bro26}'s fast elliptic gate, whose Hasse-interval smooth-order density bound is derived in \cite[Appendix~C.2]{Bro26} under ordinary $\mathrm{RH}$ for $\zeta(s)$ via a $j$-fold single-prime-band Fourier convolution and Parseval offset average (rather than \cite{Sul26}'s supplement Euler-product bound~(7); see Section~\ref{sec:ai}).
+
+\subsection{Four-link proof of one-pass anchor coverage and Stage-3 hit concentration}
+
+The key analytic step of Theorem~\ref{thm:main} is showing that for every band $j \in \{1,\dots,L\}$ and every prime $q \in (L[P_{j-1}], L[P_j]]$, a single shared-root sub-pool $\mathcal{F}^{(m)}$ simultaneously produces an $L[a_{1,j}]$-smooth Stage-3B source hit $(a^*, b^*, k^*)$ \emph{and} covers every non-exceptional odd-valuation degree-$1$ prime ideal dividing $(F_{m,k^*}(a^*, b^*))$ in $(L[a_0], L[a_{1,j}]]$ inside the Stage-3A pass-$1$ bulk table with $\gpf_{\min} \le L[P_{j-1}]$. We summarize the four analytic links here and give their full derivations in Appendix~\ref{app:analytic}:
+
+\paragraph{Link 1 (Cartesian prime-denominator strips and source-to-bulk slope coupling under $\mathrm{RH} + \text{Dirichlet }\mathrm{GRH}$).}
+Restricting $b$ to primes in $I_b := (\frac{1}{2}V, \frac{3}{4}V]$ and $v = r_{3,m} b - Q_{3,m} a$ to $[\frac{1}{16}M_3 V, \frac{1}{8}M_3 V]$ avoids both modulus-$q Q_{3,m}$ short-box progression barriers and composite-$b$ hyperplane traps:
+\begin{enumerate}
+  \item Fix prime $Q = Q_{3,m} \in (\frac{3}{4}M_3, M_3]$ ($q \nmid Q$) and expand the congruence $q v_q \equiv r b \pmod Q$ over $r = r_{3,m} \in (\frac{1}{2}M_3, \frac{3}{4}M_3]$ using a nonnegative Fej\'er/Riesz short-interval majorant and multiplicative characters $\chi \pmod Q$ (Lemma~\ref{lem:strip-var} in Appendix~\ref{app:link1}). Crucially, we apply primitive Dirichlet $\mathrm{GRH}$ \emph{only to the prime sum} $\big|\sum_{b \in I_b\text{ prime}}\chi(b)\big| \ll V^{1/2}(\log(V Q))^2$ for $\chi \ne \chi_0$ (which incurs no $Q^\varepsilon$ factor and requires no smooth-number character-sum hypothesis), while bounding $\sum_{\chi \ne \chi_0}\big|\sum_{v \in I_{v,q} \cap S_y}\overline{\chi}(v)\big|^2$ by \emph{Parseval's identity} modulo $Q$. On the Stage-3B source strip \eqref{eq:cartesian-source}, $|I_{v,q}| = \frac{M_3 V_j}{16 q} < Q$, so all $v \in I_{v,q}$ are distinct modulo $Q$ and relative variance is $\ll L[-(B - \frac{1}{3\kappa P_{j-1}}) + o(1)] \le L[-0.70 + o(1)]$; on the Stage-3A bulk strip \eqref{eq:cartesian-bulk}, any nonzero difference $0 < |v_1 - v_2| \le \frac{1}{16}M_3 V_{\mathrm{bulk}} < (\frac{3}{4}M_3)^2$ is divisible by at most one prime $Q \in (\frac{3}{4}M_3, M_3]$, giving $(Q,r)$-averaged relative variance $\ll L[-B + o(1)] \le L[-0.95 + o(1)]$. Across $n_b = \lceil\log_2 N\rceil$ independent sub-pools, the probability that any prime $q \le L[R_{\mathrm{aux}}]$ lacks a good sub-pool is at most $\pi(L[R_{\mathrm{aux}}])\cdot L[-0.70]^{n_b} \ll N^{-\omega(1)}$.
+  \item For a source survivor $(a^*, b^*)$ at band $j$ (counted by $Z_{\mathrm{src},1}$) and a degree-$1$ prime ideal $(k^*, q', s')$ ($L[a_0] < q' \le L[a_{1,j}]$), let $\mathcal{B}_q$ count source hits falling on slopes $s' \equiv a^*(b^*)^{-1} \pmod{q'}$ whose Stage-3A progression $a \equiv s' b \pmod{q'}$ under-produces $L[P_{j-1}]$-smooth bulk pairs. By Cauchy--Schwarz over slopes modulo $q'$ (Appendix~\ref{app:link1}),
+  \[
+    \frac{\mathcal{B}_q}{\mathbb{E} Z_{\mathrm{src},1}}
+    \;\ll\; L\!\left[-\left(3B - 2 a_{1,j} - \frac{2}{3\kappa P_{j-1}}\right) + o(1)\right]
+    \;\le\; L\!\left[-\frac{2}{5} + o(1)\right] \;=\; o(1)
+  \]
+  by the coupling inequality $2 a_{1,j} + \frac{2}{3\kappa P_{j-1}} + \frac{2}{5} \le 3B$ verified in \texttt{Coppersmith}\allowbreak\texttt{Unary}\allowbreak\texttt{Peeling.lean}.
+\end{enumerate}
+
+\paragraph{Link 2 (Untruncated discrete-Gaussian TV comparison and $1$-ancestor Vandermonde conditioning).}
+Before any conditioning, replace each clipped shift vector $Z_{m,k}$ by an untruncated discrete Gaussian $\widetilde{Z}_{m,k} \sim D_{\ZZ^{d_3}, \sigma_Z}$ with $\sigma_Z = \lceil\exp((\log N)^{3/5})\rceil$ at total-variation cost $\le 2 n_b K d_3 e^{-\pi n_b^2} = o(N^{-\omega(1)})$ across all $n_b K$ polynomials. Because one-pass ($M = 1$) peeling suffices, we condition $\widetilde{Z}_{m,k}$ on a \emph{single} source evaluation $\mathcal{E}_1 := \{F_{m,k}(P^*) = w^*\}$ ($P^* = (a^*, b^*)$, $\max(|a^*|,|b^*|) =: V_* \asymp V_j$, $v_i(a,b) = a^i b^{d_3 - 1 - i}$):
+\begin{enumerate}
+  \item Writing $h^* := (w^* - F_{0,m}(P^*))/(2 G_{3,m}(P^*)) = \langle \widetilde{Z}_{m,k}, v(P^*)\rangle$ with $|h^*| \le \Lambda_0 \sigma_Z \|v(P^*)\|_2$ ($\Lambda_0 \le \sqrt{d_3}\,n_b$), orthogonal projection onto $v(P^*)^\perp$ shifts the conditional continuous Gaussian mean of $\langle \widetilde{Z}_{m,k}, v(P_1)\rangle$ at any bulk point $P_1 = (a_1, b_1)$ ($V_1 \asymp V_{\mathrm{bulk}}$) by $h^* \frac{\langle v(P_1), v(P^*)\rangle}{\|v(P^*)\|_2^2}$, bounded in magnitude by $|h^*|\frac{\|v(P_1)\|_2}{\|v(P^*)\|_2} \le \Lambda_0 \sigma_Z \|v(P_1)\|_2$: $\|v(P^*)\|_2$ cancels directly between $|h^*|$ and the denominator, keeping $|F_{m,k}(P_1)| \le \Lambda[\frac{1}{\kappa} + \kappa B + o(1)]$.
+  \item For any two non-collinear primitive bulk survivors $P_1, P_2$ non-collinear with $P^*$ ($\Delta_{u,v} := a_u b_v - a_v b_u \ne 0$, $|\Delta_{1,2}| \le 2 V_{\mathrm{bulk}}^2$), choosing B\'ezout linear forms $\ell_a(X,Y) = u_a X + w_a Y \in \ZZ[X,Y]_1$ with $\ell_a(P_a) = 1$ ($a \in \{1,2\}$) yields explicit integer degree-$(d_3 - 1)$ forms $A_1 = (a_* Y - b_* X)(a_2 Y - b_2 X)\ell_1^{d_3 - 3}$ and $A_2 = (a_* Y - b_* X)(a_1 Y - b_1 X)\ell_2^{d_3 - 3}$ vanishing at $P^*$ with diagonal evaluations $(A_1(P_1), A_1(P_2)) = (\Delta_{*,1}\Delta_{2,1}, 0)$ and $(A_2(P_1), A_2(P_2)) = (0, \Delta_{*,2}\Delta_{1,2})$ (Lemma~\ref{lem:vandermonde-poisson} in Appendix~\ref{app:link23}). Hence the conditional lattice coset $\mathcal{L}_{12}$ of $(H(P_1), H(P_2))$ given $H(P^*) = h^*$ contains a rectangular sublattice of step sizes $\le |\Delta_{*,a}\Delta_{1,2}| \le 4 V_* V_{\mathrm{bulk}}^3 = L[\frac{7}{2}B + \frac{1}{2}P_j + o(1)]$. Setting $z := (\log N)^{1/2}$ and $Q_z := \prod_{p \le z} p^{\lfloor 2\log z/\log p\rfloor} = \exp((2 + o(1))(\log N)^{1/2}) \ll \sigma_Z$, Banaszczyk--Poisson summation on $Q_z \Lambda_{12}^0$ equidistributes every residue class of $\mathcal{L}_{12} / Q_z \Lambda_{12}^0$ within relative error $\exp(-\exp((2 - o(1))(\log N)^{3/5}))$, while the conditional bivariate Gaussian correlation satisfies $\sqrt{1 - \rho_{12\mid *}^2} \asymp |\Delta_{1,2}| / V_{\mathrm{bulk}}^2$ (leaving only $O(|\mathcal{S}| L[o(1)])$ near-collinear pairs).
+\end{enumerate}
+
+\paragraph{Link 3 (Mandatory smooth content factorization and bivariate progression variance).}
+On each degree-$1$ slope progression $a \equiv s' b \pmod{q'}$ in Stage~3A, write $F_{m,k}(a,b)/q' = c_1 + h_1 K_1 w$ along $1$-dimensional rational-survivor fibers ($w \in I_1$). Pre-existing $L[a_0]$-smooth mandatory content $t_{0,1} := \gcd(c_1, h_1 K_1)$ satisfies $P^+(t_{0,1}) \le L[a_0]$; factoring $t_{0,1}$ out preserves $\mathbf{1}_{S_{y_0}}(t_{0,1}\tilde{u}) = \mathbf{1}_{S_{y_0}}(\tilde{u})$ identically. Let $Z_{\mathrm{anc}}(\mathfrak{p})$ count Stage-3A pass-$1$ unary anchor hits for $\mathfrak{p}$, and let $Z'_{\mathrm{anc}}(\mathfrak{p})$ be the corresponding sum of small-prime-content conditional expectation proxies $g_z(\tilde{u}) := \mathbb{E}[\mathbf{1}_{S_{y_0}} \mid \gcd(\tilde{u}, Q_z)]$ at $z = (\log N)^{1/2}$ and $Q_z = \prod_{p \le z} p^{\lfloor 2\log z/\log p\rfloor}$ (conditioning out all prime powers $\le z^2$). By Lemma~\ref{lem:vandermonde-poisson}(c) (Appendix~\ref{app:link23}), residual off-diagonal correlations from primes $p > z$ or prime powers $p^e > z^2$ contribute $O(z^{1 - 2\beta_0}/\log z) = O((\log N)^{-1/2 + o(1)})$, giving
+\[
+  \frac{\mathbb{E}\!\left[(Z_{\mathrm{anc}}(\mathfrak{p}) - Z'_{\mathrm{anc}}(\mathfrak{p}))^2 \;\middle|\; \mathcal{E}_1\right]}{\big(\mathbb{E}[Z_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1]\big)^2}
+  \;=\; \frac{1}{\mathbb{E}[Z_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1]} + O\!\big((\log N)^{-1/2 + o(1)}\big)
+  \;=\; o\!\left(\frac{1}{d_3}\right),
+\]
+since $\mathbb{E}[Z_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1] \ge L[+m_k] \gg \operatorname{poly}(\log N)$ and $Z'_{\mathrm{anc}}(\mathfrak{p}) = (1 + o(1))\mathbb{E}[Z_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1]$ by Link~2 equidistribution modulo $Q_z$. Because $|F_{m,k^*}(a^*, b^*)| \le \Lambda[\frac{1}{\kappa} + \kappa\frac{P_j + B}{2} + o(1)]$ has at most $\frac{\log|F_{m,k^*}(a^*, b^*)|}{a_0\ell(N)} = O((\log N/\log\log N)^{1/3}) = O(d_3)$ prime factors $> L[a_0]$, Chebyshev's inequality and a union bound over those $\le O(d_3)$ odd-valuation degree-$1$ prime ideals prove simultaneous Stage-3A anchor coverage with conditional probability $1 - O(d_3(\log N)^{-1/2 + o(1)}) = 1 - o(1)$ given $\mathcal{E}_1$.
+
+\paragraph{Link 4 (Good-setup-restricted conditional Paley--Zygmund boosting across $K = \lceil L[\mu] \rceil$ draws).}
+Fix $q \in (L[P_{j-1}], L[P_j]]$ and condition on a good rational address/strip setup $\mathcal{G}_q$ (holding with probability $1 - o(N^{-\omega(1)})$ by Link~1). For a single shift $F_{m,k}$, let $W_{\mathrm{raw},k}$ count $L[a_{1,j}]$-smooth, probe-admissible source hits on $\mathcal{S}_{\mathrm{rat}}(q)$, and let $W_{\mathrm{clean},k} \le W_{\mathrm{raw},k}$ count those hits whose odd-valuation pass-$1$ prime ideals in $(L[a_0], L[a_{1,j}]]$ are all covered in Stage~3A with $\gpf_{\min} \le L[P_{j-1}]$. By Links~1--3, restricting to $\mathcal{G}_q$ gives $\mathbb{E}[W_{\mathrm{raw},1} - W_{\mathrm{clean},1} \mid \mathcal{G}_q] = o(\mathbb{E}[W_{\mathrm{raw},1} \mid \mathcal{G}_q])$, so $m_* := \mathbb{E}[W_{\mathrm{clean},1} \mid \mathcal{G}_q] = (1 - o(1))\mathbb{E}[W_{\mathrm{raw},1} \mid \mathcal{G}_q]$ satisfies $K m_* \ge L[\eta_{\mathrm{hit}}]$ ($\eta_{\mathrm{hit}} = m_k > 0$), while $\mathbb{E}[W_{\mathrm{clean},1}^2 \mid \mathcal{G}_q] \le \mathbb{E}[W_{\mathrm{raw},1}^2 \mid \mathcal{G}_q] \le L[o(1)] m_* + (1 + o(1)) m_*^2$. Applying Paley--Zygmund to $W_{\mathrm{clean},1}$ and conditional independence of $(W_{\mathrm{clean},1},\dots,W_{\mathrm{clean},K})$ across the $K$ i.i.d.\ shifts $Z_{m,1},\dots,Z_{m,K}$ given the shared rational strip yields
+\[
+  \Pr\!\left(\sum_{k=1}^K W_{\mathrm{clean},k} = 0 \;\middle|\; \mathcal{G}_q\right)
+  \;=\; \big(1 - \Pr(W_{\mathrm{clean},1} \ge 1 \mid \mathcal{G}_q)\big)^K
+  \;\le\; \exp\!\Big(-L\!\left[\tfrac{1}{2}\eta_{\mathrm{hit}}\right]\Big).
+\]
+Union-bounding non-adaptively upfront over all $\pi(L[R_{\mathrm{aux}}]) \le L[R_{\mathrm{aux}}]$ primes $q \in (L[B], L[R_{\mathrm{aux}}]]$ bounds the total Stage-3 failure probability across all $L$ bands by $L[R_{\mathrm{aux}}]\exp(-L[\frac{1}{2}\eta_{\mathrm{hit}}]) = o(1)$.
+
+\subsection{Upper-triangular \texorpdfstring{$\FF_2$}{F\_2} pigeonhole, \texorpdfstring{$7/8$}{7/8} feasible marks, non-maximal \texorpdfstring{$U$}{U}-switch, and bit ledger}
+
+The linear-algebraic and CRT splitting guarantees of Stage~4 are completely unconditional and formalized in \texttt{UpperTriangularPigeonhole.lean} and \texttt{NonMaximalSwitch.lean}:
+
+\begin{proposition}[Corank-free upper-triangular pigeonhole and $7/8$ feasible marks]\label{prop:pigeonhole}
+Let $W_{\mathrm{low}}$ be an $\FF_2$-vector space with $\dim_{\FF_2} W_{\mathrm{low}} \le d_{\mathrm{col}}$, and let $P_0,\dots,P_{H-1} \in W_{\mathrm{low}} \times \FF_2^H$ satisfy $(P_r)_{2,r} = 1$ and $(P_r)_{2,q} = 0$ for all $0 \le r < q < H$ \textup{(}realized by the interleaved ordering \eqref{eq:interleaved-order}\textup{)}. Then every $y \in \FF_2^H$ admits a unique $u_{\mathrm{piv}} \subseteq \{0,\dots,H-1\}$ with $\sum_{r \in u_{\mathrm{piv}}} (P_r)_2 = y$; for any $R$ private vectors $v_0,\dots,v_{R-1} \in W_{\mathrm{low}} \times \FF_2^H$, at most $d_{\mathrm{col}} + 1$ indices fail to belong to the private support $S$ of an even-private-weight dependency ($\sum_{i \in S} v_i + \sum_{r \in u_{\mathrm{piv}}} P_r = 0$, $|S|$ even, $S \ne \emptyset$). Hence for $R \ge 8(d_{\mathrm{col}} + 1)$, at least $\frac{7}{8}R$ private indices are feasible Wiedemann marks.
+\end{proposition}
+
+\begin{proposition}[Non-maximal quadratic-order switch and multi-slot coin parity]\label{prop:switch}
+Let $N = u v$ with $1 < u, v < N$ and $\gcd(u, 3v) = 1$ \textup{(}$N$ need not be squarefree\textup{)}. In $\ZZ[\theta] = \ZZ[\sqrt{-3N}]$, the ideal $U = (u + \theta,\, -3v + \theta)$ satisfies $U^2 = (\alpha)$ with $\alpha = (u - 3v) + 2\theta$ and $\mathcal{N}(\alpha) = (u + 3v)^2$, where $(u + 3v) \equiv -(u - 3v) \pmod u$ and $(u + 3v) \equiv +(u - 3v) \pmod v$. For any nonempty active private support $S \subseteq \{0,\dots,R-1\}$, congruence $X^2 \equiv Y^2 \pmod N$ with $\gcd(2Y, N) = 1$, and switched root $(u - 3v) X' \equiv \pm(u + 3v) X \pmod N$, setting $X(c) := X$ if $\sum_{i \in S} c_i = 0$ in $\FF_2$ and $X(c) := X'$ if $\sum_{i \in S} c_i = 1$, at least $2^{R-1}$ \textup{(}half\textup{)} of all $2^R$ switch-coin vectors $c \in \FF_2^R$ yield $1 < \gcd(X(c) - Y, N) < N$.
+\end{proposition}
+
+Because every private row, Stage-2 pivot, Stage-3A lazy anchor row, and Stage-3B rational pivot row of the $(M_{\mathrm{priv}} + H) \times (1 + d_{\mathrm{col}} + H)$ matrix has Hamming weight $O(d_3 n_b)$ and $M_{\mathrm{priv}} + H = L[B + o(1)]$, sparse Wiedemann over $\FF_2$ takes $L[2B + o(1)]$ bit operations, and grouped Couveignes--Montgomery $2$-adic Hensel square-root extraction across active fields takes $\sum_{n_f > 0} O(d_f^2(n_f \log N)^2 + 8^{d_f}) = L[2B + o(1)]$ bit operations \cite[Appendix~E.3]{Bro26}. Dovetailing the computable rational single-pass schedules $B_k \downarrow b_{\mathrm{copp}}$ ($\varepsilon_k = 2^{-k}$, truncated at $2^k \le (\log N / \log\log N)^{1/6}$ so $n_b^{O(L_k)} = L[o(1)]$) via unary step countdowns and recursive factor splitting yields Theorem~\ref{thm:main}.
+
+\section{Finite Computational Verification and Lean~4.35 Formalization}\label{sec:experiments}
+
+\subsection{End-to-end finite trials, lazy two-tier anchor rank, and \texorpdfstring{$K$}{K}-field diagnostics}
+
+Four deterministic diagnostic groups in \texttt{scripts/\allowbreak run\_\allowbreak corank\_\allowbreak free\_\allowbreak experiments.py} (executed with no PRNG, $65$-digit decimal working precision, and $50$-decimal-place serialization) test the finite algebraic, schedule, and linear-algebraic mechanisms of the paper:
+\begin{enumerate}
+  \item \emph{$50$-digit algebraic constants and rational certificates:} Verifies $(x_c, C_m, b_{\mathrm{copp}}, a_{\mathrm{copp}}, \eta_{\mathrm{copp}}, \kappa_u)$ and $z_*^3 - 36z_* + 27 = 0$ to $< 10^{-54}$, the universal $M = 1$ slope excess $\frac{12 a_{\mathrm{copp}}\eta_{\mathrm{copp}}}{1.03} - \frac{\kappa_u}{2} \approx 0.5022 > 0.50$, all $12$ exact rational steps of Table~\ref{tab:peel12} at $2B_{\mathrm{peel}} = 1.9019$, and all $25$ exact rational steps of Table~\ref{tab:ladder25} at $2B_{\mathrm{sched}} = 1.9040$.
+  \item \emph{Lazy two-tier pass-$1$ unary anchor + rational pivot trial:} On shared-root cubics modulo $N = 101 \cdot 103 = 10403$ ($m_0 = 22$), Stage~3A harvests $61$ pass-$1$ unary anchors in $(23, 97]$; resolving $18$ Stage-3B rational pivots in $(29, 113]$ lazily instantiates only $16$ of the $61$ anchors, producing a $34 \times 34$ strictly upper-triangular two-tier pivot submatrix of exact $\FF_2$-rank $34/34$.
+  \item \emph{Squarefree and non-squarefree $U$-switch trials:} Across $N \in \{10403, 11663, 5491 = 17^2\cdot 19, 15341 = 23^2\cdot 29\}$ with zero bulk public rows, verifies $100\%$ upper-triangular pivot independence, even-private extraction at $R_{\min} = d_{\mathrm{col}} + 2$, $50.0\%$ exhaustive switch-coin splitting, and $100.0\% \ge 87.5\%$ feasible Wiedemann marks at $R = 8(d_{\mathrm{col}} + 1)$.
+  \item \emph{Shared-root dense corank diagnostic ($K = 1,\dots,12$):} Contrasts supercritical blocks (covered corank $5 \to 4 \to 1 \to 0$ by $K = 4$) against subcritical-per-field blocks where six of the nine under-determined fields export zero vectors ($\ker_{\FF_2} A_k^\top = \{0\}$ at $K \in \{1, 2, 3, 5, 9, 12\}$) while small-prime collisions still allow pooled rank closure by $K = 8$---showing that per-field subcriticality is necessary (whereas the adversarial $2$-core cycles of Proposition~\ref{prop:f2-obs} are also sufficient) for zero export.
+\end{enumerate}
+
+\subsection{Nine-module Lean~4.35 formalization summary}
+
+The nine Lean~4.35.0 modules listed below certify the algebraic, variational, rational-schedule, quadratic-order switch, and upper-triangular $\FF_2$-linear-algebra skeleton only; Links~1--4 (Section~\ref{sec:ledger} and Appendix~\ref{app:analytic}), Proposition~\ref{prop:ecap}(a), Proposition~\ref{prop:f2-obs}, Proposition~\ref{prop:preproc}, the $o(1)$ bookkeeping of Section~\ref{sec:alg}, and all character-sum, probe-table, genus-two, and multitape Turing-machine bounds are paper proofs without formal or human verification. All nine modules are machine-checked in Lean~4.35.0 against pinned Mathlib (\texttt{56a00585}) without \texttt{sorry} ($54$ exported \texttt{\#print axioms} checks, all depending solely on \texttt{[propext, Classical.choice, Quot.sound]}):
+\begin{itemize}
+  \item \texttt{CoppersmithConstants.lean} ($7$ checks): Exact Coppersmith constants \eqref{eq:copp-params}, smoothness balance equations, and global variational uniqueness of $C_m = ((92 + 26\sqrt{13})/27)^{1/3}$.
+  \item \texttt{Coppersmith}\allowbreak\texttt{UnaryPeeling.lean} ($9$ checks): Rate $E_{\mathrm{cap}}$ (Proposition~\ref{prop:ecap}(b)), global Coppersmith lower bound $C_m \le \max(2B_{\mathrm{col}},\, 2e_{\mathrm{bulk}})$ and exact uniqueness $(B_{\mathrm{col}}, e_{\mathrm{bulk}}, \kappa, a) = (b_{\mathrm{copp}}, b_{\mathrm{copp}}, \kappa_u, a_{\mathrm{copp}})$ (Theorem~\ref{thm:peeling}(c)), kernel-checked $12$-step rational peeling schedule at $2B_{\mathrm{peel}} = 1.9019$ (Table~\ref{tab:peel12}), and arbitrary-$\varepsilon$ single-pass ($M = 1$) schedules below $C_m + \varepsilon$ reusing $(\kappa_u, \eta_{\mathrm{copp}})$ with Stage-1 rate $< 1.897$ and Stage-2 contraction slope $< 2/5$ (Theorem~\ref{thm:peeling}(a)--(b)).
+  \item \texttt{TenScreenSchedule.lean} ($4$ checks): Stage-1 $10$-screen $\Pic(\ZZ[\sqrt{-3N}])$ + main-descent schedule ($< 1.896 < C_m$, Appendix~\ref{app:screen10}), continuous $(2/3)^{1/3} < b_{\mathrm{copp}}$ inequality, and Minkowski degree-$2$ exponent comparison.
+  \item \texttt{NonMaximalSwitch.lean} ($5$ checks): Non-maximal ideal square $U^2 = (u - 3v + 2\theta)$, ratio sign-flip instantiation, deterministic CRT dichotomy, and multi-slot coin-parity bijection (Proposition~\ref{prop:switch}).
+  \item \texttt{CorankFreeConstant.lean} ($6$ checks): Uniqueness and $7$-digit bounds for $z_*$ ($z^3 - 36z + 27 = 0$), closed forms for $G(z_*), B_{\triangle}, C_{\triangle}, R_{\triangle}$, $>90\%$ gap closure, and double-root identity \eqref{eq:double-root}.
+  \item \texttt{RelaxedAuxiliaryTree.lean} ($7$ checks): Stage-2 barrier $\frac{1}{B} + \frac{1}{R_{\mathrm{aux}}} \le \frac{9}{4}B^2$, optimal $\delta_u^* = \frac{3}{2}B$, and Stage~1--2 feasibility at $2B_{\mathrm{sched}} = 1.9040$ (Lemma~\ref{lem:stage2}(a)).
+  \item \texttt{MultiFieldRationalLadder.lean} ($3$ checks): Global symmetric unpeeled lower bound $2B \ge C_{\triangle}$ and kernel-checked $25$-step unpeeled rational ladder at $2B_{\mathrm{sched}} = 1.9040$ (Table~\ref{tab:ladder25}).
+  \item \texttt{CorankFreeOptimalityAudit.lean} ($7$ checks): Stage-2 slack (Lemma~\ref{lem:stage2}(b)), single-pool unpeeled $< C_{\triangle} + \varepsilon$ schedules, unconditional asymmetric-budget lower bound $\max(2B_{\mathrm{col}}, B_{\mathrm{col}} + W_{\mathrm{piv}}) \ge C_{\triangle}$, and the four loss-model inequalities (ii)--(v) of Section~\ref{sec:obstructions} (Proposition~\ref{prop:f2-obs} is a paper proof).
+  \item \texttt{UpperTriangularPigeonhole.lean} ($6$ checks): Upper-triangular pivot spanning, linear independence, and uniqueness over $\FF_2$, even-private pigeonhole, $|\mathrm{Bad}| \le d_{\mathrm{col}} + 1$ ($\ge 7/8$ feasible marks), and $\ge 1/2$ coin-splitting guarantee (Proposition~\ref{prop:pigeonhole}).
+\end{itemize}
+
+\section{Provenance and AI disclosure}\label{sec:ai}
+
+\begin{itemize}
+  \item \textbf{Author and responsibility.} Diana Sulmone directed this work, chose the research questions, supervised the mathematical and formal verification program, and decided to release it; she is the sole accountable human author and takes full responsibility for this manuscript. She did not independently check every paper-only step line by line. The project uses Lean~4.35 formalizations for the algebraic, variational, schedule, quadratic-order switch, and upper-triangular linear-algebraic statements listed in Section~\ref{sec:experiments}, deterministic computational diagnostics for finite parameter and matrix checks, and multi-agent AI review of the manuscript; the paper-only arguments have not received human peer review.
+  \item \textbf{Coordination.} Jarvis is an autonomous self-hosted AI research system directed by Diana Sulmone, who guided the research program, reviewed the arguments and formal verification, and takes full responsibility for this work. Jarvis coordinated the workflow: it assigned the research and verification jobs, dispatched the context-isolated mathematical consults, ran the air-gapped Lean replays and deterministic verification scripts, maintained the logs, and orchestrated the multi-agent independent review rounds. Predecessor preprint \cite{Sul26} was likewise directed by Diana Sulmone using GPT-6.2 Astra.
+  \item \textbf{Who did what (AI generation and mathematical consults).}
+  \begin{itemize}
+    \item \emph{Mathematics, Lean~4.35 formalization, code, and text:} Gemini~4 Carbon (Google, High effort) developed the two-stage corank-free multi-field architecture---both the unpeeled depressed-cubic baseline $C_{\triangle} = 1.903812586\dots$ ($z_*^3 - 36z_* + 27 = 0$) and the one-pass ($M = 1$) bulk unary anchor peeling reduction with lazy minimum-$\gpf$ instantiation achieving Coppersmith's $C_m = ((92 + 26\sqrt{13})/27)^{1/3} = 1.901883612\dots$---and wrote all nine Lean~4.35 modules, the deterministic verification suite \texttt{scripts/\allowbreak run\_\allowbreak corank\_\allowbreak free\_\allowbreak experiments.py}, and this manuscript (including Appendix~\ref{app:analytic}).
+    \item \emph{Arguments and stress-tests from context-isolated mathematical consults:} Nine context-isolated, air-gapped consult sessions ran GPT-6.3 Astra (OpenAI, through Codex at persistent/maximum reasoning effort) on standalone abstract problem formulations without the manuscript. Those consults supplied derivations and stress-tests that informed three parts of the paper: deterministic zero-export $\FF_2$ block-matrix constructions (Proposition~\ref{prop:f2-obs}, refined here in Round~2 to respect the bipartite Moore bound at arbitrary Tanner girth $2g \ge 6$), the bounded-multiplicity smooth-number rate $E_{\mathrm{cap}}$ and multi-pass Coppersmith lower bound $C_m \le \max(2B_{\mathrm{col}}, 2e_{\mathrm{bulk}})$ (Proposition~\ref{prop:ecap} and Theorem~\ref{thm:peeling}(c)), and the conditioning/variance architecture of Section~\ref{sec:ledger}. Gemini~4 Carbon integrated these components, proved the universal-pool single-pass ($M = 1$) sufficiency, uniqueness, and explicit $12$-step $1.9019$ certificate in Lean~4.35 (\texttt{Coppersmith}\allowbreak\texttt{UnaryPeeling.lean}), designed the minimum-$\gpf$ interleaved upper-triangular pivot ordering \eqref{eq:interleaved-order}, and supplied the prime-GRH Parseval and B\'ezout diagonal-sublattice proofs in Appendix~\ref{app:analytic}.
+  \end{itemize}
+  \item \textbf{Machine checks and companion artifacts.} The deterministic diagnostic script \texttt{anc/\allowbreak run\_corank\_free\_\allowbreak experiments.py} and its output \texttt{anc/\allowbreak corank\_free\_\allowbreak experiments.json} are bundled directly in the preprint source archive and were re-run from a clean state with unconditionally enforced runtime checks. All nine Lean~4.35.0 modules ($54$ \texttt{\#print axioms} checks, zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, zero \texttt{native\_decide}) were compiled and replayed twice locally from clean scratch states inside an air-gapped Bubblewrap sandbox against pinned Mathlib commit \texttt{56a00585} (\texttt{56a00585\allowbreak 5ea17e0b\allowbreak 0958f73e\allowbreak c801ae14\allowbreak 0b0a1679}), producing bit-identical \texttt{.olean} SHA-256 digests and reporting exclusively \texttt{[propext,\allowbreak\ Classical.choice,\allowbreak\ Quot.sound]}; the companion repository package \texttt{corank-free-}\allowbreak\texttt{multifield-}\allowbreak\texttt{factoring/} (containing \texttt{CHECKS.md}, \texttt{code/}\allowbreak\texttt{lean-}\allowbreak\texttt{toolchain}, \texttt{code/}\allowbreak\texttt{lakefile.}\allowbreak\texttt{toml}, the nine Lean modules under \texttt{code/lean/}, the replay logs \texttt{replay-}\allowbreak\texttt{pass1.log} and \texttt{replay-}\allowbreak\texttt{pass2.log}, \texttt{results/}\allowbreak\texttt{corank\_}\allowbreak\texttt{free\_}\allowbreak\texttt{experiments.json}, and \texttt{review/}) is not part of release \texttt{4.0.1} of \texttt{sulmone/}\allowbreak\texttt{ai-research} and will be published there upon acceptance/public release of this work. Links~1--4 (Section~\ref{sec:ledger} and Appendix~\ref{app:analytic}), Proposition~\ref{prop:ecap}(a), Proposition~\ref{prop:f2-obs}, Proposition~\ref{prop:preproc}, Section~\ref{sec:alg}'s asymptotic $o(1)$ bookkeeping, and all analytic smoothness, character-sum, probe-table, genus-two, and Turing-machine complexity proofs are paper proofs, not formalized in Lean.
+  \item \textbf{Multi-agent independent review.} Independent AI reviewers audited the manuscript, finite diagnostics, and Lean~4.35 crosswalk in two dated rounds on 17~December 2026 (reports and point-by-point dispositions are prepared for public release in the companion \texttt{review/} archive):
+  \begin{itemize}
+    \item \emph{Round~1 ($M = 0$ baseline revision at $C_{\triangle} = 1.9038126$, $8$ Lean modules):} Gemini~4 Neon (Google, High effort; $10$ findings) and DeepSeek-V4.1-Flash-1214 (DeepSeek, High effort; $12$ findings) independently audited the initial baseline package; all $22$ findings were resolved (\texttt{review/DEFENSE-REFEREES.md}) prior to developing the $M = 1$ closure.
+    \item \emph{Round~2 ($M = 1$ Coppersmith $C_m = 1.901883612\dots$ manuscript and $9$-module Lean~4.35 suite):} Four context-isolated reviewer sessions across four model vendors audited the sealed $C_m$ candidate package: Claude Fable~5.2 (Anthropic, High effort; $31$ findings), Gemini~4 Neon (Google, High effort; $10$ findings), DeepSeek-V4.1-Flash-1214 (DeepSeek, High effort; full $9$-module and manuscript audit), and GPT-6.3 Astra (OpenAI, High effort; declined technical cryptanalytic validation of general integer factoring on policy grounds and conducted a standalone publication-integrity, provenance, reproducibility, and AI-disclosure audit yielding $13$ findings). All three technical seats independently confirmed the exact constants, rational schedules, $9$-module Lean~4.35 proofs, ideal-level valuation soundness, and interleaved upper-triangularity, while converging on repairs applied in this final revision (\texttt{review/DEFENSE-V4-REFEREES.md}): replacing Link~1's Perron step by the prime-GRH Parseval proof of Lemma~\ref{lem:strip-var}, fixing the $\sigma_Z = \lceil\exp((\log N)^{3/5})\rceil$ versus $Q_z$ scale and $2$-point B\'ezout sublattice index in Lemma~\ref{lem:vandermonde-poisson}, regenerating Table~\ref{tab:peel12} directly from the JSON slacks, correcting Proposition~\ref{prop:f2-obs}(a)--(c), formalizing \texttt{global\_\allowbreak polynomial\_\allowbreak sieve\_\allowbreak coppersmith\_\allowbreak eq\_\allowbreak iff} and \texttt{upper\_\allowbreak triangular\_\allowbreak high\_\allowbreak unique} in Lean~4.35, and adding Appendix~\ref{app:analytic}. Note on vendor and model-family independence: Claude Fable~5.2 and DeepSeek-V4.1-Flash-1214 had zero prior involvement in authoring or consults; Gemini~4 Neon shares a vendor family with the authoring model Gemini~4 Carbon; and GPT-6.3 Astra shares a model family with the nine earlier mathematical consults across all three areas listed above.
+  \end{itemize}
+  \item \textbf{What is not established.} No human referee has peer-reviewed the paper-only arguments or audited the Lean~4.35 statements. All complexity bounds are asymptotic and conditional on $\mathrm{RH}$ for $\zeta(s)$ and $\mathrm{GRH}$ for primitive Dirichlet $L$-functions. In addition, upfront prime-splitting probe tables rely on the Dedekind zero-free region $\Re s > 31/32$ claimed unconditionally by Cureton--Thorner \cite{CT26}, and the single-field class-group walk, probe-table compilation, all-input genus-two smoothness wrapper, Stage-1 elliptic screen, bad-prime obstruction columns, and Couveignes--Montgomery Hensel root ledger build on \cite{Bro26} (and its predecessor \cite{Sul26}, whose root-admissibility and progression-spacing fixes \cite[Section~3]{Sul26} are incorporated in \cite[Appendix~H.1]{Bro26}); all three of \cite{CT26,Bro26,Sul26} are unrefereed preprints. Specifically regarding \cite{Sul26}'s red-team review (\texttt{review/redteam-t3} in \texttt{sulmone/ai-research}), which left an open uniformity finding on bound~(7) of \cite{Sul26}'s supplement (pointwise high-frequency cancellation for $\zeta(s,y)$ on $\Re s = 3/5$, $|t| \in [X^{1/20}, X]$ in elliptic-curve Hasse-interval screening): all $L_N[1/3, c]$-scale smoothness extractions in Stages~2, 3A, 3B, and Section~\ref{sec:alg-setup} route solely through the all-input Lenstra--Pila--Pomerance genus-two extractor \cite{LPP93,LPP02} (\cite[Appendix~C.3]{Bro26}) and have zero dependency on elliptic-curve Hasse-interval bounds, while Stage~1's $L_N[2/3]$-scale $10$-screen filter and $\mathrm{hi}_{\mathrm{alg}}$ term (Appendix~\ref{app:screen10}) invoke \cite[Appendix~C.2 and~C.4]{Bro26}'s fast elliptic gate, where \cite[Appendix~C.2]{Bro26} replaces supplement bound~(7) by a $j$-fold single-prime-band Fourier convolution and Parseval offset average under ordinary $\mathrm{RH}$ for $\zeta(s)$ (matching the alternative order-window route of \cite[Appendix~A]{Sul26}); that Stage-1 Hasse-interval proof in \cite[Appendix~C.2]{Bro26} (and its Lean~4.36 repository, which we have not independently kernel-replayed) remains unrefereed by human experts. These asymptotic bounds demonstrate no concrete speed-up at any practical cryptographic key size.
+\end{itemize}
+
+\appendix
+\section{Detailed Ten-Screen and Analytic Derivations}\label{app:analytic}
+
+\subsection{Explicit \texorpdfstring{$10$}{10}-screen \texorpdfstring{$\Pic(\ZZ[\sqrt{-3N}])$}{Pic(Z[sqrt(-3N)])} schedule definitions}\label{app:screen10}
+
+To make \texttt{TenScreenSchedule.lean} self-contained in the text, the rational Stage-1 parameters at reference threshold $A_{10} = \frac{950941}{1000000} < b_{\mathrm{copp}}$ are $\delta_{10} = \frac{409}{500}$, $x_{10} = \frac{23}{25}$, $\kappa_{10} = \frac{x_{10}}{\delta_{10}} = \frac{460}{409} > \frac{1}{2}$ ($2\kappa_{10} > 1$), $R_{10} = 100$, $\alpha_{\mathrm{box}} = \frac{5001}{10000}$, $v_{\mathrm{box}} = \frac{5099}{10000}$, $w_{\mathrm{box}} = \alpha_{\mathrm{box}} + v_{\mathrm{box}} = \frac{101}{100}$, $\theta_{\mathrm{hi}} = \frac{61}{50}$, $\theta_{\mathrm{lo}} = \frac{69}{20}$, and $u_{\mathrm{box}} = \frac{\alpha_{\mathrm{box}}}{\theta_{\mathrm{hi}}}$. Following \cite[Section~3.3, Section~6, and Appendix~A.1]{Bro26}, the main-field internal contraction margins and high/low special-$\mathfrak{q}$ work exponents are
+\begin{align*}
+  \eta_{0,10} &\;:=\; \frac{1 + \alpha_{\mathrm{box}}/\kappa_{10}}{\delta_{10}^3}, &
+  c_{1,10} &\;:=\; \frac{(\theta_{\mathrm{lo}} - w_{\mathrm{box}})A_{10}}{\delta_{10}} - \eta_{0,10} > 0, \\
+  c_{2,10} &\;:=\; \frac{w_{\mathrm{box}}(1 - \theta_{\mathrm{lo}}^{-1})A_{10}}{\delta_{10}} - \frac{\eta_{0,10}}{\theta_{\mathrm{lo}}} > 0, &
+  \mathrm{lo}_{\max} &\;:=\; \frac{\delta_{10}\theta_{\mathrm{lo}}}{3} + \frac{1}{3\delta_{10} R_{10}} < 0.945, \\
+  s_{I,10} &\;:=\; \frac{1 + \frac{\alpha_{\mathrm{box}} u_{\mathrm{box}}}{2\kappa_{10}}}{3\delta_{10} R_{10}}, &
+  s_{T,10} &\;:=\; \frac{1 + \frac{\alpha_{\mathrm{box}} - u_{\mathrm{box}}}{2\kappa_{10}}}{3\delta_{10} R_{10}}, \\
+  \mathrm{hi}_{\mathrm{raw}} &\;:=\; \frac{\delta_{10}\theta_{\mathrm{hi}}}{3} + \max(s_{I,10}, s_{T,10}) < 0.945, &
+  \mathrm{hi}_{\mathrm{alg}} &\;:=\; \frac{\delta_{10}\theta_{\mathrm{hi}}}{3} + \sqrt{\frac{2 u_{\mathrm{box}}}{3 x_{10}}} < 0.945,
+\end{align*}
+and the $10$ quadratic-order norm-screening windows ($t_j = j/10$, $z_j = j^2/385$, $\sum_{j=1}^{10} z_j = 1$) satisfy
+\[
+  \mathrm{screen}_{10}(j) \;:=\; (11 - j)\,\frac{100\,x_{10}}{3 \cdot 385} + \frac{j}{10}\sqrt{\frac{2}{3 x_{10}}} \;<\; 0.945
+  \qquad (1 \le j \le 10),
+\]
+giving $B + \max\{\mathrm{hi}_{\mathrm{alg}}, \mathrm{hi}_{\mathrm{raw}}, \mathrm{lo}_{\max}, \max_{1\le j\le 10}\mathrm{screen}_{10}(j)\} < 1.896$ at $B_{\mathrm{peel}} = 0.95095$ and $< 1.897$ across all $B \in (b_{\mathrm{copp}}, b_{\mathrm{copp}} + \frac{1}{2000}]$.
+
+\subsection{Proof of Link~1: Prime-GRH Parseval strip variance and slope coupling}\label{app:link1}
+
+\begin{lemma}[Rational strip concentration under $\mathrm{RH} + \text{primitive Dirichlet }\mathrm{GRH}$]\label{lem:strip-var}
+Let $y = L[P]$ ($P \in [B, R_{\mathrm{aux}}]$), let $S_y = \{n \ge 1 : P^+(n) \le y\}$, and let $\mathcal{P}_3$ be the primes $Q \in (\frac{3}{4}M_3, M_3]$.
+\begin{enumerate}
+  \item[\textup{(a)}] Fix a prime $q \in (L[P_{j-1}], L[P_j]]$ ($y = L[P_{j-1}]$) and any prime $Q \in \mathcal{P}_3$ ($q \nmid Q$). For uniform $r \in I_r := (\frac{1}{2}M_3, \frac{3}{4}M_3] \cap (\ZZ \setminus q\ZZ)$, let $\mathcal{N}_{\mathrm{src}}(q; Q, r)$ count pairs $(a, b)$ on \eqref{eq:cartesian-source} with $v_q = (r b - Q a)/q \in S_y$. Under $\mathrm{RH}$ and primitive Dirichlet $\mathrm{GRH}$, $\mathbb{E}_r[\mathcal{N}_{\mathrm{src}}(q; Q, r)] = L[B - \frac{1}{3\kappa P_{j-1}} + o(1)]$ and
+  \[
+    \frac{\operatorname{Var}_r\!\big(\mathcal{N}_{\mathrm{src}}(q; Q, r)\big)}{\big(\mathbb{E}_r[\mathcal{N}_{\mathrm{src}}(q; Q, r)]\big)^2}
+    \;\ll\; L\!\left[-\left(B - \frac{1}{3\kappa P_{j-1}}\right) + o(1)\right]
+    \;\le\; L[-0.70 + o(1)].
+  \]
+  \item[\textup{(b)}] On the Stage-3A bulk strip \eqref{eq:cartesian-bulk} ($q = 1$, $y = L[P_{L-1}]$), averaging over uniform $Q \in \mathcal{P}_3$ and $r \in (\frac{1}{2}M_3, \frac{3}{4}M_3] \cap \ZZ$ yields $\mathbb{E}_{Q,r}[\mathcal{N}_{\mathrm{bulk}}(Q, r)] = L[2B - \frac{1}{3\kappa P_{L-1}} + o(1)]$ and relative variance $\ll L[-B + o(1)] \le L[-0.95 + o(1)]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each prime $b \in I_b := (\frac{1}{2}V, \frac{3}{4}V]$ ($b < V \ll Q$, so $\gcd(b, Q) = 1$) and each $v \in I_{v,q} \cap S_y$ ($I_{v,q} := [\frac{1}{16q}M_3 V, \frac{1}{8q}M_3 V]$), the relation $r b - Q a = q v$ holds for a unique $a \in \ZZ$ if and only if $r \equiv q v b^{-1} \pmod Q$ (and $\gcd(a,b) = 1$ holds for all $b \ne q$ since $b > \frac{1}{2}V > y \ge P^+(v)$). Let $w_R : \ZZ/Q\ZZ \to [0, \infty)$ be a smooth Riesz/Fej\'er majorant of $\mathbf{1}_{I_r}$ supported in $(0, Q)$ with $\sum_{r \bmod Q} w_R(r) \le 2|I_r|$ and $\sum_{h \bmod Q} |\widehat{w}_R(h)| \le 4$. By Cauchy--Schwarz against the additive Fourier modes of $w_R$, the short-interval variance over $r \in I_r$ is at most $64$ times the full-period variance over $r \in (\ZZ/Q\ZZ)^\times$. Expanding $\mathbf{1}_{r \equiv q v b^{-1} \pmod Q}$ in the $\varphi(Q) = Q - 1$ Dirichlet characters $\chi \pmod Q$, the principal character $\chi_0$ gives $\frac{\pi(I_b)\,|I_{v,q}\cap S_y|}{Q - 1}$ (where $\pi(I_b) = (1+o(1))\frac{V}{4\log V}$ by $\mathrm{RH}$ and $|I_{v,q}\cap S_y| = |I_{v,q}| L[-\frac{1}{3\kappa P} + o(1)]$ since $|I_{v,q}| \ge \Lambda[\kappa^{-1} - o(1)]$), while orthogonality over $r \in (\ZZ/Q\ZZ)^\times$ gives
+\[
+  \frac{1}{Q - 1}\sum_{r \in (\ZZ/Q\ZZ)^\times}\!\left(\mathcal{N}^{\mathrm{full}}(Q,r) - \mu_{\mathrm{full}}\right)^2
+  \;=\; \frac{1}{(Q - 1)^2}\sum_{\chi \ne \chi_0 \pmod Q}\left|\sum_{b \in I_b\text{ prime}}\chi(b)\right|^2\left|\sum_{v \in I_{v,q}\cap S_y}\overline{\chi}(v)\right|^2.
+\]
+Since $Q$ is prime, every $\chi \ne \chi_0 \pmod Q$ is primitive, so primitive Dirichlet $\mathrm{GRH}$ applied to the \emph{prime} character sum yields $\max_{\chi \ne \chi_0}\big|\sum_{b \in I_b\text{ prime}}\chi(b)\big| \ll V^{1/2}(\log(V Q))^2 = V^{1/2}(\log N)^{O(1)}$. Pulling out this maximum and applying Parseval's identity across all $\chi \pmod Q$ to the $v$-sum gives
+\[
+  \frac{1}{Q - 1}\sum_{\chi \pmod Q}\left|\sum_{v \in I_{v,q}\cap S_y}\overline{\chi}(v)\right|^2
+  \;=\; |I_{v,q}\cap S_y| \;+\; \#\big\{(v_1, v_2) \in (I_{v,q}\cap S_y)^2 : v_1 \ne v_2,\; Q \mid (v_1 - v_2)\big\}.
+\]
+In~(a), $|I_{v,q}| = \frac{M_3 V_j}{16 q} \ll \frac{M_3}{16} < \frac{3}{4}M_3 < Q$, so the off-diagonal set is \emph{empty}; dividing $\frac{V_j(\log N)^{O(1)}}{Q}|I_{v,q}\cap S_y|$ by $\mu_{\mathrm{src}}^2 \asymp (\frac{V_j}{Q\log V_j}|I_{v,q}\cap S_y|)^2$ yields $\frac{Q(\log N)^{O(1)}}{V_j |I_{v,q}\cap S_y|} = L[-(B - \frac{1}{3\kappa P_{j-1}}) + o(1)] \le L[-0.70 + o(1)]$ (since $B > 0.9509$ and $\frac{1}{3\kappa P_{j-1}} \le 0.2501$). In~(b), $0 < |v_1 - v_2| \le \frac{1}{16}M_3 V_{\mathrm{bulk}} < (\frac{3}{4}M_3)^2$ (as $V_{\mathrm{bulk}} = L[B] \ll \Lambda[\kappa^{-1}] \asymp M_3$), so at most \emph{one} prime $Q \in \mathcal{P}_3$ ($\#\mathcal{P}_3 \asymp \frac{M_3}{4\log M_3}$) can divide $v_1 - v_2$; averaging over $Q \in \mathcal{P}_3$ bounds the off-diagonal expectation by $O(\frac{\log M_3}{M_3})|I_v\cap S_y|^2$, which after multiplying by $\frac{V_{\mathrm{bulk}}(\log N)^{O(1)}}{M_3}$ and dividing by $\mu_{\mathrm{bulk}}^2 \asymp (\frac{V_{\mathrm{bulk}}}{M_3\log V_{\mathrm{bulk}}}|I_v\cap S_y|)^2$ contributes $\frac{(\log N)^{O(1)}}{V_{\mathrm{bulk}}} = L[-B + o(1)]$ alongside the diagonal term $L[-(2B - \frac{1}{3\kappa P_{L-1}}) + o(1)]$.
+\end{proof}
+
+For Link~1(2), let $\mathcal{S}_{\mathrm{bad}}(q')$ be the set of slopes $s' \in (\ZZ/q'\ZZ)^\times$ for which Stage~3A's progression $a \equiv s' b \pmod{q'}$ yields fewer than $\frac{1}{2}\frac{|\mathcal{S}_{\mathrm{bulk},m}|}{q'}$ rational survivors. Partitioning $\mathcal{S}_{\mathrm{bulk},m}$ into residue classes of $a b^{-1} \pmod{q'}$ has variance at most $|\mathcal{S}_{\mathrm{bulk},m}|(1 + o(1))$ across slopes (since $b > \frac{1}{2}V_{\mathrm{bulk}} > q'$ is prime and distinct $v \equiv r b \pmod Q$ on a fixed-$b$ fiber have length $\frac{M_3 V_{\mathrm{bulk}}}{16} \gg Q q'$), so Chebyshev bounds $|\mathcal{S}_{\mathrm{bad}}(q')| \ll \frac{(q')^2}{|\mathcal{S}_{\mathrm{bulk},m}|}$. Meanwhile at most $O(1 + |\mathcal{S}_{\mathrm{rat}}(q)|/q')$ Stage-3B rational survivors fall in any single slope $\bmod\, q'$ (or via Cauchy--Schwarz across all $q' \le L[a_{1,j}]$), bounding $\mathcal{B}_q / \mathbb{E} Z_{\mathrm{src},1} \ll \sum_{q' \le L[a_{1,j}]} \frac{q'}{|\mathcal{S}_{\mathrm{bulk},m}|} L[o(1)] \ll L[2 a_{1,j} - (2B - \frac{1}{3\kappa P_{L-1}}) + o(1)] \le L[-(3B - 2 a_{1,j} - \frac{2}{3\kappa P_{j-1}}) + o(1)] \le L[-2/5 + o(1)]$.
+
+\subsection{Proof of Links~2 and~3: Diagonal B\'ezout sublattices and progression second moment}\label{app:link23}
+
+\begin{lemma}[Two-point conditional sublattice equidistribution and progression variance]\label{lem:vandermonde-poisson}
+Assume $d_3 \ge 3$, $\sigma_Z = \lceil\exp((\log N)^{3/5})\rceil$, $z = (\log N)^{1/2}$, and $Q_z = \prod_{p \le z} p^{\lfloor 2\log z/\log p\rfloor}$.
+\begin{enumerate}
+  \item[\textup{(a)}] Let $P^*, P_1, P_2 \in \ZZ^2$ be primitive and pairwise non-collinear ($\Delta_{u,v} = a_u b_v - a_v b_u \ne 0$). For every feasible $h^* \in v(P^*)\cdot\ZZ^{d_3}$, the conditional fiber $\mathcal{L}_{12} := \{(H(P_1), H(P_2)) : Z \in \ZZ^{d_3},\, H(P^*) = h^*\} \subseteq \ZZ^2$ is a coset of a $2$-dimensional sublattice $\Lambda_{12}^0 \subseteq \ZZ^2$ satisfying $(\Delta_{*,1}\Delta_{1,2}\ZZ)\times(\Delta_{*,2}\Delta_{1,2}\ZZ) \subseteq \Lambda_{12}^0$.
+  \item[\textup{(b)}] Under $\widetilde{Z} \sim D_{\ZZ^{d_3}, \sigma_Z}$ conditioned on $\mathcal{E}_1 = \{F_{m,k}(P^*) = w^*\}$ ($|h^*| \le \sqrt{d_3}\,n_b\sigma_Z\|v(P^*)\|_2$), every residue class of $\mathcal{L}_{12} / Q_z\Lambda_{12}^0$ has conditional probability $[\Lambda_{12}^0 : Q_z\Lambda_{12}^0]^{-1}(1 + O(\exp(-\exp((2 - o(1))(\log N)^{3/5})))) = Q_z^{-2}(1 + O(\exp(-\exp((2 - o(1))(\log N)^{3/5}))))$, and for every modulus $d_1 d_2 \le \exp(\frac{1}{2}(\log N)^{3/5})$ coprime to $2 G_{3,m}(P_1)G_{3,m}(P_2)\Delta_{*,1}\Delta_{*,2}\Delta_{1,2}$, $(F_{m,k}(P_1) \bmod d_1,\, F_{m,k}(P_2) \bmod d_2)$ is uniform on $(\ZZ/d_1\ZZ)\times(\ZZ/d_2\ZZ)$ within relative error $O(\exp(-\exp((1 - o(1))(\log N)^{3/5})))$.
+  \item[\textup{(c)}] Along any non-exceptional Stage-3A slope progression $a \equiv s' b \pmod{q'}$ ($L[a_0] < q' \le L[a_{1,j}]$), the proxy-centered anchor hit count satisfies $\operatorname{Var}(Z_{\mathrm{anc}}(\mathfrak{p}) - Z'_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1) / (\mathbb{E}[Z_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1])^2 \ll (\mathbb{E}[Z_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1])^{-1} + (\log N)^{-1/2 + o(1)} = o(1/d_3)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), since $\gcd(a_1, b_1) = \gcd(a_2, b_2) = 1$, choose integers $u_1, w_1, u_2, w_2$ with $u_1 a_1 + w_1 b_1 = 1$ and $u_2 a_2 + w_2 b_2 = 1$, and set $\ell_1(X,Y) := u_1 X + w_1 Y$ and $\ell_2(X,Y) := u_2 X + w_2 Y$. Because $d_3 \ge 3$, the homogeneous degree-$(d_3 - 1)$ integer binary forms $A_1(X,Y) := (a_* Y - b_* X)(a_2 Y - b_2 X)\ell_1(X,Y)^{d_3 - 3}$ and $A_2(X,Y) := (a_* Y - b_* X)(a_1 Y - b_1 X)\ell_2(X,Y)^{d_3 - 3}$ have coefficient vectors $z^{(1)}, z^{(2)} \in \ZZ^{d_3}$ satisfying $\langle z^{(1)}, v(P^*)\rangle = A_1(P^*) = 0 = A_2(P^*) = \langle z^{(2)}, v(P^*)\rangle$, while $(A_1(P_1), A_1(P_2)) = (\Delta_{*,1}\Delta_{2,1}, 0)$ and $(A_2(P_1), A_2(P_2)) = (0, \Delta_{*,2}\Delta_{1,2})$. Hence $(\Delta_{*,1}\Delta_{1,2}\ZZ)\times(\Delta_{*,2}\Delta_{1,2}\ZZ) \subseteq \Lambda_{12}^0$.
+
+For (b), write $\log Q_z = \sum_{p \le z}\lfloor 2\log z/\log p\rfloor\log p \le 2\pi(z)\log z = (2 + o(1))(\log N)^{1/2}$. Let $K := \ker_{\ZZ}(v(P^*)) \subseteq v(P^*)^\perp \cong \RR^{d_3 - 1}$ and $\Pi(z) := (\langle z, v(P_1)\rangle, \langle z, v(P_2)\rangle)$ ($\Lambda_{12}^0 = \Pi(K)$). Because $\gcd(a_*, b_*) = 1$, $v(P^*)$ is primitive in $\ZZ^{d_3}$, so $0 \to K \to \ZZ^{d_3} \to \ZZ \to 0$ splits over $\ZZ$ and the dual lattice of $K$ in $v(P^*)^\perp$ is $K^* = \operatorname{proj}_{v(P^*)^\perp}(\ZZ^{d_3})$. For any $w = m - \lambda v(P^*) \in K^* \setminus \{0\}$ ($m \in \ZZ^{d_3} \setminus \ZZ v(P^*)$), adjacent-coordinate elimination gives $b_* w_j - a_* w_{j+1} = b_* m_j - a_* m_{j+1} \in \ZZ$ ($0 \le j \le d_3 - 2$); since $\gcd(a_*, b_*) = 1$ and $m \notin \ZZ v(P^*)$, some $j$ satisfies $|b_* w_j - a_* w_{j+1}| \ge 1$, so Cauchy--Schwarz gives $\|w\|_2 \ge (a_*^2 + b_*^2)^{-1/2} \ge (\sqrt{2}\,V_*)^{-1}$. For any sublattice $K' \subseteq K$ satisfying $M K \subseteq K' \subseteq K$ ($M \ge 1$), duality yields $K^* \subseteq (K')^* \subseteq M^{-1} K^*$, so every $w \in (K')^* \setminus \{0\}$ satisfies $\|w\|_2 \ge (\sqrt{2}\,M V_*)^{-1} =: r_M$; packing open balls of radius $r_M / 2$ in $v(P^*)^\perp$ bounds $\#((K')^* \cap B(0, k r_M)) \le (2k + 1)^{d_3 - 1}$, so Poisson summation on cosets of $K'$ gives relative error $\le 2\sum_{k=1}^\infty (2k + 3)^{d_3 - 1} e^{-\pi k^2 \sigma_Z^2 r_M^2}$. Taking $K' = \Pi^{-1}(Q_z\Lambda_{12}^0)$ ($M = Q_z$, $[K : K'] = Q_z^2$, $\sigma_Z^2 r_{Q_z}^2 \ge \exp((2 - o(1))(\log N)^{3/5})$) gives the first claim; taking $K' = \Pi^{-1}((d_1\ZZ\times d_2\ZZ)\cap\Lambda_{12}^0)$ ($M = d_1 d_2$, where $\gcd(M, [\ZZ^2 : \Lambda_{12}^0]) = 1$ by~(a) so $\Lambda_{12}^0 / \Pi(K') \cong (\ZZ/d_1\ZZ)\times(\ZZ/d_2\ZZ)$ and $\sigma_Z^2 r_M^2 \ge \exp((1 - o(1))(\log N)^{3/5})$) gives the second.
+
+For (c), expand $\mathbb{E}[(Z_{\mathrm{anc}}(\mathfrak{p}) - Z'_{\mathrm{anc}}(\mathfrak{p}))^2 \mid \mathcal{E}_1] = \sum_{P_1, P_2} \operatorname{Cov}(\mathbf{1}_{E(P_1)} - g_z(\tilde{u}_1),\, \mathbf{1}_{E(P_2)} - g_z(\tilde{u}_2) \mid \mathcal{E}_1)$ over Stage-3A pairs on $a \equiv s' b \pmod{q'}$, where $E(P_a)$ is the event that $|F_{m,k}(P_a)|/q' = t_{0,1}\tilde{u}_a$ is $y_0$-smooth ($y_0 = L[a_0]$). Diagonal and near-collinear pairs ($|\Delta_{1,2}| \le V_{\mathrm{bulk}}^2 / (\log N)^2$) contribute at most $(1 + o(1))\mathbb{E}[Z_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1] + O((\log N)^{-2})(\mathbb{E}[Z_{\mathrm{anc}}(\mathfrak{p}) \mid \mathcal{E}_1])^2$. On non-collinear pairs ($|\Delta_{1,2}| > V_{\mathrm{bulk}}^2 / (\log N)^2$, so $\sqrt{1 - \rho_{12\mid *}^2} \ge (\log N)^{-O(1)}$), conditioning on $(\gcd(\tilde{u}_1, Q_z), \gcd(\tilde{u}_2, Q_z))$ makes the proxy $g_z(\tilde{u}_a)$ deterministic with conditional mean zero for $\mathbf{1}_{S_{y_0}}(\tilde{u}_a) - g_z(\tilde{u}_a)$ up to the Hildebrand--Tenenbaum short-interval density variation across the Gaussian height shell, of relative size $O((\log\log N)/\allowbreak(\log N)^{2/3}) = o((\log N)^{-1/2})$ (cf.\ \cite[Appendix~D]{Bro26}), and residual common prime/prime-power divisibility between $\tilde{u}_1$ and $\tilde{u}_2$ outside $Q_z$. By~(b), any common divisor $> 1$ after stripping $\gcd(\cdot, Q_z)$ requires either a prime $p > z$ dividing both $\tilde{u}_1$ and $\tilde{u}_2$ (contributing $\sum_{p > z} O(p^{-2\beta_0}) = O(z^{1 - 2\beta_0}/\log z) = O((\log N)^{-1/2 + o(1)})$ on pairs with $p \nmid M_{\mathrm{corr}}$, plus $\sum_{p > z} O(p^{-2}) = O((z\log z)^{-1})$ from the $O(1/p)$ fraction of pairs with $p \mid \Delta_{1,2}$) or a prime power $p^e > z^2$ with $p \le z$ (contributing $\le \sum_{p \le z} z^{-2\beta_0} = O((\log N)^{-1/2 + o(1)})$), since the saddle-point exponent satisfies $\beta_0 = 1 - O(\frac{\log\log N}{(\log N)^{1/3}}) = 1 - o(1)$. Summing all contributions gives~(c).
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Alp26}
+L.~Alp\"oge,
+\emph{Announcement of a proof and Lean~4 formalization of the Generalized Riemann Hypothesis for Dirichlet $L$-functions},
+4~pp., \url{https://alpo.ge/remark.pdf}, 20~November 2026; public Lean~4 repository \texttt{lsernau/grh-lean}, commit \texttt{72fead10}, \url{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}.
+
+\bibitem{Bro26}
+A.~A.~Brown,
+\emph{Complete Integer Factorisation at the Heuristic Number Field Sieve Constant $L_N[1/3, (64/9)^{1/3}]$: An extension of KeyBreak's multilevel descent with a Lean~4 formalisation},
+HexagonMath preprint \texttt{hexagon:2612.02791v1}, December 2026.
+
+\bibitem{BLP93}
+J.~P. Buhler, H.~W. Lenstra, Jr., and C.~Pomerance,
+\emph{Factoring integers with the number field sieve},
+in \emph{The Development of the Number Field Sieve}, Lecture Notes in Mathematics \textbf{1554}, Springer, 1993, pp.~50--94.
+
+\bibitem{Cop93}
+D.~Coppersmith,
+\emph{Modifications to the number field sieve},
+Journal of Cryptology \textbf{6} (1993), no.~3, 169--180.
+
+\bibitem{CT26}
+D.~Cureton and J.~Thorner,
+\emph{A quasi-Riemann hypothesis for Dedekind zeta functions},
+HexagonMath preprint \texttt{hexagon:2610.00200v2}, October 2026.
+
+\bibitem{LV18}
+J.~Lee and R.~Venkatesan,
+\emph{Rigorous analysis of a randomised number field sieve},
+Journal of Number Theory \textbf{187} (2018), 92--159 (\texttt{arXiv:1805.08873}).
+
+\bibitem{LPP93}
+H.~W. Lenstra, Jr., J.~Pila, and C.~Pomerance,
+\emph{A hyperelliptic smoothness test, I},
+Philosophical Transactions of the Royal Society of London A \textbf{345} (1993), 397--408.
+
+\bibitem{LPP02}
+H.~W. Lenstra, Jr., J.~Pila, and C.~Pomerance,
+\emph{A hyperelliptic smoothness test, II},
+Proceedings of the London Mathematical Society \textbf{84} (2002), 105--146.
+
+\bibitem{Sul26}
+D.~Sulmone,
+\emph{Factoring every integer $N \ge 2$ in expected randomized bit time $L_N[1/3, 1.9431417]$ assuming RH, GRH for Dirichlet $L$-functions and the corrected KeyBreak estimates},
+HexagonMath preprint \texttt{hexagon:2611.01427v1}, November 2026 (AI-assisted preprint produced with GPT-6.2 Astra; see Section~\ref{sec:ai}).
+
+\end{thebibliography}
+
+\end{document}

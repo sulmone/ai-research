@@ -1,0 +1,13 @@
+corank-free-multifield-factoring (Lean 4.35.0 formalization and finite diagnostics)
+Copyright 2026 Diana Sulmone
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+External Apache-2.0 dependencies pinned in code/lakefile.toml (not bundled in this directory):
+
+* Lean 4 (`leanprover/lean4:v4.35.0`, https://github.com/leanprover/lean4) and
+  Mathlib 4 (https://github.com/leanprover-community/mathlib4, commit
+  56a005855ea17e0b0958f73ec801ae140b0a1679), Apache License, Version 2.0.
+
+No third-party source files are vendored in this directory, and no GPL-licensed
+dependency is used.

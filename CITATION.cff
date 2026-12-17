@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. The mathematics, code and text were produced and checked by AI systems; see each project's AUTHORS.md. No human referee has checked this work."
 title: "AI research projects: unconditional Lean-verified finite-field discrete logarithms, elliptic interval coverage, and conditional integer factorization"
+version: "5.0.0"
+date-released: "2026-12-17"
 type: software
 authors:
   - family-names: "Sulmone"
@@ -16,9 +18,13 @@ identifiers:
     description: "Zenodo concept DOI (all releases; resolves to the latest)"
   - type: url
     value: "https://hexagonmath.org/2611.01427"
-    description: "Factoring paper on Hexagon (hexagon:2611.01427)"
+    description: "Single-field factoring paper on Hexagon (hexagon:2611.01427)"
+  - type: url
+    value: "https://hexagonmath.org/2612.00587"
+    description: "Deterministic finite-field discrete-log paper on Hexagon (hexagon:2612.00587)"
 keywords:
   - integer factorization
+  - number field sieve
   - discrete logarithm
   - elliptic curves
   - additive combinatorics

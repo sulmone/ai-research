@@ -1,0 +1,100 @@
+verified /user.slice/user-1000.slice/user@1000.service/app.slice/cap-ir-max-lean-759027.scope 10GiB swap=0 CPUs=0-7
+Offline, no ZFS mounts
+90c147fd568e8e66a1dec15a85106c2a201177eb4f055642f4f4de1986516797  CoppersmithConstants.lean
+'Coppersmith.C_m_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coppersmith.C_m_lt_gnfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coppersmith.rational_loss_eq_two_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coppersmith.algebraic_loss_eq_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coppersmith.bulk_margin_at_coppersmith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coppersmith.bulk_margin_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coppersmith.bulk_margin_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=7.52 peak_RSS_KiB=6904152 status=0
+6ce1c16a333e36afbb54d6c9e042a2a260cd7ae7b7e8536e73d0c3a64a1e55fd  CoppersmithConstants.olean
+1024d6d7397a2f6a281ad1b8ffa0a35deff5a4a9ae87f06cacf56915c4e479b7  TenScreenSchedule.lean
+'TenScreenSchedule.contraction_margins_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenScreenSchedule.ten_screen_total_rate_lt_Coppersmith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenScreenSchedule.continuous_screen_limit_lt_b_copp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenScreenSchedule.minkowski_wrapper_mass_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=3.70 peak_RSS_KiB=6807540 status=0
+83dfa25ede89a657e421dae488b003559c5e35405ee778e99770c14cbc9cd57e  TenScreenSchedule.olean
+09153066a9c2a7958e35890ed8df1b5e899f06be49380a6bb80e2401605f33f9  NonMaximalSwitch.lean
+'NonMaximalSwitch.switchIdeal_sq_eq_span_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonMaximalSwitch.crt_switch_nontrivial_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonMaximalSwitch.crt_switch_ratio_nontrivial_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonMaximalSwitch.multi_slot_coin_parity_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonMaximalSwitch.multi_slot_switch_at_least_half_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=3.84 peak_RSS_KiB=6831528 status=0
+df550a973d1a9672657b4f38a51988a585b89b1e3d7a9e2d212b019dd2a9209e  NonMaximalSwitch.olean
+275db525ceece6a7a4559fb9c2c74f6a0830e2fb2d57c5b5a1360a36235bac45  CorankFreeConstant.lean
+'CorankFree.z_star_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorankFree.B_tri_R_tri_stage2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorankFree.C_tri_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorankFree.separation_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorankFree.double_root_G_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorankFree.G_z_star_ge_on_zero_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=5.07 peak_RSS_KiB=6841116 status=0
+5923fa7b72a343b23bf4e6a0f1fd0d3e09c1bad18e8125096d548505b5b28eb3  CorankFreeConstant.olean
+97001c7bfc42c47dd6e27c792f8131a459caac5825c99594454761b71505073a  RelaxedAuxiliaryTree.lean
+'RelaxedAuxiliaryTree.auxFixedPoint_le_B_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelaxedAuxiliaryTree.relaxed_stage2_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelaxedAuxiliaryTree.relaxed_stage2_optimal_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelaxedAuxiliaryTree.two_B_sched_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelaxedAuxiliaryTree.stage1_feasible_at_B_sched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelaxedAuxiliaryTree.stage2_feasible_at_B_sched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelaxedAuxiliaryTree.stage2_contraction_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=4.28 peak_RSS_KiB=6826616 status=0
+2d75f7aff6a0ccbbdb2e7975303dbcb03f902fa5040a1971b342c44ba323abc5  RelaxedAuxiliaryTree.olean
+2971ceedbb8e88ad6e54df086824edffde5104edda62c3b4ba72f0a733651dc9  MultiFieldRationalLadder.lean
+'MultiFieldRationalLadder.corank_free_global_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiFieldRationalLadder.ladderStepsR_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiFieldRationalLadder.stage3_ladder_feasible_at_B_sched' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=13.12 peak_RSS_KiB=6954280 status=0
+0f9ef6ace22d1dc94f80377047a166a3ec16924299716ce0ffe2552d8ef26a9d  MultiFieldRationalLadder.olean
+ad8ce3b6a4fed38aaa622688c1165ac1eb36667b7fbb5e6404334e1b2687cf82  CorankFreeOptimalityAudit.lean
+'CorankFreeOptimalityAudit.stage2_slack_at_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorankFreeOptimalityAudit.exists_single_pool_schedule_lt_C_tri_add_eps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CorankFreeOptimalityAudit.asymmetric_budget_global_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CorankFreeOptimalityAudit.linear_sieve_elements_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorankFreeOptimalityAudit.skewed_box_monomial_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorankFreeOptimalityAudit.internal_tree_subcutoff_strictly_worse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CorankFreeOptimalityAudit.oversized_pool_column_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=38.16 peak_RSS_KiB=7246440 status=0
+95c8f1e78a8978095582c896040537901a4d430fd5089cb0d422b1eda3063607  CorankFreeOptimalityAudit.olean
+b5ec8cb5e2d06ec364a2a73e84486442c4948dc20c187b94f69fe38837d67b56  UpperTriangularPigeonhole.lean
+'UpperTriangularPigeonhole.upper_triangular_high_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperTriangularPigeonhole.upper_triangular_lin_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperTriangularPigeonhole.upper_triangular_high_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperTriangularPigeonhole.corank_free_upper_triangular_dependency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UpperTriangularPigeonhole.corank_free_seven_eighths_feasible_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UpperTriangularPigeonhole.corank_free_half_coins_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=3.94 peak_RSS_KiB=6809944 status=0
+fffd441e434fc01f1b49a86b1fbf6d489aec7da3559d585e49f639f598a29e08  UpperTriangularPigeonhole.olean
+596cb1e5edf4340764c22d07cc9c1c419b57b20ce97521eb6f5ee60eb5b3c494  CoppersmithUnaryPeeling.lean
+'CoppersmithUnaryPeeling.E_cap_nonbinding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoppersmithUnaryPeeling.E_cap_strictly_improves_unpeeled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoppersmithUnaryPeeling.global_polynomial_sieve_coppersmith_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CoppersmithUnaryPeeling.global_polynomial_sieve_coppersmith_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CoppersmithUnaryPeeling.two_B_peel_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoppersmithUnaryPeeling.stage1_feasible_at_19019' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoppersmithUnaryPeeling.stage2_feasible_at_19019' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoppersmithUnaryPeeling.stage3_peeling_feasible_at_19019' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoppersmithUnaryPeeling.exists_corank_free_peeling_schedule_lt_C_m_add_eps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+elapsed=22.32 peak_RSS_KiB=7148824 status=0
+22c56f1834cc6748ef2b75fe1aeb0bbe997662c188cd640aacd72c9f0c11ed51  CoppersmithUnaryPeeling.olean
+scope memory.peak=1212678144 status=0
