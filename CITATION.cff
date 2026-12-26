@@ -1,14 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. The mathematics, code and text were produced and checked by AI systems; see each project's AUTHORS.md. No human referee has checked this work."
-title: "AI research projects: unconditional Lean-verified finite-field discrete logarithms, elliptic interval coverage, and conditional integer factorization"
-version: "5.0.0"
-date-released: "2026-12-17"
+title: "AI research projects: unconditional Lean-verified integer factorization at Coppersmith's C_m, finite-field discrete logarithms, and elliptic interval coverage"
+version: "6.0.0"
+date-released: "2026-12-25"
 type: software
 authors:
   - family-names: "Sulmone"
     given-names: "Diana"
     orcid: "https://orcid.org/0009-0005-8436-6150"
 license: Apache-2.0
+# Note: corank-free-multifield-factoring/palomar/ also contains MIT-licensed
+# portions adapted from Adam Brown's CompleteFactorisation20261216 (see palomar/LICENSE-MIT and NOTICE).
 repository-code: "https://github.com/sulmone/ai-research"
 url: "https://sulmone.github.io/"
 doi: "10.5281/zenodo.24670213"
@@ -22,6 +24,9 @@ identifiers:
   - type: url
     value: "https://hexagonmath.org/2612.00587"
     description: "Deterministic finite-field discrete-log paper on Hexagon (hexagon:2612.00587)"
+  - type: url
+    value: "https://hexagonmath.org/2612.03591"
+    description: "Corank-free multi-field factoring paper at Coppersmith's C_m on Hexagon (hexagon:2612.03591)"
 keywords:
   - integer factorization
   - number field sieve

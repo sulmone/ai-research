@@ -1,0 +1,5 @@
+{"theorem_name": "OneNorm.completeFactorisation",
+ "solution_module": "Solution",
+ "solution_axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "shape_matches": true,
+ "challenge_module": "Challenge"}

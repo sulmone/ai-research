@@ -1,0 +1,103 @@
+version: "v0.4"
+project:
+  name: "Unconditional Complete Integer Factorisation at the Coppersmith Coefficient"
+  description: >-
+    The release target is one finite probabilistic multitape Turing machine
+    that completely factors every binary integer N ≥ 2. Every first halt
+    returns the complete prime list with multiplicity, and each fixed input
+    halts almost surely under independent fair bits. Physical transitions
+    have finite expectation. For every positive ε the eventual upper bound
+    is exp((C_m + ε) (log N)^(1/3) (log log N)^(2/3)), with
+    C_m = ((92 + 26 sqrt(13))/27)^(1/3). The statement also gives the
+    limsup bound along the nontrivial composite-input filter.
+  authors: ["Diana Sulmone"]
+  responsible_maintainers: ["Diana Sulmone"]
+  license: "Apache-2.0 AND MIT"
+
+classification:
+  arxiv: [math.NT, cs.CC]
+  msc2020: ["11Y05", "11Y16", "68Q25"]
+
+sources:
+  - title: "Complete Integer Factorisation at the Heuristic Number Field Sieve Constant"
+    type: paper
+    authors: ["Adam Brown"]
+    id: "https://hexagonmath.org/2612.02791v1"
+    location: "Theorem 1.1 and companion machine interface"
+    relationship: adapts
+    license: CC-BY-4.0
+    note: "The machine and cost statement follow the companion repository at 1579061e78f399910ec944f75ad725a1e97ef60c."
+  - title: "A quasi-Riemann hypothesis for Dedekind zeta functions"
+    type: paper
+    authors: ["Dean Cureton", "Jesse Thorner"]
+    id: "https://hexagonmath.org/pdf/2610.00200v2"
+    relationship: other
+    note: "The construction uses the zero-free analysis in prime probes."
+  - title: "Provable Integer Factorization via Multilevel Descent"
+    type: paper
+    authors: ["The KeyBreak Cryptanalysis Agent"]
+    id: "https://github.com/ai4crypt/factoring/tree/989ffd080926a99a8202f0a30639a2e9068b67d1"
+    relationship: adapts
+    note: "Precedent for the multilevel descent, local estimates and factor recovery."
+  - title: "Generating Random Factored Numbers, Easily"
+    type: paper
+    authors: ["Adam Kalai"]
+    id: "https://doi.org/10.1007/s00145-003-0051-5"
+    relationship: adapts
+    note: "The decreasing-chain proposal supplies the sampler."
+  - title: "Factoring integers with the number field sieve"
+    type: paper
+    authors: ["J. P. Buhler", "H. W. Lenstra, Jr.", "Carl Pomerance"]
+    id: "https://doi.org/10.1007/BFb0091539"
+    relationship: background
+    note: "Background for the classical heuristic coefficient."
+  - title: "Modifications to the number field sieve"
+    type: paper
+    authors: ["Don Coppersmith"]
+    location: "The development of the number field sieve (1993)"
+    relationship: background
+    note: "Source of the comparison coefficient C_m."
+
+related_formalizations:
+  - id: "grh-compact-436@db0584906129144754909eff9b5b18932b5c78e2"
+    relationship: builds-on
+    note: "Pinned Lean 4.36.0 proof exports and the primitive-character bridge."
+  - id: "ArcsBoundApache.lean"
+    relationship: builds-on
+    note: "Apache-2.0 cyclotomic subfield product proof used by the production PaperTheorem."
+
+status:
+  scope: >-
+    Release 6.0.0 verified unconditional formalization. The comparator
+    target is OneNorm.completeFactorisation in Solution.lean against the
+    standalone Mathlib-only Challenge.lean. Replayed twice in air-gapped
+    Lean 4.36.0 containers (928 newly built/patched closure modules
+    compiled bit-identically across 1973 closure modules
+    [928 replayed + 1045 pre-audited base modules],
+    with all 1999 first-party Lean 4.36.0 sources including Links 1-4,
+    ArcsBoundApache.lean, and GrhBridge436.lean archived in src/; 20247
+    total imported modules and 230289 project theorem roots
+    audited), checked by leanchecker Solution, PalomarShapeAudit.lean, and
+    ReleaseAudit.lean with strict_environment_passed: true and strictly
+    the three standard axioms [propext, Classical.choice, Quot.sound].
+    External upstream repositories (Mathlib 4, Brown MIT commit 1579061e,
+    and grh-compact-436 commit db058490) are pinned by commit rather than vendored.
+
+fidelity:
+  divergences: >-
+    The original MIT machine interface remains in the comparison statement.
+    This target uses the exact Coppersmith coefficient and drops both
+    analytic hypotheses. The implementation derives the unconditional
+    conclusion by applying the checked RH and primitive-character GRH
+    theorems to the conditional construction. The Apache-2.0 and MIT terms
+    apply to their respective code. Manuscript material carries its
+    CC-BY-4.0 terms.
+
+alignment:
+  namespace: OneNorm
+  statements:
+    - source: "Release 6.0.0 unconditional complete factorisation statement"
+      lean: OneNorm.completeFactorisation
+      module: Solution
+      status: "verified"
+      note: "This is the sole Comparator target. The independent challenge must be checked against its proof type."

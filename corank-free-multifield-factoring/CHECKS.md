@@ -1,8 +1,25 @@
-# Verification Ledger & Two-Pass Offline Kernel Replay (`corank-free-multifield-factoring`)
+# Verification Ledger & Two-Pass Offline Kernel Replays (`corank-free-multifield-factoring`, Release `6.0.0`)
 
-## 1. Two-Pass Offline Lean 4.35.0 Kernel Replay (9 Modules, 54 Axiom Checks)
+## 1. End-to-End Unconditional Lean 4.36.0 Kernel Verification & Palomar Audit (`palomar/`)
 
-All 9 Lean 4.35.0 modules (`leanprover/lean4:v4.35.0`, Lean binary SHA-256 `bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`) were compiled from scratch in two independent isolated offline runs (`code/lean/replay-pass1.log`, `code/lean/replay-pass2.log`) inside an air-gapped Bubblewrap container (`bwrap --unshare-all --clearenv`, isolated network namespace, `swap=0`, `LEAN_NUM_THREADS=1`).
+`OneNorm.completeFactorisation` in `palomar/Solution.lean` is proved unconditionally against the standalone Mathlib-only specification `palomar/Challenge.lean` under Lean `v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), composing `Wave3GConditionalClosureCm.completeFactorisation_coppersmith_conditional` (`palomar/src/`) with `grh-compact-436` (`Main.riemannHypothesis`, `GrhBridge436.primitiveDirichletGRH`) via `palomar/UnconditionalBridgeAdapter.lean` and `palomar/FinalComposition.lean`.
+
+- **Two-pass air-gapped `.olean` replay (`bwrap --unshare-all --clearenv`):** `928/928` newly built/patched closure modules (out of `1973` transitive closure modules above the pinned base, with `1045` pre-audited Wave 3C–3G base `.olean`s; all `1999` first-party sources including `26` Links 1–4 / `ArcsBoundApache.lean` / `GrhBridge436.lean` base modules are archived in `palomar/src/`) compiled cleanly from source in two independent offline passes (`palomar/replay-pass1.log`, `palomar/replay-pass2.log`) with **`100%` matching `.olean` SHA-256 digests** (`120` topological waves). Includes the 1-line upstream tape-register fix in `palomar/src/CofinalWideFirstHistoryCm.lean` (`contextSource`).
+- **Independent kernel checker (`leanchecker Solution`):** exit `0` (`leanchecker FinalComposition`: exit `0`).
+- **Dual-environment statement shape audit (`palomar/PalomarShapeAudit.lean` -> `palomar/shape-audit.json`):** `shape_matches: true` (verifying `Challenge` imports only `Mathlib`/`Init`, `Solution` does not import `Challenge`, and `Challenge.OneNorm.completeFactorisation` and `Solution.OneNorm.completeFactorisation` have identical kernel expression trees, bridging Lean 4.36 per-module deduplicated `_proof_*` theorems and `match_*` definitions by exact type and value AST equality).
+- **Full transitive private-import environment & axiom audit (`palomar/ReleaseAudit.lean` -> `palomar/release-audit.json`):**
+  - `strict_environment_passed: true`, `release_ready: true`
+  - `imported_modules`: `20247`
+  - `environment_constants`: `1168919` (including `228768` private declarations)
+  - `project_theorem_count`: `230289` (`project_theorems_three_axioms_only: true`, `project_theorem_violations: []`, `0` `sorryAx`, `0` `Lean.ofReduceBool` / `native_decide`)
+  - `target_axioms`: `["propext", "Classical.choice", "Quot.sound"]` *(note: `environment_axioms` in `palomar/release-audit.json` lists all Lean 4.36 toolchain/compiler axioms declared anywhere in ambient `Init`/`Mathlib` imports such as `sorryAx`, `lc*`, `Quot.lcInv`, and `isScalarObj`; `target_axioms` and every single one of the `230289` project theorem roots depend strictly on `["propext", "Classical.choice", "Quot.sound"]`)*
+  - `apache_arcs_only: true` (`ArcsBoundApache` imported, `retired_arcs_modules: []`, `0` `AGPL-3.0`)
+
+---
+
+## 2. Standalone Two-Pass Offline Lean 4.35.0 Algebraic/Variational Replay (`code/lean/`, 9 Modules, 54 Axiom Checks)
+
+All 9 standalone Lean 4.35.0 modules (`leanprover/lean4:v4.35.0`, Lean binary SHA-256 `bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`) were compiled from scratch in two independent isolated offline runs (`code/lean/replay-pass1.log`, `code/lean/replay-pass2.log`) inside an air-gapped Bubblewrap container (`bwrap --unshare-all --clearenv`, `swap=0`, `LEAN_NUM_THREADS=1`).
 
 | Module | `.lean` Source SHA-256 | Pass 1 `.olean` SHA-256 | Pass 2 `.olean` SHA-256 | Match? | `#print axioms` Checks |
 | :--- | :--- | :--- | :--- | :---: | :---: |
@@ -16,32 +33,17 @@ All 9 Lean 4.35.0 modules (`leanprover/lean4:v4.35.0`, Lean binary SHA-256 `bf8d
 | `UpperTriangularPigeonhole.lean` | `b5ec8cb5e2d06ec364a2a73e84486442c4948dc20c187b94f69fe38837d67b56` | `fffd441e434fc01f1b49a86b1fbf6d489aec7da3559d585e49f639f598a29e08` | `fffd441e434fc01f1b49a86b1fbf6d489aec7da3559d585e49f639f598a29e08` | **Yes** | `6/6` standard |
 | `CoppersmithUnaryPeeling.lean` | `596cb1e5edf4340764c22d07cc9c1c419b57b20ce97521eb6f5ee60eb5b3c494` | `22c56f1834cc6748ef2b75fe1aeb0bbe997662c188cd640aacd72c9f0c11ed51` | `22c56f1834cc6748ef2b75fe1aeb0bbe997662c188cd640aacd72c9f0c11ed51` | **Yes** | `9/9` standard |
 
-- **Total `#print axioms` checks:** `54/54` per pass (`108/108` across both passes), every single theorem depending **only** on `[propext, Classical.choice, Quot.sound]`.
-- **`sorryAx` occurrences:** `0`.
-- **`native_decide` / `Lean.ofReduceBool` occurrences:** `0`.
-- **Compiler warnings:** `0`.
-- **Peak cgroup memory (`memory.peak`):** `1,205,018,624` bytes (`~1.12 GiB`) on Pass 1, `1,212,678,144` bytes (`~1.13 GiB`) on Pass 2.
+- **Total `#print axioms` checks:** `54/54` per pass (`108/108` across both passes), every theorem depending strictly on `[propext, Classical.choice, Quot.sound]`, `0` `sorryAx`, `0` compiler warnings.
 
 ---
 
-## 2. Manuscript Compilation (`paper/`)
+## 3. Revised `v2` Manuscript Compilation (`paper/`, 31 Pages)
 
-- `paper/paper.tex` (`121,233` bytes, SHA-256 `083c37168ae9987329e4e3cd4d75a2ff948ed35c4d6293fd4e03d04a2359f049`): Self-contained LaTeX manuscript (sole author `Diana Sulmone`, with `Jarvis` coordination and AI provenance disclosed in Section 8) proving $L_N[1/3, C_m + o(1)] = L_N[1/3, 1.901883612\dots]$ assuming `RH + primitive Dirichlet GRH` and taking as given the cited results of Cureton–Thorner (`hexagon:2610.00200v2`), Brown (`hexagon:2612.02791v1`), and Sulmone (`hexagon:2611.01427v1`), via one-pass ($M = 1$) bulk unary anchor peeling with lazy minimum-$\operatorname{gpf}$ instantiation, alongside the matching polynomial-sieve lower bound $C_m \le \max(2B_{\mathrm{col}}, 2e_{\mathrm{bulk}})$ with 4-coordinate uniqueness, the exact unpeeled ($M = 0$) baseline $C_{\triangle} = 1.903812586\dots$, and complete Appendix A analytic derivations.
-- `paper/paper.pdf` (`530,365` bytes, `25` pages, SHA-256 `66e0277b2548e39702773bc7c91019bfbf9376cb874ef4bd4011d6f06e0ba797`): Compiled cleanly via 2-pass `pdflatex` with **`0` LaTeX/hyperref/citation warnings, `0` overfull boxes, and `0` underfull boxes**.
-
----
-
-## 3. Finite Verification & Reproducibility Checks (`code/scripts/`)
-
-- `python3 -I code/scripts/run_corank_free_experiments.py` (`exit 0`, deterministic with zero PRNG imports, 65-digit decimal working precision, 50-decimal-place serialization, and unconditionally enforced runtime `require(...)` assertions):
-  - **50-digit Coppersmith & 12-step `1.9019` one-pass rational peeling certificate (`code/results/corank_free_experiments.json`):** verified $C_m = 1.90188361186483941621\dots$, universal $M = 1$ slope excess $\frac{12 a_{\mathrm{copp}}\eta_{\mathrm{copp}}}{1.03} - \frac{\kappa_u}{2} \approx 0.5022 > 0.50$, all 12 exact rational steps (`min bulk slack = 1.034e-6`, `min source slack = 2.989e-6`), and a finite two-tier lazy anchor trial on $N = 10403$ (`16/61` pass-1 anchors lazily instantiated + `18` rational pivots $\to$ $34 \times 34$ strictly upper-triangular pivot matrix of exact $\mathbb{F}_2$-rank `34/34`).
-  - **50-digit unpeeled baseline $C_{\triangle}$ & 25-step `1.9040` rational ladder:** verified $z_*^3 - 36 z_* + 27 = 0$ to `< 10^{-54}`, $C_{\triangle} = 1.903812586242358172\dots$, and all 25 exact rational ladder steps (`min hit_margin >= 2e-5`).
-  - **End-to-end upper-triangular + non-maximal $U$-switch trials (`4/4` composites):** passed across squarefree semiprimes (`10403`, `11663`) and non-squarefree odd composites (`5491 = 17^2 * 19`, `15341 = 23^2 * 29`) with `50.0%` exhaustive coin split rate and `100.0% >= 87.5%` feasible Wiedemann marks.
-  - **Two-panel shared-root dense corank diagnostic ($K = 1 \dots 12$):** contrasted supercritical full-rank convergence (`covered_corank = 0` at $K = 4$) against per-field algebraic subcriticality (`exp_ker = 0` on six of the nine under-determined fields while small-prime collisions close pooled rank at $K = 8$).
+- `paper/paper.tex` (`147,918` bytes, SHA-256 `9c5e67eee698679648f8ada522329abdafa9964c45359fa3735172ecdbbe62fd`): Expanded 31-page self-contained `v2` LaTeX manuscript (sole author `Diana Sulmone`, with `Jarvis` system coordination and AI provenance disclosed in Section 8) proving $L_N[1/3, C_m + o(1)] = L_N[1/3, 1.901883612\dots]$ with complete self-contained proofs in Section 6.2 and Appendix A (`Lemmas A.1–A.4`: $Q$-conditioned prime-GRH Parseval strip variance + joint modulus-$Q q'$ determinant-pair slope coupling, homogeneous $q'$-divisibility and modulus-$q' Q_z$ sublattice equidistribution, and 2-point Bézout second moment for $W_{\mathrm{raw},1}$), alongside the unconditional Lean 4.36.0 closure accounting in Section 7.2 and Section 8.
+- `paper/paper.pdf` (`599,930` bytes, `31` pages, SHA-256 `3312989fc96498b8174c508959e0889ea104984fe4e12404ecf35f5f8934165c`): Compiled cleanly via two-pass `pdflatex` with `0` undefined references or citations.
 
 ---
 
-## 4. What Was Re-Run vs. Not Re-Run
+## 4. Finite Verification & Reproducibility Checks (`code/scripts/`)
 
-- **Re-run from scratch:** Both isolated air-gapped Lean 4.35.0 kernel passes across all 9 modules, the deterministic Python experiment script (`code/scripts/run_corank_free_experiments.py`), and 2-pass `pdflatex` compilation of `paper/paper.tex`.
-- **Not re-run here:** The upstream `lsernau/grh-lean` Dirichlet GRH formalization (`72fead10`) and Cureton–Thorner zero-free region formalization (`hexagon:2610.00200v2`), which have their own replay records in `independent-replays`.
+- `python3 -I code/scripts/run_corank_free_experiments.py` (`exit 0`, deterministic with zero PRNG imports, 65-digit decimal working precision, 50-decimal-place serialization, and enforced runtime `require(...)` assertions) reproducing `code/results/corank_free_experiments.json` identically.
