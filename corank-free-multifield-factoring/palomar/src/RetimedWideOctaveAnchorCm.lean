@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideRadiusSpreadCm
-import RetimedWideReferenceSpreadCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedWideRadiusSpreadCm
+public import RetimedWideReferenceSpreadCm
+public import Batteries.Tactic.OpenPrivate
+import all RetimedWideRadiusSpreadCm
+import all RetimedWideReferenceSpreadCm
+
+@[expose] public section
 
 /-! A fixed reference at the lower edge of a parent octave controls
 the reached parent and child-divided smooth references. -/
@@ -116,8 +122,8 @@ theorem compare (rh : RiemannHypothesis) {β W Yc dc K : ℝ}
     change (47/50:ℝ)*(rootScale N*lam N)≤Y at YL
     linarith only [s,YL,root0.le]
   have ALog : rootScale N*Y≤10*log A := by
-    change rootScale N≤10*(log ((⌊A⌋₊:ℝ)/1)/Y) at iL
-    rw [div_one,←mul_div_assoc] at iL
+    change rootScale N≤10*(log ((⌊A⌋₊:ℝ)/((1:ℕ):ℝ))/Y) at iL
+    rw [Nat.cast_one,div_one,←mul_div_assoc] at iL
     have u := (le_div_iff₀ Yp).mp iL
     have fpos : 0<(⌊A⌋₊:ℝ) := Nat.cast_pos.mpr ((by decide : 0<13).trans_le A13)
     exact u.trans (mul_le_mul_of_nonneg_left (log_le_log fpos (Nat.floor_le Apos.le)) (by norm_num))
@@ -169,7 +175,7 @@ theorem compare (rh : RiemannHypothesis) {β W Yc dc K : ℝ}
     (by change u≤20*rootScale N; linarith only [iU,root0.le])
     (by change H N≤20*Y; linarith only [YL,Yp])
     (YU.trans (le_mul_of_one_le_left work0 (by norm_num)))
-  have rewrite : u*Y=log ((⌊A⌋₊:ℝ)/1) := div_mul_cancel₀ _ Yp.ne'
+  have rewrite : u*Y=log ((⌊A⌋₊:ℝ)/((1:ℕ):ℝ)) := div_mul_cancel₀ _ Yp.ne'
   have beta : FixedContentBand.beta e ⌊A⌋₊ 1≤1 := by
     change SmoothRatios.saddle e (u*Y)≤1 at betaU
     rw [rewrite] at betaU

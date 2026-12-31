@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorCofactor
-import Mathlib.Data.Int.Interval
+module
+
+public import Wave3GAncestorCofactor
+public import Mathlib.Data.Int.Interval
+
+@[expose] public section
 
 namespace Wave3GAncestorCollisions
 

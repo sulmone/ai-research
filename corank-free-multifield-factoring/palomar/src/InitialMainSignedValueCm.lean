@@ -1,5 +1,11 @@
-import InitialMainSignedRowCm
-import PrintedPublicMatrixLayout
+module
+
+public import InitialMainSignedRowCm
+public import PrintedPublicMatrixLayout
+public import CappedPrivateDescendantSlotCm
+import all PrintedPublicMatrixLayout
+
+@[expose] public section
 
 /-! The initial signed tape evaluates to the norm of the same
 accepted class row. -/

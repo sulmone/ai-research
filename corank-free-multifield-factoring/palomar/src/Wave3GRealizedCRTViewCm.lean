@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNativeCRTOutputCm
-import CofinalRealizedNativeCRTReceiptCm
-import CofinalOversampleProductionObservedCm
-import Wave3GAuxOneSlotAndProbeCm
-import Wave3GSharedUnitSpillCm
-import Wave3GGoldenPathExecCm
+module
+
+public import CofinalNativeCRTOutputCm
+public import CofinalRealizedNativeCRTReceiptCm
+public import CofinalOversampleProductionObservedCm
+public import Wave3GAuxOneSlotAndProbeCm
+public import Wave3GSharedUnitSpillCm
+public import Wave3GGoldenPathExecCm
+
+public section
 
 /-! Realized CRT `View` on the oversampled Wide-first core using `exactBits`
 as the public observer, discharging `inside`, `ready`, and `replay`
@@ -144,7 +148,7 @@ theorem FibrePackage.toReceipt
     pkg.earlyReturn pkg.visitedEndpoint pkg.ran
 
 /-- Construct the realized CRT `View` from `FibrePackage` and an explicit `actual` output store. -/
-def realizedView
+@[expose] def realizedView
     (C : CofinalPublicWinningTailCm.Checked)
     (privateRates : Parameters) (clock before fresh budget : ℕ)
     (actual : Classes u v → Draws u v (raw (u * v) (B privateRates) (ζ privateRates)) → List Bool → Store Compact.Stack Cell)

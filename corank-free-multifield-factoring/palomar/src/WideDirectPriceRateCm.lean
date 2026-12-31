@@ -1,5 +1,9 @@
-import WideDirectDescentCm
-import RelaxedTerminalPriceCm
+module
+
+public import WideDirectDescentCm
+public import RelaxedTerminalPriceCm
+
+@[expose] public section
 
 /-! The charged terminal search preserves the direct coefficient callback's raw quota exponent
 at fixed depth. Only the distinct terminal keys multiply that exponent. -/
@@ -61,7 +65,7 @@ private theorem span_rate (physical : Rate 0 width)
     Rate 0 (fun N x => (cfg N x).span (width N x)) :=
   ((Public.span_rate physical).add ((Rate.c 4).left rational)).add (.c 1)
 
-private private theorem unit_rate (physical : Rate 0 width)
+private theorem unit_rate (physical : Rate 0 width)
     (rational : Rate 0 (fun N x => (cfg N x).rational.size)) :
     Rate 0 (fun N x => reportUnit (cfg N x) (width N x)) :=
   ((Rate.bits.add (span_rate physical rational)).add (.c 2)).pow _

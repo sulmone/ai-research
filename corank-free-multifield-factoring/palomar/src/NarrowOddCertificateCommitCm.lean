@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddSourceNeedCm
-import PrivateCompletionDictionaryCm
+module
+
+public import NarrowOddSourceNeedCm
+public import PrivateCompletionDictionaryCm
+
+public section
 
 /-! Commit one source and its selected archive frames using the
 measured need and match counts. An empty successful bulk list still
@@ -76,7 +80,7 @@ private def commitBody : T :=
 
 def commitProgram : T := .pair commitBody .nil
 
-def visits (_source : Archive) (wanted received : ℕ) (selected : List Archive) :=
+@[expose] def visits (_source : Archive) (wanted received : ℕ) (selected : List Archive) :=
   76*min wanted.size received.size+30*selected.length+220
 
 theorem counted (source : Archive) (wanted received : ℕ) (selected : List Archive) :

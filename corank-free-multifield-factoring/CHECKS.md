@@ -1,18 +1,24 @@
 # Verification Ledger & Two-Pass Offline Kernel Replays (`corank-free-multifield-factoring`, Release `6.0.0`)
 
-## 1. End-to-End Unconditional Lean 4.36.0 Kernel Verification & Palomar Audit (`palomar/`)
+## 1. End-to-End Unconditional Lean 4.36.0 3-Kernel Palomar Verification (`palomar/`)
 
-`OneNorm.completeFactorisation` in `palomar/Solution.lean` is proved unconditionally against the standalone Mathlib-only specification `palomar/Challenge.lean` under Lean `v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), composing `Wave3GConditionalClosureCm.completeFactorisation_coppersmith_conditional` (`palomar/src/`) with `grh-compact-436` (`Main.riemannHypothesis`, `GrhBridge436.primitiveDirichletGRH`) via `palomar/UnconditionalBridgeAdapter.lean` and `palomar/FinalComposition.lean`.
+`OneNorm.completeFactorisation` in `palomar/Solution.lean` is proved unconditionally against the standalone Mathlib-only specification `palomar/Challenge.lean` (`202` lines, `7,426` bytes) under Lean `v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), composing `Wave3GConditionalClosureCm.completeFactorisation_coppersmith_conditional` (`palomar/src/`) with [`sulmone/grh-compact-436-module@f2e4f0a9`](https://github.com/sulmone/grh-compact-436-module/tree/f2e4f0a928bc50ead54baa654fef4b4626cc5ecd) (`Main.riemannHypothesis`, `GrhBridge436.primitiveDirichletGRH`) and [`sulmone/one-norm-factorisation-lib@ff84faef`](https://github.com/sulmone/one-norm-factorisation-lib/tree/ff84faef37d977f91f8245581d280a3f6c7d134e) via `palomar/UnconditionalBridgeAdapter.lean` and `palomar/FinalComposition.lean`.
 
-- **Two-pass air-gapped `.olean` replay (`bwrap --unshare-all --clearenv`):** `928/928` newly built/patched closure modules (out of `1973` transitive closure modules above the pinned base, with `1045` pre-audited Wave 3C–3G base `.olean`s; all `1999` first-party sources including `26` Links 1–4 / `ArcsBoundApache.lean` / `GrhBridge436.lean` base modules are archived in `palomar/src/`) compiled cleanly from source in two independent offline passes (`palomar/replay-pass1.log`, `palomar/replay-pass2.log`) with **`100%` matching `.olean` SHA-256 digests** (`120` topological waves). Includes the 1-line upstream tape-register fix in `palomar/src/CofinalWideFirstHistoryCm.lean` (`contextSource`).
-- **Independent kernel checker (`leanchecker Solution`):** exit `0` (`leanchecker FinalComposition`: exit `0`).
-- **Dual-environment statement shape audit (`palomar/PalomarShapeAudit.lean` -> `palomar/shape-audit.json`):** `shape_matches: true` (verifying `Challenge` imports only `Mathlib`/`Init`, `Solution` does not import `Challenge`, and `Challenge.OneNorm.completeFactorisation` and `Solution.OneNorm.completeFactorisation` have identical kernel expression trees, bridging Lean 4.36 per-module deduplicated `_proof_*` theorems and `match_*` definitions by exact type and value AST equality).
-- **Full transitive private-import environment & axiom audit (`palomar/ReleaseAudit.lean` -> `palomar/release-audit.json`):**
-  - `strict_environment_passed: true`, `release_ready: true`
+`palomar/` is an exact standalone Lake `module`-system mirror of [`sulmone/unconditional-factorisation-cm@cd8ef6bc`](https://github.com/sulmone/unconditional-factorisation-cm/tree/cd8ef6bc5a29e7eb3c49e9a2952375e798899d2e) (`1,999` `src/` + `7` top-level = `2,006` Lean `v4.36.0` `module` files).
+
+- **Official Palomar 3-kernel mechanical verification ([`PalomarRegistry/PalomarSubmission` Run `52564874238`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52564874238), `palomar-namespace-16x32-v1`, archived in `palomar/palomar-mechanical-report.json`):** `status: "pass"`, `stage: "complete"`, `challenge.trust_level: "high"` (`untrusted_sources: []`), `4h57m49s` total, `0` errors, `0` OOM kills (awaiting Palomar editorial review):
+  - `solution-build` (`35,662` jobs, cold build from source): `10,326.2 s`, peak `21.49 GB`
+  - `solution-export` (`leanexport`, `379,464` decls, `9.44 GB`): `402.0 s`, peak `19.29 GB`
+  - `comparator` (`lake comparator` + Lean default kernel): `5,605.0 s`, peak `25.93 GB`
+  - `second-kernel` (`con-ron v4.37.0-rc2 --jobs=2 --verified`, SHA-256 `ef724495…`): `332.9 s`, peak `7.77 GB`
+  - `nanoda` (`nanoda_bin`, third independent kernel): `1,011.0 s`, peak `13.45 GB`
+- **Local cold-read 32 GB cgroup v2 & clean-cone confirmation:** rebuilding the full `125`-module transitive downstream cone of post-`6.0.0` kernel-replay fixes under `LEAN_ABORT_ON_PANIC=1` (`-o` + `-c`) produced a bit-for-bit identical `solution.export` (`9,438,927,112` bytes, SHA-256 `74fc58e1b9684b565eb1ada423dd6850bf2e2d04558e627a58d5f3bb59f4040d`), passing `leanchecker Solution` (`3.3 s`), `con-ron --verified` (`182 s`, `7.20 GiB`), and cold-read (`FADV_DONTNEED`) 32 GB cgroup v2 `lake comparator` (`max anon = 21.60 GB`, `oom = 0`).
+- **Dual-environment strict shape audit (`palomar/PalomarShapeAudit.lean` → `palomar/shape-audit.json`):** `shape_matches: true` (exact `ConstantInfo` equality between `Challenge` and `Solution` with no compiler-helper exemptions needed), `solution_axioms: ["propext", "Classical.choice", "Quot.sound"]`.
+- **Full transitive private-import environment & axiom audit (`palomar/ReleaseAudit.lean` → `palomar/release-audit.json`):**
   - `imported_modules`: `20247`
-  - `environment_constants`: `1168919` (including `228768` private declarations)
-  - `project_theorem_count`: `230289` (`project_theorems_three_axioms_only: true`, `project_theorem_violations: []`, `0` `sorryAx`, `0` `Lean.ofReduceBool` / `native_decide`)
-  - `target_axioms`: `["propext", "Classical.choice", "Quot.sound"]` *(note: `environment_axioms` in `palomar/release-audit.json` lists all Lean 4.36 toolchain/compiler axioms declared anywhere in ambient `Init`/`Mathlib` imports such as `sorryAx`, `lc*`, `Quot.lcInv`, and `isScalarObj`; `target_axioms` and every single one of the `230289` project theorem roots depend strictly on `["propext", "Classical.choice", "Quot.sound"]`)*
+  - `environment_constants`: `1170210` (including `268544` private declarations)
+  - `project_theorem_count`: `231520` (`project_theorems_three_axioms_only: true`, `project_theorem_violations: []`, `0` `sorryAx`, `0` `Lean.ofReduceBool` / `native_decide`)
+  - `target_axioms`: `["propext", "Classical.choice", "Quot.sound"]` *(note: `environment_axioms` in `palomar/release-audit.json` lists Lean 4.36 toolchain/compiler axioms declared anywhere in ambient `Init`/`Mathlib` imports such as `sorryAx`, `lc*`, `Quot.lcInv`, and `isScalarObj`; `target_axioms` and every single one of the `231520` project theorem roots depend strictly on `["propext", "Classical.choice", "Quot.sound"]`)*
   - `apache_arcs_only: true` (`ArcsBoundApache` imported, `retired_arcs_modules: []`, `0` `AGPL-3.0`)
 
 ---

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExactAuxJobCodecCm
-import CofinalAuxInputCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExactAuxJobCodecCm
+public import CofinalAuxInputCm
+public import Batteries.Tactic.OpenPrivate
+import all ScaleBandPlanCm
+import all ExactAuxJobCodecCm
+
+@[expose] public section
 
 /-! Compile all narrow band jobs from the exact auxiliary geometry and
 the descending rational plan on the reached numeric tape. -/

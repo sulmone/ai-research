@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitYSetupFinalize
-import BitYSetupWidths
+module
+
+public import BitYSetupFinalize
+public import BitYSetupWidths
+import all BitYSetupFinalize
+import all BitYSetupWidths
+
+@[expose] public section
 
 /-! Give the literal returned tree of the installed field finalizer.
 The two empty tails and the materialized coefficient table are reached values. -/

@@ -1,11 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWidePositivePlaneCm
-import RetimedWideOrdinaryCroppedSizeCm
-import RetimedWideRootTransferCm
-import RetimedWideCroppedAxisCm
-import RetimedWideSeparatedTransferCm
-import RetimedWidePairGeometryCm
-import PhysicalAuxiliaryBaseCenter
+module
+
+public import RetimedWidePositivePlaneCm
+public import RetimedWideOrdinaryCroppedSizeCm
+public import RetimedWideRootTransferCm
+public import RetimedWideCroppedAxisCm
+public import RetimedWideSeparatedTransferCm
+public import RetimedWidePairGeometryCm
+public import PhysicalAuxiliaryBaseCenter
+import all PhysicalAuxiliaryBaseCenter
+
+@[expose] public section
 
 /-! Positive pair products on the actual finite coefficient tape,
 including the distinct pairs that fall inside one angular bin. -/
@@ -114,7 +119,7 @@ theorem positivePair (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDiric
     (show IsCoprime input.F input.h by rw [lv,hv0]; exact (common vv hv).neg_right)
   have yw := FifthSourceUnit.dividedUnit input.base₂
     (show IsCoprime input.F' input.h' by rw [lw,hw0]; exact (common ww hw).neg_right)
-  have pOne : log (1:ℝ) ≤ K*H N := by rw [log_one]; positivity
+  have pOne : log ((1:ℕ):ℝ) ≤ K*H N := by rw [Nat.cast_one,log_one]; positivity
   have axisAt {u : ℕ×ℕ} (point : PointData q (max y p) M V Q r s u) :=
     axis q (FifthSourceUnit.step Q r u).natAbs u.2 ((u.1:ℝ)/u.2) qp
       (Int.natAbs_pos.mpr (stepPositive point).ne') (AuxiliaryOriginalPair.stepLower point)
@@ -174,11 +179,11 @@ theorem positivePair (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDiric
   have spectralLeft := specL 1 (by decide) pOne
   have spectralRight := specR 1 (by decide) pOne
   have strict : (workScale N+rootScale N*Y)/10 ≤
-      15*log X-33*log (((input.h.natAbs*root.k.natAbs:ℕ):ℝ)/sinAngle g n)-15*log (1:ℝ) := by
-    simpa only [MainInternalSpectralPair.price, Nat.cast_mul, Nat.cast_one, mul_div_assoc] using spectralLeft
+      15*log X-33*log (((input.h.natAbs*root.k.natAbs:ℕ):ℝ)/sinAngle g n)-15*log ((1:ℕ):ℝ) := by
+    simpa only [MainInternalSpectralPair.price, Nat.cast_mul, mul_div_assoc] using spectralLeft
   have strict' : (workScale N+rootScale N*Y)/10 ≤
-      15*log X'-33*log (((input.h'.natAbs*root.k.natAbs:ℕ):ℝ)/sinAngle g n)-15*log (1:ℝ) := by
-    simpa only [MainInternalSpectralPair.price, Nat.cast_mul, Nat.cast_one, mul_div_assoc] using spectralRight
+      15*log X'-33*log (((input.h'.natAbs*root.k.natAbs:ℕ):ℝ)/sinAngle g n)-15*log ((1:ℕ):ℝ) := by
+    simpa only [MainInternalSpectralPair.price, Nat.cast_mul, mul_div_assoc] using spectralRight
   obtain ⟨_,sizeX,_,il,iu,refL⟩ := size e h X yL Xone leftAxis
   obtain ⟨_,sizeX',_,jl,ju,refR⟩ := size e h' X' yL X'one rightAxis
   have printed := volume g n 0 e root input deg σ gw xv yw (xeq.symm ▸ xc) (yeq.symm ▸ yc)

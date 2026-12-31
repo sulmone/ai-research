@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivatePlanInputCm
+module
+
+public import PrivatePlanInputCm
+
+public section
 
 /-! Derive the class precision from the actual array horizon in the
 decoded plan. The same numeric query feeds frame generation. -/
@@ -32,9 +36,9 @@ def code : T := .app (.lam body) decodePlan
 
 def block := Pair.block code
 
-def request (q : Query) := PrivateSharedBootCm.input q.N (raw q) (context (raw q)) caps
+@[expose] def request (q : Query) := PrivateSharedBootCm.input q.N (raw q) (context (raw q)) caps
 
-def visits (q : Query) (knobs probe rest : T) :=
+@[expose] def visits (q : Query) (knobs probe rest : T) :=
   2*((PrivateArrayQuotaMountCm.room q + 2)^BitYSeed.exp PrivateArrayQuotaMountCm.fast) +
     40 * (TreeIO.width (saved q knobs probe rest) + TreeIO.width (request q) +
       TreeIO.width (PrivateArrayQuotaMountCm.input q)) + 200

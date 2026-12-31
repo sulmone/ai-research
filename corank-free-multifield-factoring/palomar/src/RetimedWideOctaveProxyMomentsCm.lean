@@ -21,12 +21,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+module
 
-import RetimedWideOctaveProxyCm
-import RetimedWideOctaveReferenceCm
-import RetimedWideScalarExceptionsCm
-import RetimedWideCompletedDebtCm
-import OriginalMainProxyConcentration
+public import RetimedWideOctaveProxyCm
+public import RetimedWideOctaveReferenceCm
+public import RetimedWideScalarExceptionsCm
+public import RetimedWideCompletedDebtCm
+public import OriginalMainProxyConcentration
+import all OriginalMainProxyConcentration
+
+@[expose] public section
 
 /-! Weighted moments of the exact retimed parent-octave proxy
 on the completed coefficient tape. -/

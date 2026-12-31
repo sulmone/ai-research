@@ -1,10 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMeasuredRadixWidthCm
-import CofinalWinningRecoveryBootCm
-import CofinalWinningSurveyMountCm
-import MainStockErasureRequestsCm
-import TreeTapePairCm
-import BitTapeSweep
+module
+
+public import CofinalMeasuredRadixWidthCm
+public import CofinalWinningRecoveryBootCm
+public import CofinalWinningSurveyMountCm
+public import MainStockErasureRequestsCm
+public import TreeTapePairCm
+public import BitTapeSweep
+import all BitTapeSweep
+import all CofinalCRTResidentContextsCm
+
+public section
 
 /-! Prepare the radix reader from a deterministic survey of copies of
 the reached Main stock records. The original ledger, header and CRT
@@ -28,11 +34,11 @@ abbrev Full := Port ⊕ Scratch
 local instance : DecidableEq Full := Classical.decEq _
 local instance : DecidableEq Port := Classical.decEq _
 
-def hostAt (p : Tape) : Full := .inl (.inl p)
-def packetAt : Full := .inl (.inr ())
-def previewAt (p : WideMainDemandCm.Port) : Full := .inr (.inl p)
-def head : WideMainDemandCm.Port := .inr (.inl (.inl .x))
-def rows : WideMainDemandCm.Port := .inl CappedPrivateDescendantBatchCm.descendantPort
+@[expose] def hostAt (p : Tape) : Full := .inl (.inl p)
+@[expose] def packetAt : Full := .inl (.inr ())
+@[expose] def previewAt (p : WideMainDemandCm.Port) : Full := .inr (.inl p)
+@[expose] def head : WideMainDemandCm.Port := .inr (.inl (.inl .x))
+@[expose] def rows : WideMainDemandCm.Port := .inl CappedPrivateDescendantBatchCm.descendantPort
 private def oneAt (p : Once.Port) : Full := .inr (.inr (.inr p))
 private def walkAt : Walk.Port→Full
   | .ctx=>hostAt queryWidth
@@ -65,7 +71,7 @@ private def floorLink := injection floorAt (by
 
 private def cloneHeader := Block.copy (hostAt CofinalWinningSurveyMountCm.maskAt) (previewAt head) (by nofun)
 private def cloneRows := Block.copy (hostAt CofinalPrepareReceiptsCm.stockReceipt) (previewAt rows) (by nofun)
-private def survey := previewLink.subcall MainStockErasureRequestsCm.block
+def survey := previewLink.subcall MainStockErasureRequestsCm.block
 private def takeFloor := floorLink.subcall (ResidentTreeProjectionCm.block [false,true,false])
 private def cloneMeasured := Block.copy (previewAt head) (oneAt .x) (by nofun)
 private def pair := pairLink.subcall TreeTapePairCm.block
@@ -88,10 +94,10 @@ private def keep : Full→Bool | .inl _=>true | .inr _=>false
 
 def block : Block Port := BitTape.Mod.Mount.hide (install.seq (Sweep.program keep))
 
-def store (m : Store Port Cell) (s : Store WideMainDemandCm.Port Cell) (w : Store Walk.Port Cell) (p : Store Once.Port Cell) :
+@[expose] def store (m : Store Port Cell) (s : Store WideMainDemandCm.Port Cell) (w : Store Walk.Port Cell) (p : Store Once.Port Cell) :
     Store Full Cell := Sum.elim m (Sum.elim s (Sum.elim w p))
 
-private def receipt (bytes : List Cell) : Store WideMainDemandCm.Base Cell :=
+@[expose] def receipt (bytes : List Cell) : Store WideMainDemandCm.Base Cell :=
   fun p=>if p=CappedPrivateDescendantBatchCm.descendantPort then bytes else []
 
 private def startPreview (header bytes : List Cell) : Store WideMainDemandCm.Port Cell :=
@@ -147,16 +153,16 @@ theorem preview_reached {N : ℕ} (m : Store Port Cell) (lo firstLo firstHi limi
   exact ⟨_,(h.seq r).seq actual⟩
 
 theorem matched_width (N k : ℕ) (f : T) :
-    RunBandPlanCm.follow [false,true,false] (CofinalCRTResidentContextsCm.output N N.size k f)=num N.size := rfl
+    RunBandPlanCm.follow [false,true,false] (CofinalCRTResidentContextsCm.output N N.size k f)=num N.size := by rfl
 
-def write (m : Store Port Cell) (p : Tape) (v : List Cell) : Store Port Cell :=
+@[expose] def write (m : Store Port Cell) (p : Tape) (v : List Cell) : Store Port Cell :=
   fun i=>if i=.inl p then v else m i
 
 private theorem here (m : Store Port Cell) (p : Tape) (v : List Cell) : write m p v (.inl p)=v := ite_eq_left rfl
 private theorem away (m : Store Port Cell) (p : Tape) (i : Port) (v : List Cell) (apart : i≠.inl p) :
     write m p v i=m i := ite_eq_right apart
 
-def installed (m : Store Port Cell) (x : CofinalMeasuredRadixWidthCm.Input) : Store Port Cell :=
+@[expose] def installed (m : Store Port Cell) (x : CofinalMeasuredRadixWidthCm.Input) : Store Port Cell :=
   let a := write m queryWidth (tape (num (CofinalMeasuredRadixWidthCm.chosen x)))
   let b := write a queryZeros (CofinalMeasuredRadixWidthCm.zeros x)
   let c := write b tableWidth (tape (num (CofinalMeasuredRadixWidthCm.chosen x)))

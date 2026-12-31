@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOctavePositiveCm
-import RetimedWideOctaveProxyCm
-import RetimedWideOctaveFarCm
-import RetimedWideCompletedDebtCm
-import RetimedWideWeightedSquareCm
+module
+
+public import RetimedWideOctavePositiveCm
+public import RetimedWideOctaveProxyCm
+public import RetimedWideOctaveFarCm
+public import RetimedWideCompletedDebtCm
+public import RetimedWideWeightedSquareCm
+
+@[expose] public section
 
 /-! The completed parent-octave count minus its retimed proxy.
 The close-pair term retains the actual per-point band references. -/

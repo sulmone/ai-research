@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenGatePriceCm
-import TenScreenVisitChargeCm
+module
+
+public import TenScreenGatePriceCm
+public import TenScreenVisitChargeCm
+
+@[expose] public section
 
 /-! Recover the visited prefix from a charged physical scan and price
 those reports and local laps. -/

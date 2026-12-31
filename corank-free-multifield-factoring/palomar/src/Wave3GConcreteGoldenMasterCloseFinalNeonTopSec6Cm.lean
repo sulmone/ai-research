@@ -1,6 +1,25 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5cCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5cCm
+public import Batteries.Tactic.OpenPrivate
+import all CappedPrivateDescendantWalkCm
+import all Wave3GConcreteGoldenStage2ReadyCm
+import all Wave3GConcreteGoldenStage2ReadyBaseCm
+import all PrivateThenSetupCm
+import all RelaxedTerminalReaderCm
+import all NarrowOddHistoryCallbackCm
+import all MainTerminalSurveyFormatCm
+import all CompactSourceTemplateCm
+import all FullPrivateParityCm
+import all NarrowOddHitSelectCm
+import all CompactFactorReturnCm
+import all Wave3GConcreteGoldenMasterCloseCm
+import all RetimedMainSigmaNumbersCm
+import all NarrowBandWindowRequestsCm
+import all RetimedMainFloorOrdinaryCm
+
+@[expose] public section
 
 /-! Section 6 helpers for `Wave3GConcreteGoldenMasterCloseFinalNeonTopCm`:
 1. `elementary_stage34_scales_eventual`: all elementary `atTop` scale inequalities needed to
@@ -87,7 +106,7 @@ open scoped Classical Topology
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 

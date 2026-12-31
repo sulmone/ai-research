@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPreparedBulkAxis
-import PhysicalPairOmission
+module
+
+public import Wave3GPreparedBulkAxis
+public import PhysicalPairOmission
+import all PhysicalPairOmission
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedGridIntegral

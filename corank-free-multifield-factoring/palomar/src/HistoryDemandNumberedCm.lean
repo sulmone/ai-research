@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandSurveyCm
+module
+
+public import HistoryDemandSurveyCm
+
+public section
 
 /-! Survey Main and archives history as contiguous numbered requests.
 One width covers both lists, and empty receipts retain their ordinals. -/
@@ -19,7 +23,7 @@ set_option maxHeartbeats 3100000
 
 abbrev Port := Once.Port ⊕ Once.Port
 
-def bank (a b : Store Once.Port Cell) : Store Port Cell := Sum.elim a b
+@[expose] def bank (a b : Store Once.Port Cell) : Store Port Cell := Sum.elim a b
 
 private def mainLink : Link Once.Port Port where
   toSlot i := some (.inl i)
@@ -46,13 +50,13 @@ private def append := catLink.subcall Wire.Cat.block
 
 def block := ((surveyMain.seq moveState).seq surveyPublic).seq append
 
-def requests {N : ℕ} (lo hi : ℕ) (main : List (Record N)) (archives : List Public) :=
+@[expose] def requests {N : ℕ} (lo hi : ℕ) (main : List (Record N)) (archives : List Public) :=
   main.map (mainKeys lo hi) ++ CorrectedPublicLowerDemandCm.requests lo hi archives
 
-def info {N : ℕ} (lo hi : ℕ) (main : List (Record N)) (archives : List Public) : Survey.Before.Info :=
+@[expose] def info {N : ℕ} (lo hi : ℕ) (main : List (Record N)) (archives : List Public) : Survey.Before.Info :=
   ⟨main.length+archives.length, Survey.largest (requests lo hi main archives), bounds lo hi⟩
 
-def fee {N : ℕ} (lo hi M : ℕ) (main : List (Record N)) (archives : List Public) :=
+@[expose] def fee {N : ℕ} (lo hi M : ℕ) (main : List (Record N)) (archives : List Public) :=
   let m := main.map (mainKeys lo hi)
   let hdr := Survey.state (bounds lo hi) main.length (Survey.largest m)
   ((mainPrice M main.length + 1 + (4*width hdr+7)) + 1 + publicPrice M archives.length) + 1 +

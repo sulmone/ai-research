@@ -1,5 +1,13 @@
-import MainRetimedCutRecurrenceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedCutRecurrenceCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedCutRecurrenceCm
+import all LateInternalRationalOddsScale
+import all LateInternalQuotaCost
+import all LateInternalGatePrices
+
+@[expose] public section
 
 /-! The specific retimed Main itinerary meets the report cutoff
 premises for the ten-root fare recurrence. -/

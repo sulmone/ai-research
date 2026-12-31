@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedSignedFieldPacketCm
+module
+
+public import SelectedSignedFieldPacketCm
+
+public section
 
 /-! Iterate one fixed signed field compiler over reached field jobs.
 The loader supplies raw signed rows and the reached probe recipe;
@@ -17,11 +21,11 @@ set_option maxRecDepth 28000
 abbrev Field := SelectedSignedFieldPacketCm.Tape
 abbrev Tape := Field ⊕ Unit
 
-def bank (field : Store Field Cell) (jobs : List Cell) : Store Tape Cell :=
+@[expose] def bank (field : Store Field Cell) (jobs : List Cell) : Store Tape Cell :=
   Sum.elim field (fun _ => jobs)
 
-def jobsAt : Tape := .inr ()
-def packetAt : Tape := .inl SelectedSignedFieldPacketCm.packetAt
+@[expose] def jobsAt : Tape := .inr ()
+@[expose] def packetAt : Tape := .inl SelectedSignedFieldPacketCm.packetAt
 
 private def fieldLink : Link Field Tape where
   toSlot i := some (.inl i)
@@ -34,7 +38,7 @@ private def fieldLink : Link Field Tape where
 def lap (loader : Block Tape) := loader.seq (fieldLink.subcall SelectedSignedFieldPacketCm.block)
 def block (loader : Block Tape) := (lap loader).loop jobsAt
 
-def packets {N : ℕ} (rs : List (Recipe N)) (rows : List SignedRow) (reply : Pick.Answer) :=
+@[expose] def packets {N : ℕ} (rs : List (Recipe N)) (rows : List SignedRow) (reply : Pick.Answer) :=
   rs.reverse.map (fun r => r.packet rows reply)
 
 inductive Schedule {N : ℕ} (loader : Block Tape) (rows : List SignedRow)

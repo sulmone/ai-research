@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorAxes
+module
+
+public import Wave3GMainFloorAxes
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorPairRoom

@@ -1,7 +1,22 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1Cm
-import Wave3GConcreteGoldenStage2ReadyCm
-import Wave3GConcreteAdmittedUnpackCm
+module
+
+public import Wave3GConcreteGoldenStage1Cm
+public import Wave3GConcreteGoldenStage2ReadyCm
+public import Wave3GConcreteAdmittedUnpackCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all CofinalMainSourcePortsCm
+import all PrivateThenSetupCm
+import all PrivateStationMountCm
+import all PlannedPrivateEntryCm
+import all NumericPrivateOversampleEntryCm
+import all PrivateSharedBootCm
+
+public section
 
 /-! Pure Stage-1 bridge module packaging `Wave3GConcreteGoldenStage1Cm.stage1_golden_opening`
 for direct consumption by `Stage1ClearDBundle`, `Stage34ExecInstBundle`, `concreteBodyOfOpened`,
@@ -29,17 +44,16 @@ open Wave3GConcreteOpeningWiringCm (nMain MMain nGrp MGrp nWide MWide groupOutco
   SetupScales SetupOpened)
 open Wave3GConcreteAdmittedUnpackCm (ConcreteSetup)
 open Wave3GConcreteGoldenStage1Cm (splitQuery stockAuxPlan Stage1Point stage1_golden_opening)
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest)
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 set_option linter.style.haveILetI false
 

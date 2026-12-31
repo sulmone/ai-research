@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowUniformCarrierRateCm
-import NarrowGroupedStripBatchCm
+module
+
+public import NarrowUniformCarrierRateCm
+public import NarrowGroupedStripBatchCm
+
+@[expose] public section
 
 /-! Replay the actual algebraic reads against the same retained rational
 carriers, charge their exact callbacks, and sum over the real field list. -/

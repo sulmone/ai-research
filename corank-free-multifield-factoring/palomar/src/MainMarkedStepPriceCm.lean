@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedLateStepCm
+module
+
+public import MainMarkedLateStepCm
+
+@[expose] public section
 
 /-! Pay the returned late step at fixed polynomial gain and preserve
 the terminal seed's negative slack for the actual depth stack. -/

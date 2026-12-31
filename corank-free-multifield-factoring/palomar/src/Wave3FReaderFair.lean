@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeEpochChance
-import PrintedDovetailRound
+module
+
+public import BitTapeEpochChance
+public import PrintedDovetailRound
+import all BitTapeEpochChance
+import all PrintedDovetailRound
+
+@[expose] public section
 
 open FairStoppedSuffix.Reader
 

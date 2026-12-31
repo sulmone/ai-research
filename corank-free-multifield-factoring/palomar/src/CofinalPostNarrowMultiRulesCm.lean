@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPostNarrowRulesCm
-import ReachedNarrowMultiRuleFramesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPostNarrowRulesCm
+public import ReachedNarrowMultiRuleFramesCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalPostNarrowRulesCm
+public import PairedSubstitutionPeelCm
+import all PairedSubstitutionPeelCm
+
+public section
 
 /-! Mount the source-first variable archive reply on the same physical
 post-Narrow rule port. The first ordinal still comes from Main. -/

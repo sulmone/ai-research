@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideRootTransferCm
-import AuxiliaryCompletedLaw
+module
+
+public import RetimedWideRootTransferCm
+public import AuxiliaryCompletedLaw
+import all AuxiliaryCompletedLaw
+
+@[expose] public section
 
 /-! The retimed root transfer controls the mass of exhausted tape
 in the completed ordinary-count variance. -/

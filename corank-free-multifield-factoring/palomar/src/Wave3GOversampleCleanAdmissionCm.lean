@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GClosedAnalyticWitnessesCm
-import CofinalMainActualSelectedMaskCm
-import CofinalPrivateOversampleAdmissionCm
-import CofinalProductionWordDepthCm
-import CofinalGeneratedRoomCm
-import CofinalPrivateSizeRatesCm
+module
+
+public import Wave3GClosedAnalyticWitnessesCm
+public import CofinalMainActualSelectedMaskCm
+public import CofinalPrivateOversampleAdmissionCm
+public import CofinalProductionWordDepthCm
+public import CofinalGeneratedRoomCm
+public import CofinalPrivateSizeRatesCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GOversampleCleanAdmissionCm

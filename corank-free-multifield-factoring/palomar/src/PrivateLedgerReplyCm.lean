@@ -1,5 +1,10 @@
-import PrivateLedgerColumnCm
-import PreparedPrefixSolverCm
+module
+
+public import PrivateLedgerColumnCm
+public import PreparedPrefixSolverCm
+import all LedgerWiedemannCm
+
+@[expose] public section
 
 /-! Read the even-private certificate from the validated dependency
 of the same dense matrix that the physical ledger solver consumes. -/

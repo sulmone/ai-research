@@ -1,5 +1,10 @@
-import InitialMainSignedRowCm
-import CappedPrivateDescendantSlotCm
+module
+
+public import InitialMainSignedRowCm
+public import CappedPrivateDescendantSlotCm
+public import PrivateDescendantTagsCm
+
+public section
 
 /-! Mount the signed-row encoder on the reached verified descendant
 callback and retain its exact first-band receipt alongside the scalar. -/
@@ -20,7 +25,7 @@ set_option maxHeartbeats 2600000
 
 variable {N : ℕ}
 
-def input (occurrence lo hi : ℕ) (ctx : T) (i : ℕ) (row : Row N) : T :=
+@[expose] def input (occurrence lo hi : ℕ) (ctx : T) (i : ℕ) (row : Row N) : T :=
   .pair (num occurrence) (.pair (BandLowerDependenciesCm.bounds lo hi)
     (CappedPrivateDescendantSlotCm.input ctx i row))
 
@@ -43,7 +48,7 @@ private def commitBody : T :=
 
 private def commit : T := .pair commitBody .nil
 
-def commitFee (occurrence lo hi : ℕ) (o : Outcome N Records) : ℕ :=
+@[expose] def commitFee (occurrence lo hi : ℕ) (o : Outcome N Records) : ℕ :=
   PrivateDescendantTagsCm.cost lo hi o + InitialMainSignedRowCm.steps occurrence o + 75
 
 private theorem commit_call (occurrence lo hi : ℕ) (ctx : T) (i : ℕ) (row : Row N)

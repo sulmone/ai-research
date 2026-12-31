@@ -1,6 +1,11 @@
-import MainExpandedAtomParityCm
-import ExpandedSignedParityCm
-import BitYSparseMountList
+module
+
+public import MainExpandedAtomParityCm
+public import ExpandedSignedParityCm
+public import BitYSparseMountList
+import all BitYSparseMountList
+
+public section
 
 /-! Format every live signed atom from the actual split row, retaining
 the split rational stream and using its stamped field's probe metadata. -/
@@ -34,7 +39,7 @@ structure Mounted (config : Resident) (a : SignedAtom) where
   book : config.book = source.book
   count : Call config.counts (num a.1.field) (num source.count) config.cost
 
-def Mounted.input {config : Resident} {a : SignedAtom} (r : Mounted config a) :
+@[expose] def Mounted.input {config : Resident} {a : SignedAtom} (r : Mounted config a) :
     MainExpandedAtomParityCm.Input :=
   ⟨r.source, a.1, a.2, r.field⟩
 
@@ -48,7 +53,7 @@ inductive Trace (config : Resident) :
       (used + config.cost + MainExpandedAtomParityCm.steps one.input +
         22*(MainExpandedAtomParityCm.flags one.input).length + 60)
 
-def Resident.tree (r : Resident) := T.pair r.book r.counts
+@[expose] def Resident.tree (r : Resident) := T.pair r.book r.counts
 
 private def loop : T :=
   let here := T.arg.fst
@@ -99,13 +104,13 @@ private theorem loop_call {c : Resident} {as : List SignedAtom} {flags : List (E
     have append := append_flags (MainExpandedAtomParityCm.flags one.input) rest ρ
     exact (x.yes (Within.app Within.lam (actual.left.right.mk tail) append)).mono (by omega)
 
-def terms (es : List (Entry Column)) : List (Entry ℕ) := es.map fun e => (code e.1,e.2)
+@[expose] def terms (es : List (Entry Column)) : List (Entry ℕ) := es.map fun e => (code e.1,e.2)
 
 theorem terms_positive (e : Entry ℕ) {es : List (Entry Column)} (mem : e ∈ terms es) : 0 < e.1 := by
   obtain ⟨prev, _, rfl⟩ := List.mem_map.mp mem
   exact Wave3GCRTParityLabels.code_positive prev.1
 
-def input (c : Resident) (r : Row StampedAtom) (original : T) (retained : Bool) : T :=
+@[expose] def input (c : Resident) (r : Row StampedAtom) (original : T) (retained : Bool) : T :=
   .pair c.tree (.pair (.pair (.bit retained) original) (ExpandedSignedSplitCm.output r))
 
 private def body : T :=

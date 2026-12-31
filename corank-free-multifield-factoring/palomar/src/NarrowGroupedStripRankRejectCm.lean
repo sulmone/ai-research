@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripRankReplayCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowGroupedStripRankReplayCm
+public import Batteries.Tactic.OpenPrivate
+public import BandParentCm
+public import BandRationalCarrierCm
+import all BandRationalCarrierCm
+
+public section
 
 /-! Padded ranks and malformed parent divisions produce no census
 entry. Their exact physical clocks still enter the paid transcript. -/
@@ -13,13 +20,13 @@ open BitYSource.Rank (Request)
 open NarrowCarrierRankWalkCm (header packet visits Transcript lapBound)
 open NarrowGroupedStripRationalSoundCm (job)
 open BandCandidateCm (splitJobs metadata retainedValue)
-open private openProgram from BandParentCm
+open BandParentCm (openProgram)
 open private extract extracted finish finishBody from BandRationalCarrierCm
 
 set_option maxRecDepth 35500
 set_option maxHeartbeats 5900000
 
-def rankPrice {N : ℕ} (R : Request N) (ctx : T) (field i fuel cap smallWork : ℕ) :=
+@[expose] def rankPrice {N : ℕ} (R : Request N) (ctx : T) (field i fuel cap smallWork : ℕ) :=
   let req := Trial.request (.pair (num field) ctx) R
   Suspend.roundFee NarrowCarrierRankWalkCm.openRank NarrowCarrierRankWalkCm.closeRank
     (header req i (fuel+1) cap) (Trial.drawn (.pair (num field) ctx) R i) T.nil (packet req i fuel cap none)

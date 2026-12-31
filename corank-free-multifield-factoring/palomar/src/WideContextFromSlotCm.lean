@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideSetupArchiveWidthRateCm
-import WideReachedContextCodecCm
-import WideDirectResidentBoundCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideSetupArchiveWidthRateCm
+public import WideReachedContextCodecCm
+public import WideDirectResidentBoundCm
+public import Batteries.Tactic.OpenPrivate
+import all WideSetupReplyBoundCm
+
+@[expose] public section
 
 /-! Build the reached Wide context from the original accepted raw row,
 using the actual coefficient sample and the same resident field. -/

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ProbeSourceMountCm
-import ExactProbePlanNumbersCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ProbeSourceMountCm
+public import ExactProbePlanNumbersCm
+public import Batteries.Tactic.OpenPrivate
+import all ProbeSourceMountCm
+
+public section
 
 /-! Feed the same probe preparation from the exact numerical geometry
 and the unchanged saved plan. -/
@@ -18,12 +23,12 @@ set_option maxHeartbeats 5400000
 def block := ((bundle.seq (numeric.subcall (TreeIO.body ExactProbePlanNumbersCm.code))).seq
   (Block.clear .flag)).seq (ports.subcall ProbePreparationPortsCm.block)
 
-def geo (q : ProbePlanNumbersCm.Query) := TreeIO.tape (ExactAuxDegreeMountCm.packet (ProbePlanNumbersCm.geometry q))
-def saved (q : ProbePlanNumbersCm.Query) := TreeIO.tape (ProbePlanNumbersCm.saved q)
+@[expose] def geo (q : ProbePlanNumbersCm.Query) := TreeIO.tape (ExactAuxDegreeMountCm.packet (ProbePlanNumbersCm.geometry q))
+@[expose] def saved (q : ProbePlanNumbersCm.Query) := TreeIO.tape (ProbePlanNumbersCm.saved q)
 
-def start (q : ProbePlanNumbersCm.Query) := bank (geo q) (saved q) [] [] [] [] [] []
+@[expose] def start (q : ProbePlanNumbersCm.Query) := bank (geo q) (saved q) [] [] [] [] [] []
 
-def finish (q : ProbePlanNumbersCm.Query) :=
+@[expose] def finish (q : ProbePlanNumbersCm.Query) :=
   bank (geo q) (saved q) [] (TreeIO.tape (ExactProbePlanNumbersCm.output q)) []
     (ProbeBookEntryCm.inputPrefix q.N (ExactProbePlanNumbersCm.degree q) (ProbePlanNumbersCm.cutoff q))
     (Compact.bin (FixedCompactProbeBudgetCm.fuel q.N)) (Arena.tally (FixedCompactProbeBudgetCm.fuel q.N))

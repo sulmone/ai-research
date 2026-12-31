@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWinningClosureCm
-import NumericPrivateSharedBootCm
-import NumericPrivateSlotCm
+module
+
+public import CofinalWinningClosureCm
+public import NumericPrivateSharedBootCm
+public import NumericPrivateSlotCm
+
+@[expose] public section
 
 /-! The joint experiment only has to replay a winning Boolean leaf.
 Keep its full raw output and exact tape cut. Class asks use the numerical

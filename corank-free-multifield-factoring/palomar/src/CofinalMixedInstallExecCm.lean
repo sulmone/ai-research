@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMixedInstallJunctionsCm
-import CofinalMeasuredScalarBootExecCm
-import CofinalRadixCapacityCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMixedInstallJunctionsCm
+public import CofinalMeasuredScalarBootExecCm
+public import CofinalRadixCapacityCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalWinningMixedCm
+import all CofinalWinningMixedCm
+import all CofinalMixedInstallJunctionsCm
+
+public section
 
 /-! Compose the fixed mixed installer from the reached family phase and
 its named tape equalities. The order of every native block is fixed. -/
@@ -14,7 +21,8 @@ open TreeIO (state tape width)
 open CofinalWinningMixedCm (Full Scratch fieldFamilies install packetAt residentAt)
 open CofinalMixedInstallBuffersCm (joinedView joinedOut write at_write away familyStage moved)
 open CofinalMixedInstallJunctionsCm (armed callView callOut contextView contextOut bootView bootOut ordinalResult residentView residentOut)
-open private clearPacket callAt pairAt from CofinalWinningMixedCm
+open CofinalWinningMixedCm (callAt pairAt)
+open private clearPacket from CofinalWinningMixedCm
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
@@ -27,18 +35,18 @@ abbrev Tape := CofinalWinningDriverCm.Tape
 abbrev Public := CorrectedPrivateSurveyCm.Public
 abbrev Accepted := RoughInitializedSetupPacket.Accepted
 
-def archiveState (s : Store Full Cell) (past frontier : List Public) : Store Full Cell :=
+@[expose] def archiveState (s : Store Full Cell) (past frontier : List Public) : Store Full Cell :=
   let top := fun p : Tape=>joinedView s (.inl p)
   let r := fun p : CofinalPostNarrowArchiveCm.Resident=>joinedView s (.inr p)
   joinedOut s (CofinalPostNarrowArchiveCm.bank top (CofinalPostNarrowArchiveCm.installed r (past++frontier)))
 
-def bookState (s : Store Full Cell) (main wide narrow : T) : Store Full Cell :=
+@[expose] def bookState (s : Store Full Cell) (main wide narrow : T) : Store Full Cell :=
   let top := fun p : Tape=>joinedView s (.inl p)
   let r := fun p : CofinalPostNarrowArchiveCm.Resident=>joinedView s (.inr p)
   let books := tape (MixedProbeBooksCm.input main wide narrow)
   joinedOut s (CofinalPostNarrowArchiveCm.bank top (CofinalPostNarrowProbeBooksCm.stored r books [.bit true]))
 
-def contextState (s : Store Full Cell) (packet : T) : Store Full Cell :=
+@[expose] def contextState (s : Store Full Cell) (packet : T) : Store Full Cell :=
   let base := fun p : CofinalPostNarrowArchiveCm.Joined=>contextView s (.inl p)
   contextOut s (CofinalCRTContextMountCm.bank (CofinalCRTContextMountCm.installed base packet) (tape packet))
 
@@ -70,63 +78,63 @@ structure Input where
 
 namespace Input
 
-def main (x : Input) := ResidentAcceptedFamilyCm.output x.N x.firstDegree x.mainRows x.mainSeed
+@[expose] def main (x : Input) := ResidentAcceptedFamilyCm.output x.N x.firstDegree x.mainRows x.mainSeed
 
-def narrow (x : Input) := ResidentAcceptedFamilyCm.output x.N x.narrowDegree x.narrowRows x.narrowSeed
+@[expose] def narrow (x : Input) := ResidentAcceptedFamilyCm.output x.N x.narrowDegree x.narrowRows x.narrowSeed
 
-def family (x : Input) := CofinalCRTResidentContextsCm.family x.main x.wideFamily x.narrow x.mainBook x.wideBook x.groupBook
+@[expose] def family (x : Input) := CofinalCRTResidentContextsCm.family x.main x.wideFamily x.narrow x.mainBook x.wideBook x.groupBook
 
-def k (x : Input) := x.narrowAccepted.length+1
+@[expose] def k (x : Input) := x.narrowAccepted.length+1
 
-def packet (x : Input) := CofinalCRTResidentContextsCm.output x.N x.N.size x.k x.family
+@[expose] def packet (x : Input) := CofinalCRTResidentContextsCm.output x.N x.N.size x.k x.family
 
-def high (x : Input) := WideAuxJobInputCm.origin x.privateCount x.N
+@[expose] def high (x : Input) := WideAuxJobInputCm.origin x.privateCount x.N
 
-def cursor (x : Input) := CappedPrivateDescendantWalkCm.context x.N x.firstLo x.firstHi x.mainKey x.privateCount
+@[expose] def cursor (x : Input) := CappedPrivateDescendantWalkCm.context x.N x.firstLo x.firstHi x.mainKey x.privateCount
 
-def stamp (x : Input) := T.pair (num 1) (num x.high)
+@[expose] def stamp (x : Input) := T.pair (num 1) (num x.high)
 
-def resident (x : Input) : MixedExpandedFlagsCm.Resident :=
+@[expose] def resident (x : Input) : MixedExpandedFlagsCm.Resident :=
   ⟨⟨(MixedProbeBooksCm.merged x.mainBook x.wideBook x.groupBook).left.left,
       CofinalCRTResidentContextsCm.counts x.family,x.countCall⟩,x.privateCount,x.high,x.past++x.frontier⟩
 
-def widthInfo (x : Input) : CofinalMeasuredRadixWidthCm.Input :=
+@[expose] def widthInfo (x : Input) : CofinalMeasuredRadixWidthCm.Input :=
   ⟨WideMainDemandCm.info x.commonLo (FifthOwnRationalPopulation.rationalCutoff x.N) x.receipts,x.N.size⟩
 
 end Input
 
-def archived (s : Store Full Cell) (x : Input) := archiveState s x.past x.frontier
+@[expose] def archived (s : Store Full Cell) (x : Input) := archiveState s x.past x.frontier
 
-def booked (s : Store Full Cell) (x : Input) := bookState (archived s x) x.mainBook x.wideBook x.groupBook
+@[expose] def booked (s : Store Full Cell) (x : Input) := bookState (archived s x) x.mainBook x.wideBook x.groupBook
 
-def bundled (s : Store Full Cell) (x : Input) := familyStage (booked s x) x.main x.wideFamily x.narrow x.mainBook x.wideBook x.groupBook
+@[expose] def bundled (s : Store Full Cell) (x : Input) := familyStage (booked s x) x.main x.wideFamily x.narrow x.mainBook x.wideBook x.groupBook
 
-def measured (s : Store Full Cell) (x : Input) := callOut (armed (bundled s x)) (state x.packet false)
+@[expose] def measured (s : Store Full Cell) (x : Input) := callOut (armed (bundled s x)) (state x.packet false)
 
-def withContexts (s : Store Full Cell) (x : Input) := contextState (measured s x) x.packet
+@[expose] def withContexts (s : Store Full Cell) (x : Input) := contextState (measured s x) x.packet
 
-def withRadix (s : Store Full Cell) (x : Input) := CofinalMeasuredRadixBootCm.installed (bootView (withContexts s x)) x.widthInfo
+@[expose] def withRadix (s : Store Full Cell) (x : Input) := CofinalMeasuredRadixBootCm.installed (bootView (withContexts s x)) x.widthInfo
 
-def withScalar (s : Store Full Cell) (x : Input) :=
+@[expose] def withScalar (s : Store Full Cell) (x : Input) :=
   CofinalRecoveryBootExecCm.expose (CofinalRecoveryBootExecCm.constantState
     (CofinalMeasuredScalarBootExecCm.numericState (Block.fill Pair.Port (withRadix s x)) x.N x.seedA))
 
-def booted (s : Store Full Cell) (x : Input) := bootOut (withContexts s x) (withScalar s x)
+@[expose] def booted (s : Store Full Cell) (x : Input) := bootOut (withContexts s x) (withScalar s x)
 
-def cleared (s : Store Full Cell) (x : Input) := write (booted s x) packetAt []
+@[expose] def cleared (s : Store Full Cell) (x : Input) := write (booted s x) packetAt []
 
-def withOrdinals (s : Store Full Cell) (x : Input) := ordinalResult (cleared s x) x.cursor x.stamp x.privateCount x.high
+@[expose] def withOrdinals (s : Store Full Cell) (x : Input) := ordinalResult (cleared s x) x.cursor x.stamp x.privateCount x.high
 
-def readyResident (x : Input) := MixedExpandedResidentMountCm.bank
+@[expose] def readyResident (x : Input) := MixedExpandedResidentMountCm.bank
   (state (MixedProbeBooksCm.input x.mainBook x.wideBook x.groupBook) true)
   (tape x.resident.mixed.counts) (tape (PairedArchiveParityOrdinalCm.table 0 x.resident.archive))
   (tape (.pair (num x.resident.base) (num x.resident.wideBase))) []
 
-def finalResident (x : Input) := MixedExpandedResidentMountCm.bank (state x.resident.tree false)
+@[expose] def finalResident (x : Input) := MixedExpandedResidentMountCm.bank (state x.resident.tree false)
   (tape x.resident.mixed.counts) (tape (PairedArchiveParityOrdinalCm.table 0 x.resident.archive))
   (tape (.pair (num x.resident.base) (num x.resident.wideBase))) []
 
-def installed (s : Store Full Cell) (x : Input) :=
+@[expose] def installed (s : Store Full Cell) (x : Input) :=
   moved (residentOut (withOrdinals s x) (finalResident x)) (residentAt (.inl .x))
     (.inl CofinalPostNarrowRulesCm.mixedAt) (tape x.resident.tree)
 
@@ -259,7 +267,7 @@ theorem install_exec (m : Store Tape Cell) (s : Store Full Cell) (x : Input) (bi
     rfl ready.parity ready.parityFree
   exact ⟨_,(((((families.seq a).seq b).seq (((c.seq d).seq e).seq ((f.seq g).seq h))).seq i).seq j).seq finish⟩
 
-def rawView (s : Store Full Cell) : Store Tape Cell := fun i => s (.inl i)
+@[expose] def rawView (s : Store Full Cell) : Store Tape Cell := fun i => s (.inl i)
 
 theorem block_exec (m : Store Tape Cell) (s : Store Full Cell) (x : Input) (big : 1<x.N) (limit room : ℕ)
     {familyWork : ℕ} (families : fieldFamilies.Exec (Block.fill Scratch m) s familyWork)

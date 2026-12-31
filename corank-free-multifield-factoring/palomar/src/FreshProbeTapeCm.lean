@@ -1,6 +1,12 @@
-import AddressPoolCm
-import BitYFamilyInvoke
-import BitTapeProbeDriver
+module
+
+public import AddressPoolCm
+public import BitYFamilyInvoke
+public import BitTapeProbeDriver
+import all BitYFamilyInvoke
+import all BitTapeProbeDriver
+
+public section
 
 /-! Mount the physical probe family at the field count supplied on
 tape, using validated resident proposal and coefficient lookups. -/
@@ -15,7 +21,7 @@ open NativeInitializedField (Proposal)
 open RoughReachedSetupData (ProbeNumbers numbers)
 open BitTape.ScanReader (waiting state)
 
-def header (N m A : ℕ) (d p f y : T) : T :=
+@[expose] def header (N m A : ℕ) (d p f y : T) : T :=
   .pair (num N) (.pair (num m) (.pair d (.pair p (.pair f (.pair y (num A))))))
 
 private def probeBody : T :=
@@ -27,7 +33,7 @@ private def probeBody : T :=
 
 def program : T := .pair probeBody .nil
 def block := Private.Observe.process program
-def visit (N m L B H : ℕ) := fullPrice N m L B H + 110
+@[expose] def visit (N m L B H : ℕ) := fullPrice N m L B H + 110
 
 section Family
 
@@ -66,7 +72,7 @@ theorem probe_call (resident : Resident P F same a cert ok A d p f y L K)
   exact actual
 
 
-def cap (N m L B H : ℕ) := 10 * visit N m L B H + 1
+@[expose] def cap (N m L B H : ℕ) := 10 * visit N m L B H + 1
 
 def price (N m A L B H W : ℕ) (d p f y : T) :=
   Private.Observe.work program (TreeIO.width (header N m A d p f y))

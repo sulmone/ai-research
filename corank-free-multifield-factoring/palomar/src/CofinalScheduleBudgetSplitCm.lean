@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScheduledNativeClockCm
-import CofinalFixedIndexClosureCm
+module
+
+public import ScheduledNativeClockCm
+public import CofinalFixedIndexClosureCm
+
+@[expose] public section
 
 /-! A fixed share of the selected countdown pays the private prefix.
 The public reader uses the remaining clock on every reached store. -/

@@ -1,5 +1,9 @@
-import RetimedMainFloorExactLane3Cm
-import MainStreamedDebitCm
+module
+
+public import RetimedMainFloorExactLane3Cm
+public import MainStreamedDebitCm
+
+@[expose] public section
 
 /-! Carry the analytic stopped-floor failure estimate to the actual
 physical reader, on the same stream and same marked field. -/

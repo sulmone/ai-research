@@ -1,8 +1,24 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScheduledFullPrivateSlotCm
-import NumericPrivateSlotCm
-import ScheduledPrivateFactorCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ScheduledFullPrivateSlotCm
+public import NumericPrivateSlotCm
+public import ScheduledPrivateFactorCm
+public import Batteries.Tactic.OpenPrivate
+public import TenScreenLiveSlotCm
+import all TenScreenLiveSlotCm
+public import TenScreenLiveParityCm
+import all TenScreenLiveParityCm
+public import ChronologicalPrivateSlotCm
+import all ChronologicalPrivateSlotCm
+public import ScheduledChronologicalPrivateCm
+import all ScheduledChronologicalPrivateCm
+public import TenScreenScheduledSlotCm
+import all TenScreenScheduledSlotCm
+import all ScheduledPrivateFactorCm
+import all TenScreenNumericCm
+
+public section
 
 /-! Store the full reached ten-screen exponent record with each private
 row. The schedule, chronological framing, scalar and sparse parity stay
@@ -154,7 +170,7 @@ private def appendIfKept := Draw.Block.choose retained appended halt
 
 def block := (slotLink.drawSub Live.block).seq appendIfKept
 
-def returnBank (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row)
+@[expose] def returnBank (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row)
     (r : PrivateChronological.Row N) (response : Option (State r.endpoint.a)) : Store Tape Cell :=
   response.elim (output windows .nil false rs) (fun s => committed windows (rs ++ [row r s]))
 

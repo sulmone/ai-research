@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedErasureRawMixCm
-import NativeAuxiliarySamplerLaw
-import PhysicalUnmarkedLaw
-import AuxiliaryCleanTape
+module
+
+public import WideReachedErasureRawMixCm
+public import NativeAuxiliarySamplerLaw
+public import PhysicalUnmarkedLaw
+public import AuxiliaryCleanTape
+import all NativeAuxiliarySamplerLaw
+import all PhysicalUnmarkedLaw
+import all AuxiliaryCleanTape
+
+@[expose] public section
 
 /-! Identify the mixed-field bad-event debit with the checked original
 marked-debit input law on literal coefficients. -/

@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryPhysicalPair
-import AuxiliaryOriginalPair
-import PhysicalAuxiliaryLatticeTail
-import RetimedWidePairAxisCm
+module
+
+public import AuxiliaryPhysicalPair
+public import AuxiliaryOriginalPair
+public import PhysicalAuxiliaryLatticeTail
+public import RetimedWidePairAxisCm
+import all AuxiliaryPhysicalPair
+import all AuxiliaryOriginalPair
+import all PhysicalAuxiliaryLatticeTail
+
+@[expose] public section
 
 /-! Construct the common coefficient fibre for an actual pair of
 retimed tagged rational points and pay its two projection prices. -/

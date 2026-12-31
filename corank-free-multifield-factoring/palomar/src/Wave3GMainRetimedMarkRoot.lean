@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedChildLoss
+module
+
+public import Wave3GMainRetimedChildLoss
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedMarkRoot

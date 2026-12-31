@@ -1,10 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePaidHistoryCm
-import CofinalWideFirstEarlyFactorCm
-import CofinalScheduleBudgetSplitCm
-import CofinalFixedIndexClosureCm
-import NumericPrivateActualPrefixRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivatePaidHistoryCm
+public import CofinalWideFirstEarlyFactorCm
+public import CofinalScheduleBudgetSplitCm
+public import CofinalFixedIndexClosureCm
+public import NumericPrivateActualPrefixRateCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericPrivatePaidTraceCm
+
+@[expose] public section
 
 /-! Separate the exact paid collector from the outer private cost on
 both branches, then fit their combined rates in the private half. -/

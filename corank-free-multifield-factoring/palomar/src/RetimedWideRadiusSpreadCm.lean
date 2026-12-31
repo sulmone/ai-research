@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOrdinarySiteCm
+module
+
+public import RetimedWideOrdinarySiteCm
+
+@[expose] public section
 
 /-! On a fixed tagged fibre the common normalization factors cancel
 from the logarithmic spread of the two actual scalar radii. -/

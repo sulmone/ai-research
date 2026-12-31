@@ -1,6 +1,11 @@
-import MainSettledProbeCountCm
-import AcceptedFieldArchiveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainSettledProbeCountCm
+public import AcceptedFieldArchiveCm
+public import Batteries.Tactic.OpenPrivate
+import all AcceptedFieldArchiveCm
+
+public section
 
 /-! The first accepted Main field, its original basis seed, and the
 settled probe count enter one retained physical packet. -/
@@ -75,13 +80,13 @@ theorem project_strong {N n cap : ℕ}
       omega
 
 
-def header (N n Q r : ℕ) (seed : T) :=
+@[expose] def header (N n Q r : ℕ) (seed : T) :=
   CompactSourceArchivePlanCm.savedHeader N n Q r seed
 
-def input (extra header book rows : T) : T :=
+@[expose] def input (extra header book rows : T) : T :=
   .pair extra (.pair header (.pair book rows))
 
-def packet (N n : ℕ) (extra seed first probes : T) : T :=
+@[expose] def packet (N n : ℕ) (extra seed first probes : T) : T :=
   .pair extra (.pair (num N) (.pair (num n) (.pair seed (.pair first probes))))
 
 private def deliver : T :=
@@ -101,7 +106,7 @@ private def scanBody : T :=
 def program : T := .pair scanBody .nil
 def block := TreeIO.body program
 
-def fee (scanned cap count : ℕ) :=
+@[expose] def fee (scanned cap count : ℕ) :=
   scanned * lapFee cap + MainSettledProbeCountCm.countFee count + 140
 
 variable {N n m cap Q r : ℕ} {d : FieldSlot m → ℕ}

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericFullPrivateTraceCm
-import NumericPrivateClassLawCm
-import ConfigurablePrivateScreenReaderCm
+module
+
+public import NumericFullPrivateTraceCm
+public import NumericPrivateClassLawCm
+public import ConfigurablePrivateScreenReaderCm
+
+@[expose] public section
 
 /-! Interleave the actual class cursor and ten-screen reader in the
 adaptive plan, keeping the augmented chronological rows. -/

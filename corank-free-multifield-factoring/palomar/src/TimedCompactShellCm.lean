@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedCensoredExecCm
-import FreshCompactReachedCm
-import BoundedBatchCm
-import BoundedPhaseLawCm
-import BandShellBulkRoundCm
-import BatchStageTraceCm
+module
+
+public import ReachedCensoredExecCm
+public import FreshCompactReachedCm
+public import BoundedBatchCm
+public import BoundedPhaseLawCm
+public import BandShellBulkRoundCm
+public import BatchStageTraceCm
+
+public section
 
 /-! Physically compose the compact setup and reached shell/Pass-1
 controller, then observe that same raw program with the countdown.
@@ -22,7 +26,7 @@ set_option maxHeartbeats 3200000
 
 abbrev Tape := FreshSetupEntryCm.Tape ⊕ Pair.Port
 
-def bank (setup : Store FreshSetupEntryCm.Tape Cell) (shell : Store Pair.Port Cell) : Store Tape Cell :=
+@[expose] def bank (setup : Store FreshSetupEntryCm.Tape Cell) (shell : Store Pair.Port Cell) : Store Tape Cell :=
   Sum.elim setup shell
 
 private def setupLink : Link FreshSetupEntryCm.Tape Tape where
@@ -37,7 +41,7 @@ private def shellLink : Link Pair.Port Tape where
   forward := by intro s p h; cases h; rfl
   backward := by rintro (_ | _) s h <;> cases h; rfl
 
-def ready (view : View Tape Cell) : Bool := (view (.inr .second)).isSome
+@[expose] def ready (view : View Tape Cell) : Bool := (view (.inr .second)).isSome
 
 private def skipShell := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw
 
@@ -51,7 +55,7 @@ def active (knobs : Knobs) (plan : Block Tape) (source : Draw.Block Pair.Port)
   | .inl _ => .setup
   | .inr _ => .cascade
 
-def work (setup plan shell : ℕ) := setup + 1 + (plan + 1 + (shell + 2))
+@[expose] def work (setup plan shell : ℕ) := setup + 1 + (plan + 1 + (shell + 2))
 
 theorem assembled {knobs : Knobs} {plan : Block Tape} {source : Draw.Block Pair.Port}
     {bulkEntry : T} {initial installed : Store FreshSetupEntryCm.Tape Cell}
@@ -106,13 +110,13 @@ def timed (P : Draw.Block I) : Draw.Block (ClockTape P) :=
   (identity (ClockTape P)).drawCall (CensoredDrawCm.rule P.rule P.done) (some P.start) none
     (CensoredDrawCm.stopped P.rule P.done)
 
-def initialClock (P : Draw.Block I) (fuel : ℕ) (m : Store I Cell) : Store (ClockTape P) Cell :=
+@[expose] def initialClock (P : Draw.Block I) (fuel : ℕ) (m : Store I Cell) : Store (ClockTape P) Cell :=
   CensoredDrawCm.store fuel none (Block.fill P.Aux m)
 
-def seen (P : Draw.Block I) (fuel : ℕ) (m : Store I Cell) (w : Stream) :=
+@[expose] def seen (P : Draw.Block I) (fuel : ℕ) (m : Store I Cell) (w : Stream) :=
   CensoredDrawCm.observe P.rule P.done fuel P.start (Block.fill P.Aux m) w
 
-def observedClock (P : Draw.Block I) (fuel : ℕ) (m : Store I Cell) (w : Stream) :
+@[expose] def observedClock (P : Draw.Block I) (fuel : ℕ) (m : Store I Cell) (w : Stream) :
     Store (ClockTape P) Cell :=
   let obs := seen P fuel m w
   CensoredDrawCm.store obs.remaining (some (decide (obs.control = P.done))) obs.tapes
@@ -202,7 +206,7 @@ theorem coppersmith_reached {knobs : Knobs} {plan : Block Tape} {source : Draw.B
   exact ite_eq_left done
 
 /-- The original Compact binary budget port is retained by the timer. -/
-def cutoffPort : Tape := .inl (.inl (.inl .f))
+@[expose] def cutoffPort : Tape := .inl (.inl (.inl .f))
 
 private def retainedCutoff (P : Draw.Block Tape) : ClockTape P :=
   some (some (.inl cutoffPort))
@@ -282,7 +286,7 @@ theorem armed_reached {P : Draw.Block Tape} {m out : Store Tape Cell} {fuel work
 theorem compact_cutoff (N k : ℕ) (setup : Store FreshSetupPhaseCm.Tape Cell)
     (middle count : List Cell) (scratch : Store Pair.Port Cell) :
     bank (FreshSetupEntryCm.bank (BoundedBatchCm.input N k) setup middle count)
-      scratch cutoffPort = Compact.bin (BitYCutoffCm.f k N) := rfl
+      scratch cutoffPort = Compact.bin (BitYCutoffCm.f k N) := by rfl
 
 end TimedCompactShellCm
 

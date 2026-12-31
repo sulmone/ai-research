@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GRationalNearGuard
-import OriginalWeightedExcess
-import AuxiliaryRationalReference
-import OriginalMainProxyRadial
+module
+
+public import Wave3GRationalNearGuard
+public import OriginalWeightedExcess
+public import AuxiliaryRationalReference
+public import OriginalMainProxyRadial
+import all OriginalWeightedExcess
+import all AuxiliaryRationalReference
+import all OriginalMainProxyRadial
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GRationalNearCells

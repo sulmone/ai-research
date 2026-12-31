@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenPaidProbability
-import LateMainSourceRate
+module
+
+public import Wave3GPrivateTenPaidProbability
+public import LateMainSourceRate
+import all LateMainSourceRate
+import all Wave3GPrivateTenCutoffs
+import all Wave3GPrivateTenBoxes
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenStockGap

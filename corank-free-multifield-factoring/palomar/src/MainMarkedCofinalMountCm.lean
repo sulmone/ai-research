@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedCofinalLevelCm
-import MainCofinalResidentMountCm
-import MainMarkedResidentInstallCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedCofinalLevelCm
+public import MainCofinalResidentMountCm
+public import MainMarkedResidentInstallCm
+public import Batteries.Tactic.OpenPrivate
+import all MainCofinalResidentMountCm
+
+public section
 
 /-! Install the corrected marked level selector on the same saved
 cofinal query and settled Main field, keeping the reached probes. -/
@@ -40,7 +45,7 @@ private def combine (tableCode floorCode : T) : T := .pair (start tableCode floo
 
 def program : T := combine tableProgram MainActualFloorPacketCm.program
 
-def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
+@[expose] def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
   tableFare q a b positive lo+MainActualFloorPacketCm.fare (query q a b positive lo)+100
 
 private theorem combined (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) (tail tag : T)

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ProbeBookEntryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ProbeBookEntryCm
+public import Batteries.Tactic.OpenPrivate
+import all ProbeBookEntryCm
+import all AcceptedFieldArchiveCm
+
+@[expose] public section
 
 /-! The existing compact book setup accepts the flag retained by fresh
 auxiliary setup. Its first tree interpreter clear pays for that cell. -/

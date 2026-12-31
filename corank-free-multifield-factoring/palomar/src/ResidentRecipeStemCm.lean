@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ResidentRecipeReadCm
-import BitTapePackWire
+module
+
+public import ResidentRecipeReadCm
+public import BitTapePackWire
+import all BitTapePackWire
+
+public section
 
 /-! Assemble the native packet stem from the actual recipe registers
 and the order initializer's reached one word. -/
@@ -16,12 +21,12 @@ set_option maxHeartbeats 4600000
 abbrev Source := ResidentRecipeReadCm.Tape
 abbrev Tape := Source ⊕ Bool
 
-def bank (source : Store Source Cell) (temp stem : List Cell) : Store Tape Cell
+@[expose] def bank (source : Store Source Cell) (temp stem : List Cell) : Store Tape Cell
   | .inl i => source i
   | .inr false => temp
   | .inr true => stem
 
-def stemAt : Tape := .inr true
+@[expose] def stemAt : Tape := .inr true
 private def tempAt : Tape := .inr false
 
 private def cat : Link Once.Port Tape where
@@ -38,7 +43,7 @@ def prepend (i : Lift.Slot) :=
   ((Block.copy (.inl (ResidentRecipeReadCm.configPort i) : Tape) tempAt (by nofun)).seq
     (cat.subcall Wire.Cat.block)).seq (Order.Control.one mark)
 
-def fee (s : Store Source Cell) (i : Lift.Slot) :=
+@[expose] def fee (s : Store Source Cell) (i : Lift.Slot) :=
   5*(ResidentRecipeReadCm.configSource i s).length+9
 
 theorem prepended (s : Store Source Cell) (i : Lift.Slot) (old : List Cell) :
@@ -65,13 +70,13 @@ theorem prepended (s : Store Source Cell) (i : Lift.Slot) (old : List Cell) :
 
 def block := (((prepend 3).seq (prepend 0)).seq (prepend 1)).seq (prepend 2)
 
-def cells (s : Store Source Cell) :=
+@[expose] def cells (s : Store Source Cell) :=
   .sep :: (ResidentRecipeReadCm.configSource 2 s ++
     .sep :: (ResidentRecipeReadCm.configSource 1 s ++
     .sep :: (ResidentRecipeReadCm.configSource 0 s ++
     .sep :: ResidentRecipeReadCm.configSource 3 s)))
 
-def price (s : Store Source Cell) := fee s 3+1+fee s 0+1+fee s 1+1+fee s 2
+@[expose] def price (s : Store Source Cell) := fee s 3+1+fee s 0+1+fee s 1+1+fee s 2
 
 theorem reached (s : Store Source Cell) :
     block.Exec (bank s [] []) (bank s [] (cells s)) (price s) := by

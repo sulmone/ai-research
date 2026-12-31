@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SuccessfulDescendantMaskCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import SuccessfulDescendantMaskCm
+public import Batteries.Tactic.OpenPrivate
+import all SuccessfulDescendantMaskCm
+
+@[expose] public section
 
 /-! The cached filter bounds in the sealed receipt need not equal the
 current completion query bounds. Read only its outcome at that ordinal. -/

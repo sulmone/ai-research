@@ -1,7 +1,11 @@
-import RetimedMainNoiseBookCm
-import RetimedMainNoiseInstallCm
-import RetimedMainNoiseResidentCm
-import RetimedMainSigmaNumbersCm
+module
+
+public import RetimedMainNoiseBookCm
+public import RetimedMainNoiseInstallCm
+public import RetimedMainNoiseResidentCm
+public import RetimedMainSigmaNumbersCm
+
+@[expose] public section
 
 /-! The cofinal Main setup can keep its existing numeric geometry
 and probe horizon. Only its coefficient width changes to the exact

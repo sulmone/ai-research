@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandPairSupplyCm
-import NarrowBandTargetDenseCm
+module
+
+public import NarrowBandPairSupplyCm
+public import NarrowBandTargetDenseCm
+
+public section
 
 /-! Use the actual ticketed lookup output as the densifier input and
 retain the original band carrier alongside the dense pair stream. -/
@@ -18,7 +22,7 @@ set_option maxRecDepth 36000
 set_option maxHeartbeats 6200000
 set_option synthInstance.maxSize 100000
 
-def slots (items : List Item) (targets : List ℕ) : List (Option T) :=
+@[expose] def slots (items : List Item) (targets : List ℕ) : List (Option T) :=
   targets.map (fun p=>(first p items).map Item.reply)
 
 private theorem numbered (items : List Item) (targets : List ℕ) (i : ℕ) :
@@ -35,7 +39,7 @@ theorem ticketStream (w : ℕ) (items : List Item) (targets : List ℕ) :
     sparse 0 (slots items targets)=replies w items targets :=
   (numbered items targets 0).trans (NarrowBandTargetLookupCm.exact_replies w items targets).symm
 
-def targetFences (w : ℕ) (targets : List ℕ) :=
+@[expose] def targetFences (w : ℕ) (targets : List ℕ) :=
   BitTape.output w (fences 0 (targets.map (fun _=>none)))
 
 private theorem sameFences (items : List Item) (targets : List ℕ) (i : ℕ) :
@@ -50,8 +54,8 @@ abbrev Supply := NarrowBandPairSupplyCm.Tape
 abbrev Dense := NarrowBandTargetDenseCm.Tape
 abbrev Tape := Supply ⊕ Dense
 
-def bank (supply : Store Supply Cell) (dense : Store Dense Cell) : Store Tape Cell := Sum.elim supply dense
-def resultAt : Tape := .inr NarrowBandTargetDenseCm.resultAt
+@[expose] def bank (supply : Store Supply Cell) (dense : Store Dense Cell) : Store Tape Cell := Sum.elim supply dense
+@[expose] def resultAt : Tape := .inr NarrowBandTargetDenseCm.resultAt
 
 private def group := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def fillPort (p : Dense) : Tape :=
@@ -59,20 +63,20 @@ private def fillPort (p : Dense) : Tape :=
 private def fill := injection fillPort (by intro a b h; unfold fillPort at h; split_ifs at h <;> simp_all)
 def block := (group.subcall NarrowBandPairSupplyCm.block).seq (fill.subcall NarrowBandTargetDenseCm.block)
 
-def drained (supply : Store Supply Cell) : Store Supply Cell :=
+@[expose] def drained (supply : Store Supply Cell) : Store Supply Cell :=
   fun p=>if p=NarrowBandPairSupplyCm.resultAt then [] else supply p
 
-def standby (w : ℕ) (targets : List ℕ) : Store Dense Cell :=
+@[expose] def standby (w : ℕ) (targets : List ℕ) : Store Dense Cell :=
   NarrowBandTargetDenseCm.bank (targetFences w targets) [] [] [] [] [] []
 
-def start (bulk : Store NarrowBandPairSupplyCm.Bulk Cell) (w : ℕ) (targets : List ℕ) : Store Tape Cell :=
+@[expose] def start (bulk : Store NarrowBandPairSupplyCm.Bulk Cell) (w : ℕ) (targets : List ℕ) : Store Tape Cell :=
   bank (NarrowBandPairSupplyCm.start bulk w targets) (standby w targets)
 
-def done (bulk : Store NarrowBandPairSupplyCm.Bulk Cell) (w : ℕ) (items : List Item) (targets : List ℕ)
+@[expose] def done (bulk : Store NarrowBandPairSupplyCm.Bulk Cell) (w : ℕ) (items : List Item) (targets : List ℕ)
     : Store Tape Cell :=
   bank (drained (NarrowBandPairSupplyCm.done bulk w items targets)) (NarrowBandTargetDenseCm.done (slots items targets))
 
-def price (w b M : ℕ) (items : List Item) (targets : List ℕ) :=
+@[expose] def price (w b M : ℕ) (items : List Item) (targets : List ℕ) :=
   NarrowBandPairSupplyCm.price w b M items targets+1+NarrowBandTargetDenseCm.price w b (slots items targets)
 
 private theorem absent (p : Tape) (off : fill.fromSlot p=none) (i : Dense) (here : fillPort i=p) : False := by
@@ -135,7 +139,7 @@ theorem reached (bulk : Store NarrowBandPairSupplyCm.Bulk Cell) (w b M : ℕ)
   simpa only [block,price,items,Nat.add_assoc] using selected.seq normalized
 
 theorem result (bulk : Store NarrowBandPairSupplyCm.Bulk Cell) (w : ℕ) (items : List Item) (targets : List ℕ) :
-    done bulk w items targets resultAt=stream (slots items targets) := rfl
+    done bulk w items targets resultAt=stream (slots items targets) := by rfl
 
 end NarrowBandTargetDenseMountCm
 

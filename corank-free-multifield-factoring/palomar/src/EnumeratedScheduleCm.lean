@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeClockCm
-import FreshSetupBootCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BitTapeClockCm
+public import FreshSetupBootCm
+public import Batteries.Tactic.OpenPrivate
+public import BitTapeOpenBootCode
+import all BitTapeOpenBootCode
+
+public section
 
 /-! One decoder reads every finite numerical schedule. Padding gives a
 fixed plan arbitrarily late indices for the Coppersmith cutoff. -/
@@ -14,7 +20,7 @@ open private untag_counted from BitTapeOpenBootCode
 set_option maxRecDepth 30000
 set_option maxHeartbeats 4800000
 
-def index (plan : T) (padding : ℕ) := BitYBatch.pack (TreeIO.token plan) padding
+@[expose] def index (plan : T) (padding : ℕ) := BitYBatch.pack (TreeIO.token plan) padding
 
 theorem padded (plan : T) (padding : ℕ) : padding ≤ index plan padding := by
   have valueEq : value (encode padding.size padding) = padding :=
@@ -42,9 +48,9 @@ def code : T :=
   .mk (.app (.literal (.pair TreeIO.write .nil))
     (.mk (.mk T.env.fst planCode) (.literal .nil))) (.literal (num 1))
 
-def packet (N : ℕ) (plan : T) := T.pair (num N) plan
+@[expose] def packet (N : ℕ) (plan : T) := T.pair (num N) plan
 
-def visits (N : ℕ) (plan : T) (padding : ℕ) :=
+@[expose] def visits (N : ℕ) (plan : T) (padding : ℕ) :=
   16 * ((index plan padding).size + 1) + 16 * (TreeIO.width plan + 1) +
     40 * TreeIO.width plan + 40 * TreeIO.width (packet N plan) + 90
 

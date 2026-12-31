@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandSurveyCm
-import BitTapePackDemandVisit
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryDemandSurveyCm
+public import BitTapePackDemandVisit
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePackDemandVisit
+import all BandLowerDependenciesCm
+import all PrivateDescendantTagsCm
+
+@[expose] public section
 
 /-! Bound the actual stock requests and their computation by the
 original reached Main row and the binary width of the two bounds. -/

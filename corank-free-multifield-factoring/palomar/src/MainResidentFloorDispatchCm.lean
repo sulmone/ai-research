@@ -1,5 +1,9 @@
-import MainResidentDispatchCm
-import RetimedMainFloorOrdinaryCm
+module
+
+public import MainResidentDispatchCm
+public import RetimedMainFloorOrdinaryCm
+
+public section
 
 /-! The fixed Main dispatch takes the exact ordinary branch when the
 internal frame's actual algebraic report reaches the base. The physical
@@ -22,12 +26,12 @@ set_option maxHeartbeats 3300000
 
 variable {k N q : ℕ}
 
-def floorPacket (c : Plan N) : T :=
+@[expose] def floorPacket (c : Plan N) : T :=
   .pair (.pair (num (search N c.floor)) (num (rational N))) (num (quota c.floor N))
 
-def stored (c : Plan N) (probes : T) := T.pair probes (floorPacket c)
+@[expose] def stored (c : Plan N) (probes : T) := T.pair probes (floorPacket c)
 
-def lift (c : Plan N) (a : Setting k N) (probes : T) : Setting k N :=
+@[expose] def lift (c : Plan N) (a : Setting k N) (probes : T) : Setting k N :=
   {a with key := carry a.data (MainResidentDispatchCm.numerals c) (stored c probes)}
 
 private def carryBody : T :=
@@ -69,7 +73,7 @@ private def patchBody : T :=
 
 def patch : T := .pair patchBody .nil
 
-def overhead (B : ℚ) (N : ℕ) := 76*(LatePrivateCutoffs.units B N).size+780
+@[expose] def overhead (B : ℚ) (N : ℕ) := 76*(LatePrivateCutoffs.units B N).size+780
 
 theorem failed : Call patch (dispatchTree (.failed : Dispatched N)) .nil 30 := by
   apply Call.body
@@ -139,10 +143,10 @@ theorem leave_stage (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ)
     unfold overhead
     omega)
 
-def stage (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : Dispatched N :=
+@[expose] def stage (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : Dispatched N :=
   if (c.cut j).next = c.schedule.terminal then issued c a s h j else c.stage a q s h j
 
-def skip (c : Plan N) (a : Setting k N) (s : ZMod q) : ℕ → ℕ → Dispatched N
+@[expose] def skip (c : Plan N) (a : Setting k N) (s : ZMod q) : ℕ → ℕ → Dispatched N
   | 0, _ => .failed
   | h+1, j =>
     let e := c.level (j+1)
@@ -151,7 +155,7 @@ def skip (c : Plan N) (a : Setting k N) (s : ZMod q) : ℕ → ℕ → Dispatche
       else stage c a s h (j+1)
     else .failed
 
-def choose (c : Plan N) (a : Setting k N) (inside : Bool) (s : ZMod q) (h j : ℕ) : Dispatched N :=
+@[expose] def choose (c : Plan N) (a : Setting k N) (inside : Bool) (s : ZMod q) (h j : ℕ) : Dispatched N :=
   if q ≤ 2 ^ c.schedule.terminal then (if inside then .failed else .empty)
   else if q ≤ 2 ^ c.schedule.maxLabel then skip c a s h j else .failed
 

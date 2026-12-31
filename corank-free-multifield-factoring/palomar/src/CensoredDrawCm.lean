@@ -1,6 +1,13 @@
-import BitTapeDrawBlock
-import BitTapeFairCylinder
-import BitTapeArena
+module
+
+public import BitTapeDrawBlock
+public import BitTapeFairCylinder
+public import BitTapeArena
+import all BitTapeDrawBlock
+import all BitTapeFairCylinder
+import all BitTapeArena
+
+@[expose] public section
 
 /-! A countdown tape advances in lockstep with a physical draw rule.
 The wrapper returns the observed stop bit, the exact consumed prefix,

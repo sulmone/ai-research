@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainTopRetimedRational
+module
+
+public import Wave3GMainTopRetimedRational
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainEarlyPopulation

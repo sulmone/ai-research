@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedContextCodecCm
-import FreshSetupPacketCm
+module
+
+public import WideReachedContextCodecCm
+public import FreshSetupPacketCm
+import all WideReachedResidentRowCm
+import all FreshSetupPacketCm
+
+public section
 
 /-! Decode the reached wide setup packet and singleton accepted row
 into the direct queue's literal resident context. -/
@@ -15,12 +21,12 @@ open WideReachedContextCodecCm (Input)
 set_option maxRecDepth 28000
 set_option maxHeartbeats 5400000
 
-def payload (x : Input) (u : T) := FreshSetupPacketCm.payload x.row.N x.row.n x.row.height 1 u
+@[expose] def payload (x : Input) (u : T) := FreshSetupPacketCm.payload x.row.N x.row.n x.row.height 1 u
 
-def input (x : Input) (u : T) :=
+@[expose] def input (x : Input) (u : T) :=
   T.pair (payload x u) (.pair (WideReachedResidentRowCm.entry x.row) (WideReachedResidentRowCm.stamps x.row))
 
-def mounted (rates : Rates) (x : Input) := mount rates (WideReachedResidentRowCm.resident x.rh x.grh x.row)
+@[expose] def mounted (rates : Rates) (x : Input) := mount rates (WideReachedResidentRowCm.resident x.rh x.grh x.row)
 
 private def normalizeBody : T :=
   let body := T.arg.fst

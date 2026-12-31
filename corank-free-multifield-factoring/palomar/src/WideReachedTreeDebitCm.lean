@@ -1,5 +1,10 @@
-import WideReachedGateCm
-import WideReachedChildBookCm
+module
+
+public import WideReachedGateCm
+public import WideReachedChildBookCm
+import all RelaxedTerminalReaderCm
+
+@[expose] public section
 
 /-! The exact mounted wide recursion pays its failure debit when each
 reached clean carrier has the local count bounds and its marked children

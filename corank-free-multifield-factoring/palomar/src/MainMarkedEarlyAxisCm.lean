@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyLevelCm
-import MainMarkedOctaveShapeCm
-import MainMarkedRationalProfileCm
+module
+
+public import MainMarkedEarlyLevelCm
+public import MainMarkedOctaveShapeCm
+public import MainMarkedRationalProfileCm
+
+@[expose] public section
 
 /-! Reach the calibrated divided scalar axis at all six actual early
 Main cutoffs, including the internal level without its own source tag. -/

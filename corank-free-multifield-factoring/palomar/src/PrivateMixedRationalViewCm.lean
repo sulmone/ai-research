@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedSignedRationalArchiveCm
-import PrivateMixedSparsePortCm
+module
+
+public import ReachedSignedRationalArchiveCm
+public import PrivateMixedSparsePortCm
+
+public section
 
 /-! Read the sealed signed tape preserved by the live sparse solver.
 Keep the original answer for the rational and field selectors. -/
@@ -19,7 +23,7 @@ abbrev Archive := ReachedSignedViewArchiveCm.Tape
 abbrev Tape := Live ⊕ Archive
 local instance : DecidableEq Live := Classical.decEq _
 
-def bank (live : Store Live Cell) (archive : Store Archive Cell) : Store Tape Cell := Sum.elim live archive
+@[expose] def bank (live : Store Live Cell) (archive : Store Archive Cell) : Store Tape Cell := Sum.elim live archive
 
 private def link : Link Archive Tape where
   toSlot | .inr false => some (.inl PrivateMixedSparsePortCm.recoveryPort) | i => some (.inr i)
@@ -46,9 +50,9 @@ private def link : Link Archive Tape where
     · cases b <;> cases h; rfl
 
 def block := link.subcall ReachedSignedRationalArchiveCm.block
-def pickerAt : Tape := .inr dataAt
-def answerAt : Tape := .inl PrivateMixedSparsePortCm.answerPort
-def statusAt : Tape := .inl PrivateMixedSparsePortCm.statusPort
+@[expose] def pickerAt : Tape := .inr dataAt
+@[expose] def answerAt : Tape := .inl PrivateMixedSparsePortCm.answerPort
+@[expose] def statusAt : Tape := .inl PrivateMixedSparsePortCm.statusPort
 
 private def localState (data : List Cell) :=
   ReachedSignedViewArchiveCm.bank

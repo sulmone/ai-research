@@ -1,6 +1,10 @@
-import TenScreenNumericCm
-import RetimedMainTagCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import TenScreenNumericCm
+public import RetimedMainTagCm
+public import Batteries.Tactic.OpenPrivate
+
+public section
 
 /-! Compute the ten physical windows from the captured input and select
 the first matching window for the reached prime. -/

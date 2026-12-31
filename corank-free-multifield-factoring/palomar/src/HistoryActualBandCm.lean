@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryBandRollCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryBandRollCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+import all SharedProbeTablesCm
+
+public section
 
 /-! Execute the mixed history callback as a real later-band lap, with
 the exact ordinary archive roll and HistoryBandRollCm.retained private receipts. -/
@@ -12,7 +20,7 @@ open TreeIO (tape width)
 open CappedPrivateDescendantDemandCm (Record)
 open CorrectedPrivateSurveyCm (Public)
 open CorrectedArchiveLedgerAppendCm (stream)
-open CorrectedRuntimeBandQueueCm (Job core input schedule readFee)
+open CorrectedRuntimeBandQueueCm (Job core input schedule readFee rolledFee)
 open BandTargetWindowFramesCm (suffix windows)
 open BandDemandTargetMountCm (keys)
 open HistoryDemandEmitCm (surveyState install)
@@ -22,7 +30,7 @@ open HistoryDemandLiveInputCm (Port Live)
 open LaterBandTargetLatchCm (latch missed)
 open PairedBandTargetQueueCm (Tag frames)
 open HistoryDemandSurveyCm (mainFrame mainKeys mainFee)
-open private widthPort demands rolledFee from CorrectedRuntimeBandQueueCm
+open private widthPort demands from CorrectedRuntimeBandQueueCm
 
 set_option maxRecDepth 36000
 set_option maxHeartbeats 6800000
@@ -67,7 +75,7 @@ private theorem finish_alias {N : ℕ} (seed : Store CappedPrivateFirstBandCm.Po
       BandLowerDependenciesCm.bank, BandLowerDependenciesCm.update, BandRequestFeedCm.bank,
       PairedBandTargetQueueCm.bank, Sum.elim, CascadeTerminalWireCm.resultWidth, CascadeTerminalWireCm.resultRequests]
 
-def fee {N : ℕ} (j : Job) (firstLo firstHi M : ℕ) (main : List (Record N))
+@[expose] def fee {N : ℕ} (j : Job) (firstLo firstHi M : ℕ) (main : List (Record N))
     (past front new : List Public) (report : List Bool) (work : ℕ) :=
   let hdr := metadata j main past front
   let req := requests j main past front

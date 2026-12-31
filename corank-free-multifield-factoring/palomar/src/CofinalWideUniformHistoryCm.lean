@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideNarrowHistoryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideNarrowHistoryCm
+public import Batteries.Tactic.OpenPrivate
+public import WideNarrowReceiptCm
+
+@[expose] public section
 
 /-! One physical formatter reads the record and band limits from tape
 and formats accepted Wide replies for every input integer. -/
@@ -10,9 +15,8 @@ namespace CofinalWideUniformHistoryCm
 open BitTape BitXCode BitTape.Packing
 open BitYFeasible (Fast Small)
 open BandLowerDependenciesCm (bounds)
-open WideNarrowReceiptCm (Receipt)
+open WideNarrowReceiptCm (Receipt body)
 open WideNarrowHistoryCm (Job)
-open private body from WideNarrowReceiptCm
 
 set_option autoImplicit false
 set_option maxRecDepth 34000

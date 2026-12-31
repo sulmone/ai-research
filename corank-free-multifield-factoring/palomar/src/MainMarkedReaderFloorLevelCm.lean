@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedFloorReaderSeedCm
-import MainMarkedReaderStepCm
+module
+
+public import MainMarkedFloorReaderSeedCm
+public import MainMarkedReaderStepCm
+import all MainMarkedLevelGeometryCm
+import all MainRetimedCutRecurrenceCm
+import all MainHybridLevelGapCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The terminal active level of the actual reader supplies the
 initial measured failure mass for the marked Main recursion. -/

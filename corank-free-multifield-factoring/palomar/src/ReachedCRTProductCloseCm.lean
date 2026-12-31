@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactFactorReturnCm
-import ExpandedRadixRecoveryCm
-import ReachedRecoverStageCm
+module
+
+public import CompactFactorReturnCm
+public import ExpandedRadixRecoveryCm
+public import ReachedRecoverStageCm
+import all CompactFactorReturnCm
+
+public section
 
 /-! Read the reached packet sequence and both physical roots. Run the
 ordered Hensel product and the square/GCD guard, then return one result. -/
@@ -21,12 +26,12 @@ abbrev Tape := CompactFactorReturnCm.Tape ⊕ Fin 3
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (output : Store Compact.Stack Cell) (f : Store Field Cell) (source : Store (Fin 3) Cell) :
+@[expose] def bank (output : Store Compact.Stack Cell) (f : Store Field Cell) (source : Store (Fin 3) Cell) :
     Store Tape Cell := Sum.elim (CompactFactorReturnCm.bank output f) source
 
-def packetsAt : Tape := .inr 0
-def publicAt : Tape := .inr 1
-def privateAt : Tape := .inr 2
+@[expose] def packetsAt : Tape := .inr 0
+@[expose] def publicAt : Tape := .inr 1
+@[expose] def privateAt : Tape := .inr 2
 
 private def packetsTo : Tape := .inl (.inr (.inl (.inl .src)))
 private def publicTo : Tape := .inl (.inr (.inl (.inr true)))
@@ -43,18 +48,18 @@ def prepare := (copyPackets.seq copyPublic).seq copyPrivate
 def block := (prepare.seq (useField.subcall MultiFieldFactorCm.block)).seq
   (useReturn.subcall CompactFactorReturnCm.block)
 
-def sources (packets rationalBits privateBits : List Cell) : Store (Fin 3) Cell
+@[expose] def sources (packets rationalBits privateBits : List Cell) : Store (Fin 3) Cell
   | ⟨0,_⟩ => packets
   | ⟨1,_⟩ => rationalBits
   | ⟨2,_⟩ => privateBits
 
-def field (N : ℕ) (packets rationalBits privateBits : List Cell) : Store Field Cell :=
+@[expose] def field (N : ℕ) (packets rationalBits privateBits : List Cell) : Store Field Cell :=
   MultiFieldFactorCm.bank (Loader.pack (Loader.plain packets [] [] []) (num N.size N) rationalBits) privateBits [] []
 
-def start (N : ℕ) (c : ReachedRecoverStageCm.Scratch) (src : Store (Fin 3) Cell) :=
+@[expose] def start (N : ℕ) (c : ReachedRecoverStageCm.Scratch) (src : Store (Fin 3) Cell) :=
   bank (ReachedRecoverStageCm.initial N c) (field N [] [] []) src
 
-def copying (src : Store (Fin 3) Cell) := 3*(src 0).length+4+1+
+@[expose] def copying (src : Store (Fin 3) Cell) := 3*(src 0).length+4+1+
   (3*(src 1).length+4)+1+(3*(src 2).length+4)
 
 theorem mounted (N : ℕ) (c : ReachedRecoverStageCm.Scratch) (src : Store (Fin 3) Cell) :

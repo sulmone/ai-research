@@ -1,10 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateWindowCountCm
-import BitTapeScreenReport
-import BitYScreenUpdate
-import BitTapeSuspend
-import BitTapeDFSLoop
-import TenScreenSchedule
+module
+
+public import PrivateWindowCountCm
+public import BitTapeScreenReport
+public import BitYScreenUpdate
+public import BitTapeSuspend
+public import BitTapeDFSLoop
+public import TenScreenSchedule
+import all BitTapeScreenReport
+import all BitYScreenUpdate
+import all BitTapeSuspend
+import all BitTapeDFSLoop
+
+public section
 
 /-! The source screen reads its numerical cutoffs and window quota from
 the tape. The callback is Brown's paid composite factor tree, and each
@@ -32,16 +40,16 @@ structure Window where
   upper : ℕ
   quota : ℕ
 
-def Window.tree (j : Window) : T :=
+@[expose] def Window.tree (j : Window) : T :=
   .pair (num j.base) (.pair (num j.target) (.pair (num j.lower) (.pair (num j.upper) (num j.quota))))
 
-def Window.job (j : Window) (N remaining : ℕ) : Job :=
+@[expose] def Window.job (j : Window) (N remaining : ℕ) : Job :=
   ⟨N, N.size, j.base, j.target, N.size, remaining⟩
 
-def Window.passed {a : ℕ} (j : Window) (s : State a) : Bool :=
+@[expose] def Window.passed {a : ℕ} (j : Window) (s : State a) : Bool :=
   decide (j.quota ≤ PrivateWindowCountCm.tally j.lower j.upper s.factors)
 
-def advance {a : ℕ} (s : State a) (target : ℕ) (report : SmallPart.Tree s.remaining) : State a := by
+@[expose] def advance {a : ℕ} (s : State a) (target : ℕ) (report : SmallPart.Tree s.remaining) : State a := by
   let parts := SmallPart.extract target report
   have correct := SmallPart.extractSound target report
   refine ⟨s.factors ++ parts.1, parts.2, ?_, ?_, extractPositive target report⟩
@@ -51,7 +59,7 @@ def advance {a : ℕ} (s : State a) (target : ℕ) (report : SmallPart.Tree s.re
     · exact ⟨natPrime (correct.1 pe new).1, (correct.1 pe new).2.2⟩
   · rw [value_append, Nat.mul_assoc, correct.2, s.product]
 
-def scan (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (N : ℕ) {a : ℕ} :
+@[expose] def scan (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (N : ℕ) {a : ℕ} :
     List Window → State a → Input (Option (State a))
   | [], s => ret (if s.remaining = 1 then some s else none)
   | j :: rest, s =>
@@ -59,13 +67,13 @@ def scan (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (N : ℕ) {a : ℕ} 
         let next := advance s j.target report
         if j.passed next then scan rh grh N rest next else ret none
 
-def windowsTree (windows : List Window) : T :=
+@[expose] def windowsTree (windows : List Window) : T :=
   windows.foldr (fun j rest => .pair j.tree rest) .nil
 
-def packet (N : ℕ) {a : ℕ} (s : State a) (windows : List Window) : T :=
+@[expose] def packet (N : ℕ) {a : ℕ} (s : State a) (windows : List Window) : T :=
   .pair (num N) (.pair (BitYScreen.stateTree s) (windowsTree windows))
 
-def answer {a : ℕ} : Option (State a) → T
+@[expose] def answer {a : ℕ} : Option (State a) → T
   | none => .nil
   | some s => .pair (.bit true) (factorsTree s.factors)
 
@@ -193,7 +201,7 @@ private theorem commit_visit {N a : ℕ} (s : State a) (j : Window) (rest : List
     rw [ok] at guard
     exact (applyBody (guard.yes cont)).mono (by unfold commitPrice; omega)
 
-def reportPrice (N remaining : ℕ) (j : Window) : ℕ :=
+@[expose] def reportPrice (N remaining : ℕ) (j : Window) : ℕ :=
   gateCost ScreenReport.degree true (j.job N remaining)
 
 def finishPrice (N : ℕ) {a : ℕ} (s : State a) : ℕ :=

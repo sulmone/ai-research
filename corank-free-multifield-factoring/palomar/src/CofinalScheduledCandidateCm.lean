@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalClockedGuardCm
-import CofinalClockedTransportCm
-import CofinalScheduledWorkCm
-import CompactCandidateGuardBillCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalClockedGuardCm
+public import CofinalClockedTransportCm
+public import CofinalScheduledWorkCm
+public import CompactCandidateGuardBillCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactCheckedEpilogueCm
+import all CofinalClockedGuardCm
+import all CompactCandidateGuardCm
+
+@[expose] public section
 
 /-! A reached safe candidate becomes a winning trace at the exact
 generated cutoff, including every scratch and verifier step. -/

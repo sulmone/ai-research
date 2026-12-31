@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowNativeShellDebitCm
-import Wave3GSourceMean
-import Wave3GPhysicalSourceObs
-import Wave3GCentralFibreGuard
-import Wave3GSourceEighth
-import Wave3GGuardedRetention
+module
+
+public import NarrowNativeShellDebitCm
+public import Wave3GSourceMean
+public import Wave3GPhysicalSourceObs
+public import Wave3GCentralFibreGuard
+public import Wave3GSourceEighth
+public import Wave3GGuardedRetention
+
+@[expose] public section
 
 noncomputable section
 namespace NarrowNativeShellHitCm

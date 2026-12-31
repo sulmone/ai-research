@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryOpenedBandCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryOpenedBandCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+import all AnchorBandBody
+
+public section
 
 /-! Roll the actual current frontier exactly once, even though the
 demand survey read all earlier archives on copies. -/
@@ -11,13 +19,13 @@ open BitTape BitXCode BitTape.Packing
 open TreeIO (tape)
 open CorrectedPrivateSurveyCm (Public)
 open CorrectedArchiveLedgerAppendCm (stream)
-open CorrectedRuntimeBandQueueCm (Job core input schedule readFee)
+open CorrectedRuntimeBandQueueCm (Job core input schedule readFee rolledFee)
 open BandTargetWindowFramesCm (suffix)
 open HistoryDemandEmitCm (surveyState)
 open HistoryDemandLiveInputCm (Port Live)
 open LaterBandTargetLatchCm (latch missed)
 open PairedBandTargetQueueCm (Tag frames)
-open private loaded roll rolled rolledFee from CorrectedRuntimeBandQueueCm
+open private loaded roll rolled from CorrectedRuntimeBandQueueCm
 
 set_option maxRecDepth 34000
 set_option maxHeartbeats 4500000
@@ -28,11 +36,11 @@ private def runtimeLink : Link CorrectedRuntimeBandQueueCm.Port Port where
   forward := by intro i p h; cases h; rfl
   backward := by rintro (((_|_)|_)|_) i h <;> cases h; rfl
 
-def retained (seed : Store CappedPrivateFirstBandCm.Port Cell) (runtime : Store CorrectedRuntimeBandQueueCm.Port Cell)
+@[expose] def retained (seed : Store CappedPrivateFirstBandCm.Port Cell) (runtime : Store CorrectedRuntimeBandQueueCm.Port Cell)
     (firstKeys laterKeys : List Cell) (bad : Bool) : Store Live Cell :=
   PrivateSeededPairedBandsCm.bank (PrivateSeededRuntimeBandCm.bank seed runtime) [] firstKeys laterKeys (latch bad)
 
-def returned (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store AnchorBandBody.Tape Cell)
+@[expose] def returned (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store AnchorBandBody.Tape Cell)
     (s : Store FreshSetupEntryCm.Tape Cell) (is : List ℕ) (j : Job) (js : List Job)
     (past front new : List Public) (firstKeys laterKeys provenance size demands : List Cell) (bad : Bool) : Store Live Cell :=
   retained seed (CorrectedRuntimeBandQueueCm.bank

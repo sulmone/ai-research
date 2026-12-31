@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorMean
+module
+
+public import Wave3GMainFloorMean
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorParams

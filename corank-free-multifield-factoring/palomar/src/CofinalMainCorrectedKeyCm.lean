@@ -1,9 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRootTagSelectorCm
-import MainMarkedCofinalMountCm
-import CofinalMainResidentReadCm
-import MainActualFloorDispatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedRootTagSelectorCm
+public import MainMarkedCofinalMountCm
+public import CofinalMainResidentReadCm
+public import MainActualFloorDispatchCm
+public import Batteries.Tactic.OpenPrivate
+public import MainCofinalResidentMountCm
+import all MainCofinalResidentMountCm
+public import CofinalMainSignedContextCm
+import all CofinalMainSignedContextCm
+import all MainMarkedRootTagSelectorCm
+import all MainMarkedCofinalMountCm
+
+public section
 
 /-! Open the corrected Main dispatcher on the saved cofinal query.
 The fixed installer derives its ten-tag selector from the same numbers
@@ -21,11 +31,11 @@ open MainResidentFloorDispatchCm (stored)
 open MainCofinalResidentMountCm (resident)
 open MainActualResidentDispatchCm (numerals Bound)
 open MainSettledSettingCm (carry)
-open CofinalMainSignedContextCm (Tape keyPort planPort contextPort)
+open CofinalMainSignedContextCm (Tape keyPort planPort contextPort flagPort tempPort)
 open TreeIO (tape)
 open ExpandedRadixRecoveryCm (injection)
 open private savedHeader from MainCofinalResidentMountCm
-open private addPart add_part write write_here write_else pairPort pairLink flagPort tempPort arm
+open private addPart add_part write write_here write_else pairPort pairLink arm
   from CofinalMainSignedContextCm
 open scoped Classical
 
@@ -40,20 +50,20 @@ private def keyBody : T :=
 
 def program : T := .pair keyBody .nil
 
-def input (q : Query) (old : T) : T := .pair old (saved q)
+@[expose] def input (q : Query) (old : T) : T := .pair old (saved q)
 
-def selectors (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) : T×T :=
+@[expose] def selectors (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) : T×T :=
   let s := query q a b positive lo
   (MainMarkedRootTagSelectorCm.selector (config s),MainMarkedLevelTapeCm.selector (config s))
 
-def installed {k : ℕ} (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b)
+@[expose] def installed {k : ℕ} (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b)
     (field : Setting k q.N) (probes : T) : Setting k q.N :=
   let s := query q a b positive lo
   let c := plan q.N (B s)
   let drives := selectors q a b positive lo
   resident field (numerals c drives.1 drives.2) (stored c probes)
 
-def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
+@[expose] def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
   MainMarkedCofinalMountCm.fare q a b positive lo+50
 
 theorem counted {k : ℕ} (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b)

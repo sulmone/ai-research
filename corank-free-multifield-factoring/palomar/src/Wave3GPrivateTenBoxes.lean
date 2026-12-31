@@ -1,5 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenBalanced
+module
+
+public import Wave3GPrivateTenBalanced
+import all MainPrivateEntropyLimit
+import all LatePrivateCutoffs
+import all Wave3GPrivateTenCutoffs
+import all Wave3GPrivateTenWindows
+import all Wave3GPrivateTenEntropy
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenBoxes

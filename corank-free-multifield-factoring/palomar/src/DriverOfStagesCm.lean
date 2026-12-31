@@ -1,4 +1,8 @@
-import BatchFailureCoverageCm
+module
+
+public import BatchFailureCoverageCm
+
+@[expose] public section
 
 /-! Construct the observer from the five physical phase readers.
 Only a passed guard forwards the unread suffix to the next phase. -/

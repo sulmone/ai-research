@@ -1,8 +1,17 @@
-import Main
-import GrhBridge436
-import PaperTheorem
-import ChallengeShapeAudit
-import UnconditionalChallenge
+module
+
+public import Main
+public import GrhBridge436
+public import PaperTheorem
+public import ChallengeShapeAudit
+public import UnconditionalChallenge
+import all Main
+import all GrhBridge436
+import all PaperTheorem
+import all ChallengeShapeAudit
+import all UnconditionalChallenge
+
+@[expose] public section
 
 theorem matches_challenge_shape :
     UnconditionalChallenge.CoppersmithGoal = ChallengeShapeAudit.CoppersmithGoal := rfl

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedSignedSplitCm
-import SignedFieldProductCm
-import Wave3GCRTFieldPacketLink
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExpandedSignedSplitCm
+public import SignedFieldProductCm
+public import Wave3GCRTFieldPacketLink
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GCRTFieldPacketLink
+
+@[expose] public section
 
 /-! A signed field packet uses the ordinary positive multiplicity
 numerator. Its denominator factor is the reached unscaled atom word

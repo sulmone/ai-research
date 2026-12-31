@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowTargetChoiceCm
-import BulkMatchedOrdinaryCm
+module
+
+public import NarrowTargetChoiceCm
+public import BulkMatchedOrdinaryCm
+
+@[expose] public section
 
 /-! One clean source with a complete bulk ancestor supplies a
 successful target. Other source replies may be empty. -/

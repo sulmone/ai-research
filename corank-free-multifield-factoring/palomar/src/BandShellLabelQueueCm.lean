@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandShellBulkRoundCm
+module
+
+public import BandShellBulkRoundCm
+
+public section
 
 /-! Follow the already emitted field-tagged shell labels until one
 bulk job accepts or the queue is exhausted. Keep the original bulk
@@ -29,7 +33,7 @@ def lap (entry : T) := Suspend.step openNext settle (BandShellBulkRoundCm.next e
 
 def block (entry : T) := (lap entry).again .second
 
-def result (row : T) (unread : List Label) : T :=
+@[expose] def result (row : T) (unread : List Label) : T :=
   .pair row (packList (unread.map Label.tree))
 
 theorem empty (entry template : T) :

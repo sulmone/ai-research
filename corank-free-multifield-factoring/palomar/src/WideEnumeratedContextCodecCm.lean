@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideEnumeratedContextPlanCm
-import BitYPublicCoeff
-import BitTapePackArchive
+module
+
+public import WideEnumeratedContextPlanCm
+public import BitYPublicCoeff
+public import BitTapePackArchive
+import all BitYPublicCoeff
+import all BitTapePackArchive
+
+public section
 
 /-! A single literal wide context compiler reads the coefficient
 table as data. It uses reached main and wide degrees, and unrolls
@@ -25,17 +31,17 @@ structure Input where
   resident : WideReachedContextCodecCm.Input
   rates : Rates
 
-def input (x : Input) : T :=
+@[expose] def input (x : Input) : T :=
   .pair (WideReachedContextCodecCm.input x.resident) (table x.rates).tree
 
-def output (x : Input) := WideReachedContextCodecCm.output x.rates x.resident
+@[expose] def output (x : Input) := WideReachedContextCodecCm.output x.rates x.resident
 
-def lineMass (c : Line) := mass c.1+mass c.2.1+mass c.2.2
+@[expose] def lineMass (c : Line) := mass c.1+mass c.2.1+mass c.2.2
 
-def tableMass (t : Table) :=
+@[expose] def tableMass (t : Table) :=
   mass t.inverse+mass t.rational+lineMass t.first+(t.tail.map lineMass).sum
 
-def room (x : Input) := width (input x)+tableMass (table x.rates)
+@[expose] def room (x : Input) := width (input x)+tableMass (table x.rates)
 
 private theorem entry_mass (v : Line) (xs : List Line) (mem : v∈xs) :
     lineMass v≤(xs.map lineMass).sum := by

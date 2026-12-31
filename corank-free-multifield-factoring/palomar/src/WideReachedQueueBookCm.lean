@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedTreeDebitCm
-import WideRetimedMainQueueCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedTreeDebitCm
+public import WideRetimedMainQueueCm
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedTerminalReaderCm
+
+@[expose] public section
 
 /-! A finite book for the exact reached wide queue. The book pads the
 whole queue once and every callback reads the actual unused suffix. -/
@@ -51,7 +56,7 @@ theorem mean_failures (c : Mount N) (ps : List ℕ) :
     (reader c ps).mean (fun out=>(failures out:ℝ)) =
       (ps.map (fun p=>(rootReader c p).mean WideReachedTreeDebitCm.failure)).sum := by
   induction ps with
-  | nil => rfl
+  | nil => simp [reader, failures, Reader.mean]
   | cons p ps tail =>
     have counts (o : Outcome N Word) (out : List (Outcome N Word)) :
         (failures (o::out):ℝ)=WideReachedTreeDebitCm.failure o+(failures out:ℝ) := by

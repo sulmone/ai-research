@@ -1,7 +1,14 @@
-import PrivateCompletionMaskCm
-import BitTapePackEmitRun
-import BitTapeTickets
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateCompletionMaskCm
+public import BitTapePackEmitRun
+public import BitTapeTickets
+public import Batteries.Tactic.OpenPrivate
+import all PrivateCompletionMaskCm
+import all BitTapePackEmitRun
+import all BitTapeTickets
+
+public section
 
 /-! Project full reached factor primes into the ordinary numbered
 lookup format. Every row ends with its own boundary key. -/
@@ -19,14 +26,14 @@ open private copyArchive rotateLink walkLink from PrivateCompletionMaskCm
 set_option maxRecDepth 31000
 set_option maxHeartbeats 850000
 
-def primes (r : PrivateRow) := r.factors.map Prod.fst
+@[expose] def primes (r : PrivateRow) := r.factors.map Prod.fst
 
-def primeKey (p : ℕ) := 2*p+1
-def boundaryKey (i : ℕ) := 2*i
+@[expose] def primeKey (p : ℕ) := 2*p+1
+@[expose] def boundaryKey (i : ℕ) := 2*i
 
-def rowKeys (i : ℕ) (ps : List ℕ) := ps.map primeKey ++ [boundaryKey i]
+@[expose] def rowKeys (i : ℕ) (ps : List ℕ) := ps.map primeKey ++ [boundaryKey i]
 
-def keys (rs : List (List ℕ)) (i : ℕ) :=
+@[expose] def keys (rs : List (List ℕ)) (i : ℕ) :=
   (rs.zipIdx i).flatMap (fun r => rowKeys r.2 r.1)
 
 theorem keys_cons (r : List ℕ) (rs : List (List ℕ)) (i : ℕ) :
@@ -55,7 +62,7 @@ private theorem prime_counted (fs : SmallPart.Factors) (cap : T) :
 
 private def projectionBody : T := .app (.lam primeBody) T.arg.snd.snd.fst.snd
 def project : T := .pair projectionBody .nil
-def projectFee (r : PrivateRow) := 18*r.factors.length+15
+@[expose] def projectFee (r : PrivateRow) := 18*r.factors.length+15
 
 theorem projected (r : PrivateRow) :
     Call project (.pair .nil (record r)) (listTree num (primes r)) (projectFee r) := by
@@ -72,10 +79,10 @@ local instance : DecidableEq SurveyTape := Classical.decEq _
 def survey := ((copyArchive.seq (rotateLink.subcall PrivateRowChronologyCm.flush)).seq
   (walkLink.subcall (Walk.block (Survey.solver project).code)))
 
-def surveyInput (m : Store Cap Cell) :=
+@[expose] def surveyInput (m : Store Cap Cell) :=
   PrivateCompletionMaskCm.bank m (Walk.place [] (Survey.state .nil 0 0) []) []
 
-def surveyOutput (m : Store Cap Cell) (rs : List PrivateRow) :=
+@[expose] def surveyOutput (m : Store Cap Cell) (rs : List PrivateRow) :=
   PrivateCompletionMaskCm.bank m
     (Walk.place (Survey.records (rs.map primes) 0) (Survey.state .nil rs.length (Survey.largest (rs.map primes))) []) []
 
@@ -188,7 +195,7 @@ private theorem plainFast : Emits jobInput jobContext Job.w jobOutput jobContext
   exact piece (w.bind (fun r : BitYList.Node Job.tags => r.s) native) (((Num.const 2).mul p).add (.const 1))
     Small.scale fit BitYList.previous
 
-def plainCap (w : ℕ) := 20*(w+1)^2
+@[expose] def plainCap (w : ℕ) := 20*(w+1)^2
 def plainRoom (w : ℕ) := plainFast.fee (plainCap w)
 
 private theorem plainOne (r : Job) :
@@ -230,14 +237,14 @@ private theorem plainRuns (w i : ℕ) (rs : List (List ℕ))
 
 abbrev Tape := SurveyTape ⊕ (Bool ⊕ Unit)
 
-def bank (m : Store SurveyTape Cell) (width count tickets : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store SurveyTape Cell) (width count tickets : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr (.inl false) => width
   | .inr (.inl true) => count
   | .inr (.inr _) => tickets
 
-def requestSlot : Tape := .inr (.inr ())
-def plainSlot : Tape := .inl PrivateCompletionMaskCm.maskSlot
+@[expose] def requestSlot : Tape := .inr (.inr ())
+@[expose] def plainSlot : Tape := .inl PrivateCompletionMaskCm.maskSlot
 
 private def surveyLink : Link SurveyTape Tape where
   toSlot i := some (.inl i)
@@ -293,7 +300,7 @@ private def serialize := ticketLink.call Tickets.rule Tickets.start Tickets.done
 
 def block := ((surveyLink.subcall survey).seq flatten).seq serialize
 
-def start (m : Store Cap Cell) (w : ℕ) :=
+@[expose] def start (m : Store Cap Cell) (w : ℕ) :=
   bank (surveyInput m) (TreeIO.tape (num w)) (Tickets.template w) []
 
 private def surveyed (m : Store Cap Cell) (rs : List PrivateRow) (plain : List Cell) :=

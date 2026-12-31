@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideEnumeratedContextWireCm
-import WideDirectFixedPrefixCm
+module
+
+public import WideEnumeratedContextWireCm
+public import WideDirectFixedPrefixCm
+
+public section
 
 /-! Install the reached wide context on the actual queue register,
 then run its direct callback and fixed literal exporter. -/
@@ -31,14 +35,14 @@ abbrev Port := Context ⊕ Prefix
 local instance : DecidableEq Port := Classical.decEq _
 local instance : DecidableEq Prefix := Classical.decEq _
 
-def bank (left : Store Context Cell) (right : Store Prefix Cell) : Store Port Cell := Sum.elim left right
+@[expose] def bank (left : Store Context Cell) (right : Store Prefix Cell) : Store Port Cell := Sum.elim left right
 
-def queueCtx : Prefix := .inl (.inr .ctx)
-def rawPort : Port := .inr replyPort
-def rulePort : Port := .inr rulesPort
-def certificatePort : Port := .inr certPort
+@[expose] def queueCtx : Prefix := .inl (.inr .ctx)
+@[expose] def rawPort : Port := .inr replyPort
+@[expose] def rulePort : Port := .inr rulesPort
+@[expose] def certificatePort : Port := .inr certPort
 
-def vacant (q : Store Prefix Cell) : Store Prefix Cell := fun i=>if i=queueCtx then [] else q i
+@[expose] def vacant (q : Store Prefix Cell) : Store Prefix Cell := fun i=>if i=queueCtx then [] else q i
 
 private def sourceLink := injection (J:=Port) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def prefixLink := injection (J:=Port) Sum.inr (fun _ _ h=>Sum.inr.inj h)
@@ -47,7 +51,7 @@ private def copy := Block.copy (.inl WideEnumeratedContextWireCm.contextAt : Por
 def prepare := (sourceLink.subcall WideEnumeratedContextWireCm.block).seq copy
 def block := prepare.draw.seq (prefixLink.drawSub WideDirectFixedPrefixCm.block)
 
-def prepareFee (r : Rates) (q : ProbePlanNumbersCm.Query) (x : Input) (u : T) :=
+@[expose] def prepareFee (r : Rates) (q : ProbePlanNumbersCm.Query) (x : Input) (u : T) :=
   WideEnumeratedContextWireCm.fee r q x u+1+
     (3*(tape (WideReachedContextCodecCm.output r x)).length+4)
 

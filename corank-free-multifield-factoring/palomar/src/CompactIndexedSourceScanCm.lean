@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactIndexedSourcePlanCm
-import BitTapePackQueueRead
-import BitTapeDFSLoop
-import BitTapeOrderControl
+module
+
+public import CompactIndexedSourcePlanCm
+public import BitTapePackQueueRead
+public import BitTapeDFSLoop
+public import BitTapeOrderControl
+import all BitTapePackQueueRead
+import all BitTapeDFSLoop
+import all BitTapeOrderControl
+
+public section
 
 /-! Read each occurrence ordinal from a bounded tape. Reuse the resident
 window and setup on each lap. A completed attempt either leaves an empty
@@ -38,7 +45,7 @@ private def value : Port := .inl (.inr .x)
 private def window : Port := .inl (.inr .first)
 private def flag : Port := .inl (.inr .second)
 
-def records (is : List ℕ) : List Cell :=
+@[expose] def records (is : List ℕ) : List Cell :=
   is.flatMap fun i => Packing.segment (num i)
 
 private def mark (is : List ℕ) : List Cell := if is.isEmpty then [] else [.mark]
@@ -53,7 +60,7 @@ def input (setup : Store FreshSetupEntryCm.Tape Cell) (w : Window) (is : List �
     Store Port Cell :=
   store (bank setup [] [] [] []) (records is) (tape w.tree) (mark is)
 
-def poolOrdinals (m : ℕ) : List ℕ := List.range (m + 1)
+@[expose] def poolOrdinals (m : ℕ) : List ℕ := List.range (m + 1)
 
 theorem pool_ordinal {m : ℕ} (i : NativeMixedLedger.FieldSlot m) :
     NativeMixedLedger.slotID i ∈ poolOrdinals m :=
@@ -105,10 +112,10 @@ private def swap : T :=
   .pair (T.mk (T.mk T.arg.snd T.arg.fst) (.literal (.bit false))) .nil
 
 private def moveWindow := Block.move value window (by nofun)
-private def load : Block Port :=
+def load : Block Port :=
   ((readLink.subcall Packing.Queue.Read.block).seq (pairLink.subcall (TreeIO.body swap))).seq moveWindow
 
-def start (setup : Store FreshSetupEntryCm.Tape Cell) (i : ℕ) (w : Window) : Store Base Cell :=
+@[expose] def start (setup : Store FreshSetupEntryCm.Tape Cell) (i : ℕ) (w : Window) : Store Base Cell :=
   bank setup [] [] (tape (indexWindow i w)) []
 
 def loadFee (i : ℕ) (w : Window) : ℕ :=

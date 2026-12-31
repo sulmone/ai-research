@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainActualTagTapeCm
-import MainActualRootFrameCm
-import MainMarkedLevelTapeCm
-import Wave3GMainRoute10
+module
+
+public import MainActualTagTapeCm
+public import MainActualRootFrameCm
+public import MainMarkedLevelTapeCm
+public import Wave3GMainRoute10
+import all MainActualTagTapeCm
+import all MainMarkedLevelTapeCm
+
+public section
 
 /-! The physical ten-window scan selects an early level. The paid
 corrected level serializer supplies that root's actual frame. -/
@@ -38,7 +44,7 @@ private def routeBody : T :=
 
 def routeProgram : T := .pair routeBody .nil
 
-def routeFare : ℕ := 1200
+@[expose] def routeFare : ℕ := 1200
 
 theorem route_call (i : Fin 10) : Call routeProgram (num i.val) (num (routes i)) routeFare := by
   apply Call.body

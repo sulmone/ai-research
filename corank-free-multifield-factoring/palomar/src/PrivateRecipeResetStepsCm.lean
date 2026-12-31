@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateRecipeResetPortsCm
-import ResidentRecipeKeyCm
-import ResidentRecipeStemCm
+module
+
+public import PrivateRecipeResetPortsCm
+public import ResidentRecipeKeyCm
+public import ResidentRecipeStemCm
+
+public section
 
 /-! Measured field reset steps. Only the descriptor reader advances
 the job tape. Every step preserves the live solver and archive. -/
@@ -78,8 +82,8 @@ private theorem changed_low (c : Context) (s : Scratch) (next : List Cell)
   · cases r <;> rfl
   · cases u; rfl
 
-def read := readLink.subcall ResidentRecipeReadCm.block
-def readCost (q : Request) := (wire q).length+4+1+Field.initPrice q.r.modulus q.r.ownLeading
+@[expose] def read := readLink.subcall ResidentRecipeReadCm.block
+@[expose] def readCost (q : Request) := (wire q).length+4+1+Field.initPrice q.r.modulus q.r.ownLeading
 
 theorem read_exec (c : Context) (s : Scratch) (q : Request) (rest : List Cell)
     (input : s.descriptor=ResidentRecipeReadCm.start q rest []) :
@@ -95,8 +99,8 @@ theorem read_exec (c : Context) (s : Scratch) (q : Request) (rest : List Cell)
       intro i same
       exact (absent readLink p h i (congrArg some same.symm)).elim)
 
-def replay := replayLink.subcall (FieldConfigReplayCm.block (List.finRange 32))
-def replayCost (s : Scratch) := FieldConfigReplayCm.price (fun i=>ResidentRecipeReadCm.configSource i s.descriptor)
+@[expose] def replay := replayLink.subcall (FieldConfigReplayCm.block (List.finRange 32))
+@[expose] def replayCost (s : Scratch) := FieldConfigReplayCm.price (fun i=>ResidentRecipeReadCm.configSource i s.descriptor)
   (List.finRange 32)
 
 theorem replay_exec (c : Context) (s : Scratch) (q : Request) (rest : List Cell)
@@ -121,7 +125,7 @@ theorem replay_exec (c : Context) (s : Scratch) (q : Request) (rest : List Cell)
       intro i same
       exact (absent replayLink p h (.inr i) (congrArg some same.symm)).elim)
 
-def makeStem := stemLink.subcall ResidentRecipeStemCm.block
+@[expose] def makeStem := stemLink.subcall ResidentRecipeStemCm.block
 
 theorem stem_exec (c : Context) (s : Scratch) (q : Request) (rest : List Cell)
     (rows : List PostPeelSignedArchiveCm.SignedRow) (reply : Pick.Answer)
@@ -149,12 +153,12 @@ theorem stem_exec (c : Context) (s : Scratch) (q : Request) (rest : List Cell)
     intro samePort
     exact absent stemLink p h (.inr true) (congrArg some samePort.symm)
 
-def keyAt := readPort (.inl .key)
+@[expose] def keyAt := readPort (.inl .key)
 private def keyPort : Bool→Tape | false=>keyAt | true=>reverseId
 private def keyLink := injection keyPort (by rintro (_|_) (_|_) h <;> cases h <;> rfl)
 
 def decodeKey := keyLink.subcall ResidentRecipeKeyCm.reverse
-def noKey (s : Store ResidentRecipeReadCm.Tape Cell) : Store ResidentRecipeReadCm.Tape Cell :=
+@[expose] def noKey (s : Store ResidentRecipeReadCm.Tape Cell) : Store ResidentRecipeReadCm.Tape Cell :=
   fun i=>if i=.inl .key then [] else s i
 
 theorem key_exec (c : Context) (s : Scratch) (q : Request) (rest : List Cell)
@@ -204,8 +208,8 @@ theorem key_turned (c : Context) (s : Scratch) (k : ℕ)
       have notField : p≠fieldId := fun e=>absent fieldLink p h true (congrArg some e.symm)
       exact (changed_reverse c s [] p notRev).trans (changed_field c {s with reverseId:=[]} _ p notField))
 
-def copyUnit := Block.copy (cfgAt 3) unitAt (by nofun)
-def copyLow := Block.copy (cfgAt 2) lowAt (by nofun)
+@[expose] def copyUnit := Block.copy (cfgAt 3) unitAt (by nofun)
+@[expose] def copyLow := Block.copy (cfgAt 2) lowAt (by nofun)
 
 theorem unit_exec (c : Context) (s : Scratch) (blank : s.unit=[]) :
     copyUnit.Exec (store c s) (store c {s with unit:=s.cfg 3}) (3*(s.cfg 3).length+4) :=
@@ -215,10 +219,10 @@ theorem low_exec (c : Context) (s : Scratch) (blank : s.low=[]) :
     copyLow.Exec (store c s) (store c {s with low:=s.cfg 2}) (3*(s.cfg 2).length+4) :=
   Block.copy_exec (cfgAt 2) lowAt (by nofun) rfl blank rfl (changed_low c s _)
 
-def keepJobs : ResidentRecipeReadCm.Tape→Bool
+@[expose] def keepJobs : ResidentRecipeReadCm.Tape→Bool
   | .inl .src=>true
   | _=>false
-def cleanup := readLink.subcall (Sweep.program keepJobs)
+@[expose] def cleanup := readLink.subcall (Sweep.program keepJobs)
 
 theorem cleaned (c : Context) (s : Scratch) (cap : ℕ)
     (size : ∀ i, keepJobs i=false → (s.descriptor i).length≤cap) :

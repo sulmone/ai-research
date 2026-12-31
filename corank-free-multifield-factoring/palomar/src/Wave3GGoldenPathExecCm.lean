@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampledWideFirstCoreCm
-import CofinalWideFirstMixedCm
-import CofinalOversampleProductionObservedCm
-import CofinalRealizedNativeCRTReceiptCm
+module
+
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalWideFirstMixedCm
+public import CofinalOversampleProductionObservedCm
+public import CofinalRealizedNativeCRTReceiptCm
+
+@[expose] public section
 
 /-! Golden-path execution bridge for the oversampled Wide-first core:
 packages `Draw.Runs` from `CofinalOversampledWideFirstCoreCm.landing` into

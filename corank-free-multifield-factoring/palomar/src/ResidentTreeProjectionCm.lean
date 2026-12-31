@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RunBandPlanCm
+module
+
+public import RunBandPlanCm
+
+public section
 
 /-! Read one fixed subtree on a copy of the resident tree. -/
 noncomputable section
@@ -10,14 +14,14 @@ open TreeIO (tape state width)
 
 abbrev Tape := Pair.Port ⊕ Bool
 
-def bank (view : Store Pair.Port Cell) (input output : List Cell) : Store Tape Cell
+@[expose] def bank (view : Store Pair.Port Cell) (input output : List Cell) : Store Tape Cell
   | .inl p => view p
   | .inr false => input
   | .inr true => output
 
-def source : Tape := .inr false
-def result : Tape := .inr true
-def arg : Tape := .inl .x
+@[expose] def source : Tape := .inr false
+@[expose] def result : Tape := .inr true
+@[expose] def arg : Tape := .inl .x
 
 private def link : Link Pair.Port Tape where
   toSlot p := some (.inl p)
@@ -35,7 +39,7 @@ private def tick (_ : View Tape Cell) : Tape → Cmd Cell
 def block (path : List Bool) :=
   (((copy.seq (Order.Control.one tick)).seq (link.subcall (TreeIO.body (RunBandPlanCm.select path)))).seq move)
 
-def fee (path : List Bool) (x : T) :=
+@[expose] def fee (path : List Bool) (x : T) :=
   let y := RunBandPlanCm.follow path x
   3*width x+4 + 1 + 1 + 1 +
     TreeIO.bill (RunBandPlanCm.select path) x y false (RunBandPlanCm.selectFee path) + 1 +

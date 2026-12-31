@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowUniformCarrierFareCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowUniformCarrierFareCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowUniformCarrierFareCm
+import all BandCandidateCm
+import all NarrowCarrierSweepCm
+
+@[expose] public section
 
 /-! The complete paid carrier envelope has Rate 0. It depends only on
 physical field and retained carrier rooms, never on aggregate rows. -/

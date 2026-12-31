@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenReaderRiskCm
-import BitGenusVerifiedHandoff
-import BitEllipticCMTrace
+module
+
+public import TenScreenReaderRiskCm
+public import BitGenusVerifiedHandoff
+public import BitEllipticCMTrace
+import all BitGenusVerifiedHandoff
+import all BitEllipticCMTrace
+
+@[expose] public section
 
 /-! Specialize the configurable ten-screen risk to Brown's verified
 genus-two fibres and ordinary elliptic target model. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideAuxJobQueueCm
+module
+
+public import WideAuxJobQueueCm
+
+public section
 
 /-! The queue callback consumes the actual deduplicated wide demands.
 The resident auxiliary field and next ordinal are carried on its
@@ -20,9 +24,9 @@ set_option maxHeartbeats 3600000
 abbrev Demand := WideMainDemandCm.Port
 abbrev Port := Demand ⊕ Reg
 
-def bank (q : Store Demand Cell) (loop : Store Reg Cell) : Store Port Cell := Sum.elim q loop
+@[expose] def bank (q : Store Demand Cell) (loop : Store Reg Cell) : Store Port Cell := Sum.elim q loop
 
-def replyPort : Port := .inr .rev
+@[expose] def replyPort : Port := .inr .rev
 
 private def demandLink : Link Demand Port where
   toSlot i := some (.inl i)

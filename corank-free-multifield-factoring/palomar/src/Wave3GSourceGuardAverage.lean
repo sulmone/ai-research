@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourceLabelDebit
-import Wave3GRationalNearGuard
+module
+
+public import Wave3GSourceLabelDebit
+public import Wave3GRationalNearGuard
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceGuardAverage

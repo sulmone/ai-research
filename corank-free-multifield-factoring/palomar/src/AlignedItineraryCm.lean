@@ -1,6 +1,12 @@
-import AlignedFieldPacketCm
-import MultiFieldFactorCm
-import BitTapePreHitMainLoader
+module
+
+public import AlignedFieldPacketCm
+public import MultiFieldFactorCm
+public import BitTapePreHitMainLoader
+import all BitTapePreHitMainLoader
+import all LedgerSelectedRowsCm
+
+public section
 
 /-! Traverse a serialized list of aligned field views. Each lap copies
 the resident validated reply, selects one view, and prepends one field
@@ -17,17 +23,17 @@ structure Job (N : ℕ) (rows : List MultiFieldAlignmentCm.Row) (reply : Pick.An
   coefficients : ((Pick.chosen rows (reply.getD [])).map (fun row => row.coefficients field)).flatMap id =
     words packet.factors
 
-def Job.view {N rows reply} (j : Job N rows reply) := coefficientRows rows j.field
+@[expose] def Job.view {N rows reply} (j : Job N rows reply) := coefficientRows rows j.field
 
-def Job.data {N rows reply} (j : Job N rows reply) := LedgerSelectedRowsCm.source j.view
+@[expose] def Job.data {N rows reply} (j : Job N rows reply) := LedgerSelectedRowsCm.source j.view
 
 def Job.line {N rows reply} (j : Job N rows reply) : List Cell :=
   j.data.reverse ++ .sep :: (j.packet.prefix ++ [.mark])
 
 abbrev Tape := AlignedFieldPacketCm.Tape ⊕ Bool
 
-def jobsSlot : Tape := .inr false
-def itinerarySlot : Tape := .inl (.inr .itinerary)
+@[expose] def jobsSlot : Tape := .inr false
+@[expose] def itinerarySlot : Tape := .inl (.inr .itinerary)
 private def residentSlot : Tape := .inr true
 private def dataSlot : Tape := .inl (.inl (some .data))
 private def currentReply : Tape := .inl (.inl (some .answer))
@@ -150,7 +156,7 @@ private theorem headerRun (xs s resident data itinerary : List Cell) (ok : Bool)
   rw [List.append_nil] at h
   exact (Sweep.identity Tape).invoke stopped h (fun _ => rfl) (fun _ => rfl) (by intro i x; cases x)
 
-def Job.fee {N rows reply} (j : Job N rows reply) (w : ℕ) : ℕ :=
+@[expose] def Job.fee {N rows reply} (j : Job N rows reply) (w : ℕ) : ℕ :=
   let records := (LedgerSelectedRowsCm.chosen j.view reply).map fun cs => (0, cs)
   (j.data.length+1)+1+(j.packet.prefix.length+1)+1+(3*(Validate.binary w reply).length+4)+1+1+1+
     (LedgerSelectedRowsCm.selectionPrice w j.view reply+1+MaterializedLedgerDecode.steps 0 records+
@@ -187,10 +193,10 @@ private theorem stepRun {N rows reply} (j : Job N rows reply) (w : ℕ) (tail it
 
 def jobs {N rows reply} (js : List (Job N rows reply)) := js.flatMap Job.line
 
-def itinerary {N rows reply} (js : List (Job N rows reply)) :=
+@[expose] def itinerary {N rows reply} (js : List (Job N rows reply)) :=
   MultiFieldFoldCm.stream (js.reverse.map Job.packet)
 
-def price {N rows reply} (w : ℕ) (js : List (Job N rows reply)) :=
+@[expose] def price {N rows reply} (w : ℕ) (js : List (Job N rows reply)) :=
   (js.map (fun j => j.fee w+2)).sum+1
 
 theorem exec {N rows reply} (js : List (Job N rows reply)) (w : ℕ) (tail : List Cell) :

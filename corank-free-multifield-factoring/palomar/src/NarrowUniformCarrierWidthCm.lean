@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowAlgebraicScanPaidCm
-import NarrowBandScreenRateCm
-import BitTapeTrialWidth
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowAlgebraicScanPaidCm
+public import NarrowBandScreenRateCm
+public import BitTapeTrialWidth
+public import Batteries.Tactic.OpenPrivate
+import all BitTapeTrialWidth
+public import BandCandidateCm
+import all BandCandidateCm
+import all DeterministicBandCandidateCm
+import all BandScreenCm
+
+public section
 
 /-! The actual grouped Trial.Ok and paid rank bound the metadata,
 point jobs and rank producer. Accepted report bounds cover the reply. -/

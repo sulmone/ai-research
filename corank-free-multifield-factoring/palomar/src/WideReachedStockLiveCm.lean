@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedErasureKeysCm
-import WideAuxCarrierMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedErasureKeysCm
+public import WideAuxCarrierMountCm
+public import Batteries.Tactic.OpenPrivate
+import all WideAuxCarrierMountCm
+
+@[expose] public section
 
 /-! Actual rational-factor certificates certify the literal wide root
 test at its mounted endpoints. -/

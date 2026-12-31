@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPostNarrowRulesCm
-import CofinalRecipeSlotFramesCm
-import NarrowCarrierArchiveFramesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPostNarrowRulesCm
+public import CofinalRecipeSlotFramesCm
+public import NarrowCarrierArchiveFramesCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateMixedRecoveryTailCm
+import all PrivateMixedRecoveryTailCm
+
+public section
 
 /-! Publish Main, wide and accepted narrow slot keys on the existing
 native recipe source. The retained grouped archive is never consumed. -/
@@ -30,7 +36,7 @@ abbrev Full := Tape ⊕ Scratch
 local instance : DecidableEq Tape := Classical.decEq _
 local instance : DecidableEq Full := Classical.decEq _
 
-def groupedArchive : Tape := CofinalHistoryResidentMountCm.source CompactSourcePlanCm.archivePort
+@[expose] def groupedArchive : Tape := CofinalHistoryResidentMountCm.source CompactSourcePlanCm.archivePort
 
 def atRecipe (p : ResidentRecipeRecoveryMountCm.Port) : Tape := recoveryAt (.inr (.inr (.inl (recipeAt p))))
 def recipeSource : Tape := atRecipe (.inl .src)
@@ -66,7 +72,7 @@ private def prepend : List Cell → Block Full
 private def inside := (((((copy.seq frame).seq one).seq number).seq (prepend leading)).seq clear)
 def block : Block Tape := BitTape.Mod.Mount.hide inside
 
-def recipeTokens (count : ℕ) := leading++slots 1 count
+@[expose] def recipeTokens (count : ℕ) := leading++slots 1 count
 
 private def store (m : Store Tape Cell) (src cursor : List Cell) : Store Full Cell :=
   Sum.elim m (Sum.elim (FieldArchiveDecodeCm.bank src [] [] []) (Walk.bank [] cursor [] [] []))

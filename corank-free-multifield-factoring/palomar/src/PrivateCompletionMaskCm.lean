@@ -1,7 +1,14 @@
-import PrivateArchiveCapMountCm
-import FullPrivateParityCm
-import BitYTrie
-import BitTapePackWalk
+module
+
+public import PrivateArchiveCapMountCm
+public import FullPrivateParityCm
+public import BitYTrie
+public import BitTapePackWalk
+import all BitYTrie
+import all BitTapePackWalk
+import all FullPrivateParityCm
+
+public section
 
 /-! Read the preserved full exponents from the actual capped private
 archive and emit one completion bit per chronological row. -/
@@ -18,15 +25,15 @@ set_option maxHeartbeats 850000
 abbrev Row := TenScreenPrivateParityCm.Row
 abbrev Certificate := ℕ × T
 
-def find (prime : ℕ) : List Certificate → Option T
+@[expose] def find (prime : ℕ) : List Certificate → Option T
   | [] => none
   | c::cs => if prime = c.1 then some c.2 else find prime cs
 
-def dictionary : List Certificate → T
+@[expose] def dictionary : List Certificate → T
   | [] => .nil
   | c::cs => BitYTrie.write (dictionary cs) c.1 (.pair c.2 .nil)
 
-def covered (certs : List Certificate) (prime : ℕ) : Bool := (find prime certs).isSome
+@[expose] def covered (certs : List Certificate) (prime : ℕ) : Bool := (find prime certs).isSome
 
 theorem dictionary_read (certs : List Certificate) (prime : ℕ) :
     BitYTrie.read (dictionary certs) prime = (find prime certs).elim T.nil (fun c => .pair c .nil) := by
@@ -37,10 +44,10 @@ theorem dictionary_read (certs : List Certificate) (prime : ℕ) :
     · simp only [dictionary, find, BitYTrie.read_write, same, ite_true, Option.elim_some]
     · simp only [dictionary, find, BitYTrie.read_write, same, ite_false, ih]
 
-def complete (certs : List Certificate) (r : Row) : Bool :=
+@[expose] def complete (certs : List Certificate) (r : Row) : Bool :=
   r.factors.all (fun p => covered certs p.1)
 
-def mask (certs : List Certificate) (rs : List Row) := bits (rs.map (complete certs))
+@[expose] def mask (certs : List Certificate) (rs : List Row) := bits (rs.map (complete certs))
 
 theorem complete_iff (certs : List Certificate) (r : Row) :
     complete certs r = true ↔ ∀ p ∈ r.factors, ∃ witness, find p.1 certs = some witness := by
@@ -51,7 +58,7 @@ private def allBody : T :=
   let rest := T.app .self T.arg.snd
   .branch .arg (.literal (.bit true)) (.branch present (.literal (.bit false)) rest)
 
-def factorFee : SmallPart.Factors → ℕ
+@[expose] def factorFee : SmallPart.Factors → ℕ
   | [] => 5
   | p::ps => factorFee ps + 22*p.1.size + 35
 
@@ -85,7 +92,7 @@ private theorem all_counted (certs : List Certificate) (fs : SmallPart.Factors) 
       rw [hit]
       exact (arg.yes (searched.yes next)).mono (by simp only [factorFee]; omega)
 
-def record (r : Row) := CorrectedPrivateSurveyCm.input (.inl (FullPrivateParityCm.augmented r))
+@[expose] def record (r : Row) := CorrectedPrivateSurveyCm.input (.inl (FullPrivateParityCm.augmented r))
 
 private def check : T :=
   let factors := T.arg.fst.snd.fst.snd
@@ -97,7 +104,7 @@ private def emitBody : T :=
 
 def program : T := .pair emitBody .nil
 
-def rowFee (r : Row) := factorFee r.factors + 24
+@[expose] def rowFee (r : Row) := factorFee r.factors + 24
 
 theorem row_call (certs : List Certificate) (r : Row) :
     Call program (.pair (record r) (dictionary certs))
@@ -109,7 +116,7 @@ theorem row_call (certs : List Certificate) (r : Row) :
   have found := Within.app ((Within.literal (y := allBody)).mk input.right) fs (all_counted certs r.factors)
   exact (((found.mk Within.literal).mk input.right).mk Within.literal).mono (by unfold rowFee; omega)
 
-def room (certs : List Certificate) (rs : List Row) : ℕ :=
+@[expose] def room (certs : List Certificate) (rs : List Row) : ℕ :=
   max 1 (max (TreeIO.width (dictionary certs))
     ((rs.map (fun r => max (TreeIO.width (record r)) (rowFee r))).foldr max 0))
 
@@ -151,11 +158,11 @@ abbrev Tape := Cap ⊕ (Walk.Port ⊕ Unit)
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def archiveSlot : Tape := .inl (.inl PrivateArchiveCapMountCm.ledger)
-def dictionarySlot : Tape := .inr (.inl .ctx)
-def maskSlot : Tape := .inr (.inl .src)
+@[expose] def archiveSlot : Tape := .inl (.inl PrivateArchiveCapMountCm.ledger)
+@[expose] def dictionarySlot : Tape := .inr (.inl .ctx)
+@[expose] def maskSlot : Tape := .inr (.inl .src)
 
-def bank (m : Store Cap Cell) (scan : Store Walk.Port Cell) (reverse : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store Cap Cell) (scan : Store Walk.Port Cell) (reverse : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr (.inl i) => scan i
   | .inr (.inr _) => reverse
@@ -185,10 +192,10 @@ private def walkLink : Link Walk.Port Tape where
 def block := (copyArchive.seq (rotateLink.subcall PrivateRowChronologyCm.flush)).seq
   (walkLink.subcall (Walk.block program))
 
-def input (m : Store Cap Cell) (certs : List Certificate) :=
+@[expose] def input (m : Store Cap Cell) (certs : List Certificate) :=
   bank m (Walk.place [] (dictionary certs) []) []
 
-def output (m : Store Cap Cell) (certs : List Certificate) (rs : List Row) :=
+@[expose] def output (m : Store Cap Cell) (certs : List Certificate) (rs : List Row) :=
   bank m (Walk.place (mask certs rs) (dictionary certs) []) []
 
 def price (rs : List Row) (certs : List Certificate) :=
@@ -234,7 +241,7 @@ theorem exec (m : Store Cap Cell) (certs : List Certificate) (rs : List Row)
   exact (x.seq y).seq z
 
 theorem mask_tape (m : Store Cap Cell) (certs : List Certificate) (rs : List Row) :
-    output m certs rs maskSlot = bits (rs.map (complete certs)) := rfl
+    output m certs rs maskSlot = bits (rs.map (complete certs)) := by rfl
 
 end PrivateCompletionMaskCm
 

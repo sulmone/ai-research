@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandSurveyCm
-import TerminalKeyFramesCm
+module
+
+public import HistoryDemandSurveyCm
+public import TerminalKeyFramesCm
+
+public section
 
 /-! Convert the reached numbered wide Main requests into the existing
 ordered deduplicated prime/address frame format. -/
@@ -17,7 +21,7 @@ set_option maxHeartbeats 2300000
 
 abbrev Port := Once.Port ⊕ Once.Port
 
-def bank (data width zeros req : List Cell) : Store Port Cell :=
+@[expose] def bank (data width zeros req : List Cell) : Store Port Cell :=
   Sum.elim (Once.bank data req) (Once.bank width zeros)
 
 private def headerLink (unary : Bool) : Link Once.Port Port where
@@ -47,7 +51,7 @@ private def dictionary := (dataLink true).subcall (Demand.Dictionary.program.seq
 
 def block := ((binWidth.seq emit).seq unaryWidth).seq dictionary
 
-def fee (info : Info) (rs : List (List ℕ)) :=
+@[expose] def fee (info : Info) (rs : List (List ℕ)) :=
   ((Survey.Before.cost false info.size + 1 +
     Walk.price Emit.fast.code (Emit.fast.fee (Emit.cap info.u)) rs.length) + 1 +
     Survey.Before.cost true info.size) + 1 +

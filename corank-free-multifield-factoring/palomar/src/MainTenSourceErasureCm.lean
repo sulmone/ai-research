@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedExactReaderIterationCm
-import Wave3GMainRetimedSmoothTail
-import MainMarkedOctaveSummationCm
+module
+
+public import MainMarkedExactReaderIterationCm
+public import Wave3GMainRetimedSmoothTail
+public import MainMarkedOctaveSummationCm
+
+@[expose] public section
 
 /-! Charge an entire literal Main source band using its original owned
 points and the actual marked-reader erase mask on the same word. -/
@@ -74,7 +78,7 @@ theorem lossBudget {ι : Type} [Fintype ι] (q : ι→ℕ) [∀i,Fact (q i).Prim
     L.mean (fun z => rawLoss q bad n y b (fieldHeight N) V P z.1.1 z.1.2 τ (f z.1.1 z.1.2) z.2) ≤
       K*sqrt (∑i,1/(q i:ℝ))*sqrt (∑i,m i/q i) := by
   intro L I m energy
-  have step := Wave3GMainRetimedChildLoss.marked_loss q bad τ (B:=B) large env deg yp qQ qV qN τ0 f anchor
+  have step := Wave3GMainRetimedChildLoss.marked_loss q bad τ (b:=b) (B:=B) large env deg yp qQ qV qN τ0 f anchor
   let a := fun i => (1:ℝ)/q i
   let c := fun i => m i/q i
   have a0 i : 0 ≤ a i := one_div_nonneg.mpr (Nat.cast_nonneg _)
@@ -84,7 +88,11 @@ theorem lossBudget {ι : Type} [Fintype ι] (q : ι→ℕ) [∀i,Fact (q i).Prim
     intro z _
     apply sum_nonneg
     intro s _
-    split <;> try split <;> norm_num
+    split
+    · dsimp only; split
+      · exact zero_le_one
+      · exact le_rfl
+    · exact le_rfl
   have c0 i : 0 ≤ c i := div_nonneg (m0 i) (Nat.cast_nonneg _)
   have each (i : ι) :
       PhysicalRootedLaw.count L (PhysicalRootedLaw.mark f)
@@ -105,6 +113,7 @@ theorem lossBudget {ι : Type} [Fintype ι] (q : ι→ℕ) [∀i,Fact (q i).Prim
     _ ≤ ∑i,K*(sqrt (a i)*sqrt (c i)) := sum_le_sum (fun i _=>each i)
     _ = K*(∑i,sqrt (a i)*sqrt (c i)) := (mul_sum _ _ _).symm
     _ ≤ _ := by
+      rw [mul_assoc]
       apply mul_le_mul_of_nonneg_left _ K0
       have cs := Real.sum_mul_le_sqrt_mul_sqrt univ (fun i=>sqrt (a i)) (fun i=>sqrt (c i))
       simpa only [sq_sqrt (a0 _),sq_sqrt (c0 _)] using cs

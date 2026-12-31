@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalDriverLayoutCm
-import ExactAuxPlanMountCm
-import HistoryBandRollCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalDriverLayoutCm
+public import ExactAuxPlanMountCm
+public import HistoryBandRollCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalDriverLayoutCm
+
+public section
 
 /-! The grouped setup already computed the exact numeric band packet.
 Copy that packet into the existing band-job compiler and open the
@@ -28,12 +33,12 @@ abbrev Full := Tape ⊕ Scratch
 
 local instance : DecidableEq Full := Classical.decEq _
 
-def groupBands : CofinalGroupedAuxCm.Carrier := .inl (.inl (.inl (.inl .bands)))
+@[expose] def groupBands : CofinalGroupedAuxCm.Carrier := .inl (.inl (.inl (.inl .bands)))
 
-def mainBands : CofinalMainSignedSchedulerCm.Tape :=
+@[expose] def mainBands : CofinalMainSignedSchedulerCm.Tape :=
   CofinalMainSignedSchedulerCm.preludePort (.inl (GroupedAuxAfterMainCm.entryPort groupBands))
 
-def bandsAt : Tape := .inr (.inl mainBands)
+@[expose] def bandsAt : Tape := .inr (.inl mainBands)
 
 theorem main_source : CofinalDriverLayoutCm.mainPort mainBands=bandsAt := by
   unfold CofinalDriverLayoutCm.mainPort shared
@@ -42,11 +47,11 @@ theorem main_source : CofinalDriverLayoutCm.mainPort mainBands=bandsAt := by
     cases i <;> cases h
   exact dite_eq_right miss
 
-def historyAt (i : History) : Tape := .inr (.inr (.inl (.inl i)))
-def runtimeAt (i : Runtime) : Tape := historyAt (.inl (.inl (.inr i)))
+@[expose] def historyAt (i : History) : Tape := .inr (.inr (.inl (.inl i)))
+@[expose] def runtimeAt (i : Runtime) : Tape := historyAt (.inl (.inl (.inr i)))
 
 theorem receipt_at : historyAt (.inl HistoryDemandLiveInputCm.mainLedger)=
-    (.inr CofinalMainReceiptMountCm.historyAt : Tape) := rfl
+    (.inr CofinalMainReceiptMountCm.historyAt : Tape) := by rfl
 
 theorem runtime_injective : Function.Injective runtimeAt := by
   intro i j h
@@ -81,9 +86,9 @@ def openFirst : Block Tape := history.subcall HistoryBandRollCm.openBlock
 
 def block : Block Tape := load.seq openFirst
 
-def historyView (m : Store Tape Cell) : Store History Cell := fun i=>m (historyAt i)
+@[expose] def historyView (m : Store Tape Cell) : Store History Cell := fun i=>m (historyAt i)
 
-def runtimeView (m : Store Tape Cell) : Store Runtime Cell := fun i=>m (runtimeAt i)
+@[expose] def runtimeView (m : Store Tape Cell) : Store Runtime Cell := fun i=>m (runtimeAt i)
 
 def historyOut (m : Store Tape Cell) (h : Store History Cell) : Store Tape Cell := overlay history m h
 

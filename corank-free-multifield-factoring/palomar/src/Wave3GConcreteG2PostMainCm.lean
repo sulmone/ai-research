@@ -1,11 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteTapePostMainCm
-import CofinalPublicReceiptCostCm
-import CofinalWideFirstMainFactorMountCm
-import CofinalOversampleMainTrimCm
-import CofinalPrepareReceiptsCm
-import CofinalWideFirstHistoryCm
-import CofinalOddNarrowReachedClockCm
+module
+
+public import Wave3GConcreteTapePostMainCm
+public import CofinalPublicReceiptCostCm
+public import CofinalWideFirstMainFactorMountCm
+public import CofinalOversampleMainTrimCm
+public import CofinalPrepareReceiptsCm
+public import CofinalWideFirstHistoryCm
+public import CofinalOddNarrowReachedClockCm
+
+@[expose] public section
 
 /-! Concrete execution connectors for the post-Main receipt, the oversample
 Main trim, the receipt preparation and the Wide-first / Odd-Narrow body,

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideMainDemandCm
-import BitTapePackQueueLap
+module
+
+public import WideMainDemandCm
+public import BitTapePackQueueLap
+import all BitTapePackQueueLap
+
+public section
 
 /-! Read the next generated wide source key and pair it with the
 resident auxiliary field and the current disjoint ordinal. -/
@@ -15,8 +20,8 @@ open RelaxedTerminalQueueCm (label records)
 set_option maxRecDepth 31000
 set_option maxHeartbeats 2900000
 
-def context (ordinal : ℕ) (field : T) := T.pair (num ordinal) field
-def input (ordinal p : ℕ) (field : T) := T.pair (.pair (num ordinal) (num p)) field
+@[expose] def context (ordinal : ℕ) (field : T) := T.pair (num ordinal) field
+@[expose] def input (ordinal p : ℕ) (field : T) := T.pair (.pair (num ordinal) (num p)) field
 
 private def addressLink : Link RelaxedTerminalQueueCm.Header.Tape Reg where
   toSlot | .pending => some .src | .address => some .digits | .reverse => none
@@ -28,7 +33,7 @@ private def addressRead :=
   addressLink.call RelaxedTerminalQueueCm.Header.rule .take .done RelaxedTerminalQueueCm.Header.stopped
 private def clearAddress := Block.clear Reg.digits
 
-private def code : T :=
+@[expose] def code : T :=
   .pair ((T.arg.fst.fst.mk T.arg.snd.fst).mk T.arg.fst.snd |>.mk (.literal (.bit true))) .nil
 
 private def format := callback.subcall (TreeIO.body code)
@@ -55,7 +60,7 @@ private theorem take_address (a rest ctx log flag arg : List Cell) (clean : Cell
       (by intro i; cases i <;> rfl) (by intro i; cases i <;> rfl)
       (by intro i h; cases i <;> first | rfl | cases h)
 
-def fee (w i p : ℕ) (field : T) :=
+@[expose] def fee (w i p : ℕ) (field : T) :=
   let a := (RelaxedTerminalQueueCm.records w [p]).length - ((segment (label p)).length+1)
   (2*width (label p)+2*width (context i field)+4) + 1 + (2*a+2) + 1 + (a+2) + 1 +
     TreeIO.bill code (.pair (context i field) (label p)) (input i p field) true 18
@@ -87,7 +92,7 @@ theorem load (w i p : ℕ) (ps : List ℕ) (field : T) (log : List Cell) :
     (by intro j h; cases j <;> first | rfl | cases h)
   simpa only [fee, length, prepare, format, addressRead, clearAddress] using ((a.seq b).seq c).seq d
 
-def origin (privateCount narrowTop : ℕ) := privateCount + 2*narrowTop
+@[expose] def origin (privateCount narrowTop : ℕ) := privateCount + 2*narrowTop
 
 theorem disjoint (privateCount narrowTop narrowOrdinal widePosition : ℕ)
     (narrow : narrowOrdinal < origin privateCount narrowTop) :

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedOccurrencePointCm
-import PrivateRowChronologyCm
-import ExpandedRadixRecoveryCm
+module
+
+public import SignedOccurrencePointCm
+public import PrivateRowChronologyCm
+public import ExpandedRadixRecoveryCm
+
+public section
 
 /-! Compile the reached unsigned coordinate tapes into the actual
 Brown field point stream. Keep the separately reached sign on tape. -/
@@ -20,13 +24,13 @@ set_option maxRecDepth 29000
 abbrev Point := SignedOccurrencePointCm.Tape
 abbrev Tape := Point ⊕ Bool
 
-def bank (p : Store Point Cell) (reverse out : List Cell) : Store Tape Cell
+@[expose] def bank (p : Store Point Cell) (reverse out : List Cell) : Store Tape Cell
   | .inl i => p i
   | .inr false => reverse
   | .inr true => out
 
-def signSlot : Tape := .inl (.inr true)
-def pointsSlot : Tape := .inr true
+@[expose] def signSlot : Tape := .inl (.inr true)
+@[expose] def pointsSlot : Tape := .inr true
 
 private def pointLink : Link Point Tape where
   toSlot i := some (.inl i)
@@ -58,11 +62,11 @@ private def stage := ((signed true).seq (signed false)).seq
 
 def block := (pointLink.subcall SignedOccurrencePointCm.physical).seq stage
 
-def measured (u v : ℕ) :=
+@[expose] def measured (u v : ℕ) :=
   ((Compact.bin u).length + 5) + 1 + ((Compact.bin v).length+5) + 1 +
     ((Compact.bin u).length+(Compact.bin v).length+4+1)
 
-private def saved (o : Occurrence) (u v : List Cell) :=
+@[expose] def saved (o : Occurrence) (u v : List Cell) :=
   SignedOccurrencePointCm.bank (Pair.setup (TreeIO.tape (tree o)) [] u v)
     (Compact.bin o.2.toNat) [.bit o.2]
 

@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTSelectedDepositCm
-import CofinalCRTSelectedRationalUnitsCm
-import CofinalCRTActualMultiReceiptsCm
-import Wave3GEndToEndTraceCm
+module
+
+public import ReachedNarrowCRTSelectedDepositCm
+public import CofinalCRTSelectedRationalUnitsCm
+public import CofinalCRTActualMultiReceiptsCm
+public import Wave3GEndToEndTraceCm
+
+@[expose] public section
 
 /-! Bridge the narrow CRT selected deposit root and square fields to the
 `pub`, `root`, and `square` fields consumed by

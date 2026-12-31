@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateArchiveCapMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateArchiveCapMountCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateArchiveCapMountCm
+public import PrivateQuotaPortsCm
+import all PrivateQuotaPortsCm
+
+public section
 
 /-! The physical pre-Main cap reads the oversample bound from the
 same numerical query. Preserve the original retained threshold. -/
@@ -19,12 +26,12 @@ set_option autoImplicit false
 set_option maxRecDepth 35000
 set_option maxHeartbeats 8100000
 
-def numerator (q : Query) := 2*q.bNum*q.slackDen+q.slackNum*q.bDen
-def denominator (q : Query) := 2*q.bDen*q.slackDen
+@[expose] def numerator (q : Query) := 2*q.bNum*q.slackDen+q.slackNum*q.bDen
+@[expose] def denominator (q : Query) := 2*q.bDen*q.slackDen
 
 abbrev Fits := {q : Query // numerator q≤3*denominator q}
 
-def ceiling (q : Query) := ScheduledThresholdCm.cutoff q.N (numerator q) (denominator q)
+@[expose] def ceiling (q : Query) := ScheduledThresholdCm.cutoff q.N (numerator q) (denominator q)
 
 theorem ceiling_eq (q : Query) :
     ceiling q=LatePrivateCutoffs.units (PrivateArrayQuotaMountCm.B q+PrivateArrayQuotaMountCm.slack q/2) q.N := by
@@ -37,10 +44,10 @@ theorem ceiling_eq (q : Query) :
   push_cast
   field_simp [b,s] <;> ring
 
-def input (q : Fits) := PrivateArrayQuotaMountCm.input q.val
-def room (q : Fits) := PrivateArrayQuotaMountCm.room q.val
+@[expose] def input (q : Fits) := PrivateArrayQuotaMountCm.input q.val
+@[expose] def room (q : Fits) := PrivateArrayQuotaMountCm.room q.val
 
-def quotas (q : Fits) :=
+@[expose] def quotas (q : Fits) :=
   T.pair (num (ceiling q.val)) (num (PrivateQuotaPortsCm.retained q.val))
 
 private theorem fast : Fast input room quotas := by
@@ -108,7 +115,7 @@ def trim : Block Tape :=
   ((rotateLink.subcall PrivateRowChronologyCm.flush).seq (tallyLink.subcall Expand.block)).seq
     (limitLink.subcall PrivateArchiveCapCm.block)
 
-def trim_price (c : ℕ) (rs : List Record) :=
+@[expose] def trim_price (c : ℕ) (rs : List Record) :=
   (((stream rs).length+1)+1+Expand.price c.size c)+1+((stream (rs.take c)).length+1)
 
 theorem trim_exec (m : Store Base Cell) (c retained : ℕ) (rs : List Record)

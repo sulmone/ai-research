@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealArrayMassCm
+module
+
+public import CofinalIdealArrayMassCm
+
+@[expose] public section
 
 /-! State the weak half-clean floor directly on the ideal array law. -/
 noncomputable section

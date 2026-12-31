@@ -1,6 +1,10 @@
-import PrivateRadixBoundaryCm
-import PrivateRadixCompletionCm
-import PrivateCompletionDictionaryCm
+module
+
+public import PrivateRadixBoundaryCm
+public import PrivateRadixCompletionCm
+public import PrivateCompletionDictionaryCm
+
+public section
 
 /-! Build the sorted Lookup table from actual even boundary
 observations and the reached odd prime certificate frames. -/
@@ -16,11 +20,11 @@ open BitTape.Packing.Walk (cells)
 set_option maxRecDepth 30000
 set_option maxHeartbeats 850000
 
-def primeRow (cert : Certificate) : BitTape.Row := (primeKey cert.1,[false])
-def boundaryRows (n : ℕ) : List BitTape.Row := (List.range n).map (fun i => (boundaryKey i,[true]))
+@[expose] def primeRow (cert : Certificate) : BitTape.Row := (primeKey cert.1,[false])
+@[expose] def boundaryRows (n : ℕ) : List BitTape.Row := (List.range n).map (fun i => (boundaryKey i,[true]))
 
-def rawRows (certs : List Certificate) (n : ℕ) := certs.map primeRow ++ boundaryRows n
-def table (w : ℕ) (certs : List Certificate) (n : ℕ) := radix w (rawRows certs n)
+@[expose] def rawRows (certs : List Certificate) (n : ℕ) := certs.map primeRow ++ boundaryRows n
+@[expose] def table (w : ℕ) (certs : List Certificate) (n : ℕ) := radix w (rawRows certs n)
 
 private theorem requestBound (w k : ℕ) (fit : primeKey k < 2^w) : k.size ≤ w := by
   apply Nat.size_le.mpr
@@ -52,7 +56,7 @@ private theorem emitFast : Emits jobInput jobCtx Job.w jobOutput jobCtx := by
     BitTape.stage, primeRow, BitTape.pack, low, high, digits, List.reverse_nil, List.append_assoc,
     bits, List.map_nil, List.map_cons, List.nil_append, List.singleton_append, List.cons_append] using out
 
-def room (M : ℕ) := 6*M+10
+@[expose] def room (M : ℕ) := 6*M+10
 def certTime (M n : ℕ) := Walk.price emitFast.code (emitFast.fee (room M)) n
 
 private theorem emit_one (r : Job) (M : ℕ) (width : r.w ≤ M) (rowFit : TreeIO.width (jobInput r) ≤ M) :
@@ -185,12 +189,12 @@ inductive Extra where
   | observations | copy | reversed | zero | one
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.observations,.copy,.reversed,.zero,.one}, by intro j; cases j <;> simp⟩
 
 abbrev Tape := Walk.Port ⊕ Extra
 
-def bank (cert : Store Walk.Port Cell) (observations copy reverse zero one : List Cell) : Store Tape Cell
+@[expose] def bank (cert : Store Walk.Port Cell) (observations copy reverse zero one : List Cell) : Store Tape Cell
   | .inl i => cert i
   | .inr .observations => observations
   | .inr .copy => copy
@@ -235,10 +239,10 @@ private def sort := sortLink.call StableRadix.rule .start .done StableRadix.stop
 
 def block := (((recordCerts.seq reverseCerts).seq copyObservations).seq readBoundaries).seq sort
 
-def input (w : ℕ) (certs : List Certificate) (ids : List ℕ) :=
+@[expose] def input (w : ℕ) (certs : List Certificate) (ids : List ℕ) :=
   bank (Walk.place (PrivateCompletionDictionaryCm.frames certs) (num w) []) (Tickets.plain w ids) [] [] [] []
 
-def output (w : ℕ) (certs : List Certificate) (ids : List ℕ) (n : ℕ) :=
+@[expose] def output (w : ℕ) (certs : List Certificate) (ids : List ℕ) (n : ℕ) :=
   bank (Walk.place [] (num w) []) (Tickets.plain w ids) (BitTape.output w (table w certs n)) [] [] []
 
 def price (w M : ℕ) (certs : List Certificate) (ids : List ℕ) (n : ℕ) :=

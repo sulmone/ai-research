@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProbeTableRate
-import BitYCertifiedFamily
+module
+
+public import Wave3GProbeTableRate
+public import BitYCertifiedFamily
+import all BitYCertifiedFamily
+
+@[expose] public section
 
 noncomputable section
 

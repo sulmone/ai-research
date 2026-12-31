@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRoutedRadius
-import Wave3GMainRational
-import Wave3GResidentMainPoint
-import Wave3GMainRoutedDensity
+module
+
+public import Wave3GMainRoutedRadius
+public import Wave3GMainRational
+public import Wave3GResidentMainPoint
+public import Wave3GMainRoutedDensity
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRoutedPoint
@@ -169,7 +173,8 @@ theorem point_floor (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirich
     have range := centers 1 (2*P) V Q r (family.c Q r) (family.e Q r) 0 v
       (by decide) hQ hr data (degNative ▸ anchor)
       (fun j j0 jle => digits j j0 (degNative.symm ▸ jle)) corr
-    change |(FieldIncidences.evaluation f v:ℝ)/(1:ℝ)|≤X₀/2
+    change |(FieldIncidences.evaluation f v:ℝ)/((1:ℤ):ℝ)|≤X₀/2
+    rw [Int.cast_one]
     dsimp only [f,BaseFamily.form]
     rw [FifthSourcePairCase.evaluate,degNative]
     simpa only [Nat.cast_one] using range

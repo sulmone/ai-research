@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkCandidate
-import Wave3GGuardedBulk
-import Wave3GAncestorFiniteDebit
+module
+
+public import Wave3GBulkCandidate
+public import Wave3GGuardedBulk
+public import Wave3GAncestorFiniteDebit
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkFibreTail

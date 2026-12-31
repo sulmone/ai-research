@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOctaveEnergyCm
-import RetimedWideOctaveWeightCm
-import WideRelativeCarrierPriceCm
-import RetimedWideCarrierCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedWideOctaveEnergyCm
+public import RetimedWideOctaveWeightCm
+public import WideRelativeCarrierPriceCm
+public import RetimedWideCarrierCm
+public import Batteries.Tactic.OpenPrivate
+import all RetimedWideCarrierCm
+
+@[expose] public section
 
 /-! Paid incoming energy on one exact retimed octave. Its weights are
 the clean-loss prices of the reached parent rows. -/

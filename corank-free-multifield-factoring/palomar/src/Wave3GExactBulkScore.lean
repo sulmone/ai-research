@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GContentStripping
-import PhysicalPointTest
+module
+
+public import Wave3GContentStripping
+public import PhysicalPointTest
+import all PhysicalPointTest
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GExactBulkScore

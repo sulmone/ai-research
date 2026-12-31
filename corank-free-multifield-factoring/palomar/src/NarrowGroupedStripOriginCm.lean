@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripRationalSoundCm
-import BitYLocalAccess
+module
+
+public import NarrowGroupedStripRationalSoundCm
+public import BitYLocalAccess
+import all BitYLocalAccess
+
+@[expose] public section
 
 /-! A screened field reply preserves its exact rational carrier.
 Recover the original rational acceptance proof through the ordinal

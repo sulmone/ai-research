@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CoppersmithUnaryPeeling
+module
+
+public import CoppersmithUnaryPeeling
+
+@[expose] public section
 
 /-! Choose rational band endpoints and a rational anchor cutoff. A
 small decrease of the real anchor cutoff preserves half of the slack. -/

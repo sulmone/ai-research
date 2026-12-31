@@ -1,6 +1,12 @@
-import RetimedMainCallbackCm
-import BitSeedSelection
-import BitTapePrivateSourceEngine
+module
+
+public import RetimedMainCallbackCm
+public import BitSeedSelection
+public import BitTapePrivateSourceEngine
+import all BitSeedSelection
+import all BitTapePrivateSourceEngine
+
+public section
 
 /-! Replace the actual last Main frame's search and rational widths
 independently. The algebraic report and recursive stop use the same base. -/
@@ -27,7 +33,7 @@ set_option maxHeartbeats 2800000
 
 abbrev delta : ℝ := TenScreenSchedule.delta_10
 
-def numericBits (N : ℕ) (scale : ℚ) : ℕ :=
+@[expose] def numericBits (N : ℕ) (scale : ℚ) : ℕ :=
   ⌈scale * ((degree 409 500 N * N.size.size : ℕ) : ℚ) / (409/500)⌉₊
 
 theorem bits_eq {N : ℕ} (pos : 0 < N) (scale : ℚ) :
@@ -39,8 +45,8 @@ theorem bits_eq {N : ℕ} (pos : 0 < N) (scale : ℚ) :
   rw [←ceilCast, Rat.cast_div, Rat.cast_mul, Rat.cast_natCast, degree]
   norm_num [delta, TenScreenSchedule.delta_10]
 
-def search (N : ℕ) (B : ℚ) : ℕ := 2 ^ numericBits N (B+1/100)
-def rational (N : ℕ) : ℕ := 2 ^ numericBits N 1000
+@[expose] def search (N : ℕ) (B : ℚ) : ℕ := 2 ^ numericBits N (B+1/100)
+@[expose] def rational (N : ℕ) : ℕ := 2 ^ numericBits N 1000
 
 theorem search_eq {N : ℕ} (pos : 0 < N) (B : ℚ) :
     search N B = AuxiliaryPrintedScales.alphabet delta ((B:ℝ)+1/100) N := by
@@ -56,14 +62,14 @@ theorem rational_eq {N : ℕ} (pos : 0 < N) :
 
 variable {N k q : ℕ}
 
-def stop : BitYSource.Kids.Branch N := fun _ _ => ret .failed
+@[expose] def stop : BitYSource.Kids.Branch N := fun _ _ => ret .failed
 
-def widened (r : Request N) (V y : ℕ) : Request N :=
+@[expose] def widened (r : Request N) (V y : ℕ) : Request N :=
   {r with
     s := {r.s with V}
     params := {r.params with y, Y := r.params.base, child := stop}}
 
-def mountInput (ctx : T) (r : Request N) (V y : ℕ) : T :=
+@[expose] def mountInput (ctx : T) (r : Request N) (V y : ℕ) : T :=
   .pair (BitTape.Trial.request ctx r) (.pair (num V) (num y))
 
 private def mountBody : T :=

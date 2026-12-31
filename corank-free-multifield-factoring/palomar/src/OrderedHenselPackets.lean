@@ -1,5 +1,10 @@
-import BitTapeOrderRecover
-import HenselAfterWiedemann
+module
+
+public import BitTapeOrderRecover
+public import HenselAfterWiedemann
+import all BitTapeOrderRecover
+
+@[expose] public section
 
 namespace OrderedHenselPackets
 

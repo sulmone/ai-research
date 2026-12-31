@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowFieldPacketWidthCm
-import NarrowGroupedStripCarriersCm
+module
+
+public import NarrowFieldPacketWidthCm
+public import NarrowGroupedStripCarriersCm
+public import NarrowFieldPacketRequestsCm
+import all CompactSourceTemplateCm
+import all FullPrivateParityCm
+
+@[expose] public section
 
 /-! A literal emitted source packet and its two parity rewrites supply
 their own Trial.Ok with the actual selected field and exact request. -/
@@ -94,11 +101,15 @@ theorem emitted (j : Job) (kind : Kind) :
     NarrowGroupFramesCm.template (groupJob j kind)=j.request kind :=
   NarrowGroupedStripCm.encoded j kind
 
+theorem ready_onField (j : Job) (kind : Kind) (positive : 0<j.field.window.prime) :
+    Trial.Ok entry ((num j.index).pair j.field.code) (groupJob j kind).request (limit j) :=
+  ready j kind positive
+
 def member (j : Job) (kind : Kind) (g : NarrowAddressRunsCm.Group j.field.N)
     (positive : 0<j.field.window.prime) (share : Shares kind g.head (groupJob j kind)) :
     Field entry g.head.request :=
   NarrowGroupedStripCarriersCm.onField kind g (groupJob j kind) j.index (limit j) j.field.code share
-    (ready j kind positive)
+    (ready_onField j kind positive)
 
 theorem member_template (j : Job) (kind : Kind) (g : NarrowAddressRunsCm.Group j.field.N)
     (positive : 0<j.field.window.prime) (share : Shares kind g.head (groupJob j kind)) :

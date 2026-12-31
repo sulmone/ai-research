@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainNoiseLimit
-import Wave3GMainTerminalFinite
+module
+
+public import Wave3GMainNoiseLimit
+public import Wave3GMainTerminalFinite
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GResidentMainPoint

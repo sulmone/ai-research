@@ -1,5 +1,9 @@
-import RelaxedDispatchCm
-import TerminalAuxiliaryCm
+module
+
+public import RelaxedDispatchCm
+public import TerminalAuxiliaryCm
+
+@[expose] public section
 
 /-! Use the patched dispatcher and the separate-cutoff trial in Brown's
 charged recursive stack with a finite mounted itinerary. -/

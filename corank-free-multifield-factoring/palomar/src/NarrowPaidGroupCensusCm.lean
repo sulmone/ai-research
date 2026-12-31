@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowPaidRationalCensusCm
-import NarrowUniformGroupWorkCm
+module
+
+public import NarrowPaidRationalCensusCm
+public import NarrowUniformGroupWorkCm
+
+@[expose] public section
 
 /-! Wire the fully priced rational census into the literal algebraic
 batch and into the retained grouped queue. Every group reads its actual

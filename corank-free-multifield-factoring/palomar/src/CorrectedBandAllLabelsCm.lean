@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedBandTargetQueueCm
-import CorrectedPublicAllLabelsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CorrectedBandTargetQueueCm
+public import CorrectedPublicAllLabelsCm
+public import Batteries.Tactic.OpenPrivate
+import all CorrectedBandTargetQueueCm
+
+public section
 
 /-! Use the full released-label runner as the target's occurrence
 scan while keeping the same ordered numeric queue and ledger. -/

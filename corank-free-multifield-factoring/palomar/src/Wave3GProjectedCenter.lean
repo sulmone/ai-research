@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProjectedAngle
-import Wave3GProjectedTailPrice
-import FifthBaseCenter
+module
+
+public import Wave3GProjectedAngle
+public import Wave3GProjectedTailPrice
+public import FifthBaseCenter
+import all FifthBaseCenter
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedCenter

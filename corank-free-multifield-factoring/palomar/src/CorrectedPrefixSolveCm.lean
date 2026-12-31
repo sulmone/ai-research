@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedPrivateSurveyCm
-import PreparedPrefixSolverCm
+module
+
+public import CorrectedPrivateSurveyCm
+public import PreparedPrefixSolverCm
+
+public section
 
 /-! The book-backed parity writer and private-prefix solver share
 the physical sparse orientations. No second row encoding is needed. -/
@@ -18,7 +22,7 @@ set_option maxHeartbeats 4600000
 
 abbrev Tape := (BandArchiveParityBatchCm.Tape ⊕ Pipeline.Stack) ⊕ Bool
 
-def bank (archive : Store BandArchiveParityBatchCm.Tape Cell) (trial : Store Pipeline.Stack Cell)
+@[expose] def bank (archive : Store BandArchiveParityBatchCm.Tape Cell) (trial : Store Pipeline.Stack Cell)
     (retained ledger : List Cell) : Store Tape Cell
   | .inl (.inl i) => archive i
   | .inl (.inr i) => trial i
@@ -56,8 +60,8 @@ def block :=
     (solver.drawSub PreparedPrefixSolverCm.block)
 
 
-def answer : Tape := .inl (.inr (.inl (.inr .ans)))
-def status : Tape := .inl (.inr (.inl (.inr .status)))
+@[expose] def answer : Tape := .inl (.inr (.inl (.inr .ans)))
+@[expose] def status : Tape := .inl (.inr (.inl (.inr .status)))
 
 theorem run (rs : List Record) (limit retained : ℕ)
     (positive : 0 < retained) (fit : retained ≤ (rows rs).length)

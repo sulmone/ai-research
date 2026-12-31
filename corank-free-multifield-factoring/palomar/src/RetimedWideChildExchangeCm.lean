@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import LateAuxiliaryParentExchange
+module
+
+public import LateAuxiliaryParentExchange
+import all LateAuxiliaryParentExchange
+
+@[expose] public section
 
 /-! Reindex the lost ordinary hits by the reached child root, with the
 same decoded coefficient word and the independently chosen rational cutoff. -/

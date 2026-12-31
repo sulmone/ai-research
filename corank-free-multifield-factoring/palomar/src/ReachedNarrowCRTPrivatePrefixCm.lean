@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealPrivatePrefixCm
-import ReachedNarrowCRTSelectionCm
+module
+
+public import CofinalIdealPrivatePrefixCm
+public import ReachedNarrowCRTSelectionCm
+import all FullPrivateParityCm
+
+@[expose] public section
 
 /-! On the same public word, completed private screen prefixes expose
 one public history and stop at the same cut across an endpoint fibre. -/

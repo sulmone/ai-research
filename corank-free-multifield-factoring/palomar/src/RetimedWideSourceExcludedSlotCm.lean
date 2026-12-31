@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideChildExchangeCm
-import AuxiliaryChildDebit
+module
+
+public import RetimedWideChildExchangeCm
+public import AuxiliaryChildDebit
+import all AuxiliaryChildDebit
+
+@[expose] public section
 
 /-! The child prime equal to the entered source tag contributes no
 incidence on the actual marked source carrier. -/

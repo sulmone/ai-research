@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideEnumeratedContextPlanCm
-import CofinalCommonBaseCm
-import FreshAuxAfterMainCm
-import EnumeratedClosureCm
+module
+
+public import WideEnumeratedContextPlanCm
+public import CofinalCommonBaseCm
+public import FreshAuxAfterMainCm
+public import EnumeratedClosureCm
+public import MainPrivatePlanCm
+public import PlannedCompactSetupCm
+public import PrivateThenSetupCm
+import all PrivateThenSetupCm
+import all PlannedCompactSetupCm
+
+@[expose] public section
 
 /-! Both entry stages decode the same augmented index. The width
 coefficients and private and narrow settings keep their existing ports. -/
@@ -31,33 +40,33 @@ def index (p : Parameters) (reserve : ℚ) (padding : ℕ) :=
 
 theorem main_query (p : Parameters) (reserve : ℚ) (N : ℕ) (positive : 0<N) :
     (query p reserve N positive).main=
-      attach (CofinalCommonBaseCm.query p N positive).main (rates p reserve) := rfl
+      attach (CofinalCommonBaseCm.query p N positive).main (rates p reserve) := by rfl
 
 theorem literal (p : Parameters) (reserve : ℚ) (N : ℕ) (positive : 0<N) :
-    PlannedCompactSetupCm.schedulePlan (query p reserve N positive).main=plan p reserve := rfl
+    PlannedCompactSetupCm.schedulePlan (query p reserve N positive).main=plan p reserve := by rfl
 
 theorem tape (p : Parameters) (reserve : ℚ) (N : ℕ) (positive : 0<N) :
     ProbePlanNumbersCm.saved (query p reserve N positive).main=
-      EnumeratedScheduleCm.packet N (plan p reserve) := rfl
+      EnumeratedScheduleCm.packet N (plan p reserve) := by rfl
 
 theorem entry_index (p : Parameters) (reserve : ℚ) (N : ℕ) (positive : 0<N) (padding : ℕ) :
     let a := query p reserve N positive
     PlannedCompactSetupCm.index a.main padding=index p reserve padding ∧
-    MainPrivatePlanCm.index a.privateQuery a.tail padding=index p reserve padding :=
-  ⟨rfl,rfl⟩
+    MainPrivatePlanCm.index a.privateQuery a.tail padding=index p reserve padding := by
+  exact ⟨rfl, rfl⟩
 
 theorem private_plan (p : Parameters) (reserve : ℚ) (N : ℕ) (positive : 0<N) :
     let a := query p reserve N positive
     PlannedPrivateEntryCm.plan a.privateQuery a.main.knobs.tail
-      (PrivateThenSetupCm.probeCutoff a.main.a a.main.b) a.tail=plan p reserve := rfl
+      (PrivateThenSetupCm.probeCutoff a.main.a a.main.b) a.tail=plan p reserve := by rfl
 
 theorem main_width (p : Parameters) (reserve : ℚ) (N : ℕ) (positive : 0<N) :
     (query p reserve N positive).main.tail.right.left=
       .pair (num p.base.numerator) (.pair (num p.base.denominator)
-        (.pair .nil (WideEnumeratedContextPlanCm.table (rates p reserve)).tree)) := rfl
+        (.pair .nil (WideEnumeratedContextPlanCm.table (rates p reserve)).tree)) := by rfl
 
 theorem selected (p : Parameters) (reserve : ℚ) (N : ℕ) (positive : 0<N) :
-    selectedRates (query p reserve N positive).main reserve=rates p reserve := rfl
+    selectedRates (query p reserve N positive).main reserve=rates p reserve := by rfl
 
 theorem wide_geometry (p : Parameters) (reserve : ℚ) (N : ℕ) (positive : 0<N) :
     let q := (query p reserve N positive).main

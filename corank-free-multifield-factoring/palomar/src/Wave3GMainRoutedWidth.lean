@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRoute10Scales
-import Wave3GMainRoutedSpectrum
+module
+
+public import Wave3GMainRoute10Scales
+public import Wave3GMainRoutedSpectrum
+import all Wave3GMainRoute10Scales
+import all MainRoutedSchedule
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRoutedWidth

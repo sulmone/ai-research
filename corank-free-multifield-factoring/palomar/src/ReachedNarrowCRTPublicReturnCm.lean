@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTPublicCm
-import BitTapeFairCylinder
+module
+
+public import ReachedNarrowCRTPublicCm
+public import BitTapeFairCylinder
+import all BitTapeFairCylinder
+
+@[expose] public section
 
 /-! The actual rational reply and field packets are common on matching
 public callback transcripts and a common unread fair suffix. -/

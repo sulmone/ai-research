@@ -21,8 +21,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import Wave3GMainRetimedProxy
-import OriginalMainScalarTypical
+module
+
+public import Wave3GMainRetimedProxy
+public import OriginalMainScalarTypical
+import all OriginalMainScalarTypical
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedTypical
@@ -171,7 +176,7 @@ theorem typical (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletG
       exp (-(966/1000:ℝ)*H N)≤dens e' c.x p := by
     obtain ⟨x0,_,lo,hi,d⟩ := axis.2 x p pp pU xmin xU
     simpa only [cx] using And.intro x0 (And.intro lo (And.intro hi d))
-  have smallK : log (1:ℝ)≤10*Y := by rw [log_one]; linarith only [Yp]
+  have smallK : log ((1:ℕ):ℝ)≤10*Y := by rw [Nat.cast_one, log_one]; linarith only [Yp]
   have d1' : (1:ℝ)≤((n+2:ℕ):ℝ) := by simpa only [Nat.cast_add,Nat.cast_ofNat] using d1
   have dU' : ((n+2:ℕ):ℝ)≤2048*a := by simpa only [Nat.cast_add,Nat.cast_ofNat] using dU
   have wlo' : exp (-(printedMeshCost N 100 ((n+2:ℕ):ℝ)))/4≤(window.len:ℝ)/c.x := by

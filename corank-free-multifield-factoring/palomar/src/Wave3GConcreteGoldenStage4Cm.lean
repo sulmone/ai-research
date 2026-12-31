@@ -1,26 +1,48 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteCRTDepositRootCm
-import Wave3GConcreteAuxAndSparseWiringCm
-import Wave3GConcreteSparseStageCm
-import Wave3GSparseQuotaInstCm
-import Wave3GConcretePrivMaxRateCm
-import Wave3GConcreteStages23ExecCm
-import Wave3GConcreteRunsFromLandingCm
-import Wave3GConcreteMultiMixedExecCm
-import Wave3GConcreteMixedWorkBoundsCm
-import Wave3GConcreteWideNarrowChainCm
-import CofinalAcceptedPrimitiveFieldCm
-import CofinalReachedColumnOriginsCm
-import CofinalNarrowIdealCoverCm
-import CofinalTypedTerminalAtomCm
-import NativeMixedPrepared
-import NativeProbeHeight
-import NativeRetainedField
-import SelectedFieldColumns
-import LiteralPublicFieldRoot
-import LiteralPublicSquare
-import LiteralPublicFlags
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteCRTDepositRootCm
+public import Wave3GConcreteAuxAndSparseWiringCm
+public import Wave3GConcreteSparseStageCm
+public import Wave3GSparseQuotaInstCm
+public import Wave3GConcretePrivMaxRateCm
+public import Wave3GConcreteStages23ExecCm
+public import Wave3GConcreteRunsFromLandingCm
+public import Wave3GConcreteMultiMixedExecCm
+public import Wave3GConcreteMixedWorkBoundsCm
+public import Wave3GConcreteWideNarrowChainCm
+public import CofinalAcceptedPrimitiveFieldCm
+public import CofinalReachedColumnOriginsCm
+public import CofinalNarrowIdealCoverCm
+public import CofinalTypedTerminalAtomCm
+public import NativeMixedPrepared
+public import NativeProbeHeight
+public import NativeRetainedField
+public import SelectedFieldColumns
+public import LiteralPublicFieldRoot
+public import LiteralPublicSquare
+public import LiteralPublicFlags
+public import Batteries.Tactic.OpenPrivate
+import all NativeMixedPrepared
+import all NativeProbeHeight
+import all NativeRetainedField
+import all SelectedFieldColumns
+import all LiteralPublicFieldRoot
+import all LiteralPublicSquare
+import all LiteralPublicFlags
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import CofinalWinningMixedDriverCm
+public import ReachedSignedEndpointCm
+import all ReachedSignedEndpointCm
+import all Wave3GRealizedCRTViewCm
+import all CofinalTypedTerminalAtomCm
+import all Wave3GConcreteCRTDepositRootCm
+
+public section
 
 /-! Golden Witness Part 3 — Stage 4:
 1. Automatic discharge of `IsUnit delta` (hence `hDeltaNeZero`), `(recoverPrepared low pkt.product).isSome = true`
@@ -74,13 +96,12 @@ open Wave3GActualStoreCm (actualStore)
 open Wave3GFloorReductionCm (admitOn)
 open PrivateVirtualUniform (prob)
 open ExpandedRadixRecoveryCm (overlay)
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
-open private resume from CofinalWinningMixedDriverCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
+open CofinalWinningMixedDriverCm (resume)
 open private chosenMap chosenIndices from ReachedSignedEndpointCm
 open scoped Classical BigOperators Polynomial
 
@@ -101,7 +122,7 @@ attribute [local irreducible]
 
 /-- Two `SignedCertificates.Probe`s (possibly typed over extensionally equal polynomials)
 agree on their prime modulus `p` and residue root `r`. -/
-def ProbeSame {f₁ f₂ : Polynomial ℤ}
+@[expose] def ProbeSame {f₁ f₂ : Polynomial ℤ}
     (q₁ : SignedCertificates.Probe f₁) (q₂ : SignedCertificates.Probe f₂) : Prop :=
   ∃ hp : q₁.p = q₂.p, hp ▸ q₁.r = q₂.r
 
@@ -125,7 +146,7 @@ structure SlotTraceCertified {N k : ℕ} [NeZero N]
     MainReturnedNormFactors.ValidNorm (F.proposal j).form a.1.atom ∧
     (∀ q : Fin (F.probeCount j),
       FieldIncidences.norm (F.proposal j).form a.1.atom.point < (F.probes j q).p) ∧
-    ∃ hc : m.source.count = F.probeCount j,
+    ∃ hc : NativeProbeIdealField.count (m.source.fields m.source.field) = F.probeCount j,
       ∀ q : Fin (F.probeCount j),
         ProbeSame (m.source.probes m.source.field (q.cast hc.symm)).val (F.probes j q)
   /-- Corrected Narrow archive rows at `slotID j` carry verified `fullAtom` norms,
@@ -141,7 +162,7 @@ structure SlotTraceCertified {N k : ℕ} [NeZero N]
       (CofinalNarrowIdealCoverCm.fullAtom req) ∧
     (∀ q : Fin (F.probeCount j),
       FieldIncidences.norm (F.proposal j).form req.archive.point < (F.probes j q).p) ∧
-    ∃ hc : req.count = F.probeCount j,
+    ∃ hc : NativeProbeIdealField.count (req.fields req.field) = F.probeCount j,
       ∀ q : Fin (F.probeCount j),
         ProbeSame (req.probes req.field (q.cast hc.symm)).val (F.probes j q)
 
@@ -1299,7 +1320,7 @@ theorem depositRoot_at_bitSize_complete {N k : ℕ} [NeZero N]
 
 /-- Concrete `.sparse` phase fault predicate from a Stage 1–3 prefix reader `pfxSparse`
 producing the anchor `Ledger N`. -/
-def goldenSparseBad {E A : Type} {N rawCount fuel : ℕ}
+@[expose] def goldenSparseBad {E A : Type} {N rawCount fuel : ℕ}
     (pfxSparse : E × (Fin rawCount → E) → FairStoppedSuffix.Reader A)
     (ledgerOf : E × (Fin rawCount → E) → A → Ledger N)
     (admitSparse : E × (Fin rawCount → E) → A → Prop)
@@ -1487,7 +1508,7 @@ theorem not_goldenSparseBad_accepted {E A : Type} {N rawCount fuel : ℕ}
 
 /-- Exact total stages work entering `Wave3GConcreteRunsFromLandingCm.landingBill`
 in `stage23_non_early_runs_of_stages` when `wMix` and `wRes` execute Stage 4. -/
-def stage4TotalStagesWork {N : ℕ} (lo hi M : ℕ)
+@[expose] def stage4TotalStagesWork {N : ℕ} (lo hi M : ℕ)
     (rows : List (CappedPrivateDescendantDemandCm.Record N))
     (wFirst wGrouped wPrelude wMain wRec wPrep : ℕ)
     (wWide wScan1 wMir wInst wNar wScan2 wMix wRes : ℕ) : ℕ :=

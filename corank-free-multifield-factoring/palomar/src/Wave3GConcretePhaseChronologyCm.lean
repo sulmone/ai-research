@@ -1,6 +1,10 @@
-import Wave3GSetupLossCm
-import Wave3GAuxOneSlotAndProbeCm
-import CofinalPrivateOversampleAdmissionCm
+module
+
+public import Wave3GSetupLossCm
+public import Wave3GAuxOneSlotAndProbeCm
+public import CofinalPrivateOversampleAdmissionCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcretePhaseChronologyCm

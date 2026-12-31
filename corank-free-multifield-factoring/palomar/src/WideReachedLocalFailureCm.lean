@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQuotaGeometryCm
+module
+
+public import WideReachedQuotaGeometryCm
+
+@[expose] public section
 
 /-! A failed reached row pays its direct failure or a quantitative
 loss of clean ordinary hits on that same resident field. -/

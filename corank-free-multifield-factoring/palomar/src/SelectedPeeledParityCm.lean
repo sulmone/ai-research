@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MixedExpandedFlagsCm
-import ReachedSignedEndpointCm
-import CorrectedArchiveFrameCm
-import PairedBandTargetQueueCm
+module
+
+public import MixedExpandedFlagsCm
+public import ReachedSignedEndpointCm
+public import CorrectedArchiveFrameCm
+public import PairedBandTargetQueueCm
+import all ReachedSignedEndpointCm
+import all ExpandedSignedParityCm
+
+@[expose] public section
 
 /-! The expanded matrix keeps rational and algebraic labels disjoint.
 Its validated reply makes the selected signed exponents even. -/

@@ -1,4 +1,8 @@
-import MainRecursiveFareCm
+module
+
+public import MainRecursiveFareCm
+
+@[expose] public section
 
 /-! Bound all ten actual Main launch fares from the prices of reached
 local counters. The bounded stack depth keeps child expansion small. -/

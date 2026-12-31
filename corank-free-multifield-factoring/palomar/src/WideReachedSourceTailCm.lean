@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedSuffixDebitCm
-import WideReachedSourceLossCm
+module
+
+public import WideReachedSuffixDebitCm
+public import WideReachedSourceLossCm
+
+@[expose] public section
 
 /-! Combine the same-field marked suffix recurrence with the source
 loss. Any fixed polynomial decay is available at fixed depth. -/

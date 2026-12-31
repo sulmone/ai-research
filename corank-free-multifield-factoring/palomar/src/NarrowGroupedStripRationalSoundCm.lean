@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripCarriersCm
-import NarrowCensusRankCountCm
-import NarrowScheduledGroupedMissCm
+module
+
+public import NarrowGroupedStripCarriersCm
+public import NarrowCensusRankCountCm
+public import NarrowScheduledGroupedMissCm
+
+@[expose] public section
 
 /-! A reached accepted rational report certifies the exact occupied
 rank used by the grouped census. Its count is bounded by the Lane 2
@@ -27,7 +31,7 @@ def job {N : ℕ} (R : Request N) (bulk : Bool) (i : ℕ) : BandParentCm.Job :=
   ⟨⟨false,N,R.params.base,R.params.y,BandCandidateCm.rational R.s.Q R.s.r (R.job i).v⟩,divisor R bulk⟩
 
 theorem const {N : ℕ} (R : Request N) (bulk : Bool) (i : ℕ) :
-    (BandCandidateCm.splitJobs bulk R (R.job i).v).left=(job R bulk i).input := rfl
+    (BandCandidateCm.splitJobs bulk R (R.job i).v).left=(job R bulk i).input := by rfl
 
 theorem accepted {N : ℕ} (R : Request N) (bulk : Bool) (i : ℕ) (r : Report)
     (reply : BandScreenCm.result (job R bulk i).quotient r=BandCandidateArchiveCm.reply true r) :

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshSetupEntryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import FreshSetupEntryCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshSetupEntryCm
+
+@[expose] public section
 
 /-! Keep the exact reached setup store, book and cost split at the
 compact entry boundary. The probe stage returns its own prefix on

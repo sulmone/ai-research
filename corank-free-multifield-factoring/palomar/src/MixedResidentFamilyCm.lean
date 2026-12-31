@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ResidentAcceptedFamilyCm
+module
+
+public import ResidentAcceptedFamilyCm
+
+public section
 
 /-! The actual mixed recovery family has one Main head, one wide head,
 and all exact narrow slots. Its fifth callable is the live merged book. -/
@@ -21,10 +25,10 @@ set_option maxRecDepth 32000
 set_option maxHeartbeats 4700000
 set_option synthInstance.maxSize 100000
 
-def head {N n m : ℕ} (P : FieldSlot m→Proposal N n) : FieldSlot 0→Proposal N n :=
+@[expose] def head {N n m : ℕ} (P : FieldSlot m→Proposal N n) : FieldSlot 0→Proposal N n :=
   fun _=>P none
 
-def headBook {N n m : ℕ} {P : FieldSlot m→Proposal N n} (x : LateUniformProbeFamily.Tuple P) :
+@[expose] def headBook {N n m : ℕ} {P : FieldSlot m→Proposal N n} (x : LateUniformProbeFamily.Tuple P) :
     LateUniformProbeFamily.Tuple (head P) := fun _=>x none
 
 theorem selected_head {N n m C : ℕ} (P : FieldSlot m→Proposal N n)
@@ -35,10 +39,10 @@ theorem selected_head {N n m C : ℕ} (P : FieldSlot m→Proposal N n)
   | none => exact core none
   | some i => exact Fin.elim0 i
 
-def slotTape {N n m : ℕ} (P : FieldSlot m→Proposal N n)
+@[expose] def slotTape {N n m : ℕ} (P : FieldSlot m→Proposal N n)
     (x : LateUniformProbeFamily.Tuple P) (i : FieldSlot m) := vec (fun j=>item (x i j))
 
-def compact {N n m : ℕ} (P : FieldSlot m→Proposal N n) (x : LateUniformProbeFamily.Tuple P) :=
+@[expose] def compact {N n m : ℕ} (P : FieldSlot m→Proposal N n) (x : LateUniformProbeFamily.Tuple P) :=
   Wave3GCompactProbeMount.encoded P (some x)
 
 theorem live_order {N n₀ n₁ n₂ m₀ m₁ k : ℕ}
@@ -96,7 +100,7 @@ theorem probes {N n₀ n₁ n₂ m₀ m₁ k B : ℕ}
       · exact inner A z _ B none _ _ (read (some (Fin.succ 0))) (narrowCount none)
       · exact inner A z _ B (some r) _ _ (read (some r.succ.succ)) (narrowCount (some r))
 
-def input (a b c book : T) := T.pair a (.pair b (.pair c book))
+@[expose] def input (a b c book : T) := T.pair a (.pair b (.pair c book))
 
 private def body : T :=
   let fn := T.literal ResidentAcceptedFamilyCm.program

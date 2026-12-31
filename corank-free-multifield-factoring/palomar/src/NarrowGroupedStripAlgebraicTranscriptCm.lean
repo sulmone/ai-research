@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripCarriersCm
+module
+
+public import NarrowGroupedStripCarriersCm
+
+@[expose] public section
 
 /-! Project the reached algebraic reader on each exact census point.
 The field trace uses the same consumed bits and the actual accepted

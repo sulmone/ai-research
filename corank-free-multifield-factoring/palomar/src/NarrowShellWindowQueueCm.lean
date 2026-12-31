@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowFieldShellPassCm
-import CorrectedBandTargetQueueCm
+module
+
+public import NarrowFieldShellPassCm
+public import CorrectedBandTargetQueueCm
+import all NarrowFieldPacketRequestsCm
+import all NarrowCensusFieldsCm
+import all NarrowCensusReuseCm
+import all CorrectedBandTargetQueueCm
+import all NarrowFieldShellPassCm
+
+public section
 
 /-! Consume original band windows in order. Each completed shell pass
 adds only its own new records to the shared source tape. -/
@@ -20,23 +29,23 @@ abbrev Worker := NarrowFieldShellPassCm.Tape
 inductive Extra where
   | windows | output | cap
   deriving DecidableEq
-instance : Fintype Extra := ⟨{.windows,.output,.cap},by intro i;cases i <;> simp⟩
+@[expose] instance : Fintype Extra := ⟨{.windows,.output,.cap},by intro i;cases i <;> simp⟩
 abbrev Tape := Worker ⊕ Extra
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (w : Store Worker Cell) (pending result cap : List Cell) : Store Tape Cell
+@[expose] def bank (w : Store Worker Cell) (pending result cap : List Cell) : Store Tape Cell
   | .inl p=>w p
   | .inr .windows=>pending
   | .inr .output=>result
   | .inr .cap=>cap
 
-def windowsAt : Tape := .inr .windows
-def outputAt : Tape := .inr .output
-def capAt : Tape := .inr .cap
+@[expose] def windowsAt : Tape := .inr .windows
+@[expose] def outputAt : Tape := .inr .output
+@[expose] def capAt : Tape := .inr .cap
 private def fieldWindow : Worker := .inl (.inl (.inl (.inr .resident)))
 private def workContext : Worker := .inr (.inl (.inr (.inl .ctx)))
-private def shellContext : Worker := .inr (.inr (.inr .ctx))
-private def setupAt (p : FreshSetupEntryCm.Tape) : Worker := .inl (.inl (.inl (.inl (.inl p))))
+@[expose] def shellContext : Worker := .inr (.inr (.inr .ctx))
+@[expose] def setupAt (p : FreshSetupEntryCm.Tape) : Worker := .inl (.inl (.inl (.inl (.inl p))))
 
 private def worker := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def header : Link RelaxedTerminalQueueCm.Header.Tape Tape where
@@ -62,8 +71,8 @@ private def gatherPort : Once.Port → Tape
   | .x=>.inl NarrowFieldShellPassCm.output
   | .out=>outputAt
 private def gather := injection gatherPort (by intro i j h;cases i <;> cases j <;> cases h <;> rfl)
-private def load := header.call RelaxedTerminalQueueCm.Header.rule .take .done RelaxedTerminalQueueCm.Header.stopped
-private def copyCap := Block.copy capAt (.inl workContext) (by nofun)
+def load := header.call RelaxedTerminalQueueCm.Header.rule .take .done RelaxedTerminalQueueCm.Header.stopped
+def copyCap := Block.copy capAt (.inl workContext) (by nofun)
 
 private def keep : Tape → Bool
   | .inr _=>true
@@ -71,18 +80,18 @@ private def keep : Tape → Bool
   | .inl (.inr (.inr (.inr .ctx)))=>true
   | _=>false
 
-def blankWorker (s : Store FreshSetupEntryCm.Tape Cell) (b : T) : Store Worker Cell
+@[expose] def blankWorker (s : Store FreshSetupEntryCm.Tape Cell) (b : T) : Store Worker Cell
   | .inl (.inl (.inl (.inl (.inl p))))=>s p
   | .inr (.inr (.inr .ctx))=>tape b
   | _=>[]
 
-def readyWorker (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (b : T) (cap : ℕ) : Store Worker Cell :=
+@[expose] def readyWorker (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (b : T) (cap : ℕ) : Store Worker Cell :=
   NarrowFieldShellPassCm.bank (NarrowOrdinalPlanMountCm.start s w)
     (NarrowPacketShellPassCm.bank
       (NarrowPacketGroupedPassCm.bank (NarrowFieldPacketRequestsCm.unopened []) (NarrowGroupedPassCm.start [] cap []))
       (NarrowArchiveShellMountCm.bank (fun _=>[]) (Walk.place [] b [])))
 
-def place (s : Store FreshSetupEntryCm.Tape Cell) (b : T) (cap : ℕ) (ws : List Window) (out : List Cell) :=
+@[expose] def place (s : Store FreshSetupEntryCm.Tape Cell) (b : T) (cap : ℕ) (ws : List Window) (out : List Cell) :=
   bank (blankWorker s b) (CorrectedBandTargetQueueCm.queue ws) out (tape (NarrowGroupFramesCm.context none cap))
 
 def lapKind (k : NarrowFieldPacketRequestsCm.Kind) :=
@@ -175,7 +184,7 @@ theorem cap_loaded (s : Store FreshSetupEntryCm.Tape Cell) (b : T) (cap : ℕ)
   · rename_i p
     cases p <;> rfl
 
-def cleared (s : Store Worker Cell) : Store Worker Cell :=
+@[expose] def cleared (s : Store Worker Cell) : Store Worker Cell :=
   fun p=>if p=NarrowFieldShellPassCm.output then [] else s p
 
 def cleanup (done : Store Worker Cell) (bound : ℕ) :=

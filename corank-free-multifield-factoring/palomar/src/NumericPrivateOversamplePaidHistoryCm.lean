@@ -1,10 +1,31 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScheduledPrivateOversampleEntryCm
-import CofinalOversampleEarlyFactorCm
-import CofinalActualPrivateHalfBoundsCm
-import NumericPrivateCompletedOuterRateCm
-import RetimedMainFloorSharpRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ScheduledPrivateOversampleEntryCm
+public import CofinalOversampleEarlyFactorCm
+public import CofinalActualPrivateHalfBoundsCm
+public import NumericPrivateCompletedOuterRateCm
+public import RetimedMainFloorSharpRateCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateAcquisitionCm
+import all PrivateAcquisitionCm
+public import NumericPrivateEntryCm
+import all NumericPrivateEntryCm
+public import NumericPrivateOuterRateCm
+import all NumericPrivateOuterRateCm
+public import PrivateQuotaPortsCm
+import all PrivateQuotaPortsCm
+public import PrivateOversamplePortsCm
+import all PrivateOversamplePortsCm
+import all NumericPrivateOversampleEntryCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateArchiveCapMountCm
+import all PrivateBootPreparationCm
+import all PrivateSharedBootCm
+import all PrivateThenSetupCm
+import all NumericPrivatePaidTraceCm
+
+public section
 
 /-! Physical witnesses and private half-budget bounds for both private
 history outcomes of `ScheduledPrivateOversampleEntryCm.block`. -/
@@ -48,18 +69,18 @@ theorem query_fits (p : Parameters) (N : ℕ) (positive : 0 < N) :
   have s := Nat.mul_le_mul_right p.base.denominator p.slackBound
   nlinarith only [b, s]
 
-def fitsQuery (p : Parameters) (N : ℕ) (positive : 0 < N) : Fits :=
+@[expose] def fitsQuery (p : Parameters) (N : ℕ) (positive : 0 < N) : Fits :=
   ⟨privateQuery p N positive, query_fits p N positive⟩
 
-def result (q : Fits) (knobs probe rest : T) (publicState : Store Compact.Stack Cell)
+@[expose] def result (q : Fits) (knobs probe rest : T) (publicState : Store Compact.Stack Cell)
     (I : Reduced q.val.N) (history : History) : Store PlannedPrivateEntryCm.Tape Cell :=
   NumericPrivateOversampleEntryCm.output q knobs probe rest publicState I history.last history.rows
 
-def oversampleAfterPrice (q : Fits) (knobs probe rest : T) (rows : List TenScreenPrivateParityCm.Row) : ℕ :=
+@[expose] def oversampleAfterPrice (q : Fits) (knobs probe rest : T) (rows : List TenScreenPrivateParityCm.Row) : ℕ :=
   ((TreeIO.tape (PrivateArrayQuotaMountCm.output q.val)).length + 2 + 1 +
     NumericPrivateOversampleEntryCm.queryPrice q.val knobs probe rest) + 1 + stage_price q rows + 2
 
-def completedPrice (q : Fits) (knobs probe rest : T) (padding limit : ℕ)
+@[expose] def completedPrice (q : Fits) (knobs probe rest : T) (padding limit : ℕ)
     (I : Reduced q.val.N) (vs : List (Visit I)) (bill : List (Visit I × ℕ)) : ℕ :=
   NumericPrivatePaidEntryCm.price q.val knobs probe rest padding limit
     (acquisitionPrice q.val I (amount (raw q.val) (context q.val) caps bill + 1))
@@ -266,7 +287,7 @@ theorem factor (q : Query) (knobs probe rest : T) (padding limit cutoff : ℕ)
       CofinalPrivateHistoryReceiptCm.source, NumericPrivatePlanBillCm.Decode.packedIndex] using prelude,
     off, returns⟩
 
-def completedCost (q : Fits) (knobs probe rest : T) (padding limit cutoff : ℕ)
+@[expose] def completedCost (q : Fits) (knobs probe rest : T) (padding limit cutoff : ℕ)
     (I : Reduced q.val.N) (visits : List (Visit I)) (bill : List (Visit I × ℕ)) : ℕ :=
   CofinalNativePrivateLandingCm.prefixFee
     (CofinalPrivateHistoryReceiptCm.source q.val knobs probe rest padding limit cutoff)
@@ -284,12 +305,12 @@ theorem completed_split (q : Fits) (knobs probe rest : T) (padding limit cutoff 
   dsimp only
   omega
 
-private abbrev OversampleData :=
+abbrev OversampleData :=
   {d : NumericPrivateOuterRateCm.Data // numerator d.q ≤ 3 * denominator d.q}
 
-private def OversampleData.qFits (d : OversampleData) : Fits := ⟨d.val.q, d.property⟩
+@[expose] def OversampleData.qFits (d : OversampleData) : Fits := ⟨d.val.q, d.property⟩
 
-private def OversampleData.weight (d : OversampleData) : ℕ :=
+@[expose] def OversampleData.weight (d : OversampleData) : ℕ :=
   d.val.base + (ceiling d.val.q).size + (TreeIO.tape (PrivateArrayQuotaMountCm.output d.val.q)).length
 
 private theorem extra_small :

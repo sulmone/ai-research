@@ -1,10 +1,36 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ArchivedMixedMainCm
-import ReachedMixedLedgerCm
-import BitTapeLookupTickets
-import ExpandedRadixRecoveryCm
-import BitTapeModMount
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ArchivedMixedMainCm
+public import ReachedMixedLedgerCm
+public import BitTapeLookupTickets
+public import ExpandedRadixRecoveryCm
+public import BitTapeModMount
+public import Batteries.Tactic.OpenPrivate
+import all ArchivedMixedMainCm
+import all ReachedMixedLedgerCm
+import all BitTapeLookupTickets
+import all BitTapeModMount
+public import FullExpandedFrameLedgerCm
+public import PrivateRowChronologyCm
+public import RetainedMainPeelCm
+public import MainExpandedFlagsCm
+public import ExpandedSignedParityCm
+public import ExpandedFrameWalkCm
+import all ExpandedFrameWalkCm
+public import MixedMainFrameCallbackCm
+import all MixedMainFrameCallbackCm
+public import MixedPeeledFrameCm
+import all MixedPeeledFrameCm
+import all ExpandedSignedSplitCm
+import all OrderedPhysicalPeelCm
+import all RetainedSignedMainFramesCm
+import all ExpandedSignedParityCm
+import all RetainedMainPeelCm
+import all TreeTapePairCm
+import all MixedMainFramePhasesCm
+
+public section
 
 /-! Select the reached qualified private prefix once, unpack the resident
 probe context in linear `BitTape` time, peel all retained rows in `Rate (2 * B)`,
@@ -30,14 +56,11 @@ open ExpandedRadixRecoveryCm (injection)
 open BitYPrivate (listTree)
 open Wave3GCRTParityLabels (Column code rational)
 open SparseSequentialJoin (lookup attach Ordered)
-open private selected_map from ReachedMixedLedgerCm
-open private mount mounted retainedSource privateWalk machineLink from FullExpandedFrameLedgerCm
-open private transfer transferExec finish from PrivateRowChronologyCm
-open private projection from RetainedMainPeelCm
-open private append_flags from MainExpandedFlagsCm
-open private rationalCode positiveCode keyFee from ExpandedSignedParityCm
+open ExpandedSignedParityCm (keyFee)
+open private selected_map from ReachedMixedLedgerCm open private mount mounted retainedSource privateWalk machineLink from FullExpandedFrameLedgerCm open private transfer transferExec finish from PrivateRowChronologyCm open private projection from RetainedMainPeelCm open private append_flags from MainExpandedFlagsCm open private rationalCode positiveCode from ExpandedSignedParityCm
 open private queueLink callLink writeLink from ExpandedFrameWalkCm
-open private inputLink peelLink frameLink unwrap project load copyRules peel answer stop armRule reset
+open MixedMainFrameCallbackCm (unwrap)
+open private inputLink peelLink frameLink project load copyRules peel answer stop armRule reset
   workFrame jobWire jobFlag savedOriginal peelWord targetRules savedGuard from MixedMainFrameCallbackCm
 open private pairLink joinLink copyOriginal copyRow save arm split pair from MixedPeeledFrameCm
 open private baseLink capture archiveLink scratch source append from ArchivedMixedMainCm
@@ -55,14 +78,14 @@ local instance : DecidableEq MixedPeeledFrameCm.Port := Classical.decEq _
 local instance : DecidableEq MixedMainFrameCallbackCm.Port := Classical.decEq _
 local instance : DecidableEq ArchivedMixedMainCm.Port := Classical.decEq _
 
-def signedPort : Port := .inr (.inl (.inr ArchivedMixedMainCm.signedArchive))
-def countPort : Port := .inl (.inl QualifiedRetainedMainCm.countPort)
+@[expose] def signedPort : Port := .inr (.inl (.inr ArchivedMixedMainCm.signedArchive))
+@[expose] def countPort : Port := .inl (.inl QualifiedRetainedMainCm.countPort)
 
-def result {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident}
+@[expose] def result {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident}
     {report : List Bool} (r : Ready (N:=N) c field report limit) : Row StampedAtom :=
   peeled r.signed (eligible report c.wide++c.narrow)
 
-private def work (c : MixedMainFrameCallbackCm.Resident) (archive : List Cell) :=
+@[expose] def work (c : MixedMainFrameCallbackCm.Resident) (archive : List Cell) :=
   ArchivedMixedMainCm.work (MixedMainFrameCallbackCm.work c) [] archive
 
 private def archBank (s : Store MixedMainFrameCallbackCm.Port Cell) (sc arch : List Cell) :
@@ -888,10 +911,10 @@ private theorem sizeBody_within (n : ℕ) (ctx : T) :
 
 /-! ## Section 3. Narrow Slot Queries, Archive Table Formatting & `BitTape.Lookup` -/
 
-def isNarrowOrd (base wideBase ord : ℕ) : Bool :=
+@[expose] def isNarrowOrd (base wideBase ord : ℕ) : Bool :=
   decide (¬ (ord < base)) && decide (ord < wideBase)
 
-def narrowSlots (base wideBase : ℕ) : List ExpandedSignedSplitCm.SignedAtom → List ℕ
+@[expose] def narrowSlots (base wideBase : ℕ) : List ExpandedSignedSplitCm.SignedAtom → List ℕ
   | [] => []
   | a :: rest =>
     if isNarrowOrd base wideBase a.1.ordinal then
@@ -899,10 +922,10 @@ def narrowSlots (base wideBase : ℕ) : List ExpandedSignedSplitCm.SignedAtom �
     else
       narrowSlots base wideBase rest
 
-def rowNarrowMarks (base wideBase : ℕ) (as : List ExpandedSignedSplitCm.SignedAtom) : List Cell :=
+@[expose] def rowNarrowMarks (base wideBase : ℕ) (as : List ExpandedSignedSplitCm.SignedAtom) : List Cell :=
   List.replicate (narrowSlots base wideBase as).length (Cell.bit false) ++ [Cell.bit true]
 
-def rowNarrowFrames (c : MixedExpandedFlagsCm.Resident) : List ExpandedSignedSplitCm.SignedAtom → List T
+@[expose] def rowNarrowFrames (c : MixedExpandedFlagsCm.Resident) : List ExpandedSignedSplitCm.SignedAtom → List T
   | [] => []
   | a :: rest =>
     if isNarrowOrd c.base c.wideBase a.1.ordinal then
@@ -920,7 +943,7 @@ def bundledRow {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {re
   .pair (rowSkeleton r)
     (listTree id (rowNarrowFrames c.probes (ExpandedSignedSplitCm.atomPart (result r).entries)))
 
-def archiveTable (rs : List CorrectedPrivateSurveyCm.Public) : List BitTape.Row :=
+@[expose] def archiveTable (rs : List CorrectedPrivateSurveyCm.Public) : List BitTape.Row :=
   (rs.zipIdx 0).map fun p => (p.2, word (CorrectedPublicLowerDemandCm.frame p.1))
 
 private theorem archiveTable_lookup (rs : List CorrectedPrivateSurveyCm.Public) (m j : ℕ)
@@ -1468,7 +1491,7 @@ private def requestsProgram : T := .pair requestsBody .nil
 def smallCtx (c : MixedExpandedFlagsCm.Resident) : T :=
   .pair (.pair (num c.base) (num c.wideBase)) c.mixed.tree
 
-def fastNarrowFee (a : ExpandedSignedSplitCm.SignedAtom) : ℕ :=
+@[expose] def fastNarrowFee (a : ExpandedSignedSplitCm.SignedAtom) : ℕ :=
   15 * a.2.natAbs.size + BitYArithmetic.divCost a.2.natAbs 2 + 120
 
 inductive FastTrace (c : MixedExpandedFlagsCm.Resident) :
@@ -1716,7 +1739,7 @@ private def fastRatFlagBody : T :=
   let bitNum := T.app (T.app modCode (BitYReconstruct.absInt T.arg.snd.snd)) (.literal (num 2))
   codeNum.mk bitNum
 
-def fastRatEntryFee (e : LiteralPublicRational.Entry) : ℕ :=
+@[expose] def fastRatEntryFee (e : LiteralPublicRational.Entry) : ℕ :=
   keyFee e.1 + 15 * e.2.natAbs.size + BitYArithmetic.divCost e.2.natAbs 2 + 80
 
 private theorem fastRatFlag_within (e : LiteralPublicRational.Entry) (ctx : T) :
@@ -1738,7 +1761,7 @@ private def fastRatAppendBody : T :=
     (.mk (T.app (.lam fastRatFlagBody) rs.fst)
       (T.app .self (rs.snd.mk rest)))
 
-def fastRatAppendFee : List LiteralPublicRational.Entry → ℕ
+@[expose] def fastRatAppendFee : List LiteralPublicRational.Entry → ℕ
   | [] => 10
   | e :: es => fastRatEntryFee e + fastRatAppendFee es + 30
 
@@ -1777,12 +1800,12 @@ private def fastParityBody : T :=
 
 private def fastParityProgram : T := .pair fastParityBody .nil
 
-def fastFlagsCost {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
+@[expose] def fastFlagsCost {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
     (r : Ready (N:=N) c field report limit) : ℕ :=
   open scoped Classical in
   Nat.find (fastTrace_of_trace r.reached)
 
-def fastParityRowVisits {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
+@[expose] def fastParityRowVisits {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
     (r : Ready (N:=N) c field report limit) : ℕ :=
   fastFlagsCost r + fastRatAppendFee (ExpandedSignedSplitCm.rationalPart (result r).entries) +
     40 * width (ExpandedLedgerSurveyCm.frame (Ready.expanded r)) + 80
@@ -2615,7 +2638,7 @@ private instance : Fintype Scratch :=
 
 private abbrev Full := Port ⊕ Scratch
 
-local instance : DecidableEq Full := Classical.decEq _
+private local instance : DecidableEq Full := Classical.decEq _
 
 private def keepPort : Full → Bool
   | .inl _ => true
@@ -2960,32 +2983,32 @@ structure LedgersFit {N field limit : ℕ} (c : MixedMainFrameCallbackCm.Residen
     ∀ (n : MixedExpandedFlagsCm.Narrow c.probes a), n.flags.length ≤ B.maxFlagLen
   rowExpFrameW : ∀ r ∈ rows, width (ExpandedLedgerSurveyCm.frame (Ready.expanded r)) ≤ B.expFrameW
 
-def capQ (B : LedgersBounds) : ℕ := B.retCount * B.atomCap
-def capW (B : LedgersBounds) : ℕ := (B.arcLen + capQ B + B.wideBase + 1).size
-def capOrdersW (B : LedgersBounds) : ℕ := 4 * B.baseSz + 4 * B.wideBaseSz + 3
-def capSmallCtxW (B : LedgersBounds) : ℕ := capOrdersW B + B.mixedTreeW + 1
-def capM1 (B : LedgersBounds) : ℕ :=
+@[expose] def capQ (B : LedgersBounds) : ℕ := B.retCount * B.atomCap
+@[expose] def capW (B : LedgersBounds) : ℕ := (B.arcLen + capQ B + B.wideBase + 1).size
+@[expose] def capOrdersW (B : LedgersBounds) : ℕ := 4 * B.baseSz + 4 * B.wideBaseSz + 3
+@[expose] def capSmallCtxW (B : LedgersBounds) : ℕ := capOrdersW B + B.mixedTreeW + 1
+@[expose] def capM1 (B : LedgersBounds) : ℕ :=
   2 * (B.atomCap * (40 * B.baseSz + 40 * B.wideBaseSz + 15 * (capQ B).size + 180)) +
     B.skelW + 4 * B.baseSz + 4 * B.wideBaseSz + 4 * (capQ B).size + 90
-def capM2 (B : LedgersBounds) : ℕ := B.arcW + 15 * B.arcLen.size + 25
-def capM3 (B : LedgersBounds) : ℕ :=
+@[expose] def capM2 (B : LedgersBounds) : ℕ := B.arcW + 15 * B.arcLen.size + 25
+@[expose] def capM3 (B : LedgersBounds) : ℕ :=
   40 * B.arcW + capW B * (15 * (capW B).size + 45) + 15 * B.arcLen.size + 4 * (capW B).size + 90
-def capM4 (B : LedgersBounds) : ℕ :=
+@[expose] def capM4 (B : LedgersBounds) : ℕ :=
   2 * (B.atomCap * (150 * B.baseSz + 40 * B.wideBaseSz + 15 * B.ordCap +
     15 * (capQ B).size + 2 * (capW B * (15 * (capW B).size + 45)) + 300)) +
     B.skelW + 4 * B.baseSz + 4 * B.wideBaseSz + 4 * (capW B).size + 4 * (capQ B).size + 90
-def capRowVisits (B : LedgersBounds) : ℕ :=
+@[expose] def capRowVisits (B : LedgersBounds) : ℕ :=
   (B.atomCap * (85 * (B.baseSz + B.wideBaseSz + B.ordCap + 1) +
       (B.mixedCostMax + B.mixedStepsMax + 525 * B.atomExpCap + 120) + 22 * B.maxFlagLen + 100) + 12) +
     (B.ratEntries * (B.ratKeyCap + 525 * B.ratExpCap + 110) + 10) +
     (40 * B.expFrameW + 80)
-def capM5 (B : LedgersBounds) : ℕ :=
+@[expose] def capM5 (B : LedgersBounds) : ℕ :=
   capRowVisits B + B.skelW + B.atomCap * (B.arcW + 2) + capSmallCtxW B + B.expFrameW + 10
 
-def capSelectFee (B : LedgersBounds) : ℕ :=
+@[expose] def capSelectFee (B : LedgersBounds) : ℕ :=
   B.origCount * (5 * B.rawW + 2 * (B.origCount + 1).size + 25) + 25
 
-def capMountFee (B : LedgersBounds) : ℕ :=
+@[expose] def capMountFee (B : LedgersBounds) : ℕ :=
   4 * (B.retCount * (B.rawW + 1)) + 10
 
 def capPeelRowFee (B : LedgersBounds) : ℕ :=

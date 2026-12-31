@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowPaidGroupCensusCm
-import NarrowStrictWorkJoinCm
+module
+
+public import NarrowPaidGroupCensusCm
+public import NarrowStrictWorkJoinCm
+
+@[expose] public section
 
 /-! Convert the exact grouped field and rational charges to the two
 source and bulk rates at the same fixed scheduled cutoff. -/

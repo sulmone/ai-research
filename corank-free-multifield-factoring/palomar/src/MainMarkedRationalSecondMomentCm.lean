@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedAddressBudgetCm
-import MainInternalRationalMoment
+module
+
+public import MainMarkedAddressBudgetCm
+public import MainInternalRationalMoment
+import all MainInternalRationalMoment
+
+@[expose] public section
 
 /-! The Main rational strip has a uniform second moment, with an
 extra paid upper-size exception for the incoming weighted load. -/

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage3NumericMountCm
-import Wave3GPrivateTenCenteredVisit
-import Wave3GPrivateTenRows32
+module
+
+public import Stage3NumericMountCm
+public import Wave3GPrivateTenCenteredVisit
+public import Wave3GPrivateTenRows32
+
+@[expose] public section
 
 /-! Compute the raw proposal count and retained target from the same
 binary modulus used by the centered ten-screen array. -/

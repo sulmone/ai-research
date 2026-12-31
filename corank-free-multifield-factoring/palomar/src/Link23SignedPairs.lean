@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link23AsymptoticClosure
+module
+
+public import Link23AsymptoticClosure
+
+@[expose] public section
 
 namespace Link23SignedPairs
 

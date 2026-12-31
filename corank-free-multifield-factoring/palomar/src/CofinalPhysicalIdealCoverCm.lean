@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalSparseTerminalCoverCm
-import PhysicalFieldSetup
-import TotientLoss
+module
+
+public import CofinalSparseTerminalCoverCm
+public import PhysicalFieldSetup
+public import TotientLoss
+import all PhysicalFieldSetup
+import all TotientLoss
+
+@[expose] public section
 
 /-! A surviving physical slope comes from a root of the accepted
 primitive field, or the single slope used for a vanishing denominator.

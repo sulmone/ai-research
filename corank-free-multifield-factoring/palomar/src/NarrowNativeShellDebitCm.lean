@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowNonemptyShellDebit
+module
+
+public import NarrowNonemptyShellDebit
+
+@[expose] public section
 
 /-! Exclude sources fully smooth at the exact native lower shell cutoff. -/
 noncomputable section

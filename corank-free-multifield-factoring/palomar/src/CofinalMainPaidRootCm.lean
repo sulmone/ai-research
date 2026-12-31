@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainRootReadinessGeometryCm
-import CofinalMainRootReportReadyCm
+module
+
+public import CofinalMainRootReadinessGeometryCm
+public import CofinalMainRootReportReadyCm
+
+@[expose] public section
 
 /-! On a single measured Main sample, the reached good address,
 ordinary count and clean deletion bounds pay the literal root. -/

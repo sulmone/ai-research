@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusDensityCm
-import NarrowRationalAverageCm
-import BandCandidateReportsCm
+module
+
+public import NarrowCensusDensityCm
+public import NarrowRationalAverageCm
+public import BandCandidateReportsCm
+
+@[expose] public section
 
 /-! Bound the actual smooth rational census across the original
 address law, for both a tagged source strip and an ordinary bulk strip. -/

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedContextCodecCm
-import CofinalAuxInputCm
-import CofinalWideNumericCm
-import BitYPublicCoeff
+module
+
+public import WideReachedContextCodecCm
+public import CofinalAuxInputCm
+public import CofinalWideNumericCm
+public import BitYPublicCoeff
+import all BitYPublicCoeff
+
+@[expose] public section
 
 /-! Put the wide coefficient data in the spare Main-width tail of
 each enumerated plan. The existing plan readers keep their layout. -/
@@ -104,7 +109,7 @@ def attachPlan (p : CofinalAuxInputCm.Plan) (r : Rates) : CofinalAuxInputCm.Plan
   {p with mainWidth := widthTail p.mainWidth r}
 
 theorem attached (p : CofinalAuxInputCm.Plan) (r : Rates) :
-    (attachPlan p r).main=attach p.main r := rfl
+    (attachPlan p r).main=attach p.main r := by rfl
 
 theorem keep_main_rates (q : ProbePlanNumbersCm.Query) (r : Rates)
     (a b old : T) (before : q.tail.right.left=.pair a (.pair b old)) :
@@ -113,13 +118,13 @@ theorem keep_main_rates (q : ProbePlanNumbersCm.Query) (r : Rates)
   exact congrArg (fun t : T => widthTail t r) before
 
 theorem keep_private_rates (q : ProbePlanNumbersCm.Query) (r : Rates) :
-    (attach q r).tail.left=q.tail.left := rfl
+    (attach q r).tail.left=q.tail.left := by rfl
 
 theorem keep_auxiliary (q : ProbePlanNumbersCm.Query) (r : Rates) :
-    (attach q r).tail.right.right=q.tail.right.right := rfl
+    (attach q r).tail.right.right=q.tail.right.right := by rfl
 
 theorem keep_wide_geometry (q : ProbePlanNumbersCm.Query) (r : Rates) :
-    CofinalWideNumericCm.output (attach q r)=CofinalWideNumericCm.output q := rfl
+    CofinalWideNumericCm.output (attach q r)=CofinalWideNumericCm.output q := by rfl
 
 def getBody : T := T.arg.snd.snd.snd.snd.fst.snd.snd.snd
 def getProgram : T := .pair (getBody.mk (.literal (.bit true))) .nil

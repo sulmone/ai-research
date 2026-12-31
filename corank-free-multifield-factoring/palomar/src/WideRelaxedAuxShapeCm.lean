@@ -1,5 +1,10 @@
-import RelaxedReturnedColumnsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RelaxedReturnedColumnsCm
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedReturnedColumnsCm
+
+@[expose] public section
 
 /-! The actual source restoration inserts one parent prime. The other
 rational factors come from reports at the mounted rational cutoff. -/

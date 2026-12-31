@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideDirectContextBlockCm
-import CofinalWideSetupCm
-import BitTapePackWire
+module
+
+public import WideDirectContextBlockCm
+public import CofinalWideSetupCm
+public import BitTapePackWire
+import all BitTapePackWire
+
+public section
 
 /-! Read the retained wide setup payload and the exact preserved
 singleton field frame. Build the queue's physical context without
@@ -23,14 +28,14 @@ abbrev Wide := CofinalFreshAuxCm.Tape
 abbrev Port := Wide ⊕ (Pair.Port ⊕ Bool)
 local instance : DecidableEq Port := Classical.decEq _
 
-def geometryAt : Wide := .inl CofinalFreshAuxCm.geometry
-def rowsAt : Wide := CofinalFreshAuxCm.port (FreshAuxSetupFromGeometryCm.auxPort (.inl (.inr none)))
-def contextAt : Port := .inr (.inl .x)
-def stampAt : Port := .inr (.inr true)
+@[expose] def geometryAt : Wide := .inl CofinalFreshAuxCm.geometry
+@[expose] def rowsAt : Wide := CofinalFreshAuxCm.port (FreshAuxSetupFromGeometryCm.auxPort (.inl (.inr none)))
+@[expose] def contextAt : Port := .inr (.inl .x)
+@[expose] def stampAt : Port := .inr (.inr true)
 private def scratchAt : Port := .inr (.inr false)
 private def flagAt : Port := .inr (.inl .second)
 
-def bank (wide : Store Wide Cell) (pair : Store Pair.Port Cell) (scratch stamps : List Cell) : Store Port Cell
+@[expose] def bank (wide : Store Wide Cell) (pair : Store Pair.Port Cell) (scratch stamps : List Cell) : Store Port Cell
   | .inl i => wide i
   | .inr (.inl i) => pair i
   | .inr (.inr false) => scratch
@@ -58,11 +63,11 @@ private def outer := Order.Control.one startMark
 def pack := (((((copyStamp.seq copyRow).seq cat).seq inner).seq copyGeometry).seq cat).seq outer
 def block (r : Rates) := pack.seq (pairLink.subcall (WideDirectContextBlockCm.block r))
 
-def start (w : Store Wide Cell) (stamp : List Cell) := bank w (Pair.setup [] [] [] []) [] stamp
-def done (r : Rates) (w : Store Wide Cell) (x : Input) :=
+@[expose] def start (w : Store Wide Cell) (stamp : List Cell) := bank w (Pair.setup [] [] [] []) [] stamp
+@[expose] def done (r : Rates) (w : Store Wide Cell) (x : Input) :=
   bank w (state (WideReachedContextCodecCm.output r x) true) [] (tape (WideReachedResidentRowCm.stamps x.row))
 
-def packFee (x : Input) (u : T) :=
+@[expose] def packFee (x : Input) (u : T) :=
   let s := (tape (WideReachedResidentRowCm.stamps x.row)).length
   let a := (tape (WideReachedResidentRowCm.entry x.row)).length
   let g := (tape (WideDirectContextBlockCm.payload x u)).length

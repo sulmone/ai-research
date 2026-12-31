@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateRecipeResetCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateRecipeResetCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateMixedSignedHandoffCm
+import all ReachedSignedFieldLoadCm
+
+@[expose] public section
 
 /-! Consume the ordered native recipe stream with the concrete reset
 and actual signed-field loader. Every packet uses the same sparse reply. -/

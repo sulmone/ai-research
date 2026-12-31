@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceErasureCm
-import MainMarkedHarmonicCm
+module
+
+public import MainTenSourceErasureCm
+public import MainMarkedHarmonicCm
+
+@[expose] public section
 
 /-! The checked marked recursion absorbs any fixed polynomial
 pooled-load norm and the actual finite child harmonic sum. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedConditionalCountCm
+module
+
+public import MainMarkedConditionalCountCm
+
+@[expose] public section
 
 /-! Expose the center of the actual ordinary marked count
 from its proxy first moment and signed residual square. -/

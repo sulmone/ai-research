@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScheduledNativeClockCm
-import BitYBackendRate
+module
+
+public import ScheduledNativeClockCm
+public import BitYBackendRate
+import all BitYBackendRate
+
+@[expose] public section
 
 /-! Pay the scratch sweep and checked output guard above a reached
 native work envelope at the same scheduled cutoff. -/

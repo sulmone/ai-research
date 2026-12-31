@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link23SignedPairs
-import Wave3DBatchLaws
-import PaleyZygmundBoosting
+module
+
+public import Link23SignedPairs
+public import Wave3DBatchLaws
+public import PaleyZygmundBoosting
+
+@[expose] public section
 
 namespace Wave3FCleanWitness
 

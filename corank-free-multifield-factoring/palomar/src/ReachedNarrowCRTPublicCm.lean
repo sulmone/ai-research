@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTReplyCm
-import BitYLocalAccess
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTReplyCm
+public import BitYLocalAccess
+public import Batteries.Tactic.OpenPrivate
+import all BitYLocalAccess
+import all MixedExpandedFlagsCm
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
+
+@[expose] public section
 
 /-! The public callback reads reached descendants and resident probe
 data. Its signed archive and sparse reply do not read private scalars. -/

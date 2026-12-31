@@ -1,5 +1,9 @@
-import BatchScheduleCm
-import DriverOfStagesCm
+module
+
+public import BatchScheduleCm
+public import DriverOfStagesCm
+
+@[expose] public section
 
 /-! Fit all reached physical phase prices into the schedule's proved
 Coppersmith cutoff, with a separate allowance for finite control work. -/

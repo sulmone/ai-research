@@ -1,6 +1,12 @@
-import RelaxedAnchorWitnessCm
-import BitYSourceTrialData
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RelaxedAnchorWitnessCm
+public import BitYSourceTrialData
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedAnchorWitnessCm
+import all BitYSourceTrialData
+
+@[expose] public section
 
 /-! The ordinary Main request retains its actual strip point, checked
 cofactor reports, and the words of the reached ordered children. -/

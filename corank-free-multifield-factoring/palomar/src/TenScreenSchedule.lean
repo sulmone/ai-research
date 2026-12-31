@@ -1,5 +1,9 @@
-import Mathlib
-import CoppersmithConstants
+module
+
+public import Mathlib
+public import CoppersmithConstants
+
+@[expose] public section
 
 /-!
 # 10-Screen Single-Norm `Pic(ℤ[√(-3N)])` Schedule (`< 1.896 < C_m`) & Continuous Limit

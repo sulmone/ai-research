@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainJoinedSignedDriverCm
-import MainFactorPickCm
-import MainOutcomeBitsCm
+module
+
+public import MainJoinedSignedDriverCm
+public import MainFactorPickCm
+public import MainOutcomeBitsCm
+
+@[expose] public section
 
 /-! The literal Main receipt failure test and a clear Main factor scan
 give the success count on the same original numbered rows. -/

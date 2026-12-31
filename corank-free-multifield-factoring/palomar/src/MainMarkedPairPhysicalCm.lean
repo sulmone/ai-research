@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedPairSpectralCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedPairSpectralCm
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! Apply the spectral margin to the physical same-field pair
 period and actual divisors of the corrected continuation. -/

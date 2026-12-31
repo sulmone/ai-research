@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateParityRoomCm
-import ScheduledFullPrivateSlotCm
-import PrivatePlanInputCm
+module
+
+public import NumericPrivateParityRoomCm
+public import ScheduledFullPrivateSlotCm
+public import PrivatePlanInputCm
+import all TenScreenPrivateParityCm
+import all PrivatePlanInputCm
+import all ScheduledFullPrivateSlotCm
+
+@[expose] public section
 
 /-! Bound the actual chronological row, fixed-counter frame, and
 retained parity packet by binary widths of the original inputs. -/

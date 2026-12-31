@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GroupedAuxReachedLawCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import GroupedAuxReachedLawCm
+public import Batteries.Tactic.OpenPrivate
+import all AddressPoolCm
+import all LiveSharedPoolCm
+import all BandCandidateStreamCm
+
+@[expose] public section
 
 /-! Preserve each actual accepted-row width through the shared field
 pool, its reached address, and the original grouped fair reader. -/

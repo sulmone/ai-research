@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHistoryEvidenceCm
-import NarrowOddShellWitnessCm
-import BitYLocalAccess
+module
+
+public import NarrowOddHistoryEvidenceCm
+public import NarrowOddShellWitnessCm
+public import BitYLocalAccess
+import all BitYLocalAccess
+import all NarrowOddCertificateCommitCm
+
+@[expose] public section
 
 /-! The clean-hit proof supplies every odd tag on a reached source.
 Use the actual ordered lookup words to show that the source commits

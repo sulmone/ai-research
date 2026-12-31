@@ -1,4 +1,8 @@
-import RetimedMainFloorOrdinaryCm
+module
+
+public import RetimedMainFloorOrdinaryCm
+
+@[expose] public section
 
 /-! Match the ordinary last-frame reader to the analytic parameter list,
 and postpone the algebraic restoration until after the exact retry loop. -/

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainCascadeDebitCm
-import MainOutcomeBitsCm
-import MainFactorPickCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainCascadeDebitCm
+public import MainOutcomeBitsCm
+public import MainFactorPickCm
+public import Batteries.Tactic.OpenPrivate
+import all MainJoinedSignedDriverCm
+
+@[expose] public section
 
 /-! The Main charge only needs the actual capped rows that meet the
 reached field test. Count the other rows against the rank surplus. -/

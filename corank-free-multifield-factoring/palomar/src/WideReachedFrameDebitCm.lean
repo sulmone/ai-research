@@ -1,4 +1,8 @@
-import WideReachedTrialLawCm
+module
+
+public import WideReachedTrialLawCm
+
+@[expose] public section
 
 /-! Debit the actual mounted wide frame after certifying the reached
 rational carrier, ordinary algebraic count, and clean child reports. -/

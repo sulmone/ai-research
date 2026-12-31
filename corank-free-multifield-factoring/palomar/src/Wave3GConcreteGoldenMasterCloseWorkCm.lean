@@ -1,10 +1,37 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseMidCm
-import Wave3GConcreteGoldenStage1LiteralCm
-import Wave3GConcreteGoldenSingleBandWorkCm
-import Wave3GConcreteGoldenPostScan2WorkCm
-import Wave3GConcreteGoldenDriverWorkCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseMidCm
+public import Wave3GConcreteGoldenStage1LiteralCm
+public import Wave3GConcreteGoldenSingleBandWorkCm
+public import Wave3GConcreteGoldenPostScan2WorkCm
+public import Wave3GConcreteGoldenDriverWorkCm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteGoldenPostScan2WorkCm
+public import CofinalWinningMixedCm
+public import MixedExpandedResidentMountCm
+public import HistoryDemandSurveyCm
+public import NarrowBandWindowRequestsCm
+import all NarrowBandWindowRequestsCm
+public import CofinalMeasuredRadixWidthCm
+import all CofinalMeasuredRadixWidthCm
+public import Wave3GConcreteMainSetupBoundsCm
+import all Wave3GConcreteMainSetupBoundsCm
+public import PrivateMixedErasureDriverCm
+public import BandArchiveIdealParityCm
+import all BandArchiveIdealParityCm
+public import MainTerminalSurveyFormatCm
+import all MainTerminalSurveyFormatCm
+public import CascadeTerminalWireCm
+import all CascadeTerminalWireCm
+import all Wave3GConcreteGoldenMasterCloseBridgeCm
+import all CorrectedArchiveFrameCm
+import all BandArchiveRationalParityCm
+import all CompactSourceTemplateCm
+import all RetimedMainSigmaNumbersCm
+import all BulkMarkedReportBatchCm
+
+public section
 
 /-! Deterministic Stage-3/Stage-4 work-cap builders, `Rate` proofs, and `publicBudget`
 closure supporting `Wave3GConcreteGoldenMasterCloseCm`:
@@ -76,14 +103,14 @@ open Wave3GConcreteGoldenPostScan2WorkCm
 open Wave3GConcreteGoldenDriverWorkCm
 open Wave3GConcreteGoldenMasterCloseCm
 
-open private ordinalProgram from CofinalWinningMixedCm
-open private choose from MixedExpandedResidentMountCm
-open private mainCode from HistoryDemandSurveyCm
+open CofinalWinningMixedCm (ordinalProgram)
+open MixedExpandedResidentMountCm (choose)
+open HistoryDemandSurveyCm (mainCode)
 open private emitter from NarrowBandWindowRequestsCm
 open private fast from CofinalMeasuredRadixWidthCm
 open private timeBits_rate from Wave3GConcreteMainSetupBoundsCm
 open private rowsFee_le width_rows_reverse hRatCutSz_rate0 pair_cost_rate0 from Wave3GConcreteGoldenPostScan2WorkCm
-open private start from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (start)
 open private input_fast from BandArchiveIdealParityCm
 open private frameFast from MainTerminalSurveyFormatCm
 open private zerosFast from CascadeTerminalWireCm
@@ -91,7 +118,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 42000
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 6000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -251,13 +278,13 @@ theorem mixWorkCap_rate_eta {X : ℕ → Type} {η b : ℝ}
       let aE := projectedPayload (ma N x).outs (ma N x).rows
       let bE := projectedPayload (wi N x).outs (wi N x).rows
       let cE := projectedPayload (na N x).outs (na N x).rows
-      let cpE := (project_call_exact (na N x).typed (na N x).fit).2.2
+      let cpE := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows ((na N x)))
       width (snapshotInput (snap N x) (ma N x) (wi N x) (na N x) aE bE cE cpE).resident.mixed.counts))
     (hPktW : Rate η (fun N x =>
       let aE := projectedPayload (ma N x).outs (ma N x).rows
       let bE := projectedPayload (wi N x).outs (wi N x).rows
       let cE := projectedPayload (na N x).outs (na N x).rows
-      let cpE := (project_call_exact (na N x).typed (na N x).fit).2.2
+      let cpE := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows ((na N x)))
       width (snapshotInput (snap N x) (ma N x) (wi N x) (na N x) aE bE cE cpE).packet)) :
     Rate (max (3 * η) b) (fun N x => mixWorkCap (limit N x) (snap N x) (ma N x) (wi N x) (na N x) (σM N x) (σW N x) (σN N x)) := by
   let r := max (3 * η) b
@@ -273,7 +300,7 @@ theorem mixWorkCap_rate_eta {X : ℕ → Type} {η b : ℝ}
     let bE := projectedPayload (wi N x).outs (wi N x).rows
     let cE := projectedPayload (na N x).outs (na N x).rows
     snapshotInput (snap N x) (ma N x) (wi N x) (na N x) aE bE cE
-      (project_call_exact (na N x).typed (na N x).fit).2.2
+      (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows ((na N x)))
   have hwFams : Rate (3 * η) (fun N x =>
       (fieldFamilyWork (mMir N x (CofinalLiveFieldFamilyCm.source .main CompactSourcePlanCm.headerPort)).length
         (mMir N x (CofinalLiveFieldFamilyCm.source .main CompactSourcePlanCm.archivePort)).length
@@ -667,7 +694,7 @@ theorem driver_continued_bounded_any_columns {N m : ℕ} [NeZero N] (big : 1 < N
 
 /-- Explicit closed-form `columns` witness matching `Wave3GConcreteGoldenStage4ExecPackCm.concreteFamily_ready`,
 so we can prove `Rate (13 / 100)` directly on `cols0` without opening `Classical.choose`! -/
-def concreteColsExplicit
+@[expose] def concreteColsExplicit
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -956,6 +983,8 @@ theorem width_correctedArchiveFrame_le (r : CorrectedArchiveFrameCm.Request)
   have hF : width (T.bit false) ≤ 3 := by decide
   omega
 
+def bandInputFastExp : ℕ := BitYSeed.exp input_fast
+
 /-- Explicit `Rate η` (`η = 13 / 100`) cap on `NarrowOddCertificateSurveyCm.oneFee it`:
 depends linearly on `BitYProbeCount.access it.job.slots` + `CompactProbeSlotGuardCm.walkPrice it.job.archive.field`,
 and polynomially ONLY on `Rate 0` quantities (`archW`, `probeCntCap`, `probePrimeSzCap`, `frameWCap`)! -/
@@ -974,7 +1003,7 @@ theorem survey_oneFee_le_explicit (it : NarrowOddCertificateSurveyCm.Item)
         probeCntCap * (15 * probeCntCap.size + 24) +
         (3 * archW + probeCntCap + probeCntCap * probePrimeSzCap + 3) ^
           BitYSeed.exp BandArchiveCharacterParityCm.prepareSelected +
-        (7 * archW + 4) ^ BitYSeed.exp input_fast +
+        (7 * archW + 4) ^ bandInputFastExp +
         (archW + 1 + probeCntCap) * (15 * codeSzCap + 35) +
         88 * frameWCap + 400 := by
   obtain ⟨hFld, hP1, hP2, hParSz, _, _, hAlgW, hAlgLen⟩ := archive_components_le it.job.archive
@@ -1053,7 +1082,7 @@ theorem survey_oneFee_le_explicit (it : NarrowOddCertificateSurveyCm.Item)
         List.length_map, List.length_ofFn, List.length_cons] <;> omega
     exact (hGen _ hCode).trans (Nat.add_le_add_right (Nat.mul_le_mul_right _ hOrigLen) 8)
   have hPowIdeal := Nat.pow_le_pow_left hIdealRoom (BitYSeed.exp input_fast)
-  unfold NarrowOddCertificateSurveyCm.oneFee CorrectedArchiveBookMountCm.visits CorrectedArchiveFrameCm.visits
+  unfold bandInputFastExp NarrowOddCertificateSurveyCm.oneFee CorrectedArchiveBookMountCm.visits CorrectedArchiveFrameCm.visits
   dsimp only
   have hFrmW88 : 88 * width (CorrectedArchiveFrameCm.frame it.job) ≤ 88 * frameWCap := Nat.mul_le_mul_left 88 hFrameW
   have hArch15 : 15 * it.job.archive.field.size ≤ 15 * archW := by omega
@@ -1285,7 +1314,7 @@ theorem baseCalls_poly_bound :
     exact ⟨(Nat.le_add_right _ _).trans h, (Nat.le_add_left _ _).trans h⟩⟩
 
 /-- Monotone polynomial cap for `BitYBaseCalls.initCost` and `BitYBaseCalls.fee`. -/
-def baseCallsDeg : ℕ := Classical.choose baseCalls_poly_bound
+@[expose] def baseCallsDeg : ℕ := Classical.choose baseCalls_poly_bound
 
 theorem baseCalls_initCost_le (N n q r : ℕ) :
     BitYBaseCalls.initCost N n q r ≤ (N.size + n + q.size + r.size + 2) ^ baseCallsDeg :=
@@ -1296,7 +1325,7 @@ theorem baseCalls_fee_le (N n q r : ℕ) :
   (Classical.choose_spec baseCalls_poly_bound N n q r).2
 
 /-- Monotone `Rate (13 / 100)` envelope for `concreteColsExplicit setupOut`. -/
-def colsExplicitCap (N nMax mCap qSzCap tapeLenCap tapeBitsCap probeCntCap : ℕ) : ℕ :=
+@[expose] def colsExplicitCap (N nMax mCap qSzCap tapeLenCap tapeBitsCap probeCntCap : ℕ) : ℕ :=
   let VCap := (N.size + nMax + 2 * qSzCap + 2) ^ baseCallsDeg
   let formBitsCap := (2 * qSzCap + 2 * (nMax + 2) + N.size + 2) ^
     Classical.choose BitYDigit.widths.width + 2 * qSzCap + 4
@@ -1523,6 +1552,8 @@ theorem concreteColsExplicit_le_cap
   have hAccB := bitYProbeCount_access_mono hBAllLe
   omega
 
+def mainFrameFastExp : ℕ := BitYSeed.exp frameFast
+
 /-- Explicit `Rate (13 / 100)` upper bound on `MainExpandedAtomParityCm.steps x` using the Bug #24
 `MainTerminalCharacterCm.visits_le` fix (linear in `BitYProbeCount.access x.source.slots` and
 polynomial ONLY in `Rate 0` scalar caps!). -/
@@ -1532,14 +1563,14 @@ theorem mainTerminalSteps_le_explicit (x : MainExpandedAtomParityCm.Input)
     (hOcc : x.atom.field.size ≤ occSzCap)
     (hWord : (BitFlagScan.walk BitFlagScan.atom [x.atom.atom]).bits ≤ wordBitsCap)
     (hCnt : x.source.count ≤ probeCntCap)
-    (hPrimes : ∀ j : Fin x.source.count, (MainTerminalCharacterCm.prime (MainExpandedAtomParityCm.reader x) j).size ≤ probePrimeSzCap)
+    (hPrimes : ∀ j : Fin (MainExpandedAtomParityCm.reader x).source.count, (MainTerminalCharacterCm.prime (MainExpandedAtomParityCm.reader x) j).size ≤ probePrimeSzCap)
     (hExp : x.exponent.natAbs.size ≤ expSzCap) :
     MainExpandedAtomParityCm.steps x ≤
       BitYProbeCount.access slotsCap + 15 * occSzCap +
         (occSzCap + wordBitsCap + probeCntCap + probeCntCap * probePrimeSzCap + 3) ^
           MainTerminalCharacterCm.selectedOutExp +
         (wordBitsCap + occSzCap + probeCntCap + 3) ^
-          BitYSeed.exp frameFast +
+          mainFrameFastExp +
         525 * expSzCap + 220 := by
   let r := MainExpandedAtomParityCm.reader x
   have hSumPrimes : (List.ofFn fun j : Fin r.source.count =>
@@ -1584,7 +1615,7 @@ theorem mainTerminalSteps_le_explicit (x : MainExpandedAtomParityCm.Input)
         x.exponent.natAbs.size * 510 := Nat.mul_le_mul_left _ (by omega)
     have h2' : x.exponent.natAbs.size * 510 ≤ expSzCap * 510 := Nat.mul_le_mul_right _ hExp
     omega
-  unfold MainExpandedAtomParityCm.steps MainTerminalSurveyFormatCm.visits
+  unfold mainFrameFastExp MainExpandedAtomParityCm.steps MainTerminalSurveyFormatCm.visits
   change MainTerminalCharacterCm.visits r +
     (MainTerminalSurveyFormatCm.size (MainTerminalCharacterCm.formatted r) + 2) ^
       BitYSeed.exp frameFast +
@@ -1917,7 +1948,7 @@ theorem bandPrepWorkCap_rate {X : ℕ → Type} {b : ℝ}
 
 /-- Concrete `SingleBandWorkParams` constructed from deterministic `(column, bandJob)` +
 Stage-1/2 caps (zero dependence on random coins!). -/
-def concreteBandWorkParams {N : ℕ} (column : Parameters)
+@[expose] def concreteBandWorkParams {N : ℕ} (column : Parameters)
     (bandJob : Job) (mCap rowsLenCap UCap hdrWCap bookWCap ordRowWCap ordMCap
       tasksCap prepWorkCap wTargetCap surveyOneFeeCap frameWCap : ℕ) :
     Wave3GConcreteGoldenSingleBandWorkCm.SingleBandWorkParams :=
@@ -2217,7 +2248,7 @@ theorem concreteBandParamsFit_of_pred {N m : ℕ} [NeZero N] (column : Parameter
 /-- Potential weight for single-band peeling at lower cutoff `lo`: rational primes `> lo` carry
 weight `maxLen`, while all other keys (primes `≤ lo`, `.sign`, `.denominator`, and atoms) carry
 weight `1`. -/
-def peelBandWeight {Atom : Type} (lo maxLen : ℕ)
+@[expose] def peelBandWeight {Atom : Type} (lo maxLen : ℕ)
     (es : List (SignedPeelingSubstitutionCm.Entry Atom)) : ℕ :=
   (es.map fun e =>
     match e.1 with
@@ -2226,7 +2257,7 @@ def peelBandWeight {Atom : Type} (lo maxLen : ℕ)
 
 /-- Exponent potential for single-band peeling at lower cutoff `lo`: rational primes `> lo`
 carry `e.2.natAbs * maxExp`, while all other keys carry `e.2.natAbs`. -/
-def peelExpWeight {Atom : Type} (lo maxExp : ℕ)
+@[expose] def peelExpWeight {Atom : Type} (lo maxExp : ℕ)
     (es : List (SignedPeelingSubstitutionCm.Entry Atom)) : ℕ :=
   es.foldr (fun e acc =>
     max (match e.1 with

@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateRowChronologyCm
-import BitTapeCountdown
-import BitTapeMove
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateRowChronologyCm
+public import BitTapeCountdown
+public import BitTapeMove
+public import Batteries.Tactic.OpenPrivate
+import all PrivateRowChronologyCm
+import all BitTapeCountdown
+import all BitTapeMove
+
+public section
 
 /-! Repeat both reached coefficient words with one physical binary
 counter, keeping the signed denominator paired with its numerator. -/
@@ -19,10 +26,10 @@ inductive Tape where
   | numerator | denominator | numeratorOut | denominatorOut | scratch | count | carry
   deriving DecidableEq
 
-instance : Fintype Tape := ⟨{.numerator, .denominator, .numeratorOut, .denominatorOut,
+@[expose] instance : Fintype Tape := ⟨{.numerator, .denominator, .numeratorOut, .denominatorOut,
   .scratch, .count, .carry}, by intro i; cases i <;> simp⟩
 
-def bank (num den outNum outDen : List Cell) (n : ℕ) (tmp : List Cell := []) : Store Tape Cell
+@[expose] def bank (num den outNum outDen : List Cell) (n : ℕ) (tmp : List Cell := []) : Store Tape Cell
   | .numerator => num
   | .denominator => den
   | .numeratorOut => outNum
@@ -58,9 +65,9 @@ private def decrement := countLink.call Countdown.rule (.scan false) .done Count
 private def lap := ((append false).seq (append true)).seq decrement
 def block := lap.loop .count
 
-def item (w : List Cell) := .sep :: w.reverse
+@[expose] def item (w : List Cell) := .sep :: w.reverse
 
-def appendFee (w : List Cell) := 3*w.length+4+1+(w.length+1)
+@[expose] def appendFee (w : List Cell) := 3*w.length+4+1+(w.length+1)
 
 private theorem append_exec (neg : Bool) (num den outNum outDen : List Cell) (n : ℕ) :
     let w := if neg then den else num
@@ -88,14 +95,14 @@ private theorem decremented (num den outNum outDen : List Cell) (n : ℕ) :
   · intro i; cases i <;> rfl
   · intro i h; cases i <;> first | rfl | cases h
 
-def lapFee (num den : List Cell) (n : ℕ) :=
+@[expose] def lapFee (num den : List Cell) (n : ℕ) :=
   appendFee num + 1 + appendFee den + 1 + (2*Countdown.borrow (Countdown.code n)+3)
 
-def cost (num den : List Cell) : ℕ → ℕ
+@[expose] def cost (num den : List Cell) : ℕ → ℕ
   | 0 => 1
   | n+1 => lapFee num den (n+1) + 2 + cost num den n
 
-def repeated (w : List Cell) (n : ℕ) := (List.replicate n (item w)).flatten
+@[expose] def repeated (w : List Cell) (n : ℕ) := (List.replicate n (item w)).flatten
 
 theorem exec (num den outNum outDen : List Cell) (n : ℕ) :
     block.Exec (bank num den outNum outDen n)

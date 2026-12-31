@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandSurveyCm
+module
+
+public import HistoryDemandSurveyCm
+
+public section
 
 /-! Reuse the actual wide word as a demand receipt. The narrow
 filter excludes the restored original parent above its top. -/
@@ -26,17 +30,17 @@ structure Receipt (N : ℕ) where
   outcome : Outcome N Word
   replacement : T
 
-def Receipt.raw {N : ℕ} (r : Receipt N) :=
+@[expose] def Receipt.raw {N : ℕ} (r : Receipt N) :=
   T.pair (.pair (num r.ordinal) (.pair (num r.prime) (num r.field))) (outTree r.outcome)
 
-def Receipt.signed {N : ℕ} (r : Receipt N) := T.pair r.raw r.replacement
+@[expose] def Receipt.signed {N : ℕ} (r : Receipt N) := T.pair r.raw r.replacement
 
-def group {N : ℕ} (p : ℕ) : Outcome N Word → Outcome N Records
+@[expose] def group {N : ℕ} (p : ℕ) : Outcome N Word → Outcome N Records
   | .failed => .failed
   | .factor d h => .factor d h
   | .row w => .row [((p,1),w)]
 
-def Receipt.record {N : ℕ} (r : Receipt N) : Record N := (r.ordinal,group r.prime r.outcome)
+@[expose] def Receipt.record {N : ℕ} (r : Receipt N) : Record N := (r.ordinal,group r.prime r.outcome)
 
 private def receipt := T.arg.snd.fst
 private def old := receipt.snd
@@ -51,11 +55,11 @@ private def reframe : T :=
   let new := T.branch tag old (T.branch tag.snd replace old)
   T.arg.fst.mk (id.mk new)
 
-private def body : T := (T.app (.literal PrivateDescendantTagsCm.program) reframe).fst
+def body : T := (T.app (.literal PrivateDescendantTagsCm.program) reframe).fst
 
-def input {N : ℕ} (lo hi : ℕ) (r : Receipt N) := T.pair (bounds lo hi) r.signed
+@[expose] def input {N : ℕ} (lo hi : ℕ) (r : Receipt N) := T.pair (bounds lo hi) r.signed
 
-def fee {N : ℕ} (lo hi : ℕ) (r : Receipt N) := PrivateDescendantTagsCm.cost lo hi r.record.2+100
+@[expose] def fee {N : ℕ} (lo hi : ℕ) (r : Receipt N) := PrivateDescendantTagsCm.cost lo hi r.record.2+100
 
 set_option linter.unusedSimpArgs false in
 private theorem frame_arg {N : ℕ} (lo hi : ℕ) (r : Receipt N) (cap : T) :

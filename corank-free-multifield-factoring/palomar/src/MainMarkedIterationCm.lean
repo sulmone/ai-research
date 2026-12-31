@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctavePricedCm
+module
+
+public import MainMarkedOctavePricedCm
+
+@[expose] public section
 
 /-! Bound all remaining marked Main levels at the actual binary
 level-stack length. The analytic constants may be any fixed powers. -/

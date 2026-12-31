@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorLaw
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GAncestorLaw
+public import Batteries.Tactic.OpenPrivate
+public import EvaluationKernel
+import all EvaluationKernel
+
+public section
 
 noncomputable section
 namespace Wave3GTripleKernel
@@ -18,9 +24,9 @@ structure PrimitivePoint where
   nonzero : b ≠ 0
   bezout : u*a + v*b = 1
 
-def separate (p q : PrimitivePoint) : Prop := p.a*q.b-q.a*p.b ≠ 0
+@[expose] def separate (p q : PrimitivePoint) : Prop := p.a*q.b-q.a*p.b ≠ 0
 
-def lines (p q r : PrimitivePoint) : ℤ[X] :=
+@[expose] def lines (p q r : PrimitivePoint) : ℤ[X] :=
   line p.a p.b * line q.a q.b * line r.a r.b
 
 theorem kernel (p q r : PrimitivePoint) (pq : separate p q) (pr : separate p r)
@@ -60,12 +66,12 @@ private theorem degree (p q r : PrimitivePoint) : (lines p q r).natDegree = 3 :=
     natDegree_mul (lineNonzero p.a p.b p.nonzero) (lineNonzero q.a q.b q.nonzero),
     degreeLine _ _ p.nonzero, degreeLine _ _ q.nonzero, degreeLine _ _ r.nonzero]
 
-def sameValues {k : ℕ} (p q r : PrimitivePoint) (base c : Fin k → ℤ) : Prop :=
+@[expose] def sameValues {k : ℕ} (p q r : PrimitivePoint) (base c : Fin k → ℤ) : Prop :=
   atPoint p.a p.b (pack c) = atPoint p.a p.b (pack base) ∧
   atPoint q.a q.b (pack c) = atPoint q.a q.b (pack base) ∧
   atPoint r.a r.b (pack c) = atPoint r.a r.b (pack base)
 
-def param {n : ℕ} (p q r : PrimitivePoint) (base : Fin (n+3) → ℤ) (z : Fin n → ℤ) :
+@[expose] def param {n : ℕ} (p q r : PrimitivePoint) (base : Fin (n+3) → ℤ) (z : Fin n → ℤ) :
     Fin (n+3) → ℤ := fun i => (pack base + lines p q r * pack z).coeff i
 
 theorem param_poly {n : ℕ} (p q r : PrimitivePoint) (base : Fin (n+3) → ℤ) (z : Fin n → ℤ) :

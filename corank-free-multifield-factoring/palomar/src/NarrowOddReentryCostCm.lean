@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHistoryTwoPassCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddHistoryTwoPassCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+
+@[expose] public section
 
 /-! Separate the actual callback work from the local open, close and
 travel costs of the original reentered Narrow band trace. -/
@@ -9,11 +15,10 @@ namespace NarrowOddReentryCostCm
 
 open BitTape Filter BitYBackend
 open TreeIO (tape)
-open CorrectedRuntimeBandQueueCm (Job readFee)
+open CorrectedRuntimeBandQueueCm (Job readFee rolledFee)
 open CorrectedPrivateSurveyCm (Public)
 open CorrectedArchiveLedgerAppendCm (stream)
 open BandTargetWindowFramesCm (suffix)
-open private rolledFee from CorrectedRuntimeBandQueueCm
 
 set_option autoImplicit false
 set_option maxRecDepth 36500

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNativeSparseWeightsCm
-import CofinalFinalPivotWeightsCm
+module
+
+public import CofinalNativeSparseWeightsCm
+public import CofinalFinalPivotWeightsCm
+import all MainExpandedAtomParityCm
+import all MainTerminalCharacterCm
+
+@[expose] public section
 
 /-! A narrow ideal coordinate has a single fixed evaluator on the
 reached archive table. All eligible rows use that same evaluator,

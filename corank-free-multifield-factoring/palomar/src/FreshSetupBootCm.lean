@@ -1,5 +1,10 @@
-import Stage3NumericMountCm
-import BitTapeOpenBoot
+module
+
+public import Stage3NumericMountCm
+public import BitTapeOpenBoot
+import all BitTapeOpenBoot
+
+public section
 
 /-! Load the fresh numeric configuration through the ordinary compact
 entry point, retaining the original input and both budget words. -/
@@ -23,20 +28,20 @@ structure Knobs where
   countDenominatorPos : 0 < countDenominator
   countBound : countNumerator ≤ 3 * countDenominator
 
-def Knobs.query (K : Knobs) (N : ℕ) (pos : 0 < N) : Query :=
+@[expose] def Knobs.query (K : Knobs) (N : ℕ) (pos : 0 < N) : Query :=
   ⟨N, K.degreeNumerator, K.degreeDenominator, K.countNumerator, K.countDenominator, pos,
     K.degreeDenominatorPos, K.degreeBound, K.countDenominatorPos, K.countBound⟩
 
-def Knobs.tail (K : Knobs) := T.pair (num K.degreeNumerator) (.pair (num K.degreeDenominator)
+@[expose] def Knobs.tail (K : Knobs) := T.pair (num K.degreeNumerator) (.pair (num K.degreeDenominator)
   (.pair (num K.countNumerator) (num K.countDenominator)))
 
-def Knobs.input (K : Knobs) (N : ℕ) := T.pair (num N) K.tail
+@[expose] def Knobs.input (K : Knobs) (N : ℕ) := T.pair (num N) K.tail
 
-def code (K : Knobs) : T :=
+@[expose] def code (K : Knobs) : T :=
   .mk (.app (.literal (.pair TreeIO.write .nil))
     (.mk (.mk T.env.fst (.literal K.tail)) (.literal .nil))) (.literal (num 1))
 
-def visits (K : Knobs) (N : ℕ) := 40 * TreeIO.width (K.input N) + 16
+@[expose] def visits (K : Knobs) (N : ℕ) := 40 * TreeIO.width (K.input N) + 16
 
 private theorem counted (K : Knobs) (N index : ℕ) :
     Within (code K) (BitXCursor.Heap.inputCode N index [])
@@ -49,14 +54,14 @@ private theorem counted (K : Knobs) (N index : ℕ) :
   rw [← TreeIO.number] at encoded
   exact (encoded.mk Within.literal).mono (by unfold visits; omega)
 
-def inner (K : Knobs) := OpenBoot.copy.seq (OpenBoot.wire.subcall (Pair.block (code K)))
+@[expose] def inner (K : Knobs) := OpenBoot.copy.seq (OpenBoot.wire.subcall (Pair.block (code K)))
 
-def boot (K : Knobs) : Block Stack := Mod.Mount.hide (inner K)
+@[expose] def boot (K : Knobs) : Block Stack := Mod.Mount.hide (inner K)
 
-def configured (N index cutoff : ℕ) (value : T) (passed : Bool := true) :=
+@[expose] def configured (N index cutoff : ℕ) (value : T) (passed : Bool := true) :=
   setup (bin N) (bin index) (bin cutoff) [] (TreeIO.tape value) (bin passed.toNat)
 
-def bootPrice (K : Knobs) (N index : ℕ) :=
+@[expose] def bootPrice (K : Knobs) (N index : ℕ) :=
   3 * index.size + 5 + Pair.cost N index (BitZGate.fuel (code K) N index (visits K N))
     (TreeIO.token (K.input N)) 1
 
@@ -88,7 +93,7 @@ private def numericLink : Link Pair.Port Stack where
 
 def numeric (K : Knobs) := (boot K).seq (numericLink.subcall Stage3NumericMountCm.block)
 
-def numericPrice (K : Knobs) (N index : ℕ) (pos : 0 < N) :=
+@[expose] def numericPrice (K : Knobs) (N index : ℕ) (pos : 0 < N) :=
   let q := K.query N pos
   bootPrice K N index + 1 +
     TreeIO.bill Stage3NumericMountCm.code (Stage3NumericMountCm.input q)

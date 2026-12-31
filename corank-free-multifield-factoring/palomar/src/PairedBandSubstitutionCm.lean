@@ -1,10 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import InitialMainSignedRowCm
-import PairedTargetReceiptCm
-import PairedPeelingWordCm
-import OrderedPhysicalPeelCm
-import BitTapePackSurvey
-import Batteries.Tactic.OpenPrivate
+module
+
+public import InitialMainSignedRowCm
+public import PairedTargetReceiptCm
+public import PairedPeelingWordCm
+public import OrderedPhysicalPeelCm
+public import BitTapePackSurvey
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePackSurvey
+import all InitialMainSignedRowCm
+import all PhysicalSignedPeelingCm
+import all OrderedPhysicalPeelCm
+
+@[expose] public section
 
 /-! Compile each reached ordinary/bulk pair to one signed substitution
 frame. Each archive retains its own field and both raw factor reports. -/

@@ -1,5 +1,10 @@
-import RetimedMainCallbackCm
-import BitSeedSelection
+module
+
+public import RetimedMainCallbackCm
+public import BitSeedSelection
+import all BitSeedSelection
+
+@[expose] public section
 
 /-! Exact integer numerals for the retimed Main field and root table. -/
 noncomputable section

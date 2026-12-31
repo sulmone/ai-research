@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalRetimedFieldLawCm
-import CofinalIdealGenusFloorCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalRetimedFieldLawCm
+public import CofinalIdealGenusFloorCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalIdealWinningFloorCm
+
+@[expose] public section
 
 /-! Read the erase mask from the same finite address and coefficient
 word used by the retimed Main setup. -/

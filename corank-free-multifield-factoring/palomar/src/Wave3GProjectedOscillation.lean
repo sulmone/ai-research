@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProjectedAngle
-import Wave3GProjectedTailPrice
+module
+
+public import Wave3GProjectedAngle
+public import Wave3GProjectedTailPrice
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedOscillation

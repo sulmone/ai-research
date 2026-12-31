@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideMainDemandCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideMainDemandCm
+public import Batteries.Tactic.OpenPrivate
+import all WideMainDemandCm
+
+public section
 
 /-! Re-read the original Main receipts without deduplication. The
 completion mask sees all narrow-first and high wide requirements,
@@ -22,9 +27,9 @@ set_option maxRecDepth 30000
 set_option maxHeartbeats 3000000
 
 def block := (copy.seq (flipLink.subcall PrivateRowChronologyCm.flush)).seq survey
-def requestPort : Port := .inr (.inl (.inl .out))
+@[expose] def requestPort : Port := .inr (.inl (.inl .out))
 
-def fee {N : ℕ} (firstLo firstHi M : ℕ) (rs : List (Record N)) :=
+@[expose] def fee {N : ℕ} (firstLo firstHi M : ℕ) (rs : List (Record N)) :=
   let raw := (batch (mainFrame firstLo firstHi) rs).length
   (3*raw+4+1+(raw+1))+1+HistoryDemandSurveyCm.mainPrice M rs.length
 

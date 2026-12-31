@@ -1,6 +1,10 @@
-import MainHybridReaderCm
-import MainReachedFrameParityCm
-import MainFloorReturnedParityCm
+module
+
+public import MainHybridReaderCm
+public import MainReachedFrameParityCm
+public import MainFloorReturnedParityCm
+
+@[expose] public section
 
 /-! The retimed Main source reader cancels every good high slope column.
 Regular internal frames and the exact marked floor have the same entered

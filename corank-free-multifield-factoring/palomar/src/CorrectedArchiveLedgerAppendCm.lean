@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedArchiveBookMountCm
-import PrivateRowChronologyCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CorrectedArchiveBookMountCm
+public import PrivateRowChronologyCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateRowChronologyCm
+
+public section
 
 /-! Append the actual public archive frame to a reverse chronological
 ledger. Only the new frame is transferred. Its field and divided
@@ -17,7 +22,7 @@ open private transfer transferExec finish from PrivateRowChronologyCm
 abbrev Local := CompactSourcePlanCm.Tape
 abbrev Tape := Local ⊕ Unit
 
-def bank (localState : Store Local Cell) (ledger : List Cell) : Store Tape Cell
+@[expose] def bank (localState : Store Local Cell) (ledger : List Cell) : Store Tape Cell
   | .inl i => localState i
   | .inr () => ledger
 
@@ -47,7 +52,7 @@ def block :=
   (localLink.subcall CorrectedArchiveBookMountCm.block).seq
     (Rational.Branch.choose keep write idle)
 
-def fee (s : Store FreshSetupEntryCm.Tape Cell) (r : Request) :=
+@[expose] def fee (s : Store FreshSetupEntryCm.Tape Cell) (r : Request) :=
   CorrectedArchiveBookMountCm.mountFee s
     (TreeIO.bill CorrectedArchiveBookMountCm.program
       (CorrectedArchiveBookMountCm.input (CorrectedArchiveBookMountCm.savedBook r) r.archive)
@@ -88,7 +93,7 @@ theorem appended (s : Store FreshSetupEntryCm.Tape Cell) (r : Request) (ledger :
     (written s (frame r) ledger)
   exact mounted.seq stored
 
-def stream (records : List CorrectedPrivateSurveyCm.Public) :=
+@[expose] def stream (records : List CorrectedPrivateSurveyCm.Public) :=
   Packing.batch CorrectedPrivateSurveyCm.input (records.map Sum.inr)
 
 theorem appended_archive (s : Store FreshSetupEntryCm.Tape Cell) (r : Request)

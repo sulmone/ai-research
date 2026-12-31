@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapePackWire
+module
+
+public import BitTapePackWire
+import all BitTapePackWire
+
+public section
 
 /-! Pair two physical serialized trees by the tree codec's leading
 pair bit and the exact concatenation of the children. -/
@@ -14,7 +19,7 @@ private def pairBit (_ : View Once.Port Cell) : Once.Port → Cmd Cell
 
 def block := Wire.Cat.block.seq (Order.Control.one pairBit)
 
-def fee (a : T) := 2*width a+2+1+1
+@[expose] def fee (a : T) := 2*width a+2+1+1
 
 theorem exec (a b : T) :
     block.Exec (Once.bank (tape a) (tape b)) (Once.bank [] (tape (.pair a b))) (fee a) := by

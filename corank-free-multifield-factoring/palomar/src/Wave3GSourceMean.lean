@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GOneFieldHit
+module
+
+public import Wave3GOneFieldHit
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceMean

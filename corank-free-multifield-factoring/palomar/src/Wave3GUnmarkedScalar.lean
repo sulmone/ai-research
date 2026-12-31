@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import OriginalMainScalarObservation
-import AuxiliaryFiniteTransfer
+module
+
+public import OriginalMainScalarObservation
+public import AuxiliaryFiniteTransfer
+import all OriginalMainScalarObservation
+import all AuxiliaryFiniteTransfer
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GUnmarkedScalar

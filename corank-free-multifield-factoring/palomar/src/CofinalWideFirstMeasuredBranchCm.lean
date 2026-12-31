@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstErasureLawCm
-import ReachedCRTAdaptiveCompactCm
+module
+
+public import CofinalWideFirstErasureLawCm
+public import ReachedCRTAdaptiveCompactCm
+
+@[expose] public section
 
 /-! The native short tag and the earlier Wide-first loss use the same
 executed erasure mask and chronological retained count. -/

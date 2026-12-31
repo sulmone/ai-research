@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMatchedOrdinaryCm
-import BitYLocalAccess
+module
+
+public import BulkMatchedOrdinaryCm
+public import BitYLocalAccess
+import all BitYLocalAccess
+
+@[expose] public section
 
 /-! Identify the original ordinary report behind a selected reached bulk tree. -/
 noncomputable section

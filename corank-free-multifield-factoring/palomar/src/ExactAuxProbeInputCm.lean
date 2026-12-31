@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryFromPlanCm
-import FreshAuxSetupFromGeometryCm
+module
+
+public import AuxiliaryFromPlanCm
+public import FreshAuxSetupFromGeometryCm
+
+public section
 
 /-! Lower the reached auxiliary probe packet to the live probe header
 and physical countdown. The saved geometry and band plan stay resident. -/
@@ -17,12 +21,12 @@ set_option maxHeartbeats 3500000
 abbrev Source := AuxiliaryFromPlanCm.Tape
 abbrev Tape := Source ⊕ (Pair.Port ⊕ Unit)
 
-def bank (m : Store Source Cell) (p : Store Pair.Port Cell) (clock : List Cell) : Store Tape Cell :=
+@[expose] def bank (m : Store Source Cell) (p : Store Pair.Port Cell) (clock : List Cell) : Store Tape Cell :=
   Sum.elim m (Sum.elim p (fun _ => clock))
 
-def packetPort : Tape := .inl (.inl .probe)
-def prepPort : Tape := .inr (.inl .first)
-def clockPort : Tape := .inr (.inr ())
+@[expose] def packetPort : Tape := .inl (.inl .probe)
+@[expose] def prepPort : Tape := .inr (.inl .first)
+@[expose] def clockPort : Tape := .inr (.inr ())
 
 private def probePort : ProbePreparationPortsCm.Tape → Tape
   | .inl .x => packetPort
@@ -40,16 +44,16 @@ private def wire := injection probePort probePort_inj
 
 def block := wire.subcall ProbePreparationPortsCm.block
 
-def degree (p : CofinalAuxInputCm.Plan) := Wave3GExactAuxDegree.degree p.N - 2
-def cutoff (_ : CofinalAuxInputCm.Plan) := 1
-def fuel (p : CofinalAuxInputCm.Plan) := FixedCompactProbeBudgetCm.fuel p.N
+@[expose] def degree (p : CofinalAuxInputCm.Plan) := Wave3GExactAuxDegree.degree p.N - 2
+@[expose] def cutoff (_ : CofinalAuxInputCm.Plan) := 1
+@[expose] def fuel (p : CofinalAuxInputCm.Plan) := FixedCompactProbeBudgetCm.fuel p.N
 
-def start (m : Store Source Cell) := bank m RunBandPlanCm.emptyPair []
-def afterNumbers (N d A clock : ℕ) (m : Store Source Cell) :=
+@[expose] def start (m : Store Source Cell) := bank m RunBandPlanCm.emptyPair []
+@[expose] def afterNumbers (N d A clock : ℕ) (m : Store Source Cell) :=
   bank m (Pair.setup [] [] (ProbeBookEntryCm.inputPrefix N d A)
     (Compact.bin clock)) (Arena.tally clock)
 
-def after (p : CofinalAuxInputCm.Plan) (m : Store Source Cell) :=
+@[expose] def after (p : CofinalAuxInputCm.Plan) (m : Store Source Cell) :=
   afterNumbers p.N (degree p) (cutoff p) (fuel p) m
 
 theorem prepared_numbers (N d A clock : ℕ) (m : Store Source Cell)

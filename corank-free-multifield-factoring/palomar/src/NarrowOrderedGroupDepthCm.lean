@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOrderedGroupReaderCm
-import NarrowGroupWireFareCm
-import RelaxedTerminalReaderCm
-import SmallFactorStreamedGuarantee
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOrderedGroupReaderCm
+public import NarrowGroupWireFareCm
+public import RelaxedTerminalReaderCm
+public import SmallFactorStreamedGuarantee
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedTerminalReaderCm
+import all SmallFactorStreamedGuarantee
+import all NarrowGroupWireFareCm
+
+@[expose] public section
 
 /-! The actual grouped native charge pays for the longest path of the
 exact analytical reader. The same finite bound therefore gives a

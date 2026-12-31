@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueBookCm
-import WideMainJobQueueCm
+module
+
+public import WideReachedQueueBookCm
+public import WideMainJobQueueCm
+
+@[expose] public section
 
 /-! Run the reached wide queue on one finite prefix and retain the
 complete ordered replies, including explicit misses and factors. -/

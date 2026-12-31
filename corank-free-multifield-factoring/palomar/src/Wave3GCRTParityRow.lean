@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTParityLabels
-import MaterializedRecordEncoder
+module
+
+public import Wave3GCRTParityLabels
+public import MaterializedRecordEncoder
+
+public section
 
 noncomputable section
 
@@ -22,18 +26,18 @@ structure Request where
   archive : Archive
   other : List (Entry Column)
 
-noncomputable def input (r : Request) : T :=
+@[expose] noncomputable def input (r : Request) : T :=
   .pair r.archive.tree (BitYFlag.pack columnCode r.other)
 
-noncomputable def room (r : Request) : ℕ :=
+@[expose] noncomputable def room (r : Request) : ℕ :=
   (BitFlagScan.walk BitFlagScan.pair r.archive.rational.factors).bits +
     r.archive.field.size + r.other.length + (r.other.map (fun p=>(columnCode p.1).size)).sum + 1
 
-def entries (r : Request) : List (Entry Column) := reportEntries r.archive ++ r.other
+@[expose] def entries (r : Request) : List (Entry Column) := reportEntries r.archive ++ r.other
 
-noncomputable def flags (r : Request) := SparseParityRuns.flags columnCode (entries r)
+@[expose] noncomputable def flags (r : Request) := SparseParityRuns.flags columnCode (entries r)
 
-noncomputable def codes (r : Request) := (flags r).map columnCode
+@[expose] noncomputable def codes (r : Request) := (flags r).map columnCode
 
 private theorem archiveFast : Fast input room (fun r=>r.archive.tree) :=
   (Fast.input (e:=input) (w:=room)).left

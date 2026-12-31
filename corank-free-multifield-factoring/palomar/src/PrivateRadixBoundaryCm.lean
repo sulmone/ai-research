@@ -1,4 +1,8 @@
-import PrivateRadixQueriesCm
+module
+
+public import PrivateRadixQueriesCm
+
+public section
 
 /-! Read even boundary keys from the actual chronological observation
 stream and turn them into low-first radix table records. -/
@@ -15,7 +19,7 @@ private inductive Phase where
   | row | digits (keep : Bool) | separator | payload | close | done
   deriving DecidableEq, Fintype
 
-def bank (source reverse : List Cell) : Store Bool Cell
+@[expose] def bank (source reverse : List Cell) : Store Bool Cell
   | false => source
   | true => reverse
 
@@ -42,9 +46,9 @@ private def rule : Rule Bool Cell Phase
 
 private def scan := (Sweep.identity Bool).call rule .row .done (fun _ => rfl)
 
-def visible (w k : ℕ) : Bool := !((low k w).head?.getD false)
+@[expose] def visible (w k : ℕ) : Bool := !((low k w).head?.getD false)
 
-def rows (w : ℕ) (ids : List ℕ) : List BitTape.Row :=
+@[expose] def rows (w : ℕ) (ids : List ℕ) : List BitTape.Row :=
   (ids.filter (visible w)).map (fun k => (k,[true]))
 
 private theorem keepDigits (word : List Bool) (source dest : List Cell) :
@@ -108,7 +112,7 @@ private theorem word_run (word : List Bool) (source dest : List Cell) :
       have enlarged := ran.mono (show 1 + (word.length+1) ≤ (true::word).length+5 by simp; omega)
       exact enlarged
 
-def price (w q : ℕ) := q*(w+5)+1
+@[expose] def price (w q : ℕ) := q*(w+5)+1
 
 private theorem scans (w : ℕ) (ids : List ℕ) (dest : List Cell) :
     Runs rule .row (bank (Tickets.plain w ids) dest) .done

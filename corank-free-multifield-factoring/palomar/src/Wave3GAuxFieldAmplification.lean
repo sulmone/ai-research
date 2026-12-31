@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CoppersmithConstants
-import LatePrivateCutoffs
+module
+
+public import CoppersmithConstants
+public import LatePrivateCutoffs
+import all LatePrivateCutoffs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAuxFieldAmplification

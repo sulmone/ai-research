@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedUnmarkedPair
-import Wave3GMainRetimedNearPair
-import Wave3GMainRetimedFarPair
+module
+
+public import Wave3GMainRetimedUnmarkedPair
+public import Wave3GMainRetimedNearPair
+public import Wave3GMainRetimedFarPair
+import all Wave3GTerminalLaw
+
+@[expose] public section
 
 /-! Pay the ideal pair tails directly on the retimed unmarked
 coefficient tape, including its completed sampler convention. -/
@@ -48,7 +53,7 @@ theorem price :
   have growth := mul_le_mul dl dl' (exp_pos _).le ((exp_pos _).le.trans dl)
   have debt : 2*exp (-((N.size:ℝ)^10))≤d*d'*(D N)^(-8*IntegerInputScales.B N) := by
     have r := rpow_nonneg (zero_le_one.trans geo.1) (-8*IntegerInputScales.B N)
-    have small : 2*exp (-((N.size:ℝ)^10))≤16*(1:ℝ)*exp (-((N.size:ℝ)^10)) :=
+    have small : 2*exp (-((N.size:ℝ)^10))≤16*((1:ℕ):ℝ)*exp (-((N.size:ℝ)^10)) :=
       mul_le_mul_of_nonneg_right (by norm_num) (exp_pos _).le
     exact small.trans (paid.trans (mul_le_mul_of_nonneg_right (by simpa only [pow_two] using growth) r))
   calc

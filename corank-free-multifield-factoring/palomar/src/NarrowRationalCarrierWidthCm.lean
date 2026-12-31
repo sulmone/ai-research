@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowUniformCarrierWidthCm
-import NarrowGroupedStripGenerateCm
+module
+
+public import NarrowUniformCarrierWidthCm
+public import NarrowGroupedStripGenerateCm
+
+@[expose] public section
 
 /-! The accepted marked quotient bounds the literal factor report.
 Clipping retains this width proof for precisely the rows the grouped

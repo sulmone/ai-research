@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSharedUnitSpillCm
-import Wave3GFloorReductionCm
+module
+
+public import Wave3GSharedUnitSpillCm
+public import Wave3GFloorReductionCm
+
+@[expose] public section
 
 /-! Union bound combining the non-unit spill and the early-fibre spill
 within the `(3 / 50) * prob admit` reconstruction spill budget. -/

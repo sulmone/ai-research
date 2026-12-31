@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import InitialMainSignedLedgerCm
-import HistoryDemandSurveyCm
-import BulkMarkedReportBatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import InitialMainSignedLedgerCm
+public import HistoryDemandSurveyCm
+public import BulkMarkedReportBatchCm
+public import Batteries.Tactic.OpenPrivate
+import all BulkMarkedReportBatchCm
+
+public section
 
 /-! Project the numbered Main receipts from the actual signed archive.
 The bulk and history demand readers use the same reverse receipt stream. -/
@@ -22,7 +27,7 @@ private def serialize := T.app (.literal (.pair TreeIO.write .nil))
 private def body := ((append serialize (.literal (Walk.cells [.last]))).mk T.arg.snd).mk
   (.literal (.bit false))
 def program : T := .pair body .nil
-def visit (receipt : T) := 120*(TreeIO.width receipt+1)+50
+@[expose] def visit (receipt : T) := 120*(TreeIO.width receipt+1)+50
 
 theorem counted {N : ℕ} (lo hi : ℕ) (r : ReachedRow N) :
     Call program (.pair (r.output 0 lo hi) .nil)
@@ -49,7 +54,7 @@ theorem counted {N : ℕ} (lo hi : ℕ) (r : ReachedRow N) :
 
 def scan := (Walk.once program).loop .src
 
-def fits {N : ℕ} (lo hi M : ℕ) (rs : List (ReachedRow N)) :=
+@[expose] def fits {N : ℕ} (lo hi M : ℕ) (rs : List (ReachedRow N)) :=
   ∀ r∈rs, visit (r.receipt lo hi)≤M ∧ TreeIO.width (r.output 0 lo hi)≤M ∧
     TreeIO.width T.nil≤M ∧ (segment (r.receipt lo hi)).length≤M
 

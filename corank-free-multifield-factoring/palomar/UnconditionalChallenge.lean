@@ -1,12 +1,20 @@
 /- SPDX-License-Identifier: MIT -/
 /- Statement adapted from Adam Brown's CompleteFactorisation20261216 (commit 1579061e78f399910ec944f75ad725a1e97ef60c),
    Copyright (c) 2026 Adam Brown; see LICENSE-MIT and ../NOTICE for full MIT license terms. -/
-import BitTapeRecord
-import BitTapePhysical
-import BitZOutput
-import BitZFair
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Order.LiminfLimsup
+module
+
+public import BitTapeRecord
+public import BitTapePhysical
+public import BitZOutput
+public import BitZFair
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Order.LiminfLimsup
+import all BitTapeRecord
+import all BitTapePhysical
+import all BitZOutput
+import all BitZFair
+
+@[expose] public section
 
 /-! The standalone factorisation statement at the Coppersmith coefficient.
 The tape and probability definitions are shared with the staged challenge. -/

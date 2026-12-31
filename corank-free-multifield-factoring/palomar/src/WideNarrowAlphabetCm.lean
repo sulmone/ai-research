@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideGeometryCm
-import AuxiliaryPrintedScales
+module
+
+public import RetimedWideGeometryCm
+public import AuxiliaryPrintedScales
+import all AuxiliaryPrintedScales
+
+@[expose] public section
 
 /-! The wide rational cutoff lies inside the exact narrow band ceiling,
 even though the two field degrees round their alphabets differently. -/

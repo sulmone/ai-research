@@ -1,5 +1,9 @@
-import WideAuxSignedCm
-import MainSettledProbeCountCm
+module
+
+public import WideAuxSignedCm
+public import MainSettledProbeCountCm
+
+@[expose] public section
 
 /-! The wide source carries one restored high rational key. Removing
 that tag from its correction produces a signed replacement for the

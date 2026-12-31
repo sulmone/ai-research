@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowAlgebraicReaderReachedCm
-import NarrowReportMissCm
+module
+
+public import NarrowAlgebraicReaderReachedCm
+public import NarrowReportMissCm
+
+@[expose] public section
 
 /-! Pay only demanded smooth reports in the exact field reader. The
 same fair word supplies all report records via their unused suffixes. -/

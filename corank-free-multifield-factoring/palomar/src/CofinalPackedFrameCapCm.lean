@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateArchiveCapCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateArchiveCapCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateArchiveCapCm
+
+@[expose] public section
 
 /-! Apply the same physical prefix cap to the successful Main frames. -/
 noncomputable section

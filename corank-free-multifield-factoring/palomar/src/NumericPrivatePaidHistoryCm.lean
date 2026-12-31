@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePaidEntryCm
-import NumericPrivatePaidAcquisitionCm
-import NumericPrivatePaidFactorCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivatePaidEntryCm
+public import NumericPrivatePaidAcquisitionCm
+public import NumericPrivatePaidFactorCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateAcquisitionCm
+
+@[expose] public section
 
 /-! Deliver exact physical witnesses for both private history outcomes on
 the literal packed source, with the complete reached screen charges. -/

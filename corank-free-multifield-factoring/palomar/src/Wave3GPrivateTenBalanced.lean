@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenVisit
-import PrivateWindowOrderedCharge
-import PrivateWindowNorms
-import KalaiPhysicalFilter
+module
+
+public import Wave3GPrivateTenVisit
+public import PrivateWindowOrderedCharge
+public import PrivateWindowNorms
+public import KalaiPhysicalFilter
+import all PrivateWindowOrderedCharge
+import all PrivateWindowNorms
+import all KalaiPhysicalFilter
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenBalanced

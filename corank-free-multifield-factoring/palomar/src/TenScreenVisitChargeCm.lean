@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenNumericSupplyCm
-import Wave3GPrivateTenCenteredVisit
+module
+
+public import TenScreenNumericSupplyCm
+public import Wave3GPrivateTenCenteredVisit
+
+@[expose] public section
 
 /-! A reached numerical visit implies the earlier analytical quota
 events on its original norm. This identifies the visit ceiling with

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenPaidDebit
+module
+
+public import Wave3GPrivateTenPaidDebit
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenPaidCapture

@@ -1,10 +1,39 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampledWideFirstCoreCm
-import CofinalWideFirstEarlyFactorCm
-import ScheduledPrivateOversampleEntryCm
-import NumericPrivateEarlyFactorCm
-import CofinalPrivateEarlyPreludeCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalWideFirstEarlyFactorCm
+public import ScheduledPrivateOversampleEntryCm
+public import NumericPrivateEarlyFactorCm
+public import CofinalPrivateEarlyPreludeCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateThenSetupCm
+import all PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+import all CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+import all CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+public import CompactCheckedEpilogueCm
+import all CompactCheckedEpilogueCm
+import all CofinalNativePrivateLandingCm
+import all PrivateEarlyDispatchCm
+import all CofinalWideSetupCm
+import all CofinalGroupedAuxCm
+import all CofinalMainResidentFeedCm
+import all CofinalMainSignedContextCm
+import all RelaxedTerminalReaderCm
+import all CofinalClockedGuardCm
+import all NumericPrivateOversampleEntryCm
+import all CofinalNarrowWideStageCm
+import all CompactFactorReturnCm
+import all TenScreenScheduledSlotCm
+
+public section
 
 /-! Lift an early private factor from `ScheduledPrivateOversampleEntryCm.block`
 through the oversampled native opening and `CofinalOversampledWideFirstCoreCm`.
@@ -21,11 +50,13 @@ open CofinalWinningDriverCm (Tape Aux Main mainPort mainCompact inputPort)
 open CofinalMainSignedSchedulerCm (preludePort beforeMain)
 open CofinalPrivateEarlyPreludeCm (preludeBank privateBank compactAt grouped_not_admitted)
 open CofinalWideFirstEarlyFactorCm (preludeInput candidateWork winningWork)
-open private privateLink idle from PrivateThenSetupCm
-open private front aux stopped from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open private idle from PrivateThenSetupCm
+open GroupedAuxAfterMainCm (front aux)
+open private stopped from GroupedAuxAfterMainCm
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (firstRest groupedRest preludeRest mainRest)
 open private publicOrPrivate from CofinalWinningDriverCm
 open private decoded_output from CompactCheckedEpilogueCm
 
@@ -34,7 +65,7 @@ set_option maxRecDepth 40000
 set_option maxHeartbeats 8800000
 set_option synthInstance.maxSize 175000
 
-private def firstBlock : Draw.Block PrivateThenSetupCm.Tape :=
+@[expose] def firstBlock : Draw.Block PrivateThenSetupCm.Tape :=
   (privateLink.drawSub ScheduledPrivateOversampleEntryCm.block).seq firstRest
 
 private def groupedBlock : Draw.Block GroupedAuxAfterMainCm.Tape :=

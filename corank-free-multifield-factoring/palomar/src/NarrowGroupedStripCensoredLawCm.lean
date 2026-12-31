@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripRationalSoundCm
+module
+
+public import NarrowGroupedStripRationalSoundCm
+
+@[expose] public section
 
 /-! Use the measured source count and both actual bulk parity counts
 in the scheduled Lane 2 miss bound. Both parity walks share the

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowNonemptyShellDebit
-import NarrowBandTargetCoverageCm
+module
+
+public import NarrowNonemptyShellDebit
+public import NarrowBandTargetCoverageCm
+
+@[expose] public section
 
 /-! Transport a nonempty clean shell witness to the original native
 target ticket, using the same field coefficients and source point. -/

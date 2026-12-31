@@ -1,6 +1,16 @@
-import MainSettledReadCm
-import MainResidentDispatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainSettledReadCm
+public import MainResidentDispatchCm
+public import Batteries.Tactic.OpenPrivate
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+public import FreshSetupPhaseCm
+import all FreshSetupPhaseCm
+import all MainSettledReadCm
+import all MainSettledSettingCm
+
+public section
 
 /-! Mount the fixed Main accessor directly on the completed physical
 setup. The opening address, coefficient field and probe vector all
@@ -29,7 +39,7 @@ set_option maxHeartbeats 3500000
 variable {N n k m Q r fields A D K B : ℕ} [NeZero N]
 variable (P : FieldSlot m → Proposal N n) (x : LateUniformProbeFamily.Tuple P)
 
-def settled (m : Store BitTape.Compact.Stack Cell) (a b : List Cell)
+@[expose] def settled (m : Store BitTape.Compact.Stack Cell) (a b : List Cell)
     (N n Q r : ℕ) (seed : T) (probeBits : List Bool) (rows : List T) : FreshSetupEntryCm.Tape → List Cell :=
   FreshSetupEntryCm.bank m
     (FreshSetupPhaseCm.output (SharedSlotTapeCm.header N n Q r seed)

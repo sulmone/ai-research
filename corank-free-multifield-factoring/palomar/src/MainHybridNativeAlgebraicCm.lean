@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridMarkedGateCm
+module
+
+public import MainHybridMarkedGateCm
+
+@[expose] public section
 
 /-! The algebraic quota uses the actual genus report at an ordinary
 frame and the actual combined report at a fast frame. -/

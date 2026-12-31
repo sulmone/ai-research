@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateCompletedOuterRateCm
-import FixedCofinalParametersCm
-import ScheduledNativeClockCm
+module
+
+public import NumericPrivateCompletedOuterRateCm
+public import FixedCofinalParametersCm
+public import ScheduledNativeClockCm
+
+public section
 
 /-! Instantiate the outer private rates at the actual numerical cofinal
 plan and selected packed clock, whose rates are constant in the modulus. -/
@@ -18,10 +22,10 @@ open scoped Topology
 set_option maxRecDepth 35000
 set_option maxHeartbeats 6300000
 
-def B (p : Parameters) := ScheduledThresholdCm.coefficient p.base.numerator p.base.denominator
-def ζ (p : Parameters) := ScheduledThresholdCm.coefficient p.slack.numerator p.slack.denominator
+@[expose] def B (p : Parameters) := ScheduledThresholdCm.coefficient p.base.numerator p.base.denominator
+@[expose] def ζ (p : Parameters) := ScheduledThresholdCm.coefficient p.slack.numerator p.slack.denominator
 
-def data (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (positive : 0 < N) :
+@[expose] def data (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (positive : 0 < N) :
     NumericPrivateOuterRateCm.Data :=
   ⟨privateQuery p N positive,knobs,probe,rest,padding,cutoff k N⟩
 
@@ -84,7 +88,7 @@ structure Completed (p : Parameters) (N : ℕ) where
   visits : List (ScheduledPrivateTraceCm.Visit seed)
   length : visits.length ≤ raw (privateQuery p N positive)
 
-def completed (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (witness : Completed p N) :
+@[expose] def completed (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (witness : Completed p N) :
     NumericPrivateCompletedOuterRateCm.Data :=
   ⟨data p knobs probe rest k padding N witness.positive,witness.seed,witness.visits,witness.length⟩
 

@@ -1,11 +1,26 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage3ExecPackCm_draft
-import Wave3GConcreteGoldenStage4ExecPackCm_draft
-import NarrowOddHistoryCallbackCm
-import WideDirectReturnedColumnsCm
-import CofinalCRTMultiRulesCm
-import CofinalOddArchiveRootReceiptCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage3ExecPackCm_draft
+public import Wave3GConcreteGoldenStage4ExecPackCm_draft
+public import NarrowOddHistoryCallbackCm
+public import WideDirectReturnedColumnsCm
+public import CofinalCRTMultiRulesCm
+public import CofinalOddArchiveRootReceiptCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalCRTResidentContextsCm
+import all CofinalCRTResidentContextsCm
+public import ReachedNarrowCRTArchiveRulesCm
+import all ReachedNarrowCRTArchiveRulesCm
+public import AuxiliaryReturnedProduct
+import all AuxiliaryReturnedProduct
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+
+public section
 
 /-! Concrete Stage-3 -> Stage-4 Execution Instantiation (`Wave3GConcreteGoldenExecInstCm`):
 Bridges `Wave3GConcreteGoldenStage3ExecPackCm` (`stage3_exec_to_mixed`,
@@ -104,17 +119,16 @@ open Wave3GConcreteGoldenStage4ExecPackCm
 open private numericSlot countBody from CofinalCRTResidentContextsCm
 open private atom_residue ordered from ReachedNarrowCRTArchiveRulesCm
 open private atomProduct from AuxiliaryReturnedProduct
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40500
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 180000
 
 local instance : DecidableEq Tape := Classical.decEq _
@@ -132,7 +146,7 @@ attribute [local irreducible]
 
 /-- Step budget covering `Call (CofinalCRTResidentContextsCm.counts body) (num (slotID j))`
 for every slot `j : FieldSlot (m + 2)` when `BitYFlag.Ready F body columns` holds. -/
-def concreteCountCall (m columns : ℕ) : ℕ :=
+@[expose] def concreteCountCall (m columns : ℕ) : ℕ :=
   columns + 15 * (m + 3).size + 60
 
 /-- Evaluate `CofinalCRTResidentContextsCm.counts body` on `num (slotID j)` for any slot `j`. -/
@@ -164,7 +178,7 @@ theorem counts_call_of_ready {N m columns : ℕ}
     exact (s.count.run hOuter hSlot).mono (by unfold concreteCountCall; omega)
 
 /-- Per-slot polynomial degree matching `concreteFamilyOfOpened setupOut`. -/
-def concreteSourceDegree
+@[expose] def concreteSourceDegree
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -178,7 +192,7 @@ def concreteSourceDegree
       (fun j1 => Fin.cases (nGrp (u * v)) (fun _ => nGrp (u * v)) j1) i
 
 /-- Per-slot `Proposal` family matching `concreteFamilyOfOpened setupOut`. -/
-def concreteSourceFields
+@[expose] def concreteSourceFields
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -200,7 +214,7 @@ def concreteSourceFields
       i
 
 /-- Per-slot `LateUniformProbeFamily.Tuple` matching `concreteMergedBook setupOut`. -/
-def concreteSourceProbes
+@[expose] def concreteSourceProbes
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -277,7 +291,7 @@ theorem concreteSourceBook_eq
 /-- Construct `MainExpandedFlagsCm.Mounted cfg a` automatically for any slot `j` whenever `cfg`
 is the post-mixed resident probe header `(concreteMergedBook setupOut).left.left` +
 `CofinalCRTResidentContextsCm.counts body` with `concreteCountCall ≤ cfg.cost`. -/
-def concreteMountedOfSlot
+@[expose] def concreteMountedOfSlot
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -315,7 +329,7 @@ def concreteMountedOfSlot
 /-! ### Automatic `OrderedPhysicalPeelCm.Fits` & `MixedExpandedFlagsCm.Trace` Builders -/
 
 /-- Exact maximum step width/fee encountered while peeling `row` across `steps`. -/
-def peelStepMax {Atom : Type} (encode : Atom → T) :
+@[expose] def peelStepMax {Atom : Type} (encode : Atom → T) :
     List (Rule Atom) → Row Atom → ℕ
   | [], _ => 0
   | r :: rs, row =>
@@ -353,7 +367,7 @@ theorem peelFits_of_peelStepMax_le {Atom : Type} (encode : Atom → T) :
 
 /-- Exponent-independent routing witness on `sa : StampedAtom` (preserved across `peel` by
 `CofinalCRTPeeledAtomSupportCm.preserved`!). -/
-def StampRouted (c : MixedExpandedFlagsCm.Resident) (sa : StampedAtom) : Prop :=
+@[expose] def StampRouted (c : MixedExpandedFlagsCm.Resident) (sa : StampedAtom) : Prop :=
   (sa.ordinal < c.base ∧ sa.field = 0 ∧
     Nonempty (MainExpandedFlagsCm.Mounted c.mixed (sa, 1))) ∨
   (c.base ≤ sa.ordinal ∧ c.wideBase ≤ sa.ordinal ∧ sa.field = 1 ∧
@@ -533,7 +547,7 @@ theorem narrow_rules_stampRouted (c : MixedExpandedFlagsCm.Resident) (maxField :
 
 /-- Automatic scalar window limit satisfying `scalarRoom`, `scalarContext`, and `scalar` for every
 `r ∈ original` (so `concreteRecoverFit` holds with ZERO extra hypotheses!). -/
-def concreteWindowsLimit (N : ℕ) (big : 1 < N) (field lo hi : ℕ)
+@[expose] def concreteWindowsLimit (N : ℕ) (big : 1 < N) (field lo hi : ℕ)
     (original : List (ReachedRow N)) : ℕ :=
   max (N.size + 2)
     (max (TreeIO.width (num N.size))
@@ -605,7 +619,7 @@ theorem readyPeelFits_nil (limit : ℕ) (signed : Row StampedAtom) :
 /-- Concrete `peelLimit` discharging `OrderedPhysicalPeelCm.Fits atomTree peelLimit allRules row`
 for every kept row via `peelFits_of_peelStepMax_le atomTree` once `ReachedMixedLedgerCm.lean`
 opens `PhysicalSignedPeelingCm.atomTree`! -/
-def concretePeelLimit {N : ℕ}
+@[expose] def concretePeelLimit {N : ℕ}
     (allRules : List (Rule StampedAtom))
     (kept : List (ReachedRow N)) : ℕ :=
   kept.foldr (fun (r : ReachedRow N) (acc : ℕ) =>
@@ -1090,7 +1104,7 @@ private theorem narrowWords_atom_mem :
 at `base = rowCount`, `wideBase = WideAuxJobInputCm.origin rowCount (u * v)`,
 `book = (concreteMergedBook setupOut).left.left`, `counts = CofinalCRTResidentContextsCm.counts body`,
 and `archive = NarrowOddCertificateSurveyCm.rows pastItems ++ NarrowOddCertificateSurveyCm.rows frontItems`. -/
-def concreteProbesOfOpened
+@[expose] def concreteProbesOfOpened
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}

@@ -1,6 +1,42 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec4Cm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec4Cm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedPublicBlockReaderCm
+import all CofinalNarrowWideStageCm
+public import NarrowWideDirectRecoveryCm
+import all RetainedScalarViewCm
+import all MainTerminalSurveyFormatCm
+public import CofinalNativePrivateLandingCm
+import all WideEnumeratedReachedPrefixCm
+import all CofinalWinningPostNarrowCm
+import all NarrowWideDirectRecoveryCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateThenSetupCm
+import all SignedViewPayloadCm
+import all CofinalWinningDriverCm
+import all MainPaidSignedLedgerCm
+import all RelaxedTerminalReaderCm
+import all GroupedAuxAfterMainCm
+import all CofinalWideFirstMixedCm
+import all Wave3GCRTTerminalParity
+import all WideNarrowReceiptCm
+import all CofinalFreshAuxCm
+import all CofinalWideSetupCm
+import all FreshAuxAfterMainCm
+import all ExpandedRadixRecoveryCm
+import all CofinalMainSignedContextCm
+import all WideEnumeratedContextCodecCm
+import all MainCofinalTailNoiseMountCm
+import all CompletedChronologicalRecoveryCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all LedgerBatchFeed
+import all SharedSlotTapeCm
+import all MainCofinalNoiseMountCm
+import all ExactAuxJobCodecCm
+
+@[expose] public section
 
 /-! Section 5 of `TopHelperCm`:
 1. `drawSub_exec_proj`, `drawBlock_exec_coins_unique`, and `wideRun_coins_unique`: coin-list
@@ -115,16 +151,16 @@ open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec4Cm
 
 open private follow terminal_read from ReachedPublicBlockReaderCm
 open private recovery from CofinalNarrowWideStageCm
-open private wide from NarrowWideDirectRecoveryCm
+open NarrowWideDirectRecoveryCm (wide)
 open private payload triples tail from RetainedScalarViewCm
 open private frameFast from MainTerminalSurveyFormatCm
-open private searchStart from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart)
 
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 2800000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 

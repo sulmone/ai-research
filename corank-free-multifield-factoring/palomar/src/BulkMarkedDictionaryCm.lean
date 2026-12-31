@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkReportCutoffCm
-import BitYReconstructEncounterNumbers
-import BitYTrie
+module
+
+public import BulkReportCutoffCm
+public import BitYReconstructEncounterNumbers
+public import BitYTrie
+import all BitYReconstructEncounterNumbers
+import all BitYTrie
+
+public section
 
 /-! Store a validated bulk report at its field, prime and slope key.
 The trie can keep any valid witness when the same key occurs again. -/
@@ -16,7 +22,7 @@ open BitYReconstructEncounter (pairCode pair_run arith)
 set_option maxRecDepth 30500
 set_option maxHeartbeats 4800000
 
-def key (l : Label) := Nat.pair l.field (Nat.pair l.prime l.slope)
+@[expose] def key (l : Label) := Nat.pair l.field (Nat.pair l.prime l.slope)
 
 theorem key_injective : Function.Injective key := by
   intro l r same
@@ -31,9 +37,9 @@ theorem key_injective : Function.Injective key := by
 
 private def encode (x : T) := pairCode x.fst (pairCode x.snd.fst x.snd.snd)
 
-def room (l : Label) := l.field.size+l.prime.size+l.slope.size+(Nat.pair l.prime l.slope).size
+@[expose] def room (l : Label) := l.field.size+l.prime.size+l.slope.size+(Nat.pair l.prime l.slope).size
 
-def encodeFee (l : Label) (visits : ℕ) := 36*visits+90+5*arith (room l)
+@[expose] def encodeFee (l : Label) (visits : ℕ) := 36*visits+90+5*arith (room l)
 
 private theorem encoded {x ρ : T} {visits : ℕ} {l : Label}
     (a : Within x ρ l.tree visits) :
@@ -42,7 +48,7 @@ private theorem encoded {x ρ : T} {visits : ℕ} {l : Label}
   have whole := pair_run a.left p (W:=room l) (by unfold room; omega) (by unfold room; omega)
   exact whole.mono (by unfold encodeFee; omega)
 
-def store (dict : T) (lo : ℕ) (tag : Label) (r : Archive) :=
+@[expose] def store (dict : T) (lo : ℕ) (tag : Label) (r : Archive) :=
   if BulkReportCutoffCm.bounded lo r.algebraic.factors
   then BitYTrie.write dict (key tag) (.pair r.tree .nil)
   else dict
@@ -71,10 +77,10 @@ private def putBody : T :=
 def put : T := .pair putBody .nil
 def putBlock := TreeIO.body put
 
-def putInput (dict : T) (lo : ℕ) (tag : Label) (r : Archive) : T :=
+@[expose] def putInput (dict : T) (lo : ℕ) (tag : Label) (r : Archive) : T :=
   .pair r.tree (.pair tag.tree (.pair (num lo) dict))
 
-def putFee (lo : ℕ) (tag : Label) (r : Archive) :=
+@[expose] def putFee (lo : ℕ) (tag : Label) (r : Archive) :=
   BulkReportCutoffCm.fee lo r.algebraic.factors+encodeFee tag 4+50*(key tag).size+110
 
 theorem put_counted (dict : T) (lo : ℕ) (tag : Label) (r : Archive) :
@@ -111,7 +117,7 @@ private def getBody : T :=
 
 def get : T := .pair getBody .nil
 def getBlock := TreeIO.body get
-def getFee (l : Label) := encodeFee l 3+30*(key l).size+55
+@[expose] def getFee (l : Label) := encodeFee l 3+30*(key l).size+55
 
 theorem get_counted (dict : T) (tag : Label) :
     Call get (.pair dict tag.tree) (.pair (BitYTrie.read dict (key tag)) (.bit true)) (getFee tag) := by

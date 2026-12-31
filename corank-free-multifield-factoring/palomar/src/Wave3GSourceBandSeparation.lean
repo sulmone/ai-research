@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryPrintedScales
+module
+
+public import AuxiliaryPrintedScales
+import all AuxiliaryPrintedScales
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceBandSeparation

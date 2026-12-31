@@ -1,8 +1,21 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNativeFieldFamilyCm
-import CofinalPostNarrowRecipeSlotsCm
-import MixedResidentFamilyCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalNativeFieldFamilyCm
+public import CofinalPostNarrowRecipeSlotsCm
+public import MixedResidentFamilyCm
+public import Batteries.Tactic.OpenPrivate
+public import ReachedSignedEvaluatorCm
+public import PrivateMixedRecoveryTailCm
+import all PrivateMixedRecoveryTailCm
+import all MixedFamilyRouteCm
+import all ResidentAcceptedFamilyCm
+import all CappedPrivateFirstBandCm
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
+import all ReachedSignedViewRowCm
+
+public section
 
 /-! Route the three physically emitted field families once. The recipe
 loader and rational evaluator receive the same resulting family tree. -/
@@ -11,7 +24,7 @@ namespace CofinalCRTResidentContextsCm
 
 open BitTape BitXCode BitYCost
 open TreeIO (tape state)
-open private metadata from ReachedSignedEvaluatorCm
+open ReachedSignedEvaluatorCm (metadata)
 open private rationalAt from PrivateMixedRecoveryTailCm
 open CofinalPrepareReceiptsCm (recoveryAt)
 open CofinalWidePortsMountCm (Tape)
@@ -20,7 +33,7 @@ set_option autoImplicit false
 set_option maxRecDepth 39500
 set_option maxHeartbeats 8800000
 
-def input (N budget k : ℕ) (a b c main wide narrow : T) : T :=
+@[expose] def input (N budget k : ℕ) (a b c main wide narrow : T) : T :=
   .pair (num N) (.pair (num budget) (.pair (num k)
     (.pair a (.pair b (.pair c (MixedProbeBooksCm.input main wide narrow))))))
 
@@ -32,7 +45,7 @@ private def countBody : T := .app .outer numericSlot
 
 def counts (f : T) : T := .pair countBody f.right.right.right.left
 
-def book (f : T) : T := f.right.right.right.right.left
+@[expose] def book (f : T) : T := f.right.right.right.right.left
 
 def output (N budget k : ℕ) (f : T) : T :=
   .pair (.pair (ResidentRecipeQueueCm.context N f) (metadata budget N k f)) (.pair (counts f) (book f))
@@ -96,10 +109,10 @@ def rationalHeader : Tape :=
   recoveryAt (.inr (.inr (.inl (rationalAt header))))
 
 theorem rational_frame (N budget k : ℕ) (f : T) :
-    Cell.bit false::tape (output N budget k f).left.right=ReachedSignedEvaluatorCm.header budget N k f := rfl
+    Cell.bit false::tape (output N budget k f).left.right=ReachedSignedEvaluatorCm.header budget N k f := by rfl
 
 theorem recipe_frame (N budget k : ℕ) (f : T) :
-    (output N budget k f).left.left=ResidentRecipeQueueCm.context N f := rfl
+    (output N budget k f).left.left=ResidentRecipeQueueCm.context N f := by rfl
 
 end CofinalCRTResidentContextsCm
 

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateDrawCm
-import BitTapePrivateClass
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivateDrawCm
+public import BitTapePrivateClass
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePrivateClass
+import all BitTapePrivateClassCheck
+
+@[expose] public section
 
 /-! The stopped physical class reader retains the runtime raw horizon. -/
 noncomputable section

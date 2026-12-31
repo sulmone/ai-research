@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowStrictWorkJoinCm
-import NarrowOddReentryCostCm
+module
+
+public import NarrowStrictWorkJoinCm
+public import NarrowOddReentryCostCm
+
+@[expose] public section
 
 /-! Spend the exact two-pass Narrow work on the same clock and fair
 suffix as the native continuation. -/

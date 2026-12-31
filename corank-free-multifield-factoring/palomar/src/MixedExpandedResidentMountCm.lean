@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MixedExpandedFlagsCm
-import TreeTapePairCm
+module
+
+public import MixedExpandedFlagsCm
+public import TreeTapePairCm
+
+public section
 
 /-! Produce the mixed probe book, then pair its actual callable bank
 with the reached field counts, narrow archive table and ordinals. -/
@@ -18,14 +22,14 @@ inductive Extra where | counts | archive | ordinals | temp
 
 abbrev Port := Pair.Port ⊕ Extra
 
-def bank (pair : Store Pair.Port Cell) (counts archive ordinals temp : List Cell) : Store Port Cell
+@[expose] def bank (pair : Store Pair.Port Cell) (counts archive ordinals temp : List Cell) : Store Port Cell
   | .inl i => pair i
   | .inr .counts => counts
   | .inr .archive => archive
   | .inr .ordinals => ordinals
   | .inr .temp => temp
 
-def residentPort : Port := .inl .x
+@[expose] def residentPort : Port := .inl .x
 private def tempPort : Port := .inr .temp
 
 private def pairLink : Link Pair.Port Port where
@@ -52,7 +56,7 @@ private def build (reverse : Bool) := (buildLink reverse).subcall TreeTapePairCm
 private def copy (src : Extra) (neq : src ≠ .temp) := Block.copy (.inr src : Port) tempPort (by
   intro h; cases h; exact neq rfl)
 private def move := Block.move tempPort residentPort (by nofun)
-private def choose : T := .pair (.mk T.arg.fst.fst (.literal (.bit false))) .nil
+@[expose] def choose : T := .pair (.mk T.arg.fst.fst (.literal (.bit false))) .nil
 private def project := pairLink.subcall (TreeIO.body choose)
 private def combine := pairLink.subcall MixedProbeBooksCm.block
 

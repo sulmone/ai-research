@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePaidTraceCm
-import TenScreenArrayRateCm
+module
+
+public import NumericPrivatePaidTraceCm
+public import TenScreenArrayRateCm
+
+@[expose] public section
 
 /-! Apply the existing paid-window rate to the actual collector bill.
 The only additional work envelope is for the non-screen operations. -/

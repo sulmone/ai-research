@@ -1,4 +1,8 @@
-import CompactProbeArchiveCm
+module
+
+public import CompactProbeArchiveCm
+
+public section
 
 /-! The live address and coefficient pool pass their physical archive
 directly to the resident probe stage. -/
@@ -21,7 +25,7 @@ set_option maxHeartbeats 4800000
 
 abbrev Tape := LiveSharedPoolCm.Tape ⊕ Option Bool
 
-def bank (a : Store LiveSharedPoolCm.Tape Cell) (prep : List Cell) (fuel : ℕ)
+@[expose] def bank (a : Store LiveSharedPoolCm.Tape Cell) (prep : List Cell) (fuel : ℕ)
     (saved : List Cell := []) : Store Tape Cell
   | .inl i => a i
   | .inr none => saved
@@ -68,7 +72,7 @@ private def keepArchive := Block.copy (.inl (.inr (some true)) : Tape) (.inr non
 def block := (addressLink.drawSub AddressPoolCm.block).seq
   (Draw.Block.choose live (keepArchive.draw.seq (probeLink.drawSub CompactProbeArchiveCm.block)) skip)
 
-def output (h : T) (verdict : Store Pair.Port Cell) (originalFields : List Cell) : Store Tape Cell :=
+@[expose] def output (h : T) (verdict : Store Pair.Port Cell) (originalFields : List Cell) : Store Tape Cell :=
   bank (LiveSharedPoolCm.stored verdict h 0 []) [] 0 originalFields
 
 private theorem append_rows {α β : Type} {R : α → β → Prop}

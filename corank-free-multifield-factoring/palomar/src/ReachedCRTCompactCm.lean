@@ -1,8 +1,13 @@
-import ReachedRecoverStageCm
-import Wave3GCRTReducedSwitch
-import Wave3GCRTPhysicalCertificate
-import BitTapePrivateEndpoint
-import TenScreenLiveParityCm
+module
+
+public import ReachedRecoverStageCm
+public import Wave3GCRTReducedSwitch
+public import Wave3GCRTPhysicalCertificate
+public import BitTapePrivateEndpoint
+public import TenScreenLiveParityCm
+import all BitTapePrivateEndpoint
+
+@[expose] public section
 
 /-! Verify the scalar obtained from each reached private class and
 transport the resulting Brown class-fibre event to the compact flag. -/

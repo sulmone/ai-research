@@ -1,6 +1,16 @@
-import ScheduledFullPrivateSlotCm
-import CompletedPrivateProvenanceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ScheduledFullPrivateSlotCm
+public import CompletedPrivateProvenanceCm
+public import Batteries.Tactic.OpenPrivate
+public import ScheduledPrivateTraceCm
+import all ScheduledPrivateTraceCm
+public import ScheduledPrivateFactorCm
+import all ScheduledPrivateFactorCm
+import all ScheduledFullPrivateSlotCm
+import all FullPrivateParityCm
+
+public section
 
 /-! The chronological framed loop storing full private exponent
 reports, with the same raw slots and completion decisions. -/
@@ -22,12 +32,12 @@ set_option maxHeartbeats 800000
 
 variable {N k : ℕ} {I : Reduced N}
 
-def kept (v : Visit I) := v.response.map (ScheduledFullPrivateSlotCm.row v.row)
+@[expose] def kept (v : Visit I) := v.response.map (ScheduledFullPrivateSlotCm.row v.row)
 
-def rows (vs : List (Visit I)) :=
+@[expose] def rows (vs : List (Visit I)) :=
   (ScheduledPrivateTraceCm.kept vs).map FullPrivateParityCm.augmented
 
-def entries (vs : List (Visit I)) (complete : Fin vs.length → Bool) : List CompletedPrivatePrefixCm.Entry :=
+@[expose] def entries (vs : List (Visit I)) (complete : Fin vs.length → Bool) : List CompletedPrivatePrefixCm.Entry :=
   (CompletedPrivateProvenanceCm.entries vs complete).map
     (fun p => (FullPrivateParityCm.augmented p.1, p.2))
 

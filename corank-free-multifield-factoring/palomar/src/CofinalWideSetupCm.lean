@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideFromSavedPlanCm
-import CofinalFreshAuxCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideFromSavedPlanCm
+public import CofinalFreshAuxCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalFreshAuxCm
+
+public section
 
 /-! Use the saved Main plan to open one wide field on a fresh address
 and install its compact probe book on the physical setup ports. -/

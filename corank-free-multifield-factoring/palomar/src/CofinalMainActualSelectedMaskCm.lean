@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainCleanMaskCm
-import CofinalMainLiveDeletionDebitCm
+module
+
+public import CofinalMainCleanMaskCm
+public import CofinalMainLiveDeletionDebitCm
+
+@[expose] public section
 
 /-! Use the same reached decoder for the actual deletion counts, the
 Main pointwise admission test and the chronological private mask. -/

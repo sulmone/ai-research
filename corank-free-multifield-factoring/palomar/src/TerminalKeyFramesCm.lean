@@ -1,7 +1,13 @@
-import AnchorBandBody
-import RelaxedTerminalQueueCm
-import BitTapeModUpdate
-import BitTapePackDemandOrder
+module
+
+public import AnchorBandBody
+public import RelaxedTerminalQueueCm
+public import BitTapeModUpdate
+public import BitTapePackDemandOrder
+import all BitTapeModUpdate
+import all BitTapePackDemandOrder
+
+public section
 
 /-! Encode the exact output of the band request dictionary as physical
 terminal requests, retaining each original fixed-width ledger address. -/
@@ -303,7 +309,7 @@ private def link : Link Tape Packing.Once.Port where
 
 def block : Block Packing.Once.Port := link.call rule .start .done stopped
 
-def price (w n : ℕ) : ℕ := n * (12 * w + 24) + 1 + (n * (5 * w + 7) + 1)
+@[expose] def price (w n : ℕ) : ℕ := n * (12 * w + 24) + 1 + (n * (5 * w + 7) + 1)
 
 theorem run (w : ℕ) (ps : List ℕ) (fits : ∀ p ∈ ps, p < 2 ^ w) :
     block.Exec (Packing.Once.bank [] (Rank.labels w ps)) (Packing.Once.bank (records w ps) [])

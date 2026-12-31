@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTRecoveryPacketClock
-import Wave3GCRTItineraryVolumeClock
+module
+
+public import Wave3GCRTRecoveryPacketClock
+public import Wave3GCRTItineraryVolumeClock
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNativeCRTOutputCm
-import CofinalPublicForwardClockCm
-import ReachedNarrowDriverCm
-import ReachedNarrowCRTSelectedDepositCm
+module
+
+public import CofinalNativeCRTOutputCm
+public import CofinalPublicForwardClockCm
+public import ReachedNarrowDriverCm
+public import ReachedNarrowCRTSelectedDepositCm
+
+@[expose] public section
 
 /-! Deposit the actual bounded public run in the sign-fibre receipt.
 The checked comparison sees the Compact result of that same run. -/

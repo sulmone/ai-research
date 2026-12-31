@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateHistoryPlanCm
-import NumericFullPrivateAcquisitionCm
-import NumericPrivateEntryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPrivateHistoryPlanCm
+public import NumericFullPrivateAcquisitionCm
+public import NumericPrivateEntryCm
+public import Batteries.Tactic.OpenPrivate
+import all ScheduledPrivateTraceCm
+import all NumericFullPrivateTraceCm
+import all PrivateAcquisitionCm
+
+@[expose] public section
 
 /-! The private trace's last screen status and retained rows determine
 all live store fields at the completed acquisition boundary. -/
@@ -14,10 +21,10 @@ open KalaiClassLaw (Reduced)
 open MainPrivateScreenScan (Caps zeroCounts)
 open PrivateArrayQuotaMountCm (Query)
 open ScheduledPrivateTraceCm (Visit jobs rawFrame station bank)
-open NumericFullPrivateTraceCm (Trace)
+open NumericFullPrivateTraceCm (Trace lap)
 open CofinalPrivateHistoryPlanCm (History empty)
 open private source from ScheduledPrivateTraceCm
-open private lap visit_exec from NumericFullPrivateTraceCm
+open private visit_exec from NumericFullPrivateTraceCm
 open private calcFrames from PrivateAcquisitionCm
 
 set_option maxRecDepth 33000

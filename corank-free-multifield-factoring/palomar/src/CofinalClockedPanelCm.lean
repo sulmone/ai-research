@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalClockedBatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalClockedBatchCm
+public import Batteries.Tactic.OpenPrivate
+import all CompiledBatchCm
+
+@[expose] public section
 
 /-! Pay the retry gate at the coefficient selected by the certified clock. -/
 noncomputable section

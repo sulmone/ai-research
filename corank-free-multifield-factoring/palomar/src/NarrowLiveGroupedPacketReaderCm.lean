@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowChronologicalPacketMountCm
-import NarrowOrderedGroupDepthCm
+module
+
+public import NarrowChronologicalPacketMountCm
+public import NarrowOrderedGroupDepthCm
+
+@[expose] public section
 
 /-! A finite reader for the actual source or parity plan mounts directly
 inside the saved packet controller. The reached frame writer uses only

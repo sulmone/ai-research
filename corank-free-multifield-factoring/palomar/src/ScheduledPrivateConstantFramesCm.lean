@@ -1,4 +1,9 @@
-import ScheduledPrivateTraceCm
+module
+
+public import ScheduledPrivateTraceCm
+import all ScheduledPrivateTraceCm
+
+@[expose] public section
 
 /-! Constrain the supplied raw frames to the identical boot frame
 emitted from the installed arithmetic horizon. -/

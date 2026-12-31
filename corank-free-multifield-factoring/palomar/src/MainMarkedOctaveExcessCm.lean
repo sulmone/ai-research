@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedConditionalCountCm
+module
+
+public import MainMarkedConditionalCountCm
+
+@[expose] public section
 
 /-! A positive proxy cap and a signed residual square pay the excess
 on a good marked rational address for the complete parent band. -/

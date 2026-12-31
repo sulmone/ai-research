@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowTargetJoinedCm
-import NarrowJoinedWitnessCm
+module
+
+public import NarrowTargetJoinedCm
+public import NarrowJoinedWitnessCm
+
+public section
 
 /-! Turn one covered target in the actual bulk join into a native
 pair-ledger append and a retained certificate. -/
@@ -41,7 +45,7 @@ structure Evidence (s : Store FreshSetupEntryCm.Tape Cell) (source bulk : Archiv
   sourceBook : s CompactSourcePlanCm.bookPort=tape (CorrectedArchiveBookMountCm.savedBook src)
   bulkBook : s CompactSourcePlanCm.bookPort=tape (CorrectedArchiveBookMountCm.savedBook dst)
 
-def Evidence.rows {s : Store FreshSetupEntryCm.Tape Cell} {source bulk : Archive}
+@[expose] def Evidence.rows {s : Store FreshSetupEntryCm.Tape Cell} {source bulk : Archive}
     (e : Evidence s source bulk) : List Public :=
   [.archive (request e.src) e.srcBound e.srcFit,.archive (request e.dst) e.dstBound e.dstFit]
 

@@ -1,8 +1,16 @@
-import BitTapeTreeStep
-import SolverSignedJoinCm
-import BitYReconstructRational
-import BitTapePrePad
-import BitTapeModUpdate
+module
+
+public import BitTapeTreeStep
+public import SolverSignedJoinCm
+public import BitYReconstructRational
+public import BitTapePrePad
+public import BitTapeModUpdate
+import all BitTapeTreeStep
+import all BitYReconstructRational
+import all BitTapePrePad
+import all BitTapeModUpdate
+
+public section
 
 /-! Project the signed evaluator's reached outcome tree to a fixed-width
 number and its physical failure, row or factor tag. -/
@@ -14,17 +22,17 @@ open MainInternalChildLoop (Outcome)
 
 variable {N : ℕ}
 
-def value : Outcome N (ZMod N) → ℕ
+@[expose] def value : Outcome N (ZMod N) → ℕ
   | .failed => 0
   | .row z => z.val
   | .factor d _ => d
 
-def tagNumber : Outcome N (ZMod N) → ℕ
+@[expose] def tagNumber : Outcome N (ZMod N) → ℕ
   | .failed => 0
   | .row _ => 1
   | .factor _ _ => 2
 
-def report (y : Outcome N (ZMod N)) (tick : ℕ) : T :=
+@[expose] def report (y : Outcome N (ZMod N)) (tick : ℕ) : T :=
   runTree (outcomeTree (residue N)) (y,tick)
 
 private def chooseTag : T :=
@@ -68,7 +76,7 @@ private theorem counted (positive : 0 < N) (y : Outcome N (ZMod N)) (tick : ℕ)
 
 abbrev Tape := Pair.Port ⊕ Unit
 
-def bank (p : Store Pair.Port Cell) (bound : List Cell) : Store Tape Cell
+@[expose] def bank (p : Store Pair.Port Cell) (bound : List Cell) : Store Tape Cell
   | .inl i => p i
   | .inr _ => bound
 
@@ -90,10 +98,10 @@ private def padLink : Link Bool Tape where
 def block := ((pairLink.subcall (Block.clear Pair.Port.second)).seq
   (pairLink.subcall (Pair.block projectCode))).seq (padLink.subcall PrePad.block)
 
-def input (y : Outcome N (ZMod N)) (tick : ℕ) :=
+@[expose] def input (y : Outcome N (ZMod N)) (tick : ℕ) :=
   bank (TreeIO.state (report y tick) true) (Compact.bin N)
 
-def output (y : Outcome N (ZMod N)) (tick : ℕ) :=
+@[expose] def output (y : Outcome N (ZMod N)) (tick : ℕ) :=
   bank (Pair.setup (TreeIO.tape (report y tick)) [] (Pick.Scalar.num N.size (value y))
     (Compact.bin (tagNumber y))) []
 
@@ -144,24 +152,24 @@ theorem exec (positive : 0 < N) (y : Outcome N (ZMod N)) (tick : ℕ) :
 
 abbrev PublishedTape := SolverSignedJoinCm.Tape ⊕ Unit
 
-def published (s : Store SolverSignedJoinCm.Tape Cell) (out : Store Tape Cell) : Store PublishedTape Cell
+@[expose] def published (s : Store SolverSignedJoinCm.Tape Cell) (out : Store Tape Cell) : Store PublishedTape Cell
   | .inl (.inr (.inr (.inl i))) => out (.inl i)
   | .inr () => out (.inr ())
   | .inl i => s i
 
-def staged (s : Store SolverSignedJoinCm.Tape Cell) (bound : List Cell) : Store PublishedTape Cell
+@[expose] def staged (s : Store SolverSignedJoinCm.Tape Cell) (bound : List Cell) : Store PublishedTape Cell
   | .inl i => s i
   | .inr () => bound
 
 
-def numberSlot : PublishedTape := .inl (.inr (.inr (.inl .first)))
-def tagSlot : PublishedTape := .inl (.inr (.inr (.inl .second)))
+@[expose] def numberSlot : PublishedTape := .inl (.inr (.inr (.inl .first)))
+@[expose] def tagSlot : PublishedTape := .inl (.inr (.inr (.inl .second)))
 
 theorem published_number (s : Store SolverSignedJoinCm.Tape Cell) (y : Outcome N (ZMod N)) (tick : ℕ) :
-    published s (output y tick) numberSlot = Pick.Scalar.num N.size (value y) := rfl
+    published s (output y tick) numberSlot = Pick.Scalar.num N.size (value y) := by rfl
 
 theorem published_tag (s : Store SolverSignedJoinCm.Tape Cell) (y : Outcome N (ZMod N)) (tick : ℕ) :
-    published s (output y tick) tagSlot = Compact.bin (tagNumber y) := rfl
+    published s (output y tick) tagSlot = Compact.bin (tagNumber y) := by rfl
 
 private def signedLink : Link SolverSignedJoinCm.Tape PublishedTape where
   toSlot i := some (.inl i)

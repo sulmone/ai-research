@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideLiteralFreshSeedWidthCm
-import FreshSetupPacketCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideLiteralFreshSeedWidthCm
+public import FreshSetupPacketCm
+public import Batteries.Tactic.OpenPrivate
+import all WideLiteralFreshSeedWidthCm
+import all FreshSetupPacketCm
+
+public section
 
 /-! The original setup packet uses the concrete reached seed. Account
 for its full geometry tape, including the retained captured program. -/

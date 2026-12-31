@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalFreshAuxCm
-import GroupedAuxGeometryPortsCm
+module
+
+public import CofinalFreshAuxCm
+public import GroupedAuxGeometryPortsCm
+import all CofinalFreshAuxCm
+import all GroupedAuxGeometryPortsCm
+
+public section
 
 /-! Use the saved cofinal probe parameters for the grouped sampler.
 Only the newly computed group geometry and unary inner count are
@@ -23,12 +29,12 @@ abbrev Open := GroupedAuxSetupFromGeometryCm.Tape
 abbrev Scratch := FreshAuxPoolCm.Slot
 abbrev Carrier := Base ⊕ (Counts ⊕ Scratch)
 
-def bank (base : Store Base Cell) (counts : Store Counts Cell) (scratch : Store Scratch Cell) :
+@[expose] def bank (base : Store Base Cell) (counts : Store Counts Cell) (scratch : Store Scratch Cell) :
     Store Carrier Cell := Sum.elim base (Sum.elim counts scratch)
 
 private def pre := injection (J:=Carrier) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 
-def countPort : Counts → Carrier
+@[expose] def countPort : Counts → Carrier
   | .inr .source => .inl (.inl CofinalFreshAuxCm.geometry)
   | i => .inr (.inl i)
 
@@ -47,7 +53,7 @@ private theorem baseSetup_inj :
   intro i j h
   exact Sum.inl.inj (port_inj h)
 
-def openPort : Open → Carrier
+@[expose] def openPort : Open → Carrier
   | .inl (.inl (.inl .d)) => .inr (.inl (.inr .geometry))
   | .inl i => .inl (CofinalFreshAuxCm.port (.inl i))
   | .inr (.inl i) => .inr (.inr i)
@@ -93,11 +99,11 @@ private def emptyScratch : Store Scratch Cell := fun _ => []
 def start (p : Plan) (j f : ℕ) : Store Carrier Cell :=
   bank (CofinalFreshAuxCm.initial p j f) emptyCounts emptyScratch
 
-def n := CofinalFreshAuxCm.n
-def height := CofinalFreshAuxCm.height
-def fields := CofinalFreshAuxCm.fields
-def cutoff := CofinalFreshAuxCm.cutoff
-def fuel := CofinalFreshAuxCm.fuel
+@[expose] def n := CofinalFreshAuxCm.n
+@[expose] def height := CofinalFreshAuxCm.height
+@[expose] def fields := CofinalFreshAuxCm.fields
+@[expose] def cutoff := CofinalFreshAuxCm.cutoff
+@[expose] def fuel := CofinalFreshAuxCm.fuel
 
 def prepared (p : Plan) (j f : ℕ) : Store Carrier Cell :=
   bank (CofinalFreshAuxCm.ready p j f)

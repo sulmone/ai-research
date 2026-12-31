@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowReadyGroupedPlanCm
-import NarrowLiveGroupedPacketReaderCm
+module
+
+public import NarrowReadyGroupedPlanCm
+public import NarrowLiveGroupedPacketReaderCm
+
+@[expose] public section
 
 /-! Install the actual finite field plan at the original source or bulk
 geometry. Counter room comes from its actual physical rank budget and

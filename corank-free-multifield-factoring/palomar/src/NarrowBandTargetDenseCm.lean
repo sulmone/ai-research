@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandTargetLookupCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowBandTargetLookupCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateRowChronologyCm
+import all PrivateRowChronologyCm
+
+public section
 
 /-! Restore one exact pair frame per target ticket in chronological
 order, inserting a framed nil for each missing ticket. -/
@@ -17,12 +23,12 @@ set_option synthInstance.maxSize 100000
 
 abbrev Tape := BulkMatchedSelectCm.Tape ⊕ Bool
 
-def bank (fences hits flag chosen scratch reversed out : List Cell) : Store Tape Cell :=
+@[expose] def bank (fences hits flag chosen scratch reversed out : List Cell) : Store Tape Cell :=
   Sum.elim (BulkMatchedSelectCm.bank fences hits flag chosen scratch) (fun b=>if b then out else reversed)
 
-def fenceAt : Tape := .inl BulkMatchedSelectCm.fenceAt
-def hitsAt : Tape := .inl BulkMatchedSelectCm.repliesAt
-def resultAt : Tape := .inr true
+@[expose] def fenceAt : Tape := .inl BulkMatchedSelectCm.fenceAt
+@[expose] def hitsAt : Tape := .inl BulkMatchedSelectCm.repliesAt
+@[expose] def resultAt : Tape := .inr true
 private def chosenAt : Tape := .inl BulkMatchedSelectCm.chosenAt
 
 private def select := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -44,22 +50,22 @@ private def lap := (((select.subcall BulkMatchedSelectCm.block).seq
 
 def block := (lap.loop fenceAt).seq (forward.subcall PrivateRowChronologyCm.flush)
 
-def sparse : ℕ → List (Option T) → List Row
+@[expose] def sparse : ℕ → List (Option T) → List Row
   | _,[]=>[]
   | i,t::ts=>(t.map (fun x=>(i,TreeIO.word x))).toList++sparse (i+1) ts
 
-def fences : ℕ → List (Option T) → List Row
+@[expose] def fences : ℕ → List (Option T) → List Row
   | _,[]=>[]
   | i,_::ts=>(i+1,[])::fences (i+1) ts
 
-def stream (ts : List (Option T)) := batch (fun t=>t.getD .nil) ts
+@[expose] def stream (ts : List (Option T)) := batch (fun t=>t.getD .nil) ts
 
-def start (w i : ℕ) (ts : List (Option T)) : Store Tape Cell :=
+@[expose] def start (w i : ℕ) (ts : List (Option T)) : Store Tape Cell :=
   bank (BitTape.output w (fences i ts)) (BitTape.output w (sparse i ts)) [] [] [] [] []
 
-def done (ts : List (Option T)) : Store Tape Cell := bank [] [] [] [] [] [] (stream ts)
+@[expose] def done (ts : List (Option T)) : Store Tape Cell := bank [] [] [] [] [] [] (stream ts)
 
-def price (w b : ℕ) (ts : List (Option T)) :=
+@[expose] def price (w b : ℕ) (ts : List (Option T)) :=
   ts.length*(BulkMatchedSelectCm.fee w b 1+BulkMatchedPayloadCm.fee false w []+8+b+2)+
     1+1+((stream ts).length+1)
 

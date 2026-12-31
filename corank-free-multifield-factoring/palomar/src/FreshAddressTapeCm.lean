@@ -1,7 +1,14 @@
-import Wave3FFreshAddress
-import BitTapePrivateObserve
-import BitYAffinePrice
-import BitYSetupRank
+module
+
+public import Wave3FFreshAddress
+public import BitTapePrivateObserve
+public import BitYAffinePrice
+public import BitYSetupRank
+import all BitTapePrivateObserve
+import all BitYAffinePrice
+import all BitYSetupRank
+
+public section
 
 /-! Execute the fresh rational-address reader with a tape-supplied
 height. The observer advances only through the reached random prefix. -/
@@ -15,20 +22,20 @@ open TreeIO (width)
 open MainInternalChildLoop (Outcome)
 open BitYSetup.Field.Guard (failed factor pass)
 
-def reader (N M : ℕ) [NeZero N] :=
+@[expose] def reader (N M : ℕ) [NeZero N] :=
   RoughRationalPacketPrefix.reader N M (N.size ^ 3) (N.size ^ 2) NativeLiteralPrimeTest.test
 
-def header (N M : ℕ) :=
+@[expose] def header (N M : ℕ) :=
   T.pair (num N) (.pair (num M) (.pair (num (N.size ^ 3)) (num (N.size ^ 2))))
 
-def answer {N : ℕ} (outcome : Outcome N (ℕ × ℕ)) :=
+@[expose] def answer {N : ℕ} (outcome : Outcome N (ℕ × ℕ)) :=
   BitYAffine.encode (some (outcome, []))
 
-def cap (N M : ℕ) := PhysicalRationalBits.bitCap M (N.size ^ 3) (N.size ^ 2)
+@[expose] def cap (N M : ℕ) := PhysicalRationalBits.bitCap M (N.size ^ 3) (N.size ^ 2)
 
-def visit (N M : ℕ) := BitYAffine.cost N M + 50
+@[expose] def visit (N M : ℕ) := BitYAffine.cost N M + 50
 
-def replyWidth (N M : ℕ) := 4 * cap N M + 8 * M.size + 4 * N.size + 50
+@[expose] def replyWidth (N M : ℕ) := 4 * cap N M + 8 * M.size + 4 * N.size + 50
 
 private def drawBody : T :=
   let h := T.arg.fst

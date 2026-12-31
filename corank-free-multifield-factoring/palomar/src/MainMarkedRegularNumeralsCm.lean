@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRegularClassificationCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedRegularClassificationCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+import all MainHybridLevelGapCm
+import all MainMarkedLevelGeometryCm
+import all MainRetimedCutRecurrenceCm
+import all BitAuxiliaryNumberSchedule
+
+@[expose] public section
 
 /-! The corrected resident plan pays the literal base/report cutoffs
 and the width guard at every computed regular Main frame. -/

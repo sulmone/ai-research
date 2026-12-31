@@ -1,5 +1,10 @@
-import SelectedRationalRootsCm
-import BitTapeOrderFieldFold
+module
+
+public import SelectedRationalRootsCm
+public import BitTapeOrderFieldFold
+import all BitTapeOrderFieldFold
+
+public section
 
 /-! Produce a field denominator using one leading coefficient per
 selected atom, then write it into the field descriptor's last group. -/
@@ -12,11 +17,11 @@ open LiteralPublicOrder (Word initial initial_length)
 open BitPublicOrderClock
 open SelectedRationalRootsCm (chosen)
 
-def atoms (rows : List (List Atom)) (reply : Pick.Answer) := (chosen rows reply).flatten
+@[expose] def atoms (rows : List (List Atom)) (reply : Pick.Answer) := (chosen rows reply).flatten
 
-def view (l : Word) (a : ℤ) (rows : List (List Atom)) := rows.map (fun xs => words (Field.factors l a xs))
+@[expose] def view (l : Word) (a : ℤ) (rows : List (List Atom)) := rows.map (fun xs => words (Field.factors l a xs))
 
-def denominator (A : ℕ) (l : Word) (a : ℤ) (rows : List (List Atom)) (reply : Pick.Answer) : Word :=
+@[expose] def denominator (A : ℕ) (l : Word) (a : ℤ) (rows : List (List Atom)) (reply : Pick.Answer) : Word :=
   (Field.productsRun A l a (atoms rows reply)).1.2
 
 theorem serialized (l : Word) (a : ℤ) (rows : List (List Atom)) (reply : Pick.Answer) :
@@ -28,9 +33,9 @@ theorem serialized (l : Word) (a : ℤ) (rows : List (List Atom)) (reply : Pick.
     simp only [List.map_cons, List.flatten_cons, Field.factors, List.map_append, words, List.flatMap_append] at ih ⊢
     exact congrArg (fun r => _ ++ r) ih
 
-def product := SelectedRationalRootsCm.block Add.Port.y Stream.fold
+@[expose] def product := SelectedRationalRootsCm.block Add.Port.y Stream.fold
 
-def cost (A w : ℕ) (l : Word) (a : ℤ) (rows : List (List Atom)) (reply : Pick.Answer) :=
+@[expose] def cost (A w : ℕ) (l : Word) (a : ℤ) (rows : List (List Atom)) (reply : Pick.Answer) :=
   SelectedRationalRootsCm.fee w (view l a rows) reply
     (36 * (productRun A l (Field.factors l a (atoms rows reply)) (initial l.length 1)).2)
 
@@ -63,11 +68,11 @@ inductive Extra where
   | reverseStem | descriptor
   deriving DecidableEq
 
-instance : Fintype Extra := ⟨{.reverseStem, .descriptor}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Extra := ⟨{.reverseStem, .descriptor}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := SelectedRationalRootsCm.Tape Add.Port ⊕ Extra
 
-def bank (s : Store (SelectedRationalRootsCm.Tape Add.Port) Cell) (stem out : List Cell) : Store Tape Cell
+@[expose] def bank (s : Store (SelectedRationalRootsCm.Tape Add.Port) Cell) (stem out : List Cell) : Store Tape Cell
   | .inl i => s i
   | .inr .reverseStem => stem
   | .inr .descriptor => out

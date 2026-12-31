@@ -1,18 +1,28 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampleProductionObservedCm
-import CofinalIdealPrivatePrefixCm
-import CofinalPrivateSizeRatesCm
-import NumericPrivateExtractionCm
-import NumericPrivateOversampleEntryCm
-import NumericPrivateOversamplePaidHistoryCm
-import NumericPrivateOuterRateCm
-import NumericPrivateLocalWidthCm
-import PrivateAcquisitionCm
-import PrivateBootPreparationCm
-import ScheduledPrivateTraceCm
-import TenScreenNumericPriceCm
-import Wave3GConcretePublicBudgetRoomCm
-import Wave3GConcreteRunsFromLandingCm
+module
+
+public import CofinalOversampleProductionObservedCm
+public import CofinalIdealPrivatePrefixCm
+public import CofinalPrivateSizeRatesCm
+public import NumericPrivateExtractionCm
+public import NumericPrivateOversampleEntryCm
+public import NumericPrivateOversamplePaidHistoryCm
+public import NumericPrivateOuterRateCm
+public import NumericPrivateLocalWidthCm
+public import PrivateAcquisitionCm
+public import PrivateBootPreparationCm
+public import ScheduledPrivateTraceCm
+public import TenScreenNumericPriceCm
+public import Wave3GConcretePublicBudgetRoomCm
+public import Wave3GConcreteRunsFromLandingCm
+import all NumericPrivateOversampleEntryCm
+import all TenScreenScheduledSlotCm
+import all CappedPrivateFirstBandCm
+import all CofinalCappedSuccessfulMainCm
+import all CompactSourceTemplateCm
+import all TerminalExitCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcretePrivMaxRateCm

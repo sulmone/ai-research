@@ -1,11 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideResidualBudgetCm
-import RetimedWideProxyMomentsCm
-import NativeMainEarlyIncomingProxy
-import RetimedWideReferenceSpreadCm
-import RetimedWideWeightedCloseCm
-import RetimedWideResidualRateCm
-import RetimedWideReferenceFloorCm
+module
+
+public import RetimedWideResidualBudgetCm
+public import RetimedWideProxyMomentsCm
+public import NativeMainEarlyIncomingProxy
+public import RetimedWideReferenceSpreadCm
+public import RetimedWideWeightedCloseCm
+public import RetimedWideResidualRateCm
+public import RetimedWideReferenceFloorCm
+import all NativeMainEarlyIncomingProxy
+
+@[expose] public section
 
 /-! Both ordinary count deviations at the reached wide field, with
 the recurrence seed obtained from the higher proxy moment. -/

@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMarkedRadixCm
-import BitTapePackFast
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BulkMarkedRadixCm
+public import BitTapePackFast
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePackFast
+public import BulkMarkedDictionaryCm
+import all BulkMarkedDictionaryCm
+
+public section
 
 /-! Generate a radix record only when the divided report passes its
 lower cutoff. The tree evaluator sees a single report and label. -/
@@ -25,20 +32,20 @@ structure Job where
   width : ℕ
   fits : key tag < 2^width
 
-def Job.marked (r : Job) := BulkMarkedArchiveCm.marked r.ordinary r.tag
-def Job.good (r : Job) := BulkReportCutoffCm.bounded r.lower r.marked.algebraic.factors
+@[expose] def Job.marked (r : Job) := BulkMarkedArchiveCm.marked r.ordinary r.tag
+@[expose] def Job.good (r : Job) := BulkReportCutoffCm.bounded r.lower r.marked.algebraic.factors
 
-def input (r : Job) : T :=
+@[expose] def input (r : Job) : T :=
   .pair (BulkMarkedArchiveCm.request r.ordinary r.tag) (num r.lower)
 
-def ctx (r : Job) : T := num r.width
-def env (r : Job) := T.pair (input r) (ctx r)
+@[expose] def ctx (r : Job) : T := num r.width
+@[expose] def env (r : Job) := T.pair (input r) (ctx r)
 
-def room (r : Job) :=
+@[expose] def room (r : Job) :=
   r.width+TreeIO.width r.marked.tree+BulkMarkedArchiveCm.fee r.ordinary r.tag+
     BulkReportCutoffCm.fee r.lower r.marked.algebraic.factors+encodeFee r.tag 5+150
 
-def output (r : Job) : L :=
+@[expose] def output (r : Job) : L :=
   if r.good then BitTape.input r.width [(key r.tag,TreeIO.word r.marked.tree)] else []
 
 private theorem markedFast : Fast env room (fun r => r.marked.tree) := by

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceQuotaCm
+module
+
+public import MainTenSourceQuotaCm
+
+@[expose] public section
 
 /-! Combine the measured clean, ordinary and rational counts with the
 checked unmarked gate on the actual first Main request. -/

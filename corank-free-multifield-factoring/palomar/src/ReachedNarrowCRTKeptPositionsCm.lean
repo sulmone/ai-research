@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealPrivatePrefixCm
-import ReachedNarrowCRTSelectionCm
+module
+
+public import CofinalIdealPrivatePrefixCm
+public import ReachedNarrowCRTSelectionCm
+
+@[expose] public section
 
 /-! The stopped private reader exposes the same kept raw coordinates
 on a complete endpoint fibre, even when some public rows are equal. -/

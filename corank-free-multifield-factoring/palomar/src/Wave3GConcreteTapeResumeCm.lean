@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GStage4MixedResumeBridgeCm
-import Wave3GStage5FibreBridgeCm
-import Wave3GEndToEndTraceCm
-import CofinalNativeMixedReachedCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GStage4MixedResumeBridgeCm
+public import Wave3GStage5FibreBridgeCm
+public import Wave3GEndToEndTraceCm
+public import CofinalNativeMixedReachedCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalWinningMixedDriverCm
+
+@[expose] public section
 
 /-! Concrete tape-resume glue: build a `MemberWitness` from a candidate run
 and expose `resume_compact` as an existential over the paid work. -/
@@ -12,7 +17,7 @@ noncomputable section
 namespace Wave3GConcreteTapeResumeCm
 
 open BitTape BitXCode BitYBackend KalaiCompositeHalving
-open private resume from CofinalWinningMixedDriverCm
+open CofinalWinningMixedDriverCm (resume)
 open FixedCofinalParametersCm (Parameters)
 open CofinalPrivateSizeRatesCm (B ζ)
 open CofinalScheduleBudgetSplitCm (publicBudget)

@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshAuxPaidPoolCm
+module
+
+public import FreshAuxPaidPoolCm
+import all FreshAuxReachedLawCm
+
+@[expose] public section
 
 /-! Share one selected rational address across independent coefficient
 draws. Repeat independent groups to debit target misses. -/

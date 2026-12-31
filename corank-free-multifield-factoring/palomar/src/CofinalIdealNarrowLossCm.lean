@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandTargetCoverageCm
-import NarrowBandCommitTraceCm
-import FreshAuxFairDebitCm
-import CofinalIdealWinningFloorCm
+module
+
+public import NarrowBandTargetCoverageCm
+public import NarrowBandCommitTraceCm
+public import FreshAuxFairDebitCm
+public import CofinalIdealWinningFloorCm
+
+@[expose] public section
 
 /-! Debit the miss bit of the actual dense commit from shell coverage
 for the original target keys on one shared grouped producer reader. -/

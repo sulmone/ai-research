@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTArchiveRulesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTArchiveRulesCm
+public import Batteries.Tactic.OpenPrivate
+public import PairedBandSubstitutionCm
+import all PairedBandSubstitutionCm
+public import PhysicalSignedPeelingCm
+import all PhysicalSignedPeelingCm
+
+public section
 
 /-! Format the actual paired archive certificates with the original
 native rule encoder and consecutive signed atom ordinals. -/
@@ -29,14 +37,14 @@ structure Pair where
   source : Archive
   bulk : Archive
 
-def Pair.record (p : Pair) : PrivateCompletionMaskCm.Certificate :=
+@[expose] def Pair.record (p : Pair) : PrivateCompletionMaskCm.Certificate :=
   (p.source.parent,.pair p.source.tree p.bulk.tree)
 
-def Pair.raw (p : Pair) := PrivateCompletionDictionaryCm.record p.record
+@[expose] def Pair.raw (p : Pair) := PrivateCompletionDictionaryCm.record p.record
 
-def Pair.rule (p : Pair) (i : ℕ) := ReachedNarrowCRTArchiveRulesCm.rule i p.source p.bulk
+@[expose] def Pair.rule (p : Pair) (i : ℕ) := ReachedNarrowCRTArchiveRulesCm.rule i p.source p.bulk
 
-def fee (i : ℕ) (p : Pair) :=
+@[expose] def fee (i : ℕ) (p : Pair) :=
   wordFee p.source.field 1 [atom p.source]+wordFee p.bulk.field 1 [atom p.bulk]+
     arith p.source.parent.size+15*i.size+210
 
@@ -68,12 +76,12 @@ structure Item where
   pos : ℕ
   pair : Pair
 
-def Item.raw (j : Item) := j.pair.raw
-def Item.ctx (j : Item) := num j.pos
-def Item.next (j : Item) := num (j.pos+2)
-def Item.tree (j : Item) := OrderedPhysicalPeelCm.ruleTree atomTree (j.pair.rule j.pos)
-def Item.out (j : Item) := segment j.tree
-def Item.room (j : Item) :=
+@[expose] def Item.raw (j : Item) := j.pair.raw
+@[expose] def Item.ctx (j : Item) := num j.pos
+@[expose] def Item.next (j : Item) := num (j.pos+2)
+@[expose] def Item.tree (j : Item) := OrderedPhysicalPeelCm.ruleTree atomTree (j.pair.rule j.pos)
+@[expose] def Item.out (j : Item) := segment j.tree
+@[expose] def Item.room (j : Item) :=
   width j.raw+width j.ctx+width j.next+width j.tree+fee j.pos j.pair+15*j.pos.size+170
 
 private theorem packer : Emits Item.raw Item.ctx Item.room Item.out Item.next := by
@@ -94,13 +102,13 @@ private theorem packer : Emits Item.raw Item.ctx Item.room Item.out Item.next :=
       exact BitYPre.add_apply idx Within.literal
   exact (Survey.segment_fast tree (Small.scale.mono (fun j=>by unfold Item.room; omega))).pair next
 
-def certificates (xs : List Pair) := PrivateCompletionDictionaryCm.frames (xs.map Pair.record)
+@[expose] def certificates (xs : List Pair) := PrivateCompletionDictionaryCm.frames (xs.map Pair.record)
 
-def rules (i : ℕ) : List Pair→List (Rule StampedAtom)
+@[expose] def rules (i : ℕ) : List Pair→List (Rule StampedAtom)
   | []=>[]
   | p::ps=>p.rule i :: rules (i+2) ps
 
-def Fits (M i : ℕ) : List Pair→Prop
+@[expose] def Fits (M i : ℕ) : List Pair→Prop
   | []=>True
   | p::ps=>(Item.mk i p).room≤M ∧ Fits M (i+2) ps
 

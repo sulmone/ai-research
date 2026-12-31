@@ -1,6 +1,11 @@
-import FreshSeedMountCm
-import AddressPoolCm
-import BitYGaussianPrice
+module
+
+public import FreshSeedMountCm
+public import AddressPoolCm
+public import BitYGaussianPrice
+import all BitYGaussianPrice
+
+public section
 
 /-! Compute the fresh address input, the retained coefficient seed,
 and the field counter from the scheduled numerical tuple. -/
@@ -15,10 +20,10 @@ open BitYArithmetic (powCost)
 set_option maxHeartbeats 3400000
 set_option maxRecDepth 30000
 
-def input (N n M fields : ℕ) :=
+@[expose] def input (N n M fields : ℕ) :=
   T.pair (num N) (.pair (num n) (.pair (num M) (num fields)))
 
-def payload (N n M fields : ℕ) (u : T) :=
+@[expose] def payload (N n M fields : ℕ) (u : T) :=
   T.pair (ScanReader.buffer (FreshAddressTapeCm.header N M) [])
     (.pair (AddressPoolCm.seed N n u) (num fields))
 
@@ -46,7 +51,7 @@ private def body : T :=
 def program : T := .pair body .nil
 def block := TreeIO.body program
 
-def visits (N n : ℕ) :=
+@[expose] def visits (N n : ℕ) :=
   FreshSeedMountCm.visits n + (N.size + 2) ^ BitYSeed.exp fast_auxScale +
     powCost N.size 24 + powCost N.size 3 + powCost N.size 2 +
     160 * N.size + 15 * (n + 2).size + 500

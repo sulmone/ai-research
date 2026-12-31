@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideEnumeratedCofinalPlanCm
-import CofinalGroupedAndWideCm
-import WideDirectContextWireCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideEnumeratedCofinalPlanCm
+public import CofinalGroupedAndWideCm
+public import WideDirectContextWireCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalGroupedAndWideCm
+import all FreshAuxSetupFromGeometryCm
+import all CofinalFreshAuxCm
+
+@[expose] public section
 
 /-! Expose the original saved plan, assembled geometry, and probe archive
 from the same grouped-to-wide execution. -/
@@ -15,7 +22,9 @@ open CofinalWideNumericCm (level height probeWidth fuel)
 open ExpandedRadixRecoveryCm (drawSub overlay overlay_at overlay_off injection_off)
 open private boot aux from FreshAuxSetupFromGeometryCm
 open private setup from CofinalFreshAuxCm
-open private oldLink wide stopped from CofinalGroupedAndWideCm
+open CofinalGroupedAndWideCm (wide)
+open CofinalGroupedAndWideCm (oldLink)
+open private stopped from CofinalGroupedAndWideCm
 
 set_option maxRecDepth 37500
 set_option maxHeartbeats 8300000
@@ -28,7 +37,7 @@ abbrev Before := CofinalGroupedAndWideCm.Before
 
 def savedAt : Live := CofinalGroupedAndWideCm.widePort FreshAuxAfterMainCm.auxSaved
 
-theorem saved_alias : savedAt=.inl (.inl (.inl FreshAuxAfterMainCm.saved)) := rfl
+theorem saved_alias : savedAt=.inl (.inl (.inl FreshAuxAfterMainCm.saved)) := by rfl
 
 def resident (out : Store Live Cell) : Store Wide Cell :=
   fun it=>out (CofinalGroupedAndWideCm.widePort it)

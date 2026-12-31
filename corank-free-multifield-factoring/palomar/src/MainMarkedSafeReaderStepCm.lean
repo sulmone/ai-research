@@ -1,11 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedLateStepCm
-import MainMarkedSafeStepPriceCm
-import MainMarkedRecognitionUnionCm
-import MainHybridFairReaderCm
-import MainHybridFrameDebitCm
-import MainPrintedCapPartition
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedLateStepCm
+public import MainMarkedSafeStepPriceCm
+public import MainMarkedRecognitionUnionCm
+public import MainHybridFairReaderCm
+public import MainHybridFrameDebitCm
+public import MainPrintedCapPartition
+public import Batteries.Tactic.OpenPrivate
+import all MainPrintedCapPartition
+import all MainRetimedCutRecurrenceCm
+import all MainHybridLevelGapCm
+import all MainMarkedErasureExchangeCm
+
+@[expose] public section
 
 /-! Carry the real Main reader's smaller marked labels across the
 computed cutoff and charge the active parent band against the same

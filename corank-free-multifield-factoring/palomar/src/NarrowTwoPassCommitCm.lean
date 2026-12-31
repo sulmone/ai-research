@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandCommitQueueCm
+module
+
+public import NarrowBandCommitQueueCm
+
+public section
 
 /-! Keep first-narrow misses and later exhaustion on distinct tapes.
 Both passes append to the same ordered public archive. -/
@@ -19,18 +23,18 @@ inductive Port where
   | replies | keys | misses
   deriving DecidableEq
 
-instance : Fintype Port :=
+@[expose] instance : Fintype Port :=
   ⟨{.replies,.keys,.misses},by intro p; cases p <;> simp⟩
 
 abbrev Tape := Ledger ⊕ ((Bool×Port) ⊕ Walk.Port)
 
-def bank (ledger : Store Ledger Cell) (first later : Store Port Cell) : Store Tape Cell
+@[expose] def bank (ledger : Store Ledger Cell) (first later : Store Port Cell) : Store Tape Cell
   | .inl i=>ledger i
   | .inr (.inl (false,i))=>first i
   | .inr (.inl (true,i))=>later i
   | .inr (.inr _) => []
 
-def passPort (b : Bool) : Local → Tape
+@[expose] def passPort (b : Bool) : Local → Tape
   | .inl (.inr ())=>.inr (.inl (b,.keys))
   | .inl i=>.inl i
   | .inr (.inl .src)=>.inr (.inl (b,.replies))
@@ -59,20 +63,20 @@ private theorem pass_injective (b : Bool) : Function.Injective (passPort b) := b
 
 private def pass (b : Bool) := injection (passPort b) (pass_injective b)
 
-def firstMiss : Tape := .inr (.inl (false,.misses))
-def laterMiss : Tape := .inr (.inl (true,.misses))
-def firstKeys : Tape := .inr (.inl (false,.keys))
-def laterKeys : Tape := .inr (.inl (true,.keys))
+@[expose] def firstMiss : Tape := .inr (.inl (false,.misses))
+@[expose] def laterMiss : Tape := .inr (.inl (true,.misses))
+@[expose] def firstKeys : Tape := .inr (.inl (false,.keys))
+@[expose] def laterKeys : Tape := .inr (.inl (true,.keys))
 
 def block := ((pass false).subcall (NarrowBandCommitQueueCm.block true)).seq
   ((pass true).subcall (NarrowBandCommitQueueCm.block true))
 
-def phase (replies keys : List Cell) (bad : Bool) : Store Port Cell
+@[expose] def phase (replies keys : List Cell) (bad : Bool) : Store Port Cell
   | .replies=>replies
   | .keys=>keys
   | .misses=>NarrowBandCommitQueueCm.failTape bad
 
-def state (s : Store FreshSetupEntryCm.Tape Cell) (raw : List Cell)
+@[expose] def state (s : Store FreshSetupEntryCm.Tape Cell) (raw : List Cell)
     (first later : Store Port Cell) : Store Tape Cell :=
   bank (NarrowPairedLedgerCommitCm.state s [] [] raw []) first later
 

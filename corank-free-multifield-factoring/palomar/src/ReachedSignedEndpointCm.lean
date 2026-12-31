@@ -1,8 +1,12 @@
-import ReachedSignedEvaluatorCm
-import Wave3GCRTParityMatrix
-import Wave3GCRTParityRow
-import Wave3GCRTTerminalParity
-import Wave3GCRTRecordProduct
+module
+
+public import ReachedSignedEvaluatorCm
+public import Wave3GCRTParityMatrix
+public import Wave3GCRTParityRow
+public import Wave3GCRTTerminalParity
+public import Wave3GCRTRecordProduct
+
+@[expose] public section
 
 /-! The corrected signed evaluator and materialized matrix address the
 same rational keys. A validated dependency gives even exponents and the

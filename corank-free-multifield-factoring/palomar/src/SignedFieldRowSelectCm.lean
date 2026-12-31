@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedSignedSplitCm
-import BitYPrePrimitives
+module
+
+public import ExpandedSignedSplitCm
+public import BitYPrePrimitives
+import all BitYPrePrimitives
+
+public section
 
 /-! Read the actual stamped field in every post-peel atom. Keep only
 the requested field, with original row identity and signed exponents. -/
@@ -15,12 +20,12 @@ open ExpandedSignedSplitCm (SignedAtom atomPart signedAtomTree)
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 29000
 
-def matching (k : ℕ) (es : List SignedAtom) := es.filter (fun e => e.1.field == k)
+@[expose] def matching (k : ℕ) (es : List SignedAtom) := es.filter (fun e => e.1.field == k)
 
-def fieldAtoms (k : ℕ) (r : Row StampedAtom) := matching k (atomPart r.entries)
+@[expose] def fieldAtoms (k : ℕ) (r : Row StampedAtom) := matching k (atomPart r.entries)
 
-def input (k : ℕ) (r : Row StampedAtom) := T.pair (num k) (r.tree atomTree)
-def output (k : ℕ) (r : Row StampedAtom) :=
+@[expose] def input (k : ℕ) (r : Row StampedAtom) := T.pair (num k) (r.tree atomTree)
+@[expose] def output (k : ℕ) (r : Row StampedAtom) :=
   T.pair r.identity (listTree signedAtomTree (fieldAtoms k r))
 
 private def test : T := .app (.app eqCode T.arg.fst.fst.fst) .outer
@@ -28,7 +33,7 @@ private def next : T := .app .self T.arg.snd
 private def filterBody : T :=
   .branch .arg (.literal .nil) (.branch test next (T.arg.fst.mk next))
 
-def filterFee (k : ℕ) (es : List SignedAtom) := (76*k.size+145)*es.length+4
+@[expose] def filterFee (k : ℕ) (es : List SignedAtom) := (76*k.size+145)*es.length+4
 
 private theorem filtered (k : ℕ) (es : List SignedAtom) :
     Within filterBody (TreeIO.frame filterBody (listTree signedAtomTree es) (num k))
@@ -73,7 +78,7 @@ private def body : T :=
 def program : T := .pair body .nil
 def block := TreeIO.body program
 
-def steps (k : ℕ) (r : Row StampedAtom) :=
+@[expose] def steps (k : ℕ) (r : Row StampedAtom) :=
   ExpandedSignedSplitCm.fee r.entries + filterFee k (atomPart r.entries) + 60
 
 theorem counted (k : ℕ) (r : Row StampedAtom) :

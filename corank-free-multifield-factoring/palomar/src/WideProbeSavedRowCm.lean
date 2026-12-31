@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideProbeArchiveRetainedCm
-import FreshAuxProbeMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideProbeArchiveRetainedCm
+public import FreshAuxProbeMountCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshAuxProbeMountCm
+import all FreshSetupPhaseCm
+
+@[expose] public section
 
 /-! The actual auxiliary probe mount copies the accepted singleton into
 its dedicated saved port and wraps the retained seed into the standard
@@ -10,7 +16,8 @@ noncomputable section
 namespace WideProbeSavedRowCm
 
 open BitTape BitXCode
-open private clearSource pool poolPort_inj from FreshAuxProbeMountCm
+open FreshAuxProbeMountCm (pool)
+open private clearSource poolPort_inj from FreshAuxProbeMountCm
 open ExpandedRadixRecoveryCm (overlay overlay_at overlay_off injection_off)
 open private keepArchive probeLink from FreshSetupPhaseCm
 open scoped Classical
@@ -26,11 +33,11 @@ def output (retained : List Cell) (seed : T) (reply : Store Pair.Port Cell) :=
   FreshSetupPhaseCm.bank (AddressPoolCm.bank reply (FreshAuxProbeMountCm.wrapSeedValue seed) 0 []) [] 0 retained
 
 theorem output_saved (retained : List Cell) (seed : T) (reply : Store Pair.Port Cell) :
-    output retained seed reply (.inr none) = retained := rfl
+    output retained seed reply (.inr none) = retained := by rfl
 
 theorem output_header (retained : List Cell) (seed : T) (reply : Store Pair.Port Cell) :
     output retained seed reply (.inl (.inr (some false))) =
-      TreeIO.tape (FreshAuxProbeMountCm.wrapSeedValue seed) := rfl
+      TreeIO.tape (FreshAuxProbeMountCm.wrapSeedValue seed) := by rfl
 
 theorem probe (header retained setup flags : List Cell) (seed : T) (fuel : ℕ)
     {reply : Store Pair.Port Cell} {bits : List Bool} {work : ℕ}

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedSignedHandoffCm
+module
+
+public import PrivateMixedSignedHandoffCm
+
+public section
 
 /-! Walk a reached physical recipe queue against the same signed rows
 and sparse reply. Each paid lap prepends the actual field packet. -/
@@ -18,12 +22,12 @@ set_option synthInstance.maxSize 100000
 abbrev Field := PrivateMixedSignedHandoffCm.Port
 abbrev Tape := Field ⊕ Unit
 
-def bank (stage : Store Field Cell) (jobs : List Cell) : Store Tape Cell :=
+@[expose] def bank (stage : Store Field Cell) (jobs : List Cell) : Store Tape Cell :=
   Sum.elim stage (fun _=>jobs)
 
-def jobsAt : Tape := .inr ()
-def packetsAt : Tape := .inl packetPort
-def archiveAt : Tape := .inl archivePort
+@[expose] def jobsAt : Tape := .inr ()
+@[expose] def packetsAt : Tape := .inl packetPort
+@[expose] def archiveAt : Tape := .inl archivePort
 
 private def fieldLink : Link Field Tape where
   toSlot p := some (.inl p)
@@ -34,7 +38,7 @@ private def fieldLink : Link Field Tape where
 def lap (load : Block Tape) := load.seq (fieldLink.subcall PrivateMixedSignedHandoffCm.block)
 def block (load : Block Tape) := (lap load).loop jobsAt
 
-def packets {N : ℕ} (rs : List (Recipe N)) (rows : List SignedRow) (reply : Pick.Answer) :=
+@[expose] def packets {N : ℕ} (rs : List (Recipe N)) (rows : List SignedRow) (reply : Pick.Answer) :=
   rs.reverse.map (fun r=>r.packet rows reply)
 
 /-- The only caller-supplied operations are physical reads of the

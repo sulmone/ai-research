@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateOversampleEligibleCm
-import CofinalMainCappedPrefixDebitCm
-import RetimedMainFloorSharpRateCm
+module
+
+public import CofinalPrivateOversampleEligibleCm
+public import CofinalMainCappedPrefixDebitCm
+public import RetimedMainFloorSharpRateCm
+import all FullPrivateParityCm
+
+@[expose] public section
 
 /-! The larger Main candidate list preserves the represented lower
 count. Pay the actual candidate length and count only genuine

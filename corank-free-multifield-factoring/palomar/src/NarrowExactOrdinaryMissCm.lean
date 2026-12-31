@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOneGroupReaderCm
+module
+
+public import NarrowOneGroupReaderCm
+
+@[expose] public section
 
 /-! Apply the original recognition loss to the report nodes that the
 reached grouped reader actually runs. -/

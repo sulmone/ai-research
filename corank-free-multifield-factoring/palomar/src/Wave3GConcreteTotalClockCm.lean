@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNarrowPublicHalvesCm
-import CofinalScheduledWinsCm
-import CompactCandidateGuardBillCm
-import CofinalOversampledWideFirstCoreCm
-import CofinalOddNarrowRunCm
-import CofinalOversampleMainTrimCm
+module
+
+public import CofinalNarrowPublicHalvesCm
+public import CofinalScheduledWinsCm
+public import CompactCandidateGuardBillCm
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalOddNarrowRunCm
+public import CofinalOversampleMainTrimCm
+
+@[expose] public section
 
 /-! Combine the two independently proved rate halves with the candidate
 guard bill bound, so that every candidate run whose work is at most twice

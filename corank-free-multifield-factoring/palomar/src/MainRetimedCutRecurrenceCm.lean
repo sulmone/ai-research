@@ -1,4 +1,8 @@
-import MainTenQuotaNumeralsCm
+module
+
+public import MainTenQuotaNumeralsCm
+
+@[expose] public section
 
 /-! A finite integer continuation for the retimed Main roots. It keeps
 the last active parent inside the reserved terminal interval. -/

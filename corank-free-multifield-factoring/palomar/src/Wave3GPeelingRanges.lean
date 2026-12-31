@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CoppersmithUnaryPeeling
-import Wave3GTaggedGeometry
+module
+
+public import CoppersmithUnaryPeeling
+public import Wave3GTaggedGeometry
+
+@[expose] public section
 
 namespace Wave3GPeelingRanges
 

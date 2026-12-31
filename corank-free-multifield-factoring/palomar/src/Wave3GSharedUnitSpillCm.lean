@@ -1,15 +1,29 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import KalaiOuterAcceptance
-import KalaiProposalNormalization
-import KalaiClassLaw
-import KalaiCompositeRow
-import MainPrivateGenusLimit
-import KalaiDyadicProposal
-import KalaiRootBound
-import LateInternalOverhead
-import PrivateVirtualUniform
-import CofinalIdealWinningFloorCm
-import IntegerInputScales
+module
+
+public import KalaiOuterAcceptance
+public import KalaiProposalNormalization
+public import KalaiClassLaw
+public import KalaiCompositeRow
+public import MainPrivateGenusLimit
+public import KalaiDyadicProposal
+public import KalaiRootBound
+public import LateInternalOverhead
+public import PrivateVirtualUniform
+public import CofinalIdealWinningFloorCm
+public import IntegerInputScales
+import all KalaiOuterAcceptance
+import all KalaiProposalNormalization
+import all KalaiClassLaw
+import all KalaiCompositeRow
+import all MainPrivateGenusLimit
+import all KalaiDyadicProposal
+import all KalaiRootBound
+import all LateInternalOverhead
+import all PrivateVirtualUniform
+import all IntegerInputScales
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSharedUnitSpillCm

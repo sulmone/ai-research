@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedAddressBudgetCm
+module
+
+public import MainMarkedAddressBudgetCm
+
+@[expose] public section
 
 /-! Bound the normalized first moment of the actual rational population
 on the rare-address set. The proof uses its counted second moment. -/

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHistoryTwoPassCm
-import CofinalWinningDriverCm
+module
+
+public import NarrowOddHistoryTwoPassCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+
+public section
 
 /-! Mount the two reached odd-certificate passes on the native driver
 and transfer their exact journals and latches to the four recovery ports. -/
@@ -21,8 +26,8 @@ abbrev History := NarrowOddHistoryTwoPassCm.Tape
 abbrev Transfer := NarrowHistoryResultTransferCm.Tape
 abbrev Narrow := NarrowHistoryResultTransferCm.Narrow
 
-def historyPort (p : History) : Tape := finishPort (.inl p)
-def narrowPort (p : Narrow) : Tape := finishPort (.inr (CofinalNarrowWideStageCm.narrowAt p))
+@[expose] def historyPort (p : History) : Tape := finishPort (.inl p)
+@[expose] def narrowPort (p : Narrow) : Tape := finishPort (.inr (CofinalNarrowWideStageCm.narrowAt p))
 
 private theorem finishInjective : Function.Injective finishPort := by
   intro a b same
@@ -32,7 +37,7 @@ private theorem finishInjective : Function.Injective finishPort := by
 
 def history := injection historyPort (fun _ _ h=>Sum.inl.inj (finishInjective h))
 
-def transferPort : Transfer→Tape
+@[expose] def transferPort : Transfer→Tape
   | .inl p => historyPort p
   | .inr p => narrowPort p
 
@@ -46,7 +51,7 @@ def block : Draw.Block Tape :=
   (history.drawSub NarrowOddHistoryTwoPassCm.block).seq
     (transfer.subcall NarrowHistoryResultTransferCm.block).draw
 
-def update {I : Type} (l : Link I Tape) (m : Store Tape Cell) (x : Store I Cell) : Store Tape Cell :=
+@[expose] def update {I : Type} (l : Link I Tape) (m : Store Tape Cell) (x : Store I Cell) : Store Tape Cell :=
   fun p=>match l.fromSlot p with | none=>m p | some i=>x i
 
 private theorem updated {I : Type} (l : Link I Tape) (m : Store Tape Cell) (x : Store I Cell)
@@ -56,7 +61,7 @@ private theorem updated {I : Type} (l : Link I Tape) (m : Store Tape Cell) (x : 
 
 def afterHistory (m : Store Tape Cell) (done : Store History Cell) := update history m done
 
-def resident (m : Store Tape Cell) : Store Narrow Cell := fun p=>m (narrowPort p)
+@[expose] def resident (m : Store Tape Cell) : Store Narrow Cell := fun p=>m (narrowPort p)
 
 def returned (m : Store Tape Cell) (done : Store History Cell) :=
   let after := afterHistory m done

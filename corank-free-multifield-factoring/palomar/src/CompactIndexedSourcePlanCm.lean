@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactIndexedArchivePlanCm
-import CompactSourcePlanCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactIndexedArchivePlanCm
+public import CompactSourcePlanCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactSourcePlanCm
+public import FreshSetupPhaseCm
+import all FreshSetupPhaseCm
+import all CompactIndexedArchivePlanCm
+import all CompactProbeArchiveCm
+
+public section
 
 /-! Mount the runtime index and the numerical window on the saved
 setup tapes. The archive, common header, and compact book remain

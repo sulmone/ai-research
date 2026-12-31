@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowRationalCallbackFareCm
+module
+
+public import NarrowRationalCallbackFareCm
+import all NarrowRationalCallbackFareCm
+import all NarrowCarrierRankWalkCm
+
+@[expose] public section
 
 /-! Fold exact rational rank decisions and reader receipts into the
 physically paid census. Rank and remaining-fuel width bounds follow

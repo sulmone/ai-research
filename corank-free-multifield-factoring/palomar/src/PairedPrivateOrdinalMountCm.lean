@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedSubstitutionPeelCm
-import CappedPrivateFirstBandCm
+module
+
+public import PairedSubstitutionPeelCm
+public import CappedPrivateFirstBandCm
+import all CappedPrivateFirstBandCm
+import all PairedSubstitutionPeelCm
+
+public section
 
 /-! Start band atom ordinals at the exact counter of the reached capped
 private rows. Copy the counter's context and retain the sealed source. -/
@@ -18,12 +24,12 @@ set_option maxHeartbeats 2400000
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def countSource : Band := .inl (.inl (.inl (.inr (.inl .ctx))))
+@[expose] def countSource : Band := .inl (.inl (.inl (.inr (.inl .ctx))))
 private def counter : Port := .inr (.inl .ctx)
 
 private def copy := Block.copy (.inl countSource : Port) counter (by nofun)
 
-private def code : T := .pair (.mk T.arg.snd.fst.fst (.literal (.bit false))) .nil
+@[expose] def code : T := .pair (.mk T.arg.snd.fst.fst (.literal (.bit false))) .nil
 
 private def projectLink : Link Pair.Port Port where
   toSlot
@@ -51,13 +57,13 @@ private def arm := Order.Control.one armRule
 
 def load := (copy.seq arm).seq (projectLink.subcall (TreeIO.body code))
 
-def context := CappedPrivateDescendantWalkCm.context
+@[expose] def context := CappedPrivateDescendantWalkCm.context
 
 theorem projected (N lo hi : ℕ) (ctx : T) (base : ℕ) :
     Call code (context N lo hi ctx base) (.pair (num base) (.bit false)) 7 :=
   Call.body (Within.arg.right.left.left.mk Within.literal)
 
-def loadFee (N lo hi : ℕ) (ctx : T) (base : ℕ) :=
+@[expose] def loadFee (N lo hi : ℕ) (ctx : T) (base : ℕ) :=
   (3*width (context N lo hi ctx base)+4) + 1 + 1 + 1 +
     TreeIO.bill code (context N lo hi ctx base) (num base) false 7
 
@@ -99,7 +105,7 @@ theorem actual_counter {N : ℕ} (m : Store CappedPrivateDescendantBatchCm.Cap C
     PrivateSeededPairedBandsCm.bank
       (PrivateSeededRuntimeBandCm.bank
         (CappedPrivateFirstBandCm.output (CappedPrivateDescendantBatchCm.output m N lo hi ctx base tags) lo hi source)
-        old) [] early late failed countSource = tape (context N lo hi ctx base) := rfl
+        old) [] early late failed countSource = tape (context N lo hi ctx base) := by rfl
 
 theorem main_below {N base : ℕ} (records : List (CappedPrivateDescendantDemandCm.Record N))
     (numbered : records.map Prod.fst = List.range' 0 base) (p : CappedPrivateDescendantDemandCm.Record N)

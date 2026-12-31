@@ -1,8 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddCertificateSurveyCm
-import TreeTapePairCm
-import ExpandedRadixRecoveryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddCertificateSurveyCm
+public import TreeTapePairCm
+public import ExpandedRadixRecoveryCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateRowChronologyCm
+import all PrivateRowChronologyCm
+public import NarrowOddLiveCommitCm
+import all NarrowOddLiveCommitCm
+
+public section
 
 /-! Commit a reached multiarchive certificate to the reverse key journal
 and append the very same source-first archives to the corrected ledger.
@@ -30,23 +38,23 @@ inductive Extra where
   | saved | book | ledger | keys
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.saved,.book,.ledger,.keys},by intro e; cases e <;> simp⟩
 
 abbrev Tape := Walk.Port⊕Extra
 
-def bank (w : Store Walk.Port Cell) (saved book ledger keys : List Cell) : Store Tape Cell
+@[expose] def bank (w : Store Walk.Port Cell) (saved book ledger keys : List Cell) : Store Tape Cell
   | .inl i => w i
   | .inr .saved => saved
   | .inr .book => book
   | .inr .ledger => ledger
   | .inr .keys => keys
 
-def ctx : Tape := .inl .ctx
-def savedPort : Tape := .inr .saved
-def bookPort : Tape := .inr .book
-def ledgerPort : Tape := .inr .ledger
-def keyPort : Tape := .inr .keys
+@[expose] def ctx : Tape := .inl .ctx
+@[expose] def savedPort : Tape := .inr .saved
+@[expose] def bookPort : Tape := .inr .book
+@[expose] def ledgerPort : Tape := .inr .ledger
+@[expose] def keyPort : Tape := .inr .keys
 
 private def walkLink : Link Walk.Port Tape :=
   injection Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -75,10 +83,10 @@ private def present (v : View Tape Cell) := v ctx == some (.bit false)
 
 def block := Rational.Branch.choose present commit (Block.clear ctx)
 
-def state (value : T) (book : T) (ledger keys : List Cell) :=
+@[expose] def state (value : T) (book : T) (ledger keys : List Cell) :=
   bank (Walk.place [] value []) [] (tape book) ledger keys
 
-def price (c : Certificate) (book : T) (xs : List Item) :=
+@[expose] def price (c : Certificate) (book : T) (xs : List Item) :=
   4*width (record c)+3*width book+TreeTapePairCm.fee (record c)+
     TreeIO.bill NarrowOddCertificateSurveyCm.program (.pair (record c) book)
       (.pair (cells (display xs)) .nil) false (NarrowOddCertificateSurveyCm.visits xs)+

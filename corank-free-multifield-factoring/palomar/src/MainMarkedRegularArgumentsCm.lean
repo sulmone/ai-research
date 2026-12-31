@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRationalGeometryCm
-import Wave3GMainTerminalNorm
-import MainPrintedNormArguments
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedRationalGeometryCm
+public import Wave3GMainTerminalNorm
+public import MainPrintedNormArguments
+public import Batteries.Tactic.OpenPrivate
+import all MainPrintedNormArguments
+import all LateAuxiliaryPoolSupport
+
+@[expose] public section
 
 /-! Every reached regular Main rational and divided algebraic
 argument fits the existing N³ physical report dispatcher. -/

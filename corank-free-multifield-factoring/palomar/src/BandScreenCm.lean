@@ -1,6 +1,13 @@
-import BitTapeScreenReport
-import BitTapeTrialPoint
-import ScalarPopulations
+module
+
+public import BitTapeScreenReport
+public import BitTapeTrialPoint
+public import ScalarPopulations
+import all BitTapeScreenReport
+import all BitTapeTrialPoint
+import all ScalarPopulations
+
+public section
 
 /-! Brown's physical report verifier with the cutoff on the input tape.
 Keep the factors and record whether they certify the entire cofactor. -/
@@ -19,10 +26,10 @@ structure Request where
   cutoff : ℕ
   cofactor : ℕ
 
-def Request.input (r : Request) :=
+@[expose] def Request.input (r : Request) :=
   ScreenReport.input r.fast r.N r.base r.cutoff r.cofactor
 
-def result (r : Request) (report : Report) :=
+@[expose] def result (r : Request) (report : Report) :=
   T.pair (.bit (acceptTest r.cutoff r.cofactor report.factors)) (ScreenReport.output report)
 
 private def prepare : T := .pair (.mk .arg (.literal (.bit true))) .nil

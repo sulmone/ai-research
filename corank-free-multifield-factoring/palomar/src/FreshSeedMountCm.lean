@@ -1,7 +1,14 @@
-import ScheduledThresholdCm
-import BitYBaseLayout
-import BitYFixedCall
-import BitTapeTreeStep
+module
+
+public import ScheduledThresholdCm
+public import BitYBaseLayout
+public import BitYFixedCall
+public import BitTapeTreeStep
+import all BitYBaseLayout
+import all BitYFixedCall
+import all BitTapeTreeStep
+
+public section
 
 /-! Prepare Brown's numeric base closure at the new degree and height.
 This initialization consumes no random bits. -/
@@ -11,7 +18,7 @@ namespace FreshSeedMountCm
 open BitTape BitXCode BitYCost BitYBaseCalls
 open BitYSetup.Field (InitR baseForm)
 
-def input (N n height : ℕ) := T.pair (num N) (.pair (num n) (num height))
+@[expose] def input (N n height : ℕ) := T.pair (num N) (.pair (num n) (num height))
 
 private def frame (v tail : T) := T.pair v (.pair .nil tail)
 
@@ -34,7 +41,7 @@ def program := T.pair body .nil
 
 def block := TreeIO.body program
 
-def visits (n : ℕ) := BitYSeedBuild.price (n + 2) + 100
+@[expose] def visits (n : ℕ) := BitYSeedBuild.price (n + 2) + 100
 
 private theorem frame_run {p q v w ρ : T} {a b : ℕ}
     (left : Within p ρ v a) (right : Within q ρ w b) :

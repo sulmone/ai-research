@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowRationalParentFareCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowRationalParentFareCm
+public import Batteries.Tactic.OpenPrivate
+public import NarrowCarrierRankWalkCm
+import all NarrowCarrierRankWalkCm
+public import NarrowUniformCarrierRateCm
+import all NarrowUniformCarrierRateCm
+
+public section
 
 /-! Bound the exact physical rank wrapper, independent of the decision
 and actual fair tail. Its receipt returns only the rank, header, and
@@ -20,11 +28,11 @@ set_option autoImplicit false
 set_option maxRecDepth 33500
 set_option maxHeartbeats 5750000
 
-def scanned (request : T) (i fuel slots work : ℕ) (ans : Option (T×T)) :=
+@[expose] def scanned (request : T) (i fuel slots work : ℕ) (ans : Option (T×T)) :=
   Suspend.roundFee openRank closeRank (header request i (fuel+1) slots)
     (.pair (num i) request) (reply ans) (packet request i fuel slots ans) true true 24 (visits i fuel slots) work
 
-def area (L C A : ℕ) := 300*(L+C+A+1)
+@[expose] def area (L C A : ℕ) := 300*(L+C+A+1)
 
 def ceiling (L C A : ℕ) :=
   let U := area L C A

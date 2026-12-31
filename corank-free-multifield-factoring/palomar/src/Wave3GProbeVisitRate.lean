@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GFixedPrefix
-import BitYFamilyRate
-import CoppersmithConstants
+module
+
+public import Wave3GFixedPrefix
+public import BitYFamilyRate
+public import CoppersmithConstants
+import all BitYFamilyRate
+
+@[expose] public section
 
 noncomputable section
 

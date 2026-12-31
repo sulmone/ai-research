@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteWideCommutedStageCm
-import Wave3GConcreteNarrowAndSparseClosedCm
-import Wave3GConcretePhase3AuxCm
-import Wave3GConcreteSparseStageCm
-import CofinalWideFirstErasureRelativeCm
-import Wave3GNarrowBandDebitCm
+module
+
+public import Wave3GConcreteWideCommutedStageCm
+public import Wave3GConcreteNarrowAndSparseClosedCm
+public import Wave3GConcretePhase3AuxCm
+public import Wave3GConcreteSparseStageCm
+public import CofinalWideFirstErasureRelativeCm
+public import Wave3GNarrowBandDebitCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteAuxAndSparseWiringCm

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMixedCoreLiveCm
-import CofinalWideFirstMixedCm
-import CofinalWinningMixedDriverCm
+module
+
+public import CofinalMixedCoreLiveCm
+public import CofinalWideFirstMixedCm
+public import CofinalWinningMixedDriverCm
+
+@[expose] public section
 
 /-! Replay the reached rule compiler, grouped recipe-slot producer,
 wide mirror, and mixed initializer in the native recovery branch. -/

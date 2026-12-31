@@ -1,5 +1,10 @@
-import MainResidentFloorDispatchCm
-import MainFloorHybridTrialCm
+module
+
+public import MainResidentFloorDispatchCm
+public import MainFloorHybridTrialCm
+import all MainFloorHybridTrialCm
+
+@[expose] public section
 
 /-! The live recursive child port uses the exact ordinary Main floor
 trial on the common resident dispatcher and trial controller. -/

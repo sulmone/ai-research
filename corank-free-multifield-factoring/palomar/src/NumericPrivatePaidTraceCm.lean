@@ -1,7 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePaidSlotCm
-import CofinalPrivateHistoryTraceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivatePaidSlotCm
+import all NumericPrivatePaidSlotCm
+public import CofinalPrivateHistoryTraceCm
+public import Batteries.Tactic.OpenPrivate
+public import ScheduledPrivateTraceCm
+import all ScheduledPrivateTraceCm
+public import NumericFullPrivateTraceCm
+import all NumericFullPrivateTraceCm
+public import ScheduledPrivateFactorCm
+import all ScheduledPrivateFactorCm
+
+public section
 
 /-! Sum the exact charged screen and local work of each reached visit on
 the same chronological collector, preserving the completed history. -/
@@ -14,10 +25,10 @@ open MainPrivateScreenScan (Caps)
 open MainPrivateScreenReports (initial)
 open CofinalPrivateHistoryPlanCm (History)
 open ScheduledPrivateTraceCm (Tape Visit jobs rawFrame bank station)
-open NumericFullPrivateTraceCm (Trace kept)
+open NumericFullPrivateTraceCm (Trace kept lap)
 open ConfigurablePrivateScreensCm (Charged)
 open private bootFee reloadAt runLink source from ScheduledPrivateTraceCm
-open private NumericFullPrivateTraceCm.step lap responseEq from NumericFullPrivateTraceCm
+open private NumericFullPrivateTraceCm.step responseEq from NumericFullPrivateTraceCm
 open private finish finish_normal from ScheduledPrivateFactorCm
 
 set_option maxRecDepth 33000
@@ -35,7 +46,7 @@ def localPrice (raw : ℕ) (ctx : T) (caps : Caps) (v : Visit I) : ℕ :=
 def amount (raw : ℕ) (ctx : T) (caps : Caps) (bill : List (Visit I × ℕ)) : ℕ :=
   (bill.map (fun entry => localPrice raw ctx caps entry.1 + entry.2)).sum
 
-def ScreenPaid (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (v : Visit I) (work : ℕ) : Prop :=
+@[expose] def ScreenPaid (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (v : Visit I) (work : ℕ) : Prop :=
   ∃ coins tail, Charged rh grh N (List.ofFn (TenScreenNumericCm.window N))
     (initial v.row.endpoint.a v.positive) coins v.response tail work
 
@@ -90,7 +101,7 @@ theorem travel (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (odd : Odd N)
     let final := history.after vs
     ∃ (used : List Bool) (bill : List (Visit I × ℕ)), before = used ++ after ∧
       bill.map Prod.fst = vs ∧ (∀ e ∈ bill, ScreenPaid rh grh e.1 e.2) ∧
-      lap.Travel source (bank (station N history.last history.rows) (jobs ctx caps vs ++ rest)
+      lap.Travel (.inr false) (bank (station N history.last history.rows) (jobs ctx caps vs ++ rest)
         (TreeIO.tape (num N)))
         (bank (station N final.last final.rows) rest (TreeIO.tape (num N))) used (amount raw ctx caps bill) := by
   induction trace generalizing history with

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalActualBookRationalOrderCm
-import CofinalMultiRuleColumnWeightCm
+module
+
+public import CofinalActualBookRationalOrderCm
+public import CofinalMultiRuleColumnWeightCm
+import all CofinalTypedTerminalAtomCm
+import all RelaxedTerminalReaderCm
+
+@[expose] public section
 
 /-! The actual source-first history defines the exact archive slot used
 by each emitted rule atom. Join those slots to the verified odd attachments. -/
@@ -57,7 +63,7 @@ private theorem get_suffix {A : Type} (xs ys : List A) (j : ℕ) :
   | cons a tail ih =>
     simpa only [List.cons_append,List.length_cons,Nat.succ_add,List.getElem?_cons_succ] using ih
 
-private theorem front {r : Resident} {i : ℕ} {as bs : List Archive}
+theorem front {r : Resident} {i : ℕ} {as bs : List Archive}
     (h : Access r i (as++bs)) : Access r i as :=
   fun j a found=>h j a (get_prefix as bs j a found)
 

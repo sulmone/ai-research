@@ -1,16 +1,22 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GWideInternalRowCm
-import WideReachedSourceLossCm
-import RetimedWidePaidSourceChildCm
-import RetimedWideSourceDirectDebitCm
-import RetimedWideSourceExcludedSlotCm
+module
+
+public import Wave3GWideInternalRowCm
+public import WideReachedSourceLossCm
+public import RetimedWidePaidSourceChildCm
+public import RetimedWideSourceDirectDebitCm
+public import RetimedWideSourceExcludedSlotCm
+public import WideAuxNumericScheduleCm
+import all WideReachedGateCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GWideScheduleTailCm
 
 set_option autoImplicit false
 set_option maxRecDepth 30000
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 4000000
 set_option linter.style.haveILetI false
 
 open Filter Real Finset IntegerInputScales FifthIncoming FifthIncomingPublic
@@ -348,8 +354,9 @@ theorem wide_source_row_eventual (rh : RiemannHypothesis) (grh : PaperTheorem.Pr
       refine ⟨⟨hp_pr, trivial, hQ, hr, hp_lt_Q, hbox, halg_num, hden_gap, le_rfl, hargs,
         by rw [hc_inv, hbaseEq]; exact Nat.pow_pos (by decide),
         hpaid.1, by rwa [hord_eq], by rwa [hord_eq],
-        by rw [hrat_eq, hc_inv]; exact hpaid.2.1, rfl,
-        by rw [hRwidth, hc_inv]; exact hpaid.2.2⟩, hτ_le⟩
+        by rw [hrat_eq, hc_inv]; exact hpaid.2.1,
+        by simp [AuxiliaryExecutedFrame.Mode.tag, AuxiliaryExecutedFrame.Mode.parent],
+        by rw [hRwidth, hc_inv]; have h := hpaid.2.2; rw [Nat.cast_one] at h; exact h⟩, hτ_le⟩
     have hdeb := WideReachedMountedLossCm.source rh cg c R tail p (f Q r) xs rfl rfl
       (direct_src Q r xs) hτ_pos hnum_src
     rw [hcar_eq, hkeys_eq] at hdeb

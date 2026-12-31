@@ -1,12 +1,23 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideProbeBookInitialFlagCm
-import CompactProbeArchiveCm
-import MainFixedProbePaidCm
-import CofinalOversampledWideFirstCoreCm
-import CofinalPublicCutCancellationCm
-import CofinalScheduledCandidateCm
-import CofinalScheduleBudgetSplitCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideProbeBookInitialFlagCm
+public import CompactProbeArchiveCm
+public import MainFixedProbePaidCm
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalPublicCutCancellationCm
+public import CofinalScheduledCandidateCm
+public import CofinalScheduleBudgetSplitCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactProbeArchiveCm
+import all CompactCandidateGuardCm
+import all CofinalClockedGuardCm
+import all CofinalPrepareReceiptsCm
+import all CofinalWideFirstMainFactorMountCm
+import all FreshProbeTapeCm
+import all ProbeArchiveRunCm
+
+@[expose] public section
 
 /-! 1. Padded `WideFixedProbeArchive` execution at any fixed horizon `fuel`
 (such as `FixedCompactProbeBudgetCm.fuel N`) covering `cap N m L B H`,

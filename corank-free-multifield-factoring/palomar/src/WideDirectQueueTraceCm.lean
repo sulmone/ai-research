@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideDirectSourceCm
-import WideReachedQueueCapCm
+module
+
+public import WideDirectSourceCm
+public import WideReachedQueueCapCm
+import all WideAuxJobQueueCm
+import all WideAuxSignedCm
+
+@[expose] public section
 
 /-! The same finite suffix book runs through the literal resident
 coefficient callback. Its exact administrative charge is conserved. -/

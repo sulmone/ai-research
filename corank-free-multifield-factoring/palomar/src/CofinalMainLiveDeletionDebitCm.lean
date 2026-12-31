@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainIterationLiveInputCm
-import MainTenSourcePoolGeometryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainIterationLiveInputCm
+public import MainTenSourcePoolGeometryCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+import all MainHybridLevelGapCm
+import all MainRetimedCutRecurrenceCm
+
+@[expose] public section
 
 /-! Specialize the finite Main deletion moment to the actual basis,
 core branch, numerical octave, signed binary seed and live field

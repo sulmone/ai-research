@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ResidentRecipeLiteralQueueCm
-import PrivateRecipeQueueBootCm
+module
+
+public import ResidentRecipeLiteralQueueCm
+public import PrivateRecipeQueueBootCm
+
+public section
 
 /-! Feed the descriptors emitted from the resident family directly into
 the concrete signed recovery queue on their shared source register. -/
@@ -21,7 +25,7 @@ abbrev RecipePort := Walk.Port
 abbrev Stage := PrivateMixedRecoveryQueueCm.Field
 abbrev Port := RecipePort ⊕ Stage
 
-def bank (recipe : Store RecipePort Cell) (stage : Store Stage Cell) : Store Port Cell :=
+@[expose] def bank (recipe : Store RecipePort Cell) (stage : Store Stage Cell) : Store Port Cell :=
   Sum.elim recipe stage
 
 private def recipeLink : Link RecipePort Port where
@@ -43,7 +47,7 @@ def fixedBlock :=
 set_option linter.unusedVariables false in
 def block {N k : ℕ} {F : Family N k} {resident : T} (_pos : 1<N) := fixedBlock
 
-def ready {N k : ℕ} {F : Family N k} {resident : T}
+@[expose] def ready {N k : ℕ} {F : Family N k} {resident : T}
     (rs : List (ResidentRecipeQueueCm.Source N k F resident)) : List (SelectedSignedFieldPacketCm.Recipe N) :=
   rs.map (fun r=>ResidentFieldRecipeCm.recipe F r.id)
 
@@ -53,10 +57,10 @@ theorem wired {N k : ℕ} {F : Family N k} {resident : T}
   simp only [ready,ReachedPrivateRecoveryQueueCm.jobs,List.flatMap_map]
   rfl
 
-def packetsAt : Port := .inr PrivateMixedSignedHandoffCm.packetPort
-def archiveAt : Port := .inr PrivateMixedSignedHandoffCm.archivePort
+@[expose] def packetsAt : Port := .inr PrivateMixedSignedHandoffCm.packetPort
+@[expose] def archiveAt : Port := .inr PrivateMixedSignedHandoffCm.archivePort
 
-def stage (c : Context) (localState : Store Loader Cell) :=
+@[expose] def stage (c : Context) (localState : Store Loader Cell) :=
   PrivateMixedSignedHandoffCm.bank c.prod c.sparse localState
 
 theorem reached {N k : ℕ} {F : Family N k} {resident : T}

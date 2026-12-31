@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalActualMainRootDebitCm
-import MainTenSourceCleanCm
-import Wave3GMainRetimedSmoothTail
-import MainTenSourcePoolGeometryCm
-import RetimedMainTagAgreementCm
+module
+
+public import CofinalActualMainRootDebitCm
+public import MainTenSourceCleanCm
+public import Wave3GMainRetimedSmoothTail
+public import MainTenSourcePoolGeometryCm
+public import RetimedMainTagAgreementCm
+
+@[expose] public section
 
 /-! Read the lattice and norm counts on the actual root request installed
 from the measured Main field and its selected prime. -/
@@ -59,7 +63,7 @@ theorem coordinates {N k : ℕ} (B : ℚ) (a : Setting k N) (p : ℕ) :
 
 theorem rational_eq {N k : ℕ} (B : ℚ) (a : Setting k N) (p : ℕ) :
     rational (request B a p) =
-      points (rationalCutoff N) (fieldHeight N) (rootWidth N B p) p a.s.Q a.s.r := rfl
+      points (rationalCutoff N) (fieldHeight N) (rootWidth N B p) p a.s.Q a.s.r := by rfl
 
 /-- The same coefficients used by the resident root are the completed
 field sample used by the ordinary analytic count. -/

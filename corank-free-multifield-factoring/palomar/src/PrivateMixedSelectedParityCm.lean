@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedLedgersCm
-import SelectedPeeledParityCm
+module
+
+public import PrivateMixedLedgersCm
+public import SelectedPeeledParityCm
+
+@[expose] public section
 
 /-! Tie the physical solver's canonical row positions to the signed
 tape written by the same retained walk. -/

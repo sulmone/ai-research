@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSizedFieldPlanCm
-import NarrowAggregateFieldWidthCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowSizedFieldPlanCm
+public import NarrowAggregateFieldWidthCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactIndexedSourceScanCm
+
+@[expose] public section
 
 /-! Pay each physical ordinal invoice at the aggregate archive and book
 size, then sum once per reached field and once per reached source window. -/

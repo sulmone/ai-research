@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalReachedStockCapacityCm
-import ReachedBandEndpointsCm
+module
+
+public import CofinalReachedStockCapacityCm
+public import ReachedBandEndpointsCm
+
+@[expose] public section
 
 /-! The actual numbered Main and public demand survey constrains every
 dense key to the current generated interval. The reached numerical

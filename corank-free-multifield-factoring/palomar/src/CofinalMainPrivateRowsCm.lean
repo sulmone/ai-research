@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainSignedMountCm
-import NumericFullPrivateTraceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainSignedMountCm
+public import NumericFullPrivateTraceCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericFullPrivateTraceCm
+
+@[expose] public section
 
 /-! The rows consumed by the native Main mount come from the actual
 ten-screen trace and the existing private cap. -/

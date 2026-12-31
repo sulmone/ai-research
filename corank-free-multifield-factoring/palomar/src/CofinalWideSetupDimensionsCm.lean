@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideResidentGeometryCm
-import WideEnumeratedCofinalPlanCm
-import WideDirectStampCm
-import RetimedWideExecutionArithmeticCm
+module
+
+public import CofinalWideResidentGeometryCm
+public import WideEnumeratedCofinalPlanCm
+public import WideDirectStampCm
+public import RetimedWideExecutionArithmeticCm
+
+@[expose] public section
 
 /-! The cofinal setup numerals and the reached resident row agree on
 field degree, height, modulus and physical stamp widths. -/

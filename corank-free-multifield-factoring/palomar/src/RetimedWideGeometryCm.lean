@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CoppersmithUnaryPeeling
+module
+
+public import CoppersmithUnaryPeeling
+
+@[expose] public section
 
 /-! Contract wide auxiliary descent to the algebraic base while its
 rational leaves use the upper endpoint of the narrow ladder. -/

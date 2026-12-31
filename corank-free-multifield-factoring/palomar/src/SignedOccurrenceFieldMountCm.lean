@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedPointStreamCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import SignedPointStreamCm
+public import Batteries.Tactic.OpenPrivate
+import all SignedFieldWordRouteCm
+import all SignedPointStreamCm
+
+public section
 
 /-! Alias the reached sign and point stream directly into the
 ordered field word producer for one expanded occurrence. -/
@@ -14,7 +20,7 @@ open SignedFieldOccurrenceExpandCm (tree)
 open MainInternalRequestLoop (Atom)
 open LiteralPublicOrder (Word)
 open scoped Classical
-open private saved from SignedPointStreamCm
+open SignedPointStreamCm (saved)
 
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 29000
@@ -23,7 +29,7 @@ abbrev Point := SignedPointStreamCm.Tape
 abbrev Field := SignedFieldWordRouteCm.Tape
 abbrev Tape := Point ⊕ Field
 
-def bank (p : Store Point Cell) (f : Store Field Cell) : Store Tape Cell := Sum.elim p f
+@[expose] def bank (p : Store Point Cell) (f : Store Field Cell) : Store Tape Cell := Sum.elim p f
 
 private def pointLink := injection (J := Tape) Sum.inl (fun _ _ => Sum.inl.inj)
 
@@ -37,13 +43,13 @@ private def fieldLink := injection fieldPort (by
     by_cases s : i = .inr .sign <;> by_cases t : j = .inr .sign <;>
     simp_all [fieldPort, SignedPointStreamCm.pointsSlot, SignedPointStreamCm.signSlot])
 
-def numeratorAt : Tape := .inr (.inr .numerator)
-def denominatorAt : Tape := .inr (.inr .denominator)
+@[expose] def numeratorAt : Tape := .inr (.inr .numerator)
+@[expose] def denominatorAt : Tape := .inr (.inr .denominator)
 
 def block := (pointLink.subcall SignedPointStreamCm.block).seq
   (fieldLink.subcall SignedFieldWordRouteCm.block)
 
-def pointPrice (o : Occurrence) :=
+@[expose] def pointPrice (o : Occurrence) :=
   SignedOccurrencePointCm.pointFee o+1+SignedOccurrencePointCm.signFee o+1+1+1+
     SignedPointStreamCm.measured o.1.atom.point.1 o.1.atom.point.2
 

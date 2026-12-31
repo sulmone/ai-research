@@ -1,20 +1,57 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteAdmittedUnpackCm
-import Wave3GConcreteGoldenStage1BaseCm
-import Wave3GConcreteGoldenStage2ReadyCm
-import Wave3GConcreteGoldenOddNarrowReachCm
-import Wave3GConcreteGoldenStage3ExecPackCm_draft
-import Wave3GConcreteGoldenStage4ExecPackCm_draft
-import Wave3GConcreteGoldenExecInstCm_draft
-import WideContextFromSlotCm
-import PeelingSubdivisionCm
-import BitOrderedBaseSeed
-import GroupedAuxTargetLossCm
-import NarrowScheduledGroupedMissCm
-import NarrowNativeShellGroupedCm
-import CofinalOversampleSelectedPlanCm
-import CofinalAdmittedArithmeticCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteAdmittedUnpackCm
+public import Wave3GConcreteGoldenStage1BaseCm
+public import Wave3GConcreteGoldenStage2ReadyCm
+public import Wave3GConcreteGoldenOddNarrowReachCm
+public import Wave3GConcreteGoldenStage3ExecPackCm_draft
+public import Wave3GConcreteGoldenStage4ExecPackCm_draft
+public import Wave3GConcreteGoldenExecInstCm_draft
+public import WideContextFromSlotCm
+public import PeelingSubdivisionCm
+public import BitOrderedBaseSeed
+public import GroupedAuxTargetLossCm
+public import NarrowScheduledGroupedMissCm
+public import NarrowNativeShellGroupedCm
+public import CofinalOversampleSelectedPlanCm
+public import CofinalAdmittedArithmeticCm
+public import Batteries.Tactic.OpenPrivate
+import all BitOrderedBaseSeed
+public import Wave3GConcreteOpeningWiringCm
+import all Wave3GConcreteOpeningWiringCm
+public import Wave3GAuxOneSlotAndProbeCm
+import all Wave3GAuxOneSlotAndProbeCm
+public import Wave3GAuxSourcePopulation
+import all Wave3GAuxSourcePopulation
+public import FixedCofinalParametersCm
+import all FixedCofinalParametersCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all RationalBandSpecsCm
+import all CofinalExecutablePlanCm
+import all CofinalWideUniformDemandAppendCm
+import all PrivateThenSetupCm
+import all RelaxedTerminalReaderCm
+import all CompactFactorReturnCm
+import all CofinalHistoryResidentMountCm
+import all CofinalMainSignedSchedulerCm
+import all CofinalGroupedAndWideCm
+import all GroupedAuxAfterMainCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all Wave3GConcreteGoldenStage1BaseCm
+import all Wave3GConcreteGoldenOddNarrowReachCm
+import all CofinalNativePrivateLandingCm
+import all CofinalSplitPrivateColumnPlanCm
+import all CompactSourceTemplateCm
+import all NarrowOddHitSelectCm
+import all RetimedMainSigmaNumbersCm
+import all FullPrivateParityCm
+
+public section
 
 /-! Stage 1 -> Stage 2 -> Stage 3 -> Stage 4 Closure & `.auxiliary` `rGroupedPool`
 Clean-Word Split (`Wave3GConcreteGoldenStage34InstCloseCm`):
@@ -117,12 +154,11 @@ open private postMain_subStage_bound rMainPool_depth_le rGroupedPool_depth_le
 open private slot_exponential_aux from Wave3GAuxOneSlotAndProbeCm
 open private height_sq from Wave3GAuxSourcePopulation
 open private at_most_one from FixedCofinalParametersCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 open Wave3GConcreteGoldenStage1Cm
   (setupBadStrict setupBad_imp_strict setupBadStrict_room_eventual
    not_setupBadStrict_concrete_unpack
@@ -183,7 +219,7 @@ open scoped Classical Topology Polynomial
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 180000
 set_option linter.style.haveILetI false
 
@@ -368,7 +404,7 @@ theorem refine_chain_capped {B m cap u : ℝ} {xs : List RationalPeelingPlanCm.S
 (for `NarrowScheduledCapsCm.band_debt`), width `≤ room.common - room.narrow`
 (so `2 * W - u ≤ B column ≤ B column + margin / 8` for `oddNarrow_scheduled_band_rate`), and
 `width + eta_copp ≤ 3 / 10` (for `NarrowNativeShellGroupedCm.selected`). -/
-def RoomSubdivided {target : ℝ} {g : ℕ} (room : Room target g) : Prop :=
+@[expose] def RoomSubdivided {target : ℝ} {g : ℕ} (room : Room target g) : Prop :=
   ∀ step ∈ room.chain,
     (step.upper : ℝ) - step.lower ≤ room.margin / 8 ∧
     (step.upper : ℝ) - step.lower ≤ (room.common : ℝ) - room.narrow ∧
@@ -581,7 +617,7 @@ attribute [local irreducible]
 
 /-- Mean-guarded grouped-pool fault predicate at budget `1 / 40`:
 holds iff `(rGroupedPool column N).mean (indicator rawBadGs) ≤ 1 / 40` AND `rawBadGs gs`. -/
-def guardedGroupedPoolBad (column : Parameters) (N : ℕ) [NeZero N]
+@[expose] def guardedGroupedPoolBad (column : Parameters) (N : ℕ) [NeZero N]
     (rawBadGs : List (Option (GroupedAuxFairCm.Address × List GroupedAuxFairCm.Coefficients)) → Prop)
     (gs : List (Option (GroupedAuxFairCm.Address × List GroupedAuxFairCm.Coefficients))) : Prop :=
   (rGroupedPool column N).mean (fun g => indicator (rawBadGs g)) ≤ (1 / 40 : ℝ) ∧ rawBadGs gs
@@ -610,7 +646,7 @@ theorem guardedGroupedPoolBad_mean_le (column : Parameters) (N : ℕ) [NeZero N]
 
 /-- Concrete grouped-pool clean-anchor-shell fault event mounted in its EXACT physical Stage-1
 position (`pfxGroupedPool` + `rGroupedPool`, with ZERO reordering of `rGroupedPool`!). -/
-def groupedCleanShellBad
+@[expose] def groupedCleanShellBad
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column : Parameters) (Bpriv ζpriv : ℚ) (before fresh : ℕ)
@@ -625,7 +661,7 @@ def groupedCleanShellBad
 
 /-- Per-band Narrow `reportGap` miss threshold at `1 / 40` total Narrow budget:
 `column.descending.length * narrowBandThreshold40 column ≤ 1 / 40` for EVERY band count! -/
-def narrowBandThreshold40 (column : Parameters) : ℝ :=
+@[expose] def narrowBandThreshold40 (column : Parameters) : ℝ :=
   1 / (40 * (column.descending.length + 1 : ℝ))
 
 theorem narrowBandThreshold40_nonneg (column : Parameters) :
@@ -640,7 +676,7 @@ theorem narrowBandThreshold40_sum_le (column : Parameters) :
   linarith
 
 /-- Guarded per-band Narrow `reportGap` readers at threshold `narrowBandThreshold40 column`. -/
-def guardedNarrowBandReaders40
+@[expose] def guardedNarrowBandReaders40
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column privateRates : Parameters) (fresh : ℕ) {CN : Type}
     (rawRs : Classes u v × (Fin (raw (u * v) (B privateRates) (ζ privateRates)) → Classes u v) →
@@ -653,7 +689,7 @@ def guardedNarrowBandReaders40
     (narrowBandThreshold40 column) (rawRs y a i)
 
 /-- Multi-band Narrow `reportGap` fault event at `1 / 40` budget. -/
-def narrowReportGapBad
+@[expose] def narrowReportGapBad
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column privateRates : Parameters) (before fresh : ℕ)
@@ -676,7 +712,7 @@ def narrowReportGapBad
 combines Wide short-erasure (`goldenWideShort`, `≤ 1 / 20`), GroupedAux clean-anchor-shell miss
 (`groupedCleanShellBad`, `≤ 1 / 40`), and multi-band Narrow `reportGap` miss
 (`narrowReportGapBad`, `≤ 1 / 40`), with ZERO reordering of `rGroupedPool`! -/
-def concreteAuxBadFull
+@[expose] def concreteAuxBadFull
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column privateRates : Parameters) (margin : ℚ) (before fresh : ℕ)
@@ -1386,7 +1422,7 @@ auxiliary field** (`leaf ∈ groupedAcceptedFields N (nGrp N) gs`) at an address
 unclipped by BOTH `NarrowScheduledCapsCm.sourceCap N` and `NarrowScheduledCapsCm.bulkCap N`,
 whose coefficient word `w` has `0 < total points (cleanBit ...)` on the band's exact anchor shell
 `NarrowNonemptyShellDebit.shell (alphabet kappa_u room.algebraic N) (alphabet kappa_u step.anchor N)`! -/
-def StepPrimeCleanHit
+@[expose] def StepPrimeCleanHit
     (_rh : RiemannHypothesis) (_grh : PaperTheorem.PrimitiveDirichletGRH)
     {target : ℝ} {g : ℕ} (room : Room target g)
     (N : ℕ) [NeZero N] (step : RationalPeelingPlanCm.Step) (pTag : ℕ)
@@ -1472,7 +1508,7 @@ theorem stepPrimeCleanHit_mem_groupedAcceptedFields
 /-- All-bands, all-primes grouped-pool fault predicate `rawBadGroupedCleanShell`:
 holds iff SOME `step ∈ room.chain` and SOME rough prime
 `pTag ∈ [alphabet kappa_u step.lower N, alphabet kappa_u step.upper N]` fails `StepPrimeCleanHit`! -/
-def rawBadGroupedCleanShell
+@[expose] def rawBadGroupedCleanShell
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {target : ℝ} {g : ℕ} (room : Room target g) (N : ℕ) [NeZero N]
     (gs : List (Option (GroupedAuxFairCm.Address × List GroupedAuxFairCm.Coefficients))) : Prop :=
@@ -1512,6 +1548,7 @@ private theorem reader_mean_finset_union {α ι : Type*} (r : Reader α)
     rw [Finset.card_cons, Nat.cast_add, Nat.cast_one]
     linarith
 
+set_option maxHeartbeats 10000000 in
 /-- Single-step eventual clean-shell exponential bound `≤ exp (-(2 * H N))` across ALL rough primes
 `pTag ∈ [alphabet kappa_u step.lower N, alphabet kappa_u step.upper N]` simultaneously! -/
 private theorem single_step_all_primes_clean_shell_eventual
@@ -2122,7 +2159,7 @@ end GroupedCleanShellAnalytic
     & Master `GoldenIdealFloorData` / `CoppersmithGoal` Closure -/
 
 /-- Exact body of `Wave3GFloorDataCm.FloorData` (definitionally equal by `rfl`). -/
-def GoldenFloorData (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
+@[expose] def GoldenFloorData (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     (column privateRates : Parameters) (margin : ℚ) (k : ℕ)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] (pos : 0 < u * v) : Prop :=
   let cg := Link1AcceptedClosure.production_character_grh grh
@@ -2159,7 +2196,7 @@ def GoldenFloorData (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirich
       returnedWinner column privateRates margin k pos rh cg x)
 
 /-- Exact body of `Wave3GFloorDataCm.IdealFloorData` (definitionally equal by `rfl`). -/
-def GoldenIdealFloorData (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH) :
+@[expose] def GoldenIdealFloorData (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH) :
     Prop :=
   ∀ {target : ℝ} {g : ℕ} (room : Room target g) (column privateRates : Parameters)
     (z margin : ℚ) (k padding : ℕ),
@@ -2180,7 +2217,7 @@ def GoldenIdealFloorData (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveD
 
 /-- Subdivided `GoldenIdealFloorData`: assumes `RoomSubdivided room` (automatically supplied by
 `selected_subdivided`) and directly closes `ChallengeShapeAudit.CoppersmithGoal`! -/
-def SubdividedGoldenIdealFloorData
+@[expose] def SubdividedGoldenIdealFloorData
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH) : Prop :=
   ∀ {target : ℝ} {g : ℕ} (room : Room target g), RoomSubdivided room →
     ∀ (column privateRates : Parameters) (z margin : ℚ) (k padding : ℕ),
@@ -2493,7 +2530,7 @@ theorem stage2_installed_geometry
   ⟨hQ, hr, h16⟩
 
 /-- Concrete Stage-3 Wide resident context and `N.size ^ 3 + 1` discriminant eligibility. -/
-def concreteWideInput
+@[expose] def concreteWideInput
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -2532,7 +2569,7 @@ theorem concreteWideEligible
 
 /-- Align `(loMain, hiMain)` on `concreteStage34RawReaders` while keeping all `.auxiliary` and
 `.sparse` raw reader fields definitionally equal (`rfl`)! -/
-def overrideRawReadersMainBounds
+@[expose] def overrideRawReadersMainBounds
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column privateRates : Parameters) (loMain hiMain : ℕ)
     (phys : PhysicalStage34Readers (u := u) (v := v) column privateRates)
@@ -2627,7 +2664,7 @@ theorem concrete_stage4_room_ready_eventual_at_bFull
     hCopyCapRate hDriverRate hCopies hBase1920 hZetaPos hZetaSmall hPrivClock
 
 /-- Upgraded 4-phase `Wave3GPhaseFaultsCm.PhasePredicates` using `concreteAuxBadFull`! -/
-def goldenPhasePredicatesFull
+@[expose] def goldenPhasePredicatesFull
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {column privateRates : Parameters} {margin : ℚ} {k : ℕ}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]
@@ -3190,7 +3227,7 @@ structure Stage1ClearDBundle
 `¬ concreteAuxBadFull`, AND `¬ rawBadGroupedCleanShell` (discharged analytically by
 `grouped_clean_shell_all_bands_eventual`!) to build `Stage34ExecInstBundle` with
 `32 * LatePrivateCutoffs.units (B privateRates) (u * v) ≤ b.mask.count true`! -/
-def Stage34ConcreteInstFullPackage
+@[expose] def Stage34ConcreteInstFullPackage
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH) : Prop :=
   ∀ {target : ℝ} {g : ℕ} (room : Room target g), RoomSubdivided room →
     ∀ (column privateRates : Parameters) (z margin : ℚ) (k padding : ℕ),

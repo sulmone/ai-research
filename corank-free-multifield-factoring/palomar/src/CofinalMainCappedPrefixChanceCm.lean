@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainCappedPrefixDebitCm
-import CofinalIdealWinningFloorCm
+module
+
+public import CofinalMainCappedPrefixDebitCm
+public import CofinalIdealWinningFloorCm
+
+@[expose] public section
 
 /-! A failure among eligible rows of the actual capped list has the
 same absolute price as the Main cascade estimate. -/
@@ -29,10 +33,10 @@ set_option maxHeartbeats 8100000
 private theorem integral {N : ℕ} (eligible : Row N→Prop) (rows : List (Row N)) (xs : List T) :
     ∃ d : ℕ,charged eligible rows xs=d := by
   induction rows generalizing xs with
-  | nil => exact ⟨0,rfl⟩
+  | nil => exact ⟨0, by simp [charged]⟩
   | cons row rows ih =>
     cases xs with
-    | nil => exact ⟨0,rfl⟩
+    | nil => exact ⟨0, by simp [charged]⟩
     | cons r rs =>
       obtain ⟨d,sum⟩ := ih rs
       by_cases yes : eligible row

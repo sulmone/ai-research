@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link1PrimeStripGRHGlue
-import AcceptedCountTransfer
-import CoppersmithUnaryPeeling
-import PaperTheorem
+module
+
+public import Link1PrimeStripGRHGlue
+public import AcceptedCountTransfer
+public import CoppersmithUnaryPeeling
+public import PaperTheorem
+import all AcceptedCountTransfer
+import all PaperTheorem
+
+@[expose] public section
 
 namespace Link1AcceptedClosure
 

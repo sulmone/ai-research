@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourceCleanPool
-import Wave3GGuardedFieldSelection
-import Wave3GSourceGuardAverage
+module
+
+public import Wave3GSourceCleanPool
+public import Wave3GGuardedFieldSelection
+public import Wave3GSourceGuardAverage
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceGuardTape

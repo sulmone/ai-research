@@ -1,4 +1,8 @@
-import BandToSparseCm
+module
+
+public import BandToSparseCm
+
+public section
 
 /-! Turn a band's materialized lower dependencies into the request
 stream that the next band's physical dictionary consumes. -/
@@ -9,7 +13,7 @@ open BitTape BitTape.Packing AnchorBandBody
 
 abbrev Tape := AnchorBandBody.Tape ⊕ Unit
 
-def bank (band : Store AnchorBandBody.Tape Cell) (width : List Cell) : Store Tape Cell :=
+@[expose] def bank (band : Store AnchorBandBody.Tape Cell) (width : List Cell) : Store Tape Cell :=
   Sum.elim band (fun _ => width)
 
 private def bandLink : Link AnchorBandBody.Tape Tape where
@@ -40,7 +44,7 @@ def route := decode.seq (emitLink.subcall (Wire.walk Emit.fast.code))
 
 def block := (bandLink.subcall AnchorBandBody.block).seq route
 
-def updated (band : Store AnchorBandBody.Tape Cell) (lowerRequests : List Cell) :
+@[expose] def updated (band : Store AnchorBandBody.Tape Cell) (lowerRequests : List Cell) :
     Store AnchorBandBody.Tape Cell
   | .lower => []
   | .requests => lowerRequests

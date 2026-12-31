@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveAnchorCm
-import MainMarkedEarlyAxisCm
-import MainMarkedOctaveDensityCm
-import MainMarkedReferenceGrowthCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedOctaveAnchorCm
+public import MainMarkedEarlyAxisCm
+public import MainMarkedOctaveDensityCm
+public import MainMarkedReferenceGrowthCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! Simultaneously bound every physical reference in the marked
 complete band and the exact reciprocal weights of its parent labels. -/
@@ -100,7 +105,9 @@ theorem reached (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletG
     have Rp := mul_le_mul_of_nonneg_right big Yp.le
     have lowerUnit : (1915/1000:ℝ)*workScale N+(8179/10000:ℝ)*rootScale N*log (V:ℝ)-log (1:ℝ) ≤
         log (anchor N e B 1) := by
-      exact below (degree N) 1 H₀ V rfl (by decide) hP hLow (0,V) Vp vb le_rfl
+      have h := below (degree N) 1 H₀ V rfl (by decide) hP hLow (0,V) Vp vb le_rfl
+      rw [Nat.cast_one] at h
+      exact h
     have vL : rootScale N*Y≤rootScale N*log (V:ℝ) := mul_le_mul_of_nonneg_left VY R0.le
     have xL : rootScale N/5*Y≤log (anchor N e B 1) := by
       simp only [log_one,sub_zero] at lowerUnit
@@ -164,7 +171,8 @@ theorem reached (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletG
     have op : 0 < ordinary N e e' B p := by
       unfold ordinary FixedContentBand.dens PhysicalSmoothProjection.density
       rw [Nat.cast_one,div_one]
-      have pos : (1:ℝ) ≤ (⌊anchor N e B p⌋₊:ℕ) := Nat.one_le_cast.mpr (Nat.le_floor ((by norm_num : (1:ℝ) ≤ 2).trans pShape.2.1))
+      have pos : (1:ℝ) ≤ (⌊anchor N e B p⌋₊:ℕ) := Nat.one_le_cast.mpr (Nat.le_floor (by
+        rw [Nat.cast_one]; exact (by norm_num : (1:ℝ) ≤ 2).trans pShape.2.1))
       exact div_pos (SmoothRatios.positive pos) (zero_lt_one.trans_le pos)
     have room : (2:ℝ)*q*p ≤ anchor N e B 1 := by
       have qLog : log (q:ℝ) ≤ Y := (log_le_log q0 (Nat.cast_le.mpr qY)).trans_eq (by simp [Y,E,log_pow])

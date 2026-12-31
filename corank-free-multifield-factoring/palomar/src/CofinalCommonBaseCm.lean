@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FixedCofinalParametersCm
+module
+
+public import FixedCofinalParametersCm
+
+@[expose] public section
 
 /-! Keep the narrow analytic windows at their selected rates. Give
 the common physical base a strict margin over their lowest endpoint. -/
@@ -29,7 +33,7 @@ def query (p : Parameters) (N : ℕ) (positive : 0 < N) : CofinalAuxInputCm.Plan
 def plan (p : Parameters) : T := PlannedCompactSetupCm.schedulePlan ((query p 1 (by decide)).main)
 
 theorem literal (p : Parameters) (N : ℕ) (positive : 0 < N) :
-    PlannedCompactSetupCm.schedulePlan ((query p N positive).main) = plan p := rfl
+    PlannedCompactSetupCm.schedulePlan ((query p N positive).main) = plan p := by rfl
 
 theorem base_covers {B B' : ℚ} (positive : 0 < (B : ℝ)) (more : (B : ℝ) < B') :
     ∀ᶠ N : ℕ in atTop, alphabet kappa_u B N ≤ LatePrivateCutoffs.units B' N := by

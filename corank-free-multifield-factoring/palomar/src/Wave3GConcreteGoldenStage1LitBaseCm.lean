@@ -1,7 +1,47 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1BridgeCm
-import Wave3GConcreteGoldenStage4ExecPackCm_draft
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage1BridgeCm
+public import Wave3GConcreteGoldenStage4ExecPackCm_draft
+public import Batteries.Tactic.OpenPrivate
+public import Wave3GConcreteGoldenStage1BaseCm
+import all Wave3GConcreteGoldenStage1BaseCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import AddressPoolCm
+import all AddressPoolCm
+public import FreshAuxAfterMainCm
+public import SharedSlotTapeCm
+import all SharedSlotTapeCm
+public import PlannedCompactSetupCm
+import all PlannedCompactSetupCm
+public import FreshSetupEntryCm
+import all FreshSetupEntryCm
+public import FreshSetupPhaseCm
+import all FreshSetupPhaseCm
+public import CofinalGroupedAuxCm
+import all CofinalGroupedAuxCm
+public import CofinalFreshAuxCm
+import all CofinalFreshAuxCm
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+import all LiveSharedPoolCm
+import all ExactAuxJobCodecCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateThenSetupCm
+import all FreshAuxAfterMainCm
+import all CofinalGroupedAndWideCm
+import all RetimedMainPlannedSetupCm
+import all GroupedAuxAfterMainCm
+import all AuxiliaryFromPlanCm
+import all CofinalLiveFieldFamilyCm
+import all CofinalMainResidentReadCm
+import all CofinalWinningMixedCm
+
+public section
 
 /-! Exact literal characterization of Stage-1 rows, `projectedPayload`, `aKey.key`,
 `qSplit`, `pStock`, and `firstJob :: restJobs` on ANY
@@ -65,20 +105,19 @@ open Wave3GConcreteGoldenStage1BridgeCm (Stage1BridgeData stage1_outcomeR_row_of
 open Wave3GConcreteGoldenStage2InstCm (treeIO_tape_inj)
 open Wave3GConcreteGoldenStage4ExecPackCm (projectedPayload project_call_exact block_exec_unique)
 open private groupedAuxSetupFromGeometry_opened_compact from Wave3GConcreteGoldenStage1BaseCm
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest)
 open private flag live stop from AddressPoolCm
-open private restore from FreshAuxAfterMainCm
+open FreshAuxAfterMainCm (restore)
 open private drawBody finishBody from SharedSlotTapeCm
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option maxHeartbeats 1400000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 set_option linter.style.haveILetI false
 
@@ -86,13 +125,13 @@ set_option linter.style.haveILetI false
 
 /-- Exact base closure `T` produced by `FreshSeedMountCm.callbacks` on the canonical
 literal seed `WideLiteralFreshSeedCm.actual N (nMain N) (MMain N)` at `(Q, r)`. -/
-def literalMainBase (N Q r : ℕ) : T :=
+@[expose] def literalMainBase (N Q r : ℕ) : T :=
   let hB := (WideLiteralFreshSeedCm.build N (nMain N) (MMain N)).1
   (FreshSeedMountCm.callbacks hB Q r).2.choose_spec.choose
 
 /-- Exact `Setting.data` tree for the Main field on `N` and `leafMain`, depending ONLY on
 `(k, N, leafMain)`. -/
-def literalMainData (k N : ℕ) (leafMain : Accepted (nMain N)) : T :=
+@[expose] def literalMainData (k N : ℕ) (leafMain : Accepted (nMain N)) : T :=
   let n := nMain N
   let Q := leafMain.Q
   let r := leafMain.r
@@ -158,7 +197,7 @@ private theorem installed_key_eq_of_base
 
 /-- Exact literal syntax tree returned by `WideLiteralSetupArchiveCm.answer` for any
 slot outcome `Outcome N (Accepted n)`. -/
-def literalOutcomeTree {N n : ℕ} : Outcome N (Accepted n) → T
+@[expose] def literalOutcomeTree {N n : ℕ} : Outcome N (Accepted n) → T
   | .failed => BitYSetup.Field.Guard.failed
   | .factor d _ => BitYSetup.Field.Guard.factor d
   | .row a => WideLiteralSetupArchiveCm.rowTree a.Q a.r a.coefficients a.field

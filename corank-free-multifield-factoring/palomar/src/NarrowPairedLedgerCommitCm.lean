@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedBandKeyCm
-import BulkMatchedOrdinaryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PairedBandKeyCm
+public import BulkMatchedOrdinaryCm
+public import Batteries.Tactic.OpenPrivate
+public import PairedBandLedgerCm
+import all PairedBandLedgerCm
+
+public section
 
 /-! Commit a reply from the sequential band join on the same two
 raw archive trees. An empty reply leaves the ledger and log intact. -/
@@ -26,8 +32,8 @@ open private x from PairedBandLedgerCm
 
 private def ledger := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 def replyPort : Tape := .inl x
-def keyPort : Tape := .inr ()
-def flagPort : Tape := .inl (.inl (.inl (.inr .second)))
+@[expose] def keyPort : Tape := .inr ()
+@[expose] def flagPort : Tape := .inl (.inl (.inl (.inr .second)))
 
 private def present (v : View Tape Cell) := v replyPort == some (.bit false)
 
@@ -35,7 +41,7 @@ def block := Rational.Branch.choose present
   (PairedBandKeyCm.block.seq (ledger.subcall PairedBandLedgerCm.block))
   (Block.clear replyPort)
 
-def state (s : Store FreshSetupEntryCm.Tape Cell) (raw flag prior keys : List Cell) : Store Tape Cell :=
+@[expose] def state (s : Store FreshSetupEntryCm.Tape Cell) (raw flag prior keys : List Cell) : Store Tape Cell :=
   PairedBandKeyCm.bank (PairedBandLedgerCm.bank
     (CorrectedArchiveLedgerAppendCm.bank (CompactSourcePlanCm.bank s raw [] [] flag) prior) []) keys
 

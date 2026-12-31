@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHistoryCallbackCm
-import NarrowHistoryTwoPassCm
+module
+
+public import NarrowOddHistoryCallbackCm
+public import NarrowHistoryTwoPassCm
+
+@[expose] public section
 
 /-! Save the actual first odd-complete certificate log and its latch.
 Continue the same history roll with the odd-complete callback. -/

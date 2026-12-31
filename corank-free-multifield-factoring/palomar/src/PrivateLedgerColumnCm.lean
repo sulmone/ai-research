@@ -1,5 +1,9 @@
-import PrivateParityColumnCm
-import SparseRecordEncoder
+module
+
+public import PrivateParityColumnCm
+public import SparseRecordEncoder
+
+@[expose] public section
 
 /-! The reserved encoded key remains the private indicator in the
 actual dense matrix produced by the sparse encoder. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTMainTranscriptCm
+module
+
+public import ReachedNarrowCRTMainTranscriptCm
+
+@[expose] public section
 
 /-! Recover the common retained transcript from the actual mask tape
 and the preserved numbered original Main receipts. -/

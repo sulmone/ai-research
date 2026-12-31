@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandPointCm
-import BitTapeTrialDecode
+module
+
+public import BandPointCm
+public import BitTapeTrialDecode
+import all BitTapeTrialDecode
+
+public section
 
 /-! Decode one reached Brown strip rank, check the primitive point,
 and emit the two exact jobs consumed by the Wave 3F screen. -/
@@ -20,9 +25,9 @@ set_option maxRecDepth 22000
 
 variable {N : ℕ}
 
-noncomputable def rational (Q r : ℕ) (v : ℕ × ℕ) : ℕ := r * v.2 - Q * v.1
+@[expose] noncomputable def rational (Q r : ℕ) (v : ℕ × ℕ) : ℕ := r * v.2 - Q * v.1
 
-noncomputable def splitJobs (bulk : Bool) (R : Request N) (v : ℕ × ℕ) : T :=
+@[expose] noncomputable def splitJobs (bulk : Bool) (R : Request N) (v : ℕ × ℕ) : T :=
   let rat : BandParentCm.Job :=
     ⟨⟨false, N, R.params.base, R.params.y, rational R.s.Q R.s.r v⟩,
       if bulk then 1 else R.s.q⟩
@@ -31,10 +36,10 @@ noncomputable def splitJobs (bulk : Bool) (R : Request N) (v : ℕ × ℕ) : T :
   .pair rat.input (if bulk then
     (ModularAnchorCm.Anchor.mk ⟨alg, R.s.q⟩ v.1 v.2 R.s.slope).input else alg.input)
 
-noncomputable def value (bulk : Bool) (R : Request N) (i : ℕ) : T :=
+@[expose] noncomputable def value (bulk : Bool) (R : Request N) (i : ℕ) : T :=
   if Trial.got R i then splitJobs bulk R (R.job i).v else .nil
 
-noncomputable def pointData (j : Job) : T :=
+@[expose] noncomputable def pointData (j : Job) : T :=
   .pair (rep (decoded j.p)).left
     (.pair (encode j.v) (.pair (num (rational j.p.Q j.p.r j.v)) (num (norm j.F j.v))))
 
@@ -170,7 +175,7 @@ theorem homogeneous_value (R : Request N) (v : ℕ × ℕ) (positive : R.s.Q * v
       ring]
   simp [rational]
 
-noncomputable def screen (bulk : Bool) : Draw.Block Pair.Port :=
+@[expose] noncomputable def screen (bulk : Bool) : Draw.Block Pair.Port :=
   if bulk then BandPointCm.anchor else BandPointCm.source
 
 noncomputable def screened (entry : T) (bulk : Bool) : Draw.Block Pair.Port :=
@@ -263,7 +268,7 @@ theorem rank_length {R : Request N} {i : ℕ} {bits tail : List Bool}
     cases hit
     exact KalaiExactCoin.read_word_length read
 
-noncomputable def jobWidth (N limit : ℕ) :=
+@[expose] noncomputable def jobWidth (N limit : ℕ) :=
   100 * (N.size + limit + Request.pointCap true limit + Request.pointCap false limit + 1)
 
 theorem value_width {R : Request N} {limit i : ℕ}
@@ -334,11 +339,11 @@ theorem fee_le {entry ctx : T} {R : Request N} {limit i : ℕ}
   unfold TreeIO.visits visits visitsCeiling
   omega
 
-noncomputable def metadata (bulk : Bool) (field : ℕ) (R : Request N) (i : ℕ) : T :=
+@[expose] noncomputable def metadata (bulk : Bool) (field : ℕ) (R : Request N) (i : ℕ) : T :=
   .pair (num field) (.pair (encode (R.job i).v)
     (.pair (.bit bulk) (.pair (num R.s.q) (num R.s.slope))))
 
-noncomputable def retainedValue (bulk : Bool) (field : ℕ) (R : Request N) (i : ℕ) : T :=
+@[expose] noncomputable def retainedValue (bulk : Bool) (field : ℕ) (R : Request N) (i : ℕ) : T :=
   if Trial.got R i then .pair (splitJobs bulk R (R.job i).v) (metadata bulk field R i) else .nil
 
 private noncomputable def retainBody (bulk : Bool) : T :=

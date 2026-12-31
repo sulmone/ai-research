@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedSuffixDebitCm
-import RetimedWideChildExchangeCm
-import RetimedWideMarkedChildMassCm
+module
+
+public import WideReachedSuffixDebitCm
+public import RetimedWideChildExchangeCm
+public import RetimedWideMarkedChildMassCm
+
+@[expose] public section
 
 /-! The accepted source row charges bad children on its own reached
 field, then uses the already accumulated physical suffix mass. -/

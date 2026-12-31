@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactIndexedShellAllLabelsCm
-import PairedBandShellCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactIndexedShellAllLabelsCm
+public import PairedBandShellCm
+public import Batteries.Tactic.OpenPrivate
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+public import CompactIndexedShellScanCm
+import all CompactIndexedShellScanCm
+
+public section
 
 /-! Run the indexed field attempt with the source-preserving
 all-label shell. Its successful reply carries both actual archives. -/

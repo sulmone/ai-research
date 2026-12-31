@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceRationalShapeCm
-import Wave3GMainPooledCells
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourceRationalShapeCm
+public import Wave3GMainPooledCells
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRoute10
+import all Wave3GPrivateTenCutoffs
+
+@[expose] public section
 
 /-! The printed ten-window octave retains both numerical volume
 reserves when its width is retimed at the chosen Main base. -/
@@ -56,7 +62,7 @@ theorem ranges {B : ℚ} (hi : B≤24/25) :
     change (5001/10000:ℝ)*(l*A)≤(5001/10000:ℝ)*e at w
     unfold vLo
     linarith only [w,bv,show (5001/10000:ℝ)*l*A=(5001/10000:ℝ)*(l*A) by ring]
-  have eUpper : (s:ℝ)≤multiplier i*A := (window i s selected).2
+  have eUpper : (s:ℝ) ≤ multiplier i*A := (window i s selected).2
   have childMax : (e':ℝ)≤childUpper*A := by
     have h := (levels (route10 i+1)).2
     convert h using 1 <;> dsimp [A,childUpper] <;> ring
@@ -71,7 +77,7 @@ theorem ranges {B : ℚ} (hi : B≤24/25) :
     have earlyBounds := early (route10 i) (by omega : route10 i<6)
     have childLow := earlyBounds.2.2.2.2.2.1
     rw [earlyBounds.2.1] at childLow
-    have read : log ((rationalCutoff N:ℕ):ℝ)≤1100*H N := main.2.2.2.2.2.2
+    have read : log ((rationalCutoff N:ℕ):ℝ)≤1100*H N := main.2.2.2.2.2.2.2
     have logLe : log ((rationalCutoff N:ℕ):ℝ)≤log ((2^e':ℕ):ℝ) := by
       change _≤_ at childLow
       rw [Nat.cast_pow,Nat.cast_ofNat,log_pow,←show E e'=(e':ℝ)*log 2 from rfl]

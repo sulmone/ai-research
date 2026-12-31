@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandArchiveCharacterParityCm
-import BandArchiveParityBatchCm
-import PrivateParityColumnCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BandArchiveCharacterParityCm
+public import BandArchiveParityBatchCm
+public import PrivateParityColumnCm
+public import Batteries.Tactic.OpenPrivate
+import all BandArchiveParityBatchCm
+
+public section
 
 /-! Feed archive rows with actual compact-book probe values into
 Brown's numbered Survey. The supplied provenance chooses the reserved
@@ -17,14 +22,14 @@ inductive Origin where
   | stageOnePrivate | stageOnePublic | cascadeSource | cascadeBulk | terminal
   deriving DecidableEq
 
-def Origin.code : Origin → ℕ
+@[expose] def Origin.code : Origin → ℕ
   | .stageOnePrivate => 0
   | .stageOnePublic => 1
   | .cascadeSource => 2
   | .cascadeBulk => 3
   | .terminal => 4
 
-def Origin.isPrivate : Origin → Bool
+@[expose] def Origin.isPrivate : Origin → Bool
   | .stageOnePrivate => true
   | _ => false
 
@@ -34,12 +39,12 @@ structure Request where
   stageOnePrivate : Bool
   originReceipt : stageOnePrivate = origin.isPrivate
 
-def metadata (r : Request) : T := .pair (num r.origin.code) (.bit r.stageOnePrivate)
+@[expose] def metadata (r : Request) : T := .pair (num r.origin.code) (.bit r.stageOnePrivate)
 
-noncomputable def book (r : Request) : T :=
+@[expose] noncomputable def book (r : Request) : T :=
   Wave3GCompactProbeBook.packed r.candidate.fields r.candidate.probes
 
-noncomputable def input (r : Request) : T :=
+@[expose] noncomputable def input (r : Request) : T :=
   .pair (metadata r) (.pair r.candidate.archive.tree (num r.candidate.count))
 
 theorem private_flag (r : Request) : r.stageOnePrivate = true ↔ r.origin = .stageOnePrivate := by
@@ -53,11 +58,11 @@ theorem public_origins (r : Request)
   rw [r.originReceipt]
   rcases h with h | h | h | h <;> rw [h] <;> rfl
 
-noncomputable def unshifted (r : Request) := BandArchiveCharacterParityCm.row r.candidate
+@[expose] noncomputable def unshifted (r : Request) := BandArchiveCharacterParityCm.row r.candidate
 
-noncomputable def row (r : Request) := PrivateParityColumnCm.tags r.stageOnePrivate (unshifted r)
+@[expose] noncomputable def row (r : Request) := PrivateParityColumnCm.tags r.stageOnePrivate (unshifted r)
 
-noncomputable def rows (rs : List Request) := rs.map row
+@[expose] noncomputable def rows (rs : List Request) := rs.map row
 
 private theorem code_shape (xs : List ℕ) :
     PrivateParityColumnCm.row xs = BitYPrivate.listTree num xs := by
@@ -88,7 +93,7 @@ private noncomputable def body : T :=
 
 noncomputable def project : T := .pair body .nil
 
-noncomputable def localFee (r : Request) :=
+@[expose] noncomputable def localFee (r : Request) :=
   BandArchiveCharacterParityCm.visits r.candidate + PrivateParityColumnCm.fee (unshifted r) + 65
 
 /-- Produce one encoded row from the actual compact book. The private
@@ -115,7 +120,7 @@ theorem rows_sorted (rs : List Request) : ∀ x ∈ rows rs, x.Pairwise (· < ·
   obtain ⟨r, _, rfl⟩ := List.mem_map.mp present
   exact row_sorted r
 
-noncomputable def info (residentBook : T) (rs : List Request) : Survey.Before.Info :=
+@[expose] noncomputable def info (residentBook : T) (rs : List Request) : Survey.Before.Info :=
   ⟨rs.length, Survey.largest (rows rs), residentBook⟩
 
 noncomputable def survey := Wire.walk (Survey.solver project).code

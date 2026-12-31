@@ -1,6 +1,12 @@
-import BitTapePackEmitRun
-import BitTapePackWire
-import SparseRecordEncoder
+module
+
+public import BitTapePackEmitRun
+public import BitTapePackWire
+public import SparseRecordEncoder
+import all BitTapePackEmitRun
+import all BitTapePackWire
+
+public section
 
 namespace MaterializedRecordEncoder
 
@@ -12,7 +18,7 @@ open BitTape.TreeIO (tape)
 
 abbrev Tape := Option SparseRecordEncoder.Tape
 
-def bank {A : Type} (header forward backward count : A) : Tape → A
+@[expose] def bank {A : Type} (header forward backward count : A) : Tape → A
   | none => header
   | some i => SparseRecordEncoder.bank forward backward count i
 
@@ -42,9 +48,9 @@ noncomputable def block : Block Tape :=
   (emitLink.subcall (Wire.walk Emit.fast.code)).seq
     (encoderLink.subcall SparseRecordEncoder.encoder)
 
-def width (rows : List (List ℕ)) := Emit.space rows.length (Survey.largest rows)
+@[expose] def width (rows : List (List ℕ)) := Emit.space rows.length (Survey.largest rows)
 
-def price (rows : List (List ℕ)) : ℕ :=
+@[expose] def price (rows : List (List ℕ)) : ℕ :=
   let w := width rows
   let es := Emit.pairs rows 0
   let f := Rank.withRank es

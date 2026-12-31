@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainUnmarkedSourceUnitCm
-import MainRetimedMarkedReserveCm
-import FifthOwnSource
+module
+
+public import MainUnmarkedSourceUnitCm
+public import MainRetimedMarkedReserveCm
+public import FifthOwnSource
+import all FifthOwnSource
+
+@[expose] public section
 
 /-! Restrict the existing rough-input certificate to the two physical
 rational cutoffs. Read the root tag bound from the actual ready request. -/

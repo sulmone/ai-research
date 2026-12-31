@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideSingletonArchiveCm
+module
+
+public import WideSingletonArchiveCm
+
+@[expose] public section
 
 /-! A subexponential bound for the serialized singleton row and its
 coefficient allowance from the degree and rational address widths. -/

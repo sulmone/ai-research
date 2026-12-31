@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenPrefix
-import MainPrivateArrayTails
+module
+
+public import Wave3GPrivateTenPrefix
+public import MainPrivateArrayTails
+import all MainPrivateArrayTails
+import all MainPrivatePrefixRate
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenPrefixMass

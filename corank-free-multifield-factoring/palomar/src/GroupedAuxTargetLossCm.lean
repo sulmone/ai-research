@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GroupedAuxFairCm
-import AuxiliaryActualRootLaw
-import Batteries.Tactic.OpenPrivate
+module
+
+public import GroupedAuxFairCm
+public import AuxiliaryActualRootLaw
+public import Batteries.Tactic.OpenPrivate
+import all GroupedAuxFairCm
+import all AuxiliaryActualRootLaw
+
+@[expose] public section
 
 /-! A polynomial number of independent address groups buys any fixed
 target-miss exponent while preserving the coefficient-pool rate. -/

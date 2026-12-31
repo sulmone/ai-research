@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitYSetupWidths
-import Link1SubpoolClosure
-import OriginalFiniteCoefficientLaw
-import RetimedOpeningCm
+module
+
+public import BitYSetupWidths
+public import Link1SubpoolClosure
+public import OriginalFiniteCoefficientLaw
+public import RetimedOpeningCm
+import all BitYSetupWidths
+import all OriginalFiniteCoefficientLaw
+
+@[expose] public section
 
 /-! Brown's coefficient cursor on one fixed rational environment.
 Each slot keeps its own guard result. The product law describes the raw

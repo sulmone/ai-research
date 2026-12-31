@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainReceiptProjectionCm
-import CofinalMainSignedSchedulerCm
-import CofinalNarrowWideStageCm
-import BitTapeModMount
+module
+
+public import MainReceiptProjectionCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNarrowWideStageCm
+public import BitTapeModMount
+import all BitTapeModMount
+
+public section
 
 /-! Copy the actual numbered Main receipts once into each demand reader. -/
 noncomputable section
@@ -24,10 +29,10 @@ abbrev Full := Tape ⊕ Scratch
 local instance : DecidableEq Tape := Classical.decEq _
 local instance : DecidableEq Full := Classical.decEq _
 
-def signedAt : Tape := .inl CofinalMainSignedContextCm.signedPort
-def historyAt : Tape := .inr (.inl (.inl (.inl HistoryDemandLiveInputCm.mainLedger)))
-def rawWideAt : WideReachedMainErasureCm.Port := .inl (.inl (.inl CappedPrivateDescendantBatchCm.descendantPort))
-def wideAt : Tape := .inr (.inr (.inl (NarrowWideFactorMountCm.wideAt rawWideAt)))
+@[expose] def signedAt : Tape := .inl CofinalMainSignedContextCm.signedPort
+@[expose] def historyAt : Tape := .inr (.inl (.inl (.inl HistoryDemandLiveInputCm.mainLedger)))
+@[expose] def rawWideAt : WideReachedMainErasureCm.Port := .inl (.inl (.inl CappedPrivateDescendantBatchCm.descendantPort))
+@[expose] def wideAt : Tape := .inr (.inr (.inl (NarrowWideFactorMountCm.wideAt rawWideAt)))
 
 private def reverseAt : Full := .inr (.inl ())
 private def walkAt (p : Walk.Port) : Full := .inr (.inr p)
@@ -38,8 +43,8 @@ private def orientPort : Bool → Full
 private def orient := injection orientPort (by intro i j eq;cases i <;> cases j <;> cases eq <;> rfl)
 
 private def copy := Block.copy (.inl signedAt : Full) reverseAt (by nofun)
-private def history := Block.copy (walkAt .out) (.inl historyAt) (by nofun)
-private def wide := Block.move (walkAt .out) (.inl wideAt) (by nofun)
+def history := Block.copy (walkAt .out) (.inl historyAt) (by nofun)
+def wide := Block.move (walkAt .out) (.inl wideAt) (by nofun)
 private def zero := Order.Control.one (fun (_ : View Full Cell) p=>match p with
   | .inr (.inr .ctx)=>.push (.bit true)
   | _=>.stay)
@@ -50,10 +55,10 @@ def inside := (((((copy.seq (orient.subcall PrivateRowChronologyCm.flush)).seq z
 
 def block := BitTape.Mod.Mount.hide inside
 
-def installed (m : Store Tape Cell) (main : List Cell) : Store Tape Cell :=
+@[expose] def installed (m : Store Tape Cell) (main : List Cell) : Store Tape Cell :=
   fun p=>if p=historyAt ∨ p=wideAt then main else m p
 
-def bank (m : Store Tape Cell) (raw : List Cell) (walk : Store Walk.Port Cell) : Store Full Cell :=
+@[expose] def bank (m : Store Tape Cell) (raw : List Cell) (walk : Store Walk.Port Cell) : Store Full Cell :=
   Sum.elim m (Sum.elim (fun _=>raw) walk)
 
 theorem exact_frames {N : ℕ} (lo hi : ℕ) (signed : List (ReachedRow N))

@@ -1,6 +1,13 @@
-import MainRetimedPlanRateCm
-import MainHybridReturnedNormCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedPlanRateCm
+public import MainHybridReturnedNormCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+import all LateInternalQuotaCost
+import all MainRetimedCutRecurrenceCm
+
+@[expose] public section
 
 /-! At every concrete retimed Main frame, the algebraic child cutoff
 is below the lower endpoint for denominators. -/

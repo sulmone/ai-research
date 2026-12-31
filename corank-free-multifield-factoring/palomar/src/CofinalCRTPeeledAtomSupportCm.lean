@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTFieldProductsCm
-import ReachedNarrowCRTLiveSquareCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTFieldProductsCm
+public import ReachedNarrowCRTLiveSquareCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedSignedEndpointCm
+
+@[expose] public section
 
 /-! Preserve atom evidence through the ordered substitutions and
 the actual sparse dependency's field packet selection. -/
@@ -36,7 +41,7 @@ theorem preserved {Atom : Type} (P : Key Atom→Prop) (steps : List (Rule Atom))
       (replacement t List.mem_cons_self) (fun e h _=>original e h))
       (fun r hr=>replacement r (List.mem_cons_of_mem _ hr))
 
-private def atomTest (P : StampedAtom→Prop) : Key StampedAtom→Prop := Sum.elim (fun _=>True) P
+def atomTest (P : StampedAtom→Prop) : Key StampedAtom→Prop := Sum.elim (fun _=>True) P
 
 theorem selected_entries {N : ℕ} (l : Ledger N) (reply : Pick.Answer)
     (P : StampedAtom→Prop)

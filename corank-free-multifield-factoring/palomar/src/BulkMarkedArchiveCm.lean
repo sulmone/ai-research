@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkReportPeelCm
-import PairedBandShellCm
+module
+
+public import BulkReportPeelCm
+public import PairedBandShellCm
+
+public section
 
 /-! Turn a full ordinary bulk report into the marked archive stored
 at its canonical field, prime and slope. -/
@@ -16,9 +20,9 @@ open TreeIO (state)
 set_option maxRecDepth 28500
 set_option maxHeartbeats 4500000
 
-def request (ordinary : Archive) (tag : Label) : T := .pair ordinary.tree tag.tree
+@[expose] def request (ordinary : Archive) (tag : Label) : T := .pair ordinary.tree tag.tree
 
-def marked (ordinary : Archive) (tag : Label) : Archive :=
+@[expose] def marked (ordinary : Archive) (tag : Label) : Archive :=
   ⟨tag.field, ordinary.point, true, tag.prime, tag.slope, ordinary.rational,
     BulkReportPeelCm.report tag.prime ordinary.algebraic⟩
 
@@ -39,7 +43,7 @@ private def body : T :=
 
 def program : T := .pair body .nil
 def block := TreeIO.body program
-def fee (ordinary : Archive) (tag : Label) := BulkReportPeelCm.fee tag.prime ordinary.algebraic.factors+90
+@[expose] def fee (ordinary : Archive) (tag : Label) := BulkReportPeelCm.fee tag.prime ordinary.algebraic.factors+90
 
 theorem counted (ordinary : Archive) (tag : Label) :
     Call program (request ordinary tag) (.pair (marked ordinary tag).tree (.bit true)) (fee ordinary tag) := by

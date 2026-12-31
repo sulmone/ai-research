@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainLevelTapeNumbersCm
-import MainRetimedMarkedReserveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainLevelTapeNumbersCm
+public import MainRetimedMarkedReserveCm
+public import Batteries.Tactic.OpenPrivate
+import all MainLevelTapeNumbersCm
+import all BitAuxiliaryNumberSchedule
+import all BitSeedSelection
+
+@[expose] public section
 
 /-! Compute the widened continuation reserve from the original binary
 input and cofinal rate, with the existing bounded arithmetic and prefix. -/

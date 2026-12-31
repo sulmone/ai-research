@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTerminalLaw
-import BitAuxiliaryTrialCursor
-import BitGenusVerifiedHandoff
-import PrintedDovetailRound
+module
+
+public import Wave3GTerminalLaw
+public import BitAuxiliaryTrialCursor
+public import BitGenusVerifiedHandoff
+public import PrintedDovetailRound
+import all BitAuxiliaryTrialCursor
+import all BitGenusVerifiedHandoff
+import all PrintedDovetailRound
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GTerminalScreen

@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompletedBandKeyReceiptCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompletedBandKeyReceiptCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedBandTargetQueueCm
+import all CorrectedBandTargetQueueCm
+import all CompletedBandKeyReceiptCm
+import all CompactIndexedShellAllLabelsCm
+
+public section
 
 /-! Record exactly the accepted numerical targets as the all-label band
 queue runs. The record key precedes the unmodified archive payload. -/
@@ -26,10 +34,10 @@ abbrev Tag := ReachedTag ReachedKey
 abbrev Local := CorrectedBandTargetQueueCm.Port
 abbrev Port := Local ⊕ Unit
 
-def bank (m : Store Local Cell) (log : List Cell) : Store Port Cell :=
+@[expose] def bank (m : Store Local Cell) (log : List Cell) : Store Port Cell :=
   Sum.elim m (fun _ => log)
 
-def frames (tags : List Tag) := PrivateCompletionDictionaryCm.frames (PrivateCompletionDictionaryCm.records tags)
+@[expose] def frames (tags : List Tag) := PrivateCompletionDictionaryCm.frames (PrivateCompletionDictionaryCm.records tags)
 
 private theorem append_frames (as bs : List Tag) : frames (as ++ bs) = frames as ++ frames bs := by
   simp [frames, PrivateCompletionDictionaryCm.frames, PrivateCompletionDictionaryCm.records,
@@ -58,7 +66,7 @@ def lap := ((localLink.subcall load).draw.seq
 
 def block := lap.again (.inl live)
 
-def lapFee (w : Window) (is rest : List ℕ) (retained : Bool) (work stampCost : ℕ) :=
+@[expose] def lapFee (w : Window) (is rest : List ℕ) (retained : Bool) (work stampCost : ℕ) :=
   CorrectedBandTargetQueueCm.loadFee w is + 1 + work + 1 +
     (stampCost + 2 + 1 + resetFee w rest retained)
 

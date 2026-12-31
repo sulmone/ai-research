@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedIndexedShellCm
-import PairedBandLedgerCm
-import CorrectedIndexedPublicScanCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PairedIndexedShellCm
+public import PairedBandLedgerCm
+public import CorrectedIndexedPublicScanCm
+public import Batteries.Tactic.OpenPrivate
+import all CorrectedIndexedPublicScanCm
+import all PairedIndexedShellCm
+import all PairedBandLedgerCm
+
+public section
 
 /-! One original rational target contributes both reached corrected
 rows. The two rows stay in source-then-bulk order on the public ledger. -/
@@ -23,7 +30,7 @@ set_option maxRecDepth 30000
 abbrev PublicTape := CorrectedIndexedPublicScanCm.Port
 abbrev Port := PublicTape ⊕ Unit
 
-def bank (scan : Store PublicTape Cell) (spare : List Cell) : Store Port Cell :=
+@[expose] def bank (scan : Store PublicTape Cell) (spare : List Cell) : Store Port Cell :=
   Sum.elim scan (fun _ => spare)
 
 private def scanLink : Link CompactIndexedSourceScanCm.Port Port where

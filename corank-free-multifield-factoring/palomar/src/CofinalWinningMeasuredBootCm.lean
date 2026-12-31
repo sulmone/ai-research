@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMeasuredRadixBootCm
-import ResidentTreeProjectionCm
-import TreeNumericPortCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMeasuredRadixBootCm
+public import ResidentTreeProjectionCm
+public import TreeNumericPortCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalWinningRecoveryBootCm
+import all CofinalWinningRecoveryBootCm
+
+public section
 
 /-! Use the measured radix template from the stock survey. The scalar
 and product registers still use the original modulus bit width, and
@@ -16,7 +22,8 @@ open BitTape BitXCode
 open ExpandedRadixRecoveryCm (injection)
 open CofinalPrepareReceiptsCm (Tape)
 open CofinalWinningRecoveryBootCm (Port Full original scalarWidth scalarAcc scalarMod productMod rationalMod)
-open private publicAt scratch copyPad pad copy constant from CofinalWinningRecoveryBootCm
+open CofinalWinningRecoveryBootCm (publicAt constant)
+open private scratch copyPad pad copy from CofinalWinningRecoveryBootCm
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
@@ -27,7 +34,7 @@ local instance : DecidableEq Full := Classical.decEq _
 
 /-- Resident Stage-1 shared-boot tape holding `TreeIO.tape (PrivateSharedBootCm.model ctx caps I)`,
 whose subtree along `[false, true, false, false]` is `num I.a = num (canonPair startClass).a`. -/
-def seedSource : Tape :=
+@[expose] def seedSource : Tape :=
   .inr (.inl (.inl (.inl (CofinalMainSignedMountCm.capPort (.inl (.inl (.inl .boot)))))))
 
 private def select : ResidentTreeProjectionCm.Tape → Full

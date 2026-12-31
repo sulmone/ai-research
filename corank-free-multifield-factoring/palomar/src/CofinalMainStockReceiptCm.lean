@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridNumberedFactorProofCm
-import AuxiliaryPrintedScales
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainHybridNumberedFactorProofCm
+public import AuxiliaryPrintedScales
+public import Batteries.Tactic.OpenPrivate
+import all AuxiliaryPrintedScales
+import all RelaxedAnchorWitnessCm
+import all MainFloorReturnedParityCm
+
+@[expose] public section
 
 /-! Every rational prime in the reached Main receipts is below the
 stock Main cutoff, including the retimed ordinary floor. -/
@@ -39,7 +46,7 @@ def Stock (Y : ℕ) (a : Atom) : Prop := ∀ pe∈a.rational,pe.1≤Y
 def StockRecord (Y : ℕ) (item : Outcome N Records) : Prop :=
   ∀ rs,item=.row rs → ∀ rec∈rs,∀ a∈rec.2,Stock Y a
 
-theorem stock_alphabet (N : ℕ) : rationalCutoff N=AuxiliaryPrintedScales.alphabet (83/100) 1024 N := rfl
+theorem stock_alphabet (N : ℕ) : rationalCutoff N=AuxiliaryPrintedScales.alphabet (83/100) 1024 N := by rfl
 
 theorem floor_stock : ∀ᶠ N : ℕ in atTop,RetimedMainFloorOverrideCm.rational N≤rationalCutoff N := by
   have lower := (AuxiliaryPrintedScales.alphabetScale RetimedMainFloorOverrideCm.delta 1000

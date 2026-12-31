@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ChronologicalRecoveryCm
-import TimedCompactShellCm
-import BoundedPhaseLawCm
+module
+
+public import ChronologicalRecoveryCm
+public import TimedCompactShellCm
+public import BoundedPhaseLawCm
+import all ChronologicalRecoveryCm
+
+public section
 
 /-! Charge sparse and reconstruction failures at their reached
 physical phase, including expiry before the final Compact return. -/
@@ -16,17 +21,17 @@ def active : ChronologicalRecoveryCm.block.PC → Phase
   | .inl _ => .sparse
   | .inr _ => .reconstruction
 
-def status : Tape := .inl (.inr (.inl (.inl (.inl CorrectedPrefixSolveCm.status))))
-def factor : Tape := .inl (.inl .flag)
+@[expose] def status : Tape := .inl (.inr (.inl (.inl (.inl CorrectedPrefixSolveCm.status))))
+@[expose] def factor : Tape := .inl (.inl .flag)
 
-def failure (t : ℕ) (m : Store Tape Cell) (w : Stream) : Option Phase :=
+@[expose] def failure (t : ℕ) (m : Store Tape Cell) (w : Stream) : Option Phase :=
   let r := TimedCompactShellCm.seen ChronologicalRecoveryCm.block t m w
   if r.control = ChronologicalRecoveryCm.block.done then
     if (r.tapes (.inl factor)).head? = some (.bit true) then none
     else if (r.tapes (.inl status)).head? = some (.bit true) then some .reconstruction else some .sparse
   else some (active r.control)
 
-def failed (t : ℕ) (m : Store Tape Cell) (p : Phase) : Set Stream :=
+@[expose] def failed (t : ℕ) (m : Store Tape Cell) (p : Phase) : Set Stream :=
   {w | failure t m w = some p}
 
 theorem determined (t : ℕ) (m : Store Tape Cell) (p : Phase) : Fair.Determined t (failed t m p) := by

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import DescendantMaskCountCm
-import MainOutcomeBitsCm
-import PrivateMaskConjunctionCm
+module
+
+public import DescendantMaskCountCm
+public import MainOutcomeBitsCm
+public import PrivateMaskConjunctionCm
+
+public section
 
 /-! Before measuring the retained prefix, combine the live radix mask
 with the successful Main outcomes at the same original ordinals. -/
@@ -26,8 +30,8 @@ abbrev Port := Live ⊕ (Walk.Port ⊕ (Gate ⊕ (Count ⊕ Unit)))
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def receiptPort : Live := .inl (.inl (.inl CappedPrivateFirstBandCm.ledger))
-def cleanMask : Port := .inr (.inr (.inl .success))
+@[expose] def receiptPort : Live := .inl (.inl (.inl CappedPrivateFirstBandCm.ledger))
+@[expose] def cleanMask : Port := .inr (.inr (.inl .success))
 def cleanCount : Port := .inr (.inr (.inr (.inl .count)))
 private def scratch : Port := .inr (.inr (.inr (.inr ())))
 private def receiptWire : Port := .inr (.inl .src)
@@ -92,7 +96,7 @@ private def count := countLink.subcall DescendantMaskCountCm.counter
 def qualify := ((((((readReceipts.seq orient).seq extract).seq saveSuccess).seq readKeyMask).seq both).seq readClean).seq count
 def block := (liveLink.subcall LiveDescendantRadixMaskCm.block).seq qualify
 
-def mask {N : ℕ} (rs : List (Record N)) (certs : List PrivateCompletionMaskCm.Certificate) (lo hi : ℕ) :=
+@[expose] def mask {N : ℕ} (rs : List (Record N)) (certs : List PrivateCompletionMaskCm.Certificate) (lo hi : ℕ) :=
   List.zipWith (·&&·) (flags rs) (decisions certs (requests lo hi rs))
 
 def start (live : Store Live Cell) :=

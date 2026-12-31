@@ -1,0 +1,50 @@
+corank-free-multifield-factoring (Release 6.0.0: Lean 4.36.0 unconditional C_m formalization,
+Lean 4.35.0 variational/schedule suite, v2 manuscript, and finite diagnostics)
+Copyright 2026 Diana Sulmone
+
+First-party code and verification artifacts in this directory (including code/, palomar/
+closure and audit modules, and clean-room ArcsBoundApache.lean) are licensed under the
+Apache License, Version 2.0 (see LICENSE). Manuscript files (paper/) are under CC-BY-4.0.
+
+Third-party / adapted MIT-licensed portions in palomar/:
+* Portions of palomar/Challenge.lean, palomar/Solution.lean, palomar/UnconditionalChallenge.lean,
+  and the MIT-headered files in palomar/src/ (51 modules adapted from Brown's single-field
+  infrastructure, e.g., MainTenSource*Cm.lean, RetimedWide*Cm.lean, Wave3GMainFloor*.lean)
+  are adapted from Adam Brown's CompleteFactorisation20261216
+  (commit 1579061e78f399910ec944f75ad725a1e97ef60c, https://hexagonmath.org/2612.02791v1),
+  which is licensed under the MIT License (full text also in palomar/LICENSE-MIT):
+
+  MIT License
+
+  Copyright (c) 2026 Adam Brown
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+External dependencies (not bundled in this directory):
+* Lean 4 (`leanprover/lean4:v4.36.0` for palomar/ and `leanprover/lean4:v4.35.0` for code/,
+  https://github.com/leanprover/lean4) and Mathlib 4
+  (https://github.com/leanprover-community/mathlib4), Apache License, Version 2.0.
+* Adam Brown, CompleteFactorisation20261216 (commit 1579061e78f399910ec944f75ad725a1e97ef60c),
+  MIT License (single-field Lean 4.36.0 machine codebase; AGPL-3.0 ArcsBound.lean retired
+  and replaced by our clean-room Apache-2.0 palomar/src/ArcsBoundApache.lean).
+* grh-compact-436 (commit db0584906129144754909eff9b5b18932b5c78e2, building on
+  lsernau/grh-lean), Apache License, Version 2.0.
+
+No GPL- or AGPL-licensed dependency is used (`apache_arcs_only: true`,
+`retired_arcs_modules: []`).

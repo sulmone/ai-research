@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenMainInputs
-import MainInternalRequestLoop
+module
+
+public import Wave3GPrivateTenMainInputs
+public import MainInternalRequestLoop
+import all MainInternalRequestLoop
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedStop

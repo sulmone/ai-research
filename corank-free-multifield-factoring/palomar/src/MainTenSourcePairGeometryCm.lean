@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceAxisOneCm
+module
+
+public import MainTenSourceAxisOneCm
+
+@[expose] public section
 
 /-! Both marked pair charts use the exact printed early cutoff.
 The determinant period and the spectral margin use that same chart. -/
@@ -76,8 +80,8 @@ theorem reached (rh : RiemannHypothesis) {B : ℚ} (lo : (9508/10000:ℝ)≤B) (
       exact t
     exact Nat.cast_le.mp ((log_le_log_iff k0 (Nat.cast_pos.mpr np)).mp
       (by linarith only [kLog,prof.logVMax,rN,env,bigW]))
-  have xLo : (1915/1000:ℝ)*workScale N+(8179/10000:ℝ)*rootScale N*log (V:ℝ)-log (1:ℝ)≤log X :=
-    lower (degree N) 1 h V rfl q0 hp hlo v den left right
+  have xLo : (1915/1000:ℝ)*workScale N+(8179/10000:ℝ)*rootScale N*log (V:ℝ)-log (1:ℝ)≤log X := by
+    simpa only [Nat.cast_one] using lower (degree N) 1 h V rfl q0 hp hlo v den left right
   have log1 : log (1:ℝ)≤7*Y := by rw [log_one]; positivity
   have margin := MainMarkedNearPhysicalCm.margin root time yH yV xLo hMax periodMax log1 log1
   have margin' : (workScale N+rootScale N*Y)/10≤15*log X-33*log (((h*k:ℕ):ℝ)/τ) := by

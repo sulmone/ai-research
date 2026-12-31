@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedExpandedFieldCm
-import SignedFieldRowSelectCm
+module
+
+public import SelectedExpandedFieldCm
+public import SignedFieldRowSelectCm
+
+public section
 
 /-! Read the same validated reply on the exact post-peel field atom
 frames and produce their selected chronological stream. -/
@@ -17,12 +21,12 @@ set_option maxRecDepth 29000
 
 abbrev Tape := SelectedRationalRootsCm.Tape Unit
 
-def stream (rs : List ExpandedSignedSplitCm.SignedAtom) := batch signedAtomTree rs
+@[expose] def stream (rs : List ExpandedSignedSplitCm.SignedAtom) := batch signedAtomTree rs
 
-def view (rs : List SignedRow) (field : ℕ) :=
+@[expose] def view (rs : List SignedRow) (field : ℕ) :=
   rs.map (fun row => stream (fieldAtoms row field))
 
-def measured (w : ℕ) (rs : List SignedRow) (field : ℕ) (reply : Pick.Answer) :=
+@[expose] def measured (w : ℕ) (rs : List SignedRow) (field : ℕ) (reply : Pick.Answer) :=
   SelectedRationalRootsCm.fee w (view rs field) reply 1
 
 private def hold : Block Unit := Order.Control.one (fun _ _ => .stay)

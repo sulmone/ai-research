@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMultiRuleColumnWeightCm
-import CofinalNativeTerminalCancellationCm
-import CofinalLiveRationalFrontierCm
+module
+
+public import CofinalMultiRuleColumnWeightCm
+public import CofinalNativeTerminalCancellationCm
+public import CofinalLiveRationalFrontierCm
+
+@[expose] public section
 
 /-! Transfer the whole-word cancellation identities to the numeric flags
 of the reached reordered Main/Wide/Narrow sparse row. -/

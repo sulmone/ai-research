@@ -1,6 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateStationFromPortsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateStationFromPortsCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateStationMountCm
+import all PrivateStationMountCm
+public import ScheduledPrivateTraceCm
+import all ScheduledPrivateTraceCm
+import all PrivateStationPortsCm
+import all PrivatePlanMountCm
+
+public section
 
 /-! The fixed-modulus and ten-window station setup has an explicit
 binary input and work certificate before the numerical private draw. -/

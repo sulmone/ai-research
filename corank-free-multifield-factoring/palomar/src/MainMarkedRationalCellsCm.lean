@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRationalGeometryCm
-import MainMarkedRationalDeletionCm
-import Wave3GMainMarkedAllowance
-import Wave3GMainFloorRational
+module
+
+public import MainMarkedRationalGeometryCm
+public import MainMarkedRationalDeletionCm
+public import Wave3GMainMarkedAllowance
+public import Wave3GMainFloorRational
+
+@[expose] public section
 
 /-! Price the actual Main numerator and denominator cells after
 deleting the entered prime. -/

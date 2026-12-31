@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GActualBulkSetup
-import Wave3GBulkCoupled
-import Wave3GBulkRates
+module
+
+public import Wave3GActualBulkSetup
+public import Wave3GBulkCoupled
+public import Wave3GBulkRates
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkSiteRates

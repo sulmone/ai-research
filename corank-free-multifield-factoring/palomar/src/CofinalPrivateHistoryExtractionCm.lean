@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateExtractionCm
-import CofinalPrivateHistoryPlanCm
-import PrivatePlanInputCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivateExtractionCm
+public import CofinalPrivateHistoryPlanCm
+public import PrivatePlanInputCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericPrivateExtractionCm
+
+@[expose] public section
 
 /-! Extract the same numerical visits for the history-aware private plan.
 The completed continuation receives the exact last screen status and rows. -/

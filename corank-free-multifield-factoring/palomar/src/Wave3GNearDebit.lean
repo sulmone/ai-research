@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkBudget
+module
+
+public import Wave3GBulkBudget
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GNearDebit

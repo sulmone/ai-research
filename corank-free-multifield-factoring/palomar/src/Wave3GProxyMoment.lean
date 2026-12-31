@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import OriginalMainProxyConcentration
+module
+
+public import OriginalMainProxyConcentration
+import all OriginalMainProxyConcentration
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProxyMoment

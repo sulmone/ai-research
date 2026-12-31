@@ -1,4 +1,8 @@
-import CoppersmithUnaryPeeling
+module
+
+public import CoppersmithUnaryPeeling
+
+@[expose] public section
 
 namespace PeelingAggregateMargin
 

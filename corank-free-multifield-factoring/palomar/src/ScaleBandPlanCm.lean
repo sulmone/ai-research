@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScaleBandJobCm
-import RunBandPlanCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ScaleBandJobCm
+public import RunBandPlanCm
+public import Batteries.Tactic.OpenPrivate
+import all RunBandPlanCm
+
+public section
 
 /-! Evaluate a finite ordered rational band plan for the decoded N,
 and pass its concrete job list to the band-frame formatter. -/
@@ -18,20 +23,20 @@ open private expression selection from RunBandPlanCm
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 32000
 
-def specs (xs : List Spec) : T := BitYSparseMount.vec Spec.tree xs
+@[expose] def specs (xs : List Spec) : T := BitYSparseMount.vec Spec.tree xs
 
-def coefficients (q : Query) (xs : List Spec) : T :=
+@[expose] def coefficients (q : Query) (xs : List Spec) : T :=
   .pair (Stage3NumericMountCm.input q).right (specs xs)
 
-def input (q : Query) (xs : List Spec) : T := .pair (num q.N) (coefficients q xs)
+@[expose] def input (q : Query) (xs : List Spec) : T := .pair (num q.N) (coefficients q xs)
 
-def jobs (q : Query) (xs : List Spec) := xs.map (ScaleBandJobCm.job q)
+@[expose] def jobs (q : Query) (xs : List Spec) := xs.map (ScaleBandJobCm.job q)
 
-def output (q : Query) (xs : List Spec) : T :=
+@[expose] def output (q : Query) (xs : List Spec) : T :=
   .pair (num q.N) (.pair (Stage3NumericMountCm.plan q) (RunBandPlanCm.jobs (jobs q xs)))
 
 theorem selects (q : Query) (xs : List Spec) :
-    RunBandPlanCm.follow [true, true] (output q xs) = RunBandPlanCm.jobs (jobs q xs) := rfl
+    RunBandPlanCm.follow [true, true] (output q xs) = RunBandPlanCm.jobs (jobs q xs) := by rfl
 
 private theorem width_entry (xs : List Spec) (x : Spec) (h : x ∈ xs) :
     width x.tree ≤ width (specs xs) := by
@@ -58,10 +63,10 @@ private theorem job_code (q : Query) (xs : List Spec) :
 private def item := ScaleBandJobCm.body
 private def mount := BitYSeed.body Stage3NumericMountCm.fast
 
-def itemBound (q : Query) (xs : List Spec) :=
+@[expose] def itemBound (q : Query) (xs : List Spec) :=
   ScaleBandJobCm.budget (width (ScaleBandJobCm.geometry q) + width (specs xs) + 1)
 
-def scaleFee (q : Query) (xs : List Spec) :=
+@[expose] def scaleFee (q : Query) (xs : List Spec) :=
   (Stage3NumericMountCm.width q + 2) ^ BitYSeed.exp Stage3NumericMountCm.fast +
     xs.length * (itemBound q xs + 32) + 80
 
@@ -115,7 +120,7 @@ theorem counted (q : Query) (xs : List Spec) :
 def fromPath (path : List Bool) : T :=
   .pair (.app (.literal program) (.mk T.arg.fst (expression path .arg))) .nil
 
-def pathFee (path : List Bool) (q : Query) (xs : List Spec) := scaleFee q xs + path.length + 12
+@[expose] def pathFee (path : List Bool) (q : Query) (xs : List Spec) := scaleFee q xs + path.length + 12
 
 theorem selected (path : List Bool) (q : Query) (raw : T) (xs : List Spec)
     (chosen : RunBandPlanCm.follow path (.pair (num q.N) raw) = coefficients q xs) :

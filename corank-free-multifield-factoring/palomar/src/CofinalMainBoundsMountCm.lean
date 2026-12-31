@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainSignedContextCm
-import ExactAuxJobListCm
-import ResidentTreeProjectionCm
+module
+
+public import CofinalMainSignedContextCm
+public import ExactAuxJobListCm
+public import ResidentTreeProjectionCm
+import all ExactAuxJobCodecCm
+
+public section
 
 /-! Read the first exact numerical band bounds from the reached
 job list and install them on the Main context input. -/
@@ -21,10 +26,10 @@ set_option synthInstance.maxSize 130000
 abbrev Core := CofinalMainSignedContextCm.Tape
 abbrev Tape := Core ⊕ Unit
 
-def sourcePort : Tape := .inr ()
-def limitsPort : Tape := .inl boundsPort
+@[expose] def sourcePort : Tape := .inr ()
+@[expose] def limitsPort : Tape := .inl boundsPort
 
-def port : ResidentTreeProjectionCm.Tape→Tape
+@[expose] def port : ResidentTreeProjectionCm.Tape→Tape
   | .inl p => .inl (.inr (.inr p))
   | .inr false => sourcePort
   | .inr true => limitsPort
@@ -36,16 +41,16 @@ private theorem port_injective : Function.Injective port := by
   · cases i <;> cases h
   · cases i <;> cases j <;> cases h <;> rfl
 
-private def project := injection port port_injective
+def project := injection port port_injective
 
-def path : List Bool := [true,false,false]
+@[expose] def path : List Bool := [true,false,false]
 
 def block := project.subcall (ResidentTreeProjectionCm.block path)
 
 theorem first_bounds (q : Stage3NumericMountCm.Query) (head : ScaleBandJobCm.Spec)
     (rest : List ScaleBandJobCm.Spec) :
     RunBandPlanCm.follow path (ExactAuxJobListCm.output q (head::rest)) =
-      BandLowerDependenciesCm.bounds (ExactAuxJobCodecCm.job q head).lower (ExactAuxJobCodecCm.job q head).upper :=
+      BandLowerDependenciesCm.bounds (ExactAuxJobCodecCm.job q head).lower (ExactAuxJobCodecCm.job q head).upper := by
   rfl
 
 theorem mounted (m : Store Tape Cell) (q : Stage3NumericMountCm.Query) (head : ScaleBandJobCm.Spec)

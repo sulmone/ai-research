@@ -1,5 +1,9 @@
-import Mathlib
-import NonMaximalSwitch
+module
+
+public import Mathlib
+public import NonMaximalSwitch
+
+@[expose] public section
 
 /-!
 # Stage 4: Strictly Upper-Triangular Pivot Elimination & Corank-Free `𝔽₂` Pigeonhole

@@ -1,4 +1,9 @@
-import BitTapeSharpSources
+module
+
+public import BitTapeSharpSources
+import all BitTapeSharpSources
+
+@[expose] public section
 
 /-! A physical single-field auxiliary descent for a caller's mounted schedule. -/
 noncomputable section

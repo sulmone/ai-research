@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AcceptedFieldArchiveCm
-import BitYFlagAccess
+module
+
+public import AcceptedFieldArchiveCm
+public import BitYFlagAccess
+import all BitYFlagAccess
+
+public section
 
 /-! A retained accepted archive contains the address and the sampled
 coefficient tape. Recover the base oracle from its retained initializer. -/
@@ -29,7 +34,7 @@ private def fromRow : T :=
 
 private def body : T := .app (.lam fromRow) (.app T.outer.snd .arg)
 
-def selector (N n : ℕ) (rows : T) := T.pair BitYSetup.select (BitYSetup.σ N n n rows)
+@[expose] def selector (N n : ℕ) (rows : T) := T.pair BitYSetup.select (BitYSetup.σ N n n rows)
 def accessor (N n : ℕ) (rows init : T) := T.pair body (.pair init (selector N n rows))
 
 structure Matches {N n : ℕ} (a : Accepted n) (P : Proposal N n) : Prop where
@@ -37,7 +42,7 @@ structure Matches {N n : ℕ} (a : Accepted n) (P : Proposal N n) : Prop where
   r : P.r=a.r
   tape : P.tape=a.coefficients
 
-def value (row base : T) :=
+@[expose] def value (row base : T) :=
   T.pair row.left (.pair row.right.left (.pair base (.pair row.right.right.left .nil)))
 
 theorem selector_call {N n m : ℕ} {records : Accepted n × List (Accepted n)} {rows : T}
@@ -57,7 +62,7 @@ theorem selector_call {N n m : ℕ} {records : Accepted n × List (Accepted n)} 
     refine ⟨v,Call.body ((Within.yes Within.arg (Within.app Within.lam
       (Within.arg.left.mk Within.outer.right.right.right.right) (ran _))).mono (by omega)),rel⟩
 
-def fee (m A B : ℕ) := access m+A+B+85
+@[expose] def fee (m A B : ℕ) := access m+A+B+85
 
 theorem projected {N n m A B K : ℕ} {rows init row first base : T}
     {a : Accepted n} (P : Proposal N n) (i : FieldSlot m)

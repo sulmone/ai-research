@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedSignedFieldPacketCm
-import SignedAtomMultiplicityCm
+module
+
+public import ExpandedSignedFieldPacketCm
+public import SignedAtomMultiplicityCm
+
+public section
 
 /-! The actual field coefficient producer leaves the unscaled and
 scaled words in two live slots. Route the unscaled word to the
@@ -50,9 +54,9 @@ def route := numerator.seq (Rational.Branch.choose negative (denominator true) (
 
 def block := (fieldLink.subcall Field.make).seq route
 
-def copyFee (v : List Cell) := 3*v.length+4
+@[expose] def copyFee (v : List Cell) := 3*v.length+4
 
-def price (A : ℕ) (low : Word) (a : ℤ) (o : Occurrence) :=
+@[expose] def price (A : ℕ) (low : Word) (a : ℤ) (o : Occurrence) :=
   10*Field.item A a o.1.atom + 1 +
     (copyFee (word (numeratorWord a o)) + 1 + (copyFee (word (denominatorWord low a o)) + 2))
 

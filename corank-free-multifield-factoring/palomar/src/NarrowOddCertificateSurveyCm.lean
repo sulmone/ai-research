@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddLiveCommitCm
-import CorrectedArchiveLedgerAppendCm
-import BitTapePackSurvey
+module
+
+public import NarrowOddLiveCommitCm
+public import CorrectedArchiveLedgerAppendCm
+public import BitTapePackSurvey
+import all BitTapePackSurvey
+import all NarrowOddCertificateCommitCm
+
+public section
 
 /-! Read the complete archive list from the committed certificate and mount
 each actual archive on the installed compact probe book. -/
@@ -28,13 +34,13 @@ structure Item where
   fit : ∀ pe∈Wave3GCRTParityRow.entries (request job),
     (Wave3GCRTParityLabels.code pe.1).size≤bound
 
-def Item.raw (it : Item) := it.job.archive
-def Item.row (it : Item) : CorrectedPrivateSurveyCm.Public :=
+@[expose] def Item.raw (it : Item) := it.job.archive
+@[expose] def Item.row (it : Item) : CorrectedPrivateSurveyCm.Public :=
   .archive (request it.job) it.bound it.fit
 
-def Item.input (it : Item) : T := .pair it.raw.tree (savedBook it.job)
+@[expose] def Item.input (it : Item) : T := .pair it.raw.tree (savedBook it.job)
 
-def Item.room (it : Item) := width (frame it.job)+CorrectedArchiveBookMountCm.visits it.job+50
+@[expose] def Item.room (it : Item) := width (frame it.job)+CorrectedArchiveBookMountCm.visits it.job+50
 
 private def appendCells (a b : T) :=
   T.app (.lam Packing.rev) ((T.app (.lam Packing.rev) (a.mk (.literal .nil))).mk b)
@@ -65,7 +71,7 @@ private def oneTapeExpr : T :=
 private def oneFrameBody : T :=
   appendCells oneTapeExpr (.literal (cells [.last]))
 
-def oneFee (it : Item) :=
+@[expose] def oneFee (it : Item) :=
   CorrectedArchiveBookMountCm.visits it.job + 88 * width (frame it.job) + 80
 
 private theorem oneFrame_counted (it : Item) (env : T) :
@@ -89,11 +95,11 @@ private def listBody : T :=
   let body : T := .app (.lam oneFrameBody) (archive.mk book)
   .branch xs (.literal .nil) (appendCells body (.app .self (xs.snd.mk book)))
 
-def archives (xs : List Item) := xs.map Item.raw
-def rows (xs : List Item) := xs.map Item.row
-def display (xs : List Item) := CorrectedArchiveLedgerAppendCm.stream (rows xs)
+@[expose] def archives (xs : List Item) := xs.map Item.raw
+@[expose] def rows (xs : List Item) := xs.map Item.row
+@[expose] def display (xs : List Item) := CorrectedArchiveLedgerAppendCm.stream (rows xs)
 
-def listFee : List Item→ℕ
+@[expose] def listFee : List Item→ℕ
   | [] => 5
   | x::xs => oneFee x+listFee xs+48*((segment (frame x.job)).length+1)+50
 
@@ -125,7 +131,7 @@ def program : T :=
   .pair (((T.app (.lam listBody) (T.arg.fst.snd.mk T.arg.snd)).mk (.literal .nil)).mk
     (.literal (.bit false))) .nil
 
-def visits (xs : List Item) := listFee xs+18
+@[expose] def visits (xs : List Item) := listFee xs+18
 
 theorem counted (certificate : Certificate) (book : T) (xs : List Item)
     (list : certificate.2=listTree Archive.tree (archives xs))

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandNumberedCm
-import PrivateSeededPairedBandsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryDemandNumberedCm
+public import PrivateSeededPairedBandsCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+
+public section
 
 /-! Mount the sealed Main descendant receipts and the whole reached
 public history on copies. The numerical band state comes from the
@@ -26,12 +32,12 @@ abbrev Port := Live ⊕ (HistoryDemandNumberedCm.Port ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def mainLedger : Live := .inl (.inl CappedPrivateFirstBandCm.ledger)
+@[expose] def mainLedger : Live := .inl (.inl CappedPrivateFirstBandCm.ledger)
 def oldLedger : Live := .inl (.inr history)
 def liveLedger : Live := .inl (.inr prior)
 def windowContext : Live := .inl (.inr context)
 
-def bank (band : Store Live Cell) (survey : Store HistoryDemandNumberedCm.Port Cell) (tmp : List Cell) : Store Port Cell
+@[expose] def bank (band : Store Live Cell) (survey : Store HistoryDemandNumberedCm.Port Cell) (tmp : List Cell) : Store Port Cell
   | .inl p => band p
   | .inr (.inl p) => survey p
   | .inr (.inr ()) => tmp
@@ -73,7 +79,7 @@ def mount := (((orient liveLedger false).seq (orient oldLedger false)).seq (orie
 
 def block := mount.seq (surveyLink.subcall HistoryDemandNumberedCm.block)
 
-private def view (band : Store Live Cell) (ctx main archives spare : List Cell) :=
+@[expose] def view (band : Store Live Cell) (ctx main archives spare : List Cell) :=
   bank band (HistoryDemandNumberedCm.bank (Once.bank ctx main) (Once.bank [] archives)) spare
 
 private theorem copied (band : Store Live Cell) (p : Live) (ctx main archives data : List Cell)
@@ -109,7 +115,7 @@ private theorem oriented (isMain : Bool) (band : Store Live Cell) (ctx main arch
       · cases u
         cases h
 
-def setupFee (ctx main past front : List Cell) :=
+@[expose] def setupFee (ctx main past front : List Cell) :=
   (((3*front.length+4 + 1 + (front.length+1)) + 1 +
      (3*past.length+4 + 1 + (past.length+1))) + 1 +
      (3*main.length+4 + 1 + (main.length+1))) + 1 + (3*ctx.length+4)

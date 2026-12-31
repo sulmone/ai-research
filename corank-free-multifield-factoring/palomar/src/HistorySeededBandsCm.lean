@@ -1,5 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryBandRuntimeCm
+module
+
+public import HistoryBandRuntimeCm
+import all HistoryDemandEmitCm
+import all CorrectedRuntimeBandQueueCm
+import all CappedPrivateFirstBandCm
+import all CompactSourceTemplateCm
+
+public section
 
 /-! Start at the reached capped Main seed, then switch only the later
 bands to deferred demand from the original Main and public history. -/

@@ -1,18 +1,59 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteOpeningWiringCm
-import Wave3GConcreteMainSetupBoundsCm
-import Wave3GConcreteAuxWideSetupBoundsCm
-import Wave3GStage1OpeningBridgeCm
-import Wave3GConcretePrivateSourceCm
-import CofinalSplitPrivateColumnPlanCm
-import WideEnumeratedCofinalPlanCm
-import WideEnumeratedSetupReceiptCm
-import WideSingletonArchiveCm
-import NarrowGroupedArchiveRateCm
-import RetimedMainNoiseResidentCm
-import CofinalMainSourcePortsCm
-import CofinalRetimedCoefficientLossCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteOpeningWiringCm
+public import Wave3GConcreteMainSetupBoundsCm
+public import Wave3GConcreteAuxWideSetupBoundsCm
+public import Wave3GStage1OpeningBridgeCm
+public import Wave3GConcretePrivateSourceCm
+public import CofinalSplitPrivateColumnPlanCm
+public import WideEnumeratedCofinalPlanCm
+public import WideEnumeratedSetupReceiptCm
+public import WideSingletonArchiveCm
+public import NarrowGroupedArchiveRateCm
+public import RetimedMainNoiseResidentCm
+public import CofinalMainSourcePortsCm
+public import CofinalRetimedCoefficientLossCm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteOpeningWiringCm
+public import WideSetupReplyBoundCm
+import all WideSetupReplyBoundCm
+public import SharedSlotTapeCm
+import all SharedSlotTapeCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import AuxiliaryFromPlanCm
+import all AuxiliaryFromPlanCm
+public import CofinalFreshAuxCm
+import all CofinalFreshAuxCm
+public import CofinalGroupedAuxCm
+import all CofinalGroupedAuxCm
+public import AddressPoolCm
+import all AddressPoolCm
+public import BitSeedSelection
+import all BitSeedSelection
+public import GroupedAuxSetupFromGeometryCm
+import all GroupedAuxSetupFromGeometryCm
+public import AcceptedFieldArchiveCm
+import all AcceptedFieldArchiveCm
+public import MainSettledFieldCm
+import all MainSettledFieldCm
+public import MainSettledReadCm
+import all MainSettledReadCm
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+import all Wave3GConcreteAuxWideSetupBoundsCm
+import all MainSettledAccessorCm
+import all FreshSeedMountCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateThenSetupCm
+import all CofinalGroupedAndWideCm
+
+public section
 
 /-! Golden Witness Part 1 — Stage 1 Setup & Resident Feed Instantiation.
 
@@ -64,13 +105,14 @@ open private postMain_subStage_bound rMainPool_depth_le rGroupedPool_depth_le
   rWideProbe_depth_le from Wave3GConcreteOpeningWiringCm
 open private options_width table_width from WideSetupReplyBoundCm
 open private drawBody finishBody from SharedSlotTapeCm
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux stopped from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart privateStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
-open private evalLink copy stamp clean geometry bands probe empty from AuxiliaryFromPlanCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open private stopped from GroupedAuxAfterMainCm
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart privateStart firstRest groupedRest preludeRest)
+open AuxiliaryFromPlanCm (empty)
+open private evalLink copy stamp clean geometry bands probe from AuxiliaryFromPlanCm
 open private decode numbers from CofinalFreshAuxCm
 open private pre count run emptyCounts emptyScratch from CofinalGroupedAuxCm
 open private flag stop from AddressPoolCm
@@ -79,18 +121,18 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 2500000
 set_option synthInstance.maxSize 178000
 
 /-! ### Part 1: Strict 1-slot Main Non-Row Loss & `setupBadStrict` -/
 
 /-- Non-row indicator on `Outcome N (Accepted n)`: `0` on `.row _`, `1` on `.failed` or `.factor`. -/
-def nonRow {N n : ℕ} : Outcome N (Accepted n) → ℝ
+@[expose] def nonRow {N n : ℕ} : Outcome N (Accepted n) → ℝ
   | .row _ => 0
   | _ => 1
 
 /-- Boolean non-row flag on `Outcome N (Accepted n)`: `false` iff `.row _`. -/
-def nonRowFlag {N n : ℕ} : Outcome N (Accepted n) → Bool
+@[expose] def nonRowFlag {N n : ℕ} : Outcome N (Accepted n) → Bool
   | .row _ => false
   | _ => true
 
@@ -166,7 +208,7 @@ theorem at_address_nonRow {Bmain : ℚ} (positive : (0 : ℝ) < Bmain) (K : ℝ)
 
 /-- Strict one-slot Main pool reader: returns `false` iff the address reader returns
 `.row (Q, r)` AND the retimed Main coefficient slot returns `.row leaf`, else `true`. -/
-def mainOneSlotNonRow (N n : ℕ) [NeZero N] (Bmain : ℚ) : Reader Bool :=
+@[expose] def mainOneSlotNonRow (N n : ℕ) [NeZero N] (Bmain : ℚ) : Reader Bool :=
   (FreshAddressTapeCm.reader N (Wave3GPrivateTenMainInputs.fieldHeight N)).bind (fun out =>
     match out with
     | .row (Q, r) =>
@@ -300,7 +342,7 @@ private theorem reader_mean_le_const {A : Type*} (r : Reader A) (pay : A → ℝ
     linarith only [hl, hr]
 
 /-- Strict Main pool non-row fault event on `Seeded`. -/
-def eMainPoolStrict (rh : RiemannHypothesis) (cg : CharacterAbel.GRH)
+@[expose] def eMainPoolStrict (rh : RiemannHypothesis) (cg : CharacterAbel.GRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (Bpriv ζpriv Bcol : ℚ) (before fresh : ℕ)
     (x : Seeded (Classes u v) (raw (u * v) Bpriv ζpriv) (before + fresh)) : Prop :=
@@ -428,7 +470,7 @@ theorem eMainPoolStrict_bound (rh : RiemannHypothesis)
 
 /-- Strict six-part concrete setup fault predicate (replaces `eMainPool` with `eMainPoolStrict`,
 so a 1-slot Main `.factor` outcome is charged inside the setup fault budget). -/
-def setupBadStrict (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
+@[expose] def setupBadStrict (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column : Parameters) (Bpriv ζpriv : ℚ) (before fresh : ℕ)
     (x : Seeded (Classes u v) (raw (u * v) Bpriv ζpriv) (before + fresh)) : Prop :=
@@ -890,7 +932,7 @@ abbrev stockAuxPlan (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
   WideEnumeratedCofinalPlanCm.query column margin N pos
 
 /-- Extend any finite coin prefix `bs` to an infinite `Stream`. -/
-def streamOfList (bs : List Bool) : Stream := fun i => bs.getD i false
+@[expose] def streamOfList (bs : List Bool) : Stream := fun i => bs.getD i false
 
 theorem covers_streamOfList (bs : List Bool) : Draw.Covers (streamOfList bs) 0 bs := by
   have hgen : ∀ (k : ℕ) (xs : List Bool) (hlen : k + xs.length ≤ bs.length),
@@ -1202,7 +1244,7 @@ end Stage1ProbeBudgetsSection
 
 /-! #### General `RetimedMainNoiseSlotCm.ReplyFits` at arbitrary `σ` -/
 
-def retimedMainRoom (σ N n Q r : ℕ) : ℕ :=
+@[expose] def retimedMainRoom (σ N n Q r : ℕ) : ℕ :=
   4 * N.size + 4 * Q.size + 4 * r.size + (n + 2) * (4 * allBits N n Q r σ + 8) +
     (n + 3) * (4 * WideSetupReplyBoundCm.coefficientRoom Q r (allBits N n Q r σ) + 8) +
     width BitYSetup.Field.fetch + 100
@@ -1519,7 +1561,7 @@ private theorem splitGroupedPrepared_connected (savedTree : T) (p : CofinalGroup
   · cases u; rfl
 
 /-- Explicit work bound for split `CofinalGroupedAuxCm` preparation. -/
-def splitGroupedPreparePrice (savedTree : T) (p : CofinalGroupedAuxCm.Plan) (decWork : ℕ) : ℕ :=
+@[expose] def splitGroupedPreparePrice (savedTree : T) (p : CofinalGroupedAuxCm.Plan) (decWork : ℕ) : ℕ :=
   let y := CofinalAuxInputCm.output p
   let auxP := (((Wave3GConcreteAuxWideSetupBoundsCm.decodeWithPrice savedTree decWork + 1 +
       ResidentTreeProjectionCm.fee [false, false] y) + 1 +
@@ -1530,12 +1572,16 @@ def splitGroupedPreparePrice (savedTree : T) (p : CofinalGroupedAuxCm.Plan) (dec
   freshP + 1 + Wave3GConcreteAuxWideSetupBoundsCm.groupedGeometryPortsPrice p.N
     (CofinalGroupedAuxCm.n p) (CofinalGroupedAuxCm.height p) (CofinalGroupedAuxCm.fields p)
 
+/-- Preparation sub-block of `CofinalGroupedAuxCm.block`. -/
+def splitGroupedPrepareBlock : Block CofinalGroupedAuxCm.Carrier :=
+  (pre.subcall CofinalFreshAuxCm.prepare).seq
+    (count.subcall GroupedAuxGeometryPortsCm.block)
+
 theorem splitGroupedPrepare_exec (savedTree : T) (p : CofinalGroupedAuxCm.Plan) (j f : ℕ)
     {decWork : ℕ}
     (hDec : (TreeIO.body CofinalAuxInputCm.program).Exec
       (state savedTree true) (state (CofinalAuxInputCm.output p) true) decWork) :
-    ((pre.subcall CofinalFreshAuxCm.prepare).seq
-      (count.subcall GroupedAuxGeometryPortsCm.block)).Exec
+    splitGroupedPrepareBlock.Exec
       (splitGroupedStart savedTree p j f) (splitGroupedPrepared savedTree p j f)
       (splitGroupedPreparePrice savedTree p decWork) := by
   let y := CofinalAuxInputCm.output p

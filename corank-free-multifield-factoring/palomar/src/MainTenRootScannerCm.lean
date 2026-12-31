@@ -1,6 +1,12 @@
-import RetimedMainCallbackCm
-import LateMainSourceGateCost
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedMainCallbackCm
+public import LateMainSourceGateCost
+public import Batteries.Tactic.OpenPrivate
+import all LateMainSourceGateCost
+import all LateInternalGatePrices
+
+@[expose] public section
 
 /-! The exact elliptic price at all ten Main root targets, including
 route zero. The binary second-length factor has rate two thirds. -/

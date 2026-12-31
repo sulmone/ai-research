@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSavedFieldWidthCm
-import NarrowFieldPlanWalkCm
+module
+
+public import NarrowSavedFieldWidthCm
+public import NarrowFieldPlanWalkCm
+import all NarrowIndexedArchivePlanCm
+import all NarrowFieldPlanWalkCm
+
+@[expose] public section
 
 /-! Keep measured per-field work and the selected node width on the
 actual ordinal planner traversal used by each reopened Narrow band. -/
@@ -35,7 +41,7 @@ theorem allFields {N n m Q r cap U : ℕ} (P : FieldSlot m→Proposal N n)
     (unit : ∀ a∈AcceptedFieldArchiveCm.accepted outs,a.Q.Coprime w.prime) :
     let accepted (i : Fin (m+1)) := (AcceptedFieldArchiveCm.accepted outs)[i.val]'(room.symm ▸ i.isLt)
     let packet (i : Fin (m+1)) (node : T) :=
-      CompactIndexedArchivePlanCm.packet i.val
+      CompactIndexedArchivePlanCm.packet (i.val+2)
         (CompactSourceArchivePlanCm.field w N n (accepted i).Q (accepted i).r node)
     ∃ (nodes : Fin (m+1) → T) (rs : List Outcome),
       (∀ i,TreeIO.width (nodes i) ≤ U ∧ PricedRow n (access (n+3)+20) (accepted i) (nodes i)) ∧
@@ -49,7 +55,7 @@ theorem allFields {N n m Q r cap U : ℕ} (P : FieldSlot m→Proposal N n)
             (TreeIO.bill NarrowIndexedArchivePlanCm.program
               (CompactIndexedArchivePlanCm.input i.val w (CompactSourceArchivePlanCm.savedHeader N n Q r seed)
                 (Wave3GCompactProbeMount.encoded P (some book)) (AcceptedFieldArchiveCm.cells rows))
-              (packet i (nodes i)) true (CompactIndexedArchivePlanCm.scanPrice rows.length cap i.val+2*access i.val+100+
+              (packet i (nodes i)) true (CompactIndexedArchivePlanCm.scanPrice rows.length cap i.val+2*access i.val+15*i.val.size+320+
                 CompactSourceTemplateCm.visits (CompactSourceArchivePlanCm.field w N n (accepted i).Q (accepted i).r (nodes i))))+2)) := by
   intro accepted packet
   let cost (i : Fin (m+1)) (node : T) :=
@@ -58,7 +64,7 @@ theorem allFields {N n m Q r cap U : ℕ} (P : FieldSlot m→Proposal N n)
         (TreeIO.bill NarrowIndexedArchivePlanCm.program
           (CompactIndexedArchivePlanCm.input i.val w (CompactSourceArchivePlanCm.savedHeader N n Q r seed)
             (Wave3GCompactProbeMount.encoded P (some book)) (AcceptedFieldArchiveCm.cells rows))
-          (packet i node) true (CompactIndexedArchivePlanCm.scanPrice rows.length cap i.val+2*access i.val+100+
+          (packet i node) true (CompactIndexedArchivePlanCm.scanPrice rows.length cap i.val+2*access i.val+15*i.val.size+320+
             CompactSourceTemplateCm.visits (CompactSourceArchivePlanCm.field w N n (accepted i).Q (accepted i).r node)))+2)
   have per (i : Fin (m+1)) :
       ∃ node : T, (TreeIO.width node ≤ U ∧ PricedRow n (access (n+3)+20) (accepted i) node) ∧
@@ -77,7 +83,7 @@ theorem allFields {N n m Q r cap U : ℕ} (P : FieldSlot m→Proposal N n)
     have allow : CompactSourceTemplateCm.allowed f := ⟨prime,unit _ (List.getElem_mem inside)⟩
     change BitYCost.Call NarrowIndexedArchivePlanCm.program
       (CompactIndexedArchivePlanCm.input i.val w header encoded (AcceptedFieldArchiveCm.cells rows))
-      (if (CompactProbeSlotGuardCm.slot i.val encoded).isSome then CompactIndexedArchivePlanCm.result i.val f
+      (if (CompactProbeSlotGuardCm.slot i.val encoded).isSome then CompactIndexedArchivePlanCm.result (i.val+2) f
         else .pair .nil (.bit false)) _ at projected
     rw [fullBook,Option.isSome_some,ite_eq_left rfl,CompactIndexedArchivePlanCm.result,ite_eq_left allow] at projected
     exact ⟨node,⟨bounded,priced⟩,NarrowIndexedSourcePlanCm.valid_archive s i.val w header encoded (rows.map fun y=>.pair y .nil)

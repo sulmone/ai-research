@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalReachedTerminalWeightsCm
-import CofinalNativeCorrectedArchivesCm
+module
+
+public import CofinalReachedTerminalWeightsCm
+public import CofinalNativeCorrectedArchivesCm
+
+@[expose] public section
 
 /-! Apply whole-word cancellation to the actual imported Wide rule
 stream and the physical narrow formatter's canonical fields. -/

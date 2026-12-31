@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateAcquisitionCm
-import PrivateArchiveCapCm
-import PrivateQuotaPortsCm
+module
+
+public import PrivateAcquisitionCm
+public import PrivateArchiveCapCm
+public import PrivateQuotaPortsCm
+
+public section
 
 /-! Cut the actual private archive at the scheduled 64-fold ceiling and
 preserve the binary 32-fold threshold for the later completion gate. -/
@@ -22,18 +26,18 @@ inductive Extra where
   | argument | ceiling | minimum | tally | chronological
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.argument, .ceiling, .minimum, .tally, .chronological}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := Base ⊕ Extra
 
-def numerical : Base := .inl (.inr .x)
-def ledger : Base := .inr (.inr (.inl (.inr ())))
+@[expose] def numerical : Base := .inl (.inr .x)
+@[expose] def ledger : Base := .inr (.inr (.inl (.inr ())))
 
-def live (m : Store Base Cell) (numbers rows : List Cell) : Store Base Cell :=
+@[expose] def live (m : Store Base Cell) (numbers rows : List Cell) : Store Base Cell :=
   fun i => if i = numerical then numbers else if i = ledger then rows else m i
 
-def bank (m : Store Base Cell) (ceil minimum tally chronology : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store Base Cell) (ceil minimum tally chronology : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr .argument => []
   | .inr .ceiling => ceil

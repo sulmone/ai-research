@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusReuseCm
-import BitTapeOrderWord
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowCensusReuseCm
+public import BitTapeOrderWord
+public import Batteries.Tactic.OpenPrivate
+import all BitTapeOrderWord
+public import NarrowCensusFieldMountCm
+import all NarrowCensusFieldMountCm
+import all NarrowCensusReuseCm
+
+public section
 
 /-! Reuse one reached rational census for every framed field request.
 Only the algebraic sweep consumes fair bits. -/
@@ -24,12 +32,12 @@ abbrev Tape := Reuse ⊕ Unit
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (work : Store Reuse Cell) (jobs : List Cell) : Store Tape Cell :=
+@[expose] def bank (work : Store Reuse Cell) (jobs : List Cell) : Store Tape Cell :=
   Sum.elim work (fun _=>jobs)
 
-def jobsAt : Tape := .inr ()
-def censusAt : Tape := .inl (.inl NarrowCarrierRankWalkCm.archive)
-def archivesAt : Tape := .inl (.inr (.inr (.inl .out)))
+@[expose] def jobsAt : Tape := .inr ()
+@[expose] def censusAt : Tape := .inl (.inl NarrowCarrierRankWalkCm.archive)
+@[expose] def archivesAt : Tape := .inl (.inr (.inr (.inl .out)))
 private def templateAt : Tape := .inl (.inr (.inr (.inr false)))
 
 def idle (c : Store Census Cell) (jobs prior : List Cell) : Store Tape Cell :=
@@ -53,15 +61,15 @@ private def reuseLink : Link Reuse Tape where
 private def load := readLink.subcall (Stream.Shift.action (.read false))
 private def reset := Block.clear templateAt
 
-def loadFee (field : T) := 2*width field+2
-def resetFee (field : T) := (tape field).length+2
+@[expose] def loadFee (field : T) := 2*width field+2
+@[expose] def resetFee (field : T) := (tape field).length+2
 
 def lap (screen : Draw.Block Pair.Port) :=
   (load.draw.seq (reuseLink.drawSub (NarrowCensusReuseCm.block screen))).seq reset.draw
 
 def block (screen : Draw.Block Pair.Port) := (lap screen).again jobsAt
 
-def fee (xs : List T) (field : T) (work : ℕ) :=
+@[expose] def fee (xs : List T) (field : T) (work : ℕ) :=
   loadFee field+1+NarrowCensusReuseCm.fee xs work+1+resetFee field
 
 private theorem readField (field : T) (rest : List Cell) :
@@ -120,7 +128,7 @@ theorem one {screen : Draw.Block Pair.Port} {field : T} {xs ys : List T} {w : St
   exact ⟨by simpa only [lap,load,reset,fee,resetFee,next,List.nil_append,List.append_nil] using
     (first.draw.seq second).seq last.draw,covered⟩
 
-def archives (groups : List (List T)) := FieldArchiveDecodeCm.archive groups.flatten.reverse
+@[expose] def archives (groups : List (List T)) := FieldArchiveDecodeCm.archive groups.flatten.reverse
 
 theorem archives_cons (head : List T) (rest : List (List T)) :
     archives (head::rest)=archives rest++FieldArchiveDecodeCm.archive head.reverse := by

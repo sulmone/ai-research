@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalScheduledWorkCm
-import CofinalFixedIndexClosureCm
+module
+
+public import CofinalScheduledWorkCm
+public import CofinalFixedIndexClosureCm
+
+@[expose] public section
 
 /-! Sum reached public work before the scratch sweep and the checked
 guard. Strict headroom pays the whole guarded bill inside either half. -/

@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOrdinaryClosedCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedOrdinaryClosedCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedLevelGeometryCm
+import all MainHybridLevelGapCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The late complete-band theorem uses the actual corrected Main
 frame and its computed cutoff, width, and active stop decision. -/

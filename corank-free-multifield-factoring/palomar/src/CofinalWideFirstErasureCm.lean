@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedErasureQuotaCm
-import CofinalIdealWinningFloorCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedErasureQuotaCm
+public import CofinalIdealWinningFloorCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateRadixTableCm
+
+@[expose] public section
 
 /-! Charge Wide-first erasure on the unchanged field and Wide word.
 The later Narrow computation can depend on both the Wide result and

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorPlaneLaw
-import PhysicalPairOmission
-import GaussianCellAssembly
+module
+
+public import Wave3GAncestorPlaneLaw
+public import PhysicalPairOmission
+public import GaussianCellAssembly
+import all PhysicalPairOmission
+import all GaussianCellAssembly
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorGridLaw

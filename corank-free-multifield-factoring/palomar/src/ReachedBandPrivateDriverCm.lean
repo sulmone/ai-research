@@ -1,7 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedErasureDriverCm
-import HistorySeededBandsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedErasureDriverCm
+public import HistorySeededBandsCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateMixedDriverTailCm
+import all PrivateMixedDriverTailCm
+import all HistorySeededBandsCm
+import all PrivateMixedErasureDriverCm
+import all CappedPrivateFirstBandCm
+import all CompactFactorReturnCm
+import all CompactSourceTemplateCm
+import all FieldConfigReplayCm
+
+public section
 
 /-! The settled all-band receipt occupies the actual band ports of
 erasure. An exhausted later band returns through Compact before recovery. -/
@@ -11,8 +23,9 @@ namespace ReachedBandPrivateDriverCm
 open BitTape BitXCode
 open NativeMixedLedger (Family)
 open ExpandedRadixRecoveryCm (injection overlay overlay_at overlay_off drawSub)
-open private reject reject_exec mark_bank mark from PrivateMixedDriverTailCm
-open private start from PrivateMixedErasureDriverCm
+open PrivateMixedDriverTailCm (reject mark)
+open private reject_exec mark_bank from PrivateMixedDriverTailCm
+open PrivateMixedErasureDriverCm (start)
 
 set_option maxRecDepth 39000
 set_option maxHeartbeats 7200000
@@ -25,16 +38,16 @@ abbrev Driver := PrivateMixedDriverTailCm.Tape
 abbrev Erasure := WideQualifiedMaskCm.Port
 abbrev Tape := Bands ⊕ Tail
 
-def erasureBand (p : Band) : Erasure := .inl (.inl (.inl p))
-def bandFailure : Bands := .inl PrivateSeededPairedBandsCm.failurePort
+@[expose] def erasureBand (p : Band) : Erasure := .inl (.inl (.inl p))
+@[expose] def bandFailure : Bands := .inl PrivateSeededPairedBandsCm.failurePort
 
-def bank (band : Store Bands Cell) (tail : Store Tail Cell) : Store Tape Cell
+@[expose] def bank (band : Store Bands Cell) (tail : Store Tail Cell) : Store Tape Cell
   | .inl p=>band p
   | .inr (.inl (.inl (.inl (.inl _))))=>[]
   | .inr i=>tail i
 
-def compactAt (p : Compact.Stack) : Tape := .inr (.inr (PrivateMixedDriverTailCm.compactAt p))
-def tagAt : Tape := .inr (.inr PrivateMixedDriverTailCm.tagAt)
+@[expose] def compactAt (p : Compact.Stack) : Tape := .inr (.inr (PrivateMixedDriverTailCm.compactAt p))
+@[expose] def tagAt : Tape := .inr (.inr PrivateMixedDriverTailCm.tagAt)
 
 private def tailPort : Tail→Tape
   | .inl (.inl (.inl (.inl i)))=>.inl (.inl i)
@@ -57,7 +70,7 @@ def block {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :=
 def fixedBlock := Draw.Block.choose laterClear (tailLink.drawSub PrivateMixedErasureDriverCm.fixedBlock) stop.draw
 
 theorem block_fixed {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :
-    block (F:=F) (f:=f) big=fixedBlock := rfl
+    block (F:=F) (f:=f) big=fixedBlock := by rfl
 
 private theorem wired (band : Store Bands Cell) (tail : Store Tail Cell)
     (actual : ∀ i, tail (.inl (erasureBand i))=band (.inl i)) (i : Tail) :

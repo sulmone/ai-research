@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainRootFastConfidenceCm
-import MainTenSourceRationalShapeCm
-import Wave3GMainTerminalNorm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainRootFastConfidenceCm
+public import MainTenSourceRationalShapeCm
+public import Wave3GMainTerminalNorm
+public import Batteries.Tactic.OpenPrivate
+import all LateAuxiliaryPoolSupport
+
+@[expose] public section
 
 /-! The actual Main request supplies the report floors and the full
 unmarked arguments on its measured field law. -/

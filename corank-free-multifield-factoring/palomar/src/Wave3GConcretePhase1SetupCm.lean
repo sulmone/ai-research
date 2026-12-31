@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSetupLossCm
-import Wave3GAuxOneSlotAndProbeCm
-import Wave3GConstantBatch
+module
+
+public import Wave3GSetupLossCm
+public import Wave3GAuxOneSlotAndProbeCm
+public import Wave3GConstantBatch
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcretePhase1SetupCm

@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainChildSampleAgreementCm
-import MainMarkedFloorReaderSeedCm
-import FreshSeedMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainChildSampleAgreementCm
+public import MainMarkedFloorReaderSeedCm
+public import FreshSeedMountCm
+public import Batteries.Tactic.OpenPrivate
+import all LateAuxiliaryPoolSupport
+import all MainReachedSetupColumnsCm
+
+@[expose] public section
 
 /-! The reached numeric basis supplies one setting on every raw
 coefficient sample. Only a row of the native field guard emits

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTerminalRank
-import Link1PrintedGuard
-import PhysicalAuxiliaryCountLaw
+module
+
+public import Wave3GTerminalRank
+public import Link1PrintedGuard
+public import PhysicalAuxiliaryCountLaw
+import all PhysicalAuxiliaryCountLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GTerminalLaw

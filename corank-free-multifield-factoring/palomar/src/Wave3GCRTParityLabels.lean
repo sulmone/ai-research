@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTArchiveCorrection
+module
+
+public import Wave3GCRTArchiveCorrection
+
+@[expose] public section
 
 noncomputable section
 

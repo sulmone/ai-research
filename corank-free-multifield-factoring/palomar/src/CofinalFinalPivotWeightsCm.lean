@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedBandRuleSemanticsCm
+module
+
+public import PairedBandRuleSemanticsCm
+
+@[expose] public section
 
 /-! Rational pivots remove rational labels from the ordered frontier.
 The actual inserted words separately add their signed contributions

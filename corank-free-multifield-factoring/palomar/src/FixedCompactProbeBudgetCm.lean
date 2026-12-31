@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCompactProbeClock
-import ScheduledThresholdCm
+module
+
+public import Wave3GCompactProbeClock
+public import ScheduledThresholdCm
+
+@[expose] public section
 
 /-! The 5/8 prefetch horizon dominates the reached compact probe cap
 and fits into the same schedule clock. -/

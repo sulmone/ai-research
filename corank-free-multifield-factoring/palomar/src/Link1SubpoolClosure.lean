@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link1AcceptedClosure
-import PhysicalAcceptedMoments
+module
+
+public import Link1AcceptedClosure
+public import PhysicalAcceptedMoments
+import all PhysicalAcceptedMoments
+
+@[expose] public section
 
 namespace Link1SubpoolClosure
 

@@ -1,4 +1,10 @@
-import PrivateCompletionRegroupCm
+module
+
+public import PrivateCompletionRegroupCm
+import all PrivateRadixQueriesCm
+import all FullPrivateParityCm
+
+public section
 
 /-! Batch the full-prime completion queries through Brown's two radix
 sorts and ordered merge, then restore positive and missing row outcomes. -/
@@ -17,11 +23,11 @@ structure Coverage (table : List BitTape.Row) (rowCount : ℕ) (covered : ℕ �
   boundary : ∀ i < rowCount, lookup (boundaryKey i) table = some [true]
   prime : ∀ p, lookup (primeKey p) table = if covered p then some [false] else none
 
-def observed (covered : ℕ → Bool) (rs : List PrivateRow) := (rs.map primes).map (List.map covered)
+@[expose] def observed (covered : ℕ → Bool) (rs : List PrivateRow) := (rs.map primes).map (List.map covered)
 
-def mask (covered : ℕ → Bool) (rs : List PrivateRow) := bits (rs.map (fun r => r.factors.all (fun p => covered p.1)))
+@[expose] def mask (covered : ℕ → Bool) (rs : List PrivateRow) := bits (rs.map (fun r => r.factors.all (fun p => covered p.1)))
 
-private def encoded (rs : List PrivateCompletionRegroupCm.Reply) : List BitTape.Row :=
+@[expose] def encoded (rs : List PrivateCompletionRegroupCm.Reply) : List BitTape.Row :=
   rs.map (fun p => (p.1,[p.2]))
 
 private theorem attach_append (es fs : List Lookup.Request) (table : List BitTape.Row) :
@@ -129,7 +135,7 @@ private def eraseRequest (m : Store PrivateRadixQueriesCm.Tape Cell) : Store Pri
   | .inr (.inr ()) => []
   | i => m i
 
-def tableSlot : Tape := .inr (.inl .values)
+@[expose] def tableSlot : Tape := .inr (.inl .values)
 def maskSlot : Tape := .inr (.inr .output)
 
 private def join := joinLink.call Lookup.rule Lookup.start Lookup.done Lookup.stopped
@@ -146,7 +152,7 @@ def output (m : Store Cap Cell) (w last : ℕ) (table : List BitTape.Row) (rs : 
   bank (eraseRequest (PrivateRadixQueriesCm.output m w rs)) (Lookup.store [] (BitTape.output w table) [])
     (PrivateCompletionRegroupCm.output w last (groupedReplies (observed covered rs) 0))
 
-def price (rs : List PrivateRow) (table : List BitTape.Row) (w b M : ℕ) (covered : ℕ → Bool) :=
+@[expose] def price (rs : List PrivateRow) (table : List BitTape.Row) (w b M : ℕ) (covered : ℕ → Bool) :=
   PrivateRadixQueriesCm.price rs w M + 1 + Lookup.price w b (keys (rs.map primes) 0).length table.length + 1 +
     PrivateCompletionRegroupCm.price w (groupedReplies (observed covered rs) 0)
 

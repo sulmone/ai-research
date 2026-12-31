@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateOuterRateCm
-import NumericPrivatePaidHistoryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivateOuterRateCm
+public import NumericPrivatePaidHistoryCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericPrivateOuterRateCm
+import all PrivateSharedBootCm
+import all NumericPrivatePaidTraceCm
+import all NumericPrivatePaidAcquisitionCm
+
+@[expose] public section
 
 /-! Rate of the empty-bill completed private prefix. The only terms that
 scale with row count are the actual frame allocation and archive walk. -/

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapePackWire
-import BitTapeOrderWord
-import ExpandedRadixRecoveryCm
+module
+
+public import BitTapePackWire
+public import BitTapeOrderWord
+public import ExpandedRadixRecoveryCm
+import all BitTapePackWire
+import all BitTapeOrderWord
+
+public section
 
 /-! Load one framed group and leave the next address separator unread. -/
 namespace NarrowGroupSliceCm
@@ -15,7 +21,7 @@ inductive Tape where
   | pending | header | jobs | scratch
   deriving DecidableEq
 
-instance : Fintype Tape :=
+@[expose] instance : Fintype Tape :=
   ⟨{.pending,.header,.jobs,.scratch},by intro i; cases i <;> simp⟩
 
 inductive PC where
@@ -24,7 +30,7 @@ inductive PC where
 
 instance : Fintype PC := ⟨{.push,.rewind,.done},by intro i; cases i <;> simp⟩
 
-def bank {α : Type} (pending header jobs scratch : α) : Tape→α
+@[expose] def bank {α : Type} (pending header jobs scratch : α) : Tape→α
   | .pending=>pending
   | .header=>header
   | .jobs=>jobs
@@ -103,10 +109,10 @@ private theorem readHeader (h : T) (later : List Cell) :
   rw [shape,←size]
   exact (Stream.Shift.act both).mono (by omega)
 
-def stream (h : T) (fields : List T) (tail : List Cell) :=
+@[expose] def stream (h : T) (fields : List T) (tail : List Cell) :=
   .sep::(Packing.segment h++batch id fields++tail)
 
-def cost (h : T) (fields : List T) := 1+1+(2*width h+2)+1+(2*(batch id fields).length+2)
+@[expose] def cost (h : T) (fields : List T) := 1+1+(2*width h+2)+1+(2*(batch id fields).length+2)
 
 theorem reached (h : T) (fields : List T) (tail : List Cell)
     (stop : tail.head?=none ∨ tail.head?=some .sep) :

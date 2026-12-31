@@ -1,6 +1,14 @@
-import InitialMainSignedReachedCm
-import CappedPrivateDescendantBatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import InitialMainSignedReachedCm
+public import CappedPrivateDescendantBatchCm
+public import Batteries.Tactic.OpenPrivate
+public import CappedPrivateDescendantSlotCm
+import all CappedPrivateDescendantBatchCm
+public import CappedPrivateDescendantWalkCm
+import all CappedPrivateDescendantWalkCm
+
+public section
 
 /-! Walk the accepted private ledger in order, returning signed rows
 with the original class row and exact reached descendant receipt. -/
@@ -31,13 +39,13 @@ structure ReachedRow (N : ℕ) where
   answer : Outcome N Records
   work : ℕ
 
-def ReachedRow.receipt (lo hi : ℕ) (r : ReachedRow N) : T :=
+@[expose] def ReachedRow.receipt (lo hi : ℕ) (r : ReachedRow N) : T :=
   PrivateDescendantTagsCm.output lo hi r.index r.answer
 
-def ReachedRow.output (occurrence lo hi : ℕ) (r : ReachedRow N) : T :=
+@[expose] def ReachedRow.output (occurrence lo hi : ℕ) (r : ReachedRow N) : T :=
   InitialMainSignedRowCm.output occurrence lo hi r.index r.row r.answer
 
-def ReachedRow.sparse (occurrence : ℕ) (r : ReachedRow N) :
+@[expose] def ReachedRow.sparse (occurrence : ℕ) (r : ReachedRow N) :
     Option InitialMainSignedRowCm.SignedRow :=
   match r.answer with
   | .row rs => some (InitialMainSignedRowCm.signedRow occurrence r.index rs)

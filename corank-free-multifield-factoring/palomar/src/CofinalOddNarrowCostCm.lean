@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOddNarrowRunCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOddNarrowRunCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalOddNarrowRunCm
+import all NarrowHistoryTwoPassCm
+
+@[expose] public section
 
 /-! Record exact replay work through the actual odd-certificate passes,
 including the first-pass handoff and final four native copies. -/

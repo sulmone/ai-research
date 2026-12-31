@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainResidentReadCm
-import CofinalMainSourcePortsCm
-import CofinalMainPrivateRowsCm
+module
+
+public import CofinalMainResidentReadCm
+public import CofinalMainSourcePortsCm
+public import CofinalMainPrivateRowsCm
+
+public section
 
 /-! Follow the grouped-and-wide cofinal prelude with the native Main
 signed block on the next fair suffix. The resident-key and bounds
@@ -33,14 +37,14 @@ set_option synthInstance.maxSize 135000
 
 abbrev Tape := CofinalMainSignedContextCm.Tape
 
-def preludePort (p : CofinalGroupedAndWideCm.Tape) : Tape := .inl (.inl p)
+@[expose] def preludePort (p : CofinalGroupedAndWideCm.Tape) : Tape := .inl (.inl p)
 
-private def link := injection preludePort (fun _ _ eq=>Sum.inl.inj (Sum.inl.inj eq))
+@[expose] def link := injection preludePort (fun _ _ eq=>Sum.inl.inj (Sum.inl.inj eq))
 
-def beforeMain (initial : Store Tape Cell) (cofinal : Store CofinalGroupedAndWideCm.Tape Cell) :
+@[expose] def beforeMain (initial : Store Tape Cell) (cofinal : Store CofinalGroupedAndWideCm.Tape Cell) :
     Store Tape Cell := overlay link initial cofinal
 
-def admitted (v : View Tape Cell) : Bool :=
+@[expose] def admitted (v : View Tape Cell) : Bool :=
   CofinalGroupedAndWideCm.admitted (fun p=>v (preludePort p))
 
 private def idle : Draw.Block Tape := (Order.Control.one (fun (_ : View Tape Cell) _=>.stay)).draw

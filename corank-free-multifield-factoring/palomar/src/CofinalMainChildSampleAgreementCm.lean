@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainChildDeletionMomentCm
-import MainReachedSetupColumnsCm
-import MainSettledSettingCm
+module
+
+public import CofinalMainChildDeletionMomentCm
+public import MainReachedSetupColumnsCm
+public import MainSettledSettingCm
+
+@[expose] public section
 
 /-! The setting mounted by the resident Main accessor uses the same
 raw sample and the same ordered binary seed as the deletion moment. -/

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddNativeLocalRateCm
-import ReachedNarrowMultiRuleFramesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddNativeLocalRateCm
+public import ReachedNarrowMultiRuleFramesCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowOddNativeLocalRateCm
+import all ReachedNarrowMultiRuleFramesCm
+
+@[expose] public section
 
 /-! Pay the reached multiarchive certificate append and ordinal formatter
 from their actual local room and aggregate certificate count. -/

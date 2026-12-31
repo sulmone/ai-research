@@ -1,5 +1,10 @@
-import PanelCmCost
-import BitTapeNodeCost
+module
+
+public import PanelCmCost
+public import BitTapeNodeCost
+import all BitTapeNodeCost
+
+@[expose] public section
 
 /-! Reuse the production splitter's input preservation and divisor
 output code with the budget-parameterized panel. -/

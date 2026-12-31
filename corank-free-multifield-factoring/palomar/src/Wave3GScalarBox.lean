@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPairRates
-import Stage2PhysicalScales
+module
+
+public import Wave3GPairRates
+public import Stage2PhysicalScales
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GScalarBox

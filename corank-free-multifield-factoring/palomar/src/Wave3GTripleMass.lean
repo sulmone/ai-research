@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTripleKernel
+module
+
+public import Wave3GTripleKernel
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GTripleMass

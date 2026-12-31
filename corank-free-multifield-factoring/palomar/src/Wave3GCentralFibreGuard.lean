@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCentralTape
-import Wave3GPhysicalFibreTape
-import Wave3GAnchorRetention
+module
+
+public import Wave3GCentralTape
+public import Wave3GPhysicalFibreTape
+public import Wave3GAnchorRetention
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GCentralFibreGuard

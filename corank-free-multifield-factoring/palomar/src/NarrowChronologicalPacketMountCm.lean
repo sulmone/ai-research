@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripQueueCm
-import NarrowChronologicalGroupFramesCm
-import NarrowPacketGroupedPassCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowGroupedStripQueueCm
+public import NarrowChronologicalGroupFramesCm
+public import NarrowPacketGroupedPassCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowPacketGroupedPassCm
+import all NarrowGroupedPassCm
+
+@[expose] public section
 
 /-! Mount the chronological frame writer and the exact capped census in
 the original grouped and packet controllers. -/

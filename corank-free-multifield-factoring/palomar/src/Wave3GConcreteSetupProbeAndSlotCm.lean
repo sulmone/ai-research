@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GClosedAnalyticWitnessesCm
-import Wave3GAuxOneSlotAndProbeCm
-import Wave3GConcreteSetupReadersCm
-import RetimedWideGeometryCm
-import FifthOwnRationalPopulation
+module
+
+public import Wave3GClosedAnalyticWitnessesCm
+public import Wave3GAuxOneSlotAndProbeCm
+public import Wave3GConcreteSetupReadersCm
+public import RetimedWideGeometryCm
+public import FifthOwnRationalPopulation
+import all FifthOwnRationalPopulation
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteSetupProbeAndSlotCm

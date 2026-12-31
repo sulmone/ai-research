@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import OriginalMainCalibration
+module
+
+public import OriginalMainCalibration
+import all OriginalMainCalibration
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedIdealPair

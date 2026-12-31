@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ChronologicalSparseCm
-import RationalFromSolvedCm
-import ReachedRecoverStageCm
+module
+
+public import ChronologicalSparseCm
+public import RationalFromSolvedCm
+public import ReachedRecoverStageCm
+
+public section
 
 /-! The chronological solver and the reached recovery share one
 physical validated reply and return through the canonical Compact ports. -/
@@ -45,7 +49,7 @@ def recoveryInput (s : Store Sparse Cell) (c : Store Compact.Stack Cell)
     (p : Store Pub Cell) (f : Store Itinerary Cell) :=
   ReachedRecoverStageCm.bank c (pub s p) f
 
-def store (s : Store Sparse Cell) (r : Store ReachedRecoverStageCm.Tape Cell) : Store Tape Cell
+@[expose] def store (s : Store Sparse Cell) (r : Store ReachedRecoverStageCm.Tape Cell) : Store Tape Cell
   | .inl i => r i
   | .inr (some w) => s (.inl (.inr w))
   | .inr none => s (.inr ())

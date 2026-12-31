@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainMeasuredMaskCm
-import CofinalReachedMainSourceCm
-import MainUnmarkedSecondMomentActualCm
+module
+
+public import CofinalMainMeasuredMaskCm
+public import CofinalReachedMainSourceCm
+public import MainUnmarkedSecondMomentActualCm
+
+@[expose] public section
 
 /-! Charge erasure at the same reference, field and child labels as the
 checked unmarked Main moment. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedCroppedAxisCm
+module
+
+public import MainMarkedCroppedAxisCm
+
+@[expose] public section
 
 /-! A complete Main parent band has a positive scalar reference at
 the actual marked cofactor axis, including the fast levels. -/

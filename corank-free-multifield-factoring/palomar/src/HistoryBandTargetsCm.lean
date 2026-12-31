@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandEmitCm
+module
+
+public import HistoryDemandEmitCm
+import all HistoryDemandEmitCm
+
+@[expose] public section
 
 /-! Consume the emitted history demands through the ordinary
 deterministic target-window materializer. -/
@@ -32,7 +37,7 @@ def withQueue (old : Store Port Cell) (q : Store Queue Cell) : Store Port Cell :
   fun p => (queueLink.fromSlot p).elim (old p) q
 
 theorem same_queue (m : Store Port Cell) (q : Store Queue Cell) (p : Queue) :
-    queueLink.get (withQueue m q) p = q p := rfl
+    queueLink.get (withQueue m q) p = q p := by rfl
 
 def block := (HistoryDemandLiveInputCm.block.seq HistoryDemandEmitCm.block).seq
   (queueLink.subcall BandDemandTargetMountCm.prepare)

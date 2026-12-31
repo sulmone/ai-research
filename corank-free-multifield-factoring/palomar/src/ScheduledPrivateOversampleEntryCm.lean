@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateOversampleEntryCm
-import ScheduledPrivateEntryCm
+module
+
+public import NumericPrivateOversampleEntryCm
+public import ScheduledPrivateEntryCm
+import all PrivateStationMountCm
+
+@[expose] public section
 
 /-! Use the existing scheduled plan decoder and clock to enter the
 numeric private oversample block. -/

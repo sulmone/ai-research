@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealWinningFloorCm
-import Wave3GPrivateTenReachedArray64
+module
+
+public import CofinalIdealWinningFloorCm
+public import Wave3GPrivateTenReachedArray64
+
+@[expose] public section
 
 /-! The completed class law used by the 64-row analytic floor is exactly
 uniform. Place that floor on the winning plan's shared class, subsequent

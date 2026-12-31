@@ -1,5 +1,10 @@
-import BitYCertifiedSparse
-import Link4LazyPeelingTMGlue
+module
+
+public import BitYCertifiedSparse
+public import Link4LazyPeelingTMGlue
+import all BitYCertifiedSparse
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExactAuxJobListCm
-import ScaleAndMountBandPlanCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExactAuxJobListCm
+public import ScaleAndMountBandPlanCm
+public import Batteries.Tactic.OpenPrivate
+import all ScaleAndMountBandPlanCm
+
+public section
 
 /-! Mount the exact κ band frames on the existing numerical job queue. -/
 noncomputable section
@@ -19,7 +24,7 @@ set_option maxHeartbeats 4300000
 def block := (arm.seq (scaleLink.subcall (TreeIO.body ExactAuxJobListCm.program))).seq
   (RunBandPlanCm.format [true])
 
-def fee (p : CofinalAuxInputCm.Plan) :=
+@[expose] def fee (p : CofinalAuxInputCm.Plan) :=
   1 + 1 + TreeIO.bill ExactAuxJobListCm.program (ExactAuxJobListCm.input p.numeric p.bands)
     (ExactAuxJobListCm.output p.numeric p.bands) false (ExactAuxJobListCm.visits p.numeric p.bands) + 1 +
     RunBandPlanCm.fee [true] (ExactAuxJobListCm.output p.numeric p.bands) (ExactAuxJobListCm.jobs p.numeric p.bands)

@@ -1,7 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateCompletedOuterRateCm
-import NumericPrivatePaidHistoryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivateCompletedOuterRateCm
+public import NumericPrivatePaidHistoryCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericPrivateCompletedOuterRateCm
+import all NumericPrivateOuterRateCm
+import all TenScreenLiveSlotCm
+import all ScheduledPrivateDivisorReturnCm
+import all ScheduledPrivateTraceCm
+import all NumericPrivatePaidFactorCm
+import all NumericPrivatePaidSlotCm
+
+@[expose] public section
 
 /-! Price the early empty-bill outer work. The final class call and
 literal divisor publication are local, and clearing pending frames is

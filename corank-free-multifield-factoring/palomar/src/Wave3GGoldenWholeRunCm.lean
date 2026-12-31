@@ -1,8 +1,25 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactCandidateGuardBillCm
-import Wave3GOpeningExecCm
-import Wave3GActualStoreCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactCandidateGuardBillCm
+public import Wave3GOpeningExecCm
+public import Wave3GActualStoreCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactCandidateGuardCm
+import all CofinalOversampleMainTrimCm
+import all CofinalMainSuccessTallyCm
+import all CofinalPrepareReceiptsCm
+import all CofinalWideFirstMainFactorMountCm
+import all CofinalWinningMixedCm
+import all CofinalOddNarrowRunCm
+import all CompactCandidateBitsCm
+import all CompactFactorReturnCm
+import all CompactFinalCheckCm
+import all CompactCheckedEpilogueCm
+import all CofinalPostNarrowMultiRulesCm
+import all CofinalClockedGuardCm
+
+@[expose] public section
 
 /-! End-to-end checked-core execution from `candidate.Exec` outputting
 `Compact.output N answer` (for any safe `answer : Option ℕ`) to a bounded

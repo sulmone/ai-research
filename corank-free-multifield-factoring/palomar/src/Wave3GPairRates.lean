@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPeelingPlane
-import Link23AsymptoticClosure
-import OriginalWeightedExcess
+module
+
+public import Wave3GPeelingPlane
+public import Link23AsymptoticClosure
+public import OriginalWeightedExcess
+import all OriginalWeightedExcess
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPairRates

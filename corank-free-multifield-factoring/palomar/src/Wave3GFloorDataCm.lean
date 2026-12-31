@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopCm
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopCm
+
+@[expose] public section
 
 /-! Phase B subdivided floor data for the oversampled Wide-first production floor,
 discharged by `Wave3GConcreteGoldenMasterCloseFinalNeonTopCm.subdivided_ideal_floor_data`. -/

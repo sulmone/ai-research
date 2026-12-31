@@ -1,6 +1,12 @@
-import MainSettledSettingCm
-import RetimedMainDispatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainSettledSettingCm
+public import RetimedMainDispatchCm
+public import Batteries.Tactic.OpenPrivate
+public import RetimedMainRootCm
+import all RetimedMainRootCm
+
+public section
 
 /-! One dispatch program reads the retimed numeric table from the
 settled Main field key on every root and child call. -/
@@ -24,11 +30,11 @@ set_option maxHeartbeats 3000000
 
 variable {k N M : ℕ} {c : Plan N} {a : Setting k N} {probes : T}
 
-def numerals (c : Plan N) : T :=
+@[expose] def numerals (c : Plan N) : T :=
   .pair (RetimedMainTagCm.selector c) (.pair (RetimedMainTableCm.selector c)
     (.pair (num c.schedule.terminal) (num c.schedule.maxLabel)))
 
-def Bound (c : Plan N) (a : Setting k N) (probes : T) : Prop :=
+@[expose] def Bound (c : Plan N) (a : Setting k N) (probes : T) : Prop :=
   a.key = carry a.data (numerals c) probes
 
 theorem key_call (ready : Bound c a probes) : Call accessor a.key a.data 4 := by
@@ -42,7 +48,7 @@ private def boot : T :=
 def root : T :=
   .pair (.app (.lam boot) (.mk (.app (.literal accessor) T.arg.fst) .arg)) .nil
 
-def rootFee (N M P : ℕ) := cost N M+slopeCost N (M+M)+P+100*N.size+500
+@[expose] def rootFee (N M P : ℕ) := cost N M+slopeCost N (M+M)+P+100*N.size+500
 
 private theorem boot_call (ready : Bound c a probes)
     (fits : BitYSource.Forms.Fits N a.bad a.s M) {p P : ℕ} (prime : p.Prime) (small : p ≤ N) (ρ : T)
@@ -88,7 +94,7 @@ private def childBody : T :=
 def child : T := .pair (.app (.lam childBody)
   (.app (.literal accessor) T.arg.fst.snd.fst)) .nil
 
-def childFee (N M : ℕ) := childCost N M+100
+@[expose] def childFee (N M : ℕ) := childCost N M+100
 
 private theorem child_rule (ready : Bound c a probes) (degreeFits : a.s.n ≤ M)
     (tables : RetimedMainWalkCm.Table c (RetimedMainTableCm.selector c) M)

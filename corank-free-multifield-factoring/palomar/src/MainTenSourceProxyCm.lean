@@ -1,13 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourcePairGeometryCm
-import MainTenSourcePointBridgeCm
-import MainTenSourcePairTransferCm
-import Wave3GMainRetimedTypical
-import Wave3GMainRetimedProxy
-import Wave3GMainRetimedScalarTape
-import Wave3GMainRetimedCenter
-import MainRoutedOwnTail
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourcePairGeometryCm
+public import MainTenSourcePointBridgeCm
+public import MainTenSourcePairTransferCm
+public import Wave3GMainRetimedTypical
+public import Wave3GMainRetimedProxy
+public import Wave3GMainRetimedScalarTape
+public import Wave3GMainRetimedCenter
+public import MainRoutedOwnTail
+public import Batteries.Tactic.OpenPrivate
+import all MainRoutedOwnTail
+import all Wave3GMainRetimedPairAt
+
+@[expose] public section
 
 /-! The unmarked Main scalar proxy and its rare exception are
 evaluated on the original retimed vector at the tested source point. -/
@@ -105,8 +111,9 @@ theorem point (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH
     have h : log (l:ℝ) ≤ E e := (log_le_log (Nat.cast_pos.mpr l0) (Nat.cast_le.mpr lcap)).trans_eq (by simp [E,log_pow])
     rw [Yeq,←nextEq]
     exact h.trans ((eEq ▸ ratio).trans (by rw [nextEq,←Yeq]; linarith only [Yp.le]))
-  have volume : (1:ℝ)/1≤8*(V:ℝ)^2 := by
+  have volume : ((1:ℕ):ℝ)/1≤8*(V:ℝ)^2 := by
     have v1 : 1≤(V:ℝ) := Nat.one_le_cast.mpr (Nat.pow_pos (by decide))
+    rw [Nat.cast_one]
     nlinarith only [v1,one_le_pow₀ (n:=2) v1]
   have geom := phys j j6 p h 1 1 v (eEq.symm ▸ elo) above (eEq.symm ▸ pcap)
     (by decide) (by norm_num) le_rfl (eEq.symm ▸ volume) hp (eEq.symm ▸ pt.low) (eEq.symm ▸ pt.high) den pv.below.le
@@ -151,8 +158,9 @@ theorem point (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH
     have b : 0 ≤ rootScale N*levelY e' := mul_nonneg Rp.le Yp.le
     linarith only [a,b,spec]
   have centered : |(root.F:ℝ)/root.q| ≤ X/2 := by
-    change |(FieldIncidences.evaluation f v:ℝ)/(1:ℝ)| ≤ X/2
-    exact center deg (by decide : 0<1) hQ hr family pv
+    have hc : |(FieldIncidences.evaluation f v:ℝ)/((1:ℕ):ℝ)| ≤ X/2 :=
+      center deg (by decide : 0<1) hQ hr family pv
+    simpa only [root, MainRoutedOwnScalar.unmarked, Nat.cast_one, Int.cast_one] using hc
   have hEq : root.h.natAbs=h := stepAbs Q r v
   have nativeMargin : workScale N/150 ≤ log (8*(N.size:ℝ)^11*T)-log (root.h.natAbs:ℝ) := by
     rw [same,hEq]

@@ -1,5 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateRecipeResetStepsCm
+module
+
+public import PrivateRecipeResetStepsCm
+import all PrivateRecipeResetPortsCm
+import all SignedFieldWordRouteCm
+import all LedgerSelectedRowsCm
+
+public section
 
 /-! Execute the loader callback on the native recipe head. The same
 signed archive, validated reply and accumulated packet tail remain live. -/
@@ -18,22 +25,22 @@ set_option maxRecDepth 37000
 set_option maxHeartbeats 7000000
 set_option synthInstance.maxSize 100000
 
-def localArchive : Loader := .inl ReachedSignedViewArchiveCm.archiveAt
+@[expose] def localArchive : Loader := .inl ReachedSignedViewArchiveCm.archiveAt
 
 structure Stable (c : Context) (s : Store Loader Cell) : Prop where
   archive : s localArchive=c.archive
   sparse : ∀ i, s (.inr (.inl i))=c.sparse i
 
-def carry (c : Context) (s : Store Loader Cell) (jobs : List Cell) : Store Tape Cell :=
+@[expose] def carry (c : Context) (s : Store Loader Cell) (jobs : List Cell) : Store Tape Cell :=
   bank (PrivateMixedSignedHandoffCm.bank c.prod c.sparse s) jobs
 
-def onlyJobs (jobs : List Cell) : Store ResidentRecipeReadCm.Tape Cell
+@[expose] def onlyJobs (jobs : List Cell) : Store ResidentRecipeReadCm.Tape Cell
   | .inl .src=>jobs
   | _=>[]
 
 private def cold (jobs packets : List Cell) : Scratch := {descriptor:=onlyJobs jobs,packets}
 
-def capacityFor {I : Type} [Fintype I] (keep : I→Bool) (s : Store I Cell) :=
+@[expose] def capacityFor {I : Type} [Fintype I] (keep : I→Bool) (s : Store I Cell) :=
   Finset.univ.sup (fun p=>if keep p then 0 else (s p).length)
 
 private theorem capacity_ge {I : Type} [Fintype I] (keep : I→Bool) (s : Store I Cell)
@@ -41,7 +48,7 @@ private theorem capacity_ge {I : Type} [Fintype I] (keep : I→Bool) (s : Store 
   have a := Finset.le_sup (f:=fun i=>if keep i then 0 else (s i).length) (Finset.mem_univ p)
   simpa [capacityFor,off] using a
 
-def capacity (s : Store Tape Cell) := capacityFor keepInitial s
+@[expose] def capacity (s : Store Tape Cell) := capacityFor keepInitial s
 
 private def clear := Sweep.program keepInitial
 private def armRule (_ : View Tape Cell) : Tape → Cmd Cell

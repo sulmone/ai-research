@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourceAddressSelection
-import Wave3GPhysicalGuardAverage
+module
+
+public import Wave3GSourceAddressSelection
+public import Wave3GPhysicalGuardAverage
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSelectedSourceAddress

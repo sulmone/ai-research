@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideLiteralSetupArchiveCm
-import SharedSlotTapeCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideLiteralSetupArchiveCm
+public import SharedSlotTapeCm
+public import Batteries.Tactic.OpenPrivate
+import all SharedSlotTapeCm
+
+@[expose] public section
 
 /-! Bound the evaluator's literal answer in the Wide singleton observer,
 including failed and proper-divisor returns on the same draw. -/

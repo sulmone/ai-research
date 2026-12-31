@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CappedPrivateDescendantDemandCm
+module
+
+public import CappedPrivateDescendantDemandCm
+
+public section
 
 /-! Feed the actual capped descendant ledger to the first-band
 request Survey on a copy, retaining its original row receipts. -/
@@ -23,17 +27,17 @@ abbrev Port := Base ⊕ (Once.Port ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def ledger : Port := .inl CappedPrivateDescendantBatchCm.descendantPort
+@[expose] def ledger : Port := .inl CappedPrivateDescendantBatchCm.descendantPort
 private def scratch : Port := .inr (.inr ())
-def requestTape : Port := .inr (.inl .out)
-def headerTape : Port := .inr (.inl .x)
+@[expose] def requestTape : Port := .inr (.inl .out)
+@[expose] def headerTape : Port := .inr (.inl .x)
 
 def bank (m : Store Base Cell) (survey : Store Once.Port Cell) (rev : List Cell) : Store Port Cell
   | .inl i => m i
   | .inr (.inl i) => survey i
   | .inr (.inr ()) => rev
 
-def header := tape (Survey.state .nil 0 0)
+@[expose] def header := tape (Survey.state .nil 0 0)
 
 def input (m : Store Base Cell) : Store Port Cell := bank m (Once.bank header []) []
 
@@ -41,10 +45,10 @@ def output {N : ℕ} (m : Store Base Cell) (lo hi : ℕ) (tagged : List (Record 
   bank m (Once.bank (tape (info lo hi tagged).h) (Survey.records (requests lo hi tagged) 0)) []
 
 theorem request_tape {N : ℕ} (m : Store Base Cell) (lo hi : ℕ) (tagged : List (Record N)) :
-    output m lo hi tagged requestTape = Survey.records (requests lo hi tagged) 0 := rfl
+    output m lo hi tagged requestTape = Survey.records (requests lo hi tagged) 0 := by rfl
 
 theorem header_tape {N : ℕ} (m : Store Base Cell) (lo hi : ℕ) (tagged : List (Record N)) :
-    output m lo hi tagged headerTape = tape (info lo hi tagged).h := rfl
+    output m lo hi tagged headerTape = tape (info lo hi tagged).h := by rfl
 
 private def rotateLink : Link Bool Port where
   toSlot | false => some scratch | true => some requestTape
@@ -71,7 +75,7 @@ private def rotate := rotateLink.subcall PrivateRowChronologyCm.flush
 private def survey := surveyLink.subcall CappedPrivateDescendantDemandCm.survey
 def project := (save.seq rotate).seq survey
 
-def projectionPrice {N : ℕ} (lo hi limit : ℕ) (tagged : List (Record N)) :=
+@[expose] def projectionPrice {N : ℕ} (lo hi limit : ℕ) (tagged : List (Record N)) :=
   3 * (batch (frame lo hi) tagged).length + 4 + 1 + ((batch (frame lo hi) tagged).length + 1) +
     1 + CappedPrivateDescendantDemandCm.price limit tagged
 

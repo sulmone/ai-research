@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedSuffixDebitCm
-import RetimedWideChildExchangeCm
-import RetimedWideMarkedChildMassCm
+module
+
+public import WideReachedSuffixDebitCm
+public import RetimedWideChildExchangeCm
+public import RetimedWideMarkedChildMassCm
+
+@[expose] public section
 
 /-! Read the new-row failure debit on the actual decoded word and
 reindex each lost hit to the marked state of the looked-up child. -/

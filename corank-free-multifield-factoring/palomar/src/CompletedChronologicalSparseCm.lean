@@ -1,6 +1,10 @@
-import CompletedPrivateQuotaGateCm
-import CompletedPrivateProvenanceCm
-import ChronologicalSparseCm
+module
+
+public import CompletedPrivateQuotaGateCm
+public import CompletedPrivateProvenanceCm
+public import ChronologicalSparseCm
+
+public section
 
 /-! Filter the resident private ledger and launch the existing sparse
 solver only after its actual retained count reaches the quota. -/
@@ -20,12 +24,12 @@ inductive Aux where
   | archive | decisions | carry | quota | ready
   deriving DecidableEq
 
-instance : Fintype Aux :=
+@[expose] instance : Fintype Aux :=
   ⟨{.archive, .decisions, .carry, .quota, .ready}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := ChronologicalSparseCm.Tape ⊕ Aux
 
-def bank (m : Store ChronologicalSparseCm.Tape Cell)
+@[expose] def bank (m : Store ChronologicalSparseCm.Tape Cell)
     (archive decisions carry quota ready : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr .archive => archive
@@ -34,8 +38,8 @@ def bank (m : Store ChronologicalSparseCm.Tape Cell)
   | .inr .quota => quota
   | .inr .ready => ready
 
-def ledger : Tape := .inl (.inr ())
-def count : Tape := .inl (.inl (.inl (.inr false)))
+@[expose] def ledger : Tape := .inl (.inr ())
+@[expose] def count : Tape := .inl (.inl (.inl (.inr false)))
 
 private def gateLink : Link CompletedPrivateQuotaGateCm.Tape Tape where
   toSlot
@@ -73,25 +77,25 @@ private def sparseLink : Link ChronologicalSparseCm.Tape Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_|_) i h <;> cases h; rfl
 
-def waiting (privateRows : List CompletedPrivatePrefixCm.Row) (publicRows : List Public)
+@[expose] def waiting (privateRows : List CompletedPrivatePrefixCm.Row) (publicRows : List Public)
     (decisions quota : List Cell) :=
   bank (ChronologicalSparseCm.bank (ChronologicalSparseCm.inputBase (publicRows.map Sum.inr) 0) []
     (ChronologicalPrivateSlotCm.privateStream privateRows).reverse) [] decisions [] quota []
 
-def start (entries : List Entry) (publicRows : List Public) (q : ℕ) :=
+@[expose] def start (entries : List Entry) (publicRows : List Public) (q : ℕ) :=
   waiting (CompletedPrivatePrefixCm.allRows entries) publicRows
     (CompletedPrivatePrefixCm.decisionBits entries) (Compact.bin q)
 
-def prepared (privateRows : List CompletedPrivatePrefixCm.Row) (publicRows : List Public) (q : ℕ) :=
+@[expose] def prepared (privateRows : List CompletedPrivatePrefixCm.Row) (publicRows : List Public) (q : ℕ) :=
   bank (ChronologicalSparseCm.start privateRows publicRows) [] [] [] []
     (Compact.bin (decide (q ≤ privateRows.length)).toNat)
 
-def done (m : Store ChronologicalSparseCm.Tape Cell) := bank m [] [] [] [] [.bit true]
+@[expose] def done (m : Store ChronologicalSparseCm.Tape Cell) := bank m [] [] [] [] [.bit true]
 
-def answer : Tape := .inl (.inl (.inl CorrectedPrefixSolveCm.answer))
-def status : Tape := .inl (.inl (.inl CorrectedPrefixSolveCm.status))
+@[expose] def answer : Tape := .inl (.inl (.inl CorrectedPrefixSolveCm.answer))
+@[expose] def status : Tape := .inl (.inl (.inl CorrectedPrefixSolveCm.status))
 
-private def reachesQuota (v : View Tape Cell) := v (.inr .ready) == some (.bit true)
+@[expose] def reachesQuota (v : View Tape Cell) := v (.inr .ready) == some (.bit true)
 private def wait : Draw.Block Tape := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw
 
 def prepare := gateLink.drawSub CompletedPrivateQuotaGateCm.block
@@ -99,11 +103,11 @@ def solve := sparseLink.drawSub ChronologicalSparseCm.block
 def select := Draw.Block.choose reachesQuota solve wait
 def block := prepare.seq select
 
-def preparePrice (entries : List Entry) (q : ℕ) :=
+@[expose] def preparePrice (entries : List Entry) (q : ℕ) :=
   CompletedPrivatePrefixCm.price entries + 1 +
     CompletedPrivateQuotaGateCm.price (CompletedPrivatePrefixCm.retained entries).length q
 
-def price (entries : List Entry) (qs : List Public) (limit q : ℕ) :=
+@[expose] def price (entries : List Entry) (qs : List Public) (limit q : ℕ) :=
   preparePrice entries q + 1 + (ChronologicalSparseCm.price (CompletedPrivatePrefixCm.retained entries) qs limit + 2)
 
 theorem prepare_exec (entries : List Entry) (qs : List Public) (q : ℕ) :
@@ -125,10 +129,10 @@ theorem prepare_exec (entries : List Entry) (qs : List Public) (q : ℕ) :
     · cases a <;> cases h
 
 theorem prepared_count (ps : List CompletedPrivatePrefixCm.Row) (qs : List Public) (q : ℕ) :
-    prepared ps qs q count = Compact.bin ps.length := rfl
+    prepared ps qs q count = Compact.bin ps.length := by rfl
 
 theorem prepared_ledger (ps : List CompletedPrivatePrefixCm.Row) (qs : List Public) (q : ℕ) :
-    prepared ps qs q ledger = (ChronologicalPrivateSlotCm.privateStream ps).reverse := rfl
+    prepared ps qs q ledger = (ChronologicalPrivateSlotCm.privateStream ps).reverse := by rfl
 
 theorem reached_quota (ps : List CompletedPrivatePrefixCm.Row) (qs : List Public) (q : ℕ) :
     reachesQuota (peek (prepared ps qs q)) = decide (q ≤ ps.length) := by

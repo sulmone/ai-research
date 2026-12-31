@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import OriginalScheduledPrivateCm
-import ScheduledNativeClockCm
+module
+
+public import OriginalScheduledPrivateCm
+public import ScheduledNativeClockCm
+import all PrivateStationMountCm
+import all PlannedPrivateEntryCm
+import all ScheduledPrivateTraceCm
+
+@[expose] public section
 
 /-! Keep the original private plan decoder and collector. Its public
 Compact input uses the generated cutoff carried by the live clock. -/

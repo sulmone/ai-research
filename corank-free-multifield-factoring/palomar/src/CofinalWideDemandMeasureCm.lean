@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideMainDemandCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideMainDemandCm
+public import Batteries.Tactic.OpenPrivate
+public import HistoryDemandSurveyCm
+
+@[expose] public section
 
 /-! The original numbered Main receipts pay the wide request dictionary.
 Measured frame room and chronological row count bound actual demand
@@ -11,9 +16,8 @@ namespace CofinalWideDemandMeasureCm
 open BitTape BitXCode BitYBackend Filter BitTape.Packing
 open TreeIO (width)
 open CappedPrivateDescendantDemandCm (Record)
-open HistoryDemandSurveyCm (mainFrame mainKeys mainFee)
+open HistoryDemandSurveyCm (mainFrame mainKeys mainFee mainCode)
 open BandLowerDependenciesCm (bounds)
-open private mainCode from HistoryDemandSurveyCm
 
 set_option autoImplicit false
 set_option maxRecDepth 32000

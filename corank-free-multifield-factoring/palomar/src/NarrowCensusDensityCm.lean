@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FifthSharpDensity
-import AuxiliaryRationalNumerators
+module
+
+public import FifthSharpDensity
+public import AuxiliaryRationalNumerators
+import all FifthSharpDensity
+import all AuxiliaryRationalNumerators
+
+@[expose] public section
 
 /-! The upper smooth-density bound used to censor rational carriers.
 The index is bounded above and below at its actual input scale. -/

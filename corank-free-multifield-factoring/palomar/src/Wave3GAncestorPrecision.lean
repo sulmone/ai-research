@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorPlaneLaw
-import PhysicalAuxiliaryLatticeTail
-import OriginalPhysicalSetupPool
+module
+
+public import Wave3GAncestorPlaneLaw
+public import PhysicalAuxiliaryLatticeTail
+public import OriginalPhysicalSetupPool
+import all PhysicalAuxiliaryLatticeTail
+import all OriginalPhysicalSetupPool
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorPrecision

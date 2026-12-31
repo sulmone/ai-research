@@ -1,12 +1,17 @@
 /- SPDX-License-Identifier: MIT -/
 /- Portions adapted from the Brown formalization, Copyright (c) 2026 Adam Brown. -/
-import MainTenSourceRationalLawCm
-import MainTenSourcePairTestCm
-import MainTenSourceProxyCm
-import MainTenSourceRefEnvelopeCm
-import MainTenSourceAnchorReferenceCm
-import Wave3GMainRetimedSmoothTail
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourceRationalLawCm
+public import MainTenSourcePairTestCm
+public import MainTenSourceProxyCm
+public import MainTenSourceRefEnvelopeCm
+public import MainTenSourceAnchorReferenceCm
+public import Wave3GMainRetimedSmoothTail
+public import Batteries.Tactic.OpenPrivate
+import all MainRoutedOwnTail
+
+@[expose] public section
 
 /-! Concentration of the ordinary source count on the retimed unmarked
 address and its original coefficient tape, with exhaustion included. -/

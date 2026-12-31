@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateClassCallCm
-import PrivateSharedBootCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivateClassCallCm
+public import PrivateSharedBootCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateSharedBootCm
+
+public section
 
 /-! The first shared draw uses the same actual raw-array precision as
 all later private slots. -/

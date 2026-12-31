@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyLevelCm
-import MainMarkedOctaveShapeCm
-import MainMarkedRationalProfileCm
+module
+
+public import MainMarkedEarlyLevelCm
+public import MainMarkedOctaveShapeCm
+public import MainMarkedRationalProfileCm
+
+@[expose] public section
 
 /-! Reach the calibrated divided scalar axis at all six actual early
 Main cutoffs, including the internal level without its own source tag. -/
@@ -58,8 +62,8 @@ theorem axis_bounds (rh : RiemannHypothesis) {B : ℚ} (lo : (9508/10000:ℝ)≤
     have large := mul_le_mul_of_nonneg_right root W0.le
     exact Nat.cast_le.mp ((log_le_log_iff h0 (Nat.cast_pos.mpr np)).mp
       (by linarith only [hLog,profile.logMMax,profile.logVMax,Id,large,W0.le]))
-  have xLo : (1915/1000:ℝ)*workScale N+(8179/10000:ℝ)*rootScale N*log (V:ℝ)-log (1:ℝ)≤log X :=
-    lower (degree N) 1 h V rfl q0 hp hlo v den left right
+  have xLo : (1915/1000:ℝ)*workScale N+(8179/10000:ℝ)*rootScale N*log (V:ℝ)-log (1:ℝ)≤log X := by
+    simpa only [Nat.cast_one] using lower (degree N) 1 h V rfl q0 hp hlo v den left right
   have qLog : log (1:ℝ)≤3*Y := by simp only [log_one]; positivity
   have x1 := mul_le_mul_of_nonneg_left yV Rp.le
   have x2 := mul_le_mul_of_nonneg_right root Yp.le

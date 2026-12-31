@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CRTSignSwitchCm
-import PrivateChronologicalPlan
-import Wave3EFairBatch
-import ReachedClassFibreMean
-import LiteralLateFibre
+module
+
+public import CRTSignSwitchCm
+public import PrivateChronologicalPlan
+public import Wave3EFairBatch
+public import ReachedClassFibreMean
+public import LiteralLateFibre
+import all PrivateChronologicalPlan
+import all ReachedClassFibreMean
+import all LiteralLateFibre
+
+@[expose] public section
 
 noncomputable section
 

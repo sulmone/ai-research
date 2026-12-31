@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOrdinarySiteCm
+module
+
+public import RetimedWideOrdinarySiteCm
+
+@[expose] public section
 
 /-! Exact per-site smooth-reference floors and their sum at the
 actual retained rational population. -/

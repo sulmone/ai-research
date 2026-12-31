@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import OriginalWeightedExcess
-import Wave3GBulkEnergy
+module
+
+public import OriginalWeightedExcess
+public import Wave3GBulkEnergy
+import all OriginalWeightedExcess
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkBudget

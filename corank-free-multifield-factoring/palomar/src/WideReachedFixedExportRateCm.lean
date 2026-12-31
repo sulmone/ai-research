@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedFixedPrefixCm
-import WideReachedExportRateCm
+module
+
+public import WideReachedFixedPrefixCm
+public import WideReachedExportRateCm
+
+@[expose] public section
 
 /-! The fixed exporter has a rate bound from the measured number of
 reached wide targets and the serialized width of one callback reply. -/

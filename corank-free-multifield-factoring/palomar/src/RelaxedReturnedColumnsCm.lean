@@ -1,4 +1,8 @@
-import RelaxedTerminalParityCm
+module
+
+public import RelaxedTerminalParityCm
+
+@[expose] public section
 
 /-! All atoms in the reached terminal word carry full verified factors.
 This turns above-floor slope cancellation into the public ideal and norm

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddNativeLocalRateCm
-import NarrowScheduledCapsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddNativeLocalRateCm
+public import NarrowScheduledCapsCm
+public import Batteries.Tactic.OpenPrivate
+import all BandShellRequestsCm
+
+@[expose] public section
 
 /-! The actual multiarchive lookup returns at most one ordinary reply
 per numbered ticket. Charge the reached source queue without a product

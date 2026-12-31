@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateArchiveCapMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateArchiveCapMountCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateArchiveCapMountCm
+public import PrivateQuotaPortsCm
+import all PrivateQuotaPortsCm
+
+public section
 
 /-! Expose the four actual costs in the capped private archive:
 quota output, whole-stream rewind, tally expansion, and prefix transfer. -/

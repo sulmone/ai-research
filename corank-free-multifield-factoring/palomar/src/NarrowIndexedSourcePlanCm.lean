@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactIndexedArchivePlanCm
-import NarrowIndexedArchivePlanCm
-import CompactSourcePlanCm
-import CompactIndexedSourcePlanCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactIndexedArchivePlanCm
+public import NarrowIndexedArchivePlanCm
+public import CompactSourcePlanCm
+public import CompactIndexedSourcePlanCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactSourcePlanCm
+import all NarrowIndexedArchivePlanCm
+import all CompactIndexedArchivePlanCm
+
+public section
 
 /-! Read the actual grouped field address in the normal compact plan mount. -/
 noncomputable section

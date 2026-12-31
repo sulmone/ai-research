@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedTenMaskDebitCm
-import TenScreenGatePriceCm
-import TenScreenNumericSupplyCm
+module
+
+public import ReachedTenMaskDebitCm
+public import TenScreenGatePriceCm
+public import TenScreenNumericSupplyCm
+
+@[expose] public section
 
 /-! Sum the normalized losses of all physically indexed Main bins under
 the same reached field law. -/

@@ -1,8 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideUniformDemandAppendCm
-import CofinalWinningDriverCm
-import CofinalHistoryJobsMountCm
-import WideNarrowPeelingCm
+module
+
+public import CofinalWideUniformDemandAppendCm
+public import CofinalWinningDriverCm
+public import CofinalHistoryJobsMountCm
+public import WideNarrowPeelingCm
+import all CofinalWideUniformDemandAppendCm
+import all CofinalHistoryJobsMountCm
+import all CofinalMainReceiptMountCm
+import all WideNarrowReceiptCm
+import all ExactAuxPlanMountCm
+import all WideRelaxedAuxSourceCm
+
+@[expose] public section
 
 /-! The reached Wide replies supply the first Narrow demand scan.
 The band-limit context is read from the preserved Stage-2 `boundsPort` register

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalDriverLayoutCm
-import WideDirectStampCm
+module
+
+public import CofinalDriverLayoutCm
+public import WideDirectStampCm
+import all CofinalGroupedAndWideCm
+import all FreshAuxAfterMainCm
+
+public section
 
 /-! Load the wide formatter from the actual grouped-and-wide carrier.
 The three source tapes stay live, and the measured Main cursor supplies
@@ -25,25 +31,25 @@ abbrev Full := Tape ⊕ Pair.Port
 local instance : DecidableEq Tape := Classical.decEq _
 local instance : DecidableEq Full := Classical.decEq _
 
-def sourceAt (i : Wide) : Tape := .inr (.inl (CofinalMainSignedSchedulerCm.preludePort
+@[expose] def sourceAt (i : Wide) : Tape := .inr (.inl (CofinalMainSignedSchedulerCm.preludePort
   (CofinalGroupedAndWideCm.widePort i)))
 
-def contextAt (p : Context) : Tape := .inr (.inr (.inr (.inr p)))
+@[expose] def contextAt (p : Context) : Tape := .inr (.inr (.inr (.inr p)))
 
-def fieldAt (i : Wide) : Tape := contextAt (.inl (.inl i))
-def stampAt : Tape := contextAt (.inl WideDirectContextWireCm.stampAt)
-def planAt : Tape := contextAt WideEnumeratedContextWireCm.planAt
+@[expose] def fieldAt (i : Wide) : Tape := contextAt (.inl (.inl i))
+@[expose] def stampAt : Tape := contextAt (.inl WideDirectContextWireCm.stampAt)
+@[expose] def planAt : Tape := contextAt WideEnumeratedContextWireCm.planAt
 
-def mainCursor : Tape := .inr (.inl CofinalMainSignedContextCm.contextPort)
-def savedAt : Tape := .inr (.inl CofinalMainSignedContextCm.planPort)
+@[expose] def mainCursor : Tape := .inr (.inl CofinalMainSignedContextCm.contextPort)
+@[expose] def savedAt : Tape := .inr (.inl CofinalMainSignedContextCm.planPort)
 
-theorem saved_alias : sourceAt FreshAuxAfterMainCm.auxSaved=savedAt := rfl
+theorem saved_alias : sourceAt FreshAuxAfterMainCm.auxSaved=savedAt := by rfl
 
-def geometry := Block.copy (sourceAt WideDirectContextWireCm.geometryAt) (fieldAt WideDirectContextWireCm.geometryAt) (by nofun)
-def rows := Block.copy (sourceAt WideDirectContextWireCm.rowsAt) (fieldAt WideDirectContextWireCm.rowsAt) (by nofun)
-def plan := Block.copy savedAt planAt (by nofun)
+@[expose] def geometry := Block.copy (sourceAt WideDirectContextWireCm.geometryAt) (fieldAt WideDirectContextWireCm.geometryAt) (by nofun)
+@[expose] def rows := Block.copy (sourceAt WideDirectContextWireCm.rowsAt) (fieldAt WideDirectContextWireCm.rowsAt) (by nofun)
+@[expose] def plan := Block.copy savedAt planAt (by nofun)
 
-def write (m : Store Tape Cell) (p : Tape) (v : List Cell) : Store Tape Cell := fun i=>if i=p then v else m i
+@[expose] def write (m : Store Tape Cell) (p : Tape) (v : List Cell) : Store Tape Cell := fun i=>if i=p then v else m i
 
 private theorem here (m : Store Tape Cell) (p : Tape) (v : List Cell) : write m p v p=v := ite_eq_left rfl
 private theorem there (m : Store Tape Cell) (p i : Tape) (v : List Cell) (apart : i≠p) :
@@ -67,7 +73,7 @@ private def format := pairLink.subcall (TreeIO.body WideDirectStampCm.fromPrivat
 
 def stamp := BitTape.Mod.Mount.hide (((clone.seq arm).seq format).seq reset)
 
-def stampFee (entry output : T) (count N : ℕ) :=
+@[expose] def stampFee (entry output : T) (count N : ℕ) :=
   (3*(tape entry).length+4)+1+1+1+
     TreeIO.bill WideDirectStampCm.fromPrivateProgram entry output true (WideDirectStampCm.fee count N+12)+1+3
 
@@ -111,7 +117,7 @@ theorem stamped (m : Store Tape Cell) (N lo hi count : ℕ) (key : T)
 
 def block : Block Tape := ((geometry.seq rows).seq plan).seq stamp
 
-def installed (m : Store Tape Cell) (N count : ℕ) : Store Tape Cell :=
+@[expose] def installed (m : Store Tape Cell) (N count : ℕ) : Store Tape Cell :=
   let a := write m (fieldAt WideDirectContextWireCm.geometryAt) (m (sourceAt WideDirectContextWireCm.geometryAt))
   let b := write a (fieldAt WideDirectContextWireCm.rowsAt) (m (sourceAt WideDirectContextWireCm.rowsAt))
   let c := write b planAt (m savedAt)

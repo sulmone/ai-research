@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedPrivateSurveyCm
+module
+
+public import CorrectedPrivateSurveyCm
+
+public section
 
 /-! Store the framed private rows in reverse on a resident tape, then
 reverse that tape onto the public input. Each private append charges
@@ -9,7 +13,7 @@ namespace PrivateRowChronologyCm
 
 open BitTape BitTape.Packing BitXCode
 
-def bank (src dst : List Cell) : Store Bool Cell
+@[expose] def bank (src dst : List Cell) : Store Bool Cell
   | false => src
   | true => dst
 

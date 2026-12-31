@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetainedSignedMainFramesCm
-import WideQualifiedMaskCm
+module
+
+public import RetainedSignedMainFramesCm
+public import WideQualifiedMaskCm
+
+public section
 
 /-! Select the actual signed Main receipts with the live mixed erasure
 mask. The framed row identity and the source mask remain available. -/
@@ -23,8 +27,8 @@ def bank (mask : Store Mask Cell) (signed : Store Signed Cell)
     (filter : Store CompletedPrivatePrefixCm.Tape Cell) : Store Port Cell :=
   Sum.elim (Sum.elim mask signed) filter
 
-def outputPort : Port := .inr .resident
-def countPort : Port := .inr .count
+@[expose] def outputPort : Port := .inr .resident
+@[expose] def countPort : Port := .inr .count
 private def maskSource : Port := .inl (.inl WideQualifiedMaskCm.maskPort)
 private def signedSource : Port := .inl (.inr CappedPrivateDescendantBatchCm.descendantPort)
 
@@ -39,7 +43,7 @@ private def copyMask := Block.copy maskSource (.inr .completion) (by nofun)
 private def filter := filterLink.drawSub RetainedSignedMainFramesCm.block
 def block := (copyRows.seq copyMask).draw.seq filter
 
-def fee (xs : List Entry) :=
+@[expose] def fee (xs : List Entry) :=
   (3*(framed (inputRows xs)).length+4+1+(3*(decisions xs).length+4))+1+RetainedSignedMainFramesCm.fee xs
 
 theorem exec (mask : Store Mask Cell) (signed : Store Signed Cell) (xs : List Entry)

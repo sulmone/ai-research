@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstErasureRelativeCm
-import WideReachedOriginalTapeCm
-import FreshAuxReachedLawCm
+module
+
+public import CofinalWideFirstErasureRelativeCm
+public import WideReachedOriginalTapeCm
+public import FreshAuxReachedLawCm
+
+@[expose] public section
 
 /-! Reach the live Wide field before the adaptive callbacks. The
 address censor can only decrease a nonnegative erasure loss. -/

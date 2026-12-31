@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalReachedMainSurveyWidthCm
-import MainResidentFloorHybridRateCm
-import MainHybridRunCm
-import MainHybridSignedLedgerCm
+module
+
+public import CofinalReachedMainSurveyWidthCm
+public import MainResidentFloorHybridRateCm
+public import MainHybridRunCm
+public import MainHybridSignedLedgerCm
+
+@[expose] public section
 
 /-! Extract the actual reached Main reply width from its recursive
 work witness. The returned size has its own rate independent of the

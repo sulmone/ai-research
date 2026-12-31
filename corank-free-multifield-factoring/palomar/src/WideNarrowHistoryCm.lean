@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideNarrowReceiptCm
-import BitTapePackSurvey
-import BitTapePackWire
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideNarrowReceiptCm
+public import BitTapePackSurvey
+public import BitTapePackWire
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePackSurvey
+import all BitTapePackWire
+
+@[expose] public section
 
 /-! Convert the reached wide callback stream into narrow demand
 receipts. Its word remains the original returned word. -/
@@ -13,8 +19,7 @@ open BitTape BitXCode BitYCost BitTape.Packing
 open TreeIO (width)
 open BandLowerDependenciesCm (bounds)
 open HistoryDemandSurveyCm (mainFrame)
-open WideNarrowReceiptCm (Receipt)
-open private body from WideNarrowReceiptCm
+open WideNarrowReceiptCm (Receipt body)
 
 set_option maxRecDepth 29000
 set_option maxHeartbeats 2800000

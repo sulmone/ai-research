@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOrdinaryCountCm
-import MainFibreConditionalTail
-import Wave3GMainTerminalTape
+module
+
+public import MainMarkedOrdinaryCountCm
+public import MainFibreConditionalTail
+public import Wave3GMainTerminalTape
+import all MainFibreConditionalTail
+
+@[expose] public section
 
 /-! Transport the marked ordinary-count tail to the completed
 retimed resident coefficient tape. -/

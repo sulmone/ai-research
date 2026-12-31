@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedMainErasureCm
-import WideReachedLiteralExportCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedMainErasureCm
+public import WideReachedLiteralExportCm
+public import Batteries.Tactic.OpenPrivate
+import all WideReachedMainErasureCm
+
+public section
 
 /-! Standalone reached wide prefix. The rule and certificate outputs
 can be mounted by an independently owned later erasure stage. -/
@@ -38,10 +43,10 @@ private theorem export_reached {N : ℕ} (q : Store Q Cell) (mask : Store M Cell
     (m:=bank q (exportStart (batch Item.raw xs).reverse) mask) (s:=bank q (exportEnd xs) mask)
     (fun _=>rfl) (fun _=>rfl) (by rintro (_|(_|_)) h; rfl; cases h; rfl)
 
-def exportFee {N : ℕ} (xs : List (Item N)) (B : ℕ) :=
+@[expose] def exportFee {N : ℕ} (xs : List (Item N)) (B : ℕ) :=
   3*(batch Item.raw xs).length+4+1+WideReachedLiteralExportCm.fee xs B
 
-def cap {N : ℕ} (c : Mount N) (W algCost occurrence ordinal lo hi firstLo firstHi B K : ℕ)
+@[expose] def cap {N : ℕ} (c : Mount N) (W algCost occurrence ordinal lo hi firstLo firstHi B K : ℕ)
     (main : List (Record N)) :=
   let ps := WideMainDemandCm.primes lo hi main
   let adr := (WideMainDemandCm.info lo hi main).u

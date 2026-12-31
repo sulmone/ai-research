@@ -1,8 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateLocalWidthCm
-import NumericPrivatePaidRateCm
-import NumericPrivateClassRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivateLocalWidthCm
+public import NumericPrivatePaidRateCm
+public import NumericPrivateClassRateCm
+public import Batteries.Tactic.OpenPrivate
+import all ScheduledPrivateTraceCm
+import all TenScreenLiveSlotCm
+import all TenScreenPrivateSlotCm
+import all TenScreenPrivateParityCm
+import all FullPrivateParityCm
+import all NumericPrivatePaidSlotCm
+import all NumericPrivatePaidTraceCm
+
+@[expose] public section
 
 /-! Bound the work outside the charged screens on a fixed-counter
 numerical visit using the actual packet widths and class-call bill. -/
@@ -212,7 +223,7 @@ theorem local_small : Small Data.base (fun d =>
   have attachPaid : attachPrice d.accepted d.schedule ≤ 7*width d.schedule+6*width d.accepted+20 := by
     unfold attachPrice
     omega
-  dsimp only [NumericPrivatePaidTraceCm.localPrice,NumericPrivatePaidTraceCm.slotPrice,
+  rw [NumericPrivatePaidTraceCm.localPrice,NumericPrivatePaidTraceCm.slotPrice,
     NumericPrivatePaidSlotCm.price,NumericPrivatePaidSlotCm.Live.price]
   cases h : d.visit.response with
   | none =>

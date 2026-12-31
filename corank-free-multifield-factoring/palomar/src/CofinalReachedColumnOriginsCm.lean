@@ -1,6 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOddPeeledColumnWeightCm
-import CofinalResidualColumnCountCm
+module
+
+public import CofinalOddPeeledColumnWeightCm
+public import CofinalResidualColumnCountCm
+import all MainTerminalSurveyFormatCm
+import all CofinalTypedTerminalAtomCm
+import all ExpandedSignedParityCm
+import all FullPrivateParityCm
+import all Stage3NumericMountCm
+import all CompactFactorReturnCm
+import all ExpandedPublicFrameCm
+
+@[expose] public section
 
 /-! Every nonzero numeric flag of the reached mixed row comes from the
 actual peeled rational entries or an actual character/ideal callback. -/

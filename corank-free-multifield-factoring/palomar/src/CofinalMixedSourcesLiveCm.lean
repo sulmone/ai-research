@@ -1,6 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMixedInstallExecCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMixedInstallExecCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalWinningMixedCm
+import all CofinalMixedInstallJunctionsCm
+import all CofinalPostNarrowRecipeSlotsCm
+import all CofinalCRTResidentContextsCm
+import all NarrowBandShellsCm
+import all CofinalWinningRecoveryBootCm
+import all CompactSourceTemplateCm
+
+@[expose] public section
 
 /-! Discharge the intermediate packet and scratch equalities from the
 actual prepared source ports and a blank local work bank. -/
@@ -14,7 +25,8 @@ open CofinalLiveFieldFamilyCm (Kind Family descriptor)
 open CofinalMixedInstallExecCm (Tape archived booked bundled measured withContexts withRadix)
 open CofinalMixedInstallBuffersCm (joinedView joinedOut joined_exact joined_aside write at_write away)
 open CofinalMixedInstallJunctionsCm (call_aside context_exact contextView bootView)
-open private joinedPort pairAt callAt contextPort from CofinalWinningMixedCm
+open CofinalWinningMixedCm (joinedPort pairAt callAt)
+open private contextPort from CofinalWinningMixedCm
 
 set_option autoImplicit false
 set_option maxRecDepth 40000

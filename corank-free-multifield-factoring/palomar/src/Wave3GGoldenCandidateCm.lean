@@ -1,11 +1,22 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GGoldenOpeningCm
-import Wave3GGoldenWholeRunCm
-import CofinalWideFirstMixedCm
-import CofinalNativeMixedReachedCm
-import CofinalNativeResumeCm
-import CofinalOversampledWideFirstCoreCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GGoldenOpeningCm
+public import Wave3GGoldenWholeRunCm
+public import CofinalWideFirstMixedCm
+public import CofinalNativeMixedReachedCm
+public import CofinalNativeResumeCm
+public import CofinalOversampledWideFirstCoreCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalWideFirstMixedCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import CofinalWinningMixedDriverCm
+
+@[expose] public section
 
 /-! Composes the five-stage opening (`Wave3GGoldenOpeningCm.scheduled_exec`),
 the post-Main trim/prepare/Wide/Narrow/mixed/resume continuation
@@ -24,13 +35,12 @@ open CofinalPostNarrowRulesCm (mirrorMain mirrorWide)
 open CofinalWinningPostNarrowCm (wideRun)
 open CofinalOversampledWideFirstCoreCm (candidate afterMain continued)
 open CofinalWideFirstMixedCm (body recover tail)
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
-open private resume from CofinalWinningMixedDriverCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
+open CofinalWinningMixedDriverCm (resume)
 open private idle from CofinalWideFirstMixedCm
 
 set_option autoImplicit false

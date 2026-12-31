@@ -1,6 +1,11 @@
-import LedgerWiedemannCm
-import LedgerOrderedAnswerCm
-import BitTapePick
+module
+
+public import LedgerWiedemannCm
+public import LedgerOrderedAnswerCm
+public import BitTapePick
+import all BitTapePick
+
+public section
 
 /-! Select the exact ledger bodies marked on Brown's binary answer tape
 and frame them for the physical ordered reconstruction decoder. -/
@@ -68,11 +73,11 @@ private theorem rewind (reverse out : List Cell) :
         (bank [] reverse (c::out)) 1 := Runs.one rfl (by intro i; cases i <;> rfl)
     simpa [List.reverse_cons, List.append_assoc, Nat.add_comm] using tick.trans (ih (c::out))
 
-def framed (rows : List (List Cell)) := MaterializedLedgerDecode.frame 0 (rows.map fun cs => (0, cs))
+@[expose] def framed (rows : List (List Cell)) := MaterializedLedgerDecode.frame 0 (rows.map fun cs => (0, cs))
 
-def bodies (rows : List (List Cell)) := Pick.bodies MaterializedLedgerDecode.encodePayload rows
+@[expose] def bodies (rows : List (List Cell)) := Pick.bodies MaterializedLedgerDecode.encodePayload rows
 
-def price (rows : List (List Cell)) :=
+@[expose] def price (rows : List (List Cell)) :=
   (rows.map fun cs => (MaterializedLedgerDecode.encodePayload cs).length + 3).sum + (framed rows).length + 2
 
 private theorem framed_cons (cs : List Cell) (rows : List (List Cell)) :
@@ -133,16 +138,16 @@ private def store (framed : List Cell) (pick : Store Pick.Stack Cell) : Store (O
 def block : Block (Option Pick.Stack) :=
   (pickLink.subcall (Pick.strip.seq Pick.pick)).seq (framedLink.call rule .start .done stopped)
 
-def chosen (rows : List (List Cell)) (reply : Pick.Answer) := Pick.chosen rows (reply.getD [])
+@[expose] def chosen (rows : List (List Cell)) (reply : Pick.Answer) := Pick.chosen rows (reply.getD [])
 
-def source (rows : List (List Cell)) := Pick.archive 0 (fun _ => none) MaterializedLedgerDecode.encodePayload rows
+@[expose] def source (rows : List (List Cell)) := Pick.archive 0 (fun _ => none) MaterializedLedgerDecode.encodePayload rows
 
 def input (w : ℕ) (rows : List (List Cell)) (reply : Pick.Answer) := store [] (Pick.initial w (source rows) reply)
 
 def output (rows : List (List Cell)) (reply : Pick.Answer) := store (framed (chosen rows reply))
   (Pick.bank (source rows) [] [.bit reply.isSome] [] [])
 
-def selectionPrice (w : ℕ) (rows : List (List Cell)) (reply : Pick.Answer) :=
+@[expose] def selectionPrice (w : ℕ) (rows : List (List Cell)) (reply : Pick.Answer) :=
   2*((reply.getD []).length*(w+4))+2+1+Pick.Filter.price (reply.getD []).length rows.length (source rows).length+
     1+price (chosen rows reply)
 

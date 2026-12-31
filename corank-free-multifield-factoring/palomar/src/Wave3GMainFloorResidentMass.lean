@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorResident
-import Wave3GMainFloorAddressBudget
-import Wave3GMainRetimedMarkedMoment
+module
+
+public import Wave3GMainFloorResident
+public import Wave3GMainFloorAddressBudget
+public import Wave3GMainRetimedMarkedMoment
+import all Wave3GMainRetimedScalarTape
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorResidentMass

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainRetimedMarkedAxisCm
-import MainMarkedLevelGeometryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedMarkedAxisCm
+public import MainMarkedLevelGeometryCm
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The physical divided width pays the far-pair spectral margin
 after the common mark and determinant period are retained. -/

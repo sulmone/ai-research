@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideProbeBookInitialFlagCm
-import CompactProbeArchiveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideProbeBookInitialFlagCm
+public import CompactProbeArchiveCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactProbeArchiveCm
+
+@[expose] public section
 
 /-! Execute the unchanged compact archive reader with the already live
 fresh setup flag and the same unread probe stream. -/

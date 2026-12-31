@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ResidentFieldRecipeCm
-import BitTapeSupplyWord
+module
+
+public import ResidentFieldRecipeCm
+public import BitTapeSupplyWord
+import all BitTapeSupplyWord
+
+@[expose] public section
 
 /-! Serialize the numeric resident recipe into the native field
 descriptor: field ID, input size, scaled root, low word and leading

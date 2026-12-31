@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowUniformPaidScanCm
-import NarrowReachedGroupBillsCm
+module
+
+public import NarrowUniformPaidScanCm
+public import NarrowReachedGroupBillsCm
+
+@[expose] public section
 
 /-! Use the actual clipped rational census for each paid algebraic field
 scan, and keep the exact signed screen output and fair cursor. -/

@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RuntimeBandJobFramesCm
+module
+
+public import RuntimeBandJobFramesCm
+import all RuntimeBandJobFramesCm
+import all CorrectedRuntimeBandQueueCm
+
+public section
 
 /-! Use a fixed path into the resident numerical plan, emit its job
 frames, and mount the completed runtime band queue. -/
@@ -17,7 +23,7 @@ set_option maxRecDepth 30000
 abbrev jobs := RuntimeBandJobFramesCm.jobs
 
 /-- False selects the left child, true the right child. -/
-def follow : List Bool → T → T
+@[expose] def follow : List Bool → T → T
   | [], t => t
   | b :: rest, t => follow rest (if b then t.right else t.left)
 
@@ -37,7 +43,7 @@ private theorem selection (path : List Bool) {e t ρ : T} {cost : ℕ} (h : With
         Nat.add_right_comm, Nat.add_assoc] using ih h.fst
     · simpa only [expression, follow, ite_true, List.length_cons, Nat.add_right_comm, Nat.add_assoc] using ih h.snd
 
-def selectFee (path : List Bool) := 2 + path.length + 1 + 1
+@[expose] def selectFee (path : List Bool) := 2 + path.length + 1 + 1
 
 theorem counted (path : List Bool) (decoded : T) :
     Call (select path) decoded (.pair (follow path decoded) (.bit false)) (selectFee path) :=
@@ -48,10 +54,10 @@ abbrev Port := Runtime ⊕ (Pair.Port ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (runtime : Store Runtime Cell) (pair : Store Pair.Port Cell) (plan : List Cell) : Store Port Cell :=
+@[expose] def bank (runtime : Store Runtime Cell) (pair : Store Pair.Port Cell) (plan : List Cell) : Store Port Cell :=
   Sum.elim runtime (Sum.elim pair (fun _ => plan))
 
-def planPort : Port := .inr (.inr ())
+@[expose] def planPort : Port := .inr (.inr ())
 private def stage : Port := .inr (.inl .x)
 
 private def copy := Block.copy planPort stage (by nofun)
@@ -97,7 +103,7 @@ def fee (path : List Bool) (decoded : T) (js : List Job) :=
     TreeIO.bill (select path) decoded (jobs js) false (selectFee path) + 1 +
     RuntimeBandJobFramesCm.fee js + 1 + 1
 
-def emptyPair : Store Pair.Port Cell := Pair.setup [] [] [] []
+@[expose] def emptyPair : Store Pair.Port Cell := Pair.setup [] [] [] []
 
 /-- The selected subtree supplies the concrete numerical windows for
 this input. The runtime tape contains the exact two frames per item. -/

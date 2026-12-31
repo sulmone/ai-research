@@ -1,5 +1,12 @@
-import RetimedMainFloorOrdinaryCm
-import BitTapePublicLaw
+module
+
+public import RetimedMainFloorOrdinaryCm
+public import BitTapePublicLaw
+import all RetimedMainFloorOrdinaryCm
+import all BitTapePublicLaw
+import all LateInternalGatePrices
+
+@[expose] public section
 
 /-! Pay the exact final Main leaf with the chosen floor quota. -/
 noncomputable section

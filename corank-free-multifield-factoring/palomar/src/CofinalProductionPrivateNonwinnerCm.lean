@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalGuardedIdealFloorCm
-import CofinalIdealPrivatePrefixCm
+module
+
+public import CofinalGuardedIdealFloorCm
+public import CofinalIdealPrivatePrefixCm
+
+@[expose] public section
 
 /-! The production class steps never reject a properly reached
 endpoint. Reached factors are proper without a shared-unit premise. -/

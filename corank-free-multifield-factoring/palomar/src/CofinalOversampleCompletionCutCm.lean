@@ -1,7 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampleFailurePhasesCm
-import CofinalWideFirstCompletionCutCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOversampleFailurePhasesCm
+public import CofinalWideFirstCompletionCutCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactCandidateGuardCm
+public import CofinalOversampledWideFirstCoreCm
+import all CofinalClockedGuardCm
+import all CofinalOversampledWideFirstCoreCm
+import all CompactCandidateBitsCm
+import all CompactCheckedEpilogueCm
+import all CompactFinalCheckCm
+
+@[expose] public section
 
 /-! Recover the actual opening and pre-sweep states from the completed
 oversampled production suffix before scratch sweep. -/

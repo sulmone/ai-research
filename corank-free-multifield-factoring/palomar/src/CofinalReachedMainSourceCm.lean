@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainUnmarkedActualRowUnitCm
-import TenScreenNumericCm
+module
+
+public import MainUnmarkedActualRowUnitCm
+public import TenScreenNumericCm
+
+@[expose] public section
 
 /-! Factors retained by the ten numeric screens lie below the reached Main
 prime. The actual chronological guard supplies the endpoint unit. -/

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideProbeSavedRowCm
-import WideSingletonArchiveCm
-import SetupFromGeometryCm
+module
+
+public import WideProbeSavedRowCm
+public import WideSingletonArchiveCm
+public import SetupFromGeometryCm
+
+@[expose] public section
 
 /-! Follow the single accepted Wide field from its exact setup input
 through address selection, coefficient archive and compact probe book. -/

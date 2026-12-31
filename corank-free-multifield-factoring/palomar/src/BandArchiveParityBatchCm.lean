@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandArchiveIdealParityCm
-import MaterializedRecordEncoder
-import BitTapePackBefore
+module
+
+public import BandArchiveIdealParityCm
+public import MaterializedRecordEncoder
+public import BitTapePackBefore
+import all BitTapePackBefore
+
+public section
 
 /-! Mount the counted row program on the existing numbered Survey
 and sparse encoder. The archive order determines both orientations. -/
@@ -13,13 +18,13 @@ open TreeIO (tape)
 open BandArchiveIdealParityCm (Request)
 open BandArchiveRationalParityCm (codes)
 
-noncomputable def project : T :=
+@[expose] noncomputable def project : T :=
   .pair (.app (.literal (.pair BandArchiveIdealParityCm.treeProgram .nil)) T.arg.snd) .nil
 
-noncomputable def row (r : Request) := codes (BandArchiveIdealParityCm.prepared r)
-noncomputable def rows (rs : List Request) := rs.map row
+@[expose] noncomputable def row (r : Request) := codes (BandArchiveIdealParityCm.prepared r)
+@[expose] noncomputable def rows (rs : List Request) := rs.map row
 
-def localFee (r : Request) := BandArchiveIdealParityCm.visits r + 5
+@[expose] def localFee (r : Request) := BandArchiveIdealParityCm.visits r + 5
 
 theorem project_run (r : Request) :
     Call project (.pair .nil (BandArchiveIdealParityCm.input r))
@@ -34,10 +39,10 @@ theorem rows_sorted (rs : List Request) : ∀ x ∈ rows rs, x.Pairwise (· < ·
   obtain ⟨r, _, rfl⟩ := List.mem_map.mp present
   exact BandArchiveRationalParityCm.sorted _
 
-noncomputable def info (rs : List Request) : Survey.Before.Info :=
+@[expose] noncomputable def info (rs : List Request) : Survey.Before.Info :=
   ⟨rs.length, Survey.largest (rows rs), .nil⟩
 
-noncomputable def survey := Wire.walk (Survey.solver project).code
+@[expose] noncomputable def survey := Wire.walk (Survey.solver project).code
 
 theorem survey_exec (rs : List Request) (limit : ℕ) (context : 1 ≤ limit)
     (count : rs.length.size ≤ limit)
@@ -56,7 +61,7 @@ theorem survey_exec (rs : List Request) (limit : ℕ) (context : 1 ≤ limit)
 
 abbrev Tape := MaterializedRecordEncoder.Tape ⊕ Unit
 
-def bank (surveyState : List Cell) (solver : Store MaterializedRecordEncoder.Tape Cell) :
+@[expose] def bank (surveyState : List Cell) (solver : Store MaterializedRecordEncoder.Tape Cell) :
     Store Tape Cell := Sum.elim solver (fun _ => surveyState)
 
 private def surveyLink : Link Once.Port Tape where
@@ -103,7 +108,7 @@ noncomputable def block :=
     (zerosLink.subcall (Survey.Before.block true))).seq
       (encoderLink.subcall MaterializedRecordEncoder.block)
 
-noncomputable def price (rs : List Request) (limit : ℕ) :=
+@[expose] noncomputable def price (rs : List Request) (limit : ℕ) :=
   Walk.price (Survey.solver project).code ((Survey.solver project).fee (Survey.cap limit)) rs.length +
     1 + Survey.Before.cost false (info rs).size + 1 + Survey.Before.cost true (info rs).size + 1 +
     MaterializedRecordEncoder.price (rows rs)

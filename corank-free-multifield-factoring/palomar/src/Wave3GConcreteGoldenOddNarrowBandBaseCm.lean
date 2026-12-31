@@ -1,28 +1,48 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1BridgeCm
-import Wave3GConcreteGoldenStage2ReadyCm
-import Wave3GConcreteGoldenOddNarrowReachCm
-import Wave3GConcreteGoldenPhysReadersCm
-import NarrowHistoryProducerCm
-import NarrowPaidGroupCensusCm
-import NarrowOrderedGroupReaderCm
-import NarrowOrderedGroupDepthCm
-import NarrowLiveGroupedPacketReaderCm
-import NarrowOddOrdinarySupplyCm
-import NarrowBandTargetFencesCm
-import NarrowOddTargetDenseSupplyCm
-import NarrowOddTargetCommitQueueCm
-import NarrowOddHistoryCallbackCm
-import CofinalOddLiveRationalOrderCm
-import CofinalOddTwoPassRationalReceiptCm
-import NarrowGroupedStripOriginCm
-import ReachedNarrowCRTGroupedReportsCm
-import CofinalWideFirstHistoryCm
-import ReachedNarrowCRTHistoryPublicCm
-import NarrowFieldShellPassCm
-import NarrowOrdinalPlanMountCm
-import NarrowPacketShellPassCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage1BridgeCm
+public import Wave3GConcreteGoldenStage2ReadyCm
+public import Wave3GConcreteGoldenOddNarrowReachCm
+public import Wave3GConcreteGoldenPhysReadersCm
+public import NarrowHistoryProducerCm
+public import NarrowPaidGroupCensusCm
+public import NarrowOrderedGroupReaderCm
+public import NarrowOrderedGroupDepthCm
+public import NarrowLiveGroupedPacketReaderCm
+public import NarrowOddOrdinarySupplyCm
+public import NarrowBandTargetFencesCm
+public import NarrowOddTargetDenseSupplyCm
+public import NarrowOddTargetCommitQueueCm
+public import NarrowOddHistoryCallbackCm
+public import CofinalOddLiveRationalOrderCm
+public import CofinalOddTwoPassRationalReceiptCm
+public import NarrowGroupedStripOriginCm
+public import ReachedNarrowCRTGroupedReportsCm
+public import CofinalWideFirstHistoryCm
+public import ReachedNarrowCRTHistoryPublicCm
+public import NarrowFieldShellPassCm
+public import NarrowOrdinalPlanMountCm
+public import NarrowPacketShellPassCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalWinningDriverCm
+public import CorrectedRuntimeBandQueueCm
+public import NarrowHistoryShellMountCm
+import all NarrowFieldPacketRequestsCm
+import all NarrowHistoryBandWireMountCm
+import all NarrowShellWindowQueueCm
+import all NarrowBulkJoinInputCm
+import all NarrowHistoryWidthMountCm
+import all CorrectedBandTargetQueueCm
+import all HistoryDemandEmitCm
+import all NarrowBandShellsCm
+import all BulkMarkedBatchJoinCm
+import all AddressPoolCm
+import all CofinalGroupedAuxCm
+import all RadixCompletionRecoveryCm
+import all AuxiliaryFromPlanCm
+
+@[expose] public section
 
 /-! Concrete Per-Band & Multi-Band Odd-Narrow Execution, Post-`install` Store Wiring,
 `TwoPassOddNarrowData` Fold, `NarrowMultiCertFields` Discharge, and Room Work-Rate Bounds
@@ -90,14 +110,14 @@ open Wave3GConcreteGoldenOddNarrowReachCm
    NarrowMultiCertFields narrowMultiCert_from_commit_and_reports
    BandReadOut NarrowAfterWideOut readBandsFrom assembleNarrowAfterWide narrowAfterWide)
 open private publicOrPrivate from CofinalWinningDriverCm
-open private rolledFee from CorrectedRuntimeBandQueueCm
-open private select from NarrowHistoryShellMountCm
+open CorrectedRuntimeBandQueueCm (rolledFee)
+open NarrowHistoryShellMountCm (select)
 open private stepState from NarrowFieldPacketRequestsCm
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 39500
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 
 local instance : DecidableEq Tape := Classical.decEq _
 local instance : DecidableEq NarrowOddHistoryCallbackCm.Tape := Classical.decEq _

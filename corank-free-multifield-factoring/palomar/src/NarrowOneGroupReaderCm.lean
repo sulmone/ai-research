@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowAlgebraicReaderReachedCm
-import NarrowPaidGroupCensusCm
+module
+
+public import NarrowAlgebraicReaderReachedCm
+public import NarrowPaidGroupCensusCm
+
+@[expose] public section
 
 /-! The ordered grouped reader first reads the physical rational census,
 clips its accepted ranks, and uses those exact stored carriers in the

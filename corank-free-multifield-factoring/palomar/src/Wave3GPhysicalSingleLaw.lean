@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPhysicalBadSite
-import Wave3GProjectedSingleLaw
+module
+
+public import Wave3GPhysicalBadSite
+public import Wave3GProjectedSingleLaw
+import all Wave3GAncestorBadBudget
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalSingleLaw

@@ -1,12 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GModularUpper
-import Wave3GProjectedEndpoint
-import Wave3GProjectedTailPrice
-import OriginalWeightedExcess
-import Wave3GFinitePair
-import OriginalMainScalarObservation
-import NativeAuxiliarySamplerLaw
+module
 
+public import Wave3GModularUpper
+public import Wave3GProjectedEndpoint
+public import Wave3GProjectedTailPrice
+public import OriginalWeightedExcess
+public import Wave3GFinitePair
+public import OriginalMainScalarObservation
+public import NativeAuxiliarySamplerLaw
+import all OriginalWeightedExcess
+import all OriginalMainScalarObservation
+import all NativeAuxiliarySamplerLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GModularSourceUpper

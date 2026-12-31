@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPhysicalBadSite
-import Wave3GAncestorCofactor
+module
+
+public import Wave3GPhysicalBadSite
+public import Wave3GAncestorCofactor
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalProgression

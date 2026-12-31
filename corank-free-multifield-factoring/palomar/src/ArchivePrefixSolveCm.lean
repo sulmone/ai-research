@@ -1,5 +1,9 @@
-import BandArchiveBookSurveyCm
-import PreparedPrefixSolverCm
+module
+
+public import BandArchiveBookSurveyCm
+public import PreparedPrefixSolverCm
+
+public section
 
 /-! The book-backed parity writer and private-prefix solver share
 the physical sparse orientations. No second row encoding is needed. -/
@@ -17,7 +21,7 @@ set_option maxHeartbeats 4600000
 
 abbrev Tape := (BandArchiveParityBatchCm.Tape ⊕ Pipeline.Stack) ⊕ Bool
 
-def bank (archive : Store BandArchiveParityBatchCm.Tape Cell) (trial : Store Pipeline.Stack Cell)
+@[expose] def bank (archive : Store BandArchiveParityBatchCm.Tape Cell) (trial : Store Pipeline.Stack Cell)
     (retained ledger : List Cell) : Store Tape Cell
   | .inl (.inl i) => archive i
   | .inl (.inr i) => trial i

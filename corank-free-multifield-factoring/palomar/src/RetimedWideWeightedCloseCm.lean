@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideGridProbabilityCm
-import AuxiliaryClosePairs
+module
+
+public import RetimedWideGridProbabilityCm
+public import AuxiliaryClosePairs
+import all AuxiliaryClosePairs
+
+@[expose] public section
 
 /-! Convert the exact grid-cell cap to a close-pair cost with the
 actual point-reference weights on a good rational fibre. -/

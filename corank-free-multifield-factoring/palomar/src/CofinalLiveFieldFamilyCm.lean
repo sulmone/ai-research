@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNativeFieldFamilyCm
-import CofinalPostNarrowProbeBooksCm
+module
+
+public import CofinalNativeFieldFamilyCm
+public import CofinalPostNarrowProbeBooksCm
+
+public section
 
 /-! Compile each field family on copies of its reached setup header
 and archive. The native descriptor stays in the designated work bank. -/
@@ -29,24 +33,24 @@ local instance : DecidableEq Setup := Classical.decEq _
 
 inductive Kind where | main | wide | narrow
   deriving DecidableEq
-instance : Fintype Kind := ⟨{.main, .wide, .narrow}, by intro k; cases k <;> simp⟩
+@[expose] instance : Fintype Kind := ⟨{.main, .wide, .narrow}, by intro k; cases k <;> simp⟩
 
-def source : Kind → Setup → Tape
+@[expose] def source : Kind → Setup → Tape
   | .main, p => CofinalWinningDriverCm.mainPort (.inl (.inl (CofinalMainResidentReadCm.corePort p)))
   | .wide, p => CofinalWidePortsMountCm.sourceAt (CofinalFreshAuxCm.port (.inl p))
   | .narrow, p => CofinalHistoryResidentMountCm.source p
 
-def bank (m : Store Tape Cell) (localState : Store Family Cell) : Store Port Cell := Sum.elim m localState
+@[expose] def bank (m : Store Tape Cell) (localState : Store Family Cell) : Store Port Cell := Sum.elim m localState
 
-def setup (m : Store Tape Cell) (k : Kind) : Store Setup Cell := fun p =>
+@[expose] def setup (m : Store Tape Cell) (k : Kind) : Store Setup Cell := fun p =>
   if p = headerPort then m (source k headerPort) else if p = archivePort then m (source k archivePort) else []
 
-def entry (m : Store Tape Cell) (k : Kind) := CompactSourcePlanCm.bank (setup m k) [] [] [] []
+@[expose] def entry (m : Store Tape Cell) (k : Kind) := CompactSourcePlanCm.bank (setup m k) [] [] [] []
 
-def descriptor : Family := .inr .x
+@[expose] def descriptor : Family := .inr .x
 
-private def copyHeader (k : Kind) := Block.copy (.inl (source k headerPort) : Port) (.inr (.inl headerPort)) (by nofun)
-private def copyArchive (k : Kind) := Block.copy (.inl (source k archivePort) : Port) (.inr (.inl archivePort)) (by nofun)
+@[expose] def copyHeader (k : Kind) := Block.copy (.inl (source k headerPort) : Port) (.inr (.inl headerPort)) (by nofun)
+@[expose] def copyArchive (k : Kind) := Block.copy (.inl (source k archivePort) : Port) (.inr (.inl archivePort)) (by nofun)
 private def mount := injection (J := Port) Sum.inr (fun _ _ h => Sum.inr.inj h)
 
 def block (k : Kind) := ((copyHeader k).seq (copyArchive k)).seq (mount.subcall CofinalNativeFieldFamilyCm.block)

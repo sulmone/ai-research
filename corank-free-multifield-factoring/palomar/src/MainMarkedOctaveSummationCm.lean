@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedWeightedChildChargeCm
+module
+
+public import MainMarkedWeightedChildChargeCm
+
+@[expose] public section
 
 /-! Sum literal complete-band loads under the same original mark.
 Only sums over reached coefficient witnesses are used. -/

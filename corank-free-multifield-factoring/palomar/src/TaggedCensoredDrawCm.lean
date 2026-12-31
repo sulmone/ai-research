@@ -1,5 +1,10 @@
-import BoundedPhaseLawCm
-import BitTapeDrawSubcall
+module
+
+public import BoundedPhaseLawCm
+public import BitTapeDrawSubcall
+import all BitTapeDrawSubcall
+
+public section
 
 /-! Reuse the actual censored rule and stamp one phase tape on its
 terminal transition. The original countdown, stop bit, and data retain
@@ -18,14 +23,14 @@ structure Classifier (I Q : Type) where
 
 abbrev Tape (I : Type) := Phase ⊕ CensoredDrawCm.Tape I
 
-def bank {I : Type} (failure : Option Phase) (m : Store (CensoredDrawCm.Tape I) Cell) : Store (Tape I) Cell :=
+@[expose] def bank {I : Type} (failure : Option Phase) (m : Store (CensoredDrawCm.Tape I) Cell) : Store (Tape I) Cell :=
   BatchStageTraceCm.store failure m
 
-def store {I : Type} (fuel : ℕ) (status : Option Bool) (failure : Option Phase)
+@[expose] def store {I : Type} (fuel : ℕ) (status : Option Bool) (failure : Option Phase)
     (m : Store I Cell) : Store (Tape I) Cell :=
   bank failure (CensoredDrawCm.store fuel status m)
 
-def strip {I : Type} (m : Store (Tape I) Cell) : Store (CensoredDrawCm.Tape I) Cell :=
+@[expose] def strip {I : Type} (m : Store (Tape I) Cell) : Store (CensoredDrawCm.Tape I) Cell :=
   fun i => m (.inr i)
 
 private def stampAt {I Q : Type} [DecidableEq Q] (classifier : Classifier I Q) (done : Q) :
@@ -63,7 +68,7 @@ theorem raw_step {I Q : Type} [DecidableEq Q] (raw : Draw.Rule I Cell Q) (done :
     (classifier : Classifier I Q) (q : Option Q) (m : Store (Tape I) Cell) (b : Bool) :
     let actual := Draw.step (rule raw done classifier) q m b
     (actual.1, strip actual.2.1, actual.2.2) =
-      Draw.step (CensoredDrawCm.rule raw done) q (strip m) b := rfl
+      Draw.step (CensoredDrawCm.rule raw done) q (strip m) b := by rfl
 
 private theorem step_bank {I Q : Type} [DecidableEq Q] (raw : Draw.Rule I Cell Q) (done : Q)
     (classifier : Classifier I Q) (q : Option Q) (m : Store (CensoredDrawCm.Tape I) Cell) (b : Bool) :
@@ -78,11 +83,11 @@ private theorem step_bank {I Q : Type} [DecidableEq Q] (raw : Draw.Rule I Cell Q
     by_cases h : stampAt classifier done q (peek m) = some p <;> simp [h, Cmd.act]
   · rfl
 
-def phaseOf {I Q : Type} [DecidableEq Q] (classifier : Classifier I Q) (done : Q)
+@[expose] def phaseOf {I Q : Type} [DecidableEq Q] (classifier : Classifier I Q) (done : Q)
     (o : CensoredDrawCm.Observation I Q) : Option Phase :=
   if o.control = done then classifier.finished (peek o.tapes) else some (classifier.active o.control)
 
-def observed {I Q : Type} [DecidableEq Q] (classifier : Classifier I Q) (done : Q)
+@[expose] def observed {I Q : Type} [DecidableEq Q] (classifier : Classifier I Q) (done : Q)
     (o : CensoredDrawCm.Observation I Q) : Store (Tape I) Cell :=
   store o.remaining (some (decide (o.control = done))) (phaseOf classifier done o) o.tapes
 
@@ -194,7 +199,7 @@ theorem exec {I : Type} [Fintype I] (P : Draw.Block I)
 
 theorem original_store {I Q : Type} [DecidableEq Q] (classifier : Classifier I Q) (done : Q)
     (o : CensoredDrawCm.Observation I Q) :
-    strip (observed classifier done o) = CensoredDrawCm.store o.remaining (some (decide (o.control = done))) o.tapes :=
+    strip (observed classifier done o) = CensoredDrawCm.store o.remaining (some (decide (o.control = done))) o.tapes := by
   rfl
 
 theorem phase_cell {I Q : Type} [DecidableEq Q] (classifier : Classifier I Q) (done : Q)

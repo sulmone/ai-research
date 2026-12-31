@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideLiteralFreshSeedCm
-import BitTapeGenusWord
-import BitTapePublicSpan
+module
+
+public import WideLiteralFreshSeedCm
+public import BitTapeGenusWord
+public import BitTapePublicSpan
+import all WideLiteralFreshSeedCm
+import all BitTapeGenusWord
+import all BitTapePublicSpan
+import all FreshSeedMountCm
+
+@[expose] public section
 
 /-! Measure the actual captured seed, including its cached binary word
 and support and each copy of the original interpreter environment. -/

@@ -1,5 +1,10 @@
-import MultiFieldFoldCm
-import BitTapeCompareGuard
+module
+
+public import MultiFieldFoldCm
+public import BitTapeCompareGuard
+import all BitTapeCompareGuard
+
+public section
 
 /-! Finish the multi-field product with a checked divisor. A field may
 return a proper factor before the comparison. Both paths use one public
@@ -14,14 +19,14 @@ inductive Extra where
   | rational | factor | status
   deriving DecidableEq
 
-instance : Fintype Extra := ⟨{.rational, .factor, .status}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Extra := ⟨{.rational, .factor, .status}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := Loader.Wide ⊕ Extra
 
-def factorSlot : Tape := .inr .factor
+@[expose] def factorSlot : Tape := .inr .factor
 private def pointsSlot : Tape := .inl (.inl .points)
 
-def bank (field : Store Loader.Wide Cell) (r d status : List Cell) : Store Tape Cell
+@[expose] def bank (field : Store Loader.Wide Cell) (r d status : List Cell) : Store Tape Cell
   | .inl i => field i
   | .inr .rational => r
   | .inr .factor => d
@@ -70,17 +75,17 @@ def block : Block Tape := (foldLink.subcall MultiFieldFoldCm.block).seq finish
 
 variable {N : ℕ} [NeZero N]
 
-def result (A : ℕ) (rational : ZMod N) : Outcome N (ZMod N) → Option ℕ :=
+@[expose] def result (A : ℕ) (rational : ZMod N) : Outcome N (ZMod N) → Option ℕ :=
   LedgerOrderedAnswerCm.result A rational
 
-def output (A : ℕ) (rational carry : ZMod N) (y : Outcome N (ZMod N)) : Store Tape Cell :=
+@[expose] def output (A : ℕ) (rational carry : ZMod N) (y : Outcome N (ZMod N)) : Store Tape Cell :=
   let got := result A rational y
   let field := match y with
     | .factor _ _ => MultiFieldFoldCm.start [] carry
     | _ => MultiFieldFoldCm.endState carry y
   bank field (num N.size rational.val) ((got.map (num N.size)).getD []) [.bit got.isSome]
 
-def finishCost (rational : ZMod N) : Outcome N (ZMod N) → ℕ
+@[expose] def finishCost (rational : ZMod N) : Outcome N (ZMod N) → ℕ
   | .row b => Compare.Guard.price N.size rational b + 2
   | .factor _ _ => 4 * N.size + 13
   | .failed => 5

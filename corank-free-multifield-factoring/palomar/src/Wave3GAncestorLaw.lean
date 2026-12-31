@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link23BezoutGaussianGlue
-import FifthSourceIdealPair
-import OriginalSignedRootTape
+module
+
+public import Link23BezoutGaussianGlue
+public import FifthSourceIdealPair
+public import OriginalSignedRootTape
+import all FifthSourceIdealPair
+import all OriginalSignedRootTape
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorLaw

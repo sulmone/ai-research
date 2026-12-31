@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompiledBatchCm
+module
+
+public import CompiledBatchCm
+
+@[expose] public section
 
 /-! A certified batch uses the exact budgets emitted by its clock. -/
 noncomputable section

@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GScalarProgression
+module
+
+public import Wave3GScalarProgression
+import all Wave3GAncestorPairDensity
+import all Wave3GAncestorPlaneLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GScalarReference

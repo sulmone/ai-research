@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CappedPrivateFirstBandCm
-import CorrectedRuntimeBandQueueCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CappedPrivateFirstBandCm
+public import CorrectedRuntimeBandQueueCm
+public import Batteries.Tactic.OpenPrivate
+import all CorrectedRuntimeBandQueueCm
+import all CappedPrivateFirstBandCm
+import all CompactSourceTemplateCm
+
+public section
 
 /-! Run the first numerical band from the actual numbered private
 descendant demands. Its reached archives become the later-band frontier. -/
@@ -16,7 +23,8 @@ open BandTargetWindowFramesCm (suffix windows)
 open BandDemandTargetMountCm (keys)
 open CorrectedArchiveLedgerAppendCm (stream)
 open CorrectedPrivateSurveyCm (Public)
-open private loaded rolled rolledFee roll demands widthPort from CorrectedRuntimeBandQueueCm
+open CorrectedRuntimeBandQueueCm (rolledFee)
+open private loaded rolled roll demands widthPort from CorrectedRuntimeBandQueueCm
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 34000
@@ -27,7 +35,7 @@ abbrev Port := Seed ⊕ Runtime
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (seed : Store Seed Cell) (runtime : Store Runtime Cell) : Store Port Cell := Sum.elim seed runtime
+@[expose] def bank (seed : Store Seed Cell) (runtime : Store Runtime Cell) : Store Port Cell := Sum.elim seed runtime
 
 private def seedLink : Link Seed Port where
   toSlot i := some (.inl i)

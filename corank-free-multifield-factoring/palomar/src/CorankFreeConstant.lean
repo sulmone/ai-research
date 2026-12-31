@@ -1,5 +1,9 @@
-import Mathlib
-import CoppersmithConstants
+module
+
+public import Mathlib
+public import CoppersmithConstants
+
+@[expose] public section
 
 /-!
 # Exact Corank-Free Multi-Field Variational Constant `C_tri ≈ 1.903812586`

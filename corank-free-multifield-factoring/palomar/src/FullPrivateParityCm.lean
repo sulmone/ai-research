@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenPrivateParityCm
-import ReachedSignedEvaluatorCm
+module
+
+public import TenScreenPrivateParityCm
+public import ReachedSignedEvaluatorCm
+
+public section
 
 /-! Preserve the complete exponent report with the original class row.
 The sparse codes stay identical, and reconstruction can read the exact
@@ -27,11 +31,11 @@ private def pack : T :=
 
 def block := (TreeIO.body pack).seq TenScreenPrivateParityCm.block
 
-theorem preserve (r : PrivateRow) : (augmented r).original = T.pair r.original (factorsTree r.factors) := rfl
+theorem preserve (r : PrivateRow) : (augmented r).original = T.pair r.original (factorsTree r.factors) := by rfl
 
 theorem same_parity (r : PrivateRow) :
     TenScreenPrivateParityCm.publicRow (augmented r).factors =
-      TenScreenPrivateParityCm.publicRow r.factors := rfl
+      TenScreenPrivateParityCm.publicRow r.factors := by rfl
 
 theorem physical (r : PrivateRow) (d : ℕ)
     (fits : ∀ e ∈ TenScreenPrivateParityCm.entries r.factors, e.1.code.size ≤ d) :
@@ -69,11 +73,11 @@ private theorem packed : Fast (fun r => result (augmented r)) room (fun r => lis
   rw [← repr (entries r)]
   simp only [entries, List.map_map, Function.comp_def]
 
-private theorem prepared : Fast (fun r => result (augmented r)) room
+theorem prepared : Fast (fun r => result (augmented r)) room
     (fun r => ReachedSignedEvaluatorCm.tree (.signed (entries r))) :=
   (Fast.const (.bit false)).pair ((Fast.const (.bit false)).pair packed)
 
-def extractor : T := .pair (.mk (BitYSeed.body prepared) (.literal (.bit true))) .nil
+@[expose] def extractor : T := .pair (.mk (BitYSeed.body prepared) (.literal (.bit true))) .nil
 
 theorem signed (r : PrivateRow) :
     (TreeIO.body extractor).Exec (TreeIO.state (result (augmented r)) true)

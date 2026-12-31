@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CoppersmithConstants
-import BitSeedSelection
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CoppersmithConstants
+public import BitSeedSelection
+public import Batteries.Tactic.OpenPrivate
+import all BitSeedSelection
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GExactAuxDegree

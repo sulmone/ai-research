@@ -1,10 +1,34 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowDriverCm
-import Wave3GCRTSparseClock
-import BitTapePreHitMainCompare
-import BitTapePickFoldRun
-import BitTapeSweep
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowDriverCm
+public import Wave3GCRTSparseClock
+public import BitTapePreHitMainCompare
+public import BitTapePickFoldRun
+public import BitTapeSweep
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePreHitMainCompare
+import all BitTapePickFoldRun
+import all BitTapeSweep
+public import PrivateMixedDriverTailCm
+import all PrivateMixedDriverTailCm
+public import PrivateMixedScalarRecoveryCm
+import all PrivateMixedScalarRecoveryCm
+public import RetainedScalarViewCm
+public import ReachedPrivateRecoveryQueueCm
+import all ReachedPrivateRecoveryQueueCm
+public import PrivateRecipeResetCm
+import all PrivateRecipeResetCm
+public import ReachedCRTOutcomeCloseCm
+import all ReachedCRTOutcomeCloseCm
+public import ReachedCRTProductCloseCm
+import all ReachedCRTProductCloseCm
+public import CompactFactorReturnCm
+import all CompactFactorReturnCm
+public import CompletedPrivateQuotaGateCm
+import all CompletedPrivateQuotaGateCm
+
+public section
 
 /-! Sub-block work-bounded execution wrappers for `ReachedNarrowDriverCm.fixedBlock`
 (Part 1 of `Wave3GConcreteGoldenDriverWorkCm`). -/
@@ -20,10 +44,11 @@ open DescendantExpandedSparseCm (sparseCoins sparseAnswer gateFee frameFee)
 open PrivateMixedDriverTailCm (Ledger)
 open scoped Classical
 
-open private compactLink failRule reject from PrivateMixedDriverTailCm
+open PrivateMixedDriverTailCm (reject)
+open private compactLink failRule from PrivateMixedDriverTailCm
 open private orient once copyRows foldWire copyAnswer copyStatus picking tapeLink
   from PrivateMixedScalarRecoveryCm
-open private fast from RetainedScalarViewCm
+open RetainedScalarViewCm (fast)
 open private field from ReachedPrivateRecoveryQueueCm
 open private cold arm swept cleared armed reset_descriptor readyScratch matched
   from PrivateRecipeResetCm

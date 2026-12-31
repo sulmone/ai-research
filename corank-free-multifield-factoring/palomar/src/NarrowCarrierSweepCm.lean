@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedBandCarrierScreenCm
-import NarrowCarrierArchiveFramesCm
-import BitTapePackWire
+module
+
+public import ReachedBandCarrierScreenCm
+public import NarrowCarrierArchiveFramesCm
+public import BitTapePackWire
+import all BitTapePackWire
+
+public section
 
 /-! Use one immutable field request with every framed rational census
 entry. The screen sees one short record and the current fair suffix. -/
@@ -17,10 +22,10 @@ set_option maxHeartbeats 5800000
 
 abbrev Tape := Walk.Port ⊕ Bool
 
-def bank (m : Store Walk.Port Cell) (template : T) (scratch : List Cell) : Store Tape Cell :=
+@[expose] def bank (m : Store Walk.Port Cell) (template : T) (scratch : List Cell) : Store Tape Cell :=
   Sum.elim m (fun i=>if i then scratch else tape template)
 
-def idle (input : List Cell) (template : T) (output : List Cell) : Store Tape Cell :=
+@[expose] def idle (input : List Cell) (template : T) (output : List Cell) : Store Tape Cell :=
   bank (Walk.bank input [] output [] []) template []
 
 private def read := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -52,7 +57,7 @@ def lap (screen : Draw.Block Pair.Port) :=
   (((copy.seq (read.subcall Walk.beginBlock)).seq (eval.subcall (TreeIO.body exchange))).draw.seq
     (eval.drawSub screen)).seq (cat.subcall Wire.Cat.block).draw
 
-def source : Tape := .inl .src
+@[expose] def source : Tape := .inl .src
 
 def block (screen : Draw.Block Pair.Port) := (lap screen).again source
 

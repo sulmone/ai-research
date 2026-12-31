@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourcePrimeBudget
+module
+
+public import Wave3GSourcePrimeBudget
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceEighth

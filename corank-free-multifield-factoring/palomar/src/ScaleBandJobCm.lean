@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RuntimeBandJobFramesCm
-import Stage3NumericMountCm
+module
+
+public import RuntimeBandJobFramesCm
+public import Stage3NumericMountCm
+import all Stage3NumericMountCm
+import all RuntimeBandJobFramesCm
+
+public section
 
 /-! Apply the checked integer cutoff to rational band coefficients
 and use the actual Stage 3 height for the window. -/
@@ -22,9 +28,9 @@ structure Coefficient where
   positive : 0 < denominator
   bounded : numerator ≤ 3 * denominator
 
-def Coefficient.tree (x : Coefficient) := T.pair (num x.numerator) (num x.denominator)
+@[expose] def Coefficient.tree (x : Coefficient) := T.pair (num x.numerator) (num x.denominator)
 
-def Coefficient.cutoff (x : Coefficient) (N : ℕ) :=
+@[expose] def Coefficient.cutoff (x : Coefficient) (N : ℕ) :=
   ScheduledThresholdCm.cutoff N x.numerator x.denominator
 
 theorem Coefficient.exact (x : Coefficient) (N : ℕ) :
@@ -43,15 +49,15 @@ structure Spec where
   base : Coefficient
   fast : Bool
 
-def Spec.tree (a : Spec) : T :=
+@[expose] def Spec.tree (a : Spec) : T :=
   .pair (.pair a.targetLower.tree a.targetUpper.tree)
     (.pair (.pair a.sourceSpan.tree a.bulkSpan.tree)
       (.pair (.pair a.rational.tree a.base.tree)
         (.pair (.pair a.algebraicLower.tree a.algebraicUpper.tree) (.bit a.fast))))
 
-def geometry (q : Query) : T := .pair (num q.N) (num (Stage3NumericMountCm.height q))
+@[expose] def geometry (q : Query) : T := .pair (num q.N) (num (Stage3NumericMountCm.height q))
 
-def job (q : Query) (a : Spec) : Job :=
+@[expose] def job (q : Query) (a : Spec) : Job :=
   ⟨a.targetLower.cutoff q.N, a.targetUpper.cutoff q.N,
     ⟨0, Stage3NumericMountCm.height q, a.sourceSpan.cutoff q.N, a.bulkSpan.cutoff q.N,
       a.rational.cutoff q.N, a.algebraicLower.cutoff q.N, a.algebraicUpper.cutoff q.N,
@@ -59,11 +65,11 @@ def job (q : Query) (a : Spec) : Job :=
 
 abbrev Input := Query × Spec
 
-def input (a : Input) : T := .pair (geometry a.1) a.2.tree
+@[expose] def input (a : Input) : T := .pair (geometry a.1) a.2.tree
 
-def room (a : Input) : ℕ := width (input a)
+@[expose] def room (a : Input) : ℕ := width (input a)
 
-def result (a : Input) : T := RuntimeBandJobFramesCm.Job.tree (job a.1 a.2)
+@[expose] def result (a : Input) : T := RuntimeBandJobFramesCm.Job.tree (job a.1 a.2)
 
 private structure CutoffInput where
   q : Query

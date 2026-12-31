@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOrdinalPlanMountCm
-import NarrowPacketShellPassCm
+module
+
+public import NarrowOrdinalPlanMountCm
+public import NarrowPacketShellPassCm
+
+public section
 
 /-! The live field planner directly supplies the physical grouped shell pass. -/
 noncomputable section
@@ -19,20 +23,20 @@ abbrev Shell := NarrowPacketShellPassCm.Tape
 abbrev Tape := Plan ⊕ Shell
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (p : Store Plan Cell) (s : Store Shell Cell) : Store Tape Cell := Sum.elim p s
+@[expose] def bank (p : Store Plan Cell) (s : Store Shell Cell) : Store Tape Cell := Sum.elim p s
 
 private def plan := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def shell := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
 
-def packetAt : Shell := .inl (.inl NarrowFieldPacketRequestsCm.pendingAt)
-def output : Tape := .inr (.inr NarrowArchiveShellMountCm.output)
+@[expose] def packetAt : Shell := .inl (.inl NarrowFieldPacketRequestsCm.pendingAt)
+@[expose] def output : Tape := .inr (.inr NarrowArchiveShellMountCm.output)
 private def move := Block.move (.inl NarrowOrdinalPlanMountCm.resultAt : Tape) (.inr packetAt) (by nofun)
 
 def block (k : Kind) := ((plan.subcall NarrowOrdinalPlanMountCm.block).seq move).draw.seq
   (shell.drawSub (NarrowPacketShellPassCm.block k))
 
-def put (s : Store Shell Cell) (bs : List Cell) : Store Shell Cell := fun p=>if p=packetAt then bs else s p
-def drained (p : Store Plan Cell) : Store Plan Cell :=
+@[expose] def put (s : Store Shell Cell) (bs : List Cell) : Store Shell Cell := fun p=>if p=packetAt then bs else s p
+@[expose] def drained (p : Store Plan Cell) : Store Plan Cell :=
   fun i=>if i=NarrowOrdinalPlanMountCm.resultAt then [] else p i
 
 theorem mounted {k : Kind} {first planned : Store Plan Cell} {blank done : Store Shell Cell}

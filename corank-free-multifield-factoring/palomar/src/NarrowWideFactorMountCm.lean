@@ -1,6 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowErasureRunCm
-import WideReachedFactorReturnCm
+module
+
+public import NarrowErasureRunCm
+public import WideReachedFactorReturnCm
+import all WideReachedFactorReturnCm
+import all CappedPrivateFirstBandCm
+import all CorrectedRuntimeBandQueueCm
+import all QualifiedRetainedMainCm
+import all AlignedItineraryCm
+import all PostPeelSignedArchiveCm
+
+public section
 
 /-! Publish a wide proper divisor through the Compact recovery ports. -/
 noncomputable section
@@ -20,11 +30,11 @@ abbrev Tape := Base ⊕ Walk.Port
 abbrev Factor := WideReachedFactorReturnCm.Port
 
 def bank (base : Store Base Cell) (scan : Store Walk.Port Cell) : Store Tape Cell := Sum.elim base scan
-def wideAt (p : Wide) : Tape := .inl (.inr (.inl p))
-def tailAt (p : NarrowErasureInputsCm.Base) : Tape := .inl (.inr (.inr p))
-def compactAt (p : Compact.Stack) : Tape := tailAt (ReachedBandPrivateDriverCm.compactAt p)
+@[expose] def wideAt (p : Wide) : Tape := .inl (.inr (.inl p))
+@[expose] def tailAt (p : NarrowErasureInputsCm.Base) : Tape := .inl (.inr (.inr p))
+@[expose] def compactAt (p : Compact.Stack) : Tape := tailAt (ReachedBandPrivateDriverCm.compactAt p)
 
-def factorPort : Factor → Tape
+@[expose] def factorPort : Factor → Tape
   | .inl p=>wideAt p
   | .inr (.inl (.inl p))=>compactAt p
   | .inr (.inl (.inr .x))=>.inr .ctx
@@ -40,24 +50,24 @@ private def factor := injection factorPort (by
   all_goals cases h
   all_goals rfl)
 
-private def base := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
-private def wide := injection wideAt (fun _ _ h=>Sum.inl.inj (Sum.inr.inj (Sum.inl.inj h)))
+@[expose] def base := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
+@[expose] def wide := injection wideAt (fun _ _ h=>Sum.inl.inj (Sum.inr.inj (Sum.inl.inj h)))
 private def tail := injection tailAt (fun _ _ h=>Sum.inr.inj (Sum.inr.inj (Sum.inl.inj h)))
 
 def scan := factor.subcall WideReachedFactorReturnCm.block
-def found (v : View Tape Cell) := v (.inr .ctx) == some (.bit false)
+@[expose] def found (v : View Tape Cell) := v (.inr .ctx) == some (.bit false)
 private def stop := (Order.Control.one (fun (_ : View Tape Cell) _=>.stay)).draw
-private def recover := (base.subcall (NarrowErasureInputsCm.block certPort)).draw.seq
+def recover := (base.subcall (NarrowErasureInputsCm.block certPort)).draw.seq
   (tail.drawSub ReachedNarrowDriverCm.fixedBlock)
 
 def block (front : Draw.Block Wide) :=
   ((wide.drawSub front).seq scan.draw).seq (Draw.Block.choose found stop recover)
 
-def setCompact (m : Store Base Cell) (c : Store Compact.Stack Cell) : Store Base Cell
+@[expose] def setCompact (m : Store Base Cell) (c : Store Compact.Stack Cell) : Store Base Cell
   | .inr (.inr (.inr (.inr (.inl (.inr (.inl i))))))=>c i
   | p=>m p
 
-def setWide (m : Store Base Cell) (ws : Store Wide Cell) : Store Base Cell
+@[expose] def setWide (m : Store Base Cell) (ws : Store Wide Cell) : Store Base Cell
   | .inr (.inl p)=>ws p
   | p=>m p
 

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedReferenceCm
-import Wave3GMainRetimedAxisShape
+module
+
+public import MainMarkedReferenceCm
+public import Wave3GMainRetimedAxisShape
+
+@[expose] public section
 
 /-! Price the marked divided axis at every actual radial crop and
 every parent label used by the retimed cell estimates. -/

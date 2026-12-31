@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedLedgerSurveyCm
-import CorrectedPrivateSurveyCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExpandedLedgerSurveyCm
+public import CorrectedPrivateSurveyCm
+public import Batteries.Tactic.OpenPrivate
+import all CorrectedPrivateSurveyCm
+
+public section
 
 /-! Read a reached corrected public relation and encode the same
 canonical nonprivate columns in the expanded ledger frame format. -/
@@ -17,10 +22,10 @@ open private codes_positive from CorrectedPrivateSurveyCm
 set_option maxRecDepth 29000
 set_option maxHeartbeats 3300000
 
-def raw (r : Public) := CorrectedPrivateSurveyCm.input (.inr r)
-def columns (r : Public) := CorrectedPrivateSurveyCm.publicCodes r
+@[expose] def raw (r : Public) := CorrectedPrivateSurveyCm.input (.inr r)
+@[expose] def columns (r : Public) := CorrectedPrivateSurveyCm.publicCodes r
 
-def terms (r : Public) : List (SparseParityRuns.Entry ℕ) := (columns r).map (fun p=>(p,1))
+@[expose] def terms (r : Public) : List (SparseParityRuns.Entry ℕ) := (columns r).map (fun p=>(p,1))
 
 def expanded (r : Public) : ExpandedRelationParityCm.Row :=
   ⟨raw r,false,terms r,fun _ h => by
@@ -62,7 +67,7 @@ private def body : T :=
 def program : T := .pair body .nil
 def block := TreeIO.body program
 
-def fee (r : Public) := CorrectedPrivateSurveyCm.cost (.inr r) + 20*(columns r).length+30
+@[expose] def fee (r : Public) := CorrectedPrivateSurveyCm.cost (.inr r) + 20*(columns r).length+30
 
 theorem counted (r : Public) :
     Call program (raw r) (.pair (ExpandedRelationParityCm.input (expanded r)) (.bit true)) (fee r) := by

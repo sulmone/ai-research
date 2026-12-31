@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusFieldsScreenCm
-import NarrowGroupedStripIndexedCm
+module
+
+public import NarrowCensusFieldsScreenCm
+public import NarrowGroupedStripIndexedCm
+
+public section
 
 /-! Recover the typed rank and rational report behind each physical
 census frame, then use the group's fixed-strip proof for every field. -/
@@ -40,7 +44,7 @@ theorem receipt {N : ℕ} {R : Request N} {bulk : Bool} {field i : ℕ}
     exact ⟨tail++[now],by simp only [List.map_append,List.map_cons,List.map_nil,physical]; rfl,
       by simp only [List.length_append,List.length_singleton,List.countP_cons,Option.isSome_some,ite_true,size]⟩
 
-def onField {N : ℕ} {entry : T} (kind : Kind) (g : NarrowAddressRunsCm.Group N)
+@[expose] def onField {N : ℕ} {entry : T} (kind : Kind) (g : NarrowAddressRunsCm.Group N)
     (j : NarrowGroupFramesCm.Job N) (id limit : ℕ) (ctx : T)
     (common : Shares kind g.head j) (ok : Trial.Ok entry (.pair (num id) ctx) j.request limit) :
     Field entry g.head.request :=

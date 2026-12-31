@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceRationalShapeCm
-import MainTenSourceRelativeCm
-import OriginalWeightedExcess
+module
+
+public import MainTenSourceRationalShapeCm
+public import MainTenSourceRelativeCm
+public import OriginalWeightedExcess
+import all OriginalWeightedExcess
+
+@[expose] public section
 
 /-! The original rational population, close grid, and sparse-address
 mass for a literal ten-tag Main source width. -/

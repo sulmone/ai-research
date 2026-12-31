@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideMarkedChildMassCm
+module
+
+public import RetimedWideMarkedChildMassCm
+
+@[expose] public section
 
 /-! A finite sequence of reached rooted-child masks on one resident
 field law. The incoming energy is the only analytic child-load premise. -/

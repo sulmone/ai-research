@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWidePaidOctaveCm
+module
+
+public import RetimedWidePaidOctaveCm
+
+@[expose] public section
 
 /-! All reached parent octaves on the same child-marked coefficient
 tape. The complete octave square bounds pay the total incoming load. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedResidentRecipeWireCm
+module
+
+public import ReachedResidentRecipeWireCm
+
+@[expose] public section
 
 /-! Read canonical slot requests on a single resident field family,
 then emit their native recovery descriptors in request order. -/

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalReachedColumnOriginsCm
-import CofinalSplitRankSurplusCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalReachedColumnOriginsCm
+public import CofinalSplitRankSurplusCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalLiveRationalFrontierCm
+
+@[expose] public section
 
 /-! Count columns of the actual materialized retained rows. Use only the
 lower Narrow prime cutoff after the all-odd cancellations. -/

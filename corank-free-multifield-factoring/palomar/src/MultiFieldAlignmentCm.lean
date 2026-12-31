@@ -1,5 +1,9 @@
-import LedgerWiedemannCm
-import LedgerSelectedRowsCm
+module
+
+public import LedgerWiedemannCm
+public import LedgerSelectedRowsCm
+
+@[expose] public section
 
 /-! One ordered row inventory supplies parity and all coefficient views.
 The sparse answer selects the same row positions in every view. -/

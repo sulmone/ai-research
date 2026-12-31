@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampleProductionObservedCm
-import CofinalNativeCRTOutputCm
-import ReachedPublicBlockReadbackCm
-import Wave3GRealizedCRTViewCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOversampleProductionObservedCm
+public import CofinalNativeCRTOutputCm
+public import ReachedPublicBlockReadbackCm
+public import Wave3GRealizedCRTViewCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedPublicBlockReaderCm
+
+@[expose] public section
 
 /-! Concrete public output store `actualStore` for the oversampled Wide-first
 checked core: runs the private screen prefix on `a`, returning a winning flag

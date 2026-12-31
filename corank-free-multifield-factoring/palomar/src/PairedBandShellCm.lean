@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandShellLabelQueueCm
+module
+
+public import BandShellLabelQueueCm
+import all BandShellLabelQueueCm
+import all BandShellBulkRoundCm
+
+public section
 
 /-! Keep the reached source archive resident while its actual shell
 labels drive the bulk trials. A success carries both archives and
@@ -32,7 +38,7 @@ def dispatch (entry : T) := Suspend.step openArgs savePair (BandShellLabelQueueC
 def block (source : Draw.Block Pair.Port) (entry : T) :=
   (BandShellBulkRoundCm.collectSource source).seq ((dispatch entry).again .second)
 
-def pairReply (source bulk unread : T) : T := .pair (.pair source bulk) unread
+@[expose] def pairReply (source bulk unread : T) : T := .pair (.pair source bulk) unread
 
 /-- Identify the released algebraic key that the marked bulk archive
 uses. The source archive retains the original rational target. -/

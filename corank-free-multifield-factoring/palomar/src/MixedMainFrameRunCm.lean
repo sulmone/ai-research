@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MixedMainFrameCallbackCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MixedMainFrameCallbackCm
+public import Batteries.Tactic.OpenPrivate
+import all MixedMainFrameCallbackCm
+import all OrderedPhysicalPeelCm
+
+@[expose] public section
 
 /-! Close one actual callback round. The erasure, wide rules, narrow
 rule source and mixed probe context survive for the next ordinal. -/

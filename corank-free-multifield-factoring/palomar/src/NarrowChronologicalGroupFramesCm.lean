@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOrderedGroupReaderCm
-import NarrowGroupedPassCm
-import BitTapeGenusWord
+module
+
+public import NarrowOrderedGroupReaderCm
+public import NarrowGroupedPassCm
+public import BitTapeGenusWord
+import all BitTapeGenusWord
+import all NarrowGroupFramesCm
+import all NarrowGroupedPassCm
+
+@[expose] public section
 
 /-! The frame writer reaches only its initial address and the actual
 previous input address. Bound those states directly in the original

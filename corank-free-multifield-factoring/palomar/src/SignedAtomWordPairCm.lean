@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedAtomFieldInputCm
-import SignedOccurrenceFieldMountCm
-import SignedWordPairRepeatCm
+module
+
+public import SignedAtomFieldInputCm
+public import SignedOccurrenceFieldMountCm
+public import SignedWordPairRepeatCm
+
+public section
 
 /-! Compile one selected signed atom to the two actual coefficient
 word streams. The count, point tree, and words are shared on tape. -/
@@ -25,14 +29,14 @@ abbrev Field := SignedOccurrenceFieldMountCm.Tape
 abbrev Repeat := SignedWordPairRepeatCm.Tape
 abbrev Tape := Input ⊕ (Field ⊕ Repeat)
 
-def bank (i : Store Input Cell) (f : Store Field Cell) (r : Store Repeat Cell) : Store Tape Cell
+@[expose] def bank (i : Store Input Cell) (f : Store Field Cell) (r : Store Repeat Cell) : Store Tape Cell
   | .inl x => i x
   | .inr (.inl x) => f x
   | .inr (.inr x) => r x
 
-def treeAt : Field := .inl (.inl (.inl .x))
-def numeratorOut : Tape := .inr (.inr .numeratorOut)
-def denominatorOut : Tape := .inr (.inr .denominatorOut)
+@[expose] def treeAt : Field := .inl (.inl (.inl .x))
+@[expose] def numeratorOut : Tape := .inr (.inr .numeratorOut)
+@[expose] def denominatorOut : Tape := .inr (.inr .denominatorOut)
 
 private def inputLink := injection (J := Tape) Sum.inl (fun _ _ => Sum.inl.inj)
 
@@ -56,18 +60,18 @@ def block := ((inputLink.subcall SignedAtomFieldInputCm.block).seq
   (fieldLink.subcall SignedOccurrenceFieldMountCm.block)).seq
     (repeatLink.subcall SignedWordPairRepeatCm.block)
 
-def fieldStart {N : ℕ} (low : Word) (a : ℤ) (m : ZMod N) (p v : Word) : Store Field Cell :=
+@[expose] def fieldStart {N : ℕ} (low : Word) (a : ℤ) (m : ZMod N) (p v : Word) : Store Field Cell :=
   SignedOccurrenceFieldMountCm.bank
     (SignedPointStreamCm.bank
       (SignedOccurrencePointCm.bank (Pair.setup [] [] [] []) [] []) [] [])
     (SignedFieldWordRouteCm.bank (Order.Field.running low a m [] p v) [] [] [])
 
-def initial {N : ℕ} (e : SignedAtom) (low : Word) (a : ℤ) (m : ZMod N) (p v : Word)
+@[expose] def initial {N : ℕ} (e : SignedAtom) (low : Word) (a : ℤ) (m : ZMod N) (p v : Word)
     (outNum outDen : List Cell) :=
   bank (SignedAtomFieldInputCm.bank (TreeIO.state (signedAtomTree e) true) [])
     (fieldStart low a m p v) (SignedWordPairRepeatCm.bank [] [] outNum outDen 0)
 
-def price (A : ℕ) (e : SignedAtom) (low : Word) (a : ℤ) :=
+@[expose] def price (A : ℕ) (e : SignedAtom) (low : Word) (a : ℤ) :=
   let o := occurrence e
   SignedAtomFieldInputCm.price e + 1 +
     (SignedOccurrenceFieldMountCm.pointPrice o+1+SignedFieldWordRouteCm.price A low a o) + 1 +

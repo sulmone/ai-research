@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedPopulationDebit
-import Wave3GTerminalLaw
+module
+
+public import Wave3GMainRetimedPopulationDebit
+public import Wave3GTerminalLaw
+import all Wave3GTerminalLaw
+import all MainRoutedOwnTail
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedSmoothTail

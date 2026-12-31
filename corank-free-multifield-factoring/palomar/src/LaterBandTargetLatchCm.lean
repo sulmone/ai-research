@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedBandAllLabelsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CorrectedBandAllLabelsCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedBandTargetQueueCm
+import all CorrectedBandTargetQueueCm
+
+public section
 
 /-! Read the actual success flag of each later-band target before the
 ordinary reset clears it. Once a target exhausts the resident pool,
@@ -23,14 +29,14 @@ set_option maxRecDepth 32000
 abbrev Local := CorrectedBandTargetQueueCm.Port
 abbrev Port := Local ⊕ Unit
 
-def flag : Port := .inr ()
+@[expose] def flag : Port := .inr ()
 
-def bank (localState : Store Local Cell) (marked : List Cell) : Store Port Cell :=
+@[expose] def bank (localState : Store Local Cell) (marked : List Cell) : Store Port Cell :=
   Sum.elim localState (fun _ => marked)
 
-def latch (failed : Bool) : List Cell := if failed then [.mark] else []
+@[expose] def latch (failed : Bool) : List Cell := if failed then [.mark] else []
 
-def missed : List Bool → Bool
+@[expose] def missed : List Bool → Bool
   | [] => false
   | x :: xs => !x || missed xs
 

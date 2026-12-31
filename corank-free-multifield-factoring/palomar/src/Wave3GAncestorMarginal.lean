@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorPairDensity
+module
+
+public import Wave3GAncestorPairDensity
+import all Wave3GAncestorPairDensity
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorMarginal

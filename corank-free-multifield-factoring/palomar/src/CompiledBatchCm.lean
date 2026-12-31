@@ -1,6 +1,11 @@
-import BitTapeClockCm
-import PanelRetryClosureCm
-import PaperTheorem
+module
+
+public import BitTapeClockCm
+public import PanelRetryClosureCm
+public import PaperTheorem
+import all PaperTheorem
+
+@[expose] public section
 
 /-! Connect a certified direct batch body to the concrete Coppersmith
 clock, admission panel, retry node, and Challenge statement. -/

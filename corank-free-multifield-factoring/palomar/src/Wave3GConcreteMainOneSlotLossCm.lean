@@ -1,16 +1,26 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalRetimedFieldMissCm
-import CofinalRetimedCoefficientLossCm
-import CofinalMainPoolAdmissionCm
-import CofinalIdealPrivatePrefixCm
-import CofinalRelativeLossCm
-import CofinalIdealWinningFloorCm
-import Wave3GPrivateTenCenteredVisit
-import Wave3GConcretePhaseChronologyCm
-import KalaiCompositeRow
-import PrivateVirtualUniform
-import Link1AcceptedClosure
-import PaperTheorem
+module
+
+public import CofinalRetimedFieldMissCm
+public import CofinalRetimedCoefficientLossCm
+public import CofinalMainPoolAdmissionCm
+public import CofinalIdealPrivatePrefixCm
+public import CofinalRelativeLossCm
+public import CofinalIdealWinningFloorCm
+public import Wave3GPrivateTenCenteredVisit
+public import Wave3GConcretePhaseChronologyCm
+public import KalaiCompositeRow
+public import PrivateVirtualUniform
+public import Link1AcceptedClosure
+public import PaperTheorem
+import all KalaiCompositeRow
+import all PrivateVirtualUniform
+import all PaperTheorem
+import all CofinalRetimedFieldLawCm
+import all FreshAuxReachedLawCm
+import all ReachedPublicBlockReaderCm
+
+@[expose] public section
 
 /-! The one-slot Main pool non-row relative probability bound. -/
 noncomputable section

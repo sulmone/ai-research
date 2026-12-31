@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandLowerDependenciesCm
-import BandArchiveIdealParityCm
+module
+
+public import BandLowerDependenciesCm
+public import BandArchiveIdealParityCm
+import all BandLowerDependenciesCm
+
+public section
 
 /-! The reached Stage-3 archive carries the full algebraic report.
 Release one field/prime/slope address for every reported entry in
@@ -26,7 +31,7 @@ structure Label where
   slope : ℕ
   deriving DecidableEq
 
-def Label.tree (l : Label) : T := .pair (num l.field) (.pair (num l.prime) (num l.slope))
+@[expose] def Label.tree (l : Label) : T := .pair (num l.field) (.pair (num l.prime) (num l.slope))
 
 structure Request where
   archive : Archive
@@ -34,25 +39,25 @@ structure Request where
   upper : ℕ
   source : archive.bulk = false
 
-noncomputable def fromSource {N : ℕ} (field : ℕ) (R : BitYSource.Rank.Request N)
+@[expose] noncomputable def fromSource {N : ℕ} (field : ℕ) (R : BitYSource.Rank.Request N)
     (i : ℕ) (rat alg : Report) (lower upper : ℕ) : Request :=
   ⟨BandArchiveRationalParityCm.fromCandidate false field R i rat alg, lower, upper, rfl⟩
 
-noncomputable def input (r : Request) : T :=
+@[expose] noncomputable def input (r : Request) : T :=
   .pair (BandLowerDependenciesCm.bounds r.lower r.upper) r.archive.tree
 
-noncomputable def swapped (r : Request) : BandLowerDependenciesCm.Archived :=
+@[expose] noncomputable def swapped (r : Request) : BandLowerDependenciesCm.Archived :=
   ⟨r.archive.metadata, r.archive.algebraic, r.archive.rational⟩
 
-noncomputable def selected (r : Request) : List ℕ :=
+@[expose] noncomputable def selected (r : Request) : List ℕ :=
   BandLowerDependenciesCm.primes r.lower r.upper r.archive.algebraic.factors
 
-noncomputable def address (r : Request) (p : ℕ) : Label :=
+@[expose] noncomputable def address (r : Request) (p : ℕ) : Label :=
   ⟨r.archive.field, p, RetainedColumnCodes.residue p (FifthSourceIncidence.pointSlope p r.archive.point)⟩
 
-noncomputable def labels (r : Request) : List Label := (selected r).map (address r)
+@[expose] noncomputable def labels (r : Request) : List Label := (selected r).map (address r)
 
-noncomputable def room (r : Request) : ℕ :=
+@[expose] noncomputable def room (r : Request) : ℕ :=
   (BitFlagScan.walk BitFlagScan.pair r.archive.algebraic.factors).bits +
     r.archive.field.size + r.archive.point.1.size + r.archive.point.2.size +
     r.lower.size + r.upper.size + 1

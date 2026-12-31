@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedLedgerNextBandCm
-import BandProgressTapesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CorrectedLedgerNextBandCm
+public import BandProgressTapesCm
+public import Batteries.Tactic.OpenPrivate
+import all CorrectedLedgerNextBandCm
+import all BandProgressTapesCm
+import all CorrectedBandTargetQueueCm
+import all AnchorBandBody
+
+public section
 
 /-! Run the completed-band handoff repeatedly on a runtime numerical
 schedule, using the same resident field pool. Keep the active frontier
@@ -227,7 +235,7 @@ private def advance := Order.Control.one advanceStep
 
 private def roll := (progressLink.subcall BandProgressTapesCm.block).seq advance
 
-private def rolledFee (prior current ctx band wd req : List Cell) :=
+def rolledFee (prior current ctx band wd req : List Cell) :=
   BandProgressTapesCm.fee prior current ctx band wd req + 1 + 1
 
 private theorem rolled (c : Store AnchorBandBody.Tape Cell) (s : Store FreshSetupEntryCm.Tape Cell)
@@ -271,9 +279,9 @@ def lap := (readSchedule.draw.seq (coreLink.drawSub CorrectedLedgerNextBandCm.bl
 
 def block := lap.again live
 
-def Job.requests (j : Job) (rows : List Public) := CorrectedPublicLowerDemandCm.requests j.lower j.upper rows
+@[expose] def Job.requests (j : Job) (rows : List Public) := CorrectedPublicLowerDemandCm.requests j.lower j.upper rows
 
-def Job.tagged (j : Job) (rows : List Public) : List Cell :=
+@[expose] def Job.tagged (j : Job) (rows : List Public) : List Cell :=
   let next := j.requests rows
   let w := AnchorBandBody.codeWidth next
   BandProgressTapesCm.tagged (tape (num w)) (Emit.stream w next 0)

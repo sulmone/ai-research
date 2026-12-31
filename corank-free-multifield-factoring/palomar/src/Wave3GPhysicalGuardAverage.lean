@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourceGuardTape
-import Wave3GPhysicalSourceObs
-import PhysicalUnmarkedLaw
+module
+
+public import Wave3GSourceGuardTape
+public import Wave3GPhysicalSourceObs
+public import PhysicalUnmarkedLaw
+import all PhysicalUnmarkedLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalGuardAverage

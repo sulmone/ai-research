@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkRetained
-import Wave3GPhysicalBulkSite
-import Wave3GPhysicalProgression
-import Wave3GExactBulkScore
-import Wave3GPhysicalSingleLaw
+module
+
+public import Wave3GBulkRetained
+public import Wave3GPhysicalBulkSite
+public import Wave3GPhysicalProgression
+public import Wave3GExactBulkScore
+public import Wave3GPhysicalSingleLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkCandidate

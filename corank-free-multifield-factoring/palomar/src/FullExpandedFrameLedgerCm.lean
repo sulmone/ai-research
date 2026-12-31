@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import QualifiedRetainedMainCm
-import ExpandedPublicWalkCm
+module
+
+public import QualifiedRetainedMainCm
+public import ExpandedPublicWalkCm
+
+public section
 
 /-! Produce the complete ordered expanded frame tape by walking the
 actual retained Main frames, followed by the reached corrected public
@@ -24,11 +28,11 @@ variable {Work : Type} [Fintype Work]
 
 local instance : DecidableEq (Port Work) := Classical.decEq _
 
-def bank (privateRows : Store QualifiedRetainedMainCm.Port Cell) (publicRows : Store Once.Port Cell)
+@[expose] def bank (privateRows : Store QualifiedRetainedMainCm.Port Cell) (publicRows : Store Once.Port Cell)
     (machine : Store (ExpandedFrameWalkCm.Port Work) Cell) (spare : List Cell) : Store (Port Work) Cell :=
   Sum.elim (Sum.elim privateRows publicRows) (Sum.elim machine fun _=>spare)
 
-def expandedPort : Port Work := .inr (.inl (.inl .rev))
+@[expose] def expandedPort : Port Work := .inr (.inl (.inl .rev))
 private def retainedSource : Port Work := .inl (.inl QualifiedRetainedMainCm.outputPort)
 private def publicPast : Port Work := .inl (.inr .x)
 private def publicFront : Port Work := .inl (.inr .out)
@@ -66,7 +70,7 @@ def block (P : Block (Pair.Port ⊕ Work)) :=
   ((((mount retainedSource (by nofun)).seq (privateWalk P)).seq
     (mount publicFront (by nofun))).seq (mount publicPast (by nofun))).seq publicWalk
 
-def mountFee (raw : List Cell) := 3*raw.length+4+1+(raw.length+1)
+@[expose] def mountFee (raw : List Cell) := 3*raw.length+4+1+(raw.length+1)
 
 omit [Fintype Work] in
 private theorem mounted (p : Port Work) (ne : p≠sparePort) (privateRows : Store QualifiedRetainedMainCm.Port Cell)

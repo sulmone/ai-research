@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTriplePlane
-import ScalarCoefficientPlane
+module
+
+public import Wave3GTriplePlane
+public import ScalarCoefficientPlane
+import all ScalarCoefficientPlane
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorPairDensity

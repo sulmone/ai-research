@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PlannedPrivateEntryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PlannedPrivateEntryCm
+public import Batteries.Tactic.OpenPrivate
+import all ScheduledPrivateTraceCm
+import all PrivateStationMountCm
+
+@[expose] public section
 
 /-! The scheduled private controller starts with only the Compact input.
 Its bootstrap writes the fixed modulus and all ten windows itself. -/

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FirstNarrowMissCm
-import BitTapePackWire
-import BitTapeRationalBranch
+module
+
+public import FirstNarrowMissCm
+public import BitTapePackWire
+public import BitTapeRationalBranch
+import all BitTapePackWire
+import all BitTapeRationalBranch
+
+public section
 
 /-! Offer wide completion certificates only when the reached first
 narrow latch is clear. Otherwise keep only ordinary narrow-first
@@ -18,20 +24,20 @@ set_option maxHeartbeats 3100000
 inductive Port where | wide | narrow | firstFailure | buffer | result
   deriving DecidableEq
 
-instance : Fintype Port :=
+@[expose] instance : Fintype Port :=
   ⟨{.wide,.narrow,.firstFailure,.buffer,.result}, by intro p; cases p <;> simp⟩
 
-def bank (wide narrow firstFailure buffer result : List Cell) : Store Port Cell
+@[expose] def bank (wide narrow firstFailure buffer result : List Cell) : Store Port Cell
   | .wide => wide
   | .narrow => narrow
   | .firstFailure => firstFailure
   | .buffer => buffer
   | .result => result
 
-def eligible (firstReport : List Bool) (wide : List α) : List α :=
+@[expose] def eligible (firstReport : List Bool) (wide : List α) : List α :=
   if missed firstReport then [] else wide
 
-def qualified (firstReport : List Bool) (wide narrow : List α) := eligible firstReport wide ++ narrow
+@[expose] def qualified (firstReport : List Bool) (wide narrow : List α) := eligible firstReport wide ++ narrow
 
 private def wideCopy := Block.copy (.wide : Port) .result (by decide)
 private def narrowCopy := Block.copy (.narrow : Port) .buffer (by decide)
@@ -48,7 +54,7 @@ private def branch := Rational.Branch.choose good wideCopy idle
 private def cat := catLink.subcall Wire.Cat.block
 def block := (branch.seq narrowCopy).seq cat
 
-def fee (wide narrow : List Cell) (report : List Bool) :=
+@[expose] def fee (wide narrow : List Cell) (report : List Bool) :=
   (if missed report then 3 else 3*wide.length+6) + 1 + (3*narrow.length+4) + 1 + (2*narrow.length+2)
 
 theorem exec (wide narrow : List Cell) (report : List Bool) :

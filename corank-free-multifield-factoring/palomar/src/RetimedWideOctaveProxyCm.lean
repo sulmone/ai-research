@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOctaveAxisCm
-import RetimedWideOrdinarySiteCm
-import Wave3GMainFloorProxy
-import Wave3GMainFloorTypical
-import RetimedWidePairAxisCm
+module
+
+public import RetimedWideOctaveAxisCm
+public import RetimedWideOrdinarySiteCm
+public import Wave3GMainFloorProxy
+public import Wave3GMainFloorTypical
+public import RetimedWidePairAxisCm
+
+@[expose] public section
 
 /-! The incoming band proxy uses the reached radial grid and the
 actual parent-octave test on each divided child observation. -/

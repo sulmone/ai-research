@@ -1,5 +1,10 @@
-import PrivateCompletionMaskCm
-import BitTapePackDecoder
+module
+
+public import PrivateCompletionMaskCm
+public import BitTapePackDecoder
+import all BitTapePackDecoder
+
+public section
 
 /-! Assemble the actual tagged certificate frames once and build the
 persistent prime-keyed trie in a single counted tree call. -/
@@ -18,17 +23,17 @@ structure ReachedTag (valid : ℕ → T → Prop) where
   witness : T
   reached : valid prime witness
 
-def ReachedTag.record {valid : ℕ → T → Prop} (r : ReachedTag valid) : Certificate :=
+@[expose] def ReachedTag.record {valid : ℕ → T → Prop} (r : ReachedTag valid) : Certificate :=
   (r.prime, r.witness)
 
-def records {valid : ℕ → T → Prop} (rs : List (ReachedTag valid)) :=
+@[expose] def records {valid : ℕ → T → Prop} (rs : List (ReachedTag valid)) :=
   rs.map ReachedTag.record
 
-def record (r : Certificate) : T := .pair (num r.1) r.2
+@[expose] def record (r : Certificate) : T := .pair (num r.1) r.2
 
-def frames (rs : List Certificate) := batch record rs
+@[expose] def frames (rs : List Certificate) := batch record rs
 
-def tree (rs : List Certificate) := listTree record rs
+@[expose] def tree (rs : List Certificate) := listTree record rs
 
 private def buildBody : T :=
   let tail := T.app .self T.arg.snd
@@ -38,7 +43,7 @@ private def buildBody : T :=
 
 def program : T := .pair (.mk (.app (.lam buildBody) .arg) (.literal (.bit false))) .nil
 
-def buildFee : List Certificate → ℕ
+@[expose] def buildFee : List Certificate → ℕ
   | [] => 5
   | x::xs => buildFee xs + 41*x.1.size + 40
 
@@ -68,12 +73,12 @@ inductive Extra where
   | source | reversed
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.source,.reversed}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := Pair.Port ⊕ Extra
 
-def bank (p : Store Pair.Port Cell) (source reversed : List Cell) : Store Tape Cell
+@[expose] def bank (p : Store Pair.Port Cell) (source reversed : List Cell) : Store Tape Cell
   | .inl i => p i
   | .inr .source => source
   | .inr .reversed => reversed
@@ -130,7 +135,7 @@ private theorem readCells (p : Store Pair.Port Cell) (data : List Cell) (clean :
     simpa only [List.reverse_cons, List.length_cons, List.append_assoc, List.singleton_append,
       Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using step.trans later
 
-def assembleFee (rs : List Certificate) := (frames rs).length + rs.length + 1
+@[expose] def assembleFee (rs : List Certificate) := (frames rs).length + rs.length + 1
 
 private theorem assembles (p : Store Pair.Port Cell) (rs : List Certificate) (rev : List Cell) :
     Runs assembleRule .tag (bank p (frames rs) rev) .done
@@ -177,9 +182,9 @@ private def treeLink : Link Pair.Port Tape where
 def block := (assemble.seq (rotateLink.subcall PrivateRowChronologyCm.flush)).seq
   (treeLink.subcall (TreeIO.body program))
 
-def input (rs : List Certificate) := bank (Pair.setup [] [] [] [.bit true]) (frames rs) []
+@[expose] def input (rs : List Certificate) := bank (Pair.setup [] [] [] [.bit true]) (frames rs) []
 
-def output (rs : List Certificate) := bank (TreeIO.state (dictionary rs) false) [] []
+@[expose] def output (rs : List Certificate) := bank (TreeIO.state (dictionary rs) false) [] []
 
 def price (rs : List Certificate) :=
   assembleFee rs + 1 + (TreeIO.width (tree rs)+1) + 1 +
@@ -252,15 +257,15 @@ private def mount : Link Tape MountTape where
 
 def mounted := mount.subcall block
 
-def withDictionary (m : Store PrivateCompletionMaskCm.Tape Cell) (value : List Cell) :
+@[expose] def withDictionary (m : Store PrivateCompletionMaskCm.Tape Cell) (value : List Cell) :
     Store PrivateCompletionMaskCm.Tape Cell
   | .inr (.inl .ctx) => value
   | i => m i
 
-def start (m : Store PrivateCompletionMaskCm.Tape Cell) (rs : List Certificate) : Store MountTape Cell :=
+@[expose] def start (m : Store PrivateCompletionMaskCm.Tape Cell) (rs : List Certificate) : Store MountTape Cell :=
   Sum.elim m (input rs)
 
-def finish (m : Store PrivateCompletionMaskCm.Tape Cell) (rs : List Certificate) : Store MountTape Cell :=
+@[expose] def finish (m : Store PrivateCompletionMaskCm.Tape Cell) (rs : List Certificate) : Store MountTape Cell :=
   Sum.elim (withDictionary m (TreeIO.tape (dictionary rs))) (bank (Pair.setup [] [] [] []) [] [])
 
 theorem installed {valid : ℕ → T → Prop} (m : Store PrivateCompletionMaskCm.Tape Cell)
@@ -286,7 +291,7 @@ private def maskLink : Link PrivateCompletionMaskCm.Tape MountTape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_|_) i h <;> cases h; rfl
 
-def unloaded (cap : Store PrivateCompletionMaskCm.Cap Cell) : Store PrivateCompletionMaskCm.Tape Cell :=
+@[expose] def unloaded (cap : Store PrivateCompletionMaskCm.Cap Cell) : Store PrivateCompletionMaskCm.Tape Cell :=
   PrivateCompletionMaskCm.bank cap (Walk.bank [] [] [] [] []) []
 
 def installMask := mounted.seq (maskLink.subcall PrivateCompletionMaskCm.block)

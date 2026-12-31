@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainTerminalProgression
-import Wave3GRetimedQuotaDensity
+module
+
+public import Wave3GMainTerminalProgression
+public import Wave3GRetimedQuotaDensity
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRoutedSpectrum

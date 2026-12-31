@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalHistoryResidentMountCm
-import CofinalWidePortsMountCm
-import CofinalWinningSurveyMountCm
+module
+
+public import CofinalHistoryResidentMountCm
+public import CofinalWidePortsMountCm
+public import CofinalWinningSurveyMountCm
+
+public section
 
 /-! Prepare the first narrow callback, the wide field formatter, the
 recovery readers, and the wide/stock survey headers from the live Main receipt. -/
@@ -22,45 +26,45 @@ abbrev Producer := PrivateMixedLedgersCm.Port
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def recoveryAt (p : Recovery) : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.tailAt p))))
+@[expose] def recoveryAt (p : Recovery) : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.tailAt p))))
 
-def signedEntry : Producer := .inl (.inl (.inl (.inr CappedPrivateDescendantBatchCm.descendantPort)))
-def solverSigned : Tape := recoveryAt (.inr (.inr (PrivateMixedDriverTailCm.liveAt (.inl signedEntry))))
+@[expose] def signedEntry : Producer := .inl (.inl (.inl (.inr CappedPrivateDescendantBatchCm.descendantPort)))
+@[expose] def solverSigned : Tape := recoveryAt (.inr (.inr (PrivateMixedDriverTailCm.liveAt (.inl signedEntry))))
 
-def stockTag : WideQualifiedMaskCm.Port := .inr (.inl (.inl CappedPrivateDescendantBatchCm.descendantPort))
-def stockReceipt : Tape := recoveryAt (.inr (.inl stockTag))
+@[expose] def stockTag : WideQualifiedMaskCm.Port := .inr (.inl (.inl CappedPrivateDescendantBatchCm.descendantPort))
+@[expose] def stockReceipt : Tape := recoveryAt (.inr (.inl stockTag))
 
-def signedSource : Tape := .inr CofinalMainReceiptMountCm.signedAt
-def stockSource : Tape := .inr CofinalMainReceiptMountCm.wideAt
-def quotaSource : Tape := .inr (.inl (.inl (.inl (CofinalMainSignedMountCm.capPort (.inr .minimum)))))
-def quotaEntry : PrivateMixedSparsePortCm.Port := .inr (.inr (.inr (.inr (.inl false))))
-def solverQuota : Tape := recoveryAt (.inr (.inr (PrivateMixedDriverTailCm.liveAt quotaEntry)))
+@[expose] def signedSource : Tape := .inr CofinalMainReceiptMountCm.signedAt
+@[expose] def stockSource : Tape := .inr CofinalMainReceiptMountCm.wideAt
+@[expose] def quotaSource : Tape := .inr (.inl (.inl (.inl (CofinalMainSignedMountCm.capPort (.inr .minimum)))))
+@[expose] def quotaEntry : PrivateMixedSparsePortCm.Port := .inr (.inr (.inr (.inr (.inl false))))
+@[expose] def solverQuota : Tape := recoveryAt (.inr (.inr (PrivateMixedDriverTailCm.liveAt quotaEntry)))
 
 /-- The four `Walk.Port.ctx` tapes in the Stage-3 Wide exporter/scanner and Stage-4
 erasure mask that require `TreeIO.tape T.nil = [.bit true]` before `wideRun` / `scan1` / `WideErasureUseCm`. -/
-def ruleCtxAt : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.wideAt (.inr (.inl (.inl .ctx)))))))
-def certCtxAt : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.wideAt (.inr (.inl (.inr .ctx)))))))
-def scanCtxAt : Tape := .inr (.inr (.inr (.inl (.inr .ctx))))
-def maskWalkCtxAt : Tape := recoveryAt (.inr (.inl (.inl (.inr (.inl .ctx)))))
+@[expose] def ruleCtxAt : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.wideAt (.inr (.inl (.inl .ctx)))))))
+@[expose] def certCtxAt : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.wideAt (.inr (.inl (.inr .ctx)))))))
+@[expose] def scanCtxAt : Tape := .inr (.inr (.inr (.inl (.inr .ctx))))
+@[expose] def maskWalkCtxAt : Tape := recoveryAt (.inr (.inl (.inl (.inr (.inl .ctx)))))
 
 private def signed := Block.copy signedSource solverSigned (by nofun)
 private def stock := Block.copy stockSource stockReceipt (by nofun)
-private def quota := Block.copy quotaSource solverQuota (by nofun)
-private def seedNilCtx : Block Tape :=
+@[expose] def quota := Block.copy quotaSource solverQuota (by nofun)
+@[expose] def seedNilCtx : Block Tape :=
   Order.Control.one (fun (_ : View Tape Cell) p =>
     if p = ruleCtxAt ∨ p = certCtxAt ∨ p = scanCtxAt ∨ p = maskWalkCtxAt then .push (.bit true) else .stay)
 
 def recoveryRows : Block Tape := signed.seq stock
 
-def placed (m : Store Tape Cell) : Store Tape Cell :=
+@[expose] def placed (m : Store Tape Cell) : Store Tape Cell :=
   write (write m solverSigned (m signedSource)) stockReceipt (m stockSource)
 
-def ready (m : Store Tape Cell) : Store Tape Cell := write (placed m) solverQuota (m quotaSource)
+@[expose] def ready (m : Store Tape Cell) : Store Tape Cell := write (placed m) solverQuota (m quotaSource)
 
-def seeded (m : Store Tape Cell) : Store Tape Cell :=
+@[expose] def seeded (m : Store Tape Cell) : Store Tape Cell :=
   fun p => if p = ruleCtxAt ∨ p = certCtxAt ∨ p = scanCtxAt ∨ p = maskWalkCtxAt then TreeIO.tape T.nil else m p
 
-def prepared (m : Store Tape Cell) (x : CofinalWinningSurveyHeadersCm.Input) : Store Tape Cell :=
+@[expose] def prepared (m : Store Tape Cell) (x : CofinalWinningSurveyHeadersCm.Input) : Store Tape Cell :=
   seeded (CofinalWinningSurveyMountCm.installed (ready m) x)
 
 theorem recovery_rows (m : Store Tape Cell) (es : m solverSigned=[]) (er : m stockReceipt=[]) :

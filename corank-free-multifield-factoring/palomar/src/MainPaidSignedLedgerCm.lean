@@ -1,7 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainPaidSignedRowCm
-import InitialMainSignedLedgerCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainPaidSignedRowCm
+public import InitialMainSignedLedgerCm
+public import Batteries.Tactic.OpenPrivate
+import all InitialMainSignedLedgerCm
+public import CappedPrivateDescendantWalkCm
+import all CappedPrivateDescendantWalkCm
+public import CappedPrivateDescendantBatchCm
+import all CappedPrivateDescendantBatchCm
+
+public section
 
 /-! Preserve the actual signed-row ledger, original ordinals, and
 reached factor replies while recording the new per-row paid work. -/

@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPositivePlane
-import AuxiliaryCroppedDensity
-import AuxiliaryFieldGeometry
-import AuxiliaryOuterReferences
+module
+
+public import Wave3GPositivePlane
+public import AuxiliaryCroppedDensity
+public import AuxiliaryFieldGeometry
+public import AuxiliaryOuterReferences
+import all AuxiliaryCroppedDensity
+import all AuxiliaryFieldGeometry
+import all AuxiliaryOuterReferences
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GOrdinaryProfile
@@ -208,8 +215,8 @@ theorem rowBounds (rh : RiemannHypothesis) {κ W a cap : ℝ}
           have less : α/(3*a)<1 := (div_lt_iff₀ (by positivity : 0<3*a)).mpr
             (by simpa only [one_mul,α] using loss)
           linarith only [less]
-        change _ ≤ PhysicalSmoothProjection.density (2^bits κ a N) (((⌊L⌋₊:ℕ):ℝ)/1)
-        rw [div_one,PhysicalSmoothProjection.density]
+        change _ ≤ PhysicalSmoothProjection.density (2^bits κ a N) (((⌊L⌋₊:ℕ):ℝ)/((1:ℕ):ℝ))
+        rw [Nat.cast_one,div_one,PhysicalSmoothProjection.density]
         have fee : exp (-H N)≤exp (-((α/(3*a)+eps)*H N)) :=
           exp_le_exp.mpr (by nlinarith only [E,H0.le])
         simpa only [Nat.cast_one,div_one,alphabet] using fee.trans z.2

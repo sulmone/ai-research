@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedMainNoisePoolCm
-import MainHybridLevelGapCm
-import MainActualReturnedColumnsCm
+module
+
+public import RetimedMainNoisePoolCm
+public import MainHybridLevelGapCm
+public import MainActualReturnedColumnsCm
+
+@[expose] public section
 
 /-! The same selected Main field provides the complete coefficient
 word and the leading-coefficient divisor of its bad-prime metadata. -/

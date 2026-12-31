@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOrdinaryStageCm
-import MainMarkedDensityEnvelopeCm
-import MainMarkedReferenceGrowthCm
-import MainMarkedLevelGeometryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedOrdinaryStageCm
+public import MainMarkedDensityEnvelopeCm
+public import MainMarkedReferenceGrowthCm
+public import MainMarkedLevelGeometryCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedLevelGeometryCm
+import all MainHybridLevelGapCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The regular Main marked ordinary-count tail follows from the
 rational strip count and close-pair bounds on its actual address. -/
@@ -114,7 +121,7 @@ theorem tail (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
   have qLo := rational e q eBounds.1 eHi prime.out qAbove qcap
   have many : 1 < S.card := by
     by_contra! few
-    have few' : (S.card:ℝ)≤1 := Nat.cast_le.mpr few
+    have few' : (S.card:ℝ)≤1 := by exact_mod_cast few
     have a : exp ((96/100:ℝ)*H N)≤2 := by linarith only [qLo,pop,few']
     have h := (le_log_iff_exp_le (by norm_num : (0:ℝ)<2)).mpr a
     linarith only [h,time,log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)]

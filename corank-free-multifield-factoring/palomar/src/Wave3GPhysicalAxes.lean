@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorLaw
-import Wave3GScalarPlaneLaw
+module
+
+public import Wave3GAncestorLaw
+public import Wave3GScalarPlaneLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalAxes

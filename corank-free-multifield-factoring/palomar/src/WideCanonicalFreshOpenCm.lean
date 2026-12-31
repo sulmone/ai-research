@@ -1,8 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideCanonicalSetupFromGeometryCm
-import WideReachedSizedSetupCm
-import WideEnumeratedSetupReceiptCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideCanonicalSetupFromGeometryCm
+public import WideReachedSizedSetupCm
+public import WideEnumeratedSetupReceiptCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshAuxSetupFromGeometryCm
+import all CofinalFreshAuxCm
+import all CofinalWideSetupCm
+import all ExpandedRadixRecoveryCm
+
+@[expose] public section
 
 /-! Preserve the measured geometry and original singleton archive
 through the real cofinal Wide setup block and its live field ports. -/

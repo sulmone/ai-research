@@ -1,7 +1,20 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5dCm
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec6Cm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5dCm
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec6Cm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5dCm
+import all Wave3GConcreteGoldenMasterCloseFinalNeonTopSec6Cm
+public import CofinalNativePrivateLandingCm
+import all Wave3GConcreteOpeningWiringCm
+import all Wave3GConcreteGoldenStage34InstCloseCm
+import all Wave3GConcreteGoldenStage2ReadyCm
+import all CofinalWinningDriverCm
+import all Wave3GConcreteGoldenMasterCloseMidCm
+import all Wave3GConcreteGoldenMasterCloseFinalNeonSec12Cm
+
+@[expose] public section
 
 /-! Top-level closure module for the Conditional Coppersmith ($C_m$) theorem:
 assembles `Stage34ConcreteInstFullPackage rh grh` by wiring Stage 1 (`stage1_clearD_and_archives_eventual`
@@ -124,7 +137,7 @@ open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5cCm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5dCm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec6Cm
 
-open private searchStart from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart)
 open private rMainPool_depth_le from Wave3GConcreteOpeningWiringCm
 open private rWideProbe_depth_le from Wave3GConcreteOpeningWiringCm
 open private reader_read_exists_of_depth from Wave3GConcreteGoldenStage34InstCloseCm
@@ -138,7 +151,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 4800000
+set_option maxHeartbeats 32000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -391,7 +404,7 @@ private theorem wideMountedTight_reader_eq_concrete
     (WideDirectContextBlockCm.mounted (wideRates column margin)
       (concreteWideInput pos hDegWide setupOut rowCount wideRaw hWideRaw))
     rfl rfl rfl rfl rfl HEq.rfl rfl ps).trans
-    (wideMounted_reader_eq_concrete pos hDegWide setupOut rowCount wideRaw hWideRaw ps)
+    (eq_of_heq (wideMounted_reader_eq_concrete pos hDegWide setupOut rowCount wideRaw hWideRaw ps))
 
 private structure WideReadyWitness
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
@@ -2364,6 +2377,7 @@ private theorem assemble_stage34_bundle_from_anchor
   }
   exact ⟨b, h32Count⟩
 
+set_option maxHeartbeats 80000000 in
 private theorem build_stage34_bundle_at_point
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {target : ℝ} {g : ℕ} (room : Room target g)
@@ -2607,13 +2621,13 @@ private theorem build_stage34_bundle_at_point
       let qSplit := splitQuery column privateRates margin (u * v) pos
       let sLvl := MainCofinalLevelMountCm.query qSplit
         column.base.numerator column.base.denominator column.base.positive column.baseBound
-      let cPlan := MainRetimedMarkedReserveCm.plan qSplit.N (MainLevelTapeNumbersCm.B sLvl)
+      let cPlan := MainRetimedMarkedReserveCm.plan (u * v) (MainLevelTapeNumbersCm.B sLvl)
       let S := Wave3GConcreteGoldenStage2ReadyCm.stage2S sLvl (stage2FieldM column (u * v)) (stage2KeyW column k (u * v))
       let U := Wave3GConcreteGoldenStage2ReadyCm.stage2U sLvl (stage2FieldM column (u * v)) (stage2KeyW column k (u * v))
       let W := stage2ConcreteW column privateRates margin k (u * v) pos
       let cost := Wave3GConcreteGoldenStage2ReadyCm.stage2Cost sLvl (stage2FieldM column (u * v)) (stage2KeyW column k (u * v))
       let top := Wave3GConcreteGoldenStage2ReadyCm.stage2Top sLvl (stage2FieldM column (u * v)) (stage2KeyW column k (u * v))
-      ∃ aLit : BitTape.Private.Entry.Setting k qSplit.N,
+      ∃ aLit : BitTape.Private.Entry.Setting k (u * v),
         aLit.key = literalMainKey column privateRates margin k (u * v) pos
           setupOut.main.leafMain setupOut.main.PMain setupOut.main.bookMain ∧
         Wave3GConcreteGoldenStage34InstCloseCm.SameMainField aLit
@@ -2623,10 +2637,10 @@ private theorem build_stage34_bundle_at_point
              (CofinalMainPoolLawCm.raw setupOut.main.leafMain).2⟩) ∧
         Ready cPlan aLit S U W ∧
         Paid cPlan aLit S U W cost top ∧
-        qSplit.N.size + 1 ≤ W ∧
-        BitTape.Private.Source.output qSplit.N (desk qSplit.N U) (fuel qSplit.N) ≤ W ∧
-        top + MainResidentFloorWorkCm.fixed W (fuel qSplit.N) ≤
-          BitReachedDescentCharge.perLaunchBudget qSplit.N ∧
+        (u * v).size + 1 ≤ W ∧
+        BitTape.Private.Source.output (u * v) (desk (u * v) U) (fuel (u * v)) ≤ W ∧
+        top + MainResidentFloorWorkCm.fixed W (fuel (u * v)) ≤
+          BitReachedDescentCharge.perLaunchBudget (u * v) ∧
         MainHybridParityCm.Geometry aLit ∧
         MainActualResidentDispatchCm.Bound cPlan aLit
           (CofinalMainCorrectedKeyCm.selectors qSplit
@@ -2929,7 +2943,7 @@ private theorem build_stage34_bundle_at_point
     ⟨hLoLeHi.trans hJob0Side.2.2.2.1, hJob0Side.2.2.2.1⟩
   have hSeedsEq : st1.MMainSeed = MMain (u * v) ∧ st1.MWideSeed = MWide (B column) (u * v) ∧
       st1.MGrpSeed = MGrp (u * v) ∧ st1.QN = 0 ∧ st1.rN = 0 ∧ st1.QW = 0 ∧ st1.rW = 0 :=
-    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    by exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have hRowsMainEq : st1.rowsMain = [WideLiteralSetupArchiveCm.rowTree setupOut.main.leafMain.Q
       setupOut.main.leafMain.r setupOut.main.leafMain.coefficients setupOut.main.leafMain.field] :=
     hSt1Lit.1
@@ -2943,7 +2957,7 @@ private theorem build_stage34_bundle_at_point
       st1.outsWide = [.row setupOut.wide.leafWide] ∧
       st1.outsGrp = (setupOut.groupedPool.gs.flatMap
         (Wave3GConcreteOpeningWiringCm.groupOutcomes (u * v) (nGrp (u * v)))).reverse :=
-    ⟨rfl, rfl, rfl⟩
+    by exact ⟨rfl, rfl, rfl⟩
   have hGrpCountLe : setupOut.groupedPool.aTailGrp.length ≤ auxGroups (u * v) * auxCount column (u * v) ∧
       st1.rowsGrp.length ≤ auxGroups (u * v) * auxCount column (u * v) := by
     have hPoolInv : ∀ {A : Type} (slot : Reader A) (P : A → Prop),

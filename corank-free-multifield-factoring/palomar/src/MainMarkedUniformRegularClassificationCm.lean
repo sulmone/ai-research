@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRegularObservationsCm
-import MainMarkedUniformRegularGateCm
-import MainMarkedLateStepCm
+module
+
+public import MainMarkedRegularObservationsCm
+public import MainMarkedUniformRegularGateCm
+public import MainMarkedLateStepCm
+
+@[expose] public section
 
 /-! At a reached regular Main frame, the paid numerical gate turns
 a reader failure into the exact own-count or child-erasure flag. -/

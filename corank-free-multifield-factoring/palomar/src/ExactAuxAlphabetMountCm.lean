@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExactAuxDegreeMountCm
-import Wave3GExactAuxAlphabet
+module
+
+public import ExactAuxDegreeMountCm
+public import Wave3GExactAuxAlphabet
+
+@[expose] public section
 
 /-! Compute the exact auxiliary alphabet with an integer sixth-power
 comparison. The bounded search runs through Brown's numerical evaluator. -/

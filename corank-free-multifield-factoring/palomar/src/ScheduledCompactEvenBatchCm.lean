@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactEvenFactorCm
-import CofinalClockedBatchCm
-import ScheduledNativeClockCm
-import ReachedCensoredExecCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactEvenFactorCm
+public import CofinalClockedBatchCm
+public import ScheduledNativeClockCm
+public import ReachedCensoredExecCm
+public import Batteries.Tactic.OpenPrivate
+public import BitTapeClockCm
+import all BitTapeClockCm
+import all CompactEvenFactorCm
+
+public section
 
 /-! Put the validated even-input branch in front of a compiled batch.
 Odd inputs use the original batch on the same stream. -/
@@ -25,13 +32,13 @@ set_option maxHeartbeats 4200000
 
 abbrev Batch := CofinalClockedBatchCm.Batch cutoff generator
 
-def out (B : Batch) (N k : ℕ) (w : Stream) : Option ℕ :=
+@[expose] def out (B : Batch) (N k : ℕ) (w : Stream) : Option ℕ :=
   if 2∣N then CompactEvenFactorCm.checked N else B.out N k w
 
-def coins (B : Batch) (N k : ℕ) (w : Stream) : List Bool :=
+@[expose] def coins (B : Batch) (N k : ℕ) (w : Stream) : List Bool :=
   if 2∣N then [] else B.coins N k w
 
-def overhead (N k : ℕ) : ℕ :=
+@[expose] def overhead (N k : ℕ) : ℕ :=
   20*(N.size+1)^2+(generator.index k N).size+(cutoff k N).size+20
 
 theorem overhead_bound (N k : ℕ) :

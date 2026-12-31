@@ -1,6 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowErasureInputsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowErasureInputsCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowErasureInputsCm
+import all NarrowTwoPassCommitCm
+import all ReachedNarrowDriverCm
+import all ReachedNarrowCertificatesCm
+import all NarrowBandCommitQueueCm
+import all PrivateMixedErasureDriverCm
+import all ReachedBandPrivateDriverCm
+
+public section
 
 /-! Run the wide export, mount the reached narrow and wide outputs,
 and run the single erasure and recovery block. -/
@@ -35,9 +46,9 @@ def fixedBlock {W : Type} [Fintype W] (widePrefix : Draw.Block W) (wideCert : W)
 
 theorem block_fixed {W : Type} [Fintype W] {N k : ℕ} {F : Family N k} {f : T} (big : 1<N)
     (widePrefix : Draw.Block W) (wideCert : W) :
-    block (F:=F) (f:=f) big widePrefix wideCert=fixedBlock widePrefix wideCert := rfl
+    block (F:=F) (f:=f) big widePrefix wideCert=fixedBlock widePrefix wideCert := by rfl
 
-def bandOf (n : Store Narrow Cell) (old : Store ReachedBandPrivateDriverCm.Bands Cell) :
+@[expose] def bandOf (n : Store Narrow Cell) (old : Store ReachedBandPrivateDriverCm.Bands Cell) :
     Store ReachedBandPrivateDriverCm.Bands Cell :=
   fun i=>if i=.inl PrivateSeededPairedBandsCm.firstKeyPort then n NarrowTwoPassCommitCm.firstKeys
     else if i=.inl PrivateSeededPairedBandsCm.laterKeyPort then n NarrowTwoPassCommitCm.laterKeys

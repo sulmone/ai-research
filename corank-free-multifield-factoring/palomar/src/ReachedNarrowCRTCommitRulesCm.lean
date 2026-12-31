@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowPairRuleFramesCm
-import NarrowTargetBandCommitCm
-import NarrowBandTargetDenseMountCm
-import NarrowBandCommitQueueCm
+module
+
+public import ReachedNarrowPairRuleFramesCm
+public import NarrowTargetBandCommitCm
+public import NarrowBandTargetDenseMountCm
+public import NarrowBandCommitQueueCm
+
+@[expose] public section
 
 /-! Keep the actual selected pairs in exact native commit order and
 identify the full set of certificate frames used by signed peeling. -/

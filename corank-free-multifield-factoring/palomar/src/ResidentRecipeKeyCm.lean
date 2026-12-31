@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ResidentRecipeReadCm
-import BitTapeOrderExpandRead
-import PrivateRowChronologyCm
+module
+
+public import ResidentRecipeReadCm
+public import BitTapeOrderExpandRead
+public import PrivateRowChronologyCm
+import all BitTapeOrderExpandRead
+
+public section
 
 /-! Convert the field ID's native descriptor digits to the number
 tree read by the signed picker. The parsed descriptor remains on tape. -/
@@ -18,7 +23,7 @@ inductive PC
   | tag | digit | lowEnd | highPair | highFirst | highEnd | done | malformed
   deriving DecidableEq
 
-instance : Fintype PC := ⟨{.tag,.digit,.lowEnd,.highPair,.highFirst,.highEnd,.done,.malformed},
+@[expose] instance : Fintype PC := ⟨{.tag,.digit,.lowEnd,.highPair,.highFirst,.highEnd,.done,.malformed},
   by intro p; cases p <;> simp⟩
 
 private def commands (src dst : Cmd Cell) : Bool → Cmd Cell
@@ -45,7 +50,7 @@ def rule : Rule Bool Cell PC
 
 def reverse := (Sweep.identity Bool).call rule .tag .done (fun _=>rfl)
 
-def work : List Bool → ℕ
+@[expose] def work : List Bool → ℕ
   | [] => 1
   | b::bs => 2+(if b then 3 else 1)+work bs
 

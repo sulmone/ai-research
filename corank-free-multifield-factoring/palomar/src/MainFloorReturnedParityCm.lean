@@ -1,7 +1,15 @@
-import MainActualFloorWorkCm
-import RelaxedTerminalParityCm
-import AuxiliaryReturnedFactors
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainActualFloorWorkCm
+public import RelaxedTerminalParityCm
+public import AuxiliaryReturnedFactors
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedTerminalParityCm
+import all AuxiliaryReturnedFactors
+import all RelaxedAnchorWitnessCm
+import all MainWordIdealParity
+
+@[expose] public section
 
 /-! The actual Main floor word has precisely its entered ideal boundary
 above the common floor. Its physical report at the floor has no child. -/

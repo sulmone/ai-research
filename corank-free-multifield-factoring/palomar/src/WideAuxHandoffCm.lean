@@ -1,6 +1,11 @@
-import WideAuxNumericScheduleCm
-import WideNarrowAlphabetCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideAuxNumericScheduleCm
+public import WideNarrowAlphabetCm
+public import Batteries.Tactic.OpenPrivate
+import all BitAuxiliaryNumberSchedule
+
+@[expose] public section
 
 /-! The actual wide rational labels fall within the exact narrow-ladder
 ceiling when the reached auxiliary field has the paid degree. -/

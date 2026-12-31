@@ -1,5 +1,10 @@
-import RetimedMainFloorRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedMainFloorRateCm
+public import Batteries.Tactic.OpenPrivate
+import all RetimedMainFloorRateCm
+
+@[expose] public section
 
 /-! Pay the exact ordinary Main floor at its literal quota exponent. -/
 noncomputable section

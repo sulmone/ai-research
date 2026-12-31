@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupQueueCm
+module
+
+public import NarrowGroupQueueCm
+
+public section
 
 /-! Turn the actual chronological field-request tape into address runs,
 then consume those runs with one paid rational census per address. -/
@@ -19,16 +23,16 @@ set_option synthInstance.maxSize 130000
 abbrev Tape := Walk.Port ⊕ NarrowGroupQueueCm.Tape
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (walk : Store Walk.Port Cell) (paid : Store NarrowGroupQueueCm.Tape Cell) : Store Tape Cell :=
+@[expose] def bank (walk : Store Walk.Port Cell) (paid : Store NarrowGroupQueueCm.Tape Cell) : Store Tape Cell :=
   Sum.elim walk paid
 
-def input : Tape := .inl .src
-def output : Tape := .inr NarrowGroupQueueCm.output
+@[expose] def input : Tape := .inl .src
+@[expose] def output : Tape := .inr NarrowGroupQueueCm.output
 
-def start (source : List Cell) (cap : ℕ) (prior : List Cell) :=
+@[expose] def start (source : List Cell) (cap : ℕ) (prior : List Cell) :=
   bank (Walk.place source (context none cap) []) (NarrowGroupQueueCm.start [] prior)
 
-def finished (tail : Option NarrowAddressRequestCm.Address) (cap : ℕ) (out : List Cell) :=
+@[expose] def finished (tail : Option NarrowAddressRequestCm.Address) (cap : ℕ) (out : List Cell) :=
   bank (Walk.place [] (context tail cap) []) (NarrowGroupQueueCm.start [] out)
 
 private def frameLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -39,12 +43,12 @@ def block (entry : T) (bulk : Bool) :=
   ((frameLink.subcall NarrowGroupFramesCm.block).seq transfer).draw.seq
     (queueLink.drawSub (NarrowGroupQueueCm.block entry bulk))
 
-def frameFits {N : ℕ} (cap M : ℕ) (jobs : List (NarrowGroupFramesCm.Job N)) :=
+@[expose] def frameFits {N : ℕ} (cap M : ℕ) (jobs : List (NarrowGroupFramesCm.Job N)) :=
   ∀ j∈jobs,∀ old,NarrowGroupFramesCm.visits cap j≤M ∧ TreeIO.width (template j)≤M ∧
     TreeIO.width (context old cap)≤M ∧ TreeIO.width (context (some (NarrowAddressRequestCm.address j.request)) cap)≤M ∧
     (NarrowGroupFramesCm.emitted old cap j).length≤M
 
-def fee {N : ℕ} (cap M : ℕ) (gs : List (Group N)) (work : ℕ) :=
+@[expose] def fee {N : ℕ} (cap M : ℕ) (gs : List (Group N)) (work : ℕ) :=
   Walk.price NarrowGroupFramesCm.program M (joined gs).length+1+4*(requests cap gs).length+7+1+(work+1)
 
 theorem reached {N : ℕ} {entry : T} {bulk : Bool} {cap M : ℕ} {gs : List (Group N)}

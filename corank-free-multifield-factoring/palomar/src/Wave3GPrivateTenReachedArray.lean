@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenReachedErasure
+module
+
+public import Wave3GPrivateTenReachedErasure
+import all MainPrivateJointSign
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenReachedArray

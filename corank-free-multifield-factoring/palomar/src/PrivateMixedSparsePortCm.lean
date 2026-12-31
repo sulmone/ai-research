@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedLedgersCm
+module
+
+public import PrivateMixedLedgersCm
+
+public section
 
 /-! The sparse reader aliases both the producer's measured count and
 its opaque frame archive. The matched signed archive stays resident. -/
@@ -24,7 +28,7 @@ local instance : DecidableEq Solver := Classical.decEq _
 local instance : DecidableEq Count := Classical.decEq _
 local instance : DecidableEq Frames := Classical.decEq _
 
-def framePort : Producer := FullExpandedFrameLedgerCm.expandedPort
+@[expose] def framePort : Producer := FullExpandedFrameLedgerCm.expandedPort
 private def countEntry : Solver := .inl SuccessfulDescendantMaskCm.cleanCount
 private def frameEntry : Solver := .inr (.inl frameSource)
 
@@ -75,7 +79,7 @@ private def link : Link Solver Port where
         subst i
         simp [not_or.mp a]
 
-def bank (prod : Store Producer Cell) (solver : Store Solver Cell) : Store Port Cell :=
+@[expose] def bank (prod : Store Producer Cell) (solver : Store Solver Cell) : Store Port Cell :=
   Sum.elim prod solver
 
 private def counts (prod : Store Producer Cell) : Store Count Cell :=
@@ -115,9 +119,9 @@ private theorem preserved (prod : Store Producer Cell) (old new : Store Sparse C
     · simp [e] at h
 
 def block := link.drawSub DescendantExpandedSparseCm.block
-def answerPort : Port := .inr (.inr (.inr (.inl answerAt)))
-def statusPort : Port := .inr (.inr (.inr (.inl statusAt)))
-def recoveryPort : Port := .inl signedPort
+@[expose] def answerPort : Port := .inr (.inr (.inr (.inl answerAt)))
+@[expose] def statusPort : Port := .inr (.inr (.inr (.inl statusAt)))
+@[expose] def recoveryPort : Port := .inl signedPort
 
 theorem short (prod : Store Producer Cell) {n q : ℕ}
     (measured : prod countPort=Compact.bin n) (below : n<q) :

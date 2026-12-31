@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainSignedContextCm
-import RetimedMainNoiseResidentCm
+module
+
+public import CofinalMainSignedContextCm
+public import RetimedMainNoiseResidentCm
+
+public section
 
 /-! Open the first verified Main occurrence and its actual compact
 probe book from the cofinal ports. Place the emitted field key at the
@@ -19,7 +23,7 @@ set_option maxRecDepth 32000
 set_option maxHeartbeats 5800000
 set_option synthInstance.maxSize 135000
 
-def corePort (i : FreshSetupEntryCm.Tape) : CofinalMainSignedMountCm.Cofinal :=
+@[expose] def corePort (i : FreshSetupEntryCm.Tape) : CofinalMainSignedMountCm.Cofinal :=
   mainPort (PrivateThenSetupCm.setupPort (.inl i))
 
 private theorem corePort_injective : Function.Injective corePort := by
@@ -29,7 +33,7 @@ private theorem corePort_injective : Function.Injective corePort := by
   rcases i with ((i|i)|i) <;> rcases j with ((b|b)|b) <;>
     cases both <;> rfl
 
-def readerPort : CompactSourcePlanCm.Tape → Tape
+@[expose] def readerPort : CompactSourcePlanCm.Tape → Tape
   | .inl p => .inl (.inl (corePort p))
   | .inr .x => keyPort
   | .inr p => .inr (.inr p)
@@ -45,7 +49,7 @@ def reader := injection readerPort readerPort_injective
 
 def block : Block Tape := reader.subcall MainSettledAccessorCm.block
 
-def core (m : Store Tape Cell) : Store FreshSetupEntryCm.Tape Cell :=
+@[expose] def core (m : Store Tape Cell) : Store FreshSetupEntryCm.Tape Cell :=
   fun i => m (readerPort (.inl i))
 
 theorem mounted (m : Store Tape Cell) (before after : Store CompactSourcePlanCm.Tape Cell)

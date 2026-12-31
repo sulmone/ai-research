@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedAxisShape
-import Wave3GMainRoutedCrop
+module
+
+public import Wave3GMainRetimedAxisShape
+public import Wave3GMainRoutedCrop
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedAxisBounds

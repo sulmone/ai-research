@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeDrawBlock
-import FairStoppedSuffix
+module
+
+public import BitTapeDrawBlock
+public import FairStoppedSuffix
+import all BitTapeDrawBlock
+import all FairStoppedSuffix
+
+public section
 
 /-! Read the exact fair prefix of a paid public block. Bounded reader
 leaves return the projected public store and preserve the unread bits. -/

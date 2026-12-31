@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedOriginalTapeCm
-import WideReachedSourceTailCm
+module
+
+public import WideReachedOriginalTapeCm
+public import WideReachedSourceTailCm
+
+@[expose] public section
 
 /-! Finish the source-to-retention transfer on the literal original
 wide field law. The remaining analytic inputs are the per-frame

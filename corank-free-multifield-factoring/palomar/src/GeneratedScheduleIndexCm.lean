@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import EnumeratedScheduleCm
+module
+
+public import EnumeratedScheduleCm
+
+@[expose] public section
 
 /-! Separate the clock generation from the magnitude of a literal plan
 index. The existing padding carries the generation through the index's

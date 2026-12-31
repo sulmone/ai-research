@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryRollCm
+module
+
+public import NarrowHistoryRollCm
+
+public section
 
 /-! Preserve the first narrow band's result separately before
 reusing the active certificate and failure tapes on later bands. -/
@@ -16,25 +20,25 @@ set_option maxHeartbeats 4800000
 abbrev Tape := Port ⊕ Unit
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (m : Store Port Cell) (firstMiss : List Cell) : Store Tape Cell :=
+@[expose] def bank (m : Store Port Cell) (firstMiss : List Cell) : Store Tape Cell :=
   Sum.elim m (fun _=>firstMiss)
 
-def firstAt : Tape := .inl (.inl PrivateSeededPairedBandsCm.firstKeyPort)
-def activeKeys : Tape := .inl (.inl PrivateSeededPairedBandsCm.laterKeyPort)
-def activeMiss : Tape := .inl (.inl PrivateSeededPairedBandsCm.failurePort)
-def firstMiss : Tape := .inr ()
+@[expose] def firstAt : Tape := .inl (.inl PrivateSeededPairedBandsCm.firstKeyPort)
+@[expose] def activeKeys : Tape := .inl (.inl PrivateSeededPairedBandsCm.laterKeyPort)
+@[expose] def activeMiss : Tape := .inl (.inl PrivateSeededPairedBandsCm.failurePort)
+@[expose] def firstMiss : Tape := .inr ()
 
 private def saveKeys := Block.move activeKeys firstAt (by nofun)
 private def saveMiss := Block.move activeMiss firstMiss (by nofun)
 
 def block := saveKeys.seq saveMiss
 
-def keys (m : Store Port Cell) : Store Port Cell
+@[expose] def keys (m : Store Port Cell) : Store Port Cell
   | .inl (.inr .firstKeys)=>m (.inl PrivateSeededPairedBandsCm.laterKeyPort)
   | .inl (.inr .laterKeys)=>[]
   | i=>m i
 
-def ready (m : Store Port Cell) : Store Port Cell
+@[expose] def ready (m : Store Port Cell) : Store Port Cell
   | .inl (.inr .failure)=>[]
   | i=>keys m i
 

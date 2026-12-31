@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedSignedFieldPacketCm
-import SelectedItineraryRootsCm
-import Wave3GCRTRecoveryResidency
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExpandedSignedFieldPacketCm
+public import SelectedItineraryRootsCm
+public import Wave3GCRTRecoveryResidency
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GCRTRecoveryResidency
+import all SelectedDenominatorCm
+
+@[expose] public section
 
 /-! A validated reply selects positions from the same post-peel rows
 for the coefficient stream and for the signed denominator. -/

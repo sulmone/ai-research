@@ -1,12 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPairSourcePopulation
-import Wave3GSelectedSourceAddress
-import NarrowNativeShellHitCm
-import Wave3GSelectedSourcePool
-import Wave3GStage3SourceTail
-import Wave3GSourceMultiplicityRate
-import Wave3GSourceBandSeparation
-import Wave3GPhysicalSourceCap
+module
+
+public import Wave3GPairSourcePopulation
+public import Wave3GSelectedSourceAddress
+public import NarrowNativeShellHitCm
+public import Wave3GSelectedSourcePool
+public import Wave3GStage3SourceTail
+public import Wave3GSourceMultiplicityRate
+public import Wave3GSourceBandSeparation
+public import Wave3GPhysicalSourceCap
+
+@[expose] public section
 
 noncomputable section
 namespace NarrowNativeShellGroupedCm

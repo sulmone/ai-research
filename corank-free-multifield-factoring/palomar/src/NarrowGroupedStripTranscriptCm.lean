@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripQueueCm
-import NarrowGroupedStripCarriersCm
-import NarrowScheduledCapsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowGroupedStripQueueCm
+public import NarrowGroupedStripCarriersCm
+public import NarrowScheduledCapsCm
+public import Batteries.Tactic.OpenPrivate
+public import NarrowGroupQueueCm
+
+public section
 
 /-! Project typed rational and algebraic observations to the reached
 paid queue. Cleanup uses only unpreserved local tapes. -/
@@ -18,12 +23,12 @@ open NarrowCensusFieldsScreenCm (Carrier Field Batch)
 open NarrowCarrierRankWalkCm (fuel Transcript)
 open NarrowCensusFieldMountCm (entries)
 open NarrowCensusFieldsCm (archives)
-open private workStore preserve from NarrowGroupQueueCm
+open NarrowGroupQueueCm (workStore preserve)
 
 set_option maxRecDepth 34500
 set_option maxHeartbeats 6300000
 
-def clearCap {N : ℕ} (g : Group N) (cap : ℕ) (answers : List (Option (T×T)))
+@[expose] def clearCap {N : ℕ} (g : Group N) (cap : ℕ) (answers : List (Option (T×T)))
     (screened : List (List T)) (tail : List Cell) :=
   (Finset.univ : Finset NarrowGroupQueueCm.Tape).sup (fun i=>
     if preserve i then 0 else (workStore g (spare cap answers) answers screened tail [] i).length)
@@ -50,7 +55,7 @@ structure Census {N : ℕ} (entry : T) (bulk : Bool) (cap : ℕ) (g : Group N) (
   cover : Draw.Covers w 0 first
   stored : paid.map Carrier.tree=entries 0 answers
 
-def Census.certified {N : ℕ} {entry : T} {bulk : Bool} {cap : ℕ} {g : Group N} {w : Stream}
+@[expose] def Census.certified {N : ℕ} {entry : T} {bulk : Bool} {cap : ℕ} {g : Group N} {w : Stream}
     {first : List Bool} (field localFare : ℕ) (answers : List (Option (T×T)))
     (physical : Transcript entry (Trial.request g.head.ctx g.head.request) bulk localFare 0 cap answers first)
     (length : answers.length=fuel g.head.request.s) (fit : answers.countP Option.isSome≤cap)
@@ -65,7 +70,7 @@ structure Screens {N : ℕ} (entry : T) (bulk : Bool) (cap : ℕ) (g : Group N) 
   addresses : fields.map Field.template=g.raw
   reached : Batch entry g.head.request census.paid fields ys (Fair.drop first.length w) last
 
-def scheduledCap (N : ℕ) : Kind→ℕ
+@[expose] def scheduledCap (N : ℕ) : Kind→ℕ
   | .source=>NarrowScheduledCapsCm.sourceCap N
   | .evenBulk | .oddBulk=>NarrowScheduledCapsCm.bulkCap N
 

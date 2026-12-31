@@ -1,6 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueCapCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedQueueCapCm
+public import Batteries.Tactic.OpenPrivate
+import all WideAuxSourceCm
+public import WideAuxSignedCm
+public import WideAuxJobInputCm
+import all WideAuxJobQueueCm
+import all WideAuxSignedCm
+import all CappedPrivateDescendantDemandCm
+
+@[expose] public section
 
 /-! The queue administration is polynomial in the actual serialized
 packets and the paid signed-word computation. The descent charge
@@ -14,8 +24,8 @@ open MainInternalChildLoop (Outcome)
 open MainInternalRequestLoop (Word)
 open RelaxedDispatchCm (Mount)
 open private prepare from WideAuxSourceCm
-open private close from WideAuxSignedCm
-open private code from WideAuxJobInputCm
+open WideAuxSignedCm (close)
+open WideAuxJobInputCm (code)
 open private tick from WideAuxJobQueueCm
 
 set_option maxRecDepth 10000

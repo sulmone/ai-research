@@ -1,17 +1,33 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage3InstCm
-import CofinalOddTwoPassRationalReceiptCm
-import NarrowOddCallbackBillCm
-import NarrowOddHistoryEvidenceCm
-import NarrowOddNativeLocalRateCm
-import NarrowOddReentryCostCm
-import NarrowPaidGroupRateCm
-import NarrowPaidGroupCensusCm
-import NarrowOddCommittedHistoryCm
-import NarrowOddSameWordCleanHitCm
-import CofinalCRTActualMultiReceiptsCm
-import ExactAuxJobListCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage3InstCm
+public import CofinalOddTwoPassRationalReceiptCm
+public import NarrowOddCallbackBillCm
+public import NarrowOddHistoryEvidenceCm
+public import NarrowOddNativeLocalRateCm
+public import NarrowOddReentryCostCm
+public import NarrowPaidGroupRateCm
+public import NarrowPaidGroupCensusCm
+public import NarrowOddCommittedHistoryCm
+public import NarrowOddSameWordCleanHitCm
+public import CofinalCRTActualMultiReceiptsCm
+public import ExactAuxJobListCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedRuntimeBandQueueCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+import all HistoryDemandEmitCm
+import all CofinalOddNarrowRunCm
+import all CofinalOddNarrowReachedClockCm
+import all NarrowHistoryRollCm
+import all NarrowHistoryTwoPassCm
+import all NarrowOddHistoryCallbackCm
+import all HistoryDemandLiveInputCm
+import all RetimedMainFloorOrdinaryCm
+import all ExpandedPublicWalkCm
+
+public section
 
 /-! Concrete Stage-3 Odd-Narrow Execution, Work-Rate Bounds, Post-Narrow Certificates,
 and Deterministic Band-Miss Reader (`Wave3GConcreteGoldenOddNarrowReachCm`):
@@ -59,7 +75,7 @@ open CofinalOddNarrowRunCm (historyPort narrowPort returned afterHistory residen
 open NarrowHistoryResultTransferCm (target)
 open NarrowOddHistoryCallbackCm (Base Extra shiftedBook shiftBookFee setShiftedBook
   chronoContext shiftPort sourceLink fenceLink denseLink queueLink)
-open private rolledFee from CorrectedRuntimeBandQueueCm
+open CorrectedRuntimeBandQueueCm (rolledFee)
 open private publicOrPrivate from CofinalWinningDriverCm
 open NarrowHistoryDensePortsCm (historySetup historyLedger historyKeys historyFailure)
 open scoped Classical
@@ -148,7 +164,7 @@ structure SingleBandOddCallbackInputs
         book) y₄ (.inr i)).length ≤ cap
 
 /-- Settled full tape store after `NarrowOddHistoryCallbackCm.search true`. -/
-def SingleBandOddCallbackInputs.settled
+@[expose] def SingleBandOddCallbackInputs.settled
     {before : Store NarrowHistoryDensePortsCm.History Cell}
     (s : SingleBandOddCallbackInputs before) : Store NarrowOddHistoryCallbackCm.Tape Cell :=
   NarrowOddHistoryCallbackCm.install queueLink
@@ -160,13 +176,13 @@ def SingleBandOddCallbackInputs.settled
       s.book) s.y₄
 
 /-- Cleaned base store after `NarrowHistoryDenseCleanCm.block`. -/
-def SingleBandOddCallbackInputs.finalStore
+@[expose] def SingleBandOddCallbackInputs.finalStore
     {before : Store NarrowHistoryDensePortsCm.History Cell}
     (s : SingleBandOddCallbackInputs before) : Store NarrowHistoryDensePortsCm.History Cell :=
   NarrowHistoryDenseCleanCm.result (fun i => s.settled (.inl i))
 
 /-- Exact additive single-band callback work expression (including `shiftBookFee s.book`). -/
-def SingleBandOddCallbackInputs.work
+@[expose] def SingleBandOddCallbackInputs.work
     {before : Store NarrowHistoryDensePortsCm.History Cell}
     (s : SingleBandOddCallbackInputs before) : ℕ :=
   s.prefixWork + 1 +
@@ -702,7 +718,7 @@ theorem narrowMulti_crt_paid {N kFam : ℕ} [NeZero N]
 
 /-- Build `CofinalMixedCoreLiveCm.Snapshot` on the post-Narrow mirrored store `m` directly from
 Stage-3 `pastEnd`/`frontEnd`, Stage-1 probe books `M`/`W`/`A`, and Stage-2 trimmed `records`. -/
-def buildPostNarrowSnapshot {N : ℕ} (m : Store Tape Cell)
+@[expose] def buildPostNarrowSnapshot {N : ℕ} (m : Store Tape Cell)
     (privateCount firstLo firstHi commonLo countCall : ℕ) (key M W A : T)
     (pastEnd frontEnd : List Public) (records : List (Record N))
     (pastRead : m CofinalPostNarrowArchiveCm.pastAt = (stream pastEnd).reverse)
@@ -760,7 +776,7 @@ def buildPostNarrowSnapshot {N : ℕ} (m : Store Tape Cell)
   seedRead := seedRead
 
 /-- Explicit finite survey-fit limit for any `CofinalMixedCoreLiveCm.Snapshot`. -/
-def postNarrowSurveyLimit {N : ℕ} {m : Store Tape Cell}
+@[expose] def postNarrowSurveyLimit {N : ℕ} {m : Store Tape Cell}
     (snap : CofinalMixedCoreLiveCm.Snapshot N m) : ℕ :=
   max (width (BandLowerDependenciesCm.bounds snap.commonLo (FifthOwnRationalPopulation.rationalCutoff N)))
     (max snap.records.length.size
@@ -801,7 +817,7 @@ theorem buildPostNarrowSurveyFit {N : ℕ} {m : Store Tape Cell}
 
 /-- Construct `CofinalWinningMixedCm.FieldTrace` for any family kind (`.main`, `.wide`, `.narrow`)
 from Stage-1 archive receipts (`List.Forall₂ OutcomeR`, `header`, `archive`). -/
-def buildPostNarrowFieldTrace {N : ℕ} (m : Store Tape Cell)
+@[expose] def buildPostNarrowFieldTrace {N : ℕ} (m : Store Tape Cell)
     (kind : CofinalLiveFieldFamilyCm.Kind)
     (degree Q r cap : ℕ) (seed : T)
     (outs : List (MainInternalChildLoop.Outcome N (RoughInitializedSetupPacket.Accepted degree)))
@@ -845,7 +861,7 @@ structure NarrowAfterWideOut where
   frontItems : List NarrowOddCertificateSurveyCm.Item
 
 /-- Sequential reader executing bands `i .. m - 1` deterministically on `postWideCoins`. -/
-def readBandsFrom {m : ℕ} (bandReader : Fin m → Reader BandReadOut) :
+@[expose] def readBandsFrom {m : ℕ} (bandReader : Fin m → Reader BandReadOut) :
     (i : ℕ) → Reader (List BandReadOut)
   | j =>
     if h : j < m then
@@ -859,7 +875,7 @@ termination_by j => m - j
 /-- Assemble `NarrowAfterWideOut` from the list of per-band outputs (band 0 supplies
 `firstMulti`, remaining bands supply `laterMulti`; last band's items form `frontItems`
 and earlier bands' items form `pastItems` matching the two-pass roll). -/
-def assembleNarrowAfterWide (outs : List BandReadOut) : NarrowAfterWideOut :=
+@[expose] def assembleNarrowAfterWide (outs : List BandReadOut) : NarrowAfterWideOut :=
   match outs with
   | [] => ⟨[], [], [], [], [], []⟩
   | b0 :: rest =>
@@ -876,7 +892,7 @@ def assembleNarrowAfterWide (outs : List BandReadOut) : NarrowAfterWideOut :=
 /-- Deterministic post-Wide Narrow coin reader `narrowAfterWide`: reads all `m` descending
 bands sequentially and returns `NarrowAfterWideOut` together with the remaining coin suffix
 `remCoins` entering Stage 4! -/
-def narrowAfterWide {m : ℕ} (bandReader : Fin m → Reader BandReadOut) :
+@[expose] def narrowAfterWide {m : ℕ} (bandReader : Fin m → Reader BandReadOut) :
     Reader NarrowAfterWideOut :=
   (readBandsFrom bandReader 0).bind fun outs => .done (assembleNarrowAfterWide outs)
 

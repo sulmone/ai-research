@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GStage1OpeningBridgeCm
-import Wave3GStage2PostMainBridgeCm
-import Wave3GStage3WideNarrowBridgeCm
-import Wave3GStage5FibreBridgeCm
-import Wave3GRealizedCRTViewCm
-import Wave3GActualStoreCm
+module
+
+public import Wave3GStage1OpeningBridgeCm
+public import Wave3GStage2PostMainBridgeCm
+public import Wave3GStage3WideNarrowBridgeCm
+public import Wave3GStage5FibreBridgeCm
+public import Wave3GRealizedCRTViewCm
+public import Wave3GActualStoreCm
+
+@[expose] public section
 
 /-! End-to-end composition from `OpeningTrace` + post-Main continuation to
 `candidate.Exec`, and from per-member `MemberWitness`es to

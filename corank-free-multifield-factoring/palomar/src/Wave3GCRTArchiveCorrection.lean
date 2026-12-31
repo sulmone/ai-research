@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTArchiveResidue
-import PrintedPublicMatrixLayout
+module
+
+public import Wave3GCRTArchiveResidue
+public import PrintedPublicMatrixLayout
+import all PrintedPublicMatrixLayout
+
+@[expose] public section
 
 noncomputable section
 

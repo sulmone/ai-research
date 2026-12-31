@@ -1,6 +1,26 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5Cm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5Cm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalNarrowWideStageCm
+public import NarrowWideDirectRecoveryCm
+import all WideEnumeratedReachedPrefixCm
+import all WideReachedMainErasureCm
+import all WideReachedFixedPrefixCm
+import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all CofinalWinningPostNarrowCm
+import all CofinalWinningDriverCm
+import all WideMainJobQueueCm
+import all WideDirectSourceCm
+import all WideDirectFixedPrefixCm
+import all NarrowWideDirectRecoveryCm
+import all AuxiliaryFromPlanCm
+import all BoundedBatchCm
+import all CompactFactorReturnCm
+import all CompactSourceTemplateCm
+
+@[expose] public section
 
 /-! Section 5b of `TopHelperCm`:
 1. `wideRun_exact_split_afterMain`: proves `afterMain = cWideRef ++ midN` and `wideRun.Exec`
@@ -55,7 +75,7 @@ open Wave3GConcreteGoldenMasterCloseFinalNeonTopHelperCm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5Cm
 
 open private recovery from CofinalNarrowWideStageCm
-open private wide from NarrowWideDirectRecoveryCm
+open NarrowWideDirectRecoveryCm (wide)
 open private prefixLink from WideEnumeratedReachedPrefixCm
 open private copyReplies copy_reached queueLink from WideReachedMainErasureCm
 open private runExport export_reached from WideReachedFixedPrefixCm
@@ -65,7 +85,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 

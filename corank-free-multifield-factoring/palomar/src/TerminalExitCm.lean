@@ -1,6 +1,13 @@
-import TerminalRequestsCm
-import BitTapePackQueueLap
-import BitTapeRationalBranch
+module
+
+public import TerminalRequestsCm
+public import BitTapePackQueueLap
+public import BitTapeRationalBranch
+import all BitTapePackQueueLap
+import all BitTapeRationalBranch
+import all RelaxedTerminalQueueCm
+
+public section
 
 /-! Decode the terminal queue's final status and expose an early proper
 divisor in the binary encoding used by the batch. -/
@@ -27,7 +34,7 @@ inductive Extra where
   | digits | divisor | status
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.digits, .divisor, .status}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := TerminalRequestsCm.Tape ⊕ Extra
@@ -35,7 +42,7 @@ abbrev Tape := TerminalRequestsCm.Tape ⊕ Extra
 private def replyPort : TerminalRequestsCm.Tape := some (.inl (.inl .x))
 private def residentPort : TerminalRequestsCm.Tape := some (.inr .resident)
 
-def bank (terminal : Store TerminalRequestsCm.Tape Cell) (digits divisor status : List Cell) : Store Tape Cell
+@[expose] def bank (terminal : Store TerminalRequestsCm.Tape Cell) (digits divisor status : List Cell) : Store Tape Cell
   | .inl i => terminal i
   | .inr .digits => digits
   | .inr .divisor => divisor
@@ -205,10 +212,10 @@ def output (source : Store TerminalRequestsCm.Tape Cell) : Result N → Store Ta
   | .halted _ _ (.factor d _) _ => bank (eraseReply source) [] (Compact.bin d) []
   | .halted _ _ _ _ => bank (eraseReply source) [] [] [.bit false]
 
-def passed (v : View Tape Cell) : Bool :=
+@[expose] def passed (v : View Tape Cell) : Bool :=
   (v (.inr .status) == some (.bit true)) || (v (.inr .divisor)).isSome
 
-def rejected : Result N → Bool
+@[expose] def rejected : Result N → Bool
   | .done _ => false
   | .halted _ _ (.factor _ _) _ => false
   | .halted _ _ _ _ => true
@@ -234,7 +241,7 @@ theorem passed_eq (source : Store TerminalRequestsCm.Tape Cell) (o : Result N) :
       · exact (nonempty h).elim
       · rfl
 
-def price (c : Mount N) (W algCost : ℕ) (requests : List (List ℕ)) : ℕ :=
+@[expose] def price (c : Mount N) (W algCost : ℕ) (requests : List (List ℕ)) : ℕ :=
   TerminalRequestsCm.preparePrice requests + 1 +
     (RelaxedTerminalQueueCm.price c W algCost (AnchorBandBody.codeWidth requests)
       (AnchorBandBody.keys requests) + 1) + 1 + (5 * N.size + 14)

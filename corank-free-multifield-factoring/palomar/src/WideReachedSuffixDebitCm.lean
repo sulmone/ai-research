@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedTreeDebitCm
-import RetimedWideSameFieldRecurrenceCm
-import AuxiliaryRowRecurrence
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedTreeDebitCm
+public import RetimedWideSameFieldRecurrenceCm
+public import AuxiliaryRowRecurrence
+public import Batteries.Tactic.OpenPrivate
+import all AuxiliaryRowRecurrence
+import all LateAuxiliarySourceSupply
+
+@[expose] public section
 
 /-! The failure mass of the literal reached wide suffix. Lookup
 keeps the previously charged children and adds only the entered row. -/

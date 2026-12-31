@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedExpandedFieldCm
+module
+
+public import SelectedExpandedFieldCm
+
+@[expose] public section
 
 /-! A successful physical itinerary squares to the incoming square
 times the exact signed field atoms of the same selected rows. -/

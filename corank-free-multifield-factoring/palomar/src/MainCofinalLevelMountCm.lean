@@ -1,6 +1,11 @@
-import ProbePlanNumbersCm
-import MainActualLevelTapeCm
-import MainActualResidentDispatchCm
+module
+
+public import ProbePlanNumbersCm
+public import MainActualLevelTapeCm
+public import MainActualResidentDispatchCm
+import all MainActualLevelTapeCm
+
+public section
 
 /-! Open the saved Main rates on tape and install the uniform level
 selector and its numeric terminal and label bounds. -/
@@ -37,10 +42,10 @@ private def openFrame : T :=
 
 def program : T := .pair (.app (.lam openFrame) decode) .nil
 
-def query (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) : Input :=
+@[expose] def query (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) : Input :=
   ⟨q.N,a,b,1,q.positive,positive,lo,by omega⟩
 
-def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
+@[expose] def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
   MainActualLevelTapeCm.fee (query q a b positive lo)+100
 
 theorem mounted (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) (tail tag : T)

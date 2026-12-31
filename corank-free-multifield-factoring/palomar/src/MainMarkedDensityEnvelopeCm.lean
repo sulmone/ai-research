@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedRefCompare
-import Wave3GMainRetimedPairAt
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GMainRetimedRefCompare
+public import Wave3GMainRetimedPairAt
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRetimedPairAt
+
+@[expose] public section
 
 /-! A single envelope for the scalar references on the same marked
 Main strip, using the compared physical axes. -/

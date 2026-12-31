@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRoutedWidth
-import Wave3GMainNoiseLimit
-import Wave3GMainRetimedProgression
-import Wave3GMainRetimedMarkRoot
+module
+
+public import Wave3GMainRoutedWidth
+public import Wave3GMainNoiseLimit
+public import Wave3GMainRetimedProgression
+public import Wave3GMainRetimedMarkRoot
+import all Wave3GMainRetimedMarkRoot
+import all Wave3GTerminalLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedRadius

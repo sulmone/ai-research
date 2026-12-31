@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridReturnedNormCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainHybridReturnedNormCm
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedAnchorWitnessCm
+import all MainFloorReturnedParityCm
+
+@[expose] public section
 
 /-! Every stored rational factor in an actual returned Main word
 comes from the reached accepted report of that exact atom. -/

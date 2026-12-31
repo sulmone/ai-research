@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedArchiveLedgerAppendCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CorrectedArchiveLedgerAppendCm
+public import Batteries.Tactic.OpenPrivate
+import all CorrectedArchiveLedgerAppendCm
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+
+public section
 
 /-! Extract the reached bulk archive from the shell reply and append
 its corrected Survey frame. The unread shell-label tail stays out of

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedExpandedFieldCm
-import Wave3GCRTRecoveryPacketClock
-import Batteries.Tactic.OpenPrivate
+module
+
+public import SelectedExpandedFieldCm
+public import Wave3GCRTRecoveryPacketClock
+public import Batteries.Tactic.OpenPrivate
+import all BitArchiveProductCost
+
+@[expose] public section
 
 /-! Price the physical signed numerator and denominator leaf widths
 using the same actual absolute occurrence inventory. -/

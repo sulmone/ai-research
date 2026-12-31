@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSourceRepliesFencesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowSourceRepliesFencesCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowSourceRepliesFencesCm
+
+@[expose] public section
 
 /-! Preserve the source's actual lower and upper shell bounds on the
 same exclusive ticket fence used by the all-hit scan. -/

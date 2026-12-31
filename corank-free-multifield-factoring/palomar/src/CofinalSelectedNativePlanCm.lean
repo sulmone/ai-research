@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalExecutablePlanCm
-import CofinalScheduledWinsCm
+module
+
+public import CofinalExecutablePlanCm
+public import CofinalScheduledWinsCm
+
+@[expose] public section
 
 /-! The selected Wide literal and private queries share one index.
 The clock generation is independent of the modulus. -/

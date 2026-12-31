@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainPrivateGenusLimit
-import KalaiCompositeRow
+module
+
+public import MainPrivateGenusLimit
+public import KalaiCompositeRow
+import all MainPrivateGenusLimit
+import all KalaiCompositeRow
+
+@[expose] public section
 
 /-! Cardinality of any squaring-map fibre in `KalaiCompositeRow.Classes u v`
 is bounded by `MainPrivateGenusLimit.squareMapCard (u * v)`. -/

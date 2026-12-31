@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridNativeAlgebraicCm
-import LateInternalExecutedAlgebraic
+module
+
+public import MainHybridNativeAlgebraicCm
+public import LateInternalExecutedAlgebraic
+import all LateInternalExecutedAlgebraic
+
+@[expose] public section
 
 /-! Instantiate the published genus and combined gate confidence
 at the literal cutoffs of the corrected Main frame. -/

@@ -1,15 +1,20 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage34InstCloseCm
-import Wave3GConcreteGoldenPhysReadersCm
-import NarrowExactOrdinaryMissCm
-import NarrowReachedReportUnionCm
-import NarrowOrderedGroupDepthCm
-import NarrowLiveGroupedPacketReaderCm
-import NarrowOrderedPlanInstallCm
-import NarrowBulkCensusCoverageCm
-import BulkReportCutoffCm
-import Wave3GClosedAnalyticWitnessesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage34InstCloseCm
+public import Wave3GConcreteGoldenPhysReadersCm
+public import NarrowExactOrdinaryMissCm
+public import NarrowReachedReportUnionCm
+public import NarrowOrderedGroupDepthCm
+public import NarrowLiveGroupedPacketReaderCm
+public import NarrowOrderedPlanInstallCm
+public import NarrowBulkCensusCoverageCm
+public import BulkReportCutoffCm
+public import Wave3GClosedAnalyticWitnessesCm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteOpeningWiringCm
+
+@[expose] public section
 
 /-! Analytic Per-Band `reportGap` / Target-Miss Mean & Depth Bounds (`Blocker 3B` —
 `Wave3GConcreteGoldenOddNarrowLossCm`):
@@ -97,7 +102,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 39500
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 set_option linter.style.haveILetI false
 
 attribute [local irreducible]
@@ -132,7 +137,7 @@ private theorem factorsTree_injective : Function.Injective BitYPrivate.factorsTr
         (Prod.ext (BitYLocal.num_inj p) (BitYLocal.num_inj n)) (ih tail)
 
 private theorem indicator_eq_one_or_zero (P : Prop) :
-    indicator P = if P then (1 : ℝ) else 0 := rfl
+    indicator P = if P then (1 : ℝ) else 0 := by rfl
 
 private theorem indicator_nonneg (P : Prop) : 0 ≤ indicator P := by
   by_cases h : P <;> simp [indicator, h]

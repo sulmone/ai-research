@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHistoryCallbackCm
+module
+
+public import NarrowOddHistoryCallbackCm
+import all NarrowOddCertificateCommitCm
+
+@[expose] public section
 
 /-! Relate the actual reverse source journal to typed complete certificates,
 and construct the target commit trace in original target ticket order. -/

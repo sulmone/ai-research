@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedPairPhysicalCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedPairPhysicalCm
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The same physical marked axis also has the stronger spectral
 reserve required for the positive near pair. -/

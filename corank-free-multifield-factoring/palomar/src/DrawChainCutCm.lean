@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeDrawChain
-import BitTapeDrawBlock
+module
+
+public import BitTapeDrawChain
+public import BitTapeDrawBlock
+import all BitTapeDrawChain
+import all BitTapeDrawBlock
+
+@[expose] public section
 
 /-! Recover the actual stage boundary of a completed sequential run. -/
 namespace DrawChainCutCm

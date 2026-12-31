@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTPublicCm
+module
+
+public import ReachedNarrowCRTPublicCm
+
+@[expose] public section
 
 /-! The full reached Main descendant transcript depends on ordered
 endpoint norms, reached factor lists and the public callback bits. -/

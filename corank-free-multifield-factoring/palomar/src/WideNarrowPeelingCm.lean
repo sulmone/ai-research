@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideRelaxedAuxSourceCm
-import WideNarrowReceiptCm
-import HistoryDemandClosureCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideRelaxedAuxSourceCm
+public import WideNarrowReceiptCm
+public import HistoryDemandClosureCm
+public import Batteries.Tactic.OpenPrivate
+import all HistoryDemandClosureCm
+
+@[expose] public section
 
 /-! Substitute reached wide words first. Every surviving rational
 label comes from that actual word and is offered to the narrow
@@ -41,7 +46,7 @@ def Hit.receipt {N : ℕ} {c : Mount N} {occurrence : ℕ} (h : Hit c occurrence
   ⟨occurrence,h.ordinal,h.prime,.row h.word,.pair (ruleTree atomTree h.rule) .nil⟩
 
 theorem signed_exact {N : ℕ} {c : Mount N} {occurrence : ℕ} (h : Hit c occurrence) :
-    h.receipt.signed = WideAuxSignedCm.output occurrence h.ordinal h.prime (.row h.word : Outcome N Word) := rfl
+    h.receipt.signed = WideAuxSignedCm.output occurrence h.ordinal h.prime (.row h.word : Outcome N Word) := by rfl
 
 theorem factor_origin {N : ℕ} {c : Mount N} {occurrence : ℕ} (h : Hit c occurrence) {p : ℕ} {n : ℤ}
     (seen : (.inl (.prime p),n) ∈ h.rule.2) :

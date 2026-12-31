@@ -1,15 +1,26 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteAdmittedUnpackCm
-import Wave3GConcreteOpeningWiringCm
-import Wave3GConcreteGoldenStage2InstCm
-import Wave3GConcreteGoldenStage2ReadyCm
-import Wave3GConcreteGoldenStage3InstCm
-import Wave3GConcreteGoldenStage4InstCm
-import Wave3GConcreteGoldenOddNarrowReachCm
-import Wave3GConcreteGoldenStage3ExecPackCm_draft
-import Wave3GConcreteGoldenStage4ExecPackCm_draft
-import Wave3GConcreteGoldenExecInstCm_draft
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteAdmittedUnpackCm
+public import Wave3GConcreteOpeningWiringCm
+public import Wave3GConcreteGoldenStage2InstCm
+public import Wave3GConcreteGoldenStage2ReadyCm
+public import Wave3GConcreteGoldenStage3InstCm
+public import Wave3GConcreteGoldenStage4InstCm
+public import Wave3GConcreteGoldenOddNarrowReachCm
+public import Wave3GConcreteGoldenStage3ExecPackCm_draft
+public import Wave3GConcreteGoldenStage4ExecPackCm_draft
+public import Wave3GConcreteGoldenExecInstCm_draft
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteOpeningWiringCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all PrivateThenSetupCm
+import all GroupedAuxAfterMainCm
+import all MainCofinalNoiseMountCm
+import all NarrowOddHitSelectCm
+import all RelaxedTerminalReaderCm
+
+@[expose] public section
 
 /-! Concrete Physical Stage 2–4 Coin Readers, Depth Caps, & `Stage34ExecInstBundle` Bridge
 (`Wave3GConcreteGoldenPhysReadersCm`):
@@ -100,7 +111,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 39500
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 
 attribute [local irreducible]
   Wave3GExactAuxDegree.degree
@@ -295,7 +306,7 @@ theorem concreteMainJobOf_y_irrel
     (a : (CofinalIdealPrivatePrefixCm.Result × Option CofinalRetimedFieldLawCm.Raw) × SetupTailOut) :
     concreteMainJobOf rh grh column privateRates k odd hfit4 hgood lo hi y₁ a =
       concreteMainJobOf rh grh column privateRates k odd hfit4 hgood lo hi y₂ a :=
-  rfl
+  by rfl
 
 /-- Canonical `Record (u * v)` decoder inverting `frame lo hi` via `Function.invFun`. -/
 def canonicalDecodeRec {N : ℕ} (lo hi : ℕ) : T → Record N :=
@@ -829,7 +840,7 @@ theorem buildStage4ConcreteLedger_irrel_ready
     buildStage4ConcreteLedger big₂ setupOut body columns₂ countCall ready₂ hCost₂
       erasure wideItems ms pastItems frontItems aux ctx lo hi rowCount peelLimit
       report original mask hLatch hShape hActualMask hPeelFits mainCert wideCert narrowCert :=
-  rfl
+  by rfl
 
 /-- Direct `Stage34ExecInstBundle.hRefEq` discharge: if `cfg.ledgerExtract` extracts `some l`
 agreeing with `buildStage4ConcreteLedger` at any single witness `(big₀, columns₀, ready₀, hCost₀)`,

@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupArchiveWidthCm
-import NarrowGroupedStripChronologyCm
-import NarrowAggregateFieldWidthCm
-import WideSetupArchiveWidthRateCm
+module
+
+public import NarrowGroupArchiveWidthCm
+public import NarrowGroupedStripChronologyCm
+public import NarrowAggregateFieldWidthCm
+public import WideSetupArchiveWidthRateCm
+
+@[expose] public section
 
 /-! Retain the measured widths in the original grouped setup ledger,
 then charge the complete serialized archive at the actual field count. -/

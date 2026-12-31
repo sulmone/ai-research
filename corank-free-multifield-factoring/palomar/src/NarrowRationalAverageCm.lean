@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusCensorCm
-import FifthOwnRationalPopulation
+module
+
+public import NarrowCensusCensorCm
+public import FifthOwnRationalPopulation
+import all FifthOwnRationalPopulation
+
+@[expose] public section
 
 /-! Bound the total number of rational survivors across one complete
 address window. The cofactor and denominator determine the offset

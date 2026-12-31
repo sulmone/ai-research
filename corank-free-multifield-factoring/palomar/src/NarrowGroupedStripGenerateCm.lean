@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripRationalTranscriptCm
-import NarrowGroupedStripCleanupCm
+module
+
+public import NarrowGroupedStripRationalTranscriptCm
+public import NarrowGroupedStripCleanupCm
+
+@[expose] public section
 
 /-! Feed the actual grouped rational scan directly into its typed
 census. This includes clipped addresses with more raw hits than

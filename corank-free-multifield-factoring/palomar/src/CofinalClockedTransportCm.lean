@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalClockedBoundedCm
-import CofinalWinningClosureCm
-import CofinalWinningWalkCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalClockedBoundedCm
+public import CofinalWinningClosureCm
+public import CofinalWinningWalkCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalWinningClosureCm
+import all CofinalClockedBoundedCm
+
+@[expose] public section
 
 /-! Charge the winning finite trace against the selected physical clock. -/
 noncomputable section

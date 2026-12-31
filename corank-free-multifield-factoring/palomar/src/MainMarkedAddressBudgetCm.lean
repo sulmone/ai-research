@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRationalCellsCm
-import MainMarkedReferenceGrowthCm
-import Wave3GMainFloorCloseCells
-import Wave3GMainRoutedPoint
+module
+
+public import MainMarkedRationalCellsCm
+public import MainMarkedReferenceGrowthCm
+public import Wave3GMainFloorCloseCells
+public import Wave3GMainRoutedPoint
+
+@[expose] public section
 
 /-! Both rational address exceptions for the actual regular marked
 Main frame have small mass on the original uniform address average. -/

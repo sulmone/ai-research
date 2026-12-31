@@ -1,43 +1,54 @@
-# Palomar Archive Package: Unconditional Complete Integer Factorisation at $C_m$ (`Lean 4.36.0`)
+# Unconditional Complete Integer Factorisation at the Coppersmith Coefficient ($C_m = 1.901883612\dots$)
 
-Target theorem: `OneNorm.completeFactorisation` in [`Solution.lean`](Solution.lean), verified against the standalone Mathlib-only [`Challenge.lean`](Challenge.lean) under Lean `v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`).
+Lean `v4.36.0` (`module`-system) formalization of `OneNorm.completeFactorisation` proving unconditional complete integer factorisation for every binary integer $N \ge 2$ in expected randomized bit time
+$$
+\mathbb{E}[T_N] \le \exp\!\left((C_m + \varepsilon)(\log N)^{1/3}(\log\log N)^{2/3}\right),
+\qquad
+C_m = \left(\frac{92 + 26\sqrt{13}}{27}\right)^{1/3} = 1.9018836118648394\dots
+$$
+by a single finite probabilistic multitape Turing machine, discharging both the Riemann Hypothesis and primitive Dirichlet GRH via Lean `v4.36.0` `module`-ported `grh-compact-436`.
 
-## Contents
+- **Paper:** [hexagon:2612.03591v2](https://hexagonmath.org/abs/2612.03591)
+- **Canonical Standalone Lake Repository:** [sulmone/unconditional-factorisation-cm@cd8ef6bc](https://github.com/sulmone/unconditional-factorisation-cm/tree/cd8ef6bc5a29e7eb3c49e9a2952375e798899d2e) (this `palomar/` folder mirrors that exact commit)
+- **Official Palomar Mechanical Verification:** [`PalomarRegistry/PalomarSubmission` Run `52564874238`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52564874238) (`status: "pass"`, `challenge.trust_level: "high"`, **all 3 independent kernels passed**: Lean kernel / `lake comparator`, `con-ron v4.37.0-rc2`, and `nanoda`; archived in [palomar-mechanical-report.json](palomar-mechanical-report.json) and summarized in [RECEIPT.md](RECEIPT.md); awaiting Palomar editorial review)
+- **Release `6.0.0` Archive:** [sulmone/ai-research tag `6.0.0`](https://github.com/sulmone/ai-research/releases/tag/6.0.0)
+- **Comparator Target:** `OneNorm.completeFactorisation` in [Solution.lean](Solution.lean) against standalone Mathlib-only [Challenge.lean](Challenge.lean) (`202` lines, `7,426` bytes; configured in [comparator.json](comparator.json)).
 
-- `Challenge.lean` (MIT, adapted from Adam Brown's `CompleteFactorisation20261216`; see `LICENSE-MIT`): standalone Mathlib-only specification of `OneNorm.completeFactorisation` at Coppersmith's constant $C_m = ((92 + 26\sqrt{13})/27)^{1/3} = 1.9018836118648394\dots$ with both analytic premises (`RH` and primitive Dirichlet `GRH`) removed.
-- `Solution.lean` (`Apache-2.0 AND MIT`): unconditional proof of `OneNorm.completeFactorisation` importing `FinalComposition.lean` (`completeFactorisation_coppersmith_unconditional`), which composes `Wave3GConditionalClosureCm.completeFactorisation_coppersmith_conditional` (`src/`) with `UnconditionalBridgeAdapter.lean` (`Main.riemannHypothesis` and `GrhBridge436.primitiveDirichletGRH`).
-- `lean-toolchain` (`leanprover/lean4:v4.36.0`) & `LICENSE-MIT` (Adam Brown MIT license for adapted interface/modules).
-- `comparator.json` & `formalization.yaml`: four-key Palomar comparator configuration and `v0.4` formalization metadata.
-- `PalomarShapeAudit.lean`, `ReleaseAudit.lean`, `release-inside.sh`: independent dual-environment expression-shape comparator, full transitive private-import environment and axiom auditor, and offline runner.
-- `shape-audit.json`, `release-audit.json`, `RECEIPT.md`, `replay-pass1.log`, `replay-pass2.log`: machine-generated verification artifacts from the two air-gapped Bubblewrap replays and `leanchecker Solution`.
-- `src/`: all `1999` first-party Lean `4.36.0` source modules:
-  - `1973` transitive closure modules above the pinned base (`928` replayed from source in Pass 1 and Pass 2 with `100%` matching `.olean` SHA-256 digests + `1045` pre-audited Wave 3C–3G closure modules), plus
-  - `26` first-party Links 1–4, machine-port, and bridge modules (`ParsevalPrimeStrip.lean`, `Link1DeterminantPairs.lean`, `BezoutSublatticeEquidist.lean`, `DiscreteGaussianPoisson.lean`, `BoundedMultiplicitySmooth.lean`, `PaleyZygmundBoosting.lean`, `ArcsBoundApache.lean`, `ChallengeShapeAudit.lean`, `GrhBridge436.lean`, etc.).
+## Verification Summary (Official Palomar 3-Kernel Run & Local Audits)
 
-## External Upstream Dependencies (Not Vendored in `src/`)
+Verified from a 100% cold build on Palomar's official `palomar-namespace-16x32-v1` runner ([Run `52564874238`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52564874238), `4h57m49s` total, `0` errors, `0` OOM kills) using Lean `v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) and Mathlib `v4.36.0` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`):
 
-Rebuilding `Solution.lean` from cold scratch on an external host requires the three pinned upstream Lean `4.36.0` repositories alongside `src/`:
-1. **Lean `v4.36.0` & Mathlib 4** (`leanprover/lean4:v4.36.0`, commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, Apache-2.0).
-2. **Adam Brown, `CompleteFactorisation20261216`** (commit `1579061e78f399910ec944f75ad725a1e97ef60c`, MIT; `AGPL-3.0` `ArcsBound.lean` is retired and replaced by our clean-room Apache-2.0 `src/ArcsBoundApache.lean`).
-3. **`grh-compact-436`** (commit `db0584906129144754909eff9b5b18932b5c78e2`, building on `lsernau/grh-lean`, Apache-2.0; bridged by `src/GrhBridge436.lean`).
+| Check | Result |
+|---|---|
+| Official Palomar `solution-build` (`35,662` jobs, cold build) | **Pass** (`10,326.2s`, peak `21.49 GB`, `0` OOM kills) |
+| Official Palomar `solution-export` (`leanexport`, `379,464` decls) | **Pass** (`402.0s`, peak `19.29 GB`, `9.44 GB` export) |
+| Official Palomar `comparator` (`lake comparator` + Lean kernel) | **Pass** (`5,605.0s`, peak `25.93 GB`, `0` OOM kills; `challenge.trust_level: "high"`) |
+| Official Palomar `second-kernel` (`con-ron v4.37.0-rc2 --jobs=2 --verified`) | **Pass** (`332.9s`, peak `7.77 GB`, binary SHA-256 `ef724495…`) |
+| Official Palomar `nanoda` (`nanoda_bin`, third independent kernel) | **Pass** (`1,011.0s`, peak `13.45 GB`) |
+| `grh-compact-436` (`module` port) | `794 / 794` (`100%`), `leanchecker Main` exit `0`, `leanchecker GrhBridge436` exit `0`, strictly `[propext, Classical.choice, Quot.sound]` |
+| `cm-palomar/src` + top-level (`module` port) | `1,999 / 1,999` `src/` + `5 / 5` top-level (`100%`, `0` failed, `0` panics under `LEAN_ABORT_ON_PANIC=1`) |
+| `PalomarShapeAudit.lean` ([`shape-audit.json`](shape-audit.json)) | Exit `0`, strict `ConstantInfo` equality (`shape_matches: true`), `solution_axioms: ["propext", "Classical.choice", "Quot.sound"]` |
+| `ReleaseAudit.lean` ([`release-audit.json`](release-audit.json)) | `20,247` modules (`.private`), `1,170,210` constants, `231,520` project theorem roots (`project_theorems_three_axioms_only: true`, `0` violations), `apache_arcs_only: true`, strictly `["propext", "Classical.choice", "Quot.sound"]` |
+| Palomar source preflight (`cm-palomar` + `grh-compact-436`) | `2,800 / 2,800` `.lean` files have `module` headers, max `5,823` lines ($\le 10{,}000$), `0` symlinks, `0` `sorry` outside `Challenge.lean` |
 
-## Verification Summary
-
-- **Lean toolchain:** `leanprover/lean4:v4.36.0` (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`)
-- **Two-pass air-gapped `.olean` replay (`bwrap --unshare-all --clearenv`):** `928/928` replayed closure modules bit-identical (`SHA-256` match `100%`) across `1973` closure modules (`1045` pre-audited base `.olean`s)
-- **`leanchecker Solution`:** exit `0`
-- **`PalomarShapeAudit.lean` (`shape-audit.json`):** `shape_matches: true`, axioms `["propext", "Classical.choice", "Quot.sound"]` (normalizing Lean 4.36 per-module deduplicated compiler helpers `_proof_*` / `match_*` while recursively checking exact universe parameters, types, and definition ASTs)
-- **`ReleaseAudit.lean` (`release-audit.json`):**
-  - `strict_environment_passed: true`, `release_ready: true`
-  - `imported_modules: 20247`
-  - `environment_constants: 1168919` (`private_names: 228768`)
-  - `project_theorem_count: 230289` (`project_theorems_three_axioms_only: true`, `0` violations)
-  - `apache_arcs_only: true` (`retired_arcs_modules: []`, `0` `AGPL-3.0`)
-
-## Offline Candidate Replay
-
-Inside an air-gapped container with the pinned Lean `4.36.0` toolchain, Mathlib package paths, and compiled upstream dependency objects (`grh-compact-436`, Brown's MIT single-field objects with `ArcsBoundApache.lean`, and compiled `src/` objects):
+## Rebuilding Locally via Lake
 
 ```bash
-bash release-inside.sh /path/to/new-output "$mathlib_paths" "$solution_object_paths" /path/to/verified-packages
+lake exe cache get
+lake build Solution
 ```
+
+## Dependencies
+
+Pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json):
+1. **Mathlib 4** (`v4.36.0`, `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`)
+2. **GRH** ([`sulmone/grh-compact-436-module@f2e4f0a9`](https://github.com/sulmone/grh-compact-436-module/tree/f2e4f0a928bc50ead54baa654fef4b4626cc5ecd), Lean `4.36.0` `module` port, Apache-2.0)
+3. **OneNormFactorisation** ([`sulmone/one-norm-factorisation-lib@ff84faef`](https://github.com/sulmone/one-norm-factorisation-lib/tree/ff84faef37d977f91f8245581d280a3f6c7d134e), library-only Apache-2.0 + MIT base derived from Adam Brown's `CompleteFactorisation20261216@1579061e78f399910ec944f75ad725a1e97ef60c`, incorporating MIT kernel-replay fixes in `DZ436/P0127.lean` & `DZ436/P0379.lean` from `a8955ed640`, a private-proof kernel-replay fix in `DZ436/P0305.lean`, and Apache-2.0 `arcs-apache/ArcsBoundApache.lean` replacing AGPL `ArcsBound.lean`)
+
+Note: `src/ArcsBoundApache.lean` is archived verbatim for provenance alongside `OneNormFactorisation`'s `ProofArcsBoundApache` and is omitted from `CmSrc.roots` in `lakefile.toml` to avoid duplicate module ownership.
+
+## License
+
+Dual-licensed `Apache-2.0 AND MIT`:
+- [Challenge.lean](Challenge.lean) and adapted interface declarations in [Solution.lean](Solution.lean): MIT (Copyright (c) 2026 Adam Brown; see [LICENSE-MIT](LICENSE-MIT) and [NOTICE](NOTICE)).
+- All unconditional closure proofs and supporting modules: Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).

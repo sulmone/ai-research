@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddBulkDictionaryCm
-import CofinalNarrowIdealCoverCm
+module
+
+public import NarrowOddBulkDictionaryCm
+public import CofinalNarrowIdealCoverCm
+
+@[expose] public section
 
 /-! The signed archive combination clears every excess ideal
 coordinate, with an exact parity criterion for repeated attachments

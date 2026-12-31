@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRecognitionDebitCm
+module
+
+public import MainMarkedRecognitionDebitCm
+
+@[expose] public section
 
 /-! Add the exact exceptional-prime mask to a reached Main child
 failure mask while retaining the original marked field measure. -/

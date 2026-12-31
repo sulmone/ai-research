@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenCost
+module
+
+public import Wave3GPrivateTenCost
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenPhysical
@@ -38,7 +42,7 @@ private theorem pricing (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) :
     let n := (usable mask i).card
     have tpos : 0<t := Nat.cast_pos.mpr (size i.1).2.2.2.1
     have apos : 0<a := by dsimp [a,lowEdge]; positivity
-    have a1 : (1:ℝ)≤a := Nat.cast_le.mpr (Nat.one_le_pow _ _ (by decide))
+    have a1 : (1:ℝ)≤a := by dsimp [a, lowEdge]; exact_mod_cast Nat.one_le_pow _ _ (by decide : 0 < 2)
     have Lpos : 0<L := log_pos (by linarith only [a1])
     have s1 : 1 ≤ i.2.val := (by decide : 1≤4).trans (cut i).1
     have E : (2:ℝ)*a=2^i.2.val := by

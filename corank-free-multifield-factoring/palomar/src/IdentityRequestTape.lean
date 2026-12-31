@@ -1,5 +1,11 @@
-import BitTapeMerge
-import BitTapeRank
+module
+
+public import BitTapeMerge
+public import BitTapeRank
+import all BitTapeMerge
+import all BitTapeRank
+
+@[expose] public section
 
 /-! Convert one occurrence per dictionary key into a request whose
 source and destination keys agree. The dictionary is low-bit-first. -/

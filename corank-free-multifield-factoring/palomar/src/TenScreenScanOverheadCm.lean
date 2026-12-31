@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenGatePriceCm
-import TenScreenNumericPriceCm
-import BitTapePrivateScreens
+module
+
+public import TenScreenGatePriceCm
+public import TenScreenNumericPriceCm
+public import BitTapePrivateScreens
+import all BitTapePrivateScreens
+import all ConfigurablePrivateScreensCm
+
+@[expose] public section
 
 /-! Polynomial work for the tape operations surrounding an actual
 ten-window report, including the saved packet and the checked reply. -/

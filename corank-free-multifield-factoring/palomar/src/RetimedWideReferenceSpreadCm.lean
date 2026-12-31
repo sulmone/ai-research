@@ -21,9 +21,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+module
 
-import RetimedWideRadiusSpreadCm
-import Wave3GMainFloorCalibration
+public import RetimedWideRadiusSpreadCm
+public import Wave3GMainFloorCalibration
+
+@[expose] public section
 
 /-! Compare the exact retimed point references within one tagged
 fibre. The comparison is polynomial in the input logarithm. -/
@@ -154,7 +157,7 @@ theorem actual (rh : RiemannHypothesis) {β W Yc dc K : ℝ}
       (by change j≤20*rootScale N; linarith only [indexU,root0.le])
       (by change H N≤20*Y; linarith only [YL,Ypos])
       (YU.trans (le_mul_of_one_le_left w0 (by norm_num)))
-    have rewrite : j*Y=log ((⌊X z⌋₊:ℝ)/1) := div_mul_cancel₀ _ Ypos.ne'
+    have rewrite : j*Y=log ((⌊X z⌋₊:ℝ)/((1:ℕ):ℝ)) := div_mul_cancel₀ _ Ypos.ne'
     have beta : FixedContentBand.beta e ⌊X z⌋₊ 1≤1 := by
       change SmoothRatios.saddle e (j*Y)≤1 at betaU
       rw [rewrite] at betaU

@@ -1,5 +1,11 @@
-import PrivateRadixTableCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateRadixTableCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateRadixCompletionCm
+import all PrivateRadixCompletionCm
+
+public section
 
 /-! Install a sorted completion table from the very same observations
 that issued the lookup tickets. The archive is read once for queries. -/
@@ -9,10 +15,10 @@ namespace InstalledPrivateRadixMaskCm
 open BitTape BitTape.Packing
 open SparseSequentialJoin (attach)
 open PrivateRadixQueriesCm (PrivateRow Cap primes keys)
-open PrivateRadixCompletionCm (observed mask)
+open PrivateRadixCompletionCm (observed mask encoded)
 open PrivateCompletionRegroupCm (groupedReplies decoded)
 open PrivateCompletionMaskCm (Certificate covered)
-open private queriesLink join joinLink regroupLink eraseRequest decoded_mask encoded from PrivateRadixCompletionCm
+open private queriesLink join joinLink regroupLink eraseRequest decoded_mask from PrivateRadixCompletionCm
 
 set_option maxRecDepth 31000
 set_option maxHeartbeats 850000
@@ -21,7 +27,7 @@ abbrev Core := PrivateRadixCompletionCm.Tape
 abbrev Table := PrivateRadixTableCm.Tape
 abbrev Tape := Core ⊕ Table
 
-def bank (m : Store Core Cell) (s : Store Table Cell) : Store Tape Cell
+@[expose] def bank (m : Store Core Cell) (s : Store Table Cell) : Store Tape Cell
   | .inl i => m i
   | .inr (.inr .observations) => []
   | .inr (.inr .copy) => []
@@ -70,24 +76,24 @@ private def regroup := mainLink.subcall (regroupLink.subcall PrivateCompletionRe
 
 def block := ((query.seq prepareTable).seq lookupTape).seq regroup
 
-def input (m : Store Cap Cell) (w : ℕ) (certs : List Certificate) :=
+@[expose] def input (m : Store Cap Cell) (w : ℕ) (certs : List Certificate) :=
   bank (PrivateRadixCompletionCm.input m w []) (PrivateRadixTableCm.input w certs [])
 
-def output (m : Store Cap Cell) (w last : ℕ) (certs : List Certificate) (rs : List PrivateRow) :=
+@[expose] def output (m : Store Cap Cell) (w last : ℕ) (certs : List Certificate) (rs : List PrivateRow) :=
   let ids := keys (rs.map primes) 0
   bank (PrivateRadixCompletionCm.output m w last (PrivateRadixTableCm.table w certs rs.length) rs (covered certs))
     (PrivateRadixTableCm.output w certs ids rs.length)
 
-def maskSlot : Tape := .inl PrivateRadixCompletionCm.maskSlot
+@[expose] def maskSlot : Tape := .inl PrivateRadixCompletionCm.maskSlot
 
-def exactPrice (w M : ℕ) (certs : List Certificate) (rs : List PrivateRow) :=
+@[expose] def exactPrice (w M : ℕ) (certs : List Certificate) (rs : List PrivateRow) :=
   let ids := keys (rs.map primes) 0
   let table := PrivateRadixTableCm.table w certs rs.length
   let found := groupedReplies (observed (covered certs) rs) 0
   PrivateRadixQueriesCm.price rs w M + 1 + PrivateRadixTableCm.price w M certs ids rs.length + 1 +
     Lookup.price w 1 ids.length table.length + 1 + PrivateCompletionRegroupCm.price w found
 
-def bound (w M : ℕ) (certs : List Certificate) (rs : List PrivateRow) :=
+@[expose] def bound (w M : ℕ) (certs : List Certificate) (rs : List PrivateRow) :=
   let n := rs.length
   let q := (keys (rs.map primes) 0).length
   PrivateRadixQueriesCm.price rs w M + PrivateRadixTableCm.price w M certs (keys (rs.map primes) 0) n +

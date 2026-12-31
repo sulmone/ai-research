@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainChildDeletionMomentCm
-import MainMarkedReaderIterationCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainChildDeletionMomentCm
+public import MainMarkedReaderIterationCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The root child reader on a genuine key is the counted inner reader
 from the reached Main iteration, at the same depth and slope. -/

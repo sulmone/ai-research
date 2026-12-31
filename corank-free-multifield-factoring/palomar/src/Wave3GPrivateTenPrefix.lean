@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenWindows
-import MainPrivatePrefixCount
+module
+
+public import Wave3GPrivateTenWindows
+public import MainPrivatePrefixCount
+import all MainPrivatePrefixCount
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenPrefix

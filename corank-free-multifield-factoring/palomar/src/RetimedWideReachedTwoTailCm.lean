@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOrdinaryTwoTailCm
-import RetimedWideRationalCertificatesCm
+module
+
+public import RetimedWideOrdinaryTwoTailCm
+public import RetimedWideRationalCertificatesCm
+
+@[expose] public section
 
 /-! Both ordinary-count deviations at the exact reached source and
 internal cutoffs, at the weighted child-recurrence seed. -/

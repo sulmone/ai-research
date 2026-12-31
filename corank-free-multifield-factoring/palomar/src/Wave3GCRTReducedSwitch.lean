@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTEndpointCertificate
-import Wave3GCRTItineraryPort
+module
+
+public import Wave3GCRTEndpointCertificate
+public import Wave3GCRTItineraryPort
+
+@[expose] public section
 
 noncomputable section
 

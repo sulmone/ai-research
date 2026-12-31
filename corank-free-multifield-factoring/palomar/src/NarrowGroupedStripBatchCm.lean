@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripAlgebraicTranscriptCm
-import NarrowGroupedStripGenerateCm
+module
+
+public import NarrowGroupedStripAlgebraicTranscriptCm
+public import NarrowGroupedStripGenerateCm
+
+@[expose] public section
 
 /-! Assemble per-field reached algebraic reads into the typed grouped
 queue, using the exact clipped census from the reached rational scan. -/

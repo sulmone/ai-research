@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideSetupReplyBoundCm
-import FreshAuxProbeMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideSetupReplyBoundCm
+public import FreshAuxProbeMountCm
+public import Batteries.Tactic.OpenPrivate
+import all AddressPoolCm
+import all LiveSharedPoolCm
+import all FreshAuxProbeMountCm
+
+@[expose] public section
 
 /-! Keep the measured Wide row through the physical one-field archive
 append and expose it at the actual fresh setup ledger port. -/

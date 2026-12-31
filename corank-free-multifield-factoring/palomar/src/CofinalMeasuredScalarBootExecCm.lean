@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalRecoveryBootExecCm
-import CofinalWinningMeasuredBootCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalRecoveryBootExecCm
+public import CofinalWinningMeasuredBootCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalRecoveryBootExecCm
+import all CofinalWinningMeasuredBootCm
+public import CofinalWinningRecoveryBootCm
+import all CofinalWinningRecoveryBootCm
+
+public section
 
 /-! Match the scalar-only boot after the measured radix initializer.
 The copied modulus keeps its original bit width, and `scalarAcc` is
@@ -15,7 +23,8 @@ open TreeIO (tape)
 open CofinalPrepareReceiptsCm (Tape)
 open CofinalWinningRecoveryBootCm (Port Full original scalarWidth scalarMod productMod rationalMod scalarAcc)
 open CofinalRecoveryBootExecCm (write here away constantState ConstantBlank constant_reached expose)
-open private publicAt scratch padPort padLink constant from CofinalWinningRecoveryBootCm
+open CofinalWinningRecoveryBootCm (publicAt constant)
+open private scratch padPort padLink from CofinalWinningRecoveryBootCm
 open private width link select seedSelect seedLink decodeSeedPort decodeSeedLink
   seedProject moveSeed decodeSeed clearSeed inner from CofinalWinningMeasuredBootCm
 open private copy_exec copy_modulus from CofinalRecoveryBootExecCm
@@ -27,7 +36,7 @@ set_option synthInstance.maxSize 176000
 
 local instance : DecidableEq Full := Classical.decEq _
 
-def numericState (s : Store Full Cell) (N seedA : ℕ) :=
+@[expose] def numericState (s : Store Full Cell) (N seedA : ℕ) :=
   let w := write s (publicAt scalarWidth) (tape (num N.size))
   let u := write w (publicAt scalarAcc) (Pick.Scalar.num N.size seedA)
   let d := write u (publicAt scalarMod) (Compact.bin N)

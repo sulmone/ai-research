@@ -1,10 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedFixedExportRateCm
-import WideReachedPrefixClockCm
-import WideDirectQueueEnvelopeCm
-import WideDirectArchiveRoomsCm
-import WideDirectFixedPrefixCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedFixedExportRateCm
+public import WideReachedPrefixClockCm
+public import WideDirectQueueEnvelopeCm
+public import WideDirectArchiveRoomsCm
+public import WideDirectFixedPrefixCm
+public import Batteries.Tactic.OpenPrivate
+public import WideSignedFormatterWidthCm
+
+@[expose] public section
 
 /-! Rate transfer for the one fixed wide-prefix program, using the
 measured target count and serialized size premises. -/
@@ -18,7 +23,7 @@ open CappedPrivateDescendantDemandCm (Record)
 open WideReachedQueueArchiveCm (items)
 open WideReachedQueueBookCm (reader)
 open WideDirectQueueEnvelopeCm (maximum_le_of_reads)
-open private rowRate from WideSignedFormatterWidthCm
+open WideSignedFormatterWidthCm (rowRate)
 
 set_option maxRecDepth 24000
 set_option maxHeartbeats 5000000

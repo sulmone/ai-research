@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTCommitRulesCm
-import PairedBandOrdinalCm
-import PairedArchiveParityOrdinalCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTCommitRulesCm
+public import PairedBandOrdinalCm
+public import PairedArchiveParityOrdinalCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedNarrowCRTCommitRulesCm
+
+@[expose] public section
 
 /-! Match the exact native dense commit to consecutive source and bulk
 public archives, preserving the certificate order and skipped targets. -/

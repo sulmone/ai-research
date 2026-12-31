@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedRationalPortCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedRationalPortCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedRationalPortCm
+public import SolverSignedJoinCm
+import all SolverSignedJoinCm
+
+public section
 
 /-! Continue from the original matrix reply after an independently
 mounted solver. The reply remains in its shared physical slot. -/

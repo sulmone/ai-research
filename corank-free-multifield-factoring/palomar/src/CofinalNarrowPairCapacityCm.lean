@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNarrowHistoryOrdinalCm
-import CofinalStockTicketCapacityCm
+module
+
+public import CofinalNarrowHistoryOrdinalCm
+public import CofinalStockTicketCapacityCm
+
+@[expose] public section
 
 /-! Count the successful native narrow pairs by their actual target
 keys. The descending disjoint band intervals preserve uniqueness. -/

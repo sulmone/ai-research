@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveNormalizationCm
-import Wave3GMainRetimedRefCompare
-import Wave3GMainRetimedSite
+module
+
+public import MainMarkedOctaveNormalizationCm
+public import Wave3GMainRetimedRefCompare
+public import Wave3GMainRetimedSite
+
+@[expose] public section
 
 /-! The same ordinary marked site gives a lower anchor comparison
 for the measured parent count on the actual frame. -/

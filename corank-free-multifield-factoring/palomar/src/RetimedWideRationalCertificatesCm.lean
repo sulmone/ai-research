@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideGridProbabilityCm
-import RetimedWideCarrierCm
-import RetimedWideOrdinaryGeometryCm
-import Link1AcceptedClosure
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedWideGridProbabilityCm
+public import RetimedWideCarrierCm
+public import RetimedWideOrdinaryGeometryCm
+public import Link1AcceptedClosure
+public import Batteries.Tactic.OpenPrivate
+import all RetimedWideCarrierCm
+
+@[expose] public section
 
 /-! Source and internal rational environments at their reached
 retimed endpoints, including numeric reference floors and grid debt. -/

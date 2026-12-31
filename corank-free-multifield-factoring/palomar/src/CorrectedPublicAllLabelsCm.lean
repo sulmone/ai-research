@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedIndexedPublicScanCm
-import CompactIndexedShellAllLabelsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CorrectedIndexedPublicScanCm
+public import CompactIndexedShellAllLabelsCm
+public import Batteries.Tactic.OpenPrivate
+import all CorrectedIndexedPublicScanCm
+import all CompactIndexedShellAllLabelsCm
+import all BandShellLabelQueueCm
+
+public section
 
 /-! Specialize the corrected occurrence scan to the shell runner
 that visits every released label up to its first accepted bulk row. -/

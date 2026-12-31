@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenReachedArray
+module
+
+public import Wave3GPrivateTenReachedArray
+import all Wave3GPrivateTenMask
+import all Wave3GPrivateTenCovered
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenDescendants

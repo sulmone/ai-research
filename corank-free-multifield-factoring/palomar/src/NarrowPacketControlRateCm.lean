@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowChronologicalGroupFramesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowChronologicalGroupFramesCm
+public import Batteries.Tactic.OpenPrivate
+public import NarrowFieldPacketRequestsCm
+import all NarrowFieldPacketRequestsCm
+
+public section
 
 /-! Price the actual source and two parity packet split, retaining both
 the physical per-packet room and actual chronological field count. -/
@@ -17,7 +23,7 @@ set_option autoImplicit false
 set_option maxRecDepth 35000
 set_option maxHeartbeats 6300000
 
-def area (U : ℕ) := 4*U+8
+@[expose] def area (U : ℕ) := 4*U+8
 
 def rowBound (U : ℕ) :=
   16*area U+TreeIO.cubic sourceCode (80*area U+180)+TreeIO.cubic bulkCode (80*area U+180)+

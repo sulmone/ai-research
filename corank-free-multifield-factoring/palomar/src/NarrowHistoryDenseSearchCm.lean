@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryDenseCleanCm
+module
+
+public import NarrowHistoryDenseCleanCm
+
+@[expose] public section
 
 /-! Dispatch actual history windows and publish their target requests
 before invoking the reached paid producer. Commit into the shared

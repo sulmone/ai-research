@@ -1,5 +1,9 @@
-import MainCofinalLevelMountCm
-import MainActualFloorPacketCm
+module
+
+public import MainCofinalLevelMountCm
+public import MainActualFloorPacketCm
+
+public section
 
 /-! Install the uniform level closure and exact ordinary-floor packet
 into the original settled field key. The field and probe book stay
@@ -23,7 +27,7 @@ set_option maxHeartbeats 4900000
 
 variable {N k : ℕ}
 
-def resident (a : Setting k N) (numeric probes : T) : Setting k N :=
+@[expose] def resident (a : Setting k N) (numeric probes : T) : Setting k N :=
   {a with key := carry a.data numeric probes}
 
 private def savedHeader (x : T) : T :=
@@ -45,7 +49,7 @@ private def start : T :=
 
 def program : T := .pair start .nil
 
-def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
+@[expose] def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
   MainCofinalLevelMountCm.fare q a b positive lo+
     MainActualFloorPacketCm.fare (MainCofinalLevelMountCm.query q a b positive lo)+100
 

@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedFloorSeedCm
-import MainFloorPhysicalDebitCm
-import MainHybridFairReaderCm
-import MainStreamedDebitCm
+module
+
+public import MainMarkedFloorSeedCm
+public import MainFloorPhysicalDebitCm
+public import MainHybridFairReaderCm
+public import MainStreamedDebitCm
+
+@[expose] public section
 
 /-! Transfer the paid floor mask to the actual Main inner reader
 at the exact terminal frame of the saved resident setting. -/

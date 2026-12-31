@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MultiFieldFoldCm
-import BitPublicProductsPrice
-import BitPublicFieldReserve
-import Wave3GCRTFieldPacketLink
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MultiFieldFoldCm
+public import BitPublicProductsPrice
+public import BitPublicFieldReserve
+public import Wave3GCRTFieldPacketLink
+public import Batteries.Tactic.OpenPrivate
+import all BitPublicProductsPrice
+import all BitPublicFieldReserve
+import all BitArchiveProductCost
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +27,6 @@ open BitPublicOrderClock (productRun product_value)
 open MainInternalRequestLoop (Atom)
 open scoped Classical BigOperators
 open private BitArchiveProductCost.initial_mass from BitArchiveProductCost
-open private MultiFieldFoldCm.advanceCost from MultiFieldFoldCm
 
 set_option maxRecDepth 26000
 set_option maxHeartbeats 5200000

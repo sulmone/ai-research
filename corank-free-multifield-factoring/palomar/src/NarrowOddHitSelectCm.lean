@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowAllHitChronologyCm
-import BandArchiveRationalParityCm
-import BitYTrie
+module
+
+public import NarrowAllHitChronologyCm
+public import BandArchiveRationalParityCm
+public import BitYTrie
+import all BitYTrie
+
+public section
 
 /-! Consume the reached hit stream in original ticket order. The
 source-local trie specifies required odd primes. Clearing each

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedRelationParityCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExpandedRelationParityCm
+public import Batteries.Tactic.OpenPrivate
+public import BandArchiveParityBatchCm
+import all BandArchiveParityBatchCm
+
+public section
 
 /-! Number and materialize the actual expanded relation rows. The
 sparse orientations use the same dense dictionary as recovery. -/
@@ -20,9 +26,9 @@ structure Record where
   bound : ℕ
   fit : ∀ e ∈ expanded.terms, e.1.size ≤ bound
 
-def frame (r : Record) := ExpandedRelationParityCm.input r.expanded
-def row (r : Record) := codes r.expanded
-def rows (rs : List Record) := rs.map row
+@[expose] def frame (r : Record) := ExpandedRelationParityCm.input r.expanded
+@[expose] def row (r : Record) := codes r.expanded
+@[expose] def rows (rs : List Record) := rs.map row
 
 theorem sortedRows (rs : List Record) : ∀ row ∈ rows rs, row.Pairwise (· < ·) := by
   intro values present
@@ -39,7 +45,7 @@ theorem projects (r : Record) :
   exact ((ExpandedRelationParityCm.counted r.expanded r.bound r.fit).run
     Within.literal Within.arg.right).mono (by unfold cost; omega)
 
-def info (rs : List Record) : Survey.Before.Info :=
+@[expose] def info (rs : List Record) : Survey.Before.Info :=
   ⟨rs.length, Survey.largest (rows rs), .nil⟩
 
 def survey := Wire.walk (Survey.solver program).code

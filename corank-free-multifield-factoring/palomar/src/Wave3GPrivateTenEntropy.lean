@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenCutoffs
-import MainPrivatePrefixRate
+module
+
+public import Wave3GPrivateTenCutoffs
+public import MainPrivatePrefixRate
+import all Wave3GPrivateTenCutoffs
+import all MainPrivatePrefixRate
+import all MainPrivateEntropyLimit
+import all LatePrivateCutoffs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenEntropy

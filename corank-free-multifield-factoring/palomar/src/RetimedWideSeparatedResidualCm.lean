@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideSignedVolumeCm
-import RetimedWideCroppedAxisCm
-import RetimedWideSeparatedTransferCm
-import RetimedWidePairGeometryCm
-import PhysicalAuxiliaryBaseCenter
+module
+
+public import RetimedWideSignedVolumeCm
+public import RetimedWideCroppedAxisCm
+public import RetimedWideSeparatedTransferCm
+public import RetimedWidePairGeometryCm
+public import PhysicalAuxiliaryBaseCenter
+import all PhysicalAuxiliaryBaseCenter
+
+@[expose] public section
 
 /-! The retimed wide separated-pair residual uses the actual tagged
 rational points, common coefficient projection and finite tape law. -/
@@ -107,7 +112,7 @@ theorem far (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     (show IsCoprime input.F input.h by rw [lv,hv0]; exact (common vv hv).neg_right)
   have yw := FifthSourceUnit.dividedUnit input.base₂
     (show IsCoprime input.F' input.h' by rw [lw,hw0]; exact (common ww hw).neg_right)
-  have pOne : log (1:ℝ) ≤ K*H N := by rw [log_one]; positivity
+  have pOne : log ((1:ℕ):ℝ) ≤ K*H N := by rw [Nat.cast_one,log_one]; positivity
   have axisAt {u : ℕ×ℕ} (point : PointData q (max y p) M V Q r s u) :=
     axis q (FifthSourceUnit.step Q r u).natAbs u.2 ((u.1:ℝ)/u.2) qp
       (Int.natAbs_pos.mpr (stepPositive point).ne') (AuxiliaryOriginalPair.stepLower point)
@@ -162,12 +167,12 @@ theorem far (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
   have stateSpace : 0≤workScale N+rootScale N*Y := by
     exact add_nonneg (mul_nonneg rootPos Hpos.le) (mul_nonneg rootPos Ypos.le)
   have strict : (workScale N+rootScale N*Y)/20 ≤
-      15*log X-33*log (((input.h.natAbs*root.k.natAbs:ℕ):ℝ)/sinAngle g n)-15*log (1:ℝ) := by
+      15*log X-33*log (((input.h.natAbs*root.k.natAbs:ℕ):ℝ)/sinAngle g n)-15*log ((1:ℕ):ℝ) := by
     have half := (div_le_div_of_nonneg_left stateSpace (by norm_num) (by norm_num :
       (10:ℝ)≤20)).trans spectralLeft
     simpa only [MainInternalSpectralPair.price, Nat.cast_mul, Nat.cast_one, mul_div_assoc] using half
   have strict' : (workScale N+rootScale N*Y)/20 ≤
-      15*log X'-33*log (((input.h'.natAbs*root.k.natAbs:ℕ):ℝ)/sinAngle g n)-15*log (1:ℝ) := by
+      15*log X'-33*log (((input.h'.natAbs*root.k.natAbs:ℕ):ℝ)/sinAngle g n)-15*log ((1:ℕ):ℝ) := by
     have half := (div_le_div_of_nonneg_left stateSpace (by norm_num) (by norm_num :
       (10:ℝ)≤20)).trans spectralRight
     simpa only [MainInternalSpectralPair.price, Nat.cast_mul, Nat.cast_one, mul_div_assoc] using half
@@ -184,7 +189,7 @@ theorem far (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
         have t := Nat.lt_floor_add_one X
         by_cases many : 2≤X
         · linarith only [t,many]
-        · have z : 1≤⌊X⌋₊ := Nat.le_floor Xone
+        · have z : 1≤⌊X⌋₊ := Nat.le_floor (by simpa using Xone)
           have z' : (1:ℝ)≤(⌊X⌋₊:ℝ) := Nat.one_le_cast.mpr z
           linarith only [z',not_le.mp many]
       have yp : (1:ℝ)≤((2^e:ℕ):ℝ) := Nat.one_le_cast.mpr (Nat.pow_pos (by decide))

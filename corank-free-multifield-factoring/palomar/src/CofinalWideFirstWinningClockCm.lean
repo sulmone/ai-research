@@ -1,9 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstCoreCm
-import CofinalNativePrivateLandingCm
-import CofinalPublicCutCancellationCm
-import CofinalScheduledCandidateCm
-import CofinalScheduleBudgetSplitCm
+module
+
+public import CofinalWideFirstCoreCm
+public import CofinalNativePrivateLandingCm
+public import CofinalPublicCutCancellationCm
+public import CofinalScheduledCandidateCm
+public import CofinalScheduleBudgetSplitCm
+import all CofinalWideFirstCoreCm
+import all CompactCandidateGuardCm
+import all CofinalClockedGuardCm
+import all CofinalMainSignedSchedulerCm
+import all CofinalPrepareReceiptsCm
+import all CofinalWideFirstMainFactorMountCm
+
+@[expose] public section
 
 /-! Turn an actual paid native winner into the public Boolean leaf at
 the exact completed private landing, on the same packed clock. -/

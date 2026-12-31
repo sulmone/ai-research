@@ -1,8 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalHistoryJobsMountCm
-import RuntimeSetupPortsCm
-import InstalledSetupCopyCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalHistoryJobsMountCm
+public import RuntimeSetupPortsCm
+public import InstalledSetupCopyCm
+public import Batteries.Tactic.OpenPrivate
+import all RuntimeSetupPortsCm
+public import CofinalGroupedAuxCm
+import all CofinalGroupedAuxCm
+public import GroupedAuxAfterMainCm
+import all GroupedAuxAfterMainCm
+public import CofinalDriverLayoutCm
+import all CofinalDriverLayoutCm
+
+public section
 
 /-! The two history queue views receive the actual settled grouped
 auxiliary field bank. The original sampler archive remains live. -/
@@ -24,7 +35,7 @@ set_option synthInstance.maxSize 166000
 
 abbrev Setup := FreshSetupEntryCm.Tape
 
-def source (i : Setup) : Tape := CofinalDriverLayoutCm.mainPort
+@[expose] def source (i : Setup) : Tape := CofinalDriverLayoutCm.mainPort
   (CofinalMainSignedSchedulerCm.preludePort (.inl (GroupedAuxAfterMainCm.entryPort
     (CofinalGroupedAuxCm.openPort (.inl i)))))
 
@@ -34,7 +45,7 @@ def targetRuntime (prior : Bool) (i : Setup) : Runtime :=
 def target (prior : Bool) (i : Setup) : Tape := runtimeAt (targetRuntime prior i)
 
 theorem active_history (i : Setup) :
-    target false i=CofinalHistoryJobsMountCm.historyAt (NarrowHistoryDensePortsCm.historySetup i) := rfl
+    target false i=CofinalHistoryJobsMountCm.historyAt (NarrowHistoryDensePortsCm.historySetup i) := by rfl
 
 private theorem source_injective : Function.Injective source := by
   intro i j h
@@ -81,7 +92,7 @@ private def link (prior : Bool) := injection (port prior) (by
 
 private def dest (prior : Bool) := injection (target prior) (target_inj prior)
 
-def view (m : Store Tape Cell) : Store Setup Cell := fun i=>m (source i)
+@[expose] def view (m : Store Tape Cell) : Store Setup Cell := fun i=>m (source i)
 def installed (m : Store Tape Cell) (prior : Bool) := overlay (dest prior) m (view m)
 
 def copy (prior : Bool) := (link prior).subcall InstalledSetupCopyCm.block

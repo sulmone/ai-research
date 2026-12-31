@@ -1,8 +1,19 @@
-import MainLevelTapeNumbersCm
-import RetimedMainTableCm
-import BitYPreCoeff
-import BitYSetupDecision
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainLevelTapeNumbersCm
+public import RetimedMainTableCm
+public import BitYPreCoeff
+public import BitYSetupDecision
+public import Batteries.Tactic.OpenPrivate
+import all MainLevelTapeNumbersCm
+import all BitYPreCoeff
+import all BitYSetupDecision
+public import BitAuxiliaryNumberSchedule
+import all BitAuxiliaryNumberSchedule
+public import BitSeedSelection
+import all BitSeedSelection
+
+public section
 
 /-! The resident MainRetimedCutRecurrenceCm.level closure serializes each Main frame from saved
 binary N and B at the requested MainRetimedCutRecurrenceCm.level, using the common walker format. -/

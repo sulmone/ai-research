@@ -1,9 +1,33 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalMid2Cm
-import ExpandedSignedFieldClockCm
-import Wave3GCRTFieldTotalClock
-import BitTapeOrderSelectedRate
-import BitTapePackBefore
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalMid2Cm
+public import ExpandedSignedFieldClockCm
+public import Wave3GCRTFieldTotalClock
+public import BitTapeOrderSelectedRate
+public import BitTapePackBefore
+import all BitTapeOrderSelectedRate
+import all BitTapePackBefore
+public import MultiFieldFoldCm
+public import ReachedSignedRationalRowCm
+public import ReachedSignedViewRowCm
+import all ReachedSignedViewRowCm
+public import ResidentFieldRecipeCm
+import all ResidentFieldRecipeCm
+public import ResidentRecipeLiteralQueueCm
+import all ResidentRecipeLiteralQueueCm
+public import ResidentAcceptedFamilyCm
+import all ResidentAcceptedFamilyCm
+public import MixedFamilyReadyCm
+import all MixedFamilyReadyCm
+import all ReachedSignedRationalRowCm
+import all ExpandedLedgerSurveyCm
+import all WideActualFreshSetupGeometryCm
+import all SignedAtomFieldInputCm
+import all SignedOccurrencePointCm
+import all ReachedSignedEvaluatorCm
+
+public section
 
 /-! Section 6c (Part 3 of `MasterCloseFinal`):
 Stage-4 leaf `Rate` lemmas (`surveyPrice_and_width_rate`, `dimMountPrice_rate`,
@@ -27,14 +51,13 @@ open Wave3GConcreteGoldenMasterCloseWorkCm
 open Wave3GConcreteGoldenMasterCloseFinalBaseCm
 open Wave3GConcreteGoldenMasterCloseFinalMid1Cm
 open Wave3GConcreteGoldenMasterCloseFinalMid2Cm
-open private MultiFieldFoldCm.advanceCost from MultiFieldFoldCm
-open private code from ReachedSignedRationalRowCm
+open ReachedSignedRationalRowCm (code)
 open private project from ReachedSignedViewRowCm
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -607,7 +630,7 @@ theorem ratArchive_total_and_payload_rate {X : ℕ → Type} {b : ℝ} (hb : 0 �
   -- `ReachedSignedRationalRowCm.price r` uses private `ReachedSignedRationalRowCm.code`,
   -- which is a fixed `T` independent of `N, x`: bound via `TreeIO.cubic_bound` or direct `ReachedSignedRationalRowCm.price`!
   -- Wait: let's check `ReachedSignedRationalRowCm.price`! Its `code` is `private`, so we bound
-  -- `ReachedSignedRationalRowCm.price r` via `open private code from ReachedSignedRationalRowCm`!
+  -- `ReachedSignedRationalRowCm.price r` via `open ReachedSignedRationalRowCm (code)`!
   have hStarPriceR : Rate 0 (fun N x => ReachedSignedRationalRowCm.price (rStar N x)) := by
     exact ratRowPrice_star_rate0 rStar hStarFrmR hStarTreeR hStarFeeR hViewCapR
       (by filter_upwards [hStarProps] with N hN x; exact (hN x).2.2.2)
@@ -663,10 +686,10 @@ structure SlotSplit {N k : ℕ} (F : Family N k) (j : FieldSlot k) (f : T) (K_ro
   base : ∀ i, ((F.proposal j).base i).natAbs.size ≤ K_prop
   tape : ∀ i, (BitYSetup.Field.Guard.read (F.proposal j).tape i).natAbs.size ≤ K_prop
 
-def ReadySplit {N k : ℕ} (F : Family N k) (f : T) (K_route K_prop : ℕ) : Prop :=
+@[expose] def ReadySplit {N k : ℕ} (F : Family N k) (f : T) (K_route K_prop : ℕ) : Prop :=
   ∀ j, Nonempty (SlotSplit F j f K_route K_prop)
 
-def visitsSplit {N k : ℕ} (F : Family N k) (j : FieldSlot k) (K_route K_prop : ℕ) : ℕ :=
+@[expose] def visitsSplit {N k : ℕ} (F : Family N k) (j : FieldSlot k) (K_route K_prop : ℕ) : ℕ :=
   2 * K_route + BitYReconstruct.proposalFee N (F.level j) K_prop + 15 * k.size + 100
 
 open private body from ResidentFieldRecipeCm in
@@ -827,7 +850,7 @@ private theorem core_split {N n m U V K B : ℕ}
   exact ⟨⟨_, level.mono (by omega), proposal.mono (by omega), repr, atBase,
     limits.Q, limits.r, limits.length, limits.base, limits.tape⟩⟩
 
-def concretePropExplicit
+@[expose] def concretePropExplicit
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : FixedCofinalParametersCm.Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -850,7 +873,7 @@ def concretePropExplicit
       (BitYBaseCalls.fee N (Wave3GConcreteOpeningWiringCm.nGrp N) (recGrp i).Q (recGrp i).r + 60)
   max KMain (max KWide KGrp)
 
-def propExplicitCap (N nMax qSzCap tapeLenCap tapeBitsCap : ℕ) : ℕ :=
+@[expose] def propExplicitCap (N nMax qSzCap tapeLenCap tapeBitsCap : ℕ) : ℕ :=
   let VCap := (N.size + nMax + 2 * qSzCap + 2) ^ baseCallsDeg
   let formBitsCap := (2 * qSzCap + 2 * (nMax + 2) + N.size + 2) ^
     Classical.choose BitYDigit.widths.width + 2 * qSzCap + 4
@@ -1429,7 +1452,7 @@ private theorem recipe_config_replay_le {N : ℕ} [NeZero N]
   rw [List.length_finRange] at hRep
   exact hRep.trans_eq (by dsimp only [slotCap]; ring)
 
-open private advanceCost from MultiFieldFoldCm
+open MultiFieldFoldCm (advanceCost)
 
 private theorem pick_chosen_sublist_local {α : Type} (ys : List α) (ms : List (ℕ × ZMod 2)) :
     (Pick.chosen ys ms).Sublist ys := by
@@ -2732,7 +2755,7 @@ structure DriverWorkFitInRowSplit {N k : ℕ} (C K_prop : ℕ) [NeZero N] (big :
     let ps := PrivateMixedRecoveryQueueCm.packets (ResidentRecipeRecoveryMountCm.ready slots) l.signed reply
     (MultiFieldFoldCm.stream ps).length ≤ D.crtStreamLen
 
-def exactDriverWorkBoundsSplit {N k : ℕ} (C K_prop : ℕ) [NeZero N] (F : Family N k) (f : T)
+@[expose] def exactDriverWorkBoundsSplit {N k : ℕ} (C K_prop : ℕ) [NeZero N] (F : Family N k) (f : T)
     (l : Ledger N) (p : PrivateMixedRationalTailCm.Caps)
     (c : ReachedRecoverStageCm.Scratch) (slots : List (ResidentRecipeQueueCm.Source N k F f))
     (A qQuota solverLimit : ℕ) (qPos : 0 < qQuota) (fair : Stream) (cursor : ℕ)

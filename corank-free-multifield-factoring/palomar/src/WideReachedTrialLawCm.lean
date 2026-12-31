@@ -1,7 +1,14 @@
-import WideReachedFrameQuotaCm
-import RelaxedReturnedColumnsCm
-import ReachedAuxiliaryFrame
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedFrameQuotaCm
+public import RelaxedReturnedColumnsCm
+public import ReachedAuxiliaryFrame
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedReturnedColumnsCm
+import all ReachedAuxiliaryFrame
+import all RelaxedTerminalReaderCm
+
+@[expose] public section
 
 /-! The wide reader uses its exact strip rank and separate report
 cutoffs. Reindex the physical padded ranks to the finite transaction

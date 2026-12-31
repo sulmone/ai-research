@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateScreenDebitCm
-import NumericPrivateVisitNormCm
+module
+
+public import CofinalPrivateScreenDebitCm
+public import NumericPrivateVisitNormCm
+
+@[expose] public section
 
 /-! On a completed actual screen prefix, absence of the priced screen
 failure keeps every represented norm on the same chronological history. -/

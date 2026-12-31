@@ -1,6 +1,16 @@
-import MainSettledAccessorCm
-import RetimedMainNoiseSetupCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainSettledAccessorCm
+public import RetimedMainNoiseSetupCm
+public import Batteries.Tactic.OpenPrivate
+import all MainSettledFieldCm
+import all CompactSourcePlanCm
+import all MainSettledReadCm
+import all FreshSetupPhaseCm
+import all MainSettledAccessorCm
+import all CompactProbeArchiveCm
+
+@[expose] public section
 
 /-! Read the actual Main-width setup book into the same uniform
 resident callback, retaining the coefficient law's exact field. -/

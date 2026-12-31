@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCarrierAlgebraicBillCm
-import NarrowActualCensusChargesCm
-import NarrowGroupedStripAlgebraicTranscriptCm
+module
+
+public import NarrowCarrierAlgebraicBillCm
+public import NarrowActualCensusChargesCm
+public import NarrowGroupedStripAlgebraicTranscriptCm
+
+@[expose] public section
 
 /-! Price each actual algebraic read at its physical screen receipt,
 then pass that same work and same consumed bits to the capped sweep. -/

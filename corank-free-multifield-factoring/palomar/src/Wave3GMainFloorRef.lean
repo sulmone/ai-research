@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorAxes
-import Wave3GMainFloorOuterComparison
+module
+
+public import Wave3GMainFloorAxes
+public import Wave3GMainFloorOuterComparison
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorRef

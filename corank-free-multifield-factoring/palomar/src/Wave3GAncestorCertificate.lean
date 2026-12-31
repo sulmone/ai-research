@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProjectedSignedScore
+module
+
+public import Wave3GProjectedSignedScore
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorCertificate

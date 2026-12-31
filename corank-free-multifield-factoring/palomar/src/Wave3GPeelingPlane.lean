@@ -1,9 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GOrdinaryProfile
-import AuxiliaryPointDensity
-import PhysicalAuxiliaryBaseCenter
-import AuxiliaryOriginalPair
-import PhysicalLateMainLaw
+module
+
+public import Wave3GOrdinaryProfile
+public import AuxiliaryPointDensity
+public import PhysicalAuxiliaryBaseCenter
+public import AuxiliaryOriginalPair
+public import PhysicalLateMainLaw
+import all AuxiliaryPointDensity
+import all PhysicalAuxiliaryBaseCenter
+import all AuxiliaryOriginalPair
+import all PhysicalLateMainLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPeelingPlane

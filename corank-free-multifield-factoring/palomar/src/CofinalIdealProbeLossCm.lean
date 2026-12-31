@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshProbeTapeCm
-import PhysicalProbeSourceLaw
-import CofinalIdealWinningFloorCm
+module
+
+public import FreshProbeTapeCm
+public import PhysicalProbeSourceLaw
+public import CofinalIdealWinningFloorCm
+import all PhysicalProbeSourceLaw
+
+@[expose] public section
 
 /-! The actual compact probe reader pays its finite-family debit on
 the unread public suffix of each reached admitted field. -/

@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideSetupCm
-import FreshAuxAfterMainCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideSetupCm
+public import FreshAuxAfterMainCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshAuxAfterMainCm
+import all CofinalWideSetupCm
+import all CofinalFreshAuxCm
+
+public section
 
 /-! Preserve the reached Main and narrow archives while drawing the
 wide field from the next independent suffix and the same saved plan. -/
@@ -22,7 +29,7 @@ abbrev Before := FreshAuxAfterMainCm.Tape
 abbrev Wide := CofinalFreshAuxCm.Tape
 abbrev Tape := Before ⊕ Wide
 
-def bank (previous : Store Before Cell) : Store Tape Cell :=
+@[expose] def bank (previous : Store Before Cell) : Store Tape Cell :=
   Sum.elim previous (fun _ => [])
 
 private def oldLink := injection (J:=Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
@@ -38,7 +45,7 @@ def widePort (i : Wide) : Tape := extend (FreshAuxAfterMainCm.entryPort i)
 
 private def wide := injection widePort (extend_inj.comp entry_inj)
 
-def admitted (store : View Tape Cell) : Bool :=
+@[expose] def admitted (store : View Tape Cell) : Bool :=
   FreshAuxAfterMainCm.admitted (fun p => store (.inl p))
 
 private def stopped := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw

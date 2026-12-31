@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorGridLaw
-import PhysicalPositiveLaw
+module
+
+public import Wave3GAncestorGridLaw
+public import PhysicalPositiveLaw
+import all PhysicalPositiveLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorNear

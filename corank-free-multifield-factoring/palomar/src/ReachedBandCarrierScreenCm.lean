@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandCarrierAlgebraicCm
-import NarrowCarrierRankWalkCm
+module
+
+public import BandCarrierAlgebraicCm
+public import NarrowCarrierRankWalkCm
+
+public section
 
 /-! Remount the physical census ordinal and accepted rational report
 on the field-specific algebraic request. -/
@@ -16,10 +20,10 @@ open BandCandidateCm (splitJobs metadata)
 set_option maxRecDepth 29000
 set_option maxHeartbeats 4400000
 
-def archive (i : ℕ) (stamp : T) (rat : Report) : T :=
+@[expose] def archive (i : ℕ) (stamp : T) (rat : Report) : T :=
   .pair (num i) (BandRationalCarrierCm.carrier stamp rat)
 
-def input (trial : T) (i : ℕ) (stamp : T) (rat : Report) : T :=
+@[expose] def input (trial : T) (i : ℕ) (stamp : T) (rat : Report) : T :=
   .pair trial (archive i stamp rat)
 
 private def mount : T :=

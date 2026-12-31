@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMatchedFenceCm
-import BulkMatchedPayloadCm
-import BitTapeRationalBranch
-import ExpandedRadixRecoveryCm
+module
+
+public import BulkMatchedFenceCm
+public import BulkMatchedPayloadCm
+public import BitTapeRationalBranch
+public import ExpandedRadixRecoveryCm
+import all BitTapeRationalBranch
+
+public section
 
 /-! Consume the successful replies before one source fence. The first
 body stays on its own tape; later matching rows are drained. -/
@@ -20,14 +25,14 @@ abbrev Tape := Merge.Stack ⊕ Bool
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (fence replies flag chosen scratch : List Cell) : Store Tape Cell :=
+@[expose] def bank (fence replies flag chosen scratch : List Cell) : Store Tape Cell :=
   Sum.elim (Merge.setup fence replies flag) (fun b=>if b then chosen else scratch)
 
-def fenceAt : Tape := .inl .edges
-def repliesAt : Tape := .inl .values
-def hitAt : Tape := .inl .result
-def chosenAt : Tape := .inr true
-def scratchAt : Tape := .inr false
+@[expose] def fenceAt : Tape := .inl .edges
+@[expose] def repliesAt : Tape := .inl .values
+@[expose] def hitAt : Tape := .inl .result
+@[expose] def chosenAt : Tape := .inr true
+@[expose] def scratchAt : Tape := .inr false
 
 private def compareLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def payloadPort : BulkMatchedPayloadCm.Tape→Tape
@@ -44,12 +49,12 @@ private def clear := Block.clear hitAt
 private def lap := (visit.seq clear).seq compare
 def block := compare.seq (lap.loop hitAt)
 
-def selected (prior : List Cell) (hits : List Row) : List Cell :=
+@[expose] def selected (prior : List Cell) (hits : List Row) : List Cell :=
   if prior=[] then (hits.head?.map fun r=>bits r.2).getD [] else prior
 
-def indicator (hits : List Row) : List Cell := if hits=[] then [] else [.mark]
-def charge (w b n : ℕ) := n*(5*w+2*b+30)+1
-def fee (w b n : ℕ) := 3*w+8+1+charge w b n
+@[expose] def indicator (hits : List Row) : List Cell := if hits=[] then [] else [.mark]
+@[expose] def charge (w b n : ℕ) := n*(5*w+2*b+30)+1
+@[expose] def fee (w b n : ℕ) := 3*w+8+1+charge w b n
 
 private theorem compared (w limit : ℕ) (a : List Bool) (suffix prior : List Cell)
     (hits rest : List Row) (fEnd : limit<2^w)

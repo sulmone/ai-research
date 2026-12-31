@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedArchiveLedgerAppendCm
-import CorrectedPublicLowerDemandCm
+module
+
+public import CorrectedArchiveLedgerAppendCm
+public import CorrectedPublicLowerDemandCm
+
+public section
 
 /-! Read a copy of the reverse public ledger directly into a
 chronological list tree. Keep every complete frame and its metadata. -/
@@ -15,9 +19,9 @@ open CorrectedPublicLowerDemandCm (frame)
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
 
-def rows (xs : List Public) : T := xs.foldr (fun x tail => .pair (frame x) tail) .nil
+@[expose] def rows (xs : List Public) : T := xs.foldr (fun x tail => .pair (frame x) tail) .nil
 
-def bank (src out : List Cell) : Store Bool Cell
+@[expose] def bank (src out : List Cell) : Store Bool Cell
   | false => src
   | true => out
 
@@ -25,9 +29,9 @@ inductive PC where
   | start | next | body | done
   deriving DecidableEq
 
-instance : Fintype PC := ⟨{.start, .next, .body, .done}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype PC := ⟨{.start, .next, .body, .done}, by intro i; cases i <;> simp⟩
 
-def rule : Rule Bool Cell PC
+@[expose] def rule : Rule Bool Cell PC
   | .start, _ => (.next, fun i => if i then .push (.bit true) else .stay)
   | .next, v =>
     match v false with
@@ -90,7 +94,7 @@ private theorem copied_row (r : Public) (xs done : List Public) :
   rw [after]
   exact ((start.trans copied).trans delimited).mono (by change _ ≤ bs.length + 2; omega)
 
-def rowsFee (xs : List Public) := (xs.map fun r => width (frame r) + 2).sum
+@[expose] def rowsFee (xs : List Public) := (xs.map fun r => width (frame r) + 2).sum
 
 private theorem collect (xs done : List Public) :
     Runs rule .next (bank (reversed xs) (tape (rows done))) .next
@@ -103,7 +107,7 @@ private theorem collect (xs done : List Public) :
     simpa only [List.reverse_cons, List.append_assoc, List.singleton_append, rowsFee,
       List.map_cons, List.sum_cons] using a.trans b
 
-def fee (xs : List Public) := 1 + rowsFee xs.reverse + 1
+@[expose] def fee (xs : List Public) := 1 + rowsFee xs.reverse + 1
 
 theorem run (xs : List Public) :
     block.Exec (bank (CorrectedArchiveLedgerAppendCm.stream xs).reverse []) (bank [] (tape (rows xs))) (fee xs) := by

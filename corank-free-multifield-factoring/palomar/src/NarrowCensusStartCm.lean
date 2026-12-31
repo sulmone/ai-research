@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCarrierRankWalkCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowCarrierRankWalkCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowCarrierRankWalkCm
+
+public section
 
 /-! Compute the capped rank fuel from the actual field request and
 load the census header at rank zero. -/
@@ -17,7 +22,7 @@ open private fuel_num from NarrowCarrierRankWalkCm
 set_option maxRecDepth 30000
 set_option maxHeartbeats 4300000
 
-def input {N : ℕ} (ctx : T) (R : Request N) (cap : ℕ) :=
+@[expose] def input {N : ℕ} (ctx : T) (R : Request N) (cap : ℕ) :=
   T.pair (Trial.request ctx R) (num cap)
 
 private def body : T :=

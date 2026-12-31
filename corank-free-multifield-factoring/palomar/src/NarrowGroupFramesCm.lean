@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowPaidGroupCm
-import NarrowAddressRequestCm
-import BulkMarkedReportBatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowPaidGroupCm
+public import NarrowAddressRequestCm
+public import BulkMarkedReportBatchCm
+public import Batteries.Tactic.OpenPrivate
+import all BulkMarkedReportBatchCm
+
+public section
 
 /-! Mark changes of address in the actual field request stream. -/
 noncomputable section
@@ -23,14 +28,14 @@ structure Job (N : ℕ) where
   ctx : T
   request : Request N
 
-def template {N : ℕ} (j : Job N) := Trial.request j.ctx j.request
-def context (old : Option NarrowAddressRequestCm.Address) (cap : ℕ) :=
+@[expose] def template {N : ℕ} (j : Job N) := Trial.request j.ctx j.request
+@[expose] def context (old : Option NarrowAddressRequestCm.Address) (cap : ℕ) :=
   T.pair (old.elim .nil word) (num cap)
 
-def groupInput {N : ℕ} (cap : ℕ) (j : Job N) : T :=
+@[expose] def groupInput {N : ℕ} (cap : ℕ) (j : Job N) : T :=
   NarrowCensusStartCm.input j.ctx j.request cap
 
-def emitted {N : ℕ} (old : Option NarrowAddressRequestCm.Address) (cap : ℕ) (j : Job N) : L :=
+@[expose] def emitted {N : ℕ} (old : Option NarrowAddressRequestCm.Address) (cap : ℕ) (j : Job N) : L :=
   (if old=some (address j.request) then [] else .sep::Packing.segment (groupInput cap j))++
     Packing.segment (template j)
 
@@ -66,7 +71,7 @@ private def body : T :=
 
 def program : T := .pair body .nil
 def block := Walk.block program
-def visits {N : ℕ} (cap : ℕ) (j : Job N) :=
+@[expose] def visits {N : ℕ} (cap : ℕ) (j : Job N) :=
   NarrowAddressRequestCm.visits j.request+300*(TreeIO.width (template j)+TreeIO.width (groupInput cap j)+1)+400
 
 theorem counted {N : ℕ} (old : Option NarrowAddressRequestCm.Address) (cap : ℕ) (j : Job N) :
@@ -116,12 +121,12 @@ theorem counted {N : ℕ} (old : Option NarrowAddressRequestCm.Address) (cap : �
         raw.mono (j:=bound) (by unfold bound template;rw [width];omega)
     exact (Within.app Within.lam decoded chosen).mono (by unfold visits bound;omega)
 
-def stream {N : ℕ} (cap : ℕ) (old : Option NarrowAddressRequestCm.Address) :
+@[expose] def stream {N : ℕ} (cap : ℕ) (old : Option NarrowAddressRequestCm.Address) :
     List (Job N) → L
   | []=>[]
   | j::js=>emitted old cap j++stream cap (some (address j.request)) js
 
-def last {N : ℕ} (old : Option NarrowAddressRequestCm.Address) :
+@[expose] def last {N : ℕ} (old : Option NarrowAddressRequestCm.Address) :
     List (Job N) → Option NarrowAddressRequestCm.Address
   | []=>old
   | j::js=>last (some (address j.request)) js

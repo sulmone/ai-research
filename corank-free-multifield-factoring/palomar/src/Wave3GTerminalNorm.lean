@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTerminalScreen
-import LateAuxiliaryExecutionArithmetic
-import LateAuxiliaryPoolSupport
+module
+
+public import Wave3GTerminalScreen
+public import LateAuxiliaryExecutionArithmetic
+public import LateAuxiliaryPoolSupport
+import all LateAuxiliaryExecutionArithmetic
+import all LateAuxiliaryPoolSupport
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GTerminalNorm

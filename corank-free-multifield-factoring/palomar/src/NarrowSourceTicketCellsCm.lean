@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMarkedDictionaryCm
-import BitTapePackFast
-import BitTapeTickets
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BulkMarkedDictionaryCm
+public import BitTapePackFast
+public import BitTapeTickets
+public import Batteries.Tactic.OpenPrivate
+import all BulkMarkedDictionaryCm
+import all BitTapePackFast
+import all BitTapeTickets
+
+public section
 
 /-! Encode one actual field, prime and slope label as a Brown
 ticket input record. -/
@@ -23,9 +30,9 @@ structure Job where
   w : ℕ
   fit : key label < 2^w
 
-def packet (j : Job) := T.pair j.label.tree (num j.w)
-def output (j : Job) := Tickets.plain j.w [key j.label]
-def room (j : Job) := j.w+encodeFee j.label 3
+@[expose] def packet (j : Job) := T.pair j.label.tree (num j.w)
+@[expose] def output (j : Job) := Tickets.plain j.w [key j.label]
+@[expose] def room (j : Job) := j.w+encodeFee j.label 3
 
 private theorem fast : Fast packet room (fun j=>cells (output j)) := by
   have a : Fast packet room packet := Fast.input

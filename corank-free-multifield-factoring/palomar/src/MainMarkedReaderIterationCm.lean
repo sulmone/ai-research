@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedReaderFloorLevelCm
-import MainMarkedEarlyReaderStepCm
-import MainMarkedCutDepthCm
-import MainMarkedIterationCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedReaderFloorLevelCm
+public import MainMarkedEarlyReaderStepCm
+public import MainMarkedCutDepthCm
+public import MainMarkedIterationCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedCutRecurrenceCm
+import all MainHybridLevelGapCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! Iterate the marked failure mass of the actual fixed Main reader
 from an entered routed level to the paid terminal frame. -/

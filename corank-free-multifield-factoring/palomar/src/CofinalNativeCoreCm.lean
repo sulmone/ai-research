@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainResidentFeedCm
-import CofinalWinningDriverCm
-import RetimedMainPlannedSetupCm
+module
+
+public import CofinalMainResidentFeedCm
+public import CofinalWinningDriverCm
+public import RetimedMainPlannedSetupCm
+
+@[expose] public section
 
 /-! The corrected candidate uses this unchanged native Main opening. -/
 noncomputable section

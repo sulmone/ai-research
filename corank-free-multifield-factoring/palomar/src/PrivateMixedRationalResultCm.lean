@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedRationalRunCm
-import ExpandedRadixRecoveryCm
+module
+
+public import PrivateMixedRationalRunCm
+public import ExpandedRadixRecoveryCm
+
+public section
 
 /-! Decode the outcome of the actual rational fold. Publish a
 modulus-width residue and the exact failure, row, or safe-factor tag. -/
@@ -16,11 +20,11 @@ set_option maxHeartbeats 5200000
 abbrev Fold := PrivateMixedRationalRunCm.Tape
 abbrev Tape := Fold ⊕ Unit
 
-def bank (fold : Store Fold Cell) (modulus : List Cell) : Store Tape Cell :=
+@[expose] def bank (fold : Store Fold Cell) (modulus : List Cell) : Store Tape Cell :=
   Sum.elim fold (fun _=>modulus)
 
-def valueAt : Tape := .inl (.inr (.inr (.inl .first)))
-def tagAt : Tape := .inl (.inr (.inr (.inl .second)))
+@[expose] def valueAt : Tape := .inl (.inr (.inr (.inl .first)))
+@[expose] def tagAt : Tape := .inl (.inr (.inr (.inl .second)))
 
 private def port : ReachedRationalPortCm.Tape → Tape
   | .inl p => .inl (.inr (.inr (.inl p)))

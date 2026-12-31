@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedScalar
-import Wave3GMainTerminalProgression
+module
+
+public import Wave3GMainRetimedScalar
+public import Wave3GMainTerminalProgression
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedProgression

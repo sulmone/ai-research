@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyOctaveFieldCm
-import MainMarkedOctaveDebitCm
-import MainMarkedRareAddressCm
-import MainMarkedRootedAverageCm
+module
+
+public import MainMarkedEarlyOctaveFieldCm
+public import MainMarkedOctaveDebitCm
+public import MainMarkedRareAddressCm
+public import MainMarkedRootedAverageCm
+import all MainMarkedOctaveDebitCm
+
+@[expose] public section
 
 /-! Integrate both octave costs over the actual root marks of the
 original field and vector law. -/

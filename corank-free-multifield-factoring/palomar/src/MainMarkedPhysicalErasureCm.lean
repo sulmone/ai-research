@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedNativeChildExchangeCm
-import MainMarkedOctaveDebitCm
+module
+
+public import MainMarkedNativeChildExchangeCm
+public import MainMarkedOctaveDebitCm
+
+@[expose] public section
 
 /-! Charge the actual weighted erase count of one possible child label
 over the physical parent octaves. Both ends see the same sampled word. -/

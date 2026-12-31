@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandPairSupplyJoinedCm
-import NarrowBandTargetFencesCm
+module
+
+public import NarrowBandPairSupplyJoinedCm
+public import NarrowBandTargetFencesCm
+
+public section
 
 /-! The same live target request tape supplies the successor fences and
 the ticketed lookup. The ordinary bulk dictionary is invoked once. -/
@@ -21,13 +25,13 @@ abbrev Joined := NarrowBandTargetDenseMountCm.Tape
 abbrev Fence := NarrowBandTargetFencesCm.Port
 abbrev Tape := Joined ⊕ Fence
 
-def bank (main : Store Joined Cell) : Store Tape Cell := Sum.elim main (fun _=>[])
+@[expose] def bank (main : Store Joined Cell) : Store Tape Cell := Sum.elim main (fun _=>[])
 
-def queryAt : Joined := .inl (.inr (.inr (.inl .edges)))
-def fenceAt : Joined := .inr NarrowBandTargetDenseCm.fenceAt
-def resultAt : Tape := .inl NarrowBandTargetDenseMountCm.resultAt
+@[expose] def queryAt : Joined := .inl (.inr (.inr (.inl .edges)))
+@[expose] def fenceAt : Joined := .inr NarrowBandTargetDenseCm.fenceAt
+@[expose] def resultAt : Tape := .inl NarrowBandTargetDenseMountCm.resultAt
 
-def pending (bulk : Store BulkMatchedOrdinaryCm.Tape Cell) (w : ℕ) (targets : List ℕ) : Store Joined Cell :=
+@[expose] def pending (bulk : Store BulkMatchedOrdinaryCm.Tape Cell) (w : ℕ) (targets : List ℕ) : Store Joined Cell :=
   NarrowBandTargetDenseMountCm.bank (NarrowBandPairSupplyCm.start bulk w targets)
     (NarrowBandTargetDenseCm.bank [] [] [] [] [] [] [])
 
@@ -36,7 +40,7 @@ private def preparePort : Fence→Tape
   | .output=>.inl fenceAt
   | p=>.inr p
 
-private def prepare := injection preparePort (by intro a b h; cases a <;> cases b <;> cases h <;> rfl)
+def prepare := injection preparePort (by intro a b h; cases a <;> cases b <;> cases h <;> rfl)
 private def joined := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 def block := (prepare.subcall NarrowBandTargetFencesCm.block).seq (joined.subcall NarrowBandPairSupplyJoinedCm.block)
 

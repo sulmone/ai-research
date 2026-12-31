@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainActualMomentMaskCm
+module
+
+public import CofinalMainActualMomentMaskCm
+
+@[expose] public section
 
 /-! The root moment has enough strict exponent room for the sum of
 the existing child debit and numeric recognition debit. -/

@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenPrivateSlotCm
-import BitTapePrivateCaptureSlotRun
-import BitTapePackWire
-import BitTapeChoice
+module
+
+public import TenScreenPrivateSlotCm
+public import BitTapePrivateCaptureSlotRun
+public import BitTapePackWire
+public import BitTapeChoice
+import all BitTapePrivateCaptureSlotRun
+import all BitTapePackWire
+import all BitTapeChoice
+
+public section
 
 /-! A reached Brown class draw hands its accepted row directly to the
 ten-screen controller. The resident window list is copied and paired
@@ -24,7 +31,7 @@ set_option maxRecDepth 24000
 
 abbrev Tape := Pair.Port ⊕ Bool
 
-def bank (pair : Store Pair.Port Cell) (schedule scratch : List Cell) : Store Tape Cell
+@[expose] def bank (pair : Store Pair.Port Cell) (schedule scratch : List Cell) : Store Tape Cell
   | .inl i => pair i
   | .inr false => schedule
   | .inr true => scratch
@@ -126,7 +133,7 @@ def block : Draw.Block Tape :=
 
 variable {N k : ℕ}
 
-def boot (ctx : T) (I : Reduced N) (caps : Caps) (h b : ℕ) (counts : Counts)
+@[expose] def boot (ctx : T) (I : Reduced N) (caps : Caps) (h b : ℕ) (counts : Counts)
     (windows : Fin 10 → Window) : Store Tape Cell :=
   bank (TreeIO.state (model N ctx (.ofAccepted I) caps (h + 1) b counts) true)
     (TreeIO.tape (windowsTree (List.ofFn windows))) []

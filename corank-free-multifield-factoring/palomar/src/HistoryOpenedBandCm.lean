@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryPairedAcceptCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryPairedAcceptCm
+public import Batteries.Tactic.OpenPrivate
+import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+import all SharedProbeTablesCm
+import all HistoryDemandLiveInputCm
+
+@[expose] public section
 
 /-! A reached numerical band opens the mixed history reader on the
 actual schedule-decoder context and the extant corrected ledger. -/

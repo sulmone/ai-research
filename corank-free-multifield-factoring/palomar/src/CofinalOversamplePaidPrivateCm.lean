@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateOversamplePaidHistoryCm
-import FixedCofinalParametersCm
-import CofinalScheduleBudgetSplitCm
-import CofinalPrivateParityNormalizeCm
-import CofinalOversampleEarlyFactorCm
-import CofinalHistoryWinningLandingCm
+module
+
+public import NumericPrivateOversamplePaidHistoryCm
+public import FixedCofinalParametersCm
+public import CofinalScheduleBudgetSplitCm
+public import CofinalPrivateParityNormalizeCm
+public import CofinalOversampleEarlyFactorCm
+public import CofinalHistoryWinningLandingCm
+
+@[expose] public section
 
 /-! Replay each credited history branch of the oversampled private entry
 using its measured private bill on the selected scheduled index and cutoff. -/

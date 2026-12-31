@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenPaidTransfer
-import LateAuxiliaryPoolBudget
+module
+
+public import Wave3GPrivateTenPaidTransfer
+public import LateAuxiliaryPoolBudget
+import all LateAuxiliaryPoolBudget
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenPaidProbability

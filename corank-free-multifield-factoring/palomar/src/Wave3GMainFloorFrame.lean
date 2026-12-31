@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorScreen
-import ReachedFloorCounterDraft
+module
+
+public import Wave3GMainFloorScreen
+public import ReachedFloorCounterDraft
+import all ReachedFloorCounterDraft
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorFrame

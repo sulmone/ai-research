@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainRoutedRational
+module
+
+public import MainRoutedRational
+import all MainRoutedRational
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRational

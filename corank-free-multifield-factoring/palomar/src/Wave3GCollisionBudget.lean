@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorCollisions
-import CoppersmithUnaryPeeling
+module
+
+public import Wave3GAncestorCollisions
+public import CoppersmithUnaryPeeling
+
+@[expose] public section
 
 namespace Wave3GCollisionBudget
 

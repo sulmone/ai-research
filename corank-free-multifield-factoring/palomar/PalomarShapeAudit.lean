@@ -59,23 +59,9 @@ mutual
     modify (·.insert (a, b))
     let av ← requireConstant c a
     let bv ← requireConstant s b
-    let isAutoProof (n : Name) : Bool :=
-      match n with
-      | .str _ s => s.startsWith "_proof_"
-      | _ => false
-    let isAutoMatch (n : Name) : Bool :=
-      match n with
-      | .str _ s => s.startsWith "match_"
-      | _ => false
-    let bothDefn := match av, bv with | .defnInfo _, .defnInfo _ => true | _, _ => false
-    -- Compiler-generated per-module deduplicated helpers (`_proof_*` theorems and `match_*`
-    -- definitions) may receive different owner prefixes when single-file Challenge.lean is
-    -- compared against multi-module Solution.lean; their types and values are still checked below.
-    let sameName := a == b ||
-      (isPrivateName a && isPrivateName b && privateToUserName a == privateToUserName b) ||
-      (av.isTheorem && bv.isTheorem && isAutoProof a && isAutoProof b) ||
-      (bothDefn && isAutoMatch a && isAutoMatch b)
-    requireShape sameName s!"Different interface names: {a} and {b}"
+    -- Require exact declaration-name equality matching `lake comparator` (`Lake.Check.Compare`).
+    requireShape (a == b) s!"Different interface names: {a} and {b}"
+    requireShape (av == bv) s!"Different ConstantInfo at {a}"
     requireShape (av.levelParams == bv.levelParams && av.isUnsafe == bv.isUnsafe &&
       av.isPartial == bv.isPartial) s!"Different declaration attributes at {a}"
     sameExpr c s av.type bv.type

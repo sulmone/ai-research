@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryRationalReference
-import Wave3GSourceGuardPrice
-import Wave3GSourcePointDebit
+module
+
+public import AuxiliaryRationalReference
+public import Wave3GSourceGuardPrice
+public import Wave3GSourcePointDebit
+import all AuxiliaryRationalReference
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAuxSourcePopulation
@@ -107,7 +112,7 @@ theorem actual (rh : RiemannHypothesis) {B margin ε : ℝ} {step : PeelingStepR
     exact h.trans refLe
   have mP := (exp_pos _).trans_le mLo
   have Mp : 0<(M:ℝ) := Nat.cast_pos.mpr ((by decide : 0<32).trans_le M32)
-  have Mone : (1:ℝ) < M := Nat.cast_lt.mpr ((by decide : 1 < 32).trans_le M32)
+  have Mone : (1:ℝ) < M := by exact_mod_cast ((by decide : 1 < 32).trans_le M32)
   have logPos : 0 < log (M:ℝ) := log_pos Mone
   have env : 0<envSize M := (by positivity : (0:ℝ)<(M:ℝ)^2/(64*log (M:ℝ))).trans_le
     (envLower rh M32 cost)

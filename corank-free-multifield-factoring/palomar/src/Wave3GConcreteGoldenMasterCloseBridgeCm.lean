@@ -1,7 +1,36 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseBaseCm
-import NarrowSourceRankCoverageCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseBaseCm
+public import NarrowSourceRankCoverageCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalNativePrivateLandingCm
+public import CofinalHistoryJobsMountCm
+import all CofinalHistoryJobsMountCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+public import CofinalDriverLayoutCm
+import all CofinalDriverLayoutCm
+public import NarrowGroupedStripIndexedCm
+import all NarrowGroupedStripIndexedCm
+public import CompactSourceTemplateCm
+import all CompactSourceTemplateCm
+public import NarrowFieldPacketRequestsCm
+import all NarrowFieldPacketRequestsCm
+public import CompactIndexedSourceScanCm
+import all CompactIndexedSourceScanCm
+import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all NarrowIndexedArchivePlanCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all CofinalHistoryResidentMountCm
+import all CofinalMainSignedSchedulerCm
+import all BandArchiveIdealParityCm
+import all MainTerminalSurveyFormatCm
+import all CofinalNativePrivateLandingCm
+import all Wave3GConcreteGoldenMasterCloseBaseCm
+
+public section
 
 noncomputable section
 namespace Wave3GConcreteGoldenMasterCloseCm
@@ -118,10 +147,10 @@ open Wave3GConcreteGoldenStage34InstCloseCm
    overrideRawReadersMainBounds concrete_stage4_room_ready_eventual_at_bFull
    Stage34ConcreteInstFullPackage SubdividedGoldenIdealFloorData
    subdivided_ideal_floor_data_of_stage34_inst_full coppersmithGoal_of_stage34_inst_full)
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart)
+open CofinalNativePrivateLandingCm (mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest)
 open private history runtime from CofinalHistoryJobsMountCm
-open private link from CofinalMainSignedSchedulerCm
+open CofinalMainSignedSchedulerCm (link)
 open private publicOrPrivate from CofinalWinningDriverCm
 open private shared from CofinalDriverLayoutCm
 open private index_map member_address from NarrowGroupedStripIndexedCm
@@ -132,7 +161,7 @@ open scoped Classical Topology
 
 set_option autoImplicit false
 set_option maxRecDepth 42000
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 6000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -228,7 +257,7 @@ private theorem width_right_le_mc (t : T) : width t.right ≤ width t := by
   | pair a b => change width b ≤ width (.pair a b); rw [TreeIO.pair_width]; omega
 
 /-- Canonical slope for `(w, kind)` on an accepted field `a`. -/
-def expectedSlope (w : CompactSourceTemplateCm.Window)
+@[expose] def expectedSlope (w : CompactSourceTemplateCm.Window)
     (kind : NarrowFieldPacketRequestsCm.Kind) (Q r : ℕ) : ℕ :=
   match kind with
   | .source => RetainedColumnCodes.residue w.prime ((r : ZMod w.prime) * (Q : ZMod w.prime)⁻¹)
@@ -236,7 +265,7 @@ def expectedSlope (w : CompactSourceTemplateCm.Window)
   | .oddBulk => 1
 
 /-- Canonical `fast` flag for `(w, kind)`: `w.fast` on `.source`, `false` on bulk strips. -/
-def expectedFast (w : CompactSourceTemplateCm.Window) : NarrowFieldPacketRequestsCm.Kind → Bool
+@[expose] def expectedFast (w : CompactSourceTemplateCm.Window) : NarrowFieldPacketRequestsCm.Kind → Bool
   | .source => w.fast
   | .evenBulk => false
   | .oddBulk => false
@@ -274,11 +303,11 @@ theorem ShiftedPlanComplete.widen {n N m L C₁ C₂ raw₁ raw₂ : ℕ}
 
 /-- Closed-form `Rate 0` frame-width cap covering `j.packet` and `j.request k'` for every
 `j ∈ pl.js` produced by `install_shifted_plans_complete`. -/
-def shiftedFrameWCap (n m B U W : ℕ) : ℕ :=
+@[expose] def shiftedFrameWCap (n m B U W : ℕ) : ℕ :=
   2 * Wave3GConcreteGoldenNarrowPlanBridgeCm.shiftedLimit n m B U W + 8 * W + 60
 
 /-- Closed-form `Rate 0` cap on `NarrowFieldPacketRequestsCm.rowFee j` from `frameW`. -/
-def shiftedRowFeeCap (frameW : ℕ) : ℕ :=
+@[expose] def shiftedRowFeeCap (frameW : ℕ) : ℕ :=
   (2 * frameW + 2) + 1 + (3 * (frameW + 2) + 4) + 1 +
     TreeIO.cubic (T.pair (T.arg.fst.fst.mk (.literal (.bit true))) .nil) (80 * frameW + 200) + 1 +
     (frameW + 1) + 1 + (4 * (frameW + 2) + 7) + 1 +
@@ -1422,6 +1451,7 @@ private theorem stepPrimeCleanHit_leaf_norm {N n Q r : ℕ} [NeZero N]
     conv_rhs => rw [hList, PhysicalFiniteSampler.inverse]
   exact ⟨hFinish.1, hFinish.2.1, hFinish.2.2.1, by rw [← hEv]; exact hPtNorm v, hPtNorm⟩
 
+set_option maxHeartbeats 12000000 in
 /-- Key clean-shell completeness lemma discharging the support-guarded `hSound` obligation of
 `Wave3GConcreteGoldenAdaptiveNarrowCm.concreteAdaptiveBandStep_eq_on_clean`! -/
 theorem stepPrimeCleanHit_implies_band_no_miss
@@ -3247,7 +3277,7 @@ theorem proposal_eq_of_matches_form {N d : ℕ} {a : Accepted d}
   rfl
 
 /-- Decode an accepted Main field record from `pOut.2 : Option CofinalRetimedFieldLawCm.Raw`. -/
-def decodeMainAccepted (N : ℕ) [NeZero N] (rawOpt : Option CofinalRetimedFieldLawCm.Raw) :
+@[expose] def decodeMainAccepted (N : ℕ) [NeZero N] (rawOpt : Option CofinalRetimedFieldLawCm.Raw) :
     Option (Accepted (nMain N)) :=
   Wave3GConcreteOpeningWiringCm.wideAcceptedField N (nMain N) rawOpt
 
@@ -3282,7 +3312,7 @@ theorem decodeMainAccepted_of_setupOpened
     rw [hRun]
 
 /-- Pure canonical `Proposal N d` recovered uniquely from an `Accepted d` record. -/
-def canonicalProposalOfAccepted (N d : ℕ) (a : Accepted d) :
+@[expose] def canonicalProposalOfAccepted (N d : ℕ) (a : Accepted d) :
     Option (NativeInitializedField.Proposal N d) :=
   if h : ∃ P : NativeInitializedField.Proposal N d,
       AcceptedProposalAccessCm.Matches a P ∧ P.form = a.field
@@ -3301,7 +3331,7 @@ theorem canonicalProposalOfAccepted_eq {N d : ℕ} {a : Accepted d}
   exact congrArg some (proposal_eq_of_matches_form hSpec.1 hSpec.2 hM hF)
 
 /-- Pure canonical single-slot (`FieldSlot 0 → Proposal N d`) family from an `Accepted d` record. -/
-def canonicalSlot0Proposal (N d : ℕ) (a : Accepted d) :
+@[expose] def canonicalSlot0Proposal (N d : ℕ) (a : Accepted d) :
     Option (NativeMixedLedger.FieldSlot 0 → NativeInitializedField.Proposal N d) :=
   (canonicalProposalOfAccepted N d a).map fun P _ => P
 
@@ -3318,7 +3348,7 @@ theorem canonicalSlot0Proposal_eq {N d : ℕ} {a : Accepted d}
   | some j => exact Fin.elim0 j
 
 /-- Pure canonical grouped-slot (`Σ m, FieldSlot m → Proposal N d`) family from `acc : List (Accepted d)`. -/
-def canonicalGrpProposals (N d : ℕ) :
+@[expose] def canonicalGrpProposals (N d : ℕ) :
     List (Accepted d) → Option (Σ m : ℕ, NativeMixedLedger.FieldSlot m → NativeInitializedField.Proposal N d)
   | [] => none
   | a0 :: aTail =>
@@ -3350,7 +3380,7 @@ theorem canonicalGrpProposals_eq {N d : ℕ} {a0 : Accepted d} {aTail : List (Ac
   exact hGet _ _ _ (canonicalProposalOfAccepted_eq (PGrp i) (hAll i).1 (hAll i).2)
 
 /-- Pure canonical probe book recovered from `P`, `ok`, and `word : List Bool`. -/
-def canonicalBookOfWord {N d m : ℕ}
+@[expose] def canonicalBookOfWord {N d m : ℕ}
     (P : NativeMixedLedger.FieldSlot m → NativeInitializedField.Proposal N d)
     (ok : BitYProbeCount.Correct) (word : List Bool) :
     Option (LateUniformProbeFamily.Tuple P) :=
@@ -3368,7 +3398,7 @@ theorem canonicalBookOfWord_eq {N d m : ℕ}
 
 /-- Pure canonical `band0 : Store LiveDescendantRadixMaskCm.Live Cell` matching `postScan2MirroredStore`
 when `d.firstBad || d.endBad = false`. Depends ONLY on `(firstLo, firstHi, mainRecs, firstMulti, laterMulti)`! -/
-def canonicalBand0 {N : ℕ} (firstLo firstHi : ℕ) (mainRecs : List (Record N))
+@[expose] def canonicalBand0 {N : ℕ} (firstLo firstHi : ℕ) (mainRecs : List (Record N))
     (firstMulti laterMulti : List Multi) : Store LiveDescendantRadixMaskCm.Live Cell :=
   fun i =>
     if (.inl i : Bands) = .inl PrivateSeededPairedBandsCm.firstKeyPort then
@@ -3383,7 +3413,7 @@ def canonicalBand0 {N : ℕ} (firstLo firstHi : ℕ) (mainRecs : List (Record N)
 
 /-- Pure canonical `source0 : Store WideMainDemandCm.Base Cell` matching `postScan2MirroredStore`.
 Depends ONLY on `(firstLo, firstHi, mainRecs)`! -/
-def canonicalSource0 {N : ℕ} (firstLo firstHi : ℕ) (mainRecs : List (Record N)) :
+@[expose] def canonicalSource0 {N : ℕ} (firstLo firstHi : ℕ) (mainRecs : List (Record N)) :
     Store WideMainDemandCm.Base Cell :=
   fun i =>
     if i = CappedPrivateDescendantBatchCm.descendantPort then
@@ -3594,7 +3624,7 @@ theorem postScan2MirroredStore_band0_source0_eq {N : ℕ}
 
 /-- Automatic deterministic frame-width cap `M` for `buildWideErasureConcrete` depending ONLY on
 `(N, commonLo, firstLo, firstHi, w, mainRecs, wideCerts, narrowCerts, report)`. -/
-def erasureMCap {N : ℕ} (commonLo firstLo firstHi w : ℕ)
+@[expose] def erasureMCap {N : ℕ} (commonLo firstLo firstHi w : ℕ)
     (mainRecs : List (Record N))
     (wideCerts narrowCerts : List PrivateCompletionMaskCm.Certificate)
     (report : List Bool) : ℕ :=
@@ -3648,7 +3678,7 @@ theorem erasureMCap_fits {N : ℕ} (commonLo firstLo firstHi w : ℕ)
 
 /-- Pure `measuredCountOf` for `AdaptivePhysReadersConfig`: computes `mask.count true` directly
 from `(mainRecs, wideOuts, narSum)` (independent of `rowCount` by `successfulDescendantMask_wideCerts_ord_irrel`!). -/
-def canonicalMeasuredCountOf {u v : ℕ} [NeZero (u * v)] (column : Parameters) :
+@[expose] def canonicalMeasuredCountOf {u v : ℕ} [NeZero (u * v)] (column : Parameters) :
     WidePoolOut → List (Record (u * v)) → List (Outcome (u * v) Word) → NarrowAfterWideOut → ℕ :=
   fun _ mainRecs wideOuts narSum =>
     let ps := WideMainDemandCm.primes (wideTop (u * v))
@@ -4067,7 +4097,7 @@ theorem buildTwoPass_of_guardedAdaptiveRead
     rw [hAsm0.2.2]; exact hFin
 
 /-- Canonical literal grouped setup store constructed purely from `(N, gs, PGrp, bookGrp)`. -/
-def canonicalLiteralGrpStore {N m : ℕ} [NeZero N]
+@[expose] def canonicalLiteralGrpStore {N m : ℕ} [NeZero N]
     (gs : List (Option (GroupedAuxFairCm.Address × List GroupedAuxFairCm.Coefficients)))
     (PGrp : NativeMixedLedger.FieldSlot m → NativeInitializedField.Proposal N (nGrp N))
     (bookGrp : LateUniformProbeFamily.Tuple PGrp) :
@@ -4089,7 +4119,7 @@ def canonicalLiteralGrpStore {N m : ℕ} [NeZero N]
 and bulk plans, `b.outsGrp = outsGrp`, `maxSrcFields = m + 1`, `Lsrc/Lev/Lod` and `Csrc/Cev/Cod`
 and `rawSrc/rawEv/rawOd` matching the exact deterministic `buildShiftedBandPlanBundle_of_opened`
 dimensions! -/
-def CanonicalBandBundlePred {N m : ℕ} [NeZero N] (column : Parameters)
+@[expose] def CanonicalBandBundlePred {N m : ℕ} [NeZero N] (column : Parameters)
     (gs : List (Option (GroupedAuxFairCm.Address × List GroupedAuxFairCm.Coefficients)))
     (PGrp : NativeMixedLedger.FieldSlot m → NativeInitializedField.Proposal N (nGrp N))
     (bookGrp : LateUniformProbeFamily.Tuple PGrp)
@@ -4147,7 +4177,7 @@ def CanonicalBandBundlePred {N m : ℕ} [NeZero N] (column : Parameters)
 
 /-- Pure `AdaptiveBandSpecFn u v column` selecting the canonical `ShiftedBandPlanBundle` (on
 `canonicalLiteralGrpStore`) for band `idx` from `(a, mainRecs, wideOuts, pastItems, frontItems)`! -/
-def canonicalBandStepSpecOf
+@[expose] def canonicalBandStepSpecOf
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [NeZero (u * v)]
     (column privateRates : Parameters) (margin : ℚ) (pos : 0 < u * v) :

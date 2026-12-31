@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTArchiveCorrection
+module
+
+public import Wave3GCRTArchiveCorrection
+
+@[expose] public section
 
 /-! Replace an eliminated rational factor by the checked signed word
 that evaluates to it. Field-atom exponents and the original

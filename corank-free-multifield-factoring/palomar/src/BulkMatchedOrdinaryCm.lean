@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMatchedJoinCm
-import BulkMarkedBatchJoinCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BulkMatchedJoinCm
+public import BulkMarkedBatchJoinCm
+public import Batteries.Tactic.OpenPrivate
+import all BulkMarkedBatchJoinCm
+
+public section
 
 /-! Use the actual ordinary bulk report emitter and its radix result
 as the lookup side of the source regrouping. -/
@@ -21,7 +26,7 @@ set_option synthInstance.maxSize 100000
 abbrev Batch := BulkMarkedBatchJoinCm.Tape
 abbrev Tape := Batch ⊕ (Walk.Port ⊕ NarrowSourceRepliesCm.Tape)
 
-def bank (ordinary : Store Batch Cell) (source : Store Walk.Port Cell) (paired : Store NarrowSourceRepliesCm.Tape Cell) :
+@[expose] def bank (ordinary : Store Batch Cell) (source : Store Walk.Port Cell) (paired : Store NarrowSourceRepliesCm.Tape Cell) :
     Store Tape Cell := Sum.elim ordinary (Sum.elim source paired)
 
 private def batchLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -38,9 +43,9 @@ private def regroup := injection regroupPort (by
   · cases h; rfl)
 
 def block := (batchLink.subcall BulkMarkedBatchJoinCm.block).seq (regroup.subcall BulkMatchedJoinCm.block)
-def resultAt : Tape := .inr (.inr NarrowSourceRepliesPairCm.ledgerAt)
+@[expose] def resultAt : Tape := .inr (.inr NarrowSourceRepliesPairCm.ledgerAt)
 
-def drained (s : Store Batch Cell) : Store Batch Cell
+@[expose] def drained (s : Store Batch Cell) : Store Batch Cell
   | .inr (.inl .result)=>[]
   | p=>s p
 

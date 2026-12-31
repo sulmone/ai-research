@@ -1,7 +1,11 @@
-import WideAuxNumericScheduleCm
-import WideDirectPriceRateCm
-import RetimedMainFloorSharpRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideAuxNumericScheduleCm
+public import WideDirectPriceRateCm
+public import RetimedMainFloorSharpRateCm
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
 
 /-! The wide source uses its actual base-inverse counters and a fixed
 26-frame itinerary. Its arithmetic controller has rate B. -/

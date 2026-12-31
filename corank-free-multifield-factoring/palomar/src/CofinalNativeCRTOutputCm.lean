@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalGuardedIdealCRTCm
+module
+
+public import CofinalGuardedIdealCRTCm
+
+@[expose] public section
 
 /-! The comparison receipt reads the actual checked Compact output.
 The remaining tape slots play no role in the finite fibre law. -/

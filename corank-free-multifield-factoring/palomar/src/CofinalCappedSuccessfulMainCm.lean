@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPackedFrameCapCm
-import RetainedSignedMainFramesCm
-import MainOutcomeBitsCm
-import PrivateRowChronologyCm
+module
+
+public import CofinalPackedFrameCapCm
+public import RetainedSignedMainFramesCm
+public import MainOutcomeBitsCm
+public import PrivateRowChronologyCm
+
+public section
 
 /-! Cap the successful Main reports in physical chronological order.
 Keep their original ordinals and complete frames. -/
@@ -64,7 +68,7 @@ private def cap := capLink.subcall PrivateArchiveCapCm.block
 
 def block := (qualify.seq chronological.draw).seq cap.draw
 
-def fee (rows : List Entry) (n : ℕ) :=
+@[expose] def fee (rows : List Entry) (n : ℕ) :=
   RetainedSignedMainFramesCm.fee rows+1+((batch id (RetainedSignedMainFramesCm.retained rows)).length+1)+1+
     ((batch id ((RetainedSignedMainFramesCm.retained rows).take n)).length+1)
 

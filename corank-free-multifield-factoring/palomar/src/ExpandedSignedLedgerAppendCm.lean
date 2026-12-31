@@ -1,6 +1,11 @@
-import ExpandedSignedParityCm
-import PrivateRowChronologyCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExpandedSignedParityCm
+public import PrivateRowChronologyCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateRowChronologyCm
+
+public section
 
 /-! Append each actual expanded parity frame to the reverse ledger.
 The same frames enter the expanded survey in chronological order. -/
@@ -17,7 +22,7 @@ set_option maxHeartbeats 650000
 
 abbrev Tape := ExpandedLedgerSurveyCm.Tape ⊕ (Pair.Port ⊕ Unit)
 
-def bank (survey : Store ExpandedLedgerSurveyCm.Tape Cell) (row : Store Pair.Port Cell)
+@[expose] def bank (survey : Store ExpandedLedgerSurveyCm.Tape Cell) (row : Store Pair.Port Cell)
     (ledger : List Cell) : Store Tape Cell
   | .inl i => survey i
   | .inr (.inl i) => row i
@@ -42,7 +47,7 @@ private def appendLink : Link Bool Tape where
       cases h
       rfl
 
-def forward : Tape := .inl (.inl (some .forward))
+@[expose] def forward : Tape := .inl (.inl (some .forward))
 
 private def orientLink : Link Bool Tape where
   toSlot | false => some (.inr (.inr ())) | true => some forward
@@ -65,7 +70,7 @@ private def surveyLink : Link ExpandedLedgerSurveyCm.Tape Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_|_) i h <;> cases h; rfl
 
-def stream (rs : List Record) := batch frame rs
+@[expose] def stream (rs : List Record) := batch frame rs
 
 def append := (rowLink.subcall ExpandedSignedParityCm.block).seq (appendLink.subcall (transfer (some .last)))
 

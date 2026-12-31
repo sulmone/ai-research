@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScheduledPreliminaryBatchCm
-import BitTapeMixFlip
-import BitTapeFairCylinder
+module
+
+public import ScheduledPreliminaryBatchCm
+public import BitTapeMixFlip
+public import BitTapeFairCylinder
+import all ScheduledPreliminaryBatchCm
+import all BitTapeMixFlip
+import all BitTapeFairCylinder
+
+public section
 
 /-! A single fair bit selects either the original Compact batch or
 the checked small-factor preliminary. Both read the untouched suffix
@@ -25,7 +32,7 @@ def select (core : Batch) : Bool→Batch
   | true => core
   | false => ScheduledPreliminaryBatchCm.batch
 
-def scale (core : Batch) (N k : ℕ) :=
+@[expose] def scale (core : Batch) (N k : ℕ) :=
   core.scale N k+ScheduledPreliminaryBatchCm.scale N k+2
 
 private theorem scale_small (core : Batch) :

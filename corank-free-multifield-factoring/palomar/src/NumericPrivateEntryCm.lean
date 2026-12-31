@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePlanMountCm
-import PrivateStationFromPortsCm
-import PrivateArchiveCapMountCm
+module
+
+public import NumericPrivatePlanMountCm
+public import PrivateStationFromPortsCm
+public import PrivateArchiveCapMountCm
+import all ScheduledPrivateTraceCm
+import all PrivateStationMountCm
+
+public section
 
 /-! Initialize and run the actual private array from the decoded plan,
 then cap its chronological archive while retaining the minimum quota. -/
@@ -18,7 +24,7 @@ set_option maxHeartbeats 5600000
 abbrev Core := PrivateStationMountCm.Tape
 abbrev Tape := Core ⊕ PrivateArchiveCapMountCm.Extra
 
-def bank (core : Store Core Cell) (extras : Store PrivateArchiveCapMountCm.Extra Cell) : Store Tape Cell :=
+@[expose] def bank (core : Store Core Cell) (extras : Store PrivateArchiveCapMountCm.Extra Cell) : Store Tape Cell :=
   Sum.elim core extras
 
 private def station : Link Core Tape where
@@ -39,7 +45,7 @@ private def cap : Link PrivateArchiveCapMountCm.Tape Tape where
   forward := by rintro (_ | _) j h <;> cases h <;> rfl
   backward := by rintro (((_ | _) | _) | _) i h <;> cases h <;> rfl
 
-def completed (view : View Tape Cell) :=
+@[expose] def completed (view : View Tape Cell) :=
   (view (.inl (.inl (.inl PrivatePlanMountCm.sharedFlag)))).isSome &&
     !(view (.inl (.inl PrivateStationMountCm.slotPort)) == some (.bit false))
 
@@ -50,7 +56,7 @@ def block :=
     (acquire.drawSub NumericPrivatePlanMountCm.acquire)).seq
     (Draw.Block.choose completed (cap.subcall PrivateArchiveCapMountCm.block).draw idle)
 
-def start (q : Query) (knobs probe rest : T) (publicState : Store Compact.Stack Cell) :=
+@[expose] def start (q : Query) (knobs probe rest : T) (publicState : Store Compact.Stack Cell) :=
   bank (PrivateStationMountCm.bank (PrivateStationMountCm.clearInput
     (NumericPrivatePlanMountCm.literal q knobs probe rest)) publicState) (fun _ => [])
 

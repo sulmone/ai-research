@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideGeometryCm
+module
+
+public import RetimedWideGeometryCm
+
+@[expose] public section
 
 /-! The exact wide source and internal cutoffs satisfy the numerical
 hypotheses of the checked finite ordinary-point bound. -/

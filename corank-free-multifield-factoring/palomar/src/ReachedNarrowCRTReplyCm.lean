@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowDriverCm
+module
+
+public import ReachedNarrowDriverCm
+
+@[expose] public section
 
 /-! The actual solver reply is invariant when the reached parity rows,
 retained count and fair cursor are unchanged. -/

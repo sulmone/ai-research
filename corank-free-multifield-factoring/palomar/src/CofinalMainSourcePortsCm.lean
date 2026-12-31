@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainSignedMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainSignedMountCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshAuxAfterMainCm
+public import GroupedAuxAfterMainCm
+import all CofinalGroupedAndWideCm
+import all GroupedAuxAfterMainCm
+
+@[expose] public section
 
 /-! The later group and wide calls leave the capped ledger and
 the reached Main field and book on their original ports. -/
@@ -10,9 +18,11 @@ namespace CofinalMainSourcePortsCm
 open BitTape
 open CofinalMainSignedMountCm (capPrivate phasePort mainPort)
 open ExpandedRadixRecoveryCm (injection overlay overlay_off)
-open private restore restore_entry from FreshAuxAfterMainCm
-open private aux from GroupedAuxAfterMainCm
-open private wide extendGrouped from CofinalGroupedAndWideCm
+open FreshAuxAfterMainCm (restore)
+open private restore_entry from FreshAuxAfterMainCm
+open GroupedAuxAfterMainCm (aux)
+open CofinalGroupedAndWideCm (wide)
+open private extendGrouped from CofinalGroupedAndWideCm
 
 set_option autoImplicit false
 set_option maxRecDepth 31000
@@ -28,7 +38,7 @@ def phaseInMain (p : FreshSetupPhaseCm.Tape) : PrivateThenSetupCm.Tape :=
 theorem cap_reserved (p : InitialMainSignedLedgerCm.Cap) : restore (.inl (capInMain p))=none := by
   cases p <;> rfl
 
-theorem phase_reserved (p : FreshSetupPhaseCm.Tape) : restore (.inl (phaseInMain p))=none := rfl
+theorem phase_reserved (p : FreshSetupPhaseCm.Tape) : restore (.inl (phaseInMain p))=none := by rfl
 
 theorem grouped_preserved (m : Store PrivateThenSetupCm.Tape Cell)
     (a : Store CofinalGroupedAuxCm.Carrier Cell) (p : PrivateThenSetupCm.Tape)

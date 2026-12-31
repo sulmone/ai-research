@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandCandidateArchiveCm
-import BandRequestFeedCm
-import BitTapePackBefore
-import BitYPreLogic
+module
+
+public import BandCandidateArchiveCm
+public import BandRequestFeedCm
+public import BitTapePackBefore
+public import BitYPreLogic
+import all BitTapePackBefore
+import all BitYPreLogic
+
+public section
 
 /-! Select every reported rational prime in the lower band. Survey
 assigns the accepted archives consecutive request tags. Its measured
@@ -19,9 +25,9 @@ open FifthPrintedGateWiring (Report)
 
 set_option maxHeartbeats 1600000
 
-noncomputable def within (lower upper p : ℕ) : Bool := decide (lower < p) && decide (p ≤ upper)
+@[expose] noncomputable def within (lower upper p : ℕ) : Bool := decide (lower < p) && decide (p ≤ upper)
 
-noncomputable def primes (lower upper : ℕ) : SmallPart.Factors → List ℕ
+@[expose] noncomputable def primes (lower upper : ℕ) : SmallPart.Factors → List ℕ
   | [] => []
   | (p, _) :: fs => if within lower upper p then p :: primes lower upper fs else primes lower upper fs
 
@@ -57,7 +63,7 @@ theorem prime_mem (lower upper p : ℕ) (fs : SmallPart.Factors) :
           exact (good ⟨l, u⟩).elim
         · exact ⟨l, u, d, tail⟩
 
-def bounds (lower upper : ℕ) : T := .pair (num lower) (num upper)
+@[expose] def bounds (lower upper : ℕ) : T := .pair (num lower) (num upper)
 
 private noncomputable def loop : T :=
   let p := T.arg.fst.fst
@@ -100,8 +106,8 @@ structure Archived where
   rational : Report
   algebraic : Report
 
-noncomputable def Archived.tree (a : Archived) := BandCandidateArchiveCm.row a.metadata a.rational a.algebraic
-noncomputable def Archived.labels (lower upper : ℕ) (a : Archived) := primes lower upper a.rational.factors
+@[expose] noncomputable def Archived.tree (a : Archived) := BandCandidateArchiveCm.row a.metadata a.rational a.algebraic
+@[expose] noncomputable def Archived.labels (lower upper : ℕ) (a : Archived) := primes lower upper a.rational.factors
 
 noncomputable def project : T :=
   .pair (.app (.mk (.literal loop) T.arg.fst) T.arg.snd.snd.fst) .nil
@@ -139,10 +145,10 @@ theorem reported_only (rh : RiemannHypothesis) (grh : CharacterAbel.GRH)
       · exact (ih rest).trans (dvd_mul_left _ _)
   exact ⟨pprime, above, below, product ▸ divisor _ found⟩
 
-noncomputable def requests (lower upper : ℕ) (archives : List Archived) : List (List ℕ) :=
+@[expose] noncomputable def requests (lower upper : ℕ) (archives : List Archived) : List (List ℕ) :=
   archives.map (Archived.labels lower upper)
 
-noncomputable def info (lower upper : ℕ) (archives : List Archived) : Survey.Before.Info :=
+@[expose] noncomputable def info (lower upper : ℕ) (archives : List Archived) : Survey.Before.Info :=
   ⟨archives.length, Survey.largest (requests lower upper archives), bounds lower upper⟩
 
 noncomputable def survey := Wire.walk (Survey.solver project).code
@@ -168,12 +174,12 @@ theorem survey_exec (lower upper : ℕ) (archives : List Archived) (limit : ℕ)
 
 abbrev Tape := BandRequestFeedCm.Tape ⊕ Unit
 
-def update (band : Store AnchorBandBody.Tape Cell) (incoming : List Cell) :
+@[expose] def update (band : Store AnchorBandBody.Tape Cell) (incoming : List Cell) :
     Store AnchorBandBody.Tape Cell
   | .requests => incoming
   | port => band port
 
-def bank (band : Store AnchorBandBody.Tape Cell) (context header reqs : List Cell) : Store Tape Cell :=
+@[expose] def bank (band : Store AnchorBandBody.Tape Cell) (context header reqs : List Cell) : Store Tape Cell :=
   Sum.elim (BandRequestFeedCm.bank (update band reqs) header) (fun _ => context)
 
 private def surveyLink : Link Once.Port Tape where

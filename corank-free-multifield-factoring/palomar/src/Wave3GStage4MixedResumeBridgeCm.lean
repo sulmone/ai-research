@@ -1,13 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNativeMixedReachedCm
-import CofinalNativeResumeCm
-import CompactCandidateGuardBillCm
-import CofinalPublicForwardClockCm
-import CofinalWideFirstWinningClockCm
-import CofinalOversampledWideFirstCoreCm
-import CofinalOddNarrowRunCm
-import CofinalOversampleMainTrimCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalNativeMixedReachedCm
+public import CofinalNativeResumeCm
+public import CompactCandidateGuardBillCm
+public import CofinalPublicForwardClockCm
+public import CofinalWideFirstWinningClockCm
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalOddNarrowRunCm
+public import CofinalOversampleMainTrimCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalWinningMixedDriverCm
+
+@[expose] public section
 
 /-! Bridge the native mixed/resume continuation to the public work-rate
 budget and to the compact return. -/
@@ -28,7 +33,7 @@ open ReachedBandPrivateDriverCm (compactAt)
 open CofinalOversampledWideFirstCoreCm (candidate)
 open CofinalScheduleBudgetSplitCm (publicBudget)
 open CofinalScheduledWorkCm (guardBound)
-open private resume from CofinalWinningMixedDriverCm
+open CofinalWinningMixedDriverCm (resume)
 
 set_option autoImplicit false
 set_option maxRecDepth 40000

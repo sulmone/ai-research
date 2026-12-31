@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ProbePlanNumbersCm
-import SetupFromGeometryCm
-import RetimedWideGeometryCm
+module
+
+public import ProbePlanNumbersCm
+public import SetupFromGeometryCm
+public import RetimedWideGeometryCm
+
+public section
 
 /-! Compute the single wide-field opening from the same saved base
 as Main. Its exact degree is 3B/2, and its probe cutoff is the common base. -/
@@ -14,16 +18,16 @@ open ProbePlanNumbersCm (Query)
 set_option maxRecDepth 29500
 set_option maxHeartbeats 4200000
 
-def input (q : Query) := ProbePlanNumbersCm.saved q
-def room (q : Query) := TreeIO.width (input q)
-def degree (q : Query) := ScheduledThresholdCm.degree q.N (3*q.a) (2*q.b)
-def height (q : Query) := ScheduledThresholdCm.height q.N (3*q.a) (2*q.b)
-def level (q : Query) := degree q-2
-def base (q : Query) := ProbePlanNumbersCm.cutoff q
-def probeWidth (_ : Query) := 1
-def fuel (q : Query) := FixedCompactProbeBudgetCm.fuel q.N
+@[expose] def input (q : Query) := ProbePlanNumbersCm.saved q
+@[expose] def room (q : Query) := TreeIO.width (input q)
+@[expose] def degree (q : Query) := ScheduledThresholdCm.degree q.N (3*q.a) (2*q.b)
+@[expose] def height (q : Query) := ScheduledThresholdCm.height q.N (3*q.a) (2*q.b)
+@[expose] def level (q : Query) := degree q-2
+@[expose] def base (q : Query) := ProbePlanNumbersCm.cutoff q
+@[expose] def probeWidth (_ : Query) := 1
+@[expose] def fuel (q : Query) := FixedCompactProbeBudgetCm.fuel q.N
 
-def output (q : Query) :=
+@[expose] def output (q : Query) :=
   T.pair (SetupFromGeometryCm.packet q.N (level q) (height q) 1)
     (ProbePreparationPortsCm.packet q.N (level q) (probeWidth q) (fuel q))
 

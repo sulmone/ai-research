@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridReaderCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainHybridReaderCm
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
 
 /-! The live Main callbacks are finite fair readers. Each frame keeps
 its actual rank, both charged reports, and the ordered child suffix. -/

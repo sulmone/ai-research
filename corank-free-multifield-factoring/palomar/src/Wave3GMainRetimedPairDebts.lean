@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedPairKernel
+module
+
+public import Wave3GMainRetimedPairKernel
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedPairDebts

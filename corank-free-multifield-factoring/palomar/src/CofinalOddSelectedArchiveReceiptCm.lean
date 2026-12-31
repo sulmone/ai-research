@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOddIndexedColumnRunCm
-import NarrowOddActualSourceCoverageCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOddIndexedColumnRunCm
+public import NarrowOddActualSourceCoverageCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowOddBulkDictionaryCm
+import all NarrowOddCertificateCommitCm
+import all NarrowOddHitSelectCm
+
+@[expose] public section
 
 /-! Use the actual dictionary reply witnesses in the ordered hit trace.
 The physical first-hit-per-odd-key selector yields exactly the attachment

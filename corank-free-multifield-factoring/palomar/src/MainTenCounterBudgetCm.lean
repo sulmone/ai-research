@@ -1,5 +1,10 @@
-import MainTenQuotaNumeralsCm
-import RoutedSourceTransactionBounds
+module
+
+public import MainTenQuotaNumeralsCm
+public import RoutedSourceTransactionBounds
+import all RoutedSourceTransactionBounds
+
+@[expose] public section
 
 /-! The separate Main root inverses pay the ranked, invocation and
 candidate counters at the sharpened ordinary density. -/

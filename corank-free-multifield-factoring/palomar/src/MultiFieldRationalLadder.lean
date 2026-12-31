@@ -1,6 +1,10 @@
-import Mathlib
-import CorankFreeConstant
-import RelaxedAuxiliaryTree
+module
+
+public import Mathlib
+public import CorankFreeConstant
+public import RelaxedAuxiliaryTree
+
+@[expose] public section
 
 /-!
 # Stage 3: Shared-Root Multi-Field Rational Contraction Ladder & Sharp `C_tri` Optimality

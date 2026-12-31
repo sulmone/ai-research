@@ -1,4 +1,8 @@
-import RetimedMainDispatchCm
+module
+
+public import RetimedMainDispatchCm
+
+@[expose] public section
 
 /-! The original private stack's request and coefficient proof on mounted
 retimed geometry. Only the retimed table widths enter the size estimates. -/

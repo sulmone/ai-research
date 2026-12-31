@@ -1,12 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GScreenAndPoolLossCm
-import CofinalMainOversampleChargeCm
-import CofinalWideFirstMainSurplusCm
-import MainOutcomeBitsCm
-import Wave3GConstantBatch
-import CofinalPrivateOversampleEligibleCm
-import WideReachedStockLiveCm
-import CofinalMainCappedPrefixDebitCm
+module
+
+public import Wave3GScreenAndPoolLossCm
+public import CofinalMainOversampleChargeCm
+public import CofinalWideFirstMainSurplusCm
+public import MainOutcomeBitsCm
+public import Wave3GConstantBatch
+public import CofinalPrivateOversampleEligibleCm
+public import WideReachedStockLiveCm
+public import CofinalMainCappedPrefixDebitCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GCascadeAndSparseLossCm

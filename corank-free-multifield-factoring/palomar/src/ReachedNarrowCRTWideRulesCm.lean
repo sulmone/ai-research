@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTArchiveRulesCm
-import WideRelaxedAuxValueCm
-import WideRetimedMainQueueCm
-import WideRuleProjectionCm
+module
+
+public import ReachedNarrowCRTArchiveRulesCm
+public import WideRelaxedAuxValueCm
+public import WideRetimedMainQueueCm
+public import WideRuleProjectionCm
+
+@[expose] public section
 
 /-! Interpret the actual accepted wide word at the same resident
 field address used by the selected CRT field packets. -/

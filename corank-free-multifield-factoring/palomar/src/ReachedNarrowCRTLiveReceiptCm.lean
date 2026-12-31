@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTPublicReturnCm
-import ReachedNarrowCRTDependencyCm
-import ReachedNarrowCRTPhysicalCm
+module
+
+public import ReachedNarrowCRTPublicReturnCm
+public import ReachedNarrowCRTDependencyCm
+public import ReachedNarrowCRTPhysicalCm
+
+@[expose] public section
 
 /-! Construct a class-fibre receipt from the actual continued Compact
 returns, one marked sparse reply and the common public transcript. -/

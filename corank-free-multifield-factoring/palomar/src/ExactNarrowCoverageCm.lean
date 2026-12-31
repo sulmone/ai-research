@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalCommonBaseCm
-import ExactAuxJobListCm
-import WideAuxHandoffCm
+module
+
+public import CofinalCommonBaseCm
+public import ExactAuxJobListCm
+public import WideAuxHandoffCm
+import all ExactAuxJobCodecCm
+
+@[expose] public section
 
 /-! Cover every nonbase wide residual by the actual compiled narrow
 queue. This compares the rounded endpoints of each reached job. -/

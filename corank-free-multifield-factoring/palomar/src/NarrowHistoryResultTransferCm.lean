@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryTwoPassCm
-import NarrowWideFactorMountCm
+module
+
+public import NarrowHistoryTwoPassCm
+public import NarrowWideFactorMountCm
+
+@[expose] public section
 
 /-! Send the actual first/later certificates and latches to erasure. -/
 noncomputable section

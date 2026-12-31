@@ -1,6 +1,10 @@
-import NodeCm
-import BitYCutoffCm
-import ChallengeShapeAudit
+module
+
+public import NodeCm
+public import BitYCutoffCm
+public import ChallengeShapeAudit
+
+@[expose] public section
 
 noncomputable section
 namespace PanelRetryClosureCm

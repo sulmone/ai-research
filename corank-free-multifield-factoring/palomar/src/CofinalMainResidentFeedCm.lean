@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainOptionsCm
-import CofinalMainSignedSchedulerCm
-import BitTapeModMount
+module
+
+public import CofinalMainOptionsCm
+public import CofinalMainSignedSchedulerCm
+public import BitTapeModMount
+import all BitTapeModMount
+
+public section
 
 /-! Compile the reached grouped band packet and the original packed
 index into the exact resident Main entry registers, then clear both the
@@ -23,17 +28,17 @@ abbrev Tape := CofinalMainResidentStageCm.Tape
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bands : Main := CofinalMainSignedSchedulerCm.preludePort
+@[expose] def bands : Main := CofinalMainSignedSchedulerCm.preludePort
   (.inl (GroupedAuxAfterMainCm.entryPort (.inl (.inl (.inl (.inl .bands))))))
 
-def sourceDPort : CofinalMainSignedMountCm.Cofinal :=
+@[expose] def sourceDPort : CofinalMainSignedMountCm.Cofinal :=
   CofinalMainSignedMountCm.mainPort (FreshAuxAfterMainCm.original .d)
 
-def clearSourceD (s : Store CofinalMainSignedMountCm.Cofinal Cell) :
+@[expose] def clearSourceD (s : Store CofinalMainSignedMountCm.Cofinal Cell) :
     Store CofinalMainSignedMountCm.Cofinal Cell :=
   fun p => if p = sourceDPort then [] else s p
 
-def clearMainD (m : Store Main Cell) : Store Main Cell :=
+@[expose] def clearMainD (m : Store Main Cell) : Store Main Cell :=
   fun p => if p = .inl (.inl sourceDPort) then [] else m p
 
 theorem clearSourceD_d (s : Store CofinalMainSignedMountCm.Cofinal Cell) :
@@ -84,13 +89,13 @@ private def arm := Order.Control.one (fun (_ : View Tape Cell) i=>
 def loadJobs := (copy.seq arm).seq (scale.subcall (TreeIO.body ExactAuxJobListCm.program))
 
 private def clearJobs := Block.clear jobs
-private def clearD := Block.clear (.inl (.inl (.inl sourceDPort)) : Tape)
+@[expose] def clearD := Block.clear (.inl (.inl (.inl sourceDPort)) : Tape)
 
 def prepare := loadJobs.seq CofinalMainOptionsCm.block
 def inside := ((prepare.seq CofinalMainResidentStageCm.block).seq clearJobs).seq clearD
 def block : Block Main := BitTape.Mod.Mount.hide inside
 
-def readyWith (m : Store Main Cell) (jobData : List Cell) : Store Tape Cell :=
+@[expose] def readyWith (m : Store Main Cell) (jobData : List Cell) : Store Tape Cell :=
   Sum.elim m (fun _=>jobData)
 
 private def armedWith (m : Store Main Cell) (jobData : List Cell) : Store Tape Cell :=

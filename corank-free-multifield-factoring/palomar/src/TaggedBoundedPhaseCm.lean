@@ -1,5 +1,10 @@
-import TaggedCensoredDrawCm
-import BitTapeFairPrefix
+module
+
+public import TaggedCensoredDrawCm
+public import BitTapeFairPrefix
+import all BitTapeFairPrefix
+
+@[expose] public section
 
 /-! The physical phase tapes have the finite cylinder law of the
 actual censored run, and implement the BoundedPhaseLaw debits. -/

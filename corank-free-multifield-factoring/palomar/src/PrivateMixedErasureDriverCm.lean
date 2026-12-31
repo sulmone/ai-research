@@ -1,7 +1,25 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedDriverTailCm
-import FieldConfigReplayCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedDriverTailCm
+public import FieldConfigReplayCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateMixedLedgersCm
+import all PrivateMixedRecoveryTailCm
+import all QualifiedRetainedMainCm
+import all PostPeelSignedArchiveCm
+import all PrivateRadixCompletionCm
+import all CappedPrivateFirstBandCm
+import all PairedSubstitutionPeelCm
+import all FieldConfigReplayCm
+import all PrivateMixedLedgersCm
+import all PrivateMixedDriverTailCm
+import all ExpandedSignedSplitCm
+import all CompactFactorReturnCm
+import all ExpandedSignedParityCm
+import all FullExpandedFrameLedgerCm
+
+public section
 
 /-! Mount the reached mixed erasure carrier into both private-ledger
 readers, then enter the sparse and recovery driver. -/
@@ -12,7 +30,7 @@ open BitTape BitXCode BitTape.Packing
 open NativeMixedLedger (Family)
 open ExpandedRadixRecoveryCm (injection)
 open PrivateMixedDriverTailCm (Ledger)
-open private work from PrivateMixedLedgersCm
+open PrivateMixedLedgersCm (work)
 
 set_option maxRecDepth 39000
 set_option maxHeartbeats 6900000
@@ -23,7 +41,7 @@ abbrev Driver := PrivateMixedDriverTailCm.Tape
 abbrev Producer := PrivateMixedLedgersCm.Port
 abbrev Tape := Erasure ⊕ Driver
 
-def bank (erasure : Store Erasure Cell) (driver : Store Driver Cell) : Store Tape Cell :=
+@[expose] def bank (erasure : Store Erasure Cell) (driver : Store Driver Cell) : Store Tape Cell :=
   Sum.elim erasure driver
 
 private def selector (i : Erasure) : Producer := .inl (.inl (.inl (.inl i)))
@@ -41,8 +59,8 @@ private def workerLink := injection (copyPort worker) (by
 private def erasureLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def driverLink := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
 
-private def ports : List Erasure := Finset.univ.toList
-private def empty : Store Erasure Cell := fun _=>[]
+@[expose] def ports : List Erasure := Finset.univ.toList
+@[expose] def empty : Store Erasure Cell := fun _=>[]
 
 def install := (selectLink.subcall (FieldConfigReplayCm.block ports)).seq
   (workerLink.subcall (FieldConfigReplayCm.block ports))
@@ -55,7 +73,7 @@ def fixedBlock := ((erasureLink.subcall WideErasureUseCm.block).seq install).dra
   (driverLink.drawSub PrivateMixedDriverTailCm.fixedBlock)
 
 theorem block_fixed {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :
-    block (F:=F) (f:=f) big=fixedBlock := rfl
+    block (F:=F) (f:=f) big=fixedBlock := by rfl
 
 private def producer {N : ℕ} (l : Ledger N) (selected peeled : Store Erasure Cell) : Store Producer Cell :=
   FullExpandedFrameLedgerCm.bank
@@ -89,7 +107,7 @@ private theorem workerOther {N : ℕ} (l : Ledger N) (a b c : Store Erasure Cell
     · cases f <;> rfl
   · cases u; rfl
 
-private def start {N : ℕ} (l : Ledger N) (s : PrivateMixedRecoveryTailCm.Local) (q : ℕ)
+def start {N : ℕ} (l : Ledger N) (s : PrivateMixedRecoveryTailCm.Local) (q : ℕ)
     (sel wk : Store Erasure Cell) : Store Driver Cell :=
   PrivateMixedDriverTailCm.bank
     (PrivateMixedSolveMirrorsCm.pending (producer l sel wk) (ExpandedSparseCm.start [] 0) (Compact.bin q) [])

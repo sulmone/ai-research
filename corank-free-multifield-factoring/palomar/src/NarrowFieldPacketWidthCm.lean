@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSizedPlannerBudgetCm
+module
+
+public import NarrowSizedPlannerBudgetCm
+import all CompactSourceTemplateCm
+import all ScheduledPrivateTraceCm
+
+@[expose] public section
 
 /-! The physical packet carries only its own field closure and numeric
 window. The complete retained archive and compact book do not enter

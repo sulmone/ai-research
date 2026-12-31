@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCertificatesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCertificatesCm
+public import Batteries.Tactic.OpenPrivate
+public import ReachedBandPrivateDriverCm
+import all ReachedBandPrivateDriverCm
+public import PrivateMixedErasureDriverCm
+
+public section
 
 /-! Use the reached narrow certificate stacks before erasure, or return
 immediately when the actual later-band latch is set. -/
@@ -13,7 +20,7 @@ open PrivateCompletionMaskCm (Certificate)
 open PrivateCompletionDictionaryCm (frames)
 open ReachedBandPrivateDriverCm (Tape Bands Erasure bandFailure erasureBand compactAt tagAt)
 open private laterClear from ReachedBandPrivateDriverCm
-open private start from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (start)
 
 set_option maxRecDepth 38000
 set_option maxHeartbeats 6600000
@@ -29,7 +36,7 @@ def fixedBlock := Draw.Block.choose laterClear
   ReachedBandPrivateDriverCm.fixedBlock
 
 theorem block_fixed {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :
-    block (F:=F) (f:=f) big=fixedBlock := rfl
+    block (F:=F) (f:=f) big=fixedBlock := by rfl
 
 theorem continued {N k C : ℕ} [NeZero N] (big : 1<N) (F : Family N k) (f : T)
     (l : PrivateMixedDriverTailCm.Ledger N) (p : PrivateMixedRationalTailCm.Caps) (seed : ZMod N)

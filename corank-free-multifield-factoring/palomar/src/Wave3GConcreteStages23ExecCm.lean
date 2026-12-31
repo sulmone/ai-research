@@ -1,26 +1,52 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteMainSignedExecCm
-import Wave3GConcreteEarlyShortcutCm
-import Wave3GConcreteAuxAndSparseWiringCm
-import Wave3GConcreteWideCommutedStageCm
-import Wave3GConcreteNarrowAndSparseClosedCm
-import Wave3GConcreteTrimmedAlignmentCm
-import Wave3GConcreteWideNarrowChainCm
-import Wave3GConcreteG2PostMainCm
-import Wave3GConcretePublicClockFitsCm
-import Wave3GConcreteFibreCompleteBridgeCm
-import Wave3GConcreteFibreEndpointMatchCm
-import MainResidentFloorHybridRateCm
-import CofinalReachedMainSurveyWidthCm
-import CofinalWideBilledRunCm
-import CofinalWideSharpPrefixRateCm
-import CofinalWideFirstMeasuredBranchCm
-import CofinalOddNarrowReachedClockCm
-import ReachedNarrowCRTMainInputAgreementCm
-import ReachedNarrowCRTHistoryPublicCm
-import ReachedNarrowCRTCommonMountCm
-import ReachedNarrowCRTMemberMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteMainSignedExecCm
+public import Wave3GConcreteEarlyShortcutCm
+public import Wave3GConcreteAuxAndSparseWiringCm
+public import Wave3GConcreteWideCommutedStageCm
+public import Wave3GConcreteNarrowAndSparseClosedCm
+public import Wave3GConcreteTrimmedAlignmentCm
+public import Wave3GConcreteWideNarrowChainCm
+public import Wave3GConcreteG2PostMainCm
+public import Wave3GConcretePublicClockFitsCm
+public import Wave3GConcreteFibreCompleteBridgeCm
+public import Wave3GConcreteFibreEndpointMatchCm
+public import MainResidentFloorHybridRateCm
+public import CofinalReachedMainSurveyWidthCm
+public import CofinalWideBilledRunCm
+public import CofinalWideSharpPrefixRateCm
+public import CofinalWideFirstMeasuredBranchCm
+public import CofinalOddNarrowReachedClockCm
+public import ReachedNarrowCRTMainInputAgreementCm
+public import ReachedNarrowCRTHistoryPublicCm
+public import ReachedNarrowCRTCommonMountCm
+public import ReachedNarrowCRTMemberMountCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import NarrowWideDirectRecoveryCm
+public import CofinalPairedMainCapLoadCm
+import all CofinalPairedMainCapLoadCm
+public import CofinalNarrowWideStageCm
+import all CofinalNarrowWideStageCm
+import all CofinalOversampledWideFirstCoreCm
+import all CofinalWinningDriverCm
+import all CofinalOversampleMainTrimCm
+import all CofinalOddNarrowRunCm
+import all CofinalWideFirstCoreCm
+import all CofinalDriverLayoutCm
+import all WideEnumeratedReachedPrefixCm
+import all NarrowWideFactorMountCm
+import all CofinalWinningMixedDriverCm
+import all CofinalWinningPostNarrowCm
+import all MainReceiptProjectionCm
+import all CofinalMainSignedSchedulerCm
+
+public section
 
 /-! Concrete Stage 2 (Main cascade, receipt mount, early-factor scan, oversample
 trim, receipt preparation) and Stage 3 (Wide run, first factor scan, demand
@@ -58,13 +84,12 @@ open KalaiCompositeRow (Classes classEquiv canonical)
 open KalaiCompositeAmbient (endpointClasses)
 open Wave3GCRTEndpointCertificate (Fibre)
 open PrivateMixedDriverTailCm (Ledger Exit chosen)
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
-open private wide from NarrowWideDirectRecoveryCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
+open NarrowWideDirectRecoveryCm (wide)
 open private measureFee feedFee from CofinalPairedMainCapLoadCm
 open scoped Classical
 
@@ -72,7 +97,7 @@ local instance : DecidableEq Tape := Classical.decEq _
 
 open private recovery from CofinalNarrowWideStageCm in
 private def stage3DriverLink := recovery
-open private recovery from NarrowWideDirectRecoveryCm in
+open NarrowWideDirectRecoveryCm (recovery) in
 private def stage3FactorLink := recovery
 
 set_option autoImplicit false
@@ -83,7 +108,7 @@ set_option synthInstance.maxSize 180000
 /-! ### Section 1. Stage 2A: `mainRest` execution from `outPrelude` & `Rate (2 * B column)` -/
 
 /-- Exact work expression of `mainRest` when entering the live Main cascade branch. -/
-def mainRestWork (keyWork ctxFare loadPrice rowSum : ℕ) : ℕ :=
+@[expose] def mainRestWork (keyWork ctxFare loadPrice rowSum : ℕ) : ℕ :=
   (keyWork + 1 + (ctxFare + 1 + (loadPrice + 1 + (rowSum + 1)))) + 2
 
 /-- Execute `mainRest` directly from the post-Stage-1 store `outPrelude`, given

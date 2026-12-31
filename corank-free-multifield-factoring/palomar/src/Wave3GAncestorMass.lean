@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorLaw
-import AuxiliaryPrintedScales
+module
+
+public import Wave3GAncestorLaw
+public import AuxiliaryPrintedScales
+import all AuxiliaryPrintedScales
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorMass

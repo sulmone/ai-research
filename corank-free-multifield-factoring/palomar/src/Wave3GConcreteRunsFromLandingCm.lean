@@ -1,17 +1,36 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampledWideFirstCoreCm
-import CofinalOversampleProductionObservedCm
-import CofinalWideFirstCompletionCutCm
-import CofinalRealizedNativeCRTReceiptCm
-import CompactCandidateGuardBillCm
-import Wave3GActualStoreCm
-import Wave3GConcretePublicBudgetRoomCm
-import Wave3GConcretePrivateSourceCm
-import Wave3GGoldenWholeRunCm
-import ReachedNarrowDriverCm
-import BitTapeDrawSweep
-import BitTapeSweep
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalOversampleProductionObservedCm
+public import CofinalWideFirstCompletionCutCm
+public import CofinalRealizedNativeCRTReceiptCm
+public import CompactCandidateGuardBillCm
+public import Wave3GActualStoreCm
+public import Wave3GConcretePublicBudgetRoomCm
+public import Wave3GConcretePrivateSourceCm
+public import Wave3GGoldenWholeRunCm
+public import ReachedNarrowDriverCm
+public import BitTapeDrawSweep
+public import BitTapeSweep
+public import Batteries.Tactic.OpenPrivate
+import all BitTapeDrawSweep
+import all BitTapeSweep
+import all CompactCandidateGuardCm
+import all CofinalNativeCoreCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all CofinalClockedGuardCm
+import all CofinalOversampledWideFirstCoreCm
+import all CompactCandidateBitsCm
+import all CompactCheckedEpilogueCm
+import all CompactFinalCheckCm
+import all CofinalWinningDriverCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteRunsFromLandingCm
@@ -25,12 +44,11 @@ open CofinalPublicWinningTailCm (Landing Full)
 open CofinalOversampleProductionObservedCm (checked source privateOut)
 open private main remember from CompactCandidateGuardCm
 open private idle from CofinalNativeCoreCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 open scoped Classical
 
 set_option autoImplicit false

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedRadixRecoveryCm
+module
+
+public import ExpandedRadixRecoveryCm
+
+@[expose] public section
 
 /-! Transfer the exact expanded solve packet and canonical return
 through the reached completion mask. -/

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalAuxInputCm
-import RationalBandSpecsCm
-import Wave3GAuxFieldAmplification
+module
+
+public import CofinalAuxInputCm
+public import RationalBandSpecsCm
+public import Wave3GAuxFieldAmplification
+
+public section
 
 /-! Encode fixed rates and descending band order. The decoder uses the
 original N to compute all per-input cutoffs. -/
@@ -24,7 +28,7 @@ structure Parameters where
   baseBound : base.numerator ≤ base.denominator
   slackBound : slack.numerator ≤ slack.denominator
 
-private theorem raw_bound (p : Parameters) :
+theorem raw_bound (p : Parameters) :
     p.base.numerator*p.slack.denominator*4620 + 3680*p.base.denominator*p.slack.denominator +
       p.slack.numerator*p.base.denominator*1155 ≤ 3 * (p.base.denominator*p.slack.denominator*4620) := by
   have base := Nat.mul_le_mul_right 4620 (Nat.mul_le_mul_right p.slack.denominator p.baseBound)
@@ -32,21 +36,21 @@ private theorem raw_bound (p : Parameters) :
   have nonneg : 0 ≤ (p.base.denominator : ℤ)*p.slack.denominator := by positivity
   nlinarith only [base, slack]
 
-def privateQuery (p : Parameters) (N : ℕ) (positive : 0 < N) : PrivateArrayQuotaMountCm.Query :=
+@[expose] def privateQuery (p : Parameters) (N : ℕ) (positive : 0 < N) : PrivateArrayQuotaMountCm.Query :=
   ⟨N, p.base.numerator, p.base.denominator, p.slack.numerator, p.slack.denominator,
     positive, p.base.positive, p.slack.positive, p.base.bounded, raw_bound p⟩
 
-def query (p : Parameters) (N : ℕ) (positive : 0 < N) : CofinalAuxInputCm.Plan :=
+@[expose] def query (p : Parameters) (N : ℕ) (positive : 0 < N) : CofinalAuxInputCm.Plan :=
   ⟨privateQuery p N positive, .nil, p.auxiliaryCount, p.algebraic, p.descending⟩
 
-def plan (p : Parameters) : T := PlannedCompactSetupCm.schedulePlan ((query p 1 (by decide)).main)
+@[expose] def plan (p : Parameters) : T := PlannedCompactSetupCm.schedulePlan ((query p 1 (by decide)).main)
 
 theorem literal (p : Parameters) (N : ℕ) (positive : 0 < N) :
-    PlannedCompactSetupCm.schedulePlan ((query p N positive).main) = plan p := rfl
+    PlannedCompactSetupCm.schedulePlan ((query p N positive).main) = plan p := by rfl
 
 theorem entry_index (p : Parameters) (N : ℕ) (positive : 0 < N) (padding : ℕ) :
     PlannedCompactSetupCm.index ((query p N positive).main) padding =
-      EnumeratedScheduleCm.index (plan p) padding := rfl
+      EnumeratedScheduleCm.index (plan p) padding := by rfl
 
 private theorem at_most_one {q : ℚ} (nonneg : 0 ≤ q) (bound : q ≤ 1) :
     (RationalBandSpecsCm.encode q nonneg (bound.trans (by norm_num))).numerator ≤

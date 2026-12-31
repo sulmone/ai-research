@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedBandPrivateDriverCm
-import BitTapePackWire
+module
+
+public import ReachedBandPrivateDriverCm
+public import BitTapePackWire
+import all BitTapePackWire
+
+public section
 
 /-! Read both actual narrow certificate stacks from the retained band
 receipt. Install the combined reverse log in the erasure gate. -/
@@ -19,10 +24,10 @@ set_option synthInstance.maxSize 100000
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def firstAt : Tape := .inl (.inl PrivateSeededPairedBandsCm.firstKeyPort)
-def laterAt : Tape := .inl (.inl PrivateSeededPairedBandsCm.laterKeyPort)
+@[expose] def firstAt : Tape := .inl (.inl PrivateSeededPairedBandsCm.firstKeyPort)
+@[expose] def laterAt : Tape := .inl (.inl PrivateSeededPairedBandsCm.laterKeyPort)
 
-def gateAt (i : WideCompletionGateCm.Port) : Tape := .inr (.inl (.inr (.inr (.inl i))))
+@[expose] def gateAt (i : WideCompletionGateCm.Port) : Tape := .inr (.inl (.inr (.inr (.inl i))))
 
 private def catPort : Once.Port→Tape
   | .x=>gateAt .buffer
@@ -35,13 +40,13 @@ private def keepLater := Block.copy laterAt (gateAt .buffer) (by nofun)
 
 def block := (keepFirst.seq keepLater).seq (catLink.subcall Wire.Cat.block)
 
-def place (band : Store Bands Cell) (mask : Store WideQualifiedMaskCm.Mask Cell)
+@[expose] def place (band : Store Bands Cell) (mask : Store WideQualifiedMaskCm.Mask Cell)
     (requests : Store WideQualifiedMaskCm.Demand Cell) (wide firstMiss narrow temp : List Cell)
     (driver : Store Driver Cell) : Store Tape Cell :=
   bank band (PrivateMixedErasureDriverCm.bank
     (WideQualifiedMaskCm.bank mask requests (WideCompletionGateCm.bank wide narrow firstMiss temp []) []) driver)
 
-def price (first later : List Cell) := 3*first.length+4+1+(3*later.length+4)+1+(2*later.length+2)
+@[expose] def price (first later : List Cell) := 3*first.length+4+1+(3*later.length+4)+1+(2*later.length+2)
 
 theorem mounted (band : Store Bands Cell) (mask : Store WideQualifiedMaskCm.Mask Cell)
     (requests : Store WideQualifiedMaskCm.Demand Cell) (wide firstMiss : List Cell)

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceCountTailCm
-import CofinalTenBandErasureSumCm
+module
+
+public import MainTenSourceCountTailCm
+public import CofinalTenBandErasureSumCm
+
+@[expose] public section
 
 /-! Put the original unmarked address and ordinary count exceptions
 on the law that carries the actual child erasure. -/

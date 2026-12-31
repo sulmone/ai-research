@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveNormalizationCm
-import MainMarkedNearPhysicalCm
-import MainMarkedCroppedAxisCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedOctaveNormalizationCm
+public import MainMarkedNearPhysicalCm
+public import MainMarkedCroppedAxisCm
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! Use the corrected Main radius certificate for both the actual
 band sites and the scalar anchor used for reciprocal normalization. -/
@@ -52,10 +57,10 @@ theorem reached (rh : RiemannHypothesis) {B : ℚ} (bp : (0:ℝ)<B) :
     unfold V width
     rw [←pow_mul,Nat.mul_comm _ 2]
     exact qcap.trans (Nat.pow_le_pow_right (by decide) exponent)
-  have volume : (1:ℝ)/1 ≤ 8*(V:ℝ)^2/q := by
+  have volume : ((1:ℕ):ℝ)/1 ≤ 8*(V:ℝ)^2/q := by
     have vc : (q:ℝ) ≤ (V:ℝ)^2 := by exact_mod_cast qV
     have r := (one_le_div (Nat.cast_pos.mpr qp)).mpr vc
-    rw [one_div_one]
+    rw [Nat.cast_one,one_div_one]
     have expanded : (V:ℝ)^2/q ≤ 8*((V:ℝ)^2/q) :=
       le_mul_of_one_le_left (div_nonneg (sq_nonneg _) (Nat.cast_nonneg _)) (by norm_num)
     exact r.trans (expanded.trans_eq (by ring))

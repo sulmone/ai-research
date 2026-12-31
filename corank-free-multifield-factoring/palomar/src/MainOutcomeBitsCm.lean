@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandSurveyCm
-import BitTapePackWalk
+module
+
+public import HistoryDemandSurveyCm
+public import BitTapePackWalk
+import all BitTapePackWalk
+
+public section
 
 /-! Read one success cell per original numbered Main outcome. Exhaustion
 and proper-factor outcomes cannot enter the signed sparse prefix. -/
@@ -17,11 +22,11 @@ open TreeIO (width)
 set_option maxRecDepth 26000
 set_option maxHeartbeats 1800000
 
-def successful {N : ℕ} : Outcome N Records → Bool
+@[expose] def successful {N : ℕ} : Outcome N Records → Bool
   | .row _ => true
   | _ => false
 
-def flags {N : ℕ} (rs : List (Record N)) := rs.map (fun r => successful r.2)
+@[expose] def flags {N : ℕ} (rs : List (Record N)) := rs.map (fun r => successful r.2)
 
 private def test : T :=
   let tag := T.arg.fst.fst.snd.fst

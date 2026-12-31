@@ -1,8 +1,15 @@
-import MainReachedFrameTraceCm
-import RelaxedTerminalParityCm
-import AuxiliaryReturnedFactors
-import FifthSourcePublicRow
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainReachedFrameTraceCm
+public import RelaxedTerminalParityCm
+public import AuxiliaryReturnedFactors
+public import FifthSourcePublicRow
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedTerminalParityCm
+import all AuxiliaryReturnedFactors
+import all FifthSourcePublicRow
+
+@[expose] public section
 
 /-! The reached Main frame cancels its verified high algebraic factors
 against the returned words of its actual distinct ordered children. -/

@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteReaderFubiniCm
-import Wave3GSetupLossCm
-import Wave3GConcretePhaseChronologyCm
-import CofinalWideFirstErasureRelativeCm
-import CofinalWideFirstErasureCm
+module
+
+public import Wave3GConcreteReaderFubiniCm
+public import Wave3GSetupLossCm
+public import Wave3GConcretePhaseChronologyCm
+public import CofinalWideFirstErasureRelativeCm
+public import CofinalWideFirstErasureCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteWideCommutedStageCm

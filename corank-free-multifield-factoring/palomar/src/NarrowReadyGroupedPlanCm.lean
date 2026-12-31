@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedTrialRoomCm
-import NarrowUniformPaidScanCm
-import NarrowSizedFieldPlanCm
-import Wave3GCompactProbeRate
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowGroupedTrialRoomCm
+public import NarrowUniformPaidScanCm
+public import NarrowSizedFieldPlanCm
+public import Wave3GCompactProbeRate
+public import Batteries.Tactic.OpenPrivate
+import all NarrowGroupedStripIndexedCm
+import all CompactSourceTemplateCm
+import all FullPrivateParityCm
+
+@[expose] public section
 
 /-! Preserve ordered packet provenance from the actual saved archive and
 the compact probe book through grouping. Every emitted header and each
@@ -33,7 +40,7 @@ set_option maxHeartbeats 8500000
 set_option synthInstance.maxSize 135000
 
 def limit (n m B U W : ℕ) :=
-  200*(W+(m+1).size+U+1)+n+B+(BitYProbeCount.access (n+3)+20)+30
+  200*(W+(m+2).size+U+1)+n+B+(BitYProbeCount.access (n+3)+20)+30
 
 def span (w : Window) : Kind→ℕ
   | .source => w.sourceSpan
@@ -77,9 +84,9 @@ theorem packets_ready {N M n m Q r cap count : ℕ} [NeZero N] (P : FieldSlot m�
     NarrowSizedFieldPlanCm.allFields P s seed book w rowsMatch size room widths raw head live prime unit
   let a (i : Fin (m+1)) := (accepted rawGroups.flatten.reverse)[i.val]'(room.symm ▸ i.isLt)
   let jobAt (i : Fin (m+1)) :=
-    job N n w (a i) (nodes i) B i.val (costed i).2 (fits (a i) (List.getElem_mem _))
+    job N n w (a i) (nodes i) B (i.val+2) (costed i).2 (fits (a i) (List.getElem_mem _))
   let requestAt (i : Fin (m+1)) :=
-    reachedRequest N n w (a i) (nodes i) B i.val (costed i).2 (fits (a i) (List.getElem_mem _)) kind
+    reachedRequest N n w (a i) (nodes i) B (i.val+2) (costed i).2 (fits (a i) (List.getElem_mem _)) kind
   let js := (List.finRange (m+1)).map jobAt
   let qs := (List.finRange (m+1)).map requestAt
   obtain ⟨gs,joinedEq,valid⟩ := NarrowAddressRunsCm.exists_valid qs
@@ -120,14 +127,14 @@ theorem packets_ready {N M n m Q r cap count : ℕ} [NeZero N] (P : FieldSlot m�
   · intro g hg
     have positive : 0<w.prime := ((NativeLiteralPrimeTest.correct rh grh w.prime).mp prime).pos
     have fit (i : Fin (m+1)) : NarrowGroupedTrialRoomCm.limit (jobAt i) ≤ limit n m B U W := by
-      have iw : i.val.size≤(m+1).size := Nat.size_le_size i.isLt.le
+      have iw : (i.val+2).size≤(m+2).size := Nat.size_le_size (by omega)
       have nw : CompactSourceTemplateCm.room (jobAt i).field ≤ W := numeric (a i) (List.getElem_mem _)
       have cw : TreeIO.width (jobAt i).field.code ≤ U :=
         (BitTape.Private.Source.width_left (nodes i).right.right.right).trans
           ((BitTape.Private.Source.width_right (nodes i).right.right).trans
             ((BitTape.Private.Source.width_right (nodes i).right).trans
               ((BitTape.Private.Source.width_right (nodes i)).trans (costed i).1)))
-      change NarrowFieldPacketWidthCm.packetRoom i.val (jobAt i).field+n+B+(BitYProbeCount.access (n+3)+20)+30 ≤ _
+      change NarrowFieldPacketWidthCm.packetRoom (i.val+2) (jobAt i).field+n+B+(BitYProbeCount.access (n+3)+20)+30 ≤ _
       unfold NarrowFieldPacketWidthCm.packetRoom limit
       omega
     have occurrence (j : NarrowGroupFramesCm.Job N) (inside : j∈g.jobs) :
@@ -143,7 +150,7 @@ theorem packets_ready {N M n m Q r cap count : ℕ} [NeZero N] (P : FieldSlot m�
       cases kind <;> exact ⟨rfl,rfl,rfl⟩
     refine ⟨geometry,?_,?_⟩
     · obtain ⟨i,eq⟩ := occurrence g.head List.mem_cons_self
-      refine ⟨i.val,(jobAt i).field.code,?_,?_⟩
+      refine ⟨i.val+2,(jobAt i).field.code,?_,?_⟩
       · exact congrArg NarrowGroupFramesCm.Job.ctx eq.symm
       · rw [←eq]
         have ready := NarrowGroupedTrialRoomCm.ready (jobAt i) kind positive
@@ -182,7 +189,7 @@ theorem rate {X : ℕ → Type} {n m B U W : Cost X} {η : ℝ}
     (closure : Rate 0 U) (numeric : Rate 0 W) :
     Rate 0 (fun N x=>limit (n N x) (m N x) (B N x) (U N x) (W N x)) := by
   let c := Rate.c (X:=X)
-  have indexed := (count.add ((c 1).widen count.sign)).size
+  have indexed := (count.add ((c 2).widen count.sign)).size
   have access := (Wave3GCompactProbeRate.access_rate (degree.add (c 3))).add (c 20)
   exact (((((c 200).left (((numeric.add indexed).add closure).add (c 1))).add degree).add coefficient).add access).add
     (c 30)

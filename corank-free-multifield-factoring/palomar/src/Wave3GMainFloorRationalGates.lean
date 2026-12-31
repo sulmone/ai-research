@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorCloseCells
-import Wave3GMainMarkedAllowance
+module
+
+public import Wave3GMainFloorCloseCells
+public import Wave3GMainMarkedAllowance
+import all MainRoutedPoolPrices
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorRationalGates

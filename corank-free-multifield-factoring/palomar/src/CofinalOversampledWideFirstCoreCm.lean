@@ -1,11 +1,27 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstMainFactorMountCm
-import CompactCandidateGuardBillCm
-import CofinalOversampleNativeOpeningCm
-import CofinalPrepareReceiptsCm
-import CofinalClockedGuardCm
-import BitTapeDrawSweep
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideFirstMainFactorMountCm
+public import CompactCandidateGuardBillCm
+public import CofinalOversampleNativeOpeningCm
+public import CofinalPrepareReceiptsCm
+public import CofinalClockedGuardCm
+public import BitTapeDrawSweep
+public import Batteries.Tactic.OpenPrivate
+import all BitTapeDrawSweep
+public import CompactCandidateGuardCm
+import all CompactCandidateGuardCm
+public import CofinalGuardedCandidateCm
+import all CofinalGuardedCandidateCm
+public import CofinalNativeCoreCm
+import all CofinalNativeCoreCm
+import all CofinalClockedGuardCm
+import all CompactCandidateBitsCm
+import all CompactCheckedEpilogueCm
+import all CompactFinalCheckCm
+import all ScheduledPrivateDivisorReturnCm
+
+public section
 
 /-! Read the scheduled oversample, preserve early factors, and cap successful
 Main rows before the Wide-first continuation. -/
@@ -25,16 +41,16 @@ set_option maxRecDepth 40000
 set_option maxHeartbeats 9600000
 set_option synthInstance.maxSize 178000
 
-def afterMain (narrow trim : Draw.Block Tape) :=
+@[expose] def afterMain (narrow trim : Draw.Block Tape) :=
   (receipt.subcall CofinalMainReceiptMountCm.block).draw.seq
     (CofinalWideFirstMainFactorMountCm.block
       ((trim.seq CofinalPrepareReceiptsCm.block.draw).seq (CofinalWideFirstMixedCm.body narrow)))
 
 def rest (narrow trim : Draw.Block Tape) := Draw.Block.choose canContinue (afterMain narrow trim) idle
-def beforeSweep (narrow trim : Draw.Block Tape) := CofinalOversampleNativeOpeningCm.scheduled.seq (rest narrow trim)
-def inside (narrow trim : Draw.Block Tape) := (beforeSweep narrow trim).seq (Sweep.program keepPublic).draw
-def candidate (narrow trim : Draw.Block Tape) := BitTape.Private.hide (inside narrow trim)
-def checked (narrow trim : Draw.Block Tape) := CofinalClockedGuardCm.checked (candidate narrow trim)
+@[expose] def beforeSweep (narrow trim : Draw.Block Tape) := CofinalOversampleNativeOpeningCm.scheduled.seq (rest narrow trim)
+@[expose] def inside (narrow trim : Draw.Block Tape) := (beforeSweep narrow trim).seq (Sweep.program keepPublic).draw
+@[expose] def candidate (narrow trim : Draw.Block Tape) := BitTape.Private.hide (inside narrow trim)
+@[expose] def checked (narrow trim : Draw.Block Tape) := CofinalClockedGuardCm.checked (candidate narrow trim)
 
 def candidateCut (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell)
     (out : Store PlannedPrivateEntryCm.Tape Cell) : Cut (candidate narrow trim) :=
@@ -56,7 +72,7 @@ def rawCut (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell)
   let guarded := (kept.left CompactCandidateGuardCm.restore.draw).hide
   (guarded.left CompactCandidateBitsCm.block.draw).left CompactFinalCheckCm.block.draw
 
-def landing (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell)
+@[expose] def landing (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell)
     (out : Store PlannedPrivateEntryCm.Tape Cell) : Landing (checked narrow trim) :=
   ⟨(rawCut narrow trim start out).pc,(rawCut narrow trim start out).store⟩
 

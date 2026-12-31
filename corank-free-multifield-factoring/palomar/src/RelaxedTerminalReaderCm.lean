@@ -1,5 +1,10 @@
-import TerminalExitCm
-import BitTapeFairPrefix
+module
+
+public import TerminalExitCm
+public import BitTapeFairPrefix
+import all BitTapeFairPrefix
+
+public section
 
 /-! A finite fair reader for the exact relaxed terminal queue, with the
 same reached rank, report, child and quota choices as the tape program. -/

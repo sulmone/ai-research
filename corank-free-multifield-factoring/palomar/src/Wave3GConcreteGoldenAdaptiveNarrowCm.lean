@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenOddNarrowLossCm
-import Wave3GConcreteGoldenOddNarrowBandExecCm
-import Wave3GConcreteGoldenPhysReadersCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenOddNarrowLossCm
+public import Wave3GConcreteGoldenOddNarrowBandExecCm
+public import Wave3GConcreteGoldenPhysReadersCm
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
 
 /-! Adaptive Multi-Band Odd-Narrow Reader, Union-Bound Expectation, `PhysicalStage34Readers`
 Mounting, and Exact `buildConcreteTwoPassOddNarrow` Synchronization
@@ -95,7 +99,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 39500
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 set_option linter.style.haveILetI false
 
 local instance : DecidableEq Tape := Classical.decEq _

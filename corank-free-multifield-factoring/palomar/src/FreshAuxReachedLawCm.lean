@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshAddressTapeCm
-import PhysicalRationalEpochRate
-import SharedRootDrawCm
+module
+
+public import FreshAddressTapeCm
+public import PhysicalRationalEpochRate
+public import SharedRootDrawCm
+import all PhysicalRationalEpochRate
+
+public section
 
 /-! The address reader and Brown's coefficient reader consume one fair
 prefix per auxiliary slot. Address exhaustion has an exact live mass. -/
@@ -35,7 +40,7 @@ private def address : Outcome N (ℕ × ℕ) → Option (ℕ × ℕ)
   | .row q => some q
   | _ => none
 
-def guarded (N : ℕ) (p : Option (ℕ × ℕ)) : Option (ℕ × ℕ) :=
+@[expose] def guarded (N : ℕ) (p : Option (ℕ × ℕ)) : Option (ℕ × ℕ) :=
   p.filter (fun q => decide (IsUnit (q.1 : ZMod N)))
 
 theorem exact_mean {N M n : ℕ} [NeZero N] (positive : 0 < N.size)

@@ -1,6 +1,13 @@
-import BitTapeTreeStep
-import BitTapePair
-import BitTapeExpand
+module
+
+public import BitTapeTreeStep
+public import BitTapePair
+public import BitTapeExpand
+import all BitTapeTreeStep
+import all BitTapePair
+import all BitTapeExpand
+
+public section
 
 /-! Split the fresh setup packet into the address header, the fixed
 coefficient seed, and the field counter in binary. -/
@@ -30,10 +37,10 @@ private def secondBody : T :=
 def firstCode : T := .app (.lam firstBody) parse
 def secondCode : T := .app (.lam secondBody) parse
 
-def firstVisits (header seed : T) (fields : ℕ) :=
+@[expose] def firstVisits (header seed : T) (fields : ℕ) :=
   40 * width (.pair header (.pair seed (num fields))) + 40 * width (.pair header seed) + 60
 
-def secondVisits (header seed : T) := 40 * width (.pair header seed) + 40 * width header + 40 * width seed + 60
+@[expose] def secondVisits (header seed : T) := 40 * width (.pair header seed) + 40 * width header + 40 * width seed + 60
 
 private theorem parse_run (data : T) :
     Within parse (BitXCursor.Heap.inputCode (token data) 0 []) (.pair data .nil) (40 * width data + 4) := by
@@ -76,10 +83,10 @@ inductive Tape where
   | packet | middle | count | header | seed | fuel
   deriving DecidableEq
 
-instance : Fintype Tape :=
+@[expose] instance : Fintype Tape :=
   ⟨{.packet, .middle, .count, .header, .seed, .fuel}, by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (packet middle count header seed fuel : A) : Tape → A
+@[expose] def bank {A : Type} (packet middle count header seed fuel : A) : Tape → A
   | .packet => packet
   | .middle => middle
   | .count => count

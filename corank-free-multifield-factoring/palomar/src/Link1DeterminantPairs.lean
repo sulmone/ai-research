@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link1PrimeStripGRHGlue
-import FifthChildRationalPopulation
+module
+
+public import Link1PrimeStripGRHGlue
+public import FifthChildRationalPopulation
+import all FifthChildRationalPopulation
+
+@[expose] public section
 
 namespace Link1DeterminantPairs
 

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandLowerDependenciesCm
-import BitPrivateTopInput
-import BandArchiveIdealParityCm
+module
+
+public import BandLowerDependenciesCm
+public import BitPrivateTopInput
+public import BandArchiveIdealParityCm
+import all BitPrivateTopInput
+
+public section
 
 /-! Build one natural source request and its bulk template. The
 caller supplies numerical windows and a request prime. The selected
@@ -50,7 +55,7 @@ def input (a : Field) : T :=
 
 def room (a : Field) : ℕ := a.window.width + a.N.size + a.n.size + a.Q.size + a.r.size
 
-noncomputable def slope (a : Field) : ℕ :=
+@[expose] noncomputable def slope (a : Field) : ℕ :=
   RetainedColumnCodes.residue a.window.prime (BitPrivateTopInput.slope a.window.prime a.Q a.r)
 
 noncomputable def strip (bulk : Bool) (a : Field) : BitPrivateBudgetedRank.Strip :=
@@ -63,7 +68,7 @@ def params (bulk : Bool) (a : Field) : Params a.N :=
 
 def context (a : Field) : T := .pair (num 0) a.code
 
-def entry : T := .pair T.arg.snd .nil
+@[expose] def entry : T := .pair T.arg.snd .nil
 
 theorem entry_call (a : Field) : Call entry (context a) a.code 3 :=
   Call.body Within.arg.right
@@ -80,11 +85,11 @@ noncomputable def frame (bulk : Bool) (a : Field) : T :=
 theorem frame_eq (bulk : Bool) (a : Field) (F : FieldIncidences.Form (a.n + 2))
     (W K : ℕ) (coeff : ∀ j, Call a.code (num j.val) (integer (F j)) K)
     (lim : ∀ j, (F j).natAbs.size ≤ W) :
-    frame bulk a = Trial.request (context a) (request bulk a F W K coeff lim) := rfl
+    frame bulk a = Trial.request (context a) (request bulk a F W K coeff lim) := by rfl
 
-def allowed (a : Field) : Prop := NativeLiteralPrimeTest.test a.window.prime = true ∧ a.Q.Coprime a.window.prime
+@[expose] def allowed (a : Field) : Prop := NativeLiteralPrimeTest.test a.window.prime = true ∧ a.Q.Coprime a.window.prime
 
-instance (a : Field) : Decidable (allowed a) := by unfold allowed; infer_instance
+@[expose] instance (a : Field) : Decidable (allowed a) := by unfold allowed; infer_instance
 
 noncomputable def packet (a : Field) : T :=
   .pair (frame false a)
@@ -191,7 +196,7 @@ theorem packet_eq (a : Field) (F : FieldIncidences.Form (a.n + 2)) (W K : ℕ)
     packet a =
       .pair (Trial.request (context a) (request false a F W K coeff lim))
         (.pair (BandLowerDependenciesCm.bounds a.window.lower a.window.upper)
-          (Trial.request (context a) (request true a F W K coeff lim))) := rfl
+          (Trial.request (context a) (request true a F W K coeff lim))) := by rfl
 
 theorem trial_ok (bulk : Bool) (a : Field) (F : FieldIncidences.Form (a.n + 2)) (W K limit : ℕ)
     (coeff : ∀ j, Call a.code (num j.val) (integer (F j)) K)

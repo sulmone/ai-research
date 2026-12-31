@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainPoolLawCm
-import NativeLateMainUnmarkedGuard
+module
+
+public import CofinalMainPoolLawCm
+public import NativeLateMainUnmarkedGuard
+import all NativeLateMainUnmarkedGuard
+
+@[expose] public section
 
 /-! The empty-root guard estimate charges both rejection and proper
 gcd outcomes of the actual retimed coefficient slot. -/

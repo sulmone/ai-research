@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateRowChronologyCm
-import PrivateArrayQuotaMountCm
+module
+
+public import PrivateRowChronologyCm
+public import PrivateArrayQuotaMountCm
+
+public section
 
 /-! Make the raw class-slot frames from one resident Brown boot record
 and the numeric proposal count. Each lap copies only its local frame. -/
@@ -13,10 +17,10 @@ inductive Port where
   | boot | raw | counter | temporary | jobs
   deriving DecidableEq
 
-instance : Fintype Port :=
+@[expose] instance : Fintype Port :=
   ⟨{.boot, .raw, .counter, .temporary, .jobs}, by intro i; cases i <;> simp⟩
 
-def bank (boot raw counter temporary jobs : List Cell) : Store Port Cell
+@[expose] def bank (boot raw counter temporary jobs : List Cell) : Store Port Cell
   | .boot => boot
   | .raw => raw
   | .counter => counter
@@ -48,13 +52,13 @@ private def lap :=
 
 def block := (numbers.subcall Expand.block).seq (lap.loop .counter)
 
-def frame (boot : T) := (TreeIO.tape boot).reverse ++ [.sep]
+@[expose] def frame (boot : T) := (TreeIO.tape boot).reverse ++ [.sep]
 
-def framesFor (boot : T) (horizon : ℕ) := (List.replicate horizon (frame boot)).flatten
+@[expose] def framesFor (boot : T) (horizon : ℕ) := (List.replicate horizon (frame boot)).flatten
 
-def lapPrice (boot : T) := 4 * TreeIO.width boot + 10
+@[expose] def lapPrice (boot : T) := 4 * TreeIO.width boot + 10
 
-def price (boot : T) (horizon : ℕ) :=
+@[expose] def price (boot : T) (horizon : ℕ) :=
   Expand.price horizon.size horizon + 1 + (horizon * (lapPrice boot + 2) + 1)
 
 private theorem lap_exec (boot : T) (raw count jobs : List Cell) :

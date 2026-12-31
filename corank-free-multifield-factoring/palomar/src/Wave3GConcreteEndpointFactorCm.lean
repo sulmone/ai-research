@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateChronological
-import BitTapePrivateEndpoint
-import KalaiCompositeRow
-import Wave3GConcreteEarlySlotImpliesCm
+module
+
+public import PrivateChronological
+public import BitTapePrivateEndpoint
+public import KalaiCompositeRow
+public import Wave3GConcreteEarlySlotImpliesCm
+import all PrivateChronological
+import all BitTapePrivateEndpoint
+import all KalaiCompositeRow
+
+@[expose] public section
 
 /-! Connect `BitTape.Private.Endpoint.result seed draw = .factor d` to
 `¬ IsUnit (draw.a : ZMod N)` or `¬ IsUnit (endpoint.a : ZMod N)`. -/

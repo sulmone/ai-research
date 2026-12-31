@@ -1,6 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampleNativeOpeningCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOversampleNativeOpeningCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all CofinalWinningDriverCm
+
+@[expose] public section
 
 /-! Five-stage execution composition for `CofinalOversampleNativeOpeningCm.scheduled`
 from an arbitrary `start : Store Compact.Stack Cell`, mirroring
@@ -14,12 +24,11 @@ open BitTape
 open ExpandedRadixRecoveryCm (drawSub overlay overlay_at)
 open CofinalWinningDriverCm (Tape Aux)
 open CofinalOversampleNativeOpeningCm (opening scheduled)
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart privateStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart privateStart firstRest groupedRest preludeRest mainRest)
 
 set_option autoImplicit false
 set_option maxRecDepth 40000

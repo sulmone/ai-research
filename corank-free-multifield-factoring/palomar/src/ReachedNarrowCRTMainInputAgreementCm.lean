@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTPrivatePrefixCm
-import ReachedNarrowCRTMainTranscriptCm
-import MainJoinedSignedDriverCm
+module
+
+public import ReachedNarrowCRTPrivatePrefixCm
+public import ReachedNarrowCRTMainTranscriptCm
+public import MainJoinedSignedDriverCm
+import all FullPrivateParityCm
+
+@[expose] public section
 
 /-! The capped native private history supplies the exact public row
 inputs of the retimed signed Main reader on the same stopped suffix. -/

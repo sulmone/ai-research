@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FifthSharpDensity
-import MainInternalRational
-import BitYBackendRate
+module
+
+public import FifthSharpDensity
+public import MainInternalRational
+public import BitYBackendRate
+import all FifthSharpDensity
+import all MainInternalRational
+import all BitYBackendRate
+
+@[expose] public section
 
 /-! The marked rational carrier keeps the narrow raw-rank loss after
 removing the entered prime from its numerator and denominator sets. -/

@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalGeneratedRoomCm
-import WideEnumeratedCofinalPlanCm
-import ScheduledNativeClockCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalGeneratedRoomCm
+public import WideEnumeratedCofinalPlanCm
+public import ScheduledNativeClockCm
+public import Batteries.Tactic.OpenPrivate
+public import FixedCofinalParametersCm
+import all FixedCofinalParametersCm
+
+public section
 
 /-! Choose the precise decoded packet and its executable rate margin
 before the integer input is known. -/
@@ -22,10 +28,10 @@ def withSlack (p : Parameters) (ζ : ℚ) (positive : 0≤ζ) (bounded : ζ≤1)
   { p with slack := encode ζ positive (bounded.trans (by norm_num)), slackBound := at_most_one positive bounded }
 
 theorem base (p : Parameters) (reserve : ℚ) (N : ℕ) (pos : 0<N) :
-    PrivateArrayQuotaMountCm.B (WideEnumeratedCofinalPlanCm.query p reserve N pos).privateQuery=value p.base := rfl
+    PrivateArrayQuotaMountCm.B (WideEnumeratedCofinalPlanCm.query p reserve N pos).privateQuery=value p.base := by rfl
 
 theorem slack (p : Parameters) (reserve : ℚ) (N : ℕ) (pos : 0<N) :
-    PrivateArrayQuotaMountCm.slack (WideEnumeratedCofinalPlanCm.query p reserve N pos).privateQuery=value p.slack := rfl
+    PrivateArrayQuotaMountCm.slack (WideEnumeratedCofinalPlanCm.query p reserve N pos).privateQuery=value p.slack := by rfl
 
 theorem selected (slackLimit : ℝ) (positive : 0<slackLimit) :
     ∃ (g : ℕ) (room : Room slackLimit g) (ζ margin : ℚ)

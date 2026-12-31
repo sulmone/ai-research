@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideGeometryCm
-import Stage2RelaxedCarrier
-import LatePrivateCutoffs
+module
+
+public import RetimedWideGeometryCm
+public import Stage2RelaxedCarrier
+public import LatePrivateCutoffs
+import all LatePrivateCutoffs
+
+@[expose] public section
 
 /-! Instantiate the relaxed rational carrier bound on the wide source. -/
 noncomputable section

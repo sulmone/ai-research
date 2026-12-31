@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalResidualColumnCountCm
-import CofinalReachedIdealCoverCm
+module
+
+public import CofinalResidualColumnCountCm
+public import CofinalReachedIdealCoverCm
+import all CofinalTypedTerminalAtomCm
+import all PrivateCompletionDictionaryCm
+import all RelaxedTerminalReaderCm
+
+@[expose] public section
 
 /-! The corrected narrow archive restores the bulk mark in its
 algebraic flags. A surviving narrow ideal uses a root of the same

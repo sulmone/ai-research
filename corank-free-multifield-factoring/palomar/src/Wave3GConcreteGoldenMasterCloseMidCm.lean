@@ -1,7 +1,33 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseBridgeCm
-import WideDemandRangesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseBridgeCm
+public import WideDemandRangesCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalNativePrivateLandingCm
+import all CofinalHistoryJobsMountCm
+public import CofinalMainSignedSchedulerCm
+import all CofinalWinningDriverCm
+import all CofinalDriverLayoutCm
+import all NarrowGroupedStripIndexedCm
+import all RelaxedAnchorWitnessCm
+import all MainFloorReturnedParityCm
+import all Wave3GConcreteOpeningWiringCm
+import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all NarrowCarrierRankWalkCm
+import all RelaxedTerminalReaderCm
+public import Wave3GConcreteGoldenStage4InstCm
+import all NarrowGroupWireFareCm
+import all MainPaidSignedLedgerCm
+import all PrivateThenSetupCm
+import all CompactFactorReturnCm
+import all MainTerminalSurveyFormatCm
+import all CofinalHistoryResidentMountCm
+import all CofinalMainSignedSchedulerCm
+import all CofinalNativePrivateLandingCm
+import all Wave3GConcreteGoldenMasterCloseBridgeCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteGoldenMasterCloseCm
@@ -119,10 +145,10 @@ open Wave3GConcreteGoldenStage34InstCloseCm
    overrideRawReadersMainBounds concrete_stage4_room_ready_eventual_at_bFull
    Stage34ConcreteInstFullPackage SubdividedGoldenIdealFloorData
    subdivided_ideal_floor_data_of_stage34_inst_full coppersmithGoal_of_stage34_inst_full)
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart)
+open CofinalNativePrivateLandingCm (mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest)
 open private history from CofinalHistoryJobsMountCm
-open private link from CofinalMainSignedSchedulerCm
+open CofinalMainSignedSchedulerCm (link)
 open private publicOrPrivate from CofinalWinningDriverCm
 open private shared from CofinalDriverLayoutCm
 open private index_map member_address from NarrowGroupedStripIndexedCm
@@ -136,7 +162,7 @@ open scoped Classical Topology
 
 set_option autoImplicit false
 set_option maxRecDepth 42000
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 6000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -2369,6 +2395,46 @@ theorem main_bad_props_of_opened
     rwa [Nat.size_pow] at hD
   exact ⟨hBadEq, hNz, hLead, hSz⟩
 
+theorem concreteFields_primMain
+    {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
+    {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
+    {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
+    {x : Seeded (Classes u v) (raw (u * v) Bpriv ζpriv) (before + fresh)}
+    {hA : History} {afterA : List Bool}
+    (setupOut : SetupOpened rh grh column x hA afterA)
+    (hMatch : SetupProposalsMatched setupOut) :
+    PhysicalFieldSetup.content (setupOut.main.PMain none).form = 1 := by
+  exact (Wave3GConcreteGoldenStage4InstCm.concreteFamily_slot_guards setupOut hMatch none).2.2.2.2.1
+
+theorem concreteFields_primWide
+    {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
+    {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
+    {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
+    {x : Seeded (Classes u v) (raw (u * v) Bpriv ζpriv) (before + fresh)}
+    {hA : History} {afterA : List Bool}
+    (setupOut : SetupOpened rh grh column x hA afterA)
+    (hMatch : SetupProposalsMatched setupOut) :
+    PhysicalFieldSetup.content (setupOut.wide.PWide none).form = 1 := by
+  exact (Wave3GConcreteGoldenStage4InstCm.concreteFamily_slot_guards setupOut hMatch (some 0)).2.2.2.2.1
+
+theorem concreteFields_primGrp
+    {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
+    {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
+    {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
+    {x : Seeded (Classes u v) (raw (u * v) Bpriv ζpriv) (before + fresh)}
+    {hA : History} {afterA : List Bool}
+    (setupOut : SetupOpened rh grh column x hA afterA)
+    (hMatch : SetupProposalsMatched setupOut)
+    (i : NativeMixedLedger.FieldSlot setupOut.groupedPool.aTailGrp.length) :
+    PhysicalFieldSetup.content (setupOut.groupedProbe.PGrp i).form = 1 := by
+  cases i with
+  | none =>
+    exact (Wave3GConcreteGoldenStage4InstCm.concreteFamily_slot_guards setupOut hMatch
+      (some (Fin.succ 0))).2.2.2.2.1
+  | some r =>
+    exact (Wave3GConcreteGoldenStage4InstCm.concreteFamily_slot_guards setupOut hMatch
+      (some r.succ.succ)).2.2.2.2.1
+
 /-- Build `CofinalActualOddColumnSupportCm.Fields` from `SetupOpened` using BOTH the exact
 Main bad integer `mainBad` (`= NativeProbeParameters.bad (PMain none) = aKey.bad`) and the exact
 Wide bad integer `wideBad` (`= NativeProbeParameters.bad (PWide none) = wideMount.field.bad`)! -/
@@ -2384,29 +2450,15 @@ def concreteFieldsWithMainBad
     (wideBad : ℤ) (hWideBadNz : wideBad ≠ 0) (hWideLead : (setupOut.wide.PWide none).A ∣ wideBad) :
     CofinalActualOddColumnSupportCm.Fields :=
   let m := setupOut.groupedPool.aTailGrp.length
-  have hPrimMain : PhysicalFieldSetup.content (setupOut.main.PMain none).form = 1 :=
-    (Wave3GConcreteGoldenStage4InstCm.concreteFamily_slot_guards setupOut hMatch none).2.2.2.2.1
-  have hPrimWide : PhysicalFieldSetup.content (setupOut.wide.PWide none).form = 1 :=
-    (Wave3GConcreteGoldenStage4InstCm.concreteFamily_slot_guards setupOut hMatch (some 0)).2.2.2.2.1
-  have hPrimGrp : ∀ i : NativeMixedLedger.FieldSlot m,
-      PhysicalFieldSetup.content (setupOut.groupedProbe.PGrp i).form = 1 := by
-    intro i
-    cases i with
-    | none =>
-      exact (Wave3GConcreteGoldenStage4InstCm.concreteFamily_slot_guards setupOut hMatch
-        (some (Fin.succ 0))).2.2.2.2.1
-    | some r =>
-      exact (Wave3GConcreteGoldenStage4InstCm.concreteFamily_slot_guards setupOut hMatch
-        (some r.succ.succ)).2.2.2.2.1
   { main := Wave3GConcreteCRTDepositRootCm.geometryOfProposal (setupOut.main.PMain none)
-      hPrimMain mainBad hMainBadNz hMainLead
+      (concreteFields_primMain setupOut hMatch) mainBad hMainBadNz hMainLead
     wide := Wave3GConcreteCRTDepositRootCm.geometryOfProposal (setupOut.wide.PWide none)
-      hPrimWide wideBad hWideBadNz hWideLead
+      (concreteFields_primWide setupOut hMatch) wideBad hWideBadNz hWideLead
     narrowFields := Finset.Ico 2 (m + 3)
     narrowField := fun idx =>
       let sl := Wave3GConcreteGoldenStage4InstCm.narrowFieldSlotOfOrdinal m idx
       Wave3GConcreteCRTDepositRootCm.geometryOfProposal (setupOut.groupedProbe.PGrp sl)
-        (hPrimGrp sl) (setupOut.groupedProbe.PGrp sl).A
+        (concreteFields_primGrp setupOut hMatch sl) (setupOut.groupedProbe.PGrp sl).A
         (setupOut.groupedProbe.PGrp sl).leading_ne_zero dvd_rfl }
 
 private theorem selected_slot_mc {α : Type} (rs : List α) (mask : List Bool) (r : α)

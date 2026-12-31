@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRoutedPoint
-import MainTenRootSmoothPriceCm
+module
+
+public import Wave3GMainRoutedPoint
+public import MainTenRootSmoothPriceCm
+
+@[expose] public section
 
 /-! Specialize the routed Main point proof to the sharper smooth
 fraction at the literal ten root cutoffs. -/
@@ -147,9 +151,9 @@ theorem point_floor (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirich
     have range := centers 1 (2*P) V Q r (family.c Q r) (family.e Q r) 0 v
       (by decide) hQ hr data (degNative ▸ anchor)
       (fun j j0 jle => digits j j0 (degNative.symm ▸ jle)) corr
-    change |(FieldIncidences.evaluation f v:ℝ)/(1:ℝ)|≤X₀/2
+    change |(FieldIncidences.evaluation f v:ℝ)/((1:ℤ):ℝ)|≤X₀/2
     dsimp only [f,BaseFamily.form]
-    rw [FifthSourcePairCase.evaluate,degNative]
+    rw [Int.cast_one,FifthSourcePairCase.evaluate,degNative]
     simpa only [Nat.cast_one] using range
   have eqX : X=X₀*((sigma N B:ℝ)/AuxiliaryPrintedScales.noise N) := by
     have n0 : (AuxiliaryPrintedScales.noise N:ℝ)≠0 :=

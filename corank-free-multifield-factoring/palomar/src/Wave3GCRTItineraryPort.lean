@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTSelectedScalars
-import SelectedItineraryRootsCm
+module
+
+public import Wave3GCRTSelectedScalars
+public import SelectedItineraryRootsCm
+import all AlignedItineraryCm
+
+@[expose] public section
 
 noncomputable section
 

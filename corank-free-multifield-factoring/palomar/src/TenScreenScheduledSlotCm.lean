@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenNumericCm
-import TenScreenLiveSlotCm
+module
+
+public import TenScreenNumericCm
+public import TenScreenLiveSlotCm
+
+public section
 
 /-! The live private class slot obtains its actual centered schedule
 from the binary modulus rather than a precomputed window list. -/
@@ -21,7 +25,7 @@ set_option maxHeartbeats 1950000
 
 abbrev Tape := TenScreenLiveSlotCm.Tape ⊕ Pair.Port
 
-def bank (live : Store TenScreenLiveSlotCm.Tape Cell) (localState : Store Pair.Port Cell) :
+@[expose] def bank (live : Store TenScreenLiveSlotCm.Tape Cell) (localState : Store Pair.Port Cell) :
     Store Tape Cell := Sum.elim live localState
 
 private def numericLink : Link Pair.Port Tape where

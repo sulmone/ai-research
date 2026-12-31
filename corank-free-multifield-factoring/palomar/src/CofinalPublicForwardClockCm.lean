@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPublicWinningTailCm
-import CofinalScheduledWorkCm
-import CofinalScheduleBudgetSplitCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPublicWinningTailCm
+public import CofinalScheduledWorkCm
+public import CofinalScheduleBudgetSplitCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedPublicBlockReaderCm
+
+@[expose] public section
 
 /-! A successful measured native suffix is observed at its reached
 control point whenever its exact work fits the public budget. -/

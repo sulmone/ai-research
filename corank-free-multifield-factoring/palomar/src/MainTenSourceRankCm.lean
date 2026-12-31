@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridTrialLawCm
-import MainRoutedRaw
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainHybridTrialLawCm
+public import MainRoutedRaw
+public import Batteries.Tactic.OpenPrivate
+import all MainRoutedRaw
+
+@[expose] public section
 
 /-! The padded congruence rank bound for the actual unmarked Main request. -/
 namespace MainTenSourceRankCm

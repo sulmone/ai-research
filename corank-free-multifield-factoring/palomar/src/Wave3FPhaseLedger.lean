@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BatchFailureCoverageCm
-import Wave3EFairBatch
+module
+
+public import BatchFailureCoverageCm
+public import Wave3EFairBatch
+
+@[expose] public section
 
 namespace Wave3FPhaseLedger
 

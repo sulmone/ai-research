@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedCofinalLevelCm
-import MainCofinalResidentMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedCofinalLevelCm
+public import MainCofinalResidentMountCm
+public import Batteries.Tactic.OpenPrivate
+import all MainCofinalResidentMountCm
+
+public section
 
 /-! Install the reached corrected level output and ordinary floor
 packet on the same coefficient and probe record. -/

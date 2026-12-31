@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenLiveParityCm
-import Wave3GCRTParityRow
-import Wave3GCRTTerminalParity
-import BandArchiveParityBatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import TenScreenLiveParityCm
+public import Wave3GCRTParityRow
+public import Wave3GCRTTerminalParity
+public import BandArchiveParityBatchCm
+public import Batteries.Tactic.OpenPrivate
+import all BandArchiveParityBatchCm
+
+public section
 
 /-! The same numbered sparse ledger contains the physical Stage 1
 private prefix and the corrected divided-report parity for reached
@@ -27,27 +32,27 @@ inductive Public where
 
 abbrev Record := TenScreenPrivateParityCm.Row ⊕ Public
 
-def input : Record → T
+@[expose] def input : Record → T
   | .inl r => .pair (.bit false) (TenScreenPrivateParityCm.result r)
   | .inr (.archive r _ _) => .pair (.bit true) (.pair (.bit false) (Wave3GCRTParityRow.input r))
   | .inr (.terminal r _ _) => .pair (.bit true) (.pair (.bit true) (Wave3GCRTTerminalParity.input r))
 
-def publicCodes : Public → List ℕ
+@[expose] def publicCodes : Public → List ℕ
   | .archive r _ _ => Wave3GCRTParityRow.codes r
   | .terminal r _ _ => Wave3GCRTTerminalParity.codes r
 
-def row : Record → List ℕ
+@[expose] def row : Record → List ℕ
   | .inl r => TenScreenPrivateParityCm.publicRow r.factors
   | .inr r => publicCodes r
 
-def before : Record → List ℕ
+@[expose] def before : Record → List ℕ
   | .inl r => TenScreenPrivateParityCm.codes r.factors
   | .inr r => (publicCodes r).map Nat.pred
 
-def table (ps : List TenScreenPrivateParityCm.Row) (qs : List Public) :=
+@[expose] def table (ps : List TenScreenPrivateParityCm.Row) (qs : List Public) :=
   (ps.map Sum.inl ++ qs.map Sum.inr : List Record)
 
-def rows (rs : List Record) := rs.map row
+@[expose] def rows (rs : List Record) := rs.map row
 
 private theorem codes_positive (r : Public) {i : ℕ} (present : i ∈ publicCodes r) : 0 < i := by
   cases r <;> obtain ⟨col, _, rfl⟩ := List.mem_map.mp present <;>
@@ -97,7 +102,7 @@ private def body : T :=
 
 def program : T := .pair body .nil
 
-def cost : Record → ℕ
+@[expose] def cost : Record → ℕ
   | .inl _ => 25
   | .inr (.archive r w _) => Wave3GCRTParityRow.visits r w + 25
   | .inr (.terminal r w _) => Wave3GCRTTerminalParity.visits r w + 25
@@ -129,7 +134,7 @@ theorem projects (r : Record) :
     have call := Within.app Within.literal x.right.right.right done
     exact (x.right.left.yes (x.right.right.left.yes call)).mono (by simp only [cost]; omega)
 
-def info (rs : List Record) : Survey.Before.Info :=
+@[expose] def info (rs : List Record) : Survey.Before.Info :=
   ⟨rs.length, Survey.largest (rows rs), .nil⟩
 
 def survey := Wire.walk (Survey.solver program).code

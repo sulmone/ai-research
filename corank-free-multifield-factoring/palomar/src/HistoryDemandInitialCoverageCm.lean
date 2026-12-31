@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandClosureCm
-import ScaleBandJobCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryDemandClosureCm
+public import ScaleBandJobCm
+public import Batteries.Tactic.OpenPrivate
+import all HistoryDemandClosureCm
+
+@[expose] public section
 
 /-! Connect the initial signed Main correction to the same retained
 demand closure, and preserve contiguous endpoints through rounding. -/

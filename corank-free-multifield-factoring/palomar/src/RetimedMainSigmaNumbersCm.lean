@@ -1,7 +1,12 @@
-import RetimedMainNumeralsCm
-import MainSettledProbeCountCm
-import BitYFeasibleNat
-import TenScreenNumericCm
+module
+
+public import RetimedMainNumeralsCm
+public import MainSettledProbeCountCm
+public import BitYFeasibleNat
+public import TenScreenNumericCm
+import all BitYFeasibleNat
+
+public section
 
 /-! Build the exact Main coefficient width from its two binary frame
 exponents, with a fixed natural-arithmetic evaluator. -/
@@ -28,7 +33,7 @@ def room (r : Frame) := r.N.size+r.top+r.floor
 def sigma (r : Frame) : ℕ :=
   (2 ^ FifthWindowCase.boxBits r.top r.floor)^2 * r.N.size^10
 
-def printed (N : ℕ) (B : ℚ) : Frame :=
+@[expose] def printed (N : ℕ) (B : ℚ) : Frame :=
   ⟨N, BitSeedSelection.IntegerSchedule.mainTop N, RetimedMainNumeralsCm.floorBits N B⟩
 
 theorem sigma_exact {N : ℕ} (pos : 0<N) (B : ℚ) :

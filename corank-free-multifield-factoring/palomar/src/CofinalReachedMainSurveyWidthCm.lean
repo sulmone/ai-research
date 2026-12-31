@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainSurveyWidthCm
+module
+
+public import CofinalMainSurveyWidthCm
+
+@[expose] public section
 
 /-! Apply the actual factor scan's width receipt to each numbered
 Main reply. The common survey envelope depends on the served field

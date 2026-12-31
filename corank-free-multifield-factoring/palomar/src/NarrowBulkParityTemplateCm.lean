@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandBulkRequestCm
-import NarrowBulkCensusCoverageCm
+module
+
+public import BandBulkRequestCm
+public import NarrowBulkCensusCoverageCm
+
+public section
 
 /-! Open each unmarked bulk parity strip at the upper algebraic
 cutoff, keeping the reached field closure and address. -/
@@ -13,12 +17,12 @@ open BitYSource.Rank (Request)
 set_option maxRecDepth 28000
 set_option maxHeartbeats 4200000
 
-def request {N : ℕ} (R : Request N) (upper : ℕ) (odd : Bool) : Request N :=
+@[expose] def request {N : ℕ} (R : Request N) (upper : ℕ) (odd : Bool) : Request N :=
   let strip := { R.s with q := 2, slope := odd.toNat }
   let cfg := { R.params with p := 2, Y := upper, fast := false }
   { R with s := strip, params := cfg }
 
-def input {N : ℕ} (R : Request N) (ctx : T) (upper : ℕ) : T :=
+@[expose] def input {N : ℕ} (R : Request N) (ctx : T) (upper : ℕ) : T :=
   .pair (Trial.request ctx R) (num upper)
 
 private def body (odd : Bool) : T :=

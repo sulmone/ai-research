@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenBoxes
-import MainPrivateSharedDraw
+module
+
+public import Wave3GPrivateTenBoxes
+public import MainPrivateSharedDraw
+import all MainPrivateSharedDraw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenMask

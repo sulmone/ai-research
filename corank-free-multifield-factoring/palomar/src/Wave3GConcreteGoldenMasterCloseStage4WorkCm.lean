@@ -1,9 +1,26 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseWorkCm
-import Wave3GConcreteGoldenFibreCloseBridgeCm
-import BitPublicOrderClock
-import BitPublicModularClock
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseWorkCm
+public import Wave3GConcreteGoldenFibreCloseBridgeCm
+public import BitPublicOrderClock
+public import BitPublicModularClock
+public import Batteries.Tactic.OpenPrivate
+import all BitPublicOrderClock
+import all BitPublicModularClock
+public import PrivateRadixQueriesCm
+import all PrivateRadixQueriesCm
+public import PrivateRadixTableCm
+import all PrivateRadixTableCm
+public import ExpandedSignedParityCm
+import all Wave3GConcreteGoldenMasterCloseWorkCm
+import all CascadeTerminalWireCm
+import all NarrowBandWindowRequestsCm
+import all SuccessfulDescendantMaskCm
+import all CorrectedBandTargetQueueCm
+import all DescendantRadixQueriesCm
+
+public section
 
 /-! Concrete Stage-4 `LedgersBounds`, `DriverWorkBounds` (`fieldExecSum` via `∑ L_q^2 ≤ (∑ L_q)^2`),
 `DriverWorkFit`, `driverWorkCap_rate`, and master `stage4TotalStagesWorkCap_fits_publicBudget_eventual`
@@ -33,12 +50,12 @@ open Wave3GConcreteGoldenFibreMemberCm (stage2ScanFeeCap stage4TotalStagesWorkCa
 open Wave3GConcreteGoldenFibreCloseBridgeCm (resumeCopyWorkCap)
 open private plainFast from PrivateRadixQueriesCm
 open private emitFast from PrivateRadixTableCm
-open private keyFee from ExpandedSignedParityCm
+open ExpandedSignedParityCm (keyFee)
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 42000
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 6000000
 set_option synthInstance.maxSize 180000
 
 /-! ### Section S4.1. Elementary Sum-of-Squares & Distinct-Field Atom Partition Bounds -/
@@ -415,7 +432,7 @@ theorem two_pow_max_field_deg_rate0 {X : ℕ → Type} (column : Parameters)
 
 /-- Elementary `Rate 0` coefficient multiplying `(args.length + 1)^2` for `BitPublicOrderClock.productRun`:
 `(productRun A low args start).2 ≤ (args.length + 1)^2 * productQuadCoeff A dMax vMax bMax uMax`! -/
-def productQuadCoeff (A dMax vMax bMax uMax : ℕ) : ℕ :=
+@[expose] def productQuadCoeff (A dMax vMax bMax uMax : ℕ) : ℕ :=
   let g := bMax + 2 * dMax * (vMax + 1)
   let B0 := uMax + g + 1
   let h0 := 128 * (A + 1) * (dMax + 2) * (vMax + 2) * (B0 + bMax + 1 + 2 * dMax * (vMax + 1) + 2)
@@ -611,6 +628,7 @@ theorem stage4TotalStagesWorkCap_fits_publicBudget_eventual
   exact landingBill_total_fits_publicBudget_eventual room column privateRates z margin kClock
     zp zSmall mp mr genEq colEq privateSlack marginBase hclock _ hTotal
 
+set_option maxHeartbeats 16000000 in
 /-- Scaling homogeneity for `BitPublicFieldReserve.answerCeiling`: for any `1 ≤ k`, `g`, and `tMax`
 with `(heightLimit low (k * g)).size ≤ tMax`,
 `answerCeiling A N low (k * g) (k * g) ≤ k^2 * (tMax + 1) * answerCeiling A N low g g`!
@@ -1008,7 +1026,7 @@ theorem successfulDescendantMask_origin_indep {N : ℕ}
   exact List.all_congr rfl fun p => hCovEq _ _ hQualFst p
 
 /-- Pure canonical boolean screen flags determined solely by `(rh, cg, seed, draws, coins)`. -/
-def screensFlags (rh : RiemannHypothesis) (cg : CharacterAbel.GRH) {N : ℕ} (seed : KalaiClassLaw.Reduced N) :
+@[expose] def screensFlags (rh : RiemannHypothesis) (cg : CharacterAbel.GRH) {N : ℕ} (seed : KalaiClassLaw.Reduced N) :
     {n : ℕ} → (Fin n → KalaiClassLaw.Reduced N) → List Bool → List Bool
   | 0, _, _ => []
   | _ + 1, draws, coins =>
@@ -1302,7 +1320,7 @@ theorem rowMax_le {α : Type*} {xs : List α} {f : α → ℕ} {M : ℕ} (h : �
 
 /-- Exact tight `PrivateMixedLedgersCm.LedgersBounds` for any `(c, ctx, lo, hi, report, original, rows)`
 given explicit scalar caps `(mixedStepsCap, maxFlagCap)` for mounted/narrow atom traces! -/
-def exactLedgersBounds {N field limit : ℕ}
+@[expose] def exactLedgersBounds {N field limit : ℕ}
     (c : MixedMainFrameCallbackCm.Resident) (ctx : T) (lo hi : ℕ)
     (report : List Bool) (original : List (ReachedRow N))
     (rows : List (ReachedMixedLedgerCm.Ready (N := N) c field report limit))
@@ -1411,7 +1429,7 @@ theorem exactLedgersFit {N field limit : ℕ}
 
 /-- Exact tight `Wave3GConcreteGoldenDriverWorkCm.DriverWorkBounds` (using Bug #27 `fieldExecSum`!)
 for any concrete Stage-4 ledger + recipe slots! -/
-def exactDriverWorkBounds {N k : ℕ} (C : ℕ) [NeZero N] (F : Family N k) (f : T)
+@[expose] def exactDriverWorkBounds {N k : ℕ} (C : ℕ) [NeZero N] (F : Family N k) (f : T)
     (l : Ledger N) (p : PrivateMixedRationalTailCm.Caps)
     (c : ReachedRecoverStageCm.Scratch) (slots : List (ResidentRecipeQueueCm.Source N k F f))
     (A qQuota solverLimit : ℕ) (qPos : 0 < qQuota) (fair : Stream) (cursor : ℕ)

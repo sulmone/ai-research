@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainChildDeletionMomentCm
-import MainHybridNativeAlgebraicCm
-import LateInternalExecutedAlgebraic
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainChildDeletionMomentCm
+public import MainHybridNativeAlgebraicCm
+public import LateInternalExecutedAlgebraic
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridNativeAlgebraicCm
+import all LateInternalExecutedAlgebraic
+
+@[expose] public section
 
 /-! The root admits the full unmarked norm to the actual fast report.
 Its clean set supplies the numeric target condition of that report. -/

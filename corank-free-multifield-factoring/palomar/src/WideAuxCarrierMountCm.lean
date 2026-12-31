@@ -1,6 +1,11 @@
-import RetimedWideCarrierCm
-import WideAuxHandoffCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedWideCarrierCm
+public import WideAuxHandoffCm
+public import Batteries.Tactic.OpenPrivate
+import all BitAuxiliaryNumberSchedule
+
+@[expose] public section
 
 /-! Apply the retimed carrier law at the exact numerals on the mounted
 source and internal frames. -/

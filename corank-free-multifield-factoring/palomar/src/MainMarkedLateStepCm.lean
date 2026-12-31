@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedErasureExchangeCm
-import MainMarkedOwnMassCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedErasureExchangeCm
+public import MainMarkedOwnMassCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedErasureExchangeCm
+
+@[expose] public section
 
 /-! The actual late parent failure mask from its ordinary count and
 clean-count gate is bounded by the next marked child mass. -/

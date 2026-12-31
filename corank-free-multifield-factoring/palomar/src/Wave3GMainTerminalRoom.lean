@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RelaxedAuxiliaryTree
-import TenScreenSchedule
+module
+
+public import RelaxedAuxiliaryTree
+public import TenScreenSchedule
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainTerminalRoom

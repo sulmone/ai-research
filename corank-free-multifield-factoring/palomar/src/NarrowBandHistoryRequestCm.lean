@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandWindowRequestMountCm
+module
+
+public import NarrowBandWindowRequestMountCm
+import all CorrectedBandTargetQueueCm
+import all NarrowBandWindowRequestsCm
+
+public section
 
 /-! Compose the actual history window materializer with the physical
 target request emitter without rereading the demand dictionary. -/
@@ -23,13 +29,13 @@ private def historyLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h
 
 def block := (historyLink.subcall HistoryBandTargetsCm.block).seq NarrowBandWindowRequestMountCm.block
 
-def queue (band : Window) (requests : List (List ℕ)) (c : Store BandDemandTargetMountCm.Cascade Cell)
+@[expose] def queue (band : Window) (requests : List (List ℕ)) (c : Store BandDemandTargetMountCm.Cascade Cell)
     (s : Store FreshSetupEntryCm.Tape Cell) (indices : List ℕ) (ledger : List Cell) :
     Store BandDemandTargetMountCm.Port Cell :=
   BandDemandTargetMountCm.bank c
     (CorrectedBandTargetQueueCm.input s indices (windows band (keys requests)) ledger) (suffix band) [] []
 
-def fits (band : Window) (requests : List (List ℕ)) (M : ℕ) : Prop :=
+@[expose] def fits (band : Window) (requests : List (List ℕ)) (M : ℕ) : Prop :=
   let w := AnchorBandBody.codeWidth requests
   let ts := windows band (keys requests)
   let width := NarrowBandWindowRequestsCm.demand_fits requests

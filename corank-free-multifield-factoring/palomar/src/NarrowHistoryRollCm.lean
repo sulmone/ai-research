@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryBandRollCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryBandRollCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+
+public section
 
 /-! Each narrower band sees the public ledger after the preceding
 band commits its actual archives. -/
@@ -11,29 +18,29 @@ open BitTape BitXCode
 open TreeIO (tape)
 open CorrectedPrivateSurveyCm (Public)
 open CorrectedArchiveLedgerAppendCm (stream)
-open CorrectedRuntimeBandQueueCm (Job input readFee)
+open CorrectedRuntimeBandQueueCm (Job input readFee rolledFee)
 open HistoryBandRollCm (retained returned openBlock closeBlock)
 open HistoryDemandEmitCm (surveyState)
 open HistoryDemandLiveInputCm (Port)
 open BandTargetWindowFramesCm (suffix)
 open LaterBandTargetLatchCm (missed)
-open private rolledFee live from CorrectedRuntimeBandQueueCm
+open private live from CorrectedRuntimeBandQueueCm
 
 set_option maxRecDepth 34000
 set_option maxHeartbeats 5400000
 
 def active : Port := .inl (.inl (.inr live))
 
-def lap (search : Draw.Block Port) := (openBlock.draw.seq search).seq closeBlock.draw
+@[expose] def lap (search : Draw.Block Port) := (openBlock.draw.seq search).seq closeBlock.draw
 def block (search : Draw.Block Port) := (lap search).again active
 
-def state (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store AnchorBandBody.Tape Cell)
+@[expose] def state (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store AnchorBandBody.Tape Cell)
     (s : Store FreshSetupEntryCm.Tape Cell) (is : List ℕ) (jobs : List Job)
     (past front : List Public) (firstKeys laterKeys provenance : List Cell) (bad : Bool) : Store Port Cell :=
   surveyState (retained seed (input c s is jobs (stream front).reverse (stream past).reverse provenance)
     firstKeys laterKeys bad) [] []
 
-def fee (j : Job) (front new : List Public) (size demands : List Cell) (work : ℕ) :=
+@[expose] def fee (j : Job) (front new : List Public) (size demands : List Cell) (work : ℕ) :=
   readFee j+1+work+1+
     rolledFee (stream front).reverse (stream new).reverse (tape j.context) (suffix j.band) size demands
 

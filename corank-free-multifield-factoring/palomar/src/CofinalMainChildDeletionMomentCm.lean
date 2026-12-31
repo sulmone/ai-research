@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainRootRequestGeometryCm
-import CofinalMainMomentSlackCm
-import MainMarkedRecognitionUnionCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainRootRequestGeometryCm
+public import CofinalMainMomentSlackCm
+public import MainMarkedRecognitionUnionCm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GPrivateTenDescendants
+
+@[expose] public section
 
 /-! The actual root omits points whose reached child has excessive
 failure. Its literal deleted set is the set counted by the checked

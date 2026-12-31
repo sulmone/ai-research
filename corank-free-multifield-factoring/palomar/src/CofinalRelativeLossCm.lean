@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealWinningFloorCm
+module
+
+public import CofinalIdealWinningFloorCm
+
+@[expose] public section
 
 /-! A priced absolute failure with a larger exponent buys a relative
 debit on the admitted finite experiment. -/

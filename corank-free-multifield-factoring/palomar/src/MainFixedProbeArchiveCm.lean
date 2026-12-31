@@ -1,6 +1,11 @@
-import CompactProbeArchiveCm
-import MainFixedProbePaidCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactProbeArchiveCm
+public import MainFixedProbePaidCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactProbeArchiveCm
+
+@[expose] public section
 
 /-! Install the accepted field archive and write the compact prime/root
 book using one fixed fair prefix and one physical probe call. -/

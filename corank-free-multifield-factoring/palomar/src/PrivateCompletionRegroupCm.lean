@@ -1,5 +1,10 @@
-import PrivateRadixQueriesCm
-import BitTapeZeroBits
+module
+
+public import PrivateRadixQueriesCm
+public import BitTapeZeroBits
+import all BitTapeZeroBits
+
+public section
 
 /-! Read positional Lookup replies, detecting omitted factor tickets.
 A boundary reply publishes the accumulated status of its own row. -/
@@ -14,10 +19,10 @@ set_option maxHeartbeats 900000
 
 abbrev Reply := ℕ × Bool
 
-def replies (w : ℕ) (rs : List Reply) : List Cell :=
+@[expose] def replies (w : ℕ) (rs : List Reply) : List Cell :=
   BitTape.output w (rs.map (fun p => (p.1, [p.2])))
 
-def decoded (w : ℕ) (next : ℕ) (good : Bool) : List Reply → List Bool
+@[expose] def decoded (w : ℕ) (next : ℕ) (good : Bool) : List Reply → List Bool
   | [] => []
   | (ticket, stop)::rs =>
     let complete := good && (low ticket w == low next w)
@@ -27,7 +32,7 @@ inductive Tape where
   | replies | counter | current | next | mask | output
   deriving DecidableEq
 
-instance : Fintype Tape :=
+@[expose] instance : Fintype Tape :=
   ⟨{.replies,.counter,.current,.next,.mask,.output}, by intro i; cases i <;> simp⟩
 
 private inductive Phase where
@@ -40,7 +45,7 @@ private inductive Phase where
   | done
   deriving Fintype, DecidableEq
 
-def bank (reply counter current next mask output : List Cell) : Store Tape Cell
+@[expose] def bank (reply counter current next mask output : List Cell) : Store Tape Cell
   | .replies => reply
   | .counter => counter
   | .current => current
@@ -206,13 +211,13 @@ private theorem walk (w next : ℕ) (good : Bool) (rs : List Reply) (rev : List 
       List.length_cons, Nat.succ_mul, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm,
       Bool.false_or, Bool.true_or, Bool.false_eq_true, ite_false, ite_true] using total
 
-def input (w : ℕ) (rs : List Reply) :=
+@[expose] def input (w : ℕ) (rs : List Reply) :=
   bank (replies w rs) (bits (low 0 w)) [] [] [] []
 
-def output (w last : ℕ) (rs : List Reply) :=
+@[expose] def output (w last : ℕ) (rs : List Reply) :=
   bank [] (bits (low last w)) [] [] [] (bits (decoded w 0 true rs))
 
-def price (w : ℕ) (rs : List Reply) :=
+@[expose] def price (w : ℕ) (rs : List Reply) :=
   rs.length*(3*w+6)+1+1+((decoded w 0 true rs).length+1)
 
 theorem exec (w : ℕ) (rs : List Reply) :
@@ -230,13 +235,13 @@ theorem exec (w : ℕ) (rs : List Reply) :
   rw [show answer.length = (decoded w 0 true rs).length by simp [answer,bits]] at reverse
   exact ⟨last, parsed.seq reverse⟩
 
-def rowReplies : List Bool → ℕ → List Reply
+@[expose] def rowReplies : List Bool → ℕ → List Reply
   | [], i => [(i,true)]
   | b::bs, i => if b then (i,false)::rowReplies bs (i+1) else rowReplies bs (i+1)
 
-def rowSpan (rows : List (List Bool)) : ℕ := (rows.map (fun r => r.length+1)).sum
+@[expose] def rowSpan (rows : List (List Bool)) : ℕ := (rows.map (fun r => r.length+1)).sum
 
-def groupedReplies : List (List Bool) → ℕ → List Reply
+@[expose] def groupedReplies : List (List Bool) → ℕ → List Reply
   | [], _ => []
   | r::rs, i => rowReplies r i ++ groupedReplies rs (i+(r.length+1))
 

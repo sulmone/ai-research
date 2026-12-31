@@ -1,5 +1,28 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1BaseCm
+module
+
+public import Wave3GConcreteGoldenStage1BaseCm
+public import PrivateThenSetupCm
+import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all AddressPoolCm
+import all CofinalWinningDriverCm
+import all Wave3GConcreteGoldenStage1BaseCm
+import all SharedSlotTapeCm
+import all FreshAddressTapeCm
+import all FreshProbeTapeCm
+import all CompletedPrivateQuotaGateCm
+import all RetimedMainNoiseInstallCm
+import all NumericPrivateOversampleEntryCm
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
+import all TerminalExitCm
+import all PrivateRadixCompletionCm
+import all ExactAuxJobCodecCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteGoldenStage1Cm
@@ -34,12 +57,12 @@ open Wave3GConcreteOpeningWiringCm (nMain MMain nGrp MGrp nWide MWide auxCount a
   setupBad setupCoinsCap SetupScales setup_scales_eventual
   MainStageOpened GroupedPoolOpened GroupedProbeOpened WideStageOpened SetupOpened
   groupedAcceptedFields wideAcceptedField)
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux stopped from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart privateStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open private stopped from GroupedAuxAfterMainCm
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart privateStart firstRest groupedRest preludeRest)
 open private flag stop from AddressPoolCm
 open scoped Classical
 

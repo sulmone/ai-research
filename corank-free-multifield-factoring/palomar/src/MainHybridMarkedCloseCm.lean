@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridMarkedCleanCm
-import MainHybridMarkedRankPriceCm
-import MainMarkedCounterBudgetCm
+module
+
+public import MainHybridMarkedCleanCm
+public import MainHybridMarkedRankPriceCm
+public import MainMarkedCounterBudgetCm
+
+@[expose] public section
 
 /-! Close the reached regular marked reader from measured rational,
 ordinary and erased counts on the same resident field. -/

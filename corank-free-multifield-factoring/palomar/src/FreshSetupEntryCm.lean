@@ -1,7 +1,11 @@
-import FreshSetupBootCm
-import FreshSetupPacketCm
-import SetupPacketSplitCm
-import FreshSetupPhaseCm
+module
+
+public import FreshSetupBootCm
+public import FreshSetupPacketCm
+public import SetupPacketSplitCm
+public import FreshSetupPhaseCm
+
+public section
 
 /-! Prepare the live setup bank from the ordinary compact input.
 The configured probe prefix and probe counter are retained. -/
@@ -18,7 +22,7 @@ set_option maxHeartbeats 3800000
 
 abbrev Tape := (Stack ⊕ FreshSetupPhaseCm.Tape) ⊕ Bool
 
-def bank (publicState : Store Stack Cell) (localState : Store FreshSetupPhaseCm.Tape Cell)
+@[expose] def bank (publicState : Store Stack Cell) (localState : Store FreshSetupPhaseCm.Tape Cell)
     (middle count : List Cell) : Store Tape Cell
   | .inl (.inl i) => publicState i
   | .inl (.inr i) => localState i
@@ -82,7 +86,7 @@ def block (K : Knobs) :=
   (((bootLink.subcall (FreshSetupBootCm.numeric K)).seq (packetLink.subcall FreshSetupPacketCm.block)).seq
     (splitLink.subcall SetupPacketSplitCm.block)).seq arm
 
-def blank (prep : List Cell) (probeFuel : ℕ) : Store FreshSetupPhaseCm.Tape Cell :=
+@[expose] def blank (prep : List Cell) (probeFuel : ℕ) : Store FreshSetupPhaseCm.Tape Cell :=
   FreshSetupPhaseCm.bank (fun _ => []) prep probeFuel
 
 set_option linter.constructorNameAsVariable false in
@@ -163,7 +167,7 @@ private def setupLink : Link FreshSetupPhaseCm.Tape Tape where
 
 def full (K : Knobs) := (block K).draw.seq (setupLink.drawSub FreshSetupPhaseCm.block)
 
-def prepared (q : Stage3NumericMountCm.Query) (A probeFuel : ℕ) (built : T) : Store FreshSetupPhaseCm.Tape Cell :=
+@[expose] def prepared (q : Stage3NumericMountCm.Query) (A probeFuel : ℕ) (built : T) : Store FreshSetupPhaseCm.Tape Cell :=
   let n := Stage3NumericMountCm.degree q - 2
   let h := Stage3NumericMountCm.height q
   let u := T.pair (.lam initBody) (FreshSeedMountCm.config n built)

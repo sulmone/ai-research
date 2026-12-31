@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideSignedFormatterWidthCm
-import WideSignedFormatterFeeCm
+module
+
+public import WideSignedFormatterWidthCm
+public import WideSignedFormatterFeeCm
+
+@[expose] public section
 
 /-! Derive the queue overhead from the descent's checked raw output
 area and binary field, prime and ordinal widths. -/

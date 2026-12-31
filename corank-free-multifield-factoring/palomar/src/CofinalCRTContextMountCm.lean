@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalCRTResidentContextsCm
-import CofinalPostNarrowArchiveCm
-import ResidentTreeProjectionCm
+module
+
+public import CofinalCRTResidentContextsCm
+public import CofinalPostNarrowArchiveCm
+public import ResidentTreeProjectionCm
+import all CofinalPostNarrowRecipeSlotsCm
+import all CofinalCRTResidentContextsCm
+
+public section
 
 /-! Split one reached mixed family packet into the actual native
 recipe, rational evaluator, and mixed parity input registers. -/
@@ -25,13 +31,13 @@ abbrev Full := Tape ⊕ Pair.Port
 local instance : DecidableEq Joined := Classical.decEq _
 local instance : DecidableEq Full := Classical.decEq _
 
-def recipe : Joined := .inl recipeContext
-def rational : Joined := .inl rationalHeader
-def counts : Joined := .inr (.inr .counts)
+@[expose] def recipe : Joined := .inl recipeContext
+@[expose] def rational : Joined := .inl rationalHeader
+@[expose] def counts : Joined := .inr (.inr .counts)
 
-def bank (m : Store Joined Cell) (packet : List Cell) : Store Tape Cell := Sum.elim m (fun _=>packet)
+@[expose] def bank (m : Store Joined Cell) (packet : List Cell) : Store Tape Cell := Sum.elim m (fun _=>packet)
 
-def write (m : Store Joined Cell) (p : Joined) (v : List Cell) : Store Joined Cell :=
+@[expose] def write (m : Store Joined Cell) (p : Joined) (v : List Cell) : Store Joined Cell :=
   fun i=>if i=p then v else m i
 
 private def port (p : Joined) : ResidentTreeProjectionCm.Tape→Full
@@ -78,7 +84,7 @@ private theorem projected (m : Store Joined Cell) (dst : Joined) (path : List Bo
     · rfl
     · rfl
 
-def installed (m : Store Joined Cell) (packet : T) : Store Joined Cell :=
+@[expose] def installed (m : Store Joined Cell) (packet : T) : Store Joined Cell :=
   write (write (write m recipe (tape packet.left.left)) counts (tape packet.right.left)) rational
     (.bit false::tape packet.left.right)
 

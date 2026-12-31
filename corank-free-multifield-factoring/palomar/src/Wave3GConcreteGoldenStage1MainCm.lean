@@ -1,5 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1ExecCm
+module
+
+public import Wave3GConcreteGoldenStage1ExecCm
+public import PrivateThenSetupCm
+import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all BitSeedSelection
+import all AddressPoolCm
+public import FreshAuxAfterMainCm
+import all Wave3GConcreteGoldenStage1PoolsCm
+import all RetimedMainSigmaNumbersCm
+
+@[expose] public section
 
 /-! Golden Witness Part 1 — Unified Stage-1 Opening Theorem.
 Re-exports all Stage-1 declarations from `Wave3GConcreteGoldenStage1BaseCm` and
@@ -38,21 +52,21 @@ open Wave3GConcreteOpeningWiringCm (nMain MMain nGrp MGrp nWide MWide auxCount a
   setupBad setupCoinsCap SetupScales setup_scales_eventual
   MainStageOpened GroupedPoolOpened GroupedProbeOpened WideStageOpened SetupOpened
   groupedAcceptedFields wideAcceptedField)
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux stopped from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart privateStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open private stopped from GroupedAuxAfterMainCm
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart privateStart firstRest groupedRest preludeRest)
 open private mainTime_eq from BitSeedSelection
 open private flag stop from AddressPoolCm
-open private restore from FreshAuxAfterMainCm
+open FreshAuxAfterMainCm (restore)
 open private preparePrice_mono_bound from Wave3GConcreteGoldenStage1PoolsCm
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 set_option linter.style.haveILetI false
 
@@ -61,31 +75,31 @@ theorem splitQuery_mainRates (column privateRates : Parameters) (margin : ℚ)
     (splitQuery column privateRates margin N pos).tail.right.left =
       .pair (num column.base.numerator) (.pair (num column.base.denominator)
         (.pair .nil (WideEnumeratedContextPlanCm.table (WideEnumeratedCofinalPlanCm.rates column margin)).tree)) :=
-  rfl
+  by rfl
 
 theorem splitQuery_mainFixed (column privateRates : Parameters) (margin : ℚ)
     (N : ℕ) (pos : 0 < N) :
     PlannedCompactSetupCm.schedulePlan (splitQuery column privateRates margin N pos) =
       CofinalSplitPrivateColumnPlanCm.literal column privateRates margin :=
-  rfl
+  by rfl
 
 theorem splitQuery_index (column privateRates : Parameters) (margin : ℚ)
     (padding N : ℕ) (pos : 0 < N) :
     PlannedCompactSetupCm.index (splitQuery column privateRates margin N pos) padding =
       CofinalSplitPrivateColumnPlanCm.index column privateRates margin padding :=
-  rfl
+  by rfl
 
 theorem splitQuery_saved (column privateRates : Parameters) (margin : ℚ)
     (N : ℕ) (pos : 0 < N) :
     ProbePlanNumbersCm.saved (splitQuery column privateRates margin N pos) =
       EnumeratedScheduleCm.packet N (CofinalSplitPrivateColumnPlanCm.literal column privateRates margin) :=
-  rfl
+  by rfl
 
 theorem stockAuxPlan_input (column : Parameters) (margin : ℚ)
     (N : ℕ) (pos : 0 < N) :
     CofinalAuxInputCm.input (stockAuxPlan column margin N pos) =
       EnumeratedScheduleCm.packet N (WideEnumeratedCofinalPlanCm.plan column margin) :=
-  rfl
+  by rfl
 
 theorem closure_width_le_payload (N n M : ℕ) (u : T) :
     width u ≤ width (FreshSetupPacketCm.payload N n M 1 u) := by
@@ -221,13 +235,13 @@ theorem qFam_N (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGR
     (column privateRates : Parameters) (margin : ℚ) (k : ℕ)
     (N : ℕ) (pt : Stage1Point rh grh column privateRates k N) :
     (qFam rh grh column privateRates margin k N pt).N = N :=
-  rfl
+  by rfl
 
 theorem pFam_N (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     (column privateRates : Parameters) (margin : ℚ) (k : ℕ)
     (N : ℕ) (pt : Stage1Point rh grh column privateRates k N) :
     (pFam rh grh column privateRates margin k N pt).N = N :=
-  rfl
+  by rfl
 
 theorem hMainDeg_eq (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     (column privateRates : Parameters) (margin : ℚ) (k : ℕ)

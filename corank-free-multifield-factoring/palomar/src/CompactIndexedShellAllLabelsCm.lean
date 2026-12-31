@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactIndexedShellScanCm
-import BandShellLabelQueueCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactIndexedShellScanCm
+public import BandShellLabelQueueCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactIndexedShellScanCm
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+
+public section
 
 /-! The same runtime field-index attempt, now trying the complete
 released shell queue until a bulk archive is accepted. -/
@@ -16,7 +23,7 @@ open CompactIndexedSourceScanCm (start)
 open private pairLink from CompactSourcePlanCm
 open private enabled erase finish finish_exec erased from CompactIndexedShellScanCm
 
-def shell := BandShellLabelQueueCm.cascade CompactIndexedShellScanCm.source CompactSourceTemplateCm.entry
+@[expose] def shell := BandShellLabelQueueCm.cascade CompactIndexedShellScanCm.source CompactSourceTemplateCm.entry
 
 def attempt : Draw.Block Tape :=
   CompactIndexedSourcePlanCm.block.draw.seq

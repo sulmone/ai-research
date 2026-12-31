@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedCRTAdaptiveReblockCm
-import Wave3GConstantBatch
+module
+
+public import ReachedCRTAdaptiveReblockCm
+public import Wave3GConstantBatch
+
+@[expose] public section
 
 /-! Bound the winning plan on a single ideal class array and public word.
 All five debits live in this product experiment. Only the successful

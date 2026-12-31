@@ -1,7 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainReceiptMountCm
-import BitTapePrivateRawPair
-import BitTapeSweep
+module
+
+public import CofinalMainReceiptMountCm
+public import BitTapePrivateRawPair
+public import BitTapeSweep
+import all BitTapePrivateRawPair
+import all BitTapeSweep
+import all PrivateThenSetupCm
+import all CompletedChronologicalSparseCm
+import all RelaxedTerminalReaderCm
+import all CofinalMainReceiptMountCm
+import all CofinalNarrowWideStageCm
+
+public section
 
 /-! A single raw candidate runs the reached Main stage, mounts its
 receipts and runs the prepared narrow and wide continuation. -/
@@ -49,7 +60,7 @@ def finishPort := publicOrPrivate CofinalNarrowWideStageCm.compactAt Sum.inr
 def main := injection mainPort (maps_injectively mainCompact Sum.inl (fun _ _ h=>Sum.inl.inj h))
 def finish := injection finishPort
   (maps_injectively CofinalNarrowWideStageCm.compactAt Sum.inr (fun _ _ h=>Sum.inr.inj h))
-def receipt := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
+@[expose] def receipt := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
 
 theorem inputPort (i : Compact.Stack) : mainPort (mainCompact i)=.inl i := by
   apply maps_public mainCompact Sum.inl _ i
@@ -78,7 +89,7 @@ private def idle := (Order.Control.one (fun (_ : View Tape Cell) _=>.stay)).draw
 def decideContinuation (prepare : Block Tape) :=
   Draw.Block.choose canContinue (continuation prepare) idle
 
-def keepPublic : Tape→Bool
+@[expose] def keepPublic : Tape→Bool
   | .inl _=>true
   | .inr _=>false
 

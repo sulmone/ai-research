@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PlannedCompactSetupCm
-import SetupFromGeometryCm
-import ScheduledNativeClockCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PlannedCompactSetupCm
+public import SetupFromGeometryCm
+public import ScheduledNativeClockCm
+public import Batteries.Tactic.OpenPrivate
+import all PlannedCompactSetupCm
+
+@[expose] public section
 
 /-! Run the existing planned setup on the original index and the
 generated cutoff. The decoder and setup blocks are unchanged. -/

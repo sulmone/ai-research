@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedSafeReaderIterationCm
-import MainMarkedExactRegularCm
-import MainMarkedOctavePartitionCm
+module
+
+public import MainMarkedSafeReaderIterationCm
+public import MainMarkedExactRegularCm
+public import MainMarkedOctavePartitionCm
+
+@[expose] public section
 
 /-! The computed marked Main reader has small failure mass on every
 initial route, under the exact projection of the settled field setting. -/

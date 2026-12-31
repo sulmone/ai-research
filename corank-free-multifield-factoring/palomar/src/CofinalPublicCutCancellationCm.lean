@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPublicWinningTailCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPublicWinningTailCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedPublicBlockReaderCm
+
+@[expose] public section
 
 /-! An observed private prefix and a full winning run on the same word
 determine a successful bounded public read. -/

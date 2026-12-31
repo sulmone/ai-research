@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripCensoredLawCm
-import NarrowNativeShellGroupedCm
-import CofinalIdealNarrowLossCm
-import Wave3GAuxiliaryLossCm
-import Wave3GSetupLossCm
+module
+
+public import NarrowGroupedStripCensoredLawCm
+public import NarrowNativeShellGroupedCm
+public import CofinalIdealNarrowLossCm
+public import Wave3GAuxiliaryLossCm
+public import Wave3GSetupLossCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GNarrowBandDebitCm

@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateHalfRateCm
-import CofinalPrivateEarlySizeRatesCm
-import CofinalSelectedNativePlanCm
-import CofinalPrivateQuotaHistoryJoinCm
+module
+
+public import CofinalPrivateHalfRateCm
+public import CofinalPrivateEarlySizeRatesCm
+public import CofinalSelectedNativePlanCm
+public import CofinalPrivateQuotaHistoryJoinCm
+
+@[expose] public section
 
 /-! Join priced outer terms and the actual collector at the literal plan's
 generated binary cutoff. -/

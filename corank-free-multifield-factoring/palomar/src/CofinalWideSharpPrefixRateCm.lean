@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideResidentGeometryCm
-import CofinalWideDemandMeasureCm
-import CofinalWideNativePrefixRateCm
+module
+
+public import CofinalWideResidentGeometryCm
+public import CofinalWideDemandMeasureCm
+public import CofinalWideNativePrefixRateCm
+
+@[expose] public section
 
 /-! Rate of the enumerated Wide prefix on the reached field and the
 numbered Main demand archive. -/

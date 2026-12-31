@@ -1,4 +1,8 @@
-import BandParentCm
+module
+
+public import BandParentCm
+
+public section
 
 /-! Check the marked algebraic root on tape before asking the screen
 to factor the quotient. -/
@@ -16,13 +20,13 @@ structure Anchor where
   b : ℕ
   root : ℕ
 
-noncomputable def Anchor.input (A : Anchor) : T :=
+@[expose] noncomputable def Anchor.input (A : Anchor) : T :=
   .pair (num A.job.parent) (.pair (num A.a) (.pair (num A.b) (.pair (num A.root) A.job.input)))
 
-noncomputable def Anchor.matched (A : Anchor) : Bool :=
+@[expose] noncomputable def Anchor.matched (A : Anchor) : Bool :=
   decide (0 < A.job.parent) && decide (A.a % A.job.parent = A.b * A.root % A.job.parent)
 
-noncomputable def Anchor.ready (A : Anchor) : T := if A.matched then A.job.input else .nil
+@[expose] noncomputable def Anchor.ready (A : Anchor) : T := if A.matched then A.job.input else .nil
 
 private noncomputable def parentCode := T.arg.fst
 private noncomputable def pointCode := T.arg.snd.fst
@@ -38,7 +42,7 @@ private noncomputable def body : T :=
 
 private noncomputable def program : T := .pair body .nil
 
-noncomputable def Anchor.visits (A : Anchor) : ℕ :=
+@[expose] noncomputable def Anchor.visits (A : Anchor) : ℕ :=
   A.b.size * (64 * A.root.size + 60) + divCost A.a A.job.parent +
     divCost (A.b * A.root) A.job.parent + 76 * (A.a % A.job.parent).size + 400
 

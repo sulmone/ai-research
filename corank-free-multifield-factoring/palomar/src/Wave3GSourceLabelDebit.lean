@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorCollisions
-import Wave3GCollisionBudget
+module
+
+public import Wave3GAncestorCollisions
+public import Wave3GCollisionBudget
+
+@[expose] public section
 
 namespace Wave3GSourceLabelDebit
 
@@ -8,7 +12,7 @@ open Finset FieldIncidences Wave3GAncestorCofactor
 open scoped Classical
 set_option maxHeartbeats 1200000
 
-private def height (Q r : ℕ) (v : Point) : ℤ := (r:ℤ)*v.2-(Q:ℤ)*v.1
+def height (Q r : ℕ) (v : Point) : ℤ := (r:ℤ)*v.2-(Q:ℤ)*v.1
 
 theorem tag_determinant {p Q r : ℕ} (v w : Point) (cop : IsCoprime (p:ℤ) Q)
     (vh : (p:ℤ)∣height Q r v) (wh : (p:ℤ)∣height Q r w) :

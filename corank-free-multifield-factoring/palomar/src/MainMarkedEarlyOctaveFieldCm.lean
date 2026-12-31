@@ -1,11 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyOctaveCalibratedCm
-import MainMarkedOctaveFieldCm
-import MainMarkedEarlyOctaveMomentsCm
-import MainMarkedOctaveExcessCm
-import MainMarkedOctaveLoadCm
-import MainMarkedRationalSecondMomentCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedEarlyOctaveCalibratedCm
+public import MainMarkedOctaveFieldCm
+public import MainMarkedEarlyOctaveMomentsCm
+public import MainMarkedOctaveExcessCm
+public import MainMarkedOctaveLoadCm
+public import MainMarkedRationalSecondMomentCm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRetimedScalarTape
+
+@[expose] public section
 
 /-! The literal same-field octave load has its first moment and
 good-address excess at the actual reciprocal parent scale. -/

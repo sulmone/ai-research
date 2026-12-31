@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedCRTCertificateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedCRTCertificateCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedSignedEndpointCm
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
+
+@[expose] public section
 
 /-! The marked dependency uses the physical kept ordinal to index the
 retained inventory. The CRT fibre instead indexes original raw draws. -/
@@ -10,7 +17,7 @@ namespace ReachedNarrowCRTAddressCm
 open BitTape KalaiCompositeRow KalaiCompositeHalving RamifiedTranslation
 open ReachedMixedLedgerCm (Ready)
 open PrivateMixedCRTCertificateCm (Inventory table view)
-open private table_length from PrivateMixedCRTCertificateCm
+open PrivateMixedCRTCertificateCm (table_length)
 open ExpandedLedgerSurveyCm (rows row)
 open SparseSequentialProducts (coordinates)
 open SelectedRationalRootsCm (chosen)

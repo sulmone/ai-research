@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryBandTargetsCm
+module
+
+public import HistoryBandTargetsCm
+import all HistoryDemandEmitCm
+import all CorrectedBandTargetQueueCm
+
+@[expose] public section
 
 /-! Run the paired target callback on the exact queue generated from
 Main and the whole reached public history. Preserve the original

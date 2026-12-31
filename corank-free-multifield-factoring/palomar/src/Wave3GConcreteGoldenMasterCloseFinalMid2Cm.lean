@@ -1,5 +1,31 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalMid1Cm
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalMid1Cm
+import all Wave3GConcreteMainSetupBoundsCm
+public import ExpandedSignedParityCm
+import all InstalledSetupCopyCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+import all CofinalHistoryJobsMountCm
+public import CofinalNativePrivateLandingCm
+import all RelaxedAnchorWitnessCm
+import all MainFloorReturnedParityCm
+import all ExpandedLedgerSurveyCm
+import all RetimedMainSigmaFrameCm
+import all ExpandedPublicWalkCm
+import all PrivateDescendantTagsCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateThenSetupCm
+import all ExpandedSignedParityCm
+import all CofinalGroupedAndWideCm
+import all GroupedAuxAfterMainCm
+import all CofinalNativePrivateLandingCm
+import all Wave3GConcreteGoldenMasterCloseFinalMid1Cm
+
+@[expose] public section
 
 /-! Final end-to-end conditional Coppersmith closure (Section 6b2):
 `listArgmax`, rational multiplicity bounds (`main_source_rat_exp_le`),
@@ -109,21 +135,20 @@ open Wave3GConcreteGoldenMasterCloseFinalMid1Cm
 
 open private pair_width_rate bill_rate pair_cost_rate timeBits_rate num_width_rate token_size_rate
   from Wave3GConcreteMainSetupBoundsCm
-open private keyFee from ExpandedSignedParityCm
+open ExpandedSignedParityCm (keyFee)
 open private feeList all from InstalledSetupCopyCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
 open private history from CofinalHistoryJobsMountCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 

@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampledWideFirstCoreCm
-import CofinalWideFirstMainFactorMountCm
-import CofinalOversampleMainTrimCm
-import CofinalPrepareReceiptsCm
-import Wave3GOpeningExecCm
+module
+
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalWideFirstMainFactorMountCm
+public import CofinalOversampleMainTrimCm
+public import CofinalPrepareReceiptsCm
+public import Wave3GOpeningExecCm
+
+@[expose] public section
 
 /-! Compose the post-Main receipt mount, the Main factor mount (no early
 Main factor), the oversample Main trim and the receipt preparation into a

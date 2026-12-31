@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GActivatedSource
-import Wave3GPhysicalSourceObs
-import Wave3GPeelingRanges
+module
+
+public import Wave3GActivatedSource
+public import Wave3GPhysicalSourceObs
+public import Wave3GPeelingRanges
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourcePointDebit

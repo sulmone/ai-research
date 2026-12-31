@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandDemandTargetMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BandDemandTargetMountCm
+public import Batteries.Tactic.OpenPrivate
+public import BandLowerArchiveDecodeCm
+
+public section
 
 /-! Connect the materialized previous-band archive wire to the
 numerical target compiler and all-label next-band loop. -/
@@ -15,7 +20,7 @@ open CorrectedPrivateSurveyCm (Public)
 open BandLowerDependenciesCm (Archived bounds requests info)
 open BandTargetWindowFramesCm (suffix windows)
 open BandDemandTargetMountCm (bank Port Cascade keys)
-open private putLower from BandLowerArchiveDecodeCm
+open BandLowerArchiveDecodeCm (putLower)
 
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 28000
@@ -55,13 +60,13 @@ theorem routed {route : Block Cascade} {before released : Store Cascade Cell} {r
 
 def block := driven BandLowerArchiveDecodeCm.block
 
-def before (carrier : Store AnchorBandBody.Tape Cell) (oldWidth lower upper : ℕ)
+@[expose] def before (carrier : Store AnchorBandBody.Tape Cell) (oldWidth lower upper : ℕ)
     (entries : List (ℕ × Archived)) : Store Cascade Cell :=
   BandLowerDependenciesCm.bank
     (putLower carrier (MaterializedLedgerDecode.frame oldWidth (BandLowerArchiveDecodeCm.archives entries)))
     (tape (Survey.state (bounds lower upper) 0 0)) [] []
 
-def released (carrier : Store AnchorBandBody.Tape Cell) (lower upper : ℕ)
+@[expose] def released (carrier : Store AnchorBandBody.Tape Cell) (lower upper : ℕ)
     (entries : List (ℕ × Archived)) : Store Cascade Cell :=
   let rows := entries.map Prod.snd
   let rs := requests lower upper rows
@@ -69,7 +74,7 @@ def released (carrier : Store AnchorBandBody.Tape Cell) (lower upper : ℕ)
   BandLowerDependenciesCm.bank (putLower carrier []) (tape (info lower upper rows).h) (tape (num w))
     (Emit.stream w rs 0)
 
-def releaseFee (oldWidth lower upper limit : ℕ) (entries : List (ℕ × Archived)) :=
+@[expose] def releaseFee (oldWidth lower upper limit : ℕ) (entries : List (ℕ × Archived)) :=
   8 * (MaterializedLedgerDecode.frame oldWidth (BandLowerArchiveDecodeCm.archives entries)).length + 2 + 1 +
     MaterializedLedgerDecode.steps oldWidth (BandLowerArchiveDecodeCm.segments entries) + 1 +
     BandLowerDependenciesCm.price lower upper (entries.map Prod.snd) limit

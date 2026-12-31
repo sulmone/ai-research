@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainUnmarkedSecondMomentCm
-import MainUnmarkedCoefficientPairCm
-import MainUnmarkedSecondMomentUnitsCm
+module
+
+public import MainUnmarkedSecondMomentCm
+public import MainUnmarkedCoefficientPairCm
+public import MainUnmarkedSecondMomentUnitsCm
+
+@[expose] public section
 
 /-! The exact load required by the original erasure law. One numeric
 ordinary reference is fixed for the entire reached window. -/

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedCleanDebitCm
-import AuxiliaryRawRank
+module
+
+public import WideReachedCleanDebitCm
+public import AuxiliaryRawRank
+import all AuxiliaryRawRank
+import all WideReachedGateCm
+
+@[expose] public section
 
 /-! Exact population inclusions and rank padding for the wide gate. -/
 noncomputable section

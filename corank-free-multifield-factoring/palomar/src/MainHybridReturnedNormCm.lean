@@ -1,5 +1,9 @@
-import MainHybridParityCm
-import MainReachedFrameNormCm
+module
+
+public import MainHybridParityCm
+public import MainReachedFrameNormCm
+
+@[expose] public section
 
 /-! Verify all Main hybrid atoms against the original resident field.
 Each ordered child is a marked root of that same field. -/

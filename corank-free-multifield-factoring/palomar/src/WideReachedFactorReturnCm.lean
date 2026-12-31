@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedFactorPickCm
-import ScheduledPrivateDivisorReturnCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedFactorPickCm
+public import ScheduledPrivateDivisorReturnCm
+public import Batteries.Tactic.OpenPrivate
+import all ScheduledPrivateDivisorReturnCm
+
+public section
 
 /-! Publish the first proper divisor on the original Compact ports.
 The archive and exported signed rules stay live. -/
@@ -31,9 +36,9 @@ def bank (source : Store Source Cell) (compact : Store Compact.Stack Cell) (scan
   | .inr (.inl (.inr .second)) => scan .flag
   | .inr (.inr ()) => scan .src
 
-def input : Port := .inl WideReachedMainErasureCm.replyPort
-def scratch : Port := .inr (.inl (.inr .first))
-def hitPort : Port := .inr (.inl (.inr .x))
+@[expose] def input : Port := .inl WideReachedMainErasureCm.replyPort
+@[expose] def scratch : Port := .inr (.inl (.inr .first))
+@[expose] def hitPort : Port := .inr (.inl (.inr .x))
 
 private def scanLink : Link Walk.Port Port where
   toSlot
@@ -71,7 +76,7 @@ private def found (v : View Port Cell) := v hitPort == some (.bit false)
 def inspect := copy.seq scan
 def block := inspect.seq (Rational.Branch.choose found publish idle)
 
-def inspectFee {N : ℕ} (xs : List (Item N)) (B : ℕ) :=
+@[expose] def inspectFee {N : ℕ} (xs : List (Item N)) (B : ℕ) :=
   3*(batch Item.raw xs).length+4+1+((batch Item.raw xs).length+1+1+Walk.price WideReachedFactorPickCm.program B xs.length)
 
 theorem inspected {N : ℕ} (source : Store Source Cell) (compact : Store Compact.Stack Cell)

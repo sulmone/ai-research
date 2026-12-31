@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateScreenCaptureCm
-import TenScreenVisitChargeCm
+module
+
+public import CofinalPrivateScreenCaptureCm
+public import TenScreenVisitChargeCm
+
+@[expose] public section
 
 /-! The full ten-window quota bounds the number of actual accepted
 private rows on the same raw class array. -/

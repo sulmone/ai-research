@@ -1,6 +1,11 @@
-import CensoredDrawCm
-import CompiledBatchCm
-import BitTapeDrawSweep
+module
+
+public import CensoredDrawCm
+public import CompiledBatchCm
+public import BitTapeDrawSweep
+import all BitTapeDrawSweep
+
+public section
 
 noncomputable section
 namespace BoundedBatchCm
@@ -12,7 +17,7 @@ abbrev Tape (P : Draw.Block Compact.Stack) := Option (CensoredDrawCm.Tape (Inter
 
 local instance (P : Draw.Block Compact.Stack) : DecidableEq (Tape P) := Classical.decEq _
 
-def input (N k : ℕ) :=
+@[expose] def input (N k : ℕ) :=
   Compact.source N (BitTapeClockCm.packedIndex k N) (BitYCutoffCm.f k N)
 
 private def publicTape {P : Draw.Block Compact.Stack} (i : Compact.Stack) : Tape P :=

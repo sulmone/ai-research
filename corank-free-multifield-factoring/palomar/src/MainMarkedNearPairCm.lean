@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedNearPhysicalCm
-import MainMarkedCroppedAxisCm
-import Wave3GMainRetimedPairAt
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedNearPhysicalCm
+public import MainMarkedCroppedAxisCm
+public import Wave3GMainRetimedPairAt
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRetimedPairAt
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! Positive ordinary pair and marginal estimates on the same
 conditioned Main word at corrected parent and child numerals. -/

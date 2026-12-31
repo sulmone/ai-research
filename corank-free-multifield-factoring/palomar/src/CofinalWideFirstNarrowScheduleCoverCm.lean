@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCommittedKeysCm
-import ExactNarrowCoverageCm
-import WideReachedErasureKeysCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowCommittedKeysCm
+public import ExactNarrowCoverageCm
+public import WideReachedErasureKeysCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateRadixTableCm
+
+@[expose] public section
 
 /-! Every lower Main demand enters the actual compiled band covering
 its numerical interval and receives that band's reached certificate. -/

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversamplePaidPrivateCm
-import CofinalSplitPrivateColumnPlanCm
+module
+
+public import CofinalOversamplePaidPrivateCm
+public import CofinalSplitPrivateColumnPlanCm
+
+@[expose] public section
 
 /-! Both accepted finite guard branches pay the actual oversampled private
 bill on the literal selected native core. -/

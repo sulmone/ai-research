@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstMixedCm
-import MainReachedFactorReturnCm
+module
+
+public import CofinalWideFirstMixedCm
+public import MainReachedFactorReturnCm
+
+public section
 
 /-! Scan the copied original Main receipts before preparing Wide's
 demand. A reached proper factor keeps the checked Compact output. -/
@@ -26,7 +30,7 @@ abbrev Ledger := MainReachedFactorReturnCm.Base
 abbrev Full := Tape ⊕ Factor
 abbrev Shared := Compact.Stack ⊕ Unit
 
-def historyAt : Tape := .inr CofinalMainReceiptMountCm.historyAt
+@[expose] def historyAt : Tape := .inr CofinalMainReceiptMountCm.historyAt
 private def sourceAt : Factor := .inr (.inl CappedPrivateDescendantBatchCm.descendantPort)
 private def answerAt : Factor := .inl (.inr .x)
 
@@ -77,8 +81,8 @@ private def live (m : Store Tape Cell) (answer : T) : Store Full Cell :=
 private def mainLedger (m : Store Tape Cell) : Store Ledger Cell :=
   fun p=>if p=CappedPrivateDescendantBatchCm.descendantPort then m historyAt else []
 
-def compactProjection (m : Store Tape Cell) : Store Compact.Stack Cell := fun p=>m (.inl p)
-def returned (m : Store Tape Cell) (state : Store Compact.Stack Cell) : Store Tape Cell :=
+@[expose] def compactProjection (m : Store Tape Cell) : Store Compact.Stack Cell := fun p=>m (.inl p)
+@[expose] def returned (m : Store Tape Cell) (state : Store Compact.Stack Cell) : Store Tape Cell :=
   Sum.elim state (fun i=>m (.inr i))
 
 private theorem wire_input (m : Store Tape Cell) (answer : T) :

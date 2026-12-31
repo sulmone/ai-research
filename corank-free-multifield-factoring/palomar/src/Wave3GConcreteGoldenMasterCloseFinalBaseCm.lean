@@ -1,5 +1,52 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseCm
+module
+
+public import Wave3GConcreteGoldenMasterCloseCm
+public import MixedMainFrameCallbackCm
+public import PrivateMixedLedgersCm
+import all PrivateMixedLedgersCm
+public import RetainedScalarViewCm
+public import ExpandedSignedParityCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+public import CofinalHistoryJobsMountCm
+import all CofinalHistoryJobsMountCm
+public import CofinalDriverLayoutCm
+import all CofinalDriverLayoutCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import Wave3GConcreteGoldenFibreCloseBridgeCm
+import all Wave3GConcreteGoldenFibreCloseBridgeCm
+public import Wave3GConcreteGoldenFibreMemberCm
+import all Wave3GConcreteGoldenFibreMemberCm
+public import ReachedMixedLedgerCm
+import all ReachedMixedLedgerCm
+public import FullExpandedFrameLedgerCm
+import all FullExpandedFrameLedgerCm
+public import RetainedMainPeelCm
+import all RetainedMainPeelCm
+public import PrivateMixedRecoveryTailCm
+import all PrivateMixedRecoveryTailCm
+public import ResidentRecipeRecoveryMountCm
+import all ResidentRecipeRecoveryMountCm
+public import Wave3GConcreteGoldenDriverWorkCm
+import all Wave3GConcreteGoldenDriverWorkCm
+public import PrivateMixedDriverTailCm
+import all PrivateMixedDriverTailCm
+public import PrivateMixedSparsePortCm
+import all PrivateMixedSparsePortCm
+public import PrivateMixedErasureDriverCm
+import all PrivateMixedErasureDriverCm
+public import ReachedBandPrivateDriverCm
+import all ReachedBandPrivateDriverCm
+import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all CofinalGroupedAndWideCm
+import all CofinalHistoryResidentMountCm
+
+public section
 
 /-! Final end-to-end conditional Coppersmith closure:
 assembles `Stage34ConcreteInstFullPackage`, `SubdividedGoldenIdealFloorData`,
@@ -147,21 +194,20 @@ open Wave3GConcreteGoldenStage34InstCloseCm
 open Wave3GConcreteGoldenMasterCloseCm
 open Wave3GConcreteGoldenMasterCloseWorkCm
 
-open private unwrap from MixedMainFrameCallbackCm
+open MixedMainFrameCallbackCm (unwrap)
 open private fstOnly marksAndCountProgram countArchiveProgram computeWProgram
   formatTableProgram requestsProgram fastParityProgram walk_price_rate_gen
   from PrivateMixedLedgersCm
-open private fast from RetainedScalarViewCm
-open private keyFee from ExpandedSignedParityCm
+open RetainedScalarViewCm (fast)
+open ExpandedSignedParityCm (keyFee)
 open private publicOrPrivate from CofinalWinningDriverCm
 open private history from CofinalHistoryJobsMountCm
 open private shared from CofinalDriverLayoutCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 open private copyWorkBound_preResumeBase_le_cap wireOfMixedStore_input_eq_slots
   snapshotInput_buildPostScan2_fields afterNarrowRules_groupedArchive_eq
   afterNarrowRules_recipeSource_eq mirrored_afterNarrowRecipes_eq_postScan2 map_eqRec_rows
@@ -173,7 +219,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -1467,7 +1513,7 @@ def normalizeStage1Bridge
 
 /-- Canonical zero-work `ReachedRow` list built purely from `(rowsT, numberedA)` (independent of
 Stage-2 coins and `ReachedRow.work`)! -/
-def canonicalCompleted0 {N : ℕ} (rowsT : List (Row N)) (numberedA : List (Record N)) :
+@[expose] def canonicalCompleted0 {N : ℕ} (rowsT : List (Row N)) (numberedA : List (Record N)) :
     List (ReachedRow N) :=
   List.zipWith (fun row rec => ⟨rec.1, row, rec.2, 0⟩) rowsT numberedA
 
@@ -2507,9 +2553,8 @@ open BitTape.Packing.Queue (place)
 open OrderedPhysicalPeelCm (frames)
 open WideCompletionGateCm (eligible)
 open Wave3GCRTParityLabels (Column)
-open private work peelSkelRowFee peelAllRowsFee peelSkel_walk_exec divCost2_le
-  fastRatAppendFee_le selectLink qualified_fee_le walk_price_mono batch_width_le
-  postPeel_exec_raw from PrivateMixedLedgersCm
+open PrivateMixedLedgersCm (work)
+open private peelSkelRowFee peelAllRowsFee peelSkel_walk_exec divCost2_le fastRatAppendFee_le selectLink qualified_fee_le walk_price_mono batch_width_le postPeel_exec_raw from PrivateMixedLedgersCm
 open private selected_map from ReachedMixedLedgerCm
 open private mount mounted retainedSource privateWalk machineLink from FullExpandedFrameLedgerCm
 open private projection from RetainedMainPeelCm
@@ -2583,7 +2628,7 @@ theorem fastFlagsCost_le_inRow {N field limit : ℕ} {c : MixedMainFrameCallback
   obtain ⟨n, ftr, hn⟩ := hAux r.reached hOrd hTr hNar
   exact (Nat.find_min' (fastTrace_of_trace r.reached) ftr).trans hn
 
-theorem peelAllRowsFee_le_inRow {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident}
+private theorem peelAllRowsFee_le_inRow {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident}
     {ctx : T} {lo hi : ℕ} {report : List Bool} {original : List (ReachedRow N)}
     {rows : List (Ready (N := N) c field report limit)} {B : LedgersBounds}
     (hFit : LedgersFitInRow c ctx lo hi report original rows B) :
@@ -3034,8 +3079,8 @@ open DescendantExpandedSparseCm (sparseAnswer gateFee frameFee)
 open PrivateMixedDriverTailCm (SolveFit RecoverFit)
 open PrivateCompletionMaskCm (Certificate)
 open private expandedSparse_price_le from Wave3GConcreteGoldenDriverWorkCm
-open private mountedProducer runSparse quotaPassed solverPassed tailExec tailLink mark
-  mark_bank finished closed recovery reject from PrivateMixedDriverTailCm
+open PrivateMixedDriverTailCm (mark reject)
+open private mountedProducer runSparse quotaPassed solverPassed tailExec tailLink mark_bank finished closed recovery from PrivateMixedDriverTailCm
 open private counts from PrivateMixedSparsePortCm
 
 private theorem expandedSparse_start_nil_zero_len_inRow (sp : ExpandedSparseCm.Tape) :
@@ -3287,7 +3332,8 @@ open PrivateCompletionMaskCm (Certificate)
 open PrivateCompletionDictionaryCm (frames)
 open ReachedBandPrivateDriverCm (tagAt)
 open ExpandedRadixRecoveryCm (drawSub)
-open private erasureLink driverLink start ports from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (start ports)
+open private erasureLink driverLink from PrivateMixedErasureDriverCm
 open private tailLink tailPort wired aside laterClear stop from ReachedBandPrivateDriverCm
 
 theorem continued_bounded_inRow {N k C : ℕ} [NeZero N] (big : 1 < N) (F : Family N k) (f : T)
@@ -4192,7 +4238,7 @@ private structure Stage4SideResultFixed
     let aExact := projectedPayload ma.outs ma.rows
     let bExact := projectedPayload wi.outs wi.rows
     let cExact := projectedPayload na.outs na.rows
-    let cpExact : na.AcceptedRows cExact := (project_call_exact na.typed na.fit).2.2
+    let cpExact : na.AcceptedRows cExact := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows (na))
     let uIn := snapshotInput snap ma wi na aExact bExact cExact cpExact
     let flds := CofinalWinningMixedCm.store mMir (readyFields ma wi na aExact bExact cExact) (fun _ => [])
     let mMix : Store Tape Cell := fun p => (installed flds uIn) (.inl p)
@@ -4335,7 +4381,7 @@ private def buildStage4SideOfMirroredFixed
   let aExact := projectedPayload bundle.ma.outs bundle.ma.rows
   let bExact := projectedPayload bundle.wi.outs bundle.wi.rows
   let cExact := projectedPayload bundle.na.outs bundle.na.rows
-  let cpExact : bundle.na.AcceptedRows cExact := (project_call_exact bundle.na.typed bundle.na.fit).2.2
+  let cpExact : bundle.na.AcceptedRows cExact := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows (bundle.na))
   let uIn := snapshotInput bundle.snap bundle.ma bundle.wi bundle.na aExact bExact cExact cpExact
   let flds := CofinalWinningMixedCm.store
     (postScan2MirroredStore cfd.dT rowCount accCount)

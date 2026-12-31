@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorMarginal
-import Wave3GAncestorPlaneLaw
+module
+
+public import Wave3GAncestorMarginal
+public import Wave3GAncestorPlaneLaw
+import all Wave3GAncestorPlaneLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GScalarPlaneLaw

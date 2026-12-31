@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideAuxSignedCm
-import OrderedPhysicalPeelCm
-import ReachedNarrowPairRuleFramesCm
-import MainWordIdealParity
+module
+
+public import WideAuxSignedCm
+public import OrderedPhysicalPeelCm
+public import ReachedNarrowPairRuleFramesCm
+public import MainWordIdealParity
+import all MainWordIdealParity
+
+@[expose] public section
 
 /-! Add up whole returned words at their actual signed multiplicity.
 A rational substitution preserves a terminal ideal weight whenever

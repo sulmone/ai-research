@@ -1,11 +1,20 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateAcquisitionCm
-import PrivateArchiveCapMountCm
-import ScheduledPrivateClassGuardCm
-import FullPrivateAcquisitionCm
-import NumericFullPrivateTraceCm
-import NumericPrivateSharedBootCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateAcquisitionCm
+public import PrivateArchiveCapMountCm
+public import ScheduledPrivateClassGuardCm
+public import FullPrivateAcquisitionCm
+public import NumericFullPrivateTraceCm
+public import NumericPrivateSharedBootCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateAcquisitionCm
+import all PrivateArchiveCapMountCm
+import all NumericPrivateSharedBootCm
+import all NumericFullPrivateTraceCm
+import all FullPrivateAcquisitionCm
+
+public section
 
 /-! Acquire the private archive on the original acquisition tapes.
 Each completed row retains its reached exponents for signed recovery. -/
@@ -107,7 +116,7 @@ theorem collect (q : Query) (k : ℕ) (rh : RiemannHypothesis) (grh : CharacterA
   obtain ⟨work, step⟩ := resumed q k ctx caps I sharedRun _ rfl collected
   exact ⟨last, first ++ used, work, by rw [split, remains, List.append_assoc], step⟩
 
-def exhausted (q : Query) :=
+@[expose] def exhausted (q : Query) :=
   bank (PrivateBootPreparationCm.start .nil q) (TreeIO.state .nil false) (startTrace q.N [])
 
 theorem shared_exhausted (q : Query) (k : ℕ) (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (odd : Odd q.N)
@@ -130,7 +139,7 @@ theorem shared_exhausted (q : Query) (k : ℕ) (rh : RiemannHypothesis) (grh : C
   have stop := Draw.Block.choose_no (P := arrayPhase) (cond := admitted) off idle
   exact ⟨used,_,split,by simpa only [block,List.append_nil] using reached.seq stop⟩
 
-def found (q : Query) (ctx : T) (caps : Caps) (I : Reduced q.N) (d : ℕ)
+@[expose] def found (q : Query) (ctx : T) (caps : Caps) (I : Reduced q.N) (d : ℕ)
     (rows : List TenScreenPrivateParityCm.Row) :=
   let model := PrivateSharedBootCm.model ctx caps I
   bank (dropQueue (PrivateBootPreparationCm.finish model q)) (TreeIO.state model true)

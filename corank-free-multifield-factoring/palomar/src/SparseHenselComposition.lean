@@ -1,5 +1,9 @@
-import HenselAfterWiedemann
-import MultiFieldSparseTrial
+module
+
+public import HenselAfterWiedemann
+public import MultiFieldSparseTrial
+
+@[expose] public section
 
 noncomputable section
 

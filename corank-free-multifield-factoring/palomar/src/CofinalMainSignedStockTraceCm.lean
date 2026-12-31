@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainStockReceiptCm
-import CofinalActualBookRationalOrderCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainStockReceiptCm
+public import CofinalActualBookRationalOrderCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalMainStockReceiptCm
+import all InitialMainSignedLedgerCm
+import all CappedPrivateDescendantBatchCm
+
+@[expose] public section
 
 /-! Keep the stock rational certificate on the original Main signed
 row built by the very same capped callback and chronological walk. -/

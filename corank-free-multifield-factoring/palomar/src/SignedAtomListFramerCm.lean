@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedFieldRowSelectCm
-import BitTapeSweep
+module
+
+public import SignedFieldRowSelectCm
+public import BitTapeSweep
+import all BitTapeSweep
+
+@[expose] public section
 
 /-! Read the physical list of selected signed atoms. Count unfinished
 tree positions, and append a delimiter after each exact atom frame. -/

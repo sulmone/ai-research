@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedPrivatePlanAgreement
-import MainPrivateQuotaRun
+module
+
+public import ReachedPrivatePlanAgreement
+public import MainPrivateQuotaRun
+import all ReachedPrivatePlanAgreement
+import all MainPrivateQuotaRun
+
+@[expose] public section
 
 /-! The ideal visitation ceilings guard the credited Boolean plan
 while the physical sampler uses the same accepted prefix. -/

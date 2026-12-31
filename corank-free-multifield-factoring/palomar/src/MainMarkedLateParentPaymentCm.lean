@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedFibreParentMeanCm
-import MainMarkedPhysicalLateErasureCm
-import MainMarkedOwnMassCm
+module
+
+public import MainMarkedFibreParentMeanCm
+public import MainMarkedPhysicalLateErasureCm
+public import MainMarkedOwnMassCm
+
+@[expose] public section
 
 /-! The failure of the actual late Main erasure gate is paid by the
 reciprocal weight used in the reached complete-band load. -/
@@ -87,7 +91,7 @@ theorem reached (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletG
         unfold a ordinary FixedContentBand.dens PhysicalSmoothProjection.density
         rw [Nat.cast_one,div_one]
         have pos : (1:ℝ)≤(⌊anchor N e B p⌋₊:ℕ) :=
-          Nat.one_le_cast.mpr (Nat.le_floor ((by norm_num : (1:ℝ)≤2).trans H))
+          Nat.one_le_cast.mpr (Nat.le_floor (by simpa using ((by norm_num : (1:ℝ)≤2).trans H)))
         exact div_pos (SmoothRatios.positive pos) (zero_lt_one.trans_le pos)
       have τ0 : 0 < τ := mul_pos m0 a0
       have hit : constant*τ/4≤erased := by

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshAuxReachedLawCm
-import Wave3GSourceGuardPrice
+module
+
+public import FreshAuxReachedLawCm
+public import Wave3GSourceGuardPrice
+
+@[expose] public section
 
 /-! Charge nonunit auxiliary addresses by the number of prime divisors
 of the original modulus. The bound applies uniformly to every score. -/

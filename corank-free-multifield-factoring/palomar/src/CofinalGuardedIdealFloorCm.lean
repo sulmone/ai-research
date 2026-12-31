@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalBoundedPrivatePlanCm
-import CofinalIdealWinningFloorCm
+module
+
+public import CofinalBoundedPrivatePlanCm
+public import CofinalIdealWinningFloorCm
+
+@[expose] public section
 
 /-! The guard preserves the ideal success event on the admitted class
 arrays used for the phase debits. -/

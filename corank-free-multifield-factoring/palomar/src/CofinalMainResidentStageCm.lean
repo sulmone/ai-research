@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainCorrectedKeyCm
-import CofinalMainBoundsMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainCorrectedKeyCm
+public import CofinalMainBoundsMountCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalMainResidentReadCm
+import all CofinalMainCorrectedKeyCm
+import all CofinalMainBoundsMountCm
+import all BandLowerDependenciesCm
+
+public section
 
 /-! Open the reached Main field, install the corrected dispatch key,
 and copy the first exact numerical band's limits into the signed
@@ -12,7 +20,7 @@ namespace CofinalMainResidentStageCm
 open BitTape BitXCode
 open BitTape.Private.Entry (Setting)
 open ExpandedRadixRecoveryCm (injection injection_off overlay overlay_at overlay_off)
-open private project from CofinalMainBoundsMountCm
+open CofinalMainBoundsMountCm (project)
 open CofinalMainSignedContextCm (keyPort boundsPort)
 open MainSettledSettingCm (carry)
 open MainActualResidentDispatchCm (Bound)
@@ -31,7 +39,7 @@ set_option synthInstance.maxSize 130000
 abbrev Core := CofinalMainBoundsMountCm.Core
 abbrev Tape := CofinalMainBoundsMountCm.Tape
 
-def residentBank (source : Store CofinalMainSignedMountCm.Cofinal Cell)
+@[expose] def residentBank (source : Store CofinalMainSignedMountCm.Cofinal Cell)
     (ledger key bounds options flag : List Cell) : Store Core Cell :=
   fun p=>match p with
     | .inl i => CofinalMainSignedMountCm.bank source (CofinalMainSignedContextCm.blankQueue ledger) i
@@ -39,7 +47,7 @@ def residentBank (source : Store CofinalMainSignedMountCm.Cofinal Cell)
     | .inr (.inl .bounds) => bounds
     | .inr (.inr i) => Pair.setup [] [] options flag i
 
-def bank (m : Store Core Cell) (jobs : T) : Store Tape Cell :=
+@[expose] def bank (m : Store Core Cell) (jobs : T) : Store Tape Cell :=
   Sum.elim m (fun _=>tape jobs)
 
 private def coreLink := injection (J:=Tape) Sum.inl (fun _ _ eq=>Sum.inl.inj eq)

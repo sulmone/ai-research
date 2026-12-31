@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTTraceCm
-import ReachedNarrowCRTKeptPositionsCm
+module
+
+public import ReachedNarrowCRTTraceCm
+public import ReachedNarrowCRTKeptPositionsCm
+
+@[expose] public section
 
 /-! Use the chronological native visits and the actual source cap to
 address private scalar payloads by the shared kept raw coordinates. -/

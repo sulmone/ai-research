@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshAuxPaidPoolCm
+module
+
+public import FreshAuxPaidPoolCm
+
+@[expose] public section
 
 /-! A bounded fair pool returns the last accepted field. Its payoff
 is bounded by the one-slot payoff divided by one-slot acceptance. -/

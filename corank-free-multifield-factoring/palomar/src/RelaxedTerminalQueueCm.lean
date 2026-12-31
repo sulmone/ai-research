@@ -1,7 +1,14 @@
-import RelaxedLedgerCm
-import BitTapePackQueueRead
-import BitTapeDFSLoop
-import BitTapeOrderControl
+module
+
+public import RelaxedLedgerCm
+public import BitTapePackQueueRead
+public import BitTapeDFSLoop
+public import BitTapeOrderControl
+import all BitTapePackQueueRead
+import all BitTapeDFSLoop
+import all BitTapeOrderControl
+
+public section
 
 /-! Read framed terminal prime requests, mount the fixed resident field
 for each request, and stop on the first failure or proper divisor. -/
@@ -30,22 +37,22 @@ inductive Extra where
   | pending | resident | more
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.pending, .resident, .more}, by intro i; cases i <;> simp⟩
 
 abbrev Port := TerminalLedgerCm.Port ⊕ Extra
 
-def label (p : ℕ) : T := .pair (num p) .nil
+@[expose] def label (p : ℕ) : T := .pair (num p) .nil
 
-def context (c : Mount N) : T :=
+@[expose] def context (c : Mount N) : T :=
   .pair .nil (c.field.data (c.field.S.first :: c.field.S.tail))
 
-def records (w : ℕ) (ps : List ℕ) : List Cell :=
+@[expose] def records (w : ℕ) (ps : List ℕ) : List Cell :=
   ps.flatMap fun p => BitTape.Packing.segment (label p) ++ address w p ++ [.last]
 
 private def mark (ps : List ℕ) : List Cell := if ps.isEmpty then [] else [.mark]
 
-def store (localTape : Store TerminalLedgerCm.Port Cell) (pending resident more : List Cell) :
+@[expose] def store (localTape : Store TerminalLedgerCm.Port Cell) (pending resident more : List Cell) :
     Store Port Cell
   | .inl i => localTape i
   | .inr .pending => pending
@@ -82,22 +89,22 @@ inductive Tape where
   | pending | address | reverse
   deriving DecidableEq
 
-instance : Fintype Tape :=
+@[expose] instance : Fintype Tape :=
   ⟨{.pending, .address, .reverse}, by intro i; cases i <;> simp⟩
 
 inductive Phase where
   | take | back | done
   deriving DecidableEq
 
-instance : Fintype Phase :=
+@[expose] instance : Fintype Phase :=
   ⟨{.take, .back, .done}, by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (pending address rev : A) : Tape → A
+@[expose] def bank {A : Type} (pending address rev : A) : Tape → A
   | .pending => pending
   | .address => address
   | .reverse => rev
 
-def rule : Rule Tape Cell Phase
+@[expose] def rule : Rule Tape Cell Phase
   | .take, v => match v .pending with
     | some .last => (.back, bank .pop .stay .stay)
     | some x => (.take, bank .pop .stay (.push x))
@@ -137,7 +144,7 @@ theorem back (pending a rev : List Cell) :
     simpa [List.reverse_cons, List.append_assoc, Nat.add_assoc, Nat.add_comm] using
       tick.trans (ih (x :: a))
 
-def link : Link Tape Port where
+@[expose] def link : Link Tape Port where
   toSlot
     | .pending => some (.inr .pending)
     | .address => some (.inl (.inr false))
@@ -213,7 +220,7 @@ private def loaded (c : Mount N) (w p : ℕ) (ps : List ℕ) (ledger : List Cell
   store (TerminalLedgerCm.store (TreeIO.state (c.field.root p) true) (address w p) ledger)
     (records w ps) (TreeIO.tape (context c)) [.mark]
 
-def loadPrice (c : Mount N) (w p : ℕ) : ℕ :=
+@[expose] def loadPrice (c : Mount N) (w p : ℕ) : ℕ :=
   2 * TreeIO.width (label p) + 2 * TreeIO.width (context c) + 4 + 1 + (2 * (w + 2) + 2)
 
 private theorem load_run (c : Mount N) (w p : ℕ) (ps : List ℕ) (ledger : List Cell) :
@@ -262,7 +269,7 @@ private theorem control_run (c : Mount N) (w p : ℕ) (ps : List ℕ) (ledger : 
           [.mark] = if reply.1.isEmpty then mark ps else []
       cases reply.1 <;> cases ps <;> simp [mark, records, BitTape.Packing.segment, Cmd.act]
 
-def lapPrice (c : Mount N) (W algCost w p : ℕ) : ℕ :=
+@[expose] def lapPrice (c : Mount N) (W algCost w p : ℕ) : ℕ :=
   loadPrice c w p + 1 + RelaxedLedgerCm.price c W algCost w + 1 + 1
 
 theorem lap_run (ready : Ready c W) (algCost : ℕ)
@@ -291,10 +298,10 @@ inductive Result (N : ℕ) where
   | done (ledger : List Cell)
   | halted (prime : ℕ) (pending : List ℕ) (reply : Outcome N Word) (ledger : List Cell)
 
-def committed (w p : ℕ) (word : Word) (ledger : List Cell) : List Cell :=
+@[expose] def committed (w p : ℕ) (word : Word) (ledger : List Cell) : List Cell :=
   MaterializedLedgerDecode.frame w [(p, TreeIO.tape (BitTape.Private.Log.wordTree word))] ++ ledger
 
-def collect (c : Mount N) (w : ℕ) : List ℕ → List Cell → Input (Result N)
+@[expose] def collect (c : Mount N) (w : ℕ) : List ℕ → List Cell → Input (Result N)
   | [], ledger => ret (.done ledger)
   | p :: ps, ledger => fun coins =>
       match c.top p coins with
@@ -315,7 +322,7 @@ private theorem after_row (c : Mount N) (w p : ℕ) (ps : List ℕ) (ledger : Li
     · cases b <;> rfl
   · cases e <;> rfl
 
-def price (c : Mount N) (W algCost w : ℕ) : List ℕ → ℕ
+@[expose] def price (c : Mount N) (W algCost w : ℕ) : List ℕ → ℕ
   | [] => 0
   | p :: ps => lapPrice c W algCost w p + 2 + price c W algCost w ps
 

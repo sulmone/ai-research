@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapePrivateDrawCode
+module
+
+public import BitTapePrivateDrawCode
+import all BitTapePrivateDrawCode
+
+@[expose] public section
 
 /-! The original class sampler accepts a numerical raw-array horizon.
 Use that exact horizon rather than a fixed older schedule for its precision. -/

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedSparseCm
-import ChronologicalRecoveryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExpandedSparseCm
+public import ChronologicalRecoveryCm
+public import Batteries.Tactic.OpenPrivate
+import all ChronologicalRecoveryCm
+
+public section
 
 /-! Route the validated expanded-matrix answer into the live rational
 and field recovery stage, using the solver's actual answer and status. -/
@@ -16,14 +21,14 @@ abbrev Tape := ChronologicalRecoveryCm.Tape
 abbrev Pub := ChronologicalRecoveryCm.Pub
 abbrev Itinerary := ChronologicalRecoveryCm.Itinerary
 
-def mounted (s : Store Sparse Cell) : Store ChronologicalSparseCm.Tape Cell
+@[expose] def mounted (s : Store Sparse Cell) : Store ChronologicalSparseCm.Tape Cell
   | .inl i => s i
   | .inr () => []
 
-def recoveryInput (s : Store Sparse Cell) :=
+@[expose] def recoveryInput (s : Store Sparse Cell) :=
   ChronologicalRecoveryCm.recoveryInput (mounted s)
 
-def store (s : Store Sparse Cell) :=
+@[expose] def store (s : Store Sparse Cell) :=
   ChronologicalRecoveryCm.store (mounted s)
 
 private def sparse : Link Sparse Tape where

@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryResultTransferCm
-import NarrowWideDirectRecoveryCm
-import CofinalReachedPhaseClassifierCm
+module
+
+public import NarrowHistoryResultTransferCm
+public import NarrowWideDirectRecoveryCm
+public import CofinalReachedPhaseClassifierCm
+import all RelaxedTerminalReaderCm
+import all NarrowWideDirectRecoveryCm
+import all CofinalReachedPhaseClassifierCm
+
+public section
 
 /-! Route the narrow history outputs to the literal wide and recovery stage. -/
 noncomputable section
@@ -45,10 +52,10 @@ def active : block.PC → Phase
     branch .auxiliary (fun _=>.auxiliary)
       (fun pc=>match pc with | .inl _=>.auxiliary | .inr r=>narrowActive r) q
 
-def terminalAt : Tape := .inr (.inl (NarrowWideFactorMountCm.tailAt ReachedBandPrivateDriverCm.tagAt))
-def rejected (before : Phase) (v : View Tape Cell) : Phase := tailRead before (v terminalAt)
+@[expose] def terminalAt : Tape := .inr (.inl (NarrowWideFactorMountCm.tailAt ReachedBandPrivateDriverCm.tagAt))
+@[expose] def rejected (before : Phase) (v : View Tape Cell) : Phase := tailRead before (v terminalAt)
 
-def readResult (d : Store Driver Cell) (p : NarrowTwoPassCommitCm.Tape) := d (narrowAt p)
+@[expose] def readResult (d : Store Driver Cell) (p : NarrowTwoPassCommitCm.Tape) := d (narrowAt p)
 
 theorem reached {first last : Store History Cell} {start middle out : Store Driver Cell}
     {front back : List Bool} {frontWork tailWork : ℕ}

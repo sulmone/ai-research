@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalGuardedPlanDepthCm
-import CofinalProductionWordDepthCm
-import CofinalPrivateScreenDebitCm
-import CofinalMainPoolAdmissionCm
-import CofinalOversampleClosedReplayCm
+module
+
+public import CofinalGuardedPlanDepthCm
+public import CofinalProductionWordDepthCm
+public import CofinalPrivateScreenDebitCm
+public import CofinalMainPoolAdmissionCm
+public import CofinalOversampleClosedReplayCm
+
+@[expose] public section
 
 /-! Select one finite fair word for the screen prefix, Main field and
 bounded oversampled public continuation. -/

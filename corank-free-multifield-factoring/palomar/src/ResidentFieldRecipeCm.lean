@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedSignedFieldPacketCm
-import BitYReconstructProposal
-import BitYReconstructArchivePaid
+module
+
+public import SelectedSignedFieldPacketCm
+public import BitYReconstructProposal
+public import BitYReconstructArchivePaid
+import all BitYReconstructProposal
+import all BitYReconstructArchivePaid
+
+public section
 
 /-! Read an actual resident probe field at its canonical tag. Emit
 the canonical numeric ID and the exact monic-order recovery recipe. -/
@@ -21,15 +27,15 @@ set_option maxRecDepth 29000
 
 variable {N k K : ℕ} {F : Family N k} {j : FieldSlot k}
 
-def input (N : ℕ) (f : T) (j : FieldSlot k) :=
+@[expose] def input (N : ℕ) (f : T) (j : FieldSlot k) :=
   T.pair (num N) (.pair f (slot j))
 
-def recipe (F : Family N k) (j : FieldSlot k) : SelectedSignedFieldPacketCm.Recipe N :=
+@[expose] def recipe (F : Family N k) (j : FieldSlot k) : SelectedSignedFieldPacketCm.Recipe N :=
   let P := F.proposal j
   ⟨slotID j, low P, P.A, (P.A : ZMod N)*P.m,
     by rw [LiteralPhysicalFieldData.width]; omega⟩
 
-def output (F : Family N k) (j : FieldSlot k) :=
+@[expose] def output (F : Family N k) (j : FieldSlot k) :=
   T.pair (num (slotID j)) (proposalTree (F.proposal j))
 
 private def body : T :=
@@ -41,7 +47,7 @@ private def body : T :=
 
 def program : T := .pair body .nil
 
-def visits (F : Family N k) (j : FieldSlot k) (K : ℕ) :=
+@[expose] def visits (F : Family N k) (j : FieldSlot k) (K : ℕ) :=
   2*K + proposalFee N (F.level j) K + 15*k.size + 100
 
 theorem counted {f : T} (big : 1 < N) (s : BitYFlag.Slot F j f K) :
@@ -69,7 +75,7 @@ theorem modulus (F : Family N k) (j : FieldSlot k) :
     LiteralPublicOrder.modulus (recipe F j).modulus = (F.proposal j).g :=
   LiteralPhysicalFieldData.modulus_eq _
 
-def units_link (F : Family N k) (j : FieldSlot k) (rows : List SelectedExpandedFieldCm.SignedRow)
+@[expose] def units_link (F : Family N k) (j : FieldSlot k) (rows : List SelectedExpandedFieldCm.SignedRow)
     (reply : BitTape.Pick.Answer) (lead : (ZMod N)ˣ)
     (value : (lead : ZMod N) = ((F.proposal j).A : ZMod N)) :
     ExpandedSignedFieldPacketCm.Link ((recipe F j).packet rows reply) (F.proposal j).m

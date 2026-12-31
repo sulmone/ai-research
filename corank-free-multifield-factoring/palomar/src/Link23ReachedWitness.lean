@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link23PrintedWitness
-import FifthChildPointCase
+module
+
+public import Link23PrintedWitness
+public import FifthChildPointCase
+import all FifthChildPointCase
+
+@[expose] public section
 
 namespace Link23ReachedWitness
 

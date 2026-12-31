@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideDemandDictionaryCm
-import HistoryDemandClosureCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideDemandDictionaryCm
+public import HistoryDemandClosureCm
+public import Batteries.Tactic.OpenPrivate
+import all HistoryDemandClosureCm
+
+public section
 
 /-! Refilter the sealed Main word archive above the narrow schedule's
 top. The resulting queue contains the exact distinct wide targets. -/
@@ -24,11 +29,11 @@ abbrev Port := Base ⊕ (WideDemandDictionaryCm.Port ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (main : Store Base Cell) (q : Store WideDemandDictionaryCm.Port Cell) (extra : List Cell) : Store Port Cell :=
+@[expose] def bank (main : Store Base Cell) (q : Store WideDemandDictionaryCm.Port Cell) (extra : List Cell) : Store Port Cell :=
   Sum.elim main (Sum.elim q (fun _ => extra))
 
-def queuePort : Port := .inr (.inl (.inr .out))
-def widthPort : Port := .inr (.inl (.inr .x))
+@[expose] def queuePort : Port := .inr (.inl (.inr .out))
+@[expose] def widthPort : Port := .inr (.inl (.inr .x))
 private def source : Port := .inl CappedPrivateDescendantBatchCm.descendantPort
 private def rawPort : Port := .inr (.inl (.inl .out))
 private def scratch : Port := .inr (.inr ())
@@ -63,13 +68,13 @@ private def survey := surveyLink.subcall HistoryDemandSurveyCm.mainSurvey
 private def dictionary := dictionaryLink.subcall WideDemandDictionaryCm.block
 def block := ((copy.seq flip).seq survey).seq dictionary
 
-def demand {N : ℕ} (lo hi : ℕ) (rs : List (Record N)) := rs.map (mainKeys lo hi)
-def primes {N : ℕ} (lo hi : ℕ) (rs : List (Record N)) := keys (demand lo hi rs)
+@[expose] def demand {N : ℕ} (lo hi : ℕ) (rs : List (Record N)) := rs.map (mainKeys lo hi)
+@[expose] def primes {N : ℕ} (lo hi : ℕ) (rs : List (Record N)) := keys (demand lo hi rs)
 
-def info {N : ℕ} (lo hi : ℕ) (rs : List (Record N)) : Survey.Before.Info :=
+@[expose] def info {N : ℕ} (lo hi : ℕ) (rs : List (Record N)) : Survey.Before.Info :=
   ⟨rs.length, Survey.largest (demand lo hi rs), bounds lo hi⟩
 
-def fee {N : ℕ} (lo hi firstLo firstHi M : ℕ) (rs : List (Record N)) :=
+@[expose] def fee {N : ℕ} (lo hi firstLo firstHi M : ℕ) (rs : List (Record N)) :=
   let n := (batch (mainFrame firstLo firstHi) rs).length
   (3*n+4+1+(n+1))+1+HistoryDemandSurveyCm.mainPrice M rs.length+1+
     WideDemandDictionaryCm.fee (info lo hi rs) (demand lo hi rs)

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedMainExportCm
-import WideReachedArchiveRoomsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedMainExportCm
+public import WideReachedArchiveRoomsCm
+public import Batteries.Tactic.OpenPrivate
+public import WideReachedQueueArchiveCm
+
+public section
 
 /-! The archive exporter has one fixed unit charge per attained
 queue item. Bound both serialized archive passes from the measured
@@ -11,9 +16,8 @@ namespace WideReachedExportRateCm
 
 open BitTape BitXCode BitTape.Packing
 open TreeIO (width)
-open WideReachedQueueArchiveCm (Item Form certificates)
+open WideReachedQueueArchiveCm (Item Form certificates emitter)
 open PrivateCompletionDictionaryCm (frames)
-open private emitter from WideReachedQueueArchiveCm
 
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3000000
@@ -50,7 +54,7 @@ theorem cert_length {N : ℕ} (xs : List (Item N)) (B : ℕ) (fits : ∀x∈xs,x
     omega
   · simp
 
-def exportCap (N B n : ℕ) :=
+@[expose] def exportCap (N B n : ℕ) :=
   let raw := n*(B+1)
   let cert := n*B
   3*raw+4+1+((3*raw+4)+1+(raw+1+1+

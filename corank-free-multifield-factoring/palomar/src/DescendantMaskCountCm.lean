@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import LiveDescendantRadixMaskCm
-import BitTapeCountdown
-import BitTapeRationalBranch
+module
+
+public import LiveDescendantRadixMaskCm
+public import BitTapeCountdown
+public import BitTapeRationalBranch
+import all BitTapeCountdown
+import all BitTapeRationalBranch
+
+public section
 
 /-! Count the actual true cells of the descendant retention mask.
 Read only a copy so solver row selection sees the exact same mask. -/
@@ -17,9 +23,9 @@ set_option maxHeartbeats 3600000
 inductive CountPort where | src | count | carry
   deriving DecidableEq
 
-instance : Fintype CountPort := ⟨{.src,.count,.carry}, by intro p; cases p <;> simp⟩
+@[expose] instance : Fintype CountPort := ⟨{.src,.count,.carry}, by intro p; cases p <;> simp⟩
 
-def bank (src count carry : List Cell) : Store CountPort Cell
+@[expose] def bank (src count carry : List Cell) : Store CountPort Cell
   | .src => src
   | .count => count
   | .carry => carry
@@ -73,9 +79,9 @@ abbrev Port := Live ⊕ CountPort
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def place (live : Store Live Cell) (ct : Store CountPort Cell) : Store Port Cell := Sum.elim live ct
+@[expose] def place (live : Store Live Cell) (ct : Store CountPort Cell) : Store Port Cell := Sum.elim live ct
 
-def countPort : Port := .inr .count
+@[expose] def countPort : Port := .inr .count
 private def countInput : Port := .inr .src
 
 private def liveLink : Link Live Port where
@@ -96,7 +102,7 @@ private def compute := workerLink.subcall counter
 def countMask := copy.seq compute
 def block := (liveLink.subcall LiveDescendantRadixMaskCm.block).seq countMask
 
-def decisions (certs : List PrivateCompletionMaskCm.Certificate) (req : List (List ℕ)) :=
+@[expose] def decisions (certs : List PrivateCompletionMaskCm.Certificate) (req : List (List ℕ)) :=
   req.map (List.all · (PrivateCompletionMaskCm.covered certs))
 
 theorem countMask_exec (live : Store Live Cell) (bs : List Bool)

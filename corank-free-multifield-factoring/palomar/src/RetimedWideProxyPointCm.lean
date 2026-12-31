@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorProxy
-import Wave3GMainFloorTypical
-import RetimedWideOrdinarySiteCm
-import RetimedWideSeparatedResidualCm
+module
+
+public import Wave3GMainFloorProxy
+public import Wave3GMainFloorTypical
+public import RetimedWideOrdinarySiteCm
+public import RetimedWideSeparatedResidualCm
+
+@[expose] public section
 
 /-! Pointwise positive proxy and typical value on the actual
 retimed ordinary radial grid. -/
@@ -70,8 +74,8 @@ theorem point (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH
     exact mul_nonneg (by norm_num) Ypos.le
   have strict : (workScale N+rootScale N*Y)/10≤15*log X-33*log (h:ℝ)-
       15*log (PhysicalProgressionMargin.parent (test mode.ask):ℝ) := by
-    change _≤15*log X-33*log (h:ℝ)-15*log (1:ℝ)
-    simpa only [log_one,mul_zero,sub_zero] using spectral
+    change _≤15*log X-33*log (h:ℝ)-15*log ((1:ℕ):ℝ)
+    simpa only [Nat.cast_one,log_one,mul_zero,sub_zero] using spectral
   have ap := (exp_pos _).trans_le reference
   refine ⟨ap,spread,fun m => ?_⟩
   have total := clamp n 0 e h X mode hp Xp YL YU crop bounds m

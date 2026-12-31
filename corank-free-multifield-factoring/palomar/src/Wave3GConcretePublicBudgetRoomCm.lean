@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteAdmittedUnpackCm
-import CofinalScheduleBudgetSplitCm
-import CofinalFixedIndexClosureCm
-import CofinalOversampleProductionObservedCm
-import CofinalOversamplePointwiseCoverageCm
-import CofinalOversampleWordDepthCm
+module
+
+public import Wave3GConcreteAdmittedUnpackCm
+public import CofinalScheduleBudgetSplitCm
+public import CofinalFixedIndexClosureCm
+public import CofinalOversampleProductionObservedCm
+public import CofinalOversamplePointwiseCoverageCm
+public import CofinalOversampleWordDepthCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcretePublicBudgetRoomCm

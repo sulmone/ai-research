@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GResidentMainPoint
-import Wave3GPhysicalFibreTape
-import Wave3GMainTerminalGuard
+module
+
+public import Wave3GResidentMainPoint
+public import Wave3GPhysicalFibreTape
+public import Wave3GMainTerminalGuard
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainTerminalTape

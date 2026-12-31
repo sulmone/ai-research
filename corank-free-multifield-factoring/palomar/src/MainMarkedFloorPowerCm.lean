@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainInternalDepthFirst
-import OriginalWeightedExcess
+module
+
+public import MainInternalDepthFirst
+public import OriginalWeightedExcess
+import all MainInternalDepthFirst
+import all OriginalWeightedExcess
+
+@[expose] public section
 
 /-! The executed floor retry term pays the actual reciprocal
 per-launch threshold before averaging over reached resident fields. -/

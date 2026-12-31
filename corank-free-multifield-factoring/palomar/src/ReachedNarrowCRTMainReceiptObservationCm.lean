@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTMainTranscriptCm
+module
+
+public import ReachedNarrowCRTMainTranscriptCm
+
+@[expose] public section
 
 /-! Common literal numbered Main replies imply exactly the public
 ordinal and typed outcome agreement needed by the retained CRT ledger. -/

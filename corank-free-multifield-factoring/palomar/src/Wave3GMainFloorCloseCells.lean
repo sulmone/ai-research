@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorRationalEnergy
-import FifthChildSlopeGrid
+module
+
+public import Wave3GMainFloorRationalEnergy
+public import FifthChildSlopeGrid
+import all FifthChildSlopeGrid
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorCloseCells

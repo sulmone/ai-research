@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainChildIterationJoinCm
-import MainMarkedExactReaderIterationCm
+module
+
+public import CofinalMainChildIterationJoinCm
+public import MainMarkedExactReaderIterationCm
+
+@[expose] public section
 
 /-! Invoke the already checked safe parent classification at
 every level before transferring the resulting marked incidence

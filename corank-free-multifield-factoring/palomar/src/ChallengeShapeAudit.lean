@@ -1,4 +1,8 @@
-import SolutionCoppersmith
+module
+
+public import SolutionCoppersmith
+
+@[expose] public section
 
 /-! The staged Challenge definitions and statement. The two premises and the
 coefficient are the only edits to the original factorisation statement. -/

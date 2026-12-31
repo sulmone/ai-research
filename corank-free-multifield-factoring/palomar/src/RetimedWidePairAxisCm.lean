@@ -1,9 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOrdinaryGeometryCm
-import AuxiliaryPrintedEndpoint
-import AuxiliaryCroppedDensity
-import AuxiliaryFieldGeometry
-import OriginalUniformSignedScales
+module
+
+public import RetimedWideOrdinaryGeometryCm
+public import AuxiliaryPrintedEndpoint
+public import AuxiliaryCroppedDensity
+public import AuxiliaryFieldGeometry
+public import OriginalUniformSignedScales
+import all AuxiliaryPrintedEndpoint
+import all AuxiliaryCroppedDensity
+import all AuxiliaryFieldGeometry
+import all OriginalUniformSignedScales
+
+@[expose] public section
 
 /-! Pay the actual quadratic projection price on a retimed wide
 axis. The stock eight-work-scale reserve is unnecessary here. -/
@@ -63,8 +71,8 @@ theorem axis {B W Yc dc K : ℝ} (lo : 95/100 ≤ B)
   have Hpos : 0<H N := zero_lt_one.trans_le Hlarge
   have rootPos : 0≤rootScale N := zero_le_one.trans ((le_max_left _ _).trans rootLarge)
   obtain ⟨Xp, debt⟩ := endpoint Npos Mpos qq (by decide : (0:ℕ)<1) hh hL hU vL vU t0 t1
-    qcap (show log (1:ℝ)≤K*H N by
-      rw [log_one]
+    qcap (show log ((1:ℕ):ℝ)≤K*H N by
+      rw [Nat.cast_one,log_one]
       exact (log_nonneg (Nat.one_le_cast.mpr (Nat.succ_le_of_lt qq))).trans qcap)
   have xMin : (a-z)*workScale N ≤ log X := by
     rw [←sub_div] at low

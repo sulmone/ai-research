@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOrdinaryCountCm
-import WideReachedGateCm
+module
+
+public import RetimedWideOrdinaryCountCm
+public import WideReachedGateCm
+
+@[expose] public section
 
 /-! Identify the exact ordinary population at the reached wide gate
 with the retimed finite observables used by the moment lemmas. -/

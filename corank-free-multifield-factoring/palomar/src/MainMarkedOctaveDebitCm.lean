@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveFieldCm
-import MainMarkedRareAddressCm
-import MainMarkedRootedAverageCm
+module
+
+public import MainMarkedOctaveFieldCm
+public import MainMarkedRareAddressCm
+public import MainMarkedRootedAverageCm
+
+@[expose] public section
 
 /-! Integrate both octave costs over the actual root marks of the
 original field and vector law. -/

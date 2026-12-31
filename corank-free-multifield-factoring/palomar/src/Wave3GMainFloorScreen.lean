@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorRetry
-import Wave3GTerminalTrial
-import Wave3GMainTerminalNorm
-import Wave3GMainRetimedStop
+module
+
+public import Wave3GMainFloorRetry
+public import Wave3GTerminalTrial
+public import Wave3GMainTerminalNorm
+public import Wave3GMainRetimedStop
+import all Wave3GTerminalTrial
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorScreen

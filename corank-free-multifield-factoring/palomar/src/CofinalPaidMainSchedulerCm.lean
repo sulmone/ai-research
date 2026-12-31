@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPaidMainMountCm
-import CofinalMainSignedSchedulerCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPaidMainMountCm
+public import CofinalMainSignedSchedulerCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalMainSignedSchedulerCm
+
+@[expose] public section
 
 /-! Carry measured Main row work through the original reached
 cofinal scheduler and retain the actual fair suffix. -/
@@ -24,7 +29,8 @@ open MainSettledSettingCm (coordinates)
 open CofinalMainSignedMountCm (capPort savedPlanPort)
 open CofinalMainSignedSchedulerCm (Tape preludePort beforeMain admitted)
 open TreeIO (tape)
-open private link idle from CofinalMainSignedSchedulerCm
+open CofinalMainSignedSchedulerCm (link)
+open private idle from CofinalMainSignedSchedulerCm
 
 set_option autoImplicit false
 set_option maxRecDepth 35000

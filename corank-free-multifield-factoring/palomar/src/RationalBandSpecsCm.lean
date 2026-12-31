@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RationalPeelingPlanCm
-import ScaleBandJobCm
+module
+
+public import RationalPeelingPlanCm
+public import ScaleBandJobCm
+
+public section
 
 /-! Serialize the positive rational ladder coefficients as natural
 numerators and denominators for the physical band compiler. -/
@@ -25,13 +29,13 @@ def encode (q : ℚ) (nonneg : 0 ≤ q) (bound : q ≤ 3) : Coefficient :=
     have d : (0:ℚ) < q.den := Nat.cast_pos.mpr q.den_pos
     exact_mod_cast (div_le_iff₀ d).mp le⟩
 
-def value (x : Coefficient) : ℚ := (x.numerator:ℚ)/x.denominator
+@[expose] def value (x : Coefficient) : ℚ := (x.numerator:ℚ)/x.denominator
 
 theorem value_encode (q : ℚ) (nonneg : 0 ≤ q) (bound : q ≤ 3) :
     value (encode q nonneg bound) = q :=
   natural_fraction q nonneg
 
-def carries (B A : ℚ) (s : Step) (p : Spec) : Prop :=
+@[expose] def carries (B A : ℚ) (s : Step) (p : Spec) : Prop :=
   value p.targetLower = s.lower ∧ value p.targetUpper = s.upper ∧
   value p.sourceSpan = (s.upper+B)/2 ∧ value p.bulkSpan = B ∧
   value p.rational = s.lower ∧ value p.algebraicLower = A ∧ value p.algebraicUpper = s.anchor ∧

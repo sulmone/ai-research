@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage2RelaxedDescentGlue
-import AuxiliaryUniformDensity
-import OriginalFieldLaw
-import BitAuxiliaryReportRate
+module
+
+public import Stage2RelaxedDescentGlue
+public import AuxiliaryUniformDensity
+public import OriginalFieldLaw
+public import BitAuxiliaryReportRate
+import all AuxiliaryUniformDensity
+import all OriginalFieldLaw
+import all BitAuxiliaryReportRate
+
+@[expose] public section
 
 namespace Stage2JointYieldClosure
 

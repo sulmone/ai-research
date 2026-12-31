@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideEnumeratedContextCostCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideEnumeratedContextCostCm
+public import Batteries.Tactic.OpenPrivate
+import all WideEnumeratedContextCostCm
+
+@[expose] public section
 
 /-! Pay the actual WideEnumeratedReachedPrefix preparation, including
 its reached resident-row normalization and all physical copies. -/

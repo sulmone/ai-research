@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstHistoryCm
-import CofinalPostNarrowMultiRulesCm
-import CofinalWinningPostNarrowCm
-import CofinalWinningMixedDriverCm
-import CofinalWinningMixedCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideFirstHistoryCm
+public import CofinalPostNarrowMultiRulesCm
+public import CofinalWinningPostNarrowCm
+public import CofinalWinningMixedDriverCm
+public import CofinalWinningMixedCm
+public import Batteries.Tactic.OpenPrivate
+
+public section
 
 /-! Preserve the original Main row inventory for the erasure mask.
 The augmented history is local to Narrow demand generation. -/
@@ -17,7 +21,7 @@ open CofinalWinningPostNarrowCm (wideRun)
 open CofinalWinningMixedDriverCm (scan found)
 open CofinalWideFirstHistoryCm (install)
 open CofinalPostNarrowRulesCm (mirrorMain mirrorWide)
-open private resume from CofinalWinningMixedDriverCm
+open CofinalWinningMixedDriverCm (resume)
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
@@ -26,12 +30,12 @@ set_option synthInstance.maxSize 175000
 
 private def idle := (Order.Control.one (fun (_ : View Tape Cell) _=>.stay)).draw
 
-def installDemand := mirrorMain.seq install
+@[expose] def installDemand := mirrorMain.seq install
 
-def mixed := (((CofinalPostNarrowMultiRulesCm.block.seq CofinalPostNarrowRecipeSlotsCm.block).seq
+@[expose] def mixed := (((CofinalPostNarrowMultiRulesCm.block.seq CofinalPostNarrowRecipeSlotsCm.block).seq
   mirrorWide).seq CofinalWinningMixedCm.block)
 
-def tail : Draw.Block Tape := mixed.draw.seq resume
+@[expose] def tail : Draw.Block Tape := mixed.draw.seq resume
 
 def recover : Draw.Block Tape := scan.draw.seq (Draw.Block.choose found idle tail)
 

@@ -1,5 +1,10 @@
-import MainCofinalNoiseMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainCofinalNoiseMountCm
+public import Batteries.Tactic.OpenPrivate
+import all MainCofinalNoiseMountCm
+
+public section
 
 /-! Read the Main frame coefficients from the Main slot of the common
 cofinal plan. Reuse the checked seed installation on the original tapes. -/
@@ -11,8 +16,8 @@ open BitTape.TreeIO (tape)
 open ProbePlanNumbersCm (Query)
 open RetimedMainNoiseInstallCm (seedPort)
 open RetimedMainSigmaNumbersCm (printed input)
-open MainCofinalNoiseMountCm (Tape planPort phasePort numberPort replace seedReplace)
-open private scratch flag unpackLink installerLink copied arm install clear from MainCofinalNoiseMountCm
+open MainCofinalNoiseMountCm (Tape planPort phasePort numberPort scratch flag replace seedReplace)
+open private unpackLink installerLink copied arm install clear from MainCofinalNoiseMountCm
 
 local instance sumEq {A B : Type} [DecidableEq A] [DecidableEq B] : DecidableEq (A ⊕ B)
   | .inl a, .inl b => if h : a=b then isTrue (congrArg Sum.inl h) else isFalse (fun e => h (Sum.inl.inj e))
@@ -33,7 +38,7 @@ private def selectedBody : T :=
   let knobs := T.arg.fst.mk (rates.fst.mk rates.snd.fst)
   .app (.literal RetimedMainSigmaFrameCm.program) knobs
 
-private def selected : T := .pair selectedBody .nil
+def selected : T := .pair selectedBody .nil
 
 theorem selected_call (q : Query) (B : ℚ) (a b : ℕ) (positive : 0 < b)
     (floor : B=ScheduledThresholdCm.coefficient a b) (rest : T)

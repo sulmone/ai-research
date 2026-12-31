@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveReferenceCm
-import MainNativeBandCalibration
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedOctaveReferenceCm
+public import MainNativeBandCalibration
+public import Batteries.Tactic.OpenPrivate
+import all MainNativeBandCalibration
+
+@[expose] public section
 
 /-! Compare a child-divided octave component with the ordinary
 parent reference at a second prime in the same band. -/

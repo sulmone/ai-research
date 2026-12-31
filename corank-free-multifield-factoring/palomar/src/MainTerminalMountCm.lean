@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeAuxPatchIO
-import FairStoppedSuffix
+module
+
+public import BitTapeAuxPatchIO
+public import FairStoppedSuffix
+import all BitTapeAuxPatchIO
+import all FairStoppedSuffix
+
+public section
 
 /-! Install the reached Main terminal prime, slope and cutoffs in
 a resident field request. -/
@@ -22,7 +28,7 @@ set_option maxHeartbeats 1300000
 
 variable {N q : ℕ}
 
-def mounted (source : Request N) (q : ℕ) (s : ZMod q) (M V y : ℕ)
+@[expose] def mounted (source : Request N) (q : ℕ) (s : ZMod q) (M V y : ℕ)
     (kids : ℕ → Reader (Outcome N Word)) : Request N :=
   {source with
     s := {source.s with q, M, V, slope := s.val}
@@ -35,7 +41,7 @@ def mounted (source : Request N) (q : ℕ) (s : ZMod q) (M V y : ℕ)
       live := true
       child := fun p _ => (kids p).read}}
 
-def input (resident : T) (source : Request N) (q : ℕ) (s : ZMod q) (M V y : ℕ) : T :=
+@[expose] def input (resident : T) (source : Request N) (q : ℕ) (s : ZMod q) (M V y : ℕ) : T :=
   .pair (Trial.request (context (.internal q s) resident) source)
     (.pair (num q) (.pair (num s.val) (.pair (num M) (.pair (num V) (num y)))))
 
@@ -59,7 +65,7 @@ private def body : T :=
 def code : T := .pair body .nil
 def block : Block Pair.Port := TreeIO.body code
 
-def output (resident : T) (source : Request N) (q : ℕ) (s : ZMod q) (M V y : ℕ)
+@[expose] def output (resident : T) (source : Request N) (q : ℕ) (s : ZMod q) (M V y : ℕ)
     (kids : ℕ → Reader (Outcome N Word)) : T :=
   Trial.request (context (.internal q s) resident) (mounted source q s M V y kids)
 

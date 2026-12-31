@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOrdinaryCountCm
-import OriginalMainWeightedAggregate
+module
+
+public import RetimedWideOrdinaryCountCm
+public import OriginalMainWeightedAggregate
+import all OriginalMainWeightedAggregate
+
+@[expose] public section
 
 /-! Decompose the actual ordinary-count variance on one retimed
 coefficient fibre. Missing unmarked tape mass remains in the estimate.

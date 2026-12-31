@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshSetupEntryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import FreshSetupEntryCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshSetupEntryCm
+
+public section
 
 /-! Continue live compact setup after any verified physical producer of
 the numerical address plan. The next stages share the original tapes. -/

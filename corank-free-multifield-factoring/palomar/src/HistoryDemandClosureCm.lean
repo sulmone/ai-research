@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandNumberedCm
-import PairedLaterRequestCoverageCm
-import PairedBandRuleSemanticsCm
-import PairedBandOrdinalCm
+module
+
+public import HistoryDemandNumberedCm
+public import PairedLaterRequestCoverageCm
+public import PairedBandRuleSemanticsCm
+public import PairedBandOrdinalCm
+
+@[expose] public section
 
 /-! Exact descending intervals and retained demand sources give
 ordered closure for all emitted paired substitution words. -/

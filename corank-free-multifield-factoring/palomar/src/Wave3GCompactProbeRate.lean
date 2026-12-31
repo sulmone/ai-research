@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCompactProbeBook
-import Wave3GProbeVisitRate
+module
+
+public import Wave3GCompactProbeBook
+public import Wave3GProbeVisitRate
+
+@[expose] public section
 
 namespace Wave3GCompactProbeRate
 

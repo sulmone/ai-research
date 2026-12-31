@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalGuardedIdealFloorCm
+module
+
+public import CofinalGuardedIdealFloorCm
+
+@[expose] public section
 
 /-! Charge the actual CRT comparison in the guarded private plan's
 finite experiment. The observer at the common public leaf can publish

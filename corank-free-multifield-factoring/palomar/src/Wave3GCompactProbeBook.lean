@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProbeResident
-import BitTapeProbeCacheWrite
+module
+
+public import Wave3GProbeResident
+public import BitTapeProbeCacheWrite
+import all BitTapeProbeCacheWrite
+
+@[expose] public section
 
 noncomputable section
 

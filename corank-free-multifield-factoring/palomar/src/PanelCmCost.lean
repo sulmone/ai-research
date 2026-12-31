@@ -1,5 +1,10 @@
-import PanelCm
-import BitTapePanelMean
+module
+
+public import PanelCm
+public import BitTapePanelMean
+import all BitTapePanelMean
+
+@[expose] public section
 
 /-! Reciprocal-probability charging for the single-bit admission gate.
 Adapted from the MIT-licensed OneNorm Panel cost and chance proofs. -/

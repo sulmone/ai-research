@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMarkedArchiveCm
+module
+
+public import BulkMarkedArchiveCm
+
+public section
 
 /-! Reject a marked bulk report if any prime remains above its lower
 cutoff. Each comparison uses the actual prime in the stored report. -/
@@ -14,14 +18,14 @@ open BitYPre (le_apply)
 set_option maxRecDepth 27500
 set_option maxHeartbeats 3800000
 
-def bounded (cutoff : ℕ) (fs : SmallPart.Factors) : Bool :=
+@[expose] def bounded (cutoff : ℕ) (fs : SmallPart.Factors) : Bool :=
   fs.all (fun f => decide (f.1 ≤ cutoff))
 
 theorem bounded_iff (cutoff : ℕ) (fs : SmallPart.Factors) :
     bounded cutoff fs = true ↔ ∀ f ∈ fs, f.1 ≤ cutoff := by
   simp [bounded, List.all_eq_true]
 
-def fee (cutoff : ℕ) (fs : SmallPart.Factors) : ℕ :=
+@[expose] def fee (cutoff : ℕ) (fs : SmallPart.Factors) : ℕ :=
   fs.length * (100*cutoff.size+150)+10
 
 private def loop : T :=

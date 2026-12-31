@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedPairPhysicalCm
-import MainMarkedCroppedAxisCm
-import Wave3GMainRetimedPairAt
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedPairPhysicalCm
+public import MainMarkedCroppedAxisCm
+public import Wave3GMainRetimedPairAt
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRetimedPairAt
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The separated ordinary pair uses the original conditioned Main
 word and the corrected parent and child numerals. -/

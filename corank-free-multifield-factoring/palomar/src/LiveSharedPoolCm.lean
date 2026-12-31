@@ -1,5 +1,10 @@
-import SharedSlotTapeCm
-import BitTapePackWire
+module
+
+public import SharedSlotTapeCm
+public import BitTapePackWire
+import all BitTapePackWire
+
+public section
 
 /-! Run the live coefficient observer once per field counter mark.
 Keep the same serialized header and store the replies newest first. -/
@@ -17,13 +22,13 @@ open SharedRootDrawCm (poolRun slotRun slotBits)
 
 abbrev Tape := Pair.Port ⊕ Option Bool
 
-def stored (s : Store Pair.Port Cell) (header : T) (n : ℕ) (archive : List Cell) : Store Tape Cell
+@[expose] def stored (s : Store Pair.Port Cell) (header : T) (n : ℕ) (archive : List Cell) : Store Tape Cell
   | .inl i => s i
   | .inr none => Arena.tally n
   | .inr (some false) => TreeIO.tape (buffer header [])
   | .inr (some true) => archive
 
-def idle (header : T) (n : ℕ) (archive : List Cell) :=
+@[expose] def idle (header : T) (n : ℕ) (archive : List Cell) :=
   stored (fun _ => []) header n archive
 
 private def copy := Block.copy (.inr (some false) : Tape) (.inl .x) (by decide)
@@ -56,9 +61,9 @@ def lap :=
 
 def block := lap.again (.inr none)
 
-def entry (row : T) := TreeIO.tape (.pair row .nil)
+@[expose] def entry (row : T) := TreeIO.tape (.pair row .nil)
 
-def stageFee (header row : T) (used : List Bool) (fee : ℕ) :=
+@[expose] def stageFee (header row : T) (used : List Bool) (fee : ℕ) :=
   3 * (TreeIO.tape (buffer header [])).length + 4 + 1 + 1 + 1 + fee + 1 +
     (2 * (entry row).length + 2 + 1 + (bits used.reverse).length + 2)
 
@@ -107,13 +112,13 @@ theorem lap_exec (header row : T) (n : ℕ) (used : List Bool) (archive : List C
   rw [List.nil_append, List.append_nil] at exactRun
   exact exactRun.mono (by unfold stageFee; omega)
 
-def archiveRows (rows : List T) (prior : List Cell) :=
+@[expose] def archiveRows (rows : List T) (prior : List Cell) :=
   rows.reverse.flatMap entry ++ prior
 
-def lapLimit (header : T) (W cap fee : ℕ) :=
+@[expose] def lapLimit (header : T) (W cap fee : ℕ) :=
   3 * (TreeIO.tape (buffer header [])).length + 2 * W + cap + fee + 30
 
-def price (N n Q r A D K W fields : ℕ) (u : T) :=
+@[expose] def price (N n Q r A D K W fields : ℕ) (u : T) :=
   fields * lapLimit (SharedSlotTapeCm.header N n Q r u) W (slotBits N n)
     (SharedSlotTapeCm.price N n Q r A D K W u) + 1
 

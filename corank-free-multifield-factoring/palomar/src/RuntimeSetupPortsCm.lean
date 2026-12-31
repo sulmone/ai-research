@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import EnumeratedFreshNumericCm
-import InstalledSetupCopyCm
-import RunBandPlanCm
+module
+
+public import EnumeratedFreshNumericCm
+public import InstalledSetupCopyCm
+public import RunBandPlanCm
+import all InstalledSetupCopyCm
+import all EnumeratedFreshNumericCm
+import all RunBandPlanCm
+
+public section
 
 /-! Identify the live installed setup inside the band machine. The
 shared numerical plan has its own resident tape. -/
@@ -19,7 +26,7 @@ abbrev Band := RunBandPlanCm.Port
 abbrev Target := CorrectedBandTargetQueueCm.Port
 abbrev Port := Band ⊕ Unit
 
-def bank (band : Store Band Cell) (saved : List Cell) : Store Port Cell := Sum.elim band (fun _ => saved)
+@[expose] def bank (band : Store Band Cell) (saved : List Cell) : Store Port Cell := Sum.elim band (fun _ => saved)
 
 private def inTarget (i : Setup) : Target := .inl (.inl (.inl (.inl i)))
 
@@ -37,11 +44,11 @@ def active (i : Setup) : Band := .inl (.inl (.inr (.inl (.inr (.inl (inTarget i)
 
 def prior (i : Setup) : Band := .inl (.inl (.inl (inTarget i)))
 
-private def fromActive : Band → Option Setup
+def fromActive : Band → Option Setup
   | .inl (.inl (.inr (.inl (.inr (.inl p))))) => fromTarget p
   | _ => none
 
-private def fromPrior : Band → Option Setup
+def fromPrior : Band → Option Setup
   | .inl (.inl (.inl p)) => fromTarget p
   | _ => none
 
@@ -126,7 +133,7 @@ def copyLink : Link InstalledSetupCopyCm.Port Port where
           exact congrArg (fun x => some (Sum.inl x : Port)) (prior_back b)
     · cases u; cases h
 
-def bandLink : Link Band Port where
+@[expose] def bandLink : Link Band Port where
   toSlot i := some (.inl i)
   fromSlot | .inl i => some i | _ => none
   forward := by intro i j h; cases h; rfl

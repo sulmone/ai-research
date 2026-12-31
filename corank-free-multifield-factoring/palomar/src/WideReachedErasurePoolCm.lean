@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedErasureMarginalsCm
-import WideReachedErasureKeysCm
+module
+
+public import WideReachedErasureMarginalsCm
+public import WideReachedErasureKeysCm
+
+@[expose] public section
 
 /-! Mix the exact suffix law over the common resident field. Bounds
 on each target's bad-field mass transfer to the actual retained count. -/

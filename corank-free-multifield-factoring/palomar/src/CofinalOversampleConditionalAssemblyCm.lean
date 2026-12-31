@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampleClosedReplayCm
-import CofinalOversampleSelectedPlanCm
-import CofinalAdmittedArithmeticCm
+module
+
+public import CofinalOversampleClosedReplayCm
+public import CofinalOversampleSelectedPlanCm
+public import CofinalAdmittedArithmeticCm
+
+@[expose] public section
 
 /-! Select the narrower private slack from `CofinalOversampleSelectedPlanCm`
 so `2 * B_priv + ζ < coefficient k`, pay the oversampled private replay,

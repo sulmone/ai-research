@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedLevelTapeCm
-import MainCofinalLevelMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedLevelTapeCm
+public import MainCofinalLevelMountCm
+public import Batteries.Tactic.OpenPrivate
+import all MainCofinalLevelMountCm
+import all MainMarkedLevelTapeCm
+import all MainActualLevelTapeCm
+
+public section
 
 /-! Install the corrected marked level selector on the same saved
 cofinal query and settled Main field, keeping the reached probes. -/
@@ -36,7 +43,7 @@ private def openFrame : T :=
 
 def tableProgram : T := .pair (.app (.lam openFrame) decode) .nil
 
-def tableFare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
+@[expose] def tableFare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
   MainMarkedLevelTapeCm.fee (query q a b positive lo)+100
 
 theorem levels (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) (tail tag : T)

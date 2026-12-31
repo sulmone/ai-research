@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: MIT -/
 /- Portions adapted from the Brown formalization, Copyright (c) 2026 Adam Brown. -/
-import MainTenSourceRationalShapeCm
-import FifthIncomingNormalization
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourceRationalShapeCm
+public import FifthIncomingNormalization
+public import Batteries.Tactic.OpenPrivate
+import all FifthIncomingNormalization
+
+@[expose] public section
 
 /-! Normalize reciprocal source weights with the minimum reference of
 the same printed octave and the original denominator strip. -/
@@ -54,7 +59,7 @@ theorem localCompare (rh : RiemannHypothesis) {B : ℚ} (lo : (9508/10000:ℝ)�
       let y := rationalCutoff N
       (∀ p∈sourcePrimes P,LatePrivateCutoffs.units B N<p ∧ p≤2^e) →
       ∀ p∈sourcePrimes P,∀ t∈sourcePrimes P,reference y M V p≤64*reference y M V t := by
-  obtain ⟨u0,prefix⟩ := eventually_atTop.mp ((prefixCompare rh).and (FifthOwnRationalPopulation.numeratorFromRH rh))
+  obtain ⟨u0,pref⟩ := eventually_atTop.mp ((prefixCompare rh).and (FifthOwnRationalPopulation.numeratorFromRH rh))
   filter_upwards [MainTenSourceRationalShapeCm.geometry lo hi,scaleTop.eventually_ge_atTop (4096*u0)]
     with N shape big
   intro i P e M V y tag p hp t ht
@@ -79,11 +84,11 @@ theorem localCompare (rh : RiemannHypothesis) {B : ℚ} (lo : (9508/10000:ℝ)�
     linarith only [h,big]
   have Xeq : (X:ℝ)=exp (u*Y) := by dsimp only [u]; rw [div_mul_cancel₀ _ Yp.ne',exp_log (Nat.cast_pos.mpr x0)]
   have Teq : (T:ℝ)=exp (v*Y) := by dsimp only [v]; rw [div_mul_cancel₀ _ Yp.ne',exp_log (Nat.cast_pos.mpr t0)]
-  have num := (prefix u umin).2 (rationalBits N) M V p hpModel.bits hpModel.mesoscale hpModel.window Xeq
-  have den := (prefix v vmin).2 (rationalBits N) M V t htModel.bits htModel.mesoscale htModel.window Teq
+  have num := (pref u umin).2 (rationalBits N) M V p hpModel.bits hpModel.mesoscale hpModel.window Xeq
+  have den := (pref v vmin).2 (rationalBits N) M V t htModel.bits htModel.mesoscale htModel.window Teq
   have psi : SmoothRatios.Ψ y X≤8*SmoothRatios.Ψ y T := by
     by_cases h : T≤X
-    · exact (prefix u umin).1 (rationalBits N) X T hpModel.bits t0 h (endpoints hp ht t0)
+    · exact (pref u umin).1 (rationalBits N) X T hpModel.bits t0 h (endpoints hp ht t0)
         hpModel.mesoscale hpModel.window Xeq
     · have t : (X:ℝ)≤(T:ℝ) := Nat.cast_le.mpr (le_of_not_ge h)
       have monotone : SmoothRatios.Ψ y X≤SmoothRatios.Ψ y T := by
@@ -119,7 +124,7 @@ theorem pooledUpper {q y M V P : ℕ} (qp : 0<q) (M0 : 0<M) :
   calc
     _ = ((pooledNumerators q y M V P).card:ℝ)*(dens V).card/(M:ℝ) := by
       unfold sourceReference FifthOwnRationalPopulation.dens
-      field_simp [q0,Mp] <;> ring
+      field_simp [q0,Mp]
     _ ≤ (∑p∈sourcePrimes P,((nums y M V p).card:ℝ))*(dens V).card/(M:ℝ) :=
       div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right cast (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
     _ = _ := by simp only [reference,sum_div,sum_mul]
@@ -133,7 +138,7 @@ theorem normalized {q y M V P : ℕ} (qp : 0<q) (Mp : 0<M) (yp : y≤P)
     let a := (sourcePrimes P).sup' nonempty (fun p=>(1:ℝ)/((sourcePrimes P).card*τ p))
     0≤a ∧ a*(sourceReference q y M V P*c)≤64*L/q ∧
     ∀ Q r (s : ZMod q) v,v∈sourcePoints q y M V P Q r s → ∀ xs,
-      0≤sourceWeight q y M V P Q r τ (fun _ _ _=>True) v xs ∧
+      0 ≤ sourceWeight q y M V P Q r τ (fun _ _ _=>True) v xs ∧
       sourceWeight q y M V P Q r τ (fun _ _ _=>True) v xs≤a := by
   intro τ a
   have tags0 : 0<((sourcePrimes P).card:ℝ) := Nat.cast_pos.mpr (card_pos.mpr nonempty)
@@ -159,7 +164,6 @@ theorem normalized {q y M V P : ℕ} (qp : 0<q) (Mp : 0<M) (yp : y≤P)
       rw [eq]
       dsimp only [τ]
       field_simp [tags0.ne',d0.ne',(positive p hp).ne']
-      ring
 
 end MainTenSourceWeightCm
 

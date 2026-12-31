@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CoppersmithConstants
-import LatePrivateCutoffs
-import PhysicalUnmarkedLaw
+module
+
+public import CoppersmithConstants
+public import LatePrivateCutoffs
+public import PhysicalUnmarkedLaw
+import all LatePrivateCutoffs
+import all PhysicalUnmarkedLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSelectedSourcePool

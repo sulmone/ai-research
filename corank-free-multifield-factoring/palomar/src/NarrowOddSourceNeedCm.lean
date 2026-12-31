@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHitSelectCm
-import NarrowOddShellParityCm
-import BandShellRequestsCm
-import BitYFlagCoefficients
+module
+
+public import NarrowOddHitSelectCm
+public import NarrowOddShellParityCm
+public import BandShellRequestsCm
+public import BitYFlagCoefficients
+import all BitYFlagCoefficients
+import all NarrowOddHitSelectCm
+
+public section
 
 /-! Build the source-local odd-shell trie from the full reached
 algebraic factor report. Reduce repeated prime entries over ZMod 2
@@ -26,10 +32,10 @@ set_option maxRecDepth 38500
 set_option maxHeartbeats 9200000
 set_option synthInstance.maxSize 174000
 
-def terms (s : Request) : List (SparseParityRuns.Entry ℕ) :=
+@[expose] noncomputable def terms (s : Request) : List (SparseParityRuns.Entry ℕ) :=
   s.archive.algebraic.factors.map (fun pe=>(pe.1,(pe.2:ZMod 2)))
 
-def room (s : Request) :=
+@[expose] noncomputable def room (s : Request) :=
   width (BandShellRequestsCm.input s)+(BitFlagScan.walk BitFlagScan.pair s.archive.algebraic.factors).bits+1
 
 private theorem factorInput : Factors BandShellRequestsCm.input room (fun s=>s.archive.algebraic.factors) := by
@@ -44,21 +50,21 @@ private theorem packed : Fast BandShellRequestsCm.input room (fun s=>BitYFlag.pa
     (BitYFlag.Block.map factorInput.seq (fun (_ : Request) pe=>BitYFlag.entry pe.1
       (pe.2:ZMod 2)) (BitYFlag.item n.1 (BitYFlag.castBit n.2))).fast
 
-def shell (s : Request) := (flags id (terms s)).filter (within s.lower s.upper)
+@[expose] noncomputable def shell (s : Request) := (flags id (terms s)).filter (within s.lower s.upper)
 
-def need (lo hi : ℕ) : List ℕ → Context
+@[expose] noncomputable def need (lo hi : ℕ) : List ℕ → Context
   | []=>⟨.nil,0⟩
   | p::ps=>
     let rest := need lo hi ps
     if within lo hi p=true then ⟨BitYTrie.write rest.need p (.bit true),rest.count+1⟩ else rest
 
-private def addNeed : T :=
+private noncomputable def addNeed : T :=
   let rest := T.arg.fst
   let p := T.arg.snd
   let index := rest.fst.mk (p.mk (.literal (.bit true)))
   (T.app (.lam BitYTrie.writeBody) index).mk (T.app succCode rest.snd)
 
-private def dictBody : T :=
+private noncomputable def dictBody : T :=
   let primes := T.arg.fst
   let cuts := T.arg.snd
   let p := primes.fst
@@ -67,7 +73,7 @@ private def dictBody : T :=
     (T.app (T.app leCode p) cuts.snd)
   .branch primes (.literal (Context.tree ⟨.nil,0⟩)) (.branch test tail (.app (.lam addNeed) (tail.mk p)))
 
-def fee (lo hi : ℕ) : List ℕ→ℕ
+@[expose] noncomputable def fee (lo hi : ℕ) : List ℕ→ℕ
   | []=>10
   | p::ps=>fee lo hi ps+150*(lo.size+hi.size+p.size+(need lo hi ps).count.size+2)+250
 
@@ -125,15 +131,15 @@ private theorem dict (lo hi : ℕ) (ps : List ℕ) (cap : T) :
         have h₂ := min_le_right p.size hi.size
         omega)
 
-private def body : T :=
+private noncomputable def body : T :=
   let reduced := T.app (.lam BitYFlag.reduceBody) (BitYSeed.body packed)
   (T.app (.lam dictBody) (reduced.mk T.arg.fst)).mk (.literal (.bit false))
 
-def program : T := .pair body .nil
+noncomputable def program : T := .pair body .nil
 
-def initial (s : Request) := need s.lower s.upper (flags id (terms s))
+@[expose] noncomputable def initial (s : Request) := need s.lower s.upper (flags id (terms s))
 
-def visits (s : Request) (W : ℕ) :=
+noncomputable def visits (s : Request) (W : ℕ) :=
   (room s+2)^BitYSeed.exp packed+BitYFlag.reduceCost (terms s).length W+
     fee s.lower s.upper (flags id (terms s))+30
 

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedFieldWordStreamRoundCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import SignedFieldWordStreamRoundCm
+public import Batteries.Tactic.OpenPrivate
+import all SignedFieldWordStreamBaseCm
+import all FieldConfigReplayCm
+
+@[expose] public section
 
 noncomputable section
 namespace SignedFieldWordStreamCm

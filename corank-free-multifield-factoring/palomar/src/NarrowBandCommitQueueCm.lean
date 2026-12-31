@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowPairedLedgerCommitCm
-import BitTapePackReader
+module
+
+public import NarrowPairedLedgerCommitCm
+public import BitTapePackReader
+import all BitTapePackReader
+import all NarrowPairedLedgerCommitCm
+
+public section
 
 /-! Consume one paired reply per original target. A later blank
 reply sets the band failure latch before clearing its local flag. -/
@@ -19,13 +25,13 @@ abbrev Ledger := NarrowPairedLedgerCommitCm.Tape
 abbrev Tape := Ledger ⊕ (Walk.Port ⊕ Unit)
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (written : Store Ledger Cell) (reader : Store Walk.Port Cell) (failed : List Cell) : Store Tape Cell :=
+@[expose] def bank (written : Store Ledger Cell) (reader : Store Walk.Port Cell) (failed : List Cell) : Store Tape Cell :=
   Sum.elim written (Sum.elim reader (fun _=>failed))
 
-def inputPort : Tape := .inr (.inl .src)
-def failurePort : Tape := .inr (.inr ())
-def ledgerFlag : Tape := .inl flagPort
-def replyAt : Tape := .inl replyPort
+@[expose] def inputPort : Tape := .inr (.inl .src)
+@[expose] def failurePort : Tape := .inr (.inr ())
+@[expose] def ledgerFlag : Tape := .inl flagPort
+@[expose] def replyAt : Tape := .inl replyPort
 
 private def readPort : Walk.Port → Tape
   | .ctx => replyAt
@@ -65,9 +71,9 @@ def lap (late : Bool) :=
 
 def block (late : Bool) := (lap late).loop inputPort
 
-def failTape (failed : Bool) : List Cell := if failed then [.mark] else []
+@[expose] def failTape (failed : Bool) : List Cell := if failed then [.mark] else []
 
-def state (s : Store FreshSetupEntryCm.Tape Cell) (pending flags keys prior : List Cell) (failed : Bool) : Store Tape Cell :=
+@[expose] def state (s : Store FreshSetupEntryCm.Tape Cell) (pending flags keys prior : List Cell) (failed : Bool) : Store Tape Cell :=
   bank (NarrowPairedLedgerCommitCm.state s [] flags prior keys) (Walk.bank pending [] [] [] []) (failTape failed)
 
 def fee (r : T) (retained : Bool) (work : ℕ) :=
@@ -170,7 +176,7 @@ inductive Trace (s : Store FreshSetupEntryCm.Tape Cell) :
       (following : Trace s rs mid new midKeys nextKeys more tail) :
       Trace s (r::rs) old new keys nextKeys (retained::more) (fee r retained work+2+tail)
 
-def missed (report : List Bool) := report.any (! ·)
+@[expose] def missed (report : List Bool) := report.any (! ·)
 
 theorem reached {s : Store FreshSetupEntryCm.Tape Cell} {r : List T}
     {old new keys nextKeys : List Cell} {report : List Bool} {work : ℕ}

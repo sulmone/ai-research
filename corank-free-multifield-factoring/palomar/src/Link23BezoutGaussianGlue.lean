@@ -1,13 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BezoutSublatticeEquidist
-import DiscreteGaussianPoisson
-import PaleyZygmundBoosting
-import BoundedMultiplicitySmooth
-import GaussianContent
-import LinearCoefficientFibre
-import Mathlib.Algebra.Order.Field.GeomSum
-import Mathlib.Data.Fintype.Perm
-import Mathlib.GroupTheory.Coset.Basic
+module
+
+public import BezoutSublatticeEquidist
+public import DiscreteGaussianPoisson
+public import PaleyZygmundBoosting
+public import BoundedMultiplicitySmooth
+public import GaussianContent
+public import LinearCoefficientFibre
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.GroupTheory.Coset.Basic
+import all GaussianContent
+import all LinearCoefficientFibre
+
+@[expose] public section
 
 /-! Finite lattice lifts, a two-dimensional Gaussian mesh estimate, and
 the shell-rate minimization for Links 2 and 3. -/

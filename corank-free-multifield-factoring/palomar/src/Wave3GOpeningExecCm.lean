@@ -1,11 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampledWideFirstCoreCm
-import CofinalOversampleProductionObservedCm
-import CofinalWideFirstMixedCm
-import CofinalPublicCutCancellationCm
-import CofinalPublicForwardClockCm
-import CofinalOversampleMainTrimCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalOversampleProductionObservedCm
+public import CofinalWideFirstMixedCm
+public import CofinalPublicCutCancellationCm
+public import CofinalPublicForwardClockCm
+public import CofinalOversampleMainTrimCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedPublicBlockReaderCm
+
+@[expose] public section
 
 /-! Deterministic prefix cancellation for `Draw.Runs` on stopped blocks,
 plus explicit execution composition for `CofinalOversampledWideFirstCoreCm.afterMain`

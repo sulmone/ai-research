@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyAxisCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedEarlyAxisCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedEarlyLevelCm
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The printed early fast cutoff pays the actual Main scalar width
 at the fast report exponent. The slack comes from its positive

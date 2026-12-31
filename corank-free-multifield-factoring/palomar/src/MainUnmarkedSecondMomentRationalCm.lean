@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourcePoolGeometryCm
-import MainTenSourceRationalSquareCm
-import MainMarkedRationalGeometryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourcePoolGeometryCm
+public import MainTenSourceRationalSquareCm
+public import MainMarkedRationalGeometryCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedRationalGeometryCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! Price the actual pooled source carrier on the ten reached windows. -/
 noncomputable section

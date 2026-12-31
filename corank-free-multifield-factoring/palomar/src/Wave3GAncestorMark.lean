@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link23ReachedWitness
+module
+
+public import Link23ReachedWitness
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorMark

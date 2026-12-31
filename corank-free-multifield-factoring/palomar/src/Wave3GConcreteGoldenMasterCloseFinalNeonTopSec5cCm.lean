@@ -1,6 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5bCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5bCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalNativePrivateLandingCm
+import all CofinalWinningDriverCm
+import all CofinalDriverLayoutCm
+import all PhysicalSignedPeelingCm
+import all Wave3GConcreteGoldenMasterCloseFinalNeonTopHelperCm
+import all CofinalHistoryJobsMountCm
+import all CofinalGroupedAndWideCm
+import all CofinalHistoryResidentMountCm
+import all CompactFactorReturnCm
+
+@[expose] public section
 
 /-! Section 5c of `TopHelperCm`:
 1. `mPrepExplicit_main_and_compact_ports`: exact Stage-2/3/4 port values on `mPrepExplicit`
@@ -110,7 +123,7 @@ open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec4Cm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5Cm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5bCm
 
-open private searchStart from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart)
 open private publicOrPrivate from CofinalWinningDriverCm
 open private shared from CofinalDriverLayoutCm
 open private config from PhysicalSignedPeelingCm
@@ -122,7 +135,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 

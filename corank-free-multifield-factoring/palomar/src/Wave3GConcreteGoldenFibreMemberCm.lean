@@ -1,15 +1,31 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage2ReadyCm
-import Wave3GConcreteGoldenStage3ExecPackCm_draft
-import Wave3GConcreteGoldenOddNarrowReachCm
-import Wave3GConcreteGoldenStage4ExecPackCm_draft
-import Wave3GConcreteGoldenExecInstCm_draft
-import Wave3GConcreteGoldenPostScan2WorkCm
-import CofinalMainStockReceiptCm
-import MainHybridReturnedNormCm
-import MainHybridReturnedRationalCm
-import MainFloorReturnedParityCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage2ReadyCm
+public import Wave3GConcreteGoldenStage3ExecPackCm_draft
+public import Wave3GConcreteGoldenOddNarrowReachCm
+public import Wave3GConcreteGoldenStage4ExecPackCm_draft
+public import Wave3GConcreteGoldenExecInstCm_draft
+public import Wave3GConcreteGoldenPostScan2WorkCm
+public import CofinalMainStockReceiptCm
+public import MainHybridReturnedNormCm
+public import MainHybridReturnedRationalCm
+public import MainFloorReturnedParityCm
+public import Batteries.Tactic.OpenPrivate
+import all MainFloorReturnedParityCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import RelaxedAnchorWitnessCm
+import all RelaxedAnchorWitnessCm
+public import MainReachedFrameParityCm
+import all MainReachedFrameParityCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all MainPaidSignedLedgerCm
+
+public section
 
 /-! Concrete Stage-2/3/4 anchor certificates and per-fibre Stage 1->2->3->4 replay helpers
 populating `Wave3GConcreteGoldenExecInstCm.Stage34ExecInstBundle`:
@@ -104,12 +120,11 @@ open RamifiedTranslation (A)
 open PrivateChronological (canonPair)
 open Wave3GRealizedCRTViewCm (selfFibre)
 open PrivateVirtualUniform (indicator)
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest)
 open private bounded_row from RelaxedAnchorWitnessCm
 open private noChildren point_in_box from MainFloorReturnedParityCm
 open private box_point from MainReachedFrameParityCm
@@ -117,7 +132,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 30000
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 100000
 
 local instance : DecidableEq CofinalWinningDriverCm.Tape := Classical.decEq _
@@ -483,7 +498,7 @@ def concreteMainOriginCert_of_stage2
 
 /-- Build `Wave3GConcreteTrimmedAlignmentCm.PreTrimSource t 0 cap completed` directly from the
 Stage-1 screen visits and Stage-2 numbering/row identities. -/
-def preTrimSource_of_stage2
+@[expose] def preTrimSource_of_stage2
     {u v rawLen cap : ℕ} [Fact (2 < u)] [Fact (2 < v)]
     {startClass : Classes u v} {ends : Fin rawLen → Classes u v}
     (t : Fibre startClass ends)
@@ -961,12 +976,12 @@ theorem stage23_fibre_executed_replay_clearD
     hCom, hCov, hAl, hPres⟩
 
 /-- Deterministic upper bound on `MainReachedFactorReturnCm.scanFee lo hi M rs` from `Fits lo hi M rs`. -/
-def stage2ScanFeeCap (M rowsLen : ℕ) : ℕ :=
+@[expose] def stage2ScanFeeCap (M rowsLen : ℕ) : ℕ :=
   let n := rowsLen * (M + 1)
   (3 * n + 4 + 1 + (n + 1)) + 1 + Walk.price MainFactorPickCm.program M rowsLen
 
 /-- Deterministic upper bound on `stage4TotalStagesWork` using `stage2ScanFeeCap M rowsLen`. -/
-def stage4TotalStagesWorkCap (M rowsLen : ℕ)
+@[expose] def stage4TotalStagesWorkCap (M rowsLen : ℕ)
     (wFirst wGrouped wPrelude wMain wRec wPrep : ℕ)
     (wWide wScan1 wMir wInst wNar wScan2 wMix wRes : ℕ) : ℕ :=
   let wBody := (wWide + 1 + wScan1) + 1 +
@@ -1258,7 +1273,7 @@ theorem stage23_fibre_executed_replay_clearD_bounded
     hCom, hCov, hAl, hPres⟩
 
 /-- Canonical post-`scan2` driver store determined by `inpT : PostStage2Stage3Inputs`. -/
-def narrowScan2Store {N : ℕ} {column : Parameters} {margin : ℚ}
+@[expose] def narrowScan2Store {N : ℕ} {column : Parameters} {margin : ℚ}
     {mPrepT : Store CofinalWinningDriverCm.Tape Cell}
     (inpT : PostStage2Stage3Inputs (N := N) column margin mPrepT) :
     Store CofinalWinningDriverCm.Tape Cell :=
@@ -1495,7 +1510,7 @@ structure FibreReplayMemberInputs
     let aExact := projectedPayload ma.outs ma.rows
     let bExact := projectedPayload wi.outs wi.rows
     let cExact := projectedPayload na.outs na.rows
-    let cpExact : na.AcceptedRows cExact := (project_call_exact na.typed na.fit).2.2
+    let cpExact : na.AcceptedRows cExact := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows (na))
     let uIn := snapshotInput snap ma wi na aExact bExact cExact cpExact
     let flds := CofinalWinningMixedCm.store
       (CofinalNativeMixedReachedCm.mirrored src)
@@ -1660,7 +1675,7 @@ private def mkExactMemberWithScan2
       let aExact := projectedPayload ma.outs ma.rows
       let bExact := projectedPayload wi.outs wi.rows
       let cExact := projectedPayload na.outs na.rows
-      let cpExact : na.AcceptedRows cExact := (project_call_exact na.typed na.fit).2.2
+      let cpExact : na.AcceptedRows cExact := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows (na))
       let uIn := snapshotInput snap ma wi na aExact bExact cExact cpExact
       let flds := CofinalWinningMixedCm.store
         (CofinalNativeMixedReachedCm.mirrored src)

@@ -1,8 +1,25 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedSolveMirrorsCm
-import PrivateMixedLiveEchoCm
-import PrivateMixedRowOrderCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedSolveMirrorsCm
+public import PrivateMixedLiveEchoCm
+public import PrivateMixedRowOrderCm
+public import Batteries.Tactic.OpenPrivate
+public import CompactFactorReturnCm
+import all CompactFactorReturnCm
+public import PrivateMixedLedgersCm
+import all PrivateMixedRecoveryTailCm
+import all QualifiedRetainedMainCm
+import all ReachedCRTOutcomeCloseCm
+import all PostPeelSignedArchiveCm
+import all PrivateRadixCompletionCm
+import all CappedPrivateFirstBandCm
+import all PrivateMixedLiveEchoCm
+import all PrivateMixedSparsePortCm
+import all PrivateMixedScalarRecoveryCm
+import all PrivateMixedRationalRunCm
+
+public section
 
 /-! One driver from the retained private ledger to the original Compact
 output. The quota and sparse reply physically decide the next branch. -/
@@ -19,7 +36,7 @@ open ExpandedRadixRecoveryCm (injection overlay overlay_at overlay_off sub)
 open PrivateMixedRecoveryTailCm (Live Local)
 open PrivateMixedSparsePortCm (Producer)
 open private cleanup_exec from CompactFactorReturnCm
-open private work from PrivateMixedLedgersCm
+open PrivateMixedLedgersCm (work)
 
 set_option maxRecDepth 38000
 set_option maxHeartbeats 7000000
@@ -27,24 +44,24 @@ set_option synthInstance.maxSize 100000
 
 abbrev Tape := PrivateMixedRecoveryTailCm.Tape ⊕ Unit
 
-def bank (live : Store Live Cell) (s : Local) (tag : List Cell) : Store Tape Cell :=
+@[expose] def bank (live : Store Live Cell) (s : Local) (tag : List Cell) : Store Tape Cell :=
   Sum.elim (PrivateMixedRecoveryTailCm.bank live s) (fun _=>tag)
 
-def compactAt (p : Compact.Stack) : Tape := .inl (PrivateMixedRecoveryTailCm.compactAt p)
-def liveAt (p : Live) : Tape := .inl (.inl p)
-def tagAt : Tape := .inr ()
+@[expose] def compactAt (p : Compact.Stack) : Tape := .inl (PrivateMixedRecoveryTailCm.compactAt p)
+@[expose] def liveAt (p : Live) : Tape := .inl (.inl p)
+@[expose] def tagAt : Tape := .inr ()
 
 inductive Exit
   | short
   | sparseFailed
   | recovered (answer : Option ℕ)
 
-def Exit.tag : Exit→Cell
+@[expose] def Exit.tag : Exit→Cell
   | .short=>.mark
   | .sparseFailed=>.sep
   | .recovered _=>.last
 
-def Exit.answer : Exit→Option ℕ
+@[expose] def Exit.answer : Exit→Option ℕ
   | .recovered a=>a
   | _=>none
 
@@ -54,14 +71,14 @@ private def liveLink := injection liveAt (fun _ _ h=>Sum.inl.inj (Sum.inl.inj h)
 private def tailLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def compactLink := injection compactAt (fun _ _ h=>Sum.inl.inj (Sum.inr.inj (Sum.inl.inj h)))
 
-private def mark (tag : Cell) := Order.Control.one (fun (_ : View Tape Cell) p=>
+@[expose] def mark (tag : Cell) := Order.Control.one (fun (_ : View Tape Cell) p=>
   match p with | .inr () => .push tag | _=>.stay)
 
 private def failRule (_ : View Tape Cell) : Tape→Cmd Cell
   | .inl (.inr (.inl .flag))=>.push (.bit false)
   | _=>.stay
 
-private def reject := (Order.Control.one failRule).seq (compactLink.subcall CompactFactorReturnCm.cleanup)
+def reject := (Order.Control.one failRule).seq (compactLink.subcall CompactFactorReturnCm.cleanup)
 
 private def quotaPassed (v : View Tape Cell) :=
   v (liveAt (.inr (.inr (.inr (.inr (.inl true)))))) == some (.bit true)
@@ -94,7 +111,7 @@ def fixedBlock := solvePrefix.seq (closed ((tailLink.subcall PrivateMixedLiveEch
   (tailLink.subcall PrivateMixedRecoveryTailCm.fixedBlock))).draw
 
 theorem block_fixed {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :
-    block (F:=F) (f:=f) big=fixedBlock := rfl
+    block (F:=F) (f:=f) big=fixedBlock := by rfl
 
 private theorem mark_bank (live : Store Live Cell) (s : Local) (tag : Cell) :
     (mark tag).Exec (bank live s []) (bank live s [tag]) 1 := by
@@ -209,16 +226,16 @@ structure Ledger (N : ℕ) where
   actualSigned : signedTape CappedPrivateDescendantBatchCm.descendantPort=
     (batch (ReachedRow.output windows.field windows.low windows.high) original).reverse
 
-def Ledger.input {N : ℕ} (l : Ledger N) : Store Producer Cell :=
+@[expose] def Ledger.input {N : ℕ} (l : Ledger N) : Store Producer Cell :=
   let initial := QualifiedRetainedMainCm.bank l.resident.erasure l.signedTape
     (CompletedPrivatePrefixCm.bank [] [] [] 0)
   FullExpandedFrameLedgerCm.bank initial (fun _=>[])
     (ExpandedFrameWalkCm.bank (BitTape.Packing.Queue.place l.context [] []) (work l.resident [])) []
 
-def Ledger.records {N : ℕ} (l : Ledger N) := l.retained.map ReachedMixedLedgerCm.Ready.expanded
-def Ledger.signed {N : ℕ} (l : Ledger N) := l.retained.map PrivateMixedLedgersCm.result
-def Ledger.origins {N : ℕ} (l : Ledger N) := l.retained.map ReachedMixedLedgerCm.Ready.source
-def Ledger.count {N : ℕ} (l : Ledger N) := l.mask.count true
+@[expose] def Ledger.records {N : ℕ} (l : Ledger N) := l.retained.map ReachedMixedLedgerCm.Ready.expanded
+@[expose] def Ledger.signed {N : ℕ} (l : Ledger N) := l.retained.map PrivateMixedLedgersCm.result
+@[expose] def Ledger.origins {N : ℕ} (l : Ledger N) := l.retained.map ReachedMixedLedgerCm.Ready.source
+@[expose] def Ledger.count {N : ℕ} (l : Ledger N) := l.mask.count true
 
 theorem Ledger.countFits {N : ℕ} (l : Ledger N) : l.count≤(rows l.records).length :=
   (PrivateMixedRowOrderCm.exact_count l.original l.mask l.retained l.shape l.selected).2.ge
@@ -239,7 +256,7 @@ structure RecoverFit {N k : ℕ} {F : Family N k} {f : T}
       l.windows.limit
   recipes : PrivateMixedRecoveryTailCm.RecipeFit slots M
 
-def chosen {N k : ℕ} [NeZero N] {F : Family N k} {f : T}
+@[expose] def chosen {N k : ℕ} [NeZero N] {F : Family N k} {f : T}
     (l : Ledger N) (p : PrivateMixedRationalTailCm.Caps) (A q : ℕ) (qPos : 0<q) (seed : ZMod N)
     (slots : List (ResidentRecipeQueueCm.Source N k F f)) (fair : Stream) (cursor : ℕ) : Exit :=
   if h : q≤l.count then
@@ -252,7 +269,7 @@ def chosen {N k : ℕ} [NeZero N] {F : Family N k} {f : T}
     else .sparseFailed
   else .short
 
-def drawBits {N : ℕ} (l : Ledger N) (q : ℕ) (fair : Stream) (cursor : ℕ) :=
+@[expose] def drawBits {N : ℕ} (l : Ledger N) (q : ℕ) (fair : Stream) (cursor : ℕ) :=
   if q≤l.count then sparseCoins l.records l.count fair cursor else []
 
 theorem reached {N k C : ℕ} [NeZero N] (big : 1<N) (F : Family N k) (f : T)

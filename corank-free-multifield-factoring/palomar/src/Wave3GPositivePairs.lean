@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3FCleanWitness
-import CoppersmithUnaryPeeling
+module
+
+public import Wave3FCleanWitness
+public import CoppersmithUnaryPeeling
+
+@[expose] public section
 
 namespace Wave3GPositivePairs
 

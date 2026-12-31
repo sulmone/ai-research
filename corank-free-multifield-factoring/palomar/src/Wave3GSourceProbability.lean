@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GFastSource
-import Wave3GRawOrdinary
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GFastSource
+public import Wave3GRawOrdinary
+public import Batteries.Tactic.OpenPrivate
+import all FifthIncomingDebit
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceProbability

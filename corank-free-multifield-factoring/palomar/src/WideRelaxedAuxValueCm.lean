@@ -1,6 +1,12 @@
-import WideRelaxedAuxSourceCm
-import WideAuxReplacementLawCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideRelaxedAuxSourceCm
+public import WideAuxReplacementLawCm
+public import Batteries.Tactic.OpenPrivate
+import all WideAuxReplacementLawCm
+import all AuxiliaryReturnedProduct
+
+@[expose] public section
 
 /-! Evaluate the physically emitted wide replacement using the exact
 accepted word of the separate-cutoff reader. -/

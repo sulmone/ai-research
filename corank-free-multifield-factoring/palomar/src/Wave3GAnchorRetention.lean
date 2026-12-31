@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPositivePairs
-import Wave3FFieldPools
+module
+
+public import Wave3GPositivePairs
+public import Wave3FFieldPools
+
+@[expose] public section
 
 namespace Wave3GAnchorRetention
 

@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMixedEndLiveCm
+module
+
+public import CofinalMixedEndLiveCm
+public import CofinalWinningMixedCm
+public import AcceptedFieldArchiveCm
+
+public section
 
 /-! Instantiate the complete mixed install on the reached Main, wide,
 and narrow snapshot. The remaining assumptions read named source
@@ -61,7 +67,7 @@ structure SurveyFit {N : ℕ} {m : Store Tape Cell} (x : Snapshot N m) (limit : 
     Survey.wr (HistoryDemandSurveyCm.mainKeys x.commonLo (FifthOwnRationalPopulation.rationalCutoff N) r)≤limit ∧
     HistoryDemandSurveyCm.mainFee x.commonLo (FifthOwnRationalPopulation.rationalCutoff N) r≤limit
 
-def snapshotInput {N : ℕ} {m : Store Tape Cell} (x : Snapshot N m)
+@[expose] def snapshotInput {N : ℕ} {m : Store Tape Cell} (x : Snapshot N m)
     (ma : CofinalWinningMixedCm.FieldTrace N m .main) (wi : CofinalWinningMixedCm.FieldTrace N m .wide)
     (na : CofinalWinningMixedCm.FieldTrace N m .narrow) (a b c : T) (accepted : na.AcceptedRows c) :
     CofinalMixedInstallExecCm.Input where
@@ -90,7 +96,7 @@ def snapshotInput {N : ℕ} {m : Store Tape Cell} (x : Snapshot N m)
   seedModel := x.seedModel
   seedA := x.seedA
 
-def readyFields {N : ℕ} {m : Store Tape Cell}
+@[expose] def readyFields {N : ℕ} {m : Store Tape Cell}
     (ma : CofinalWinningMixedCm.FieldTrace N m .main) (wi : CofinalWinningMixedCm.FieldTrace N m .wide)
     (na : CofinalWinningMixedCm.FieldTrace N m .narrow) (a b c : T) : CofinalLiveFieldFamilyCm.Kind→Store CofinalLiveFieldFamilyCm.Family Cell
   | .main=>ma.ready a

@@ -21,9 +21,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+module
 
-import LateAuxiliaryRationalCells
-import RetimedWideGeometryCm
+public import LateAuxiliaryRationalCells
+public import RetimedWideGeometryCm
+import all LateAuxiliaryRationalCells
+
+@[expose] public section
 
 /-! Uniform cell population bounds for the actual retimed rational
 carrier. Prime tag deletion is paid even when the tag lies below

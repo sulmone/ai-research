@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PhysicalSmoothDensity
-import AuxiliaryExecutedFrame
-import RelaxedAuxiliaryTree
-import MultiFieldRationalLadder
+module
+
+public import PhysicalSmoothDensity
+public import AuxiliaryExecutedFrame
+public import RelaxedAuxiliaryTree
+public import MultiFieldRationalLadder
+import all PhysicalSmoothDensity
+import all AuxiliaryExecutedFrame
+
+@[expose] public section
 
 /-! The terminal exponent and the two marginal prefix densities for Stage 2. -/
 namespace Stage2RelaxedDescentGlue

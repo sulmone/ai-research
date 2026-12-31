@@ -1,5 +1,9 @@
-import AnchorBandBody
-import LedgerBatchFeed
+module
+
+public import AnchorBandBody
+public import LedgerBatchFeed
+
+public section
 
 /-! Preserve the outgoing requests while turning the materialized
 band and the earlier ledger into both physical sparse orientations. -/
@@ -32,17 +36,17 @@ private def sparseLink : Link (Option MaterializedRecordEncoder.Tape) Tape where
     | inl t => cases t <;> cases h; rfl
     | inr _ => cases h; rfl
 
-def setup (band : Store AnchorBandBody.Tape Cell) (sparse : Store MaterializedRecordEncoder.Tape Cell) :
+@[expose] def setup (band : Store AnchorBandBody.Tape Cell) (sparse : Store MaterializedRecordEncoder.Tape Cell) :
     Store Tape Cell := Sum.elim band sparse
 
-def consumed (band : Store AnchorBandBody.Tape Cell) : Store AnchorBandBody.Tape Cell
+@[expose] def consumed (band : Store AnchorBandBody.Tape Cell) : Store AnchorBandBody.Tape Cell
   | .ledger => []
   | i => band i
 
 noncomputable def block : Block Tape :=
   (bandLink.subcall AnchorBandBody.block).seq (sparseLink.subcall LedgerBatchFeed.sparse)
 
-def records (requests : List (List ℕ)) (payload : ℕ → List Cell) (prior : List (ℕ × List Cell)) :
+@[expose] def records (requests : List (List ℕ)) (payload : ℕ → List Cell) (prior : List (ℕ × List Cell)) :
     List (ℕ × List Cell) :=
   ((AnchorBandBody.keys requests).map fun key => (key, payload key)) ++ prior
 

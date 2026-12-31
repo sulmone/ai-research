@@ -1,5 +1,9 @@
-import RetimedMainNoiseSetupCm
-import SetupFromGeometryCm
+module
+
+public import RetimedMainNoiseSetupCm
+public import SetupFromGeometryCm
+
+public section
 
 /-! Copy the mounted Main coefficient width into the original setup
 seed. The address, basis closure and common probe horizon are preserved. -/
@@ -19,18 +23,18 @@ abbrev Tape := Setup ⊕ Option Bool
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def seedPort : Setup := .inl (.inr (some false))
-def sigmaPort : Tape := .inr none
+@[expose] def seedPort : Setup := .inl (.inr (some false))
+@[expose] def sigmaPort : Tape := .inr none
 private def scratch : Tape := .inr (some false)
 private def flag : Tape := .inr (some true)
 
-def bank (setup : Store Setup Cell) (sigma reverse result : List Cell) : Store Tape Cell
+@[expose] def bank (setup : Store Setup Cell) (sigma reverse result : List Cell) : Store Tape Cell
   | .inl i => setup i
   | .inr none => sigma
   | .inr (some false) => reverse
   | .inr (some true) => result
 
-def replace (setup : Store Setup Cell) (v : List Cell) : Store Setup Cell :=
+@[expose] def replace (setup : Store Setup Cell) (v : List Cell) : Store Setup Cell :=
   fun i => if i=seedPort then v else setup i
 
 private def adjustBody : T :=

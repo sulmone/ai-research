@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryShellMountCm
-import NarrowBandContextWireCm
-import BitTapeModMount
+module
+
+public import NarrowHistoryShellMountCm
+public import NarrowBandContextWireCm
+public import BitTapeModMount
+import all BitTapeModMount
+import all CompactSourceTemplateCm
+import all CorrectedBandTargetQueueCm
+import all RuntimeBandJobFramesCm
+
+public section
 
 /-! Install the shell bounds and bulk window from the reached band suffix. -/
 noncomputable section
@@ -23,9 +31,9 @@ abbrev Full := Tape ⊕ Scratch
 local instance : DecidableEq Full := Classical.decEq _
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bandAt : Tape := .inl (.inl (NarrowBandWindowRequestMountCm.fromQueue (.inr (.inr .band))))
-def bulkAt : Tape := port NarrowBandShellsCm.bulkWindowAt
-def limitsAt : Tape := port (.inl (.inl (.inr (.inr (.inr .ctx)))))
+@[expose] def bandAt : Tape := .inl (.inl (NarrowBandWindowRequestMountCm.fromQueue (.inr (.inr .band))))
+@[expose] def bulkAt : Tape := port NarrowBandShellsCm.bulkWindowAt
+@[expose] def limitsAt : Tape := port (.inl (.inl (.inr (.inr (.inr .ctx)))))
 
 private def localAt (p : Pair.Port) : Full := .inr (.inl p)
 private def frameAt (p : Frame) : Full := .inr (.inr p)
@@ -61,7 +69,7 @@ def placed (m : Store Tape Cell) (w : Window) (armBulk : Bool) : Store Tape Cell
   fun p=>if p=limitsAt then tape (NarrowBandContextWireCm.limits w) else
     if armBulk ∧ p=bulkAt then CorrectedBandTargetQueueCm.queue [NarrowBandContextWireCm.bulk w] else m p
 
-def bank (m : Store Tape Cell) (p : Store Pair.Port Cell) (f : Store Frame Cell) : Store Full Cell :=
+@[expose] def bank (m : Store Tape Cell) (p : Store Pair.Port Cell) (f : Store Frame Cell) : Store Full Cell :=
   Sum.elim m (Sum.elim p f)
 
 private def putSeed (m : Store Full Cell) (data : List Cell) : Store Full Cell :=

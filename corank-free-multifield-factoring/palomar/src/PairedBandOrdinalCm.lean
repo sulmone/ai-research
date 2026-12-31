@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedSubstitutionPeelCm
+module
+
+public import PairedSubstitutionPeelCm
+
+@[expose] public section
 
 /-! The paired receipt order is the actual public append order. The two
 atom ordinals are consecutive even when some targets are exhausted. -/

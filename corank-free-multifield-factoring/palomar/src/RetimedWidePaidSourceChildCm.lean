@@ -1,10 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideSourceChildEnergyCm
-import RetimedWideOctaveWeightCm
-import WideRelativeCarrierPriceCm
-import RetimedWidePaidOctaveCm
-import RetimedWideCarrierCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedWideSourceChildEnergyCm
+public import RetimedWideOctaveWeightCm
+public import WideRelativeCarrierPriceCm
+public import RetimedWidePaidOctaveCm
+public import RetimedWideCarrierCm
+public import Batteries.Tactic.OpenPrivate
+import all RetimedWideCarrierCm
+
+@[expose] public section
 
 /-! The reached source tag has a paid marked-child second moment
 using the same anchor and the ordinary projection. -/

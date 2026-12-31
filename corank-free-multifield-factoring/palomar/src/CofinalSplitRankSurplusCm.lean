@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalColumnVolumeCm
-import CofinalSplitPrivateColumnPlanCm
+module
+
+public import CofinalColumnVolumeCm
+public import CofinalSplitPrivateColumnPlanCm
+
+@[expose] public section
 
 /-! The private quota's strict gap pays all terminal and rational columns
 and the lower Narrow columns, without estimating the number of rules. -/

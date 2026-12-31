@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCarrierAlgebraicBillCm
-import WideDirectReportGeometryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowCarrierAlgebraicBillCm
+public import WideDirectReportGeometryCm
+public import Batteries.Tactic.OpenPrivate
+import all BandScreenCm
+
+@[expose] public section
 
 /-! Both Narrow report modes have Rate 0 when their actual base and
 screen cutoffs lie below the original stock cutoff. -/

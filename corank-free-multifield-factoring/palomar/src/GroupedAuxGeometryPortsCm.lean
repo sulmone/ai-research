@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GroupedAuxNumeralsCm
+module
+
+public import GroupedAuxNumeralsCm
+
+public section
 
 /-! Read the grouped geometry and expand the per-address count on
 separate tapes. Preserve the original geometry for the reached plan. -/

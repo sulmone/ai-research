@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CappedPrivateDescendantSlotCm
-import BandLowerDependenciesCm
-import BitYSparseMountList
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CappedPrivateDescendantSlotCm
+public import BandLowerDependenciesCm
+public import BitYSparseMountList
+public import Batteries.Tactic.OpenPrivate
+import all CappedPrivateDescendantSlotCm
+import all BandLowerDependenciesCm
+import all BitYSparseMountList
+
+public section
 
 /-! Emit first-band requests from actual descendant atoms. -/
 noncomputable section
@@ -23,13 +30,13 @@ set_option maxHeartbeats 2200000
 
 variable {N : ℕ}
 
-def wordKeys (lo hi : ℕ) (word : Word) : List ℕ :=
+@[expose] def wordKeys (lo hi : ℕ) (word : Word) : List ℕ :=
   word.flatMap (fun a => primes lo hi a.rational)
 
-def recordKeys (lo hi : ℕ) (records : Records) : List ℕ :=
+@[expose] def recordKeys (lo hi : ℕ) (records : Records) : List ℕ :=
   records.flatMap (fun r => wordKeys lo hi r.2)
 
-def keys (lo hi : ℕ) : Outcome N Records → List ℕ
+@[expose] def keys (lo hi : ℕ) : Outcome N Records → List ℕ
   | .row rows => recordKeys lo hi rows
   | _ => []
 
@@ -94,10 +101,10 @@ private theorem records_run (lo hi : ℕ) (rs : Records) :
     have all := x.yes (a := T.literal .nil) (Within.app .lam (current.mk tail) append)
     exact all.mono (by simp only [recordFee, List.foldr_cons]; omega)
 
-def input (lo hi i : ℕ) (o : Outcome N Records) : T :=
+@[expose] def input (lo hi i : ℕ) (o : Outcome N Records) : T :=
   .pair (bounds lo hi) (CappedPrivateDescendantSlotCm.output i o)
 
-def output (lo hi i : ℕ) (o : Outcome N Records) : T :=
+@[expose] def output (lo hi i : ℕ) (o : Outcome N Records) : T :=
   .pair (CappedPrivateDescendantSlotCm.output i o) (listTree num (keys lo hi o))
 
 private def body : T :=

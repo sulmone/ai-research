@@ -1,6 +1,10 @@
-import Mathlib
-import CorankFreeConstant
-import TenScreenSchedule
+module
+
+public import Mathlib
+public import CorankFreeConstant
+public import TenScreenSchedule
+
+@[expose] public section
 
 /-!
 # Stage 1 & Stage 2: Relaxed-Rational Single-Field Special-`q` Descent (`R_0 = 100 → R_aux`)

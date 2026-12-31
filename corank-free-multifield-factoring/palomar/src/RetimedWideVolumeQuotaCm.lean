@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideReferenceFloorCm
+module
+
+public import RetimedWideReferenceFloorCm
+
+@[expose] public section
 
 /-! The shared inverse budget pays the actual wide rational
 population and its raw rank volume at the reference-sum scale. -/

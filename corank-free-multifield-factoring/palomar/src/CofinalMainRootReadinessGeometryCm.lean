@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainReachedCountsCm
-import CofinalMainRootRequestGeometryCm
-import MainTenSourceRationalLawCm
-import MainMarkedLevelGeometryCm
+module
+
+public import CofinalMainReachedCountsCm
+public import CofinalMainRootRequestGeometryCm
+public import MainTenSourceRationalLawCm
+public import MainMarkedLevelGeometryCm
+
+@[expose] public section
 
 /-! Read the lattice and norm counts on the actual root request installed
 from the measured Main field and its selected prime. -/

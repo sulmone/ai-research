@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideQualifiedMaskCm
+module
+
+public import WideQualifiedMaskCm
+
+public section
 
 /-! The actual stock-range reader and reached first-narrow latch
 feed the qualified mixed erasure mask without an intermediate
@@ -41,19 +45,19 @@ theorem records_qualified {valid : ℕ→T→Prop} (wide narrow : List (ReachedT
     records (qualified report wide narrow) = qualified report (records wide) (records narrow) := by
   by_cases h : missed report <;> simp [qualified, eligible, h, records]
 
-def initialRequests (N lo : ℕ) (source : Store WideMainDemandCm.Base Cell) :=
+@[expose] def initialRequests (N lo : ℕ) (source : Store WideMainDemandCm.Base Cell) :=
   WideMainDemandCm.bank source (WideDemandDictionaryCm.bank
     (tape (Survey.state (bounds lo (FifthOwnRationalPopulation.rationalCutoff N)) 0 0)) [] [] []) []
 
-def finalRequests {N : ℕ} (lo : ℕ) (source : Store WideMainDemandCm.Base Cell) (rows : List (Record N)) :=
+@[expose] def finalRequests {N : ℕ} (lo : ℕ) (source : Store WideMainDemandCm.Base Cell) (rows : List (Record N)) :=
   let hi := FifthOwnRationalPopulation.rationalCutoff N
   WideMainDemandCm.bank source (WideDemandDictionaryCm.bank
     (tape (WideMainDemandCm.info lo hi rows).h) [] [] (Survey.records (requests lo hi rows) 0)) []
 
-def initialGate (wide narrow : List Certificate) (report : List Bool) :=
+@[expose] def initialGate (wide narrow : List Certificate) (report : List Bool) :=
   WideCompletionGateCm.bank (frames wide).reverse (frames narrow).reverse (latch (missed report)) [] []
 
-def finalGate (wide narrow : List Certificate) (report : List Bool) :=
+@[expose] def finalGate (wide narrow : List Certificate) (report : List Bool) :=
   WideCompletionGateCm.bank (frames wide).reverse (frames narrow).reverse (latch (missed report)) []
     (frames (qualified report wide narrow)).reverse
 

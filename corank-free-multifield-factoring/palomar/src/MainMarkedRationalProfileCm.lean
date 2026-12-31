@@ -1,9 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainRetimedMarkedReserveCm
-import MainHybridLevelGapCm
-import Wave3GMainNoiseLimit
-import Wave3GMainRetimedStop
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedMarkedReserveCm
+public import MainHybridLevelGapCm
+public import Wave3GMainNoiseLimit
+public import Wave3GMainRetimedStop
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+import all BitAuxiliaryNumberSchedule
+
+@[expose] public section
 
 /-! Uniform numeric bounds for the actual Main rational grid. -/
 noncomputable section

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideErasureUseCm
-import WideNarrowPeelGateCm
+module
+
+public import WideErasureUseCm
+public import WideNarrowPeelGateCm
+
+public section
 
 /-! Read the saved first-narrow failure directly from the erasure
 gate. The same physical bit controls the signed wide rule prefix. -/
@@ -20,10 +24,10 @@ abbrev Port := WideQualifiedMaskCm.Port ⊕ WideNarrowPeelGateCm.Port
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (erasure : Store WideQualifiedMaskCm.Port Cell) (peel : Store WideNarrowPeelGateCm.Port Cell) :=
+@[expose] def bank (erasure : Store WideQualifiedMaskCm.Port Cell) (peel : Store WideNarrowPeelGateCm.Port Cell) :=
   Sum.elim erasure peel
 
-def latchSource : WideQualifiedMaskCm.Port := .inr (.inr (.inl .firstFailure))
+@[expose] def latchSource : WideQualifiedMaskCm.Port := .inr (.inr (.inl .firstFailure))
 
 private def save := Block.copy (.inl latchSource : Port) (.inr (.inr true)) (by nofun)
 

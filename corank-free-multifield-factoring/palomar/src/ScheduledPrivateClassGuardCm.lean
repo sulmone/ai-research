@@ -1,5 +1,9 @@
-import ScheduledPrivateFibreCm
-import ScheduledPrivateFactorCm
+module
+
+public import ScheduledPrivateFibreCm
+public import ScheduledPrivateFactorCm
+
+@[expose] public section
 
 /-! A visited raw coordinate that reaches the ordinary row branch
 cannot be blocked in Brown's CRT fibre. A blocked class encountered

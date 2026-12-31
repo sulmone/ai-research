@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenPrefixMass
-import Wave3GPrivateTenAggregate
+module
+
+public import Wave3GPrivateTenPrefixMass
+public import Wave3GPrivateTenAggregate
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenVisit

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOwnMassCm
-import Wave3GMainRetimedMarkMass
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedOwnMassCm
+public import Wave3GMainRetimedMarkMass
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRetimedScalarTape
+
+@[expose] public section
 
 /-! Transfer a bound under the same realized affine root to the
 original physical Main law, with its retained mark and exact vector. -/

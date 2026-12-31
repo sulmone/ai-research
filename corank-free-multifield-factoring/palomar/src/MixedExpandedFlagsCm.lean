@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainExpandedFlagsCm
-import PairedBandParityBaseCm
-import MixedProbeBooksCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainExpandedFlagsCm
+public import PairedBandParityBaseCm
+public import MixedProbeBooksCm
+public import Batteries.Tactic.OpenPrivate
+import all MainExpandedFlagsCm
+
+public section
 
 /-! Route each signed atom by its original disjoint ordinal. Main and
 wide read the actual mixed book. Narrow reads the exact corrected
@@ -28,7 +33,7 @@ structure Resident where
   wideBase : ℕ
   archive : List CorrectedPrivateSurveyCm.Public
 
-def Resident.tree (c : Resident) :=
+@[expose] def Resident.tree (c : Resident) :=
   T.pair (.pair (num c.base) (num c.wideBase))
     (.pair (PairedArchiveParityOrdinalCm.table 0 c.archive) c.mixed.tree)
 
@@ -44,7 +49,7 @@ structure Narrow (c : Resident) (a : SignedAtom) where
   canonical : 2≤a.1.field
   atom : a.1.atom=Wave3GCRTArchiveCorrection.atom request.archive
 
-def Narrow.flags {c : Resident} {a : SignedAtom} (r : Narrow c a) :=
+@[expose] def Narrow.flags {c : Resident} {a : SignedAtom} (r : Narrow c a) :=
   PairedArchiveParityOrdinalCm.flags (PairedBandParityBaseCm.localAtom c.base a) r.request
 
 def routeFee (c : Resident) (a : SignedAtom) :=
@@ -152,7 +157,7 @@ private theorem walked {c : Resident} {as : List SignedAtom} {es : List (Entry C
       (append_flags ready.flags out (env c (a::rest)))
     exact (input.yes joined).mono (by unfold oneFee routeFee; omega)
 
-def input (c : Resident) (r : Row StampedAtom) (original : T) (retained : Bool) :=
+@[expose] def input (c : Resident) (r : Row StampedAtom) (original : T) (retained : Bool) :=
   T.pair c.tree (.pair (.pair (.bit retained) original) (ExpandedSignedSplitCm.output r))
 
 private def body : T :=

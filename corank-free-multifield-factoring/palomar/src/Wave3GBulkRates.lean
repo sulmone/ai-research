@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkRadius
-import Wave3GProjectedTailPrice
-import Wave3GProjectedReferenceRatio
+module
+
+public import Wave3GBulkRadius
+public import Wave3GProjectedTailPrice
+public import Wave3GProjectedReferenceRatio
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkRates

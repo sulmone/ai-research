@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandLiveInputCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryDemandLiveInputCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+
+public section
 
 /-! Send the combined numbered survey through the existing width and
 demand emitters. Mount its exact stream on the live target ports. -/
@@ -86,7 +92,7 @@ private def clear := Block.clear headerWire
 
 def block := ((header.seq emit).seq transfer).seq clear
 
-def fee (hdr : Survey.Before.Info) (rs : List (List ℕ)) :=
+@[expose] def fee (hdr : Survey.Before.Info) (rs : List (List ℕ)) :=
   ((Survey.Before.cost false hdr.size + 1 +
       Walk.price Emit.fast.code (Emit.fast.fee (Emit.cap hdr.u)) rs.length) + 1 +
       (4*(Emit.stream hdr.u rs 0).length+7)) + 1 + ((tape hdr.h).length+2)

@@ -1,6 +1,12 @@
-import BoundedBatchCm
-import BatchFailureCoverageCm
-import BitTapeFairPrefix
+module
+
+public import BoundedBatchCm
+public import BatchFailureCoverageCm
+public import BitTapeFairPrefix
+import all BoundedBatchCm
+import all BitTapeFairPrefix
+
+@[expose] public section
 
 /-! Classify a censored physical run from its reached configuration.
 Even a timeout has a finite cylinder law, and its event can be charged

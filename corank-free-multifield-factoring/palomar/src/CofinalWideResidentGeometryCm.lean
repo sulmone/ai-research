@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideDirectScheduleRateCm
+module
+
+public import WideDirectScheduleRateCm
+
+@[expose] public section
 
 /-! Physical space and report prices on the Wide row saved by setup. -/
 noncomputable section

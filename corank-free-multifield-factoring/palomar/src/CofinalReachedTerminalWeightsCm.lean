@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalTypedTerminalAtomCm
-import CofinalNativeSparseWeightsCm
-import WideDirectReturnedColumnsCm
+module
+
+public import CofinalTypedTerminalAtomCm
+public import CofinalNativeSparseWeightsCm
+public import WideDirectReturnedColumnsCm
+
+@[expose] public section
 
 /-! Identify the reached terminal parity total after ordered peeling
 with the Main and reached Wide whole-word sums. -/

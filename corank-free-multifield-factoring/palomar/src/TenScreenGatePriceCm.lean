@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenNumericSupplyCm
-import Wave3GPrivateTenAggregate
+module
+
+public import TenScreenNumericSupplyCm
+public import Wave3GPrivateTenAggregate
+import all BitSeedSelection
+import all Wave3GPrivateTenRates
+
+@[expose] public section
 
 /-! Charge the actual composite gate at the centered ten-window targets.
 The old main genus cutoff has negligible cost and does not change the

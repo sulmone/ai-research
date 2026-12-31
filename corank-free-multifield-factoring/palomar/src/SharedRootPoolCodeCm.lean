@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SharedRootDrawCm
-import BitYPreScan
-import BitTapeTreeCubic
+module
+
+public import SharedRootDrawCm
+public import BitYPreScan
+public import BitTapeTreeCubic
+import all BitYPreScan
+import all BitTapeTreeCubic
+
+@[expose] public section
 
 noncomputable section
 namespace SharedRootPoolCodeCm

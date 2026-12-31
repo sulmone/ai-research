@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSeparatePhases
-import PhysicalArithmeticRectangle
+module
+
+public import Wave3GSeparatePhases
+public import PhysicalArithmeticRectangle
+import all PhysicalArithmeticRectangle
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSignedWindowRectangle

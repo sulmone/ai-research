@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPeelingPlane
+module
+
+public import Wave3GPeelingPlane
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConditionedPrice

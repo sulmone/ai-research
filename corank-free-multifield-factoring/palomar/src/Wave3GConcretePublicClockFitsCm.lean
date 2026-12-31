@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcretePublicBudgetRoomCm
-import Wave3GGoldenWholeRunCm
-import Wave3GConcreteTotalClockCm
-import CofinalGeneratedRoomCm
-import Wave3GConcretePrivateSourceCm
+module
+
+public import Wave3GConcretePublicBudgetRoomCm
+public import Wave3GGoldenWholeRunCm
+public import Wave3GConcreteTotalClockCm
+public import CofinalGeneratedRoomCm
+public import Wave3GConcretePrivateSourceCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcretePublicClockFitsCm

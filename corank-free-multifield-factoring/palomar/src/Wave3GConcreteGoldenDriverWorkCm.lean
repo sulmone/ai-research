@@ -1,5 +1,33 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenDriverSubWorkCm
+module
+
+public import Wave3GConcreteGoldenDriverSubWorkCm
+public import PrivateMixedSparsePortCm
+import all PrivateMixedSparsePortCm
+public import PrivateMixedErasureDriverCm
+import all PrivateMixedErasureDriverCm
+public import PrivateMixedLiveEchoCm
+public import PrivateRecipeQueueBootCm
+import all PrivateRecipeQueueBootCm
+public import RetainedScalarViewCm
+public import PrivateMixedRecoveryTailCm
+import all PrivateMixedRecoveryTailCm
+public import ResidentRecipeRecoveryMountCm
+import all ResidentRecipeRecoveryMountCm
+public import PrivateMixedDriverTailCm
+import all PrivateMixedDriverTailCm
+public import ReachedBandPrivateDriverCm
+import all ReachedBandPrivateDriverCm
+public import CompletedPrivateQuotaGateCm
+import all CompletedPrivateQuotaGateCm
+import all Wave3GConcreteGoldenDriverSubWorkCm
+import all ReachedNarrowDriverCm
+import all PrivateMixedLiveEchoCm
+import all CompactFactorReturnCm
+import all CompletedPrivatePrefixCm
+import all FieldConfigReplayCm
+
+public section
 
 /-! Closed-form work cap `driverWorkCap`, bounded execution theorem `continued_bounded`
 (matching `ReachedNarrowDriverCm.continued` + `paid ≤ driverWorkCap k l D`), and
@@ -43,7 +71,7 @@ set_option synthInstance.maxSize 140000
 /-! ### Helper slot-count constants (avoiding heavy `Fintype.card` synthesis) -/
 
 namespace ErasureSlotsHelper
-open private ports from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (ports)
 def count : ℕ := ports.length
 theorem price_le (m : Store Erasure Cell) (M : ℕ) (hM : ∀ i, (m i).length ≤ M) :
     FieldConfigReplayCm.price m ports ≤ (3 * M + 5) * count + 1 :=
@@ -51,7 +79,7 @@ theorem price_le (m : Store Erasure Cell) (M : ℕ) (hM : ∀ i, (m i).length �
 end ErasureSlotsHelper
 
 namespace LiveEchoSlotsHelper
-open private slots from PrivateMixedLiveEchoCm
+open PrivateMixedLiveEchoCm (slots)
 def count : ℕ := slots.length
 theorem price_le (live : Store PrivateMixedRecoveryTailCm.Live Cell) (M : ℕ)
     (hM : ∀ i, (live i).length ≤ M) :
@@ -76,7 +104,7 @@ end BootSlotsHelper
 
 /-! ### Section 3. Explicit Closed-Form `driverWorkCap` & `DriverWorkFit` -/
 
-open private fast from RetainedScalarViewCm
+open RetainedScalarViewCm (fast)
 
 structure DriverWorkBounds where
   ledgers : PrivateMixedLedgersCm.LedgersBounds
@@ -111,7 +139,7 @@ structure DriverWorkBounds where
   crtBillCap : ℕ
   crtStreamLen : ℕ
 
-def sparseSolveCap (D : DriverWorkBounds) : ℕ :=
+@[expose] def sparseSolveCap (D : DriverWorkBounds) : ℕ :=
   let gateCap := 3 * D.ledgers.origCount.size + 5 +
     quotaGateCap D.ledgers.origCount.size D.qQuota.size
   let expStreamLen := D.ledgers.retCount * (D.ledgers.expFrameW + 1)
@@ -479,8 +507,8 @@ end RecoveryTailHelper
 
 namespace DriverTailHelper
 
-open private mountedProducer runSparse quotaPassed solverPassed tailExec tailLink mark
-  mark_bank finished closed recovery reject from PrivateMixedDriverTailCm
+open PrivateMixedDriverTailCm (mark reject)
+open private mountedProducer runSparse quotaPassed solverPassed tailExec tailLink mark_bank finished closed recovery from PrivateMixedDriverTailCm
 open private counts from PrivateMixedSparsePortCm
 
 theorem exec_cast {I : Type} {P Q : Draw.Block I} {m1 m2 s : Store I Cell} {bs cs : List Bool} {n : ℕ}
@@ -742,7 +770,8 @@ end DriverTailHelper
 
 namespace BandDriverHelper
 
-open private erasureLink driverLink start ports from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (start ports)
+open private erasureLink driverLink from PrivateMixedErasureDriverCm
 open private tailLink tailPort wired aside laterClear stop from ReachedBandPrivateDriverCm
 open ExpandedRadixRecoveryCm (overlay overlay_at overlay_off drawSub)
 

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryCapsMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowHistoryCapsMountCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowHistoryCapsMountCm
+
+public section
 
 /-! The compound bulk keys and ticket numbers have a separate width. -/
 noncomputable section
@@ -17,12 +22,12 @@ local instance : DecidableEq Tape := Classical.decEq _
 set_option maxHeartbeats 3800000
 set_option maxRecDepth 34000
 
-def width (N : ℕ) := 32*(N.size+1)
+@[expose] def width (N : ℕ) := 32*(N.size+1)
 
 private def body := ((mulCode.app (.literal (num 32))).app (succCode.app (sizeCode.app T.arg))).mk
   (.literal (.bit false))
 def program : T := .pair body .nil
-def visits (N : ℕ) := 3000*(N.size+1)
+@[expose] def visits (N : ℕ) := 3000*(N.size+1)
 
 theorem counted (N : ℕ) : Call program (num N) (.pair (num (width N)) (.bit false)) (visits N) := by
   apply Call.body
@@ -38,13 +43,13 @@ theorem counted (N : ℕ) : Call program (num N) (.pair (num (width N)) (.bit fa
     simp only [show (32:ℕ).size=6 by decide]
     omega)
 
-def numericAt : Tape := .inl NarrowHistoryBulkInputCm.numericAt
+@[expose] def numericAt : Tape := .inl NarrowHistoryBulkInputCm.numericAt
 private def send := Block.move (firstPort .x) (.inl numericAt : Full) (by nofun)
 private def inside := (((project.subcall NarrowBandContextWireCm.readN).seq arm).seq
   (first.subcall (TreeIO.body program))).seq send
 def block := BitTape.Mod.Mount.hide inside
 
-def placed (m : Store Tape Cell) (N : ℕ) : Store Tape Cell :=
+@[expose] def placed (m : Store Tape Cell) (N : ℕ) : Store Tape Cell :=
   fun i=>if i=numericAt then tape (num (width N)) else m i
 
 theorem reached (m : Store Tape Cell) (N n Q r : ℕ) (seed : T)

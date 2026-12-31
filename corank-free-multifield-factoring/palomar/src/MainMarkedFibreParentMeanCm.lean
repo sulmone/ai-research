@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOrdinaryCenterFieldCm
-import MainMarkedAddressBudgetCm
-import MainMarkedOrdinaryAnchorCm
-import MainMarkedOctaveLevelCm
-import MainMarkedOctaveShapeCm
-import MainMarkedReferenceGrowthCm
+module
+
+public import MainMarkedOrdinaryCenterFieldCm
+public import MainMarkedAddressBudgetCm
+public import MainMarkedOrdinaryAnchorCm
+public import MainMarkedOctaveLevelCm
+public import MainMarkedOctaveShapeCm
+public import MainMarkedReferenceGrowthCm
+
+@[expose] public section
 
 /-! The reached late ordinary Main mean pays the reciprocal weight
 used in the child-load theorem and the physical parent debit. -/

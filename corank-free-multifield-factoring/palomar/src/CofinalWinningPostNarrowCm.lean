@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWinningDriverCm
-import WideEnumeratedReachedPrefixCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWinningDriverCm
+public import WideEnumeratedReachedPrefixCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalNarrowWideStageCm
+import all CofinalNarrowWideStageCm
+public import NarrowWideDirectRecoveryCm
+
+public section
 
 /-! Mount the same Wide prefix on the corrected driver. -/
 noncomputable section
@@ -18,7 +25,7 @@ set_option synthInstance.maxSize 175000
 open private recovery from CofinalNarrowWideStageCm in
 private def driverLink := recovery
 
-open private wide from NarrowWideDirectRecoveryCm in
+open NarrowWideDirectRecoveryCm (wide) in
 private def wideStage := wide.drawSub WideEnumeratedReachedPrefixCm.block
 
 def wideRun : Draw.Block Tape := finish.drawSub (driverLink.drawSub wideStage)

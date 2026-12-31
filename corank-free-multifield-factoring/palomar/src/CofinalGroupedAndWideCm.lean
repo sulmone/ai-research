@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideSetupCm
-import GroupedAuxAfterMainCm
-import CofinalAuxAndWideCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalAuxAndWideCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalAuxAndWideCm
+public import FreshAuxAfterMainCm
+import all FreshAuxAfterMainCm
+
+public section
 
 /-! Preserve the reached Main and narrow archives while drawing the
 wide field from the next independent suffix and the same saved plan. -/
@@ -24,10 +31,10 @@ abbrev Before := GroupedAuxAfterMainCm.Tape
 abbrev Wide := CofinalFreshAuxCm.Tape
 abbrev Tape := Before ⊕ Wide
 
-def bank (previous : Store Before Cell) : Store Tape Cell :=
+@[expose] def bank (previous : Store Before Cell) : Store Tape Cell :=
   Sum.elim previous (fun _ => [])
 
-private def oldLink := injection (J:=Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
+@[expose] def oldLink := injection (J:=Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
 
 private def extendGrouped : FreshAuxAfterMainCm.Tape → Tape
   | .inl m => .inl (.inl (.inl m))
@@ -38,9 +45,9 @@ private theorem extend_inj : Function.Injective extendGrouped := by
 
 def widePort (i : Wide) : Tape := extendGrouped (FreshAuxAfterMainCm.entryPort i)
 
-private def wide := injection widePort (extend_inj.comp entry_inj)
+def wide := injection widePort (extend_inj.comp entry_inj)
 
-def admitted (store : View Tape Cell) : Bool :=
+@[expose] def admitted (store : View Tape Cell) : Bool :=
   GroupedAuxAfterMainCm.admitted (fun p => store (.inl p))
 
 private def stopped := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw

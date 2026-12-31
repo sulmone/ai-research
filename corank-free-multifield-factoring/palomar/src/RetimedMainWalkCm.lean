@@ -1,4 +1,8 @@
-import RetimedMainEmitCm
+module
+
+public import RetimedMainEmitCm
+
+@[expose] public section
 
 /-! Walk the mounted retimed Main levels. An over-cut child enters Brown's
 physical frame encoder, and a carry advances the level without using a draw. -/

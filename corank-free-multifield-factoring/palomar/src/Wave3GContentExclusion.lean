@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCollisionBudget
+module
+
+public import Wave3GCollisionBudget
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GContentExclusion

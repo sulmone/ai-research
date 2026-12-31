@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import EnumeratedClosureCm
-import BitYBackendRate
-import Batteries.Tactic.OpenPrivate
+module
+
+public import EnumeratedClosureCm
+public import BitYBackendRate
+public import Batteries.Tactic.OpenPrivate
+import all BitYBackendRate
+import all CompiledBatchCm
+
+@[expose] public section
 
 /-! Close the retry argument at an executable index for each slack. -/
 noncomputable section

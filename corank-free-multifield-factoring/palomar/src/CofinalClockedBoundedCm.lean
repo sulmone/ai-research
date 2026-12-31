@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalClockedBatchCm
-import BoundedBatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalClockedBatchCm
+public import BoundedBatchCm
+public import Batteries.Tactic.OpenPrivate
+import all BoundedBatchCm
+
+public section
 
 /-! Use the existing countdown machine with any certified clock. -/
 noncomputable section
@@ -16,7 +21,7 @@ local instance (P : Draw.Block Compact.Stack) : DecidableEq (Tape P) := Classica
 
 variable {f : ℕ→ℕ→ℕ} (clock : ClockCm f)
 
-def input (N k : ℕ) := Compact.source N (clock.index k N) (f k N)
+@[expose] def input (N k : ℕ) := Compact.source N (clock.index k N) (f k N)
 
 /-- No time or termination premise: correctness is only required when
 the raw body actually reaches its own completed state. -/
@@ -30,11 +35,11 @@ structure Checked where
     Draw.Runs raw.rule raw.start (Block.fill raw.Aux (Compact.source N j budget)) raw.done s xs a →
       ∀ d, value s = some d → BitXHeap.Safe N d
 
-def observation (C : Checked) (N k : ℕ) (w : Stream) :=
+@[expose] def observation (C : Checked) (N k : ℕ) (w : Stream) :=
   CensoredDrawCm.observe C.raw.rule C.raw.done (f k N) C.raw.start
     (Block.fill C.raw.Aux (input clock N k)) w
 
-def Checked.out (C : Checked) (N k : ℕ) (w : Stream) : Option ℕ :=
+@[expose] def Checked.out (C : Checked) (N k : ℕ) (w : Stream) : Option ℕ :=
   let seen := observation clock C N k w
   if seen.control = C.raw.done then C.value seen.tapes else none
 

@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateChronologicalAdaptive
-import BitTapePrivateEndpoint
-import ReachedNarrowCRTSelectionCm
-import Wave3GConcreteFibreCompleteBridgeCm
+module
+
+public import PrivateChronologicalAdaptive
+public import BitTapePrivateEndpoint
+public import ReachedNarrowCRTSelectionCm
+public import Wave3GConcreteFibreCompleteBridgeCm
+import all PrivateChronologicalAdaptive
+import all BitTapePrivateEndpoint
+
+@[expose] public section
 
 /-! On any fibre member whose coordinate norm is a unit, every accepted anchor
 endpoint is matched by an accepted target endpoint with the identical `PairCode`. -/

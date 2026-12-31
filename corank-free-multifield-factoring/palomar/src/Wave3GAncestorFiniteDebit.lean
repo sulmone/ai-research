@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GExactTilt
-import Wave3GPhysicalFibreTape
+module
+
+public import Wave3GExactTilt
+public import Wave3GPhysicalFibreTape
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorFiniteDebit

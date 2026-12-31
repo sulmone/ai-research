@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCarrierRankWalkCm
-import NarrowCensusFieldMountCm
+module
+
+public import NarrowCarrierRankWalkCm
+public import NarrowCensusFieldMountCm
+import all NarrowCarrierRankWalkCm
+import all NarrowCarrierSweepCm
+
+@[expose] public section
 
 /-! The paid rational census returns the exact remaining physical cap.
 Its output archive preserves the reached accepted ranks. -/

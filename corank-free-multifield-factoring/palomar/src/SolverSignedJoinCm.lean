@@ -1,6 +1,12 @@
-import SolverItineraryJoinCm
-import ReachedSignedEvaluatorCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import SolverItineraryJoinCm
+public import ReachedSignedEvaluatorCm
+public import Batteries.Tactic.OpenPrivate
+public import ArchivePrefixSolveCm
+import all ArchivePrefixSolveCm
+
+public section
 
 /-! Expose the actual encoded matrix reply and copy it to the signed
 archive evaluator. The original reply remains available for the field
@@ -84,7 +90,7 @@ theorem sparse_exec (residentBook : T) (rs : List Request) (limit retained : ℕ
 abbrev SignedTape := SelectedRationalRootsCm.Tape ReachedSignedEvaluatorCm.Arithmetic
 abbrev Tape := ArchivePrefixSolveCm.Tape ⊕ SignedTape
 
-def bank (a : Store ArchivePrefixSolveCm.Tape Cell) (s : Store SignedTape Cell) : Store Tape Cell :=
+@[expose] def bank (a : Store ArchivePrefixSolveCm.Tape Cell) (s : Store SignedTape Cell) : Store Tape Cell :=
   Sum.elim a s
 
 private def replyCopy : Link Pad.Stack Tape where

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowTargetChoiceCm
-import NarrowPairedLedgerCommitCm
+module
+
+public import NarrowTargetChoiceCm
+public import NarrowPairedLedgerCommitCm
+import all NarrowPairedLedgerCommitCm
+import all PrivateRowChronologyCm
+
+public section
 
 /-! A target reads the actual joined reply tape and commits at most
 one complete pair to the signed-peeling ledgers. -/
@@ -22,10 +28,10 @@ abbrev Join := BulkMatchedOrdinaryCm.Tape
 abbrev Commit := NarrowPairedLedgerCommitCm.Tape
 abbrev Tape := Join ⊕ (Walk.Port ⊕ Commit)
 
-def bank (j : Store Join Cell) (w : Store Walk.Port Cell) (c : Store Commit Cell) : Store Tape Cell :=
+@[expose] def bank (j : Store Join Cell) (w : Store Walk.Port Cell) (c : Store Commit Cell) : Store Tape Cell :=
   Sum.elim j (Sum.elim w c)
 
-def replyPort : Tape := .inr (.inr NarrowPairedLedgerCommitCm.replyPort)
+@[expose] def replyPort : Tape := .inr (.inr NarrowPairedLedgerCommitCm.replyPort)
 
 private def flipPort : Bool → Tape
   | false => .inl BulkMatchedOrdinaryCm.resultAt
@@ -46,14 +52,14 @@ private def next := (flip.subcall PrivateRowChronologyCm.flush).seq (choice.subc
 
 def block := next.seq (commit.subcall NarrowPairedLedgerCommitCm.block)
 
-def drained (j : Store Join Cell) : Store Join Cell :=
+@[expose] def drained (j : Store Join Cell) : Store Join Cell :=
   fun p=>if p=BulkMatchedOrdinaryCm.resultAt then [] else j p
 
-def pending (j : Store Join Cell) (s : Store FreshSetupEntryCm.Tape Cell) (prior keys : List Cell) :
+@[expose] def pending (j : Store Join Cell) (s : Store FreshSetupEntryCm.Tape Cell) (prior keys : List Cell) :
     Store Tape Cell :=
   bank j (fun _=>[]) (NarrowPairedLedgerCommitCm.state s (tape .nil) [] prior keys)
 
-def selected (j : Store Join Cell) (s : Store FreshSetupEntryCm.Tape Cell)
+@[expose] def selected (j : Store Join Cell) (s : Store FreshSetupEntryCm.Tape Cell)
     (raw flag prior keys : List Cell) : Store Tape Cell :=
   bank (drained j) (fun _=>[]) (NarrowPairedLedgerCommitCm.state s raw flag prior keys)
 

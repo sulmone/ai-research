@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedResidentRowCm
-import WideAuxJobInputCm
-import BitYPublicPlan
+module
+
+public import WideReachedResidentRowCm
+public import WideAuxJobInputCm
+public import BitYPublicPlan
+import all BitYPublicPlan
+
+public section
 
 /-! Turn the reached wide field payload into the queue context,
 computing every retimed interval and quota numerically. -/
@@ -25,9 +30,9 @@ structure Input where
   live : 0 < row.N
   degree : row.n+2 ≤ row.N.size
 
-def input (x : Input) := WideReachedResidentRowCm.output x.rh x.grh x.row
-def room (x : Input) := width (input x)
-def output (r : Rates) (x : Input) :=
+@[expose] def input (x : Input) := WideReachedResidentRowCm.output x.rh x.grh x.row
+@[expose] def room (x : Input) := width (input x)
+@[expose] def output (r : Rates) (x : Input) :=
   WideAuxJobInputCm.context x.row.ordinal
     (WideAuxSourceCm.mount (mount r (WideReachedResidentRowCm.resident x.rh x.grh x.row)).field x.row.occurrence)
 

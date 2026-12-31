@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedLevelTapeNumbersCm
-import MainActualLevelTapeCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedLevelTapeNumbersCm
+public import MainActualLevelTapeCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedLevelTapeNumbersCm
+import all MainActualLevelTapeCm
+public import MainLevelTapeNumbersCm
+import all MainLevelTapeNumbersCm
+
+public section
 
 /-! The corrected marked reserve enters the same physical frame
 serializer and recursive level selector. -/

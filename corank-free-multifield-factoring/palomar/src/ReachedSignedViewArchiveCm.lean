@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedSignedViewRowCm
-import SelectedExpandedSignedRowsCm
+module
+
+public import ReachedSignedViewRowCm
+public import SelectedExpandedSignedRowsCm
+
+public section
 
 /-! Preserve the sealed post-peel archive and compile one physical
 picker row for every ordinal of the retained ledger at this field. -/
@@ -17,14 +21,14 @@ set_option maxRecDepth 29000
 abbrev Local := ReachedSignedViewRowCm.Tape
 abbrev Tape := Local ⊕ Bool
 
-def bank (s : Store Local Cell) (sealed buffer : List Cell) : Store Tape Cell
+@[expose] def bank (s : Store Local Cell) (sealed buffer : List Cell) : Store Tape Cell
   | .inl i => s i
   | .inr false => sealed
   | .inr true => buffer
 
-def dataAt : Tape := .inr true
-def archiveAt : Tape := .inr false
-def fieldAt : Tape := .inl (.inr .field)
+@[expose] def dataAt : Tape := .inr true
+@[expose] def archiveAt : Tape := .inr false
+@[expose] def fieldAt : Tape := .inl (.inr .field)
 private def unreadAt : Tape := .inl (.inr .unread)
 private def reverseAt : Tape := .inl (.inr .views)
 
@@ -40,25 +44,25 @@ private def unpackLink := injection unpackPort (by intro i j h; cases i <;> case
 private def orientPort : Bool → Tape | false => reverseAt | true => dataAt
 private def orientLink := injection orientPort (by intro i j h; cases i <;> cases j <;> first | rfl | cases h)
 
-private def openArchive := copy.seq (unpackLink.subcall PrivateRowChronologyCm.flush)
+def openArchive := copy.seq (unpackLink.subcall PrivateRowChronologyCm.flush)
 private def lap := rowLink.subcall ReachedSignedViewRowCm.block
-private def walk := lap.loop unreadAt
+def walk := lap.loop unreadAt
 private def finish := orientLink.subcall PrivateRowChronologyCm.flush
 def block := (openArchive.seq walk).seq finish
 
-def rows (field : ℕ) (rs : List SignedRow) := rs.map (ReachedSignedViewRowCm.view field)
-def payload (field : ℕ) (rs : List SignedRow) := LedgerSelectedRowsCm.source (rows field rs)
+@[expose] def rows (field : ℕ) (rs : List SignedRow) := rs.map (ReachedSignedViewRowCm.view field)
+@[expose] def payload (field : ℕ) (rs : List SignedRow) := LedgerSelectedRowsCm.source (rows field rs)
 
 theorem exact_rows (field : ℕ) (rs : List SignedRow) :
-    rows field rs = SelectedExpandedSignedRowsCm.view rs field := rfl
+    rows field rs = SelectedExpandedSignedRowsCm.view rs field := by rfl
 
-def openPrice (rs : List SignedRow) :=
+@[expose] def openPrice (rs : List SignedRow) :=
   3*(PostPeelSignedArchiveCm.stream rs).length+4+1+((PostPeelSignedArchiveCm.stream rs).length+1)
 
-def walkPrice (field : ℕ) (rs : List SignedRow) :=
+@[expose] def walkPrice (field : ℕ) (rs : List SignedRow) :=
   (rs.map (fun r => ReachedSignedViewRowCm.price field r+2)).sum+1
 
-def price (field : ℕ) (rs : List SignedRow) :=
+@[expose] def price (field : ℕ) (rs : List SignedRow) :=
   openPrice rs+1+walkPrice field rs+1+((payload field rs).length+1)
 
 theorem opened (field : ℕ) (rs : List SignedRow) (prior : List Cell) :

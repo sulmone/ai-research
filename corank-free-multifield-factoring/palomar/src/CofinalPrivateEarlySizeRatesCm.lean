@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateSizeRatesCm
-import NumericPrivateEarlyOuterRateCm
-import CofinalWideFirstEarlyFactorCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPrivateSizeRatesCm
+public import NumericPrivateEarlyOuterRateCm
+public import CofinalWideFirstEarlyFactorCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalPrivateSizeRatesCm
+
+public section
 
 /-! The selected packed plan has the same small outer rate on an early
 factor. The core wrapper additionally pays the final verified return. -/
@@ -27,11 +32,11 @@ structure Early (p : Parameters) (N : ℕ) where
   safe : BitXHeap.Safe N factor
   hit : BitTape.Private.Endpoint.result prior.seed next = .factor factor
 
-def input (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (w : Early p N) :
+@[expose] def input (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (w : Early p N) :
     NumericPrivateEarlyOuterRateCm.Data :=
   ⟨CofinalPrivateSizeRatesCm.completed p knobs probe rest k padding N w.prior,w.next,w.factor,w.safe,w.hit⟩
 
-def cost (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (w : Early p N) :=
+@[expose] def cost (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (w : Early p N) :=
   CofinalWideFirstEarlyFactorCm.winningWork N w.factor
     (NumericPrivateEarlyOuterRateCm.cost (input p knobs probe rest k padding N w))
 

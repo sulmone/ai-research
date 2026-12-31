@@ -1,10 +1,21 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalFinalPivotWeightsCm
-import CofinalMainStockReceiptCm
-import CofinalTypedTerminalAtomCm
-import CofinalSparseTerminalCoverCm
-import WideErasureCoverageCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalFinalPivotWeightsCm
+public import CofinalMainStockReceiptCm
+public import CofinalTypedTerminalAtomCm
+public import CofinalSparseTerminalCoverCm
+public import WideErasureCoverageCm
+public import Batteries.Tactic.OpenPrivate
+import all WideErasureCoverageCm
+import all CofinalTypedTerminalAtomCm
+import all Stage3NumericMountCm
+import all CompactFactorReturnCm
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
+import all CompactIndexedSourceScanCm
+
+@[expose] public section
 
 /-! A kept Main row already has a physical proof of coverage for its
 original high rational keys. Ordered replacement coverage then

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowAcceptedOrdinalCm
-import NarrowFieldPlanWalkCm
+module
+
+public import NarrowAcceptedOrdinalCm
+public import NarrowFieldPlanWalkCm
+import all CompactIndexedSourceScanCm
+import all NarrowAcceptedOrdinalCm
+
+public section
 
 /-! Use the reached archive to generate the actual field planner queue. -/
 noncomputable section
@@ -23,12 +29,12 @@ abbrev Frame := FieldArchiveDecodeCm.Tape
 abbrev Tape := Plan ⊕ (Frame ⊕ Walk.Port)
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (p : Store Plan Cell) (f : Store Frame Cell) (w : Store Walk.Port Cell) : Store Tape Cell :=
+@[expose] def bank (p : Store Plan Cell) (f : Store Frame Cell) (w : Store Walk.Port Cell) : Store Tape Cell :=
   Sum.elim p (Sum.elim f w)
 
-def archiveAt : Tape := .inl (.inl (.inl (.inl CompactSourcePlanCm.archivePort)))
-def pendingAt : Tape := .inl NarrowFieldPlanWalkCm.pendingAt
-def resultAt : Tape := .inl NarrowFieldPlanWalkCm.resultAt
+@[expose] def archiveAt : Tape := .inl (.inl (.inl (.inl CompactSourcePlanCm.archivePort)))
+@[expose] def pendingAt : Tape := .inl NarrowFieldPlanWalkCm.pendingAt
+@[expose] def resultAt : Tape := .inl NarrowFieldPlanWalkCm.resultAt
 private def frameInput : Tape := .inr (.inl .source)
 private def numberInput : Tape := .inr (.inr .src)
 private def counterAt : Tape := .inr (.inr .ctx)
@@ -57,13 +63,13 @@ def prepare := ((((copy.seq zero).seq (frame.subcall NarrowCarrierArchiveFramesC
 
 def block := (prepare.seq (plan.subcall NarrowFieldPlanWalkCm.block)).seq clear
 
-def start (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) :=
+@[expose] def start (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) :=
   bank (NarrowFieldPlanWalkCm.start s w []) (fun _=>[]) (fun _=>[])
 
-def done (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (rs : List NarrowFieldPlanWalkCm.Outcome) :=
+@[expose] def done (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (rs : List NarrowFieldPlanWalkCm.Outcome) :=
   bank (NarrowFieldPlanWalkCm.done s w rs) (fun _=>[]) (fun _=>[])
 
-def fits (M count : ℕ) (rows : List T) :=
+@[expose] def fits (M count : ℕ) (rows : List T) :=
   (∀ r∈rows,TreeIO.width (NarrowAcceptedOrdinalCm.raw r)≤M) ∧
   ∀ j≤count,NarrowAcceptedOrdinalCm.numeric M j
 

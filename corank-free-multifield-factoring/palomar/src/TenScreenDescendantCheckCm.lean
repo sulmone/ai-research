@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenShortDescentCm
-import BitTapePrivateFactorTest
+module
+
+public import TenScreenShortDescentCm
+public import BitTapePrivateFactorTest
+import all BitTapePrivateFactorTest
+
+public section
 
 /-! Check the returned Main descendant words at the same resident
 field coordinates and the original endpoint norm. -/
@@ -34,7 +39,7 @@ theorem read_coordinates {k C : ℕ} {reader : T} (a : Entry.Setting k N)
   have x : Within T.arg (TreeIO.frame coordinatesBody a.data e) a.data 2 := .arg
   exact (Within.app Within.lam looked (x.right.left.mk x.right.right.left)).mono (by omega)
 
-def input (ctx : T) (row : PrivateChronological.Row N) (s : State row.endpoint.a)
+@[expose] def input (ctx : T) (row : PrivateChronological.Row N) (s : State row.endpoint.a)
     (result : Outcome N Records) : T :=
   .pair (num N) (TenScreenShortDescentCm.reply ctx row s result)
 
@@ -57,7 +62,7 @@ private def body (field : T) : T :=
 def program (field : T) : T := .pair (body field) .nil
 def block (field : T) : Block Pair.Port := TreeIO.body (program field)
 
-def visits (N Q r a C W : ℕ) := C + FactorScan.testPrice N Q r a W + 110
+@[expose] def visits (N Q r a C W : ℕ) := C + FactorScan.testPrice N Q r a W + 110
 
 /-- Run the arithmetic acceptance gate on the actual descendant
 word and leave the unchanged row at its verified status. -/

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GroupedAuxTargetLossCm
-import NarrowCensusCensorCm
+module
+
+public import GroupedAuxTargetLossCm
+public import NarrowCensusCensorCm
+
+@[expose] public section
 
 /-! Pay the census cap, the unit guard, and address exhaustion
 before applying coefficient and group amplification. -/

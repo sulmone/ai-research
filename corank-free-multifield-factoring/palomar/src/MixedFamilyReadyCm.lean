@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MixedFamilyRouteCm
+module
+
+public import MixedFamilyRouteCm
+import all MixedFamilyRouteCm
+
+@[expose] public section
 
 /-! The routed level, proposal and metadata accessors share the already
 merged compact probe bank. Each slot has one checked access bound. -/

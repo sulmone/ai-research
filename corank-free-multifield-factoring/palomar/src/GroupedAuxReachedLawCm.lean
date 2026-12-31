@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GroupedAuxFairCm
-import GroupedAuxPoolCm
+module
+
+public import GroupedAuxFairCm
+public import GroupedAuxPoolCm
+
+@[expose] public section
 
 /-! Interpret one actual group on the same reached fair prefix. Each
 raw coefficient draw is evaluated once by the ordinary field guard. -/

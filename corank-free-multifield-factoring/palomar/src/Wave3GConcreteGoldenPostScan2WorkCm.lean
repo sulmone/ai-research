@@ -1,12 +1,66 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage2ReadyCm
-import Wave3GConcreteGoldenStage4ViewBridgeCm
-import Wave3GConcreteGoldenStage4ExecPackCm_draft
-import NarrowOddCommitOrdinalRateCm
-import CofinalWideDemandMeasureCm
-import BitTapeTreeCubic
-import BitTapePairCost
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage2ReadyCm
+public import Wave3GConcreteGoldenStage4ViewBridgeCm
+public import Wave3GConcreteGoldenStage4ExecPackCm_draft
+public import NarrowOddCommitOrdinalRateCm
+public import CofinalWideDemandMeasureCm
+public import BitTapeTreeCubic
+public import BitTapePairCost
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteGoldenStage2ReadyCm
+import all BitTapeTreeCubic
+import all BitTapePairCost
+public import PairedPrivateOrdinalMountCm
+public import CofinalWinningMixedCm
+import all CofinalWinningMixedCm
+public import MixedExpandedResidentMountCm
+public import HistoryDemandSurveyCm
+public import CofinalMeasuredRadixWidthCm
+import all CofinalMeasuredRadixWidthCm
+public import Wave3GConcreteMainSetupBoundsCm
+import all Wave3GConcreteMainSetupBoundsCm
+public import CofinalPostNarrowRulesCm
+import all CofinalPostNarrowRulesCm
+public import PairedSubstitutionPeelCm
+import all PairedSubstitutionPeelCm
+public import CofinalPostNarrowRecipeSlotsCm
+import all CofinalPostNarrowRecipeSlotsCm
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+public import CofinalNativeFieldFamilyCm
+import all CofinalNativeFieldFamilyCm
+public import CofinalLiveFieldFamilyCm
+import all CofinalLiveFieldFamilyCm
+public import CofinalPostNarrowArchiveCm
+import all CofinalPostNarrowArchiveCm
+public import CofinalPostNarrowProbeBooksCm
+import all CofinalPostNarrowProbeBooksCm
+public import CofinalCRTContextMountCm
+import all CofinalCRTContextMountCm
+public import CofinalMeasuredRadixBootCm
+import all CofinalMeasuredRadixBootCm
+public import CofinalWinningRecoveryBootCm
+import all CofinalWinningRecoveryBootCm
+public import CofinalWinningMeasuredBootCm
+import all CofinalWinningMeasuredBootCm
+public import CofinalRecoveryBootExecCm
+import all CofinalRecoveryBootExecCm
+public import CofinalMeasuredScalarBootExecCm
+import all CofinalMeasuredScalarBootExecCm
+public import CofinalNativePrivateLandingCm
+public import CofinalMainSignedSchedulerCm
+public import Wave3GConcreteGoldenStage2InstCm
+import all Wave3GConcreteGoldenStage2InstCm
+import all CofinalPostNarrowMultiRulesCm
+import all CofinalMixedInstallJunctionsCm
+import all CofinalMixedInstallBuffersCm
+import all CofinalMainSignedSchedulerCm
+import all MixedExpandedResidentMountCm
+import all PairedPrivateOrdinalMountCm
+
+public section
 
 /-! Explicit closed-form work caps, bounded `.Exec` theorems, and `BitYBackend.Rate`
 bounds for Bug #19 (without modifying any `a1_patches/` or `src/` file):
@@ -58,16 +112,16 @@ open Wave3GConcreteGoldenStage3InstCm (afterNarrowRules afterNarrowRecipes)
 open Wave3GConcreteGoldenOddNarrowReachCm (TwoPassOddNarrowData buildOddNarrowReach returned_oddNarrow_stage4_ports)
 open Wave3GConcreteGoldenStage4ExecPackCm (projectedPayload project_call_exact)
 
-open private code from PairedPrivateOrdinalMountCm
-open private ordinalProgram from CofinalWinningMixedCm
-open private choose from MixedExpandedResidentMountCm
-open private mainCode from HistoryDemandSurveyCm
+open PairedPrivateOrdinalMountCm (code)
+open CofinalWinningMixedCm (ordinalProgram)
+open MixedExpandedResidentMountCm (choose)
+open HistoryDemandSurveyCm (mainCode)
 open private fast from CofinalMeasuredRadixWidthCm
 open private timeBits_rate from Wave3GConcreteMainSetupBoundsCm
 
 set_option autoImplicit false
 set_option maxRecDepth 40500
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 open scoped Classical
 
@@ -598,7 +652,7 @@ def fieldFamilyWork {N n : ℕ} (hdrLen archLen cap : ℕ) (σ Q r : ℕ) (seed 
   wCopy + 1 + (((wArch + 1 + wAdd) + 1 + 1) + 1 + wCall)
 
 /-- Exact closed-form work of `CofinalPostNarrowArchiveCm.block`. -/
-def archiveWork (old frontier : List CorrectedPrivateSurveyCm.Public) : ℕ :=
+@[expose] def archiveWork (old frontier : List CorrectedPrivateSurveyCm.Public) : ℕ :=
   let a := (CorrectedArchiveLedgerAppendCm.stream old).reverse
   let b := (CorrectedArchiveLedgerAppendCm.stream frontier).reverse
   let xs := old ++ frontier
@@ -608,7 +662,7 @@ def archiveWork (old frontier : List CorrectedPrivateSurveyCm.Public) : ℕ :=
       (4 * (tape tbl).length + 7)) + 1 + 3)
 
 /-- Exact closed-form work of `CofinalPostNarrowProbeBooksCm.block`. -/
-def booksWork (M W A : T) : ℕ :=
+@[expose] def booksWork (M W A : T) : ℕ :=
   (((((((3 * (tape W).length + 4) + 1 + (3 * (tape A).length + 4)) + 1 + TreeTapePairCm.fee W) + 1 +
       (3 * (tape M).length + 4)) + 1 + TreeTapePairCm.fee M) + 1 +
       (4 * (tape (MixedProbeBooksCm.input M W A)).length + 7)) + 1 + 1)
@@ -622,13 +676,13 @@ def familyInputWork (a b c main wide narrow : T) : ℕ :=
       (4 * (tape (CofinalMeasuredMixedInputsCm.input a b c main wide narrow)).length + 7)
 
 /-- Exact closed-form work of `CofinalCRTContextMountCm.block`. -/
-def contextsWork (packet : T) : ℕ :=
+@[expose] def contextsWork (packet : T) : ℕ :=
   (((ResidentTreeProjectionCm.fee [false, false] packet + 1 +
       ResidentTreeProjectionCm.fee [false, true] packet) + 1 +
       ResidentTreeProjectionCm.fee [true, false] packet) + 1 + 1)
 
 /-- Exact closed-form work of `CofinalMeasuredRadixBootCm.block`. -/
-def radixBootWork {N : ℕ} (lo firstLo firstHi limit k : ℕ) (f : T)
+@[expose] def radixBootWork {N : ℕ} (lo firstLo firstHi limit k : ℕ) (f : T)
     (rs : List (Record N)) : ℕ :=
   let header := tape (Survey.state (BandLowerDependenciesCm.bounds lo (FifthOwnRationalPopulation.rationalCutoff N)) 0 0)
   let data := (batch (HistoryDemandSurveyCm.mainFrame firstLo firstHi) rs).reverse
@@ -649,12 +703,12 @@ def radixBootWork {N : ℕ} (lo firstLo firstHi limit k : ℕ) (f : T)
   (wPrev + 1 + wSetup) + 1 + (room + 1)
 
 /-- Exact closed-form work of `CofinalRecoveryBootExecCm.constant`. -/
-def constantBootWork : ℕ :=
+@[expose] def constantBootWork : ℕ :=
   ((((((((1 + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 +
     (2 * (tape (Survey.state .nil 0 0)).length + 1)
 
 /-- Exact closed-form work of `CofinalWinningMeasuredBootCm.scalar`. -/
-def scalarBootWork (N k : ℕ) (f seedModel : T) (seedA : ℕ) : ℕ :=
+@[expose] def scalarBootWork (N k : ℕ) (f seedModel : T) (seedA : ℕ) : ℕ :=
   let pkt := CofinalCRTResidentContextsCm.output N N.size k f
   let wDec := Pair.cost (TreeIO.token (num seedA)) 0
     (BitZGate.fuel (TreeNumericPortCm.code false) (TreeIO.token (num seedA)) 0
@@ -698,7 +752,7 @@ def mixWorkCap {N : ℕ} {mMir : Store Tape Cell} (limit : ℕ)
   let aExact := projectedPayload ma.outs ma.rows
   let bExact := projectedPayload wi.outs wi.rows
   let cExact := projectedPayload na.outs na.rows
-  let cpExact : na.AcceptedRows cExact := (project_call_exact na.typed na.fit).2.2
+  let cpExact : na.AcceptedRows cExact := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows (na))
   let x := snapshotInput snap ma wi na aExact bExact cExact cpExact
   let wA := fieldFamilyWork (mMir (CofinalLiveFieldFamilyCm.source .main CompactSourcePlanCm.headerPort)).length
     (mMir (CofinalLiveFieldFamilyCm.source .main CompactSourcePlanCm.archivePort)).length
@@ -824,7 +878,9 @@ private theorem live_field_family_exec_work {N n : ℕ}
 end FieldFamilyExact
 
 section ArchiveExact
-open private joined joinedPort archive from CofinalWinningMixedCm
+open CofinalWinningMixedCm (joinedPort)
+open private joined from CofinalWinningMixedCm
+open CofinalWinningMixedCm (archive)
 open private raw pair rawLink pairLink reverseLink copyPast copyFront arm save clear store histories_append from CofinalPostNarrowArchiveCm
 
 private theorem archive_exec_work (m : Store Full Cell)
@@ -909,7 +965,9 @@ private theorem archive_exec_work (m : Store Full Cell)
 end ArchiveExact
 
 section BooksExact
-open private joined joinedPort books from CofinalWinningMixedCm
+open CofinalWinningMixedCm (joinedPort)
+open private joined from CofinalWinningMixedCm
+open CofinalWinningMixedCm (books)
 open private live scratch pair wide narrow main save arm staged from CofinalPostNarrowProbeBooksCm
 
 private theorem books_exec_work (m : Store Full Cell) (M W A : T)
@@ -974,7 +1032,7 @@ private theorem books_exec_work (m : Store Full Cell) (M W A : T)
 end BooksExact
 
 section FamilyInputExact
-open private pairAt from CofinalWinningMixedCm
+open CofinalWinningMixedCm (pairAt)
 
 private theorem family_input_exec_work (m : Store Full Cell) (a b c main wide narrow : T)
     (ma : m (familyAt .main CofinalLiveFieldFamilyCm.descriptor) = tape a)
@@ -1021,7 +1079,8 @@ private theorem family_input_exec_work (m : Store Full Cell) (a b c main wide na
 end FamilyInputExact
 
 section ContextsExact
-open private contexts contextLink contextPort from CofinalWinningMixedCm
+open private contextLink contextPort from CofinalWinningMixedCm
+open CofinalWinningMixedCm (contexts)
 open private push projected from CofinalCRTContextMountCm
 
 private theorem contexts_exec_work (m : Store Full Cell) (packet : T)
@@ -1080,7 +1139,8 @@ private theorem contexts_exec_work (m : Store Full Cell) (packet : T)
 end ContextsExact
 
 section RadixBootExact
-open private cloneHeader cloneRows cloneMeasured previewLink pairLink walkLink callLink floorLink startPreview receipt duplicateWidth duplicateZeros load arm walkAt oneAt from CofinalMeasuredRadixBootCm
+open CofinalMeasuredRadixBootCm (receipt)
+open private cloneHeader cloneRows cloneMeasured previewLink pairLink walkLink callLink floorLink startPreview duplicateWidth duplicateZeros load arm walkAt oneAt from CofinalMeasuredRadixBootCm
 
 private theorem radix_boot_exec_work {N : ℕ} (m : Store CofinalWinningRecoveryBootCm.Port Cell)
     (lo firstLo firstHi limit k : ℕ) (f : T) (rs : List (Record N))
@@ -1280,7 +1340,8 @@ private theorem radix_boot_exec_work {N : ℕ} (m : Store CofinalWinningRecovery
 end RadixBootExact
 
 section ScalarBootExact
-open private publicAt scratch constant from CofinalWinningRecoveryBootCm
+open CofinalWinningRecoveryBootCm (publicAt constant)
+open private scratch from CofinalWinningRecoveryBootCm
 open private decodeSeedLink moveSeed decodeSeed clearSeed from CofinalWinningMeasuredBootCm
 open private copy_exec copy_modulus set_blank pieces from CofinalRecoveryBootExecCm
 open private width_exec seedProject_exec padSeed_exec write_idem write_same_eq from CofinalMeasuredScalarBootExecCm
@@ -1497,8 +1558,10 @@ private theorem scalar_boot_exec_work (m : Store CofinalWinningRecoveryBootCm.Po
 end ScalarBootExact
 
 section OrdinalsAndParityExact
-open private pairAt callAt callLink bootLink clearPacket residentLink bindParity sendParity lift_family from CofinalWinningMixedCm
-open private publicAt from CofinalWinningRecoveryBootCm
+open CofinalWinningMixedCm (pairAt callAt)
+open private callLink bootLink clearPacket residentLink lift_family from CofinalWinningMixedCm
+open CofinalWinningMixedCm (bindParity sendParity)
+open CofinalWinningRecoveryBootCm (publicAt)
 
 private theorem ordinals_exec_work (m : Store Full Cell) (N lo hi base high : ℕ) (key : T)
     (readCursor : m (.inl CofinalWidePortsMountCm.mainCursor) = tape (CappedPrivateDescendantWalkCm.context N lo hi key base))
@@ -1831,13 +1894,13 @@ theorem mixWorkCap_rate {X : ℕ → Type} {a b : ℝ}
       let aE := projectedPayload (ma N x).outs (ma N x).rows
       let bE := projectedPayload (wi N x).outs (wi N x).rows
       let cE := projectedPayload (na N x).outs (na N x).rows
-      let cpE := (project_call_exact (na N x).typed (na N x).fit).2.2
+      let cpE := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows ((na N x)))
       width (snapshotInput (snap N x) (ma N x) (wi N x) (na N x) aE bE cE cpE).resident.mixed.counts))
     (hPktW : Rate 0 (fun N x =>
       let aE := projectedPayload (ma N x).outs (ma N x).rows
       let bE := projectedPayload (wi N x).outs (wi N x).rows
       let cE := projectedPayload (na N x).outs (na N x).rows
-      let cpE := (project_call_exact (na N x).typed (na N x).fit).2.2
+      let cpE := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows ((na N x)))
       width (snapshotInput (snap N x) (ma N x) (wi N x) (na N x) aE bE cE cpE).packet)) :
     Rate (max (a + (a + a)) b) (fun N x => mixWorkCap (limit N x) (snap N x) (ma N x) (wi N x) (na N x) (σM N x) (σW N x) (σN N x)) := by
   let r := max (a + (a + a)) b
@@ -1853,7 +1916,7 @@ theorem mixWorkCap_rate {X : ℕ → Type} {a b : ℝ}
     let bE := projectedPayload (wi N x).outs (wi N x).rows
     let cE := projectedPayload (na N x).outs (na N x).rows
     snapshotInput (snap N x) (ma N x) (wi N x) (na N x) aE bE cE
-      (project_call_exact (na N x).typed (na N x).fit).2.2
+      (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows ((na N x)))
   -- 1. `wFams` (`Rate 0`)
   have hwFams : Rate 0 (fun N x =>
       (fieldFamilyWork (mMir N x (CofinalLiveFieldFamilyCm.source .main CompactSourcePlanCm.headerPort)).length
@@ -2175,18 +2238,18 @@ theorem mixWorkCap_rate {X : ℕ → Type} {a b : ℝ}
 /-! ### Section 3. Bounded Per-Fibre Stage-2 Replay (`stage2_fibre_replay_clearD_bounded`) -/
 
 section Stage2Bounded
-open private searchStart mainStart mainRest from CofinalNativePrivateLandingCm
-open private link from CofinalMainSignedSchedulerCm
+open CofinalNativePrivateLandingCm (searchStart mainStart mainRest)
+open CofinalMainSignedSchedulerCm (link)
 open private main_fromSlot_inr_inr mainPort_nonCompact from Wave3GConcreteGoldenStage2ReadyCm
 open private batch_picked_receipt_eq from Wave3GConcreteGoldenStage2InstCm
 
 /-- Exact upper bound on Stage-2 `wRecT` in terms of `rowsT.length` and `M`. -/
-def stage2RecWorkCap (rowsLen M : ℕ) : ℕ :=
+@[expose] def stage2RecWorkCap (rowsLen M : ℕ) : ℕ :=
   CofinalPublicReceiptCostCm.receiptWork (rowsLen * (M + 1)) (rowsLen * M) rowsLen M
 
 /-- Exact upper bound on Stage-2 `wMainT` in terms of `keyWorkT`, `fare`, `loadPrice`,
 `rowsT.length`, `overhead`, `N.size`, and `top + fixed W (fuel N)`. -/
-def stage2MainWorkCap {N : ℕ} (keyWorkT fare loadPrice rowsLen overhead top W fuelN : ℕ) : ℕ :=
+@[expose] def stage2MainWorkCap {N : ℕ} (keyWorkT fare loadPrice rowsLen overhead top W fuelN : ℕ) : ℕ :=
   Wave3GConcreteStages23ExecCm.mainRestWork keyWorkT fare loadPrice
     (rowsLen * (overhead + N.size * (top + fixed W fuelN)))
 

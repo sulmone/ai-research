@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideActualFreshSetupGeometryCm
-import SetupFromGeometryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideActualFreshSetupGeometryCm
+public import SetupFromGeometryCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshSetupEntryCm
+import all AfterNumericSetupCm
+import all WideActualFreshSetupGeometryCm
+
+@[expose] public section
 
 /-! Expose the original loaded geometry port and ready bank with the
 canonical reached fresh seed and the exact native opening bill. -/

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GGuardedRetention
-import Wave3GSourceTagCap
+module
+
+public import Wave3GGuardedRetention
+public import Wave3GSourceTagCap
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceCleanPool

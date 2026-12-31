@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalBoundedPrivatePlanCm
-import CofinalQuotaPathHistoryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalBoundedPrivatePlanCm
+public import CofinalQuotaPathHistoryCm
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
 
 /-! Recover every credited bounded private path on the original cursor,
 with its exact class asks, remaining word and ten quota bounds. -/

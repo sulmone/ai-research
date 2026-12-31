@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SharedProbeTablesCm
-import Wave3GProbeVisitRate
+module
+
+public import SharedProbeTablesCm
+public import Wave3GProbeVisitRate
+
+@[expose] public section
 
 noncomputable section
 

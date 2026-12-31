@@ -1,11 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitArchiveKeys
-import BitYFeasibleNat
-import RetainedEmittedPrice
-import NarrowScheduledCapsCm
-import NarrowSourceRepliesFencesCm
-import NarrowSourceTicketBatchCm
-import BulkMarkedBatchJoinCm
+module
+
+public import BitArchiveKeys
+public import BitYFeasibleNat
+public import RetainedEmittedPrice
+public import NarrowScheduledCapsCm
+public import NarrowSourceRepliesFencesCm
+public import NarrowSourceTicketBatchCm
+public import BulkMarkedBatchJoinCm
+import all BitArchiveKeys
+import all BitYFeasibleNat
+import all RetainedEmittedPrice
+
+@[expose] public section
 
 /-! A width shared by the exact field/prime/slope radix keys and the original
 source tickets, including the exclusive fence after the final source. -/

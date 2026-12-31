@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideCompletionGateCm
-import SuccessfulDescendantMaskCm
-import HistoryDemandInitialCoverageCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideCompletionGateCm
+public import SuccessfulDescendantMaskCm
+public import HistoryDemandInitialCoverageCm
+public import Batteries.Tactic.OpenPrivate
+import all HistoryDemandInitialCoverageCm
+import all HistoryDemandClosureCm
+import all PrivateRadixTableCm
+
+@[expose] public section
 
 /-! A retained original Main row uses the same eligible wide
 certificates as the executable wide rule prefix. -/

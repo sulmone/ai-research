@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueArchiveCm
+module
+
+public import WideReachedQueueArchiveCm
+
+@[expose] public section
 
 /-! One literal exporter works at every input integer. Its program
 reads the raw reply tree, while typed receipts certify each output. -/

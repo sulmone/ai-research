@@ -1,4 +1,8 @@
-import Stage2RelaxedCarrier
+module
+
+public import Stage2RelaxedCarrier
+
+@[expose] public section
 
 /-! Keep the attained parent and tag in the wide carrier reference.
 This retains the exact V²/(pq) factor used by Brown's padded rank. -/

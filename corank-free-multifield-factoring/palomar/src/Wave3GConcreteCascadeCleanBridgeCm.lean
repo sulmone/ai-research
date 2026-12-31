@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainTotalSampleSettingCm
-import CofinalMainCappedPrefixDebitCm
-import CofinalOversampleMainTrimCm
-import MainHybridFairReaderCm
+module
+
+public import CofinalMainTotalSampleSettingCm
+public import CofinalMainCappedPrefixDebitCm
+public import CofinalOversampleMainTrimCm
+public import MainHybridFairReaderCm
+
+@[expose] public section
 
 /-! Bridge between the Cascade reader and the trimmed Main surplus:
 packet irrelevance for the fair reader, and the oversampled trimmed

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstErasureCm
-import WideReachedErasureRawMixCm
-import PrivateMixedDriverTailCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideFirstErasureCm
+public import WideReachedErasureRawMixCm
+public import PrivateMixedDriverTailCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalWideFirstErasureCm
+
+@[expose] public section
 
 /-! Keep the original finite resident law, including absent fields.
 Each accepted field uses its own reached Wide reader and its own

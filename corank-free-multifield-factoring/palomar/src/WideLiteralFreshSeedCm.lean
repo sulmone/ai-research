@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshSeedMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import FreshSeedMountCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshSeedMountCm
+
+public section
 
 /-! The exact tree retained by the existing fresh seed builder. The
 capture lists retain their actual original evaluator environments. -/
@@ -20,28 +25,28 @@ set_option autoImplicit false
 set_option maxRecDepth 35000
 set_option maxHeartbeats 7400000
 
-def fixCode : T := .app (.lam BitYSeedBuild.base) (.lam e)
-def wordClosureCode : T := .app (.lam fixCode) (.app wordCode (offset (ix 5)))
-def digitCode : T := .app (.lam wordClosureCode) (.lam c)
-def entryCode : T := .app (.lam digitCode) (.app (.app binary (offset (ix 3))) z)
-def binaryCode : T := .mk (.app (.lam BitYBinaryPoly.build) (.app wordCode (ix 1))) proofSlots
+@[expose] def fixCode : T := .app (.lam BitYSeedBuild.base) (.lam e)
+@[expose] def wordClosureCode : T := .app (.lam fixCode) (.app wordCode (offset (ix 5)))
+@[expose] def digitCode : T := .app (.lam wordClosureCode) (.lam c)
+@[expose] def entryCode : T := .app (.lam digitCode) (.app (.app binary (offset (ix 3))) z)
+@[expose] def binaryCode : T := .mk (.app (.lam BitYBinaryPoly.build) (.app wordCode (ix 1))) proofSlots
 
-def seedEnv (N n height : ℕ) (ρ : T) :=
+@[expose] def seedEnv (N n height : ℕ) (ρ : T) :=
   frame entryCode .nil (frame (.lam entryCode) .nil
     (frame (.lam (.lam entryCode)) (num height) (frame (.lam (.lam (.lam entryCode))) (num n)
       (frame (.lam (.lam (.lam (.lam entryCode)))) (num N) ρ))))
 
-def image (n : ℕ) (ρ : T) :=
+@[expose] def image (n : ℕ) (ρ : T) :=
   BitYBinaryPoly.image (word (n+2)) (frame binaryCode .nil (frame (.lam binaryCode) (num (n+2)) ρ))
 
-def digitEnv (n : ℕ) (ρ : T) :=
+@[expose] def digitEnv (n : ℕ) (ρ : T) :=
   frame digitCode (.pair (image n ρ) (.pair .nil (.pair .nil (.pair .nil .nil)))) ρ
 
-def digitClosure (n : ℕ) (ρ : T) := T.pair c (digitEnv n ρ)
-def wordEnv (n : ℕ) (ρ : T) := frame wordClosureCode (digitClosure n ρ) (digitEnv n ρ)
-def fixClosure (n : ℕ) (ρ : T) := T.pair e (frame fixCode (BitYBinary.enc (word (n+2))) (wordEnv n ρ))
+@[expose] def digitClosure (n : ℕ) (ρ : T) := T.pair c (digitEnv n ρ)
+@[expose] def wordEnv (n : ℕ) (ρ : T) := frame wordClosureCode (digitClosure n ρ) (digitEnv n ρ)
+@[expose] def fixClosure (n : ℕ) (ρ : T) := T.pair e (frame fixCode (BitYBinary.enc (word (n+2))) (wordEnv n ρ))
 
-def built (N n height : ℕ) (ρ : T) :=
+@[expose] def built (N n height : ℕ) (ρ : T) :=
   let gamma := seedEnv N n height ρ
   T.pair (image n gamma) (.pair .nil (.pair .nil (.pair .nil
     (.pair (.pair (digitClosure n gamma) (.pair (fixClosure n gamma) (.pair .nil .nil))) .nil))))

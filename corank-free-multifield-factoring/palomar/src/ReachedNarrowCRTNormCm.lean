@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedCRTCertificateCm
-import PrivateMixedDriverTailCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedCRTCertificateCm
+public import PrivateMixedDriverTailCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedSignedEndpointCm
+
+@[expose] public section
 
 /-! The reached rational fold and the reached field packet product
 certify the reference CRT root's norm square on the actual reply. -/
@@ -20,7 +25,7 @@ open SelectedPeeledParityCm (ArchiveOnly)
 open PrintedPublicMatrixLayout (entriesValue exponentVector aggregateValue)
 open ReachedSignedEvaluatorCm (Source entries picked signed)
 open LiteralPublicFieldRoot (evaluate)
-open private table_length from PrivateMixedCRTCertificateCm
+open PrivateMixedCRTCertificateCm (table_length)
 open private chosenMap from ReachedSignedEndpointCm
 open scoped Classical
 

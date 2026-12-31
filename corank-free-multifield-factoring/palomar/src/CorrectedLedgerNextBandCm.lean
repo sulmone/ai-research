@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ArchiveDrivenBandCm
-import CorrectedPublicLowerDemandCm
+module
+
+public import ArchiveDrivenBandCm
+public import CorrectedPublicLowerDemandCm
+
+public section
 
 /-! Feed the next band directly from the public ledger emitted by the
 previous completed-target scan. Decode its chronological copy and
@@ -24,10 +28,10 @@ abbrev Port := Prior ⊕ (Next ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (prior : Store Prior Cell) (future : Store Next Cell) (scratch : List Cell) : Store Port Cell :=
+@[expose] def bank (prior : Store Prior Cell) (future : Store Next Cell) (scratch : List Cell) : Store Port Cell :=
   Sum.elim prior (Sum.elim future (fun _ => scratch))
 
-def previousLedger : Prior := .inl (.inr ())
+@[expose] def previousLedger : Prior := .inl (.inr ())
 private def copyFrom : Port := .inl previousLedger
 private def copyTo : Port := .inr (.inr ())
 private def requests : Port := .inr (.inl (.inl CascadeTerminalWireCm.resultRequests))
@@ -58,7 +62,7 @@ private def flush := flushLink.subcall PrivateRowChronologyCm.flush
 def block :=
   (copy.seq flush).draw.seq (nextLink.drawSub (ArchiveDrivenBandCm.driven CorrectedPublicLowerDemandCm.block))
 
-def prepared (c : Store AnchorBandBody.Tape Cell) (lower upper : ℕ) (incoming : List Cell) :
+@[expose] def prepared (c : Store AnchorBandBody.Tape Cell) (lower upper : ℕ) (incoming : List Cell) :
     Store BandDemandTargetMountCm.Cascade Cell :=
   BandLowerDependenciesCm.bank c (tape (Survey.state (BandLowerDependenciesCm.bounds lower upper) 0 0))
     [] incoming

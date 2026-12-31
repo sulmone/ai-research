@@ -1,10 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealProbeLossCm
-import BitAbsoluteProbeSupply
-import BitArithmeticVerifiedSources
-import BitGenusVerifiedHandoff
-import BitEllipticCMTrace
-import Link1AcceptedClosure
+module
+
+public import CofinalIdealProbeLossCm
+public import BitAbsoluteProbeSupply
+public import BitArithmeticVerifiedSources
+public import BitGenusVerifiedHandoff
+public import BitEllipticCMTrace
+public import Link1AcceptedClosure
+import all BitAbsoluteProbeSupply
+import all BitArithmeticVerifiedSources
+import all BitGenusVerifiedHandoff
+import all BitEllipticCMTrace
+
+@[expose] public section
 
 /-! Closed in-tree analytic witnesses for Phase B:
 1. `lpp` (`LPPPointCountFibres`) and `fibres` (`PublishedFibres`) from `BitGenusVerifiedHandoff.pointCount`

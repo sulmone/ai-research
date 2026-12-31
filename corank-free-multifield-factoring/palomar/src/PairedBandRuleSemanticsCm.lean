@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedBandSubstitutionCm
+module
+
+public import PairedBandSubstitutionCm
+
+@[expose] public section
 
 /-! The ordered frames preserve the CRT relation of the matched pair.
 The descending dependency condition is stated on the emitted rules. -/

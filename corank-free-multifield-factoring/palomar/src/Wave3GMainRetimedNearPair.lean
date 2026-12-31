@@ -21,8 +21,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import Wave3GMainRetimedNearSetup
-import Wave3GMainRetimedPairDebts
+module
+
+public import Wave3GMainRetimedNearSetup
+public import Wave3GMainRetimedPairDebts
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedNearPair

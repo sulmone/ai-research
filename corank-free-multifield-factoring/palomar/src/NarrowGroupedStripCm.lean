@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowFieldPacketRequestsCm
-import BandRationalCarrierCm
-import NarrowAddressRunsCm
+module
+
+public import NarrowFieldPacketRequestsCm
+public import BandRationalCarrierCm
+public import NarrowAddressRunsCm
+import all CompactSourceTemplateCm
+
+@[expose] public section
 
 /-! The active indexed requests use the exact accepted row address.
 For a fixed window and cone all fields at that address share the

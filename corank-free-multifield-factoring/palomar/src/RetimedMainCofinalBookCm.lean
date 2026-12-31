@@ -1,7 +1,12 @@
-import MainFixedProbeArchiveCm
-import FreshSetupPhaseCm
-import RetimedMainNoiseSetupCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainFixedProbeArchiveCm
+public import FreshSetupPhaseCm
+public import RetimedMainNoiseSetupCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshSetupPhaseCm
+
+@[expose] public section
 
 /-! The complete physical setup keeps the original Main-width field
 archive and opens the compact probes on those very coefficient rows. -/

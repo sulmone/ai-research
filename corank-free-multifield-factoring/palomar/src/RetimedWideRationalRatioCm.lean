@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideGridCellsCm
-import RetimedWideCarrierCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedWideGridCellsCm
+public import RetimedWideCarrierCm
+public import Batteries.Tactic.OpenPrivate
+import all RetimedWideCarrierCm
+
+@[expose] public section
 
 /-! The literal retained rational populations before and after a
 prime mark pay an explicit reciprocal comparison. -/

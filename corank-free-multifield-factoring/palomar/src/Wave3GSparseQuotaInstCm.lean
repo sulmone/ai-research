@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalActualOddRankSurplusCm
-import CofinalOddFieldExtrasRateCm
-import CofinalFormedSparseQuotaCm
-import Wave3GSparseFiniteLossCm
-import Wave3GSetupLossCm
+module
+
+public import CofinalActualOddRankSurplusCm
+public import CofinalOddFieldExtrasRateCm
+public import CofinalFormedSparseQuotaCm
+public import Wave3GSparseFiniteLossCm
+public import Wave3GSetupLossCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSparseQuotaInstCm

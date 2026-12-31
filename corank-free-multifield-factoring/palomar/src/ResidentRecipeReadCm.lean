@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedResidentRecipeWireCm
-import BitTapePreHitMainLoaderData
-import BitTapeOrderFieldInit
+module
+
+public import ReachedResidentRecipeWireCm
+public import BitTapePreHitMainLoaderData
+public import BitTapeOrderFieldInit
+import all BitTapePreHitMainLoaderData
+import all BitTapeOrderFieldInit
+
+public section
 
 /-! A reached recipe descriptor loads with the stock direct-register
 reader. The output keeps the real unread recipe suffix. -/
@@ -15,10 +21,10 @@ open ReachedResidentRecipeWireCm (Request wire)
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2900000
 
-def input (q : Request) (suffix rows : List Cell) :=
+@[expose] def input (q : Request) (suffix rows : List Cell) :=
   bank (wire q++suffix) [] rows [] [] [] [] []
 
-def output (q : Request) (suffix rows : List Cell) :=
+@[expose] def output (q : Request) (suffix rows : List Cell) :=
   bank suffix (bits (Pick.Content.nat.put q.r.field)) rows (Height.nat q.N)
     (Evaluate.enc q.r.root) (Stream.word q.r.modulus) (Add.term q.r.ownLeading) []
 
@@ -31,11 +37,11 @@ theorem head (q : Request) (suffix rows : List Cell) :
 
 abbrev Tape := Reg ⊕ Lift.Slot
 
-def configPort (i : Lift.Slot) : Tape :=
+@[expose] def configPort (i : Lift.Slot) : Tape :=
   if i=0 then .inl .modulus else if i=1 then .inl .arg else if i=2 then .inl .low
   else if i=6 then .inl .lead else .inr i
 
-def configSource (i : Lift.Slot) (s : Store Tape Cell) := s (configPort i)
+@[expose] def configSource (i : Lift.Slot) (s : Store Tape Cell) := s (configPort i)
 
 private def decodeLink : Link Reg Tape where
   toSlot p := some (.inl p)
@@ -61,12 +67,12 @@ private def configLink : Link Lift.Slot Tape where
     · cases r <;> cases h <;> rfl
     · fin_cases p <;> cases h <;> rfl
 
-def start (q : Request) (suffix rows : List Cell) : Store Tape Cell :=
+@[expose] def start (q : Request) (suffix rows : List Cell) : Store Tape Cell :=
   Sum.elim (input q suffix rows) fun _=>[]
 
-def cfg (q : Request) := q.r.config
+@[expose] def cfg (q : Request) := q.r.config
 
-def ready (q : Request) (suffix rows : List Cell) : Store Tape Cell :=
+@[expose] def ready (q : Request) (suffix rows : List Cell) : Store Tape Cell :=
   Sum.elim (output q suffix rows)
     (fun i=>if i=0 ∨ i=1 ∨ i=2 ∨ i=6 then [] else cfg q i)
 

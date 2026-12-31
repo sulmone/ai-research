@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import DeterministicBandCandidateCm
+module
+
+public import DeterministicBandCandidateCm
+
+public section
 
 /-! Reuse a paid rational report at a known carrier point. Run only
 the full algebraic screen on the reached resident field. -/
@@ -42,7 +46,7 @@ def screen := Suspend.step openAlg finish BandScreenCm.block
 
 def block (entry : T) := (prepare entry).seq (screen.again .second)
 
-def input {N : ℕ} (field : ℕ) (ctx : T) (R : Request N) (i : ℕ) (rat : Report) : T :=
+@[expose] def input {N : ℕ} (field : ℕ) (ctx : T) (R : Request N) (i : ℕ) (rat : Report) : T :=
   .pair (Trial.drawn (.pair (num field) ctx) R i) (ScreenReport.output rat)
 
 private theorem opener (a b : T) : Call openRank (.pair a b) (.pair a (.bit true)) 5 :=

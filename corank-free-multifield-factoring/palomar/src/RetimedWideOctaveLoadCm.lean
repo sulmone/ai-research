@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideChildExchangeCm
-import RetimedWideMarkedChildMassCm
+module
+
+public import RetimedWideChildExchangeCm
+public import RetimedWideMarkedChildMassCm
+
+@[expose] public section
 
 /-! The literal parent weights stay on the incoming incidences.
 A deterministic envelope for each complete octave applies the

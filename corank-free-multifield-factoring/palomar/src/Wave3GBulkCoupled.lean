@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkRadius
-import Wave3GBulkPrecision
-import Wave3GProjectedNearLaw
-import Wave3GProjectedAngleBudget
-import Wave3GProjectedTailPrice
+module
+
+public import Wave3GBulkRadius
+public import Wave3GBulkPrecision
+public import Wave3GProjectedNearLaw
+public import Wave3GProjectedAngleBudget
+public import Wave3GProjectedTailPrice
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkCoupled

@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedBandLedgerCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PairedBandLedgerCm
+public import Batteries.Tactic.OpenPrivate
+import all PairedBandLedgerCm
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+public import PrivateRowChronologyCm
+import all PrivateRowChronologyCm
+
+public section
 
 /-! Copy the paired reached reply to a certificate frame keyed by the
 source archive's marked rational parent. Restore the original reply
@@ -24,7 +33,7 @@ abbrev Port := Base ⊕ Unit
 
 local instance : DecidableEq Base := Classical.decEq _
 
-def bank (s : Store Base Cell) (log : List Cell) : Store Port Cell := Sum.elim s (fun _ => log)
+@[expose] def bank (s : Store Base Cell) (log : List Cell) : Store Port Cell := Sum.elim s (fun _ => log)
 
 private def baseLink : Link Base Port where
   toSlot i := some (.inl i)
@@ -55,7 +64,7 @@ private def restoreReply := Block.move (.inr () : Base) x (by nofun)
 
 def block := (((baseLink.subcall copy).seq (baseLink.subcall select)).seq write).seq (baseLink.subcall restoreReply)
 
-def record (src bulk : Request) :=
+@[expose] def record (src bulk : Request) :=
   PrivateCompletionDictionaryCm.record (PairedBandLedgerCm.certificate src bulk)
 
 def fee (src bulk : Request) (unread : T) :=

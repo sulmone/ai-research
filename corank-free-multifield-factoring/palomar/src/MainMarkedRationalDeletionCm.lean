@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRationalScaleCm
-import MainMarkedRationalProfileCm
+module
+
+public import MainMarkedRationalScaleCm
+public import MainMarkedRationalProfileCm
+
+@[expose] public section
 
 /-! The actual phase-pruned numerator count retains at least half
 of the smooth numerators and pays the cell allowance. -/

@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddLiveCommitCm
-import NarrowSourceRepliesCostsCm
-import NarrowReportMissCm
-import FiniteExpectation
+module
+
+public import NarrowOddLiveCommitCm
+public import NarrowSourceRepliesCostsCm
+public import NarrowReportMissCm
+public import FiniteExpectation
+import all FiniteExpectation
+import all NarrowOddCertificateCommitCm
+import all NarrowOddHitSelectCm
+
+@[expose] public section
 
 /-! An actual selector miss is exactly a missing odd key. Pay the
 finite union on a single reached word using the measured need count,

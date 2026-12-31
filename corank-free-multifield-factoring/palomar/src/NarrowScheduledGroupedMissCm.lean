@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowScheduledCapsCm
+module
+
+public import NarrowScheduledCapsCm
+
+@[expose] public section
 
 noncomputable section
 namespace NarrowScheduledGroupedMissCm

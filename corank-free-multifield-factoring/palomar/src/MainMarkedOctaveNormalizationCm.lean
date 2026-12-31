@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveRatioCm
-import MainMarkedRationalGeometryCm
-import MainMarkedRationalDeletionCm
-import Wave3GMainFloorRational
+module
+
+public import MainMarkedOctaveRatioCm
+public import MainMarkedRationalGeometryCm
+public import MainMarkedRationalDeletionCm
+public import Wave3GMainFloorRational
+
+@[expose] public section
 
 /-! Normalize a complete band's weighted load against the ordinary
 reference of each entered Main parent. -/

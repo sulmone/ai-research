@@ -21,10 +21,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import Wave3GMainFloorPreparedCells
-import Wave3GMainFloorGaussian
-import Wave3GMainRetimedPairDebts
-import Wave3GMainRetimedAxisShape
+module
+
+public import Wave3GMainFloorPreparedCells
+public import Wave3GMainFloorGaussian
+public import Wave3GMainRetimedPairDebts
+public import Wave3GMainRetimedAxisShape
+import all OriginalMainPhysicalVolume
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorIdealPair
@@ -165,8 +170,8 @@ theorem signed_volume (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDiri
     ppos ppos' ul ur (xc.trans (half_le_self pos.le)) (yc.trans (half_le_self pos'.le)) weak weak'
   let D₁ := ⌊A⌋₊
   let D₂ := ⌊A'⌋₊
-  have Dp : 0 < D₁ := Nat.le_floor Ap
-  have Dp' : 0 < D₂ := Nat.le_floor A'p
+  have Dp : 0 < D₁ := Nat.le_floor (by simpa using Ap)
+  have Dp' : 0 < D₂ := Nat.le_floor (by simpa using A'p)
   have kK := Nat.le_of_dvd kp ⟨m₀,split⟩
   have KL := (log_le_log (Nat.cast_pos.mpr Kp) (Nat.cast_le.mpr kK)).trans kLog
   have roleD : workScale N/2048 ≤ debt := by

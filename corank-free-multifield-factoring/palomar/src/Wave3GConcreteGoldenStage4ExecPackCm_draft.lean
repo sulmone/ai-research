@@ -1,14 +1,39 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStages23Cm
-import Wave3GConcreteGoldenStage2InstCm
-import Wave3GConcreteGoldenStage3InstCm
-import Wave3GConcreteGoldenStage4Cm
-import Wave3GConcreteGoldenStage4InstCm
-import WideActualFreshSetupGeometryCm
-import CofinalCRTActualMultiReceiptsCm
-import ReachedNarrowCRTWideRulesCm
-import ReachedNarrowCRTCappedAlignmentCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStages23Cm
+public import Wave3GConcreteGoldenStage2InstCm
+public import Wave3GConcreteGoldenStage3InstCm
+public import Wave3GConcreteGoldenStage4Cm
+public import Wave3GConcreteGoldenStage4InstCm
+public import WideActualFreshSetupGeometryCm
+public import CofinalCRTActualMultiReceiptsCm
+public import ReachedNarrowCRTWideRulesCm
+public import ReachedNarrowCRTCappedAlignmentCm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteGoldenStage4Cm
+public import ReachedSignedEndpointCm
+import all ReachedSignedEndpointCm
+public import AcceptedFieldArchiveCm
+import all AcceptedFieldArchiveCm
+public import CompactSourcePlanCm
+import all CompactSourcePlanCm
+public import CofinalNativeFieldFamilyCm
+import all CofinalNativeFieldFamilyCm
+public import CofinalLiveFieldFamilyCm
+import all CofinalLiveFieldFamilyCm
+public import CofinalWinningMixedCm
+import all CofinalWinningMixedCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all WideActualFreshSetupGeometryCm
+import all FreshSeedMountCm
+import all WideLiteralFreshSeedCm
+
+public section
 
 /-! Concrete Stage-4 Execution Package (`Wave3GConcreteGoldenStage4ExecPackCm`):
 1. Deterministic `BitTape.Block.Exec` output uniqueness (`block_exec_unique`) and slot-wise
@@ -94,19 +119,19 @@ open Wave3GConcreteGoldenStage4InstCm
 open private add body from AcceptedFieldArchiveCm
 open private readArchive archive_run addPart add_run arm pairLink from CompactSourcePlanCm
 open private family family_call_sigma from CofinalNativeFieldFamilyCm
-open private copyHeader copyArchive mount apart from CofinalLiveFieldFamilyCm
+open CofinalLiveFieldFamilyCm (copyHeader copyArchive)
+open private mount apart from CofinalLiveFieldFamilyCm
 open private lift_family from CofinalWinningMixedCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 open scoped Classical BigOperators Polynomial
 
 set_option autoImplicit false
 set_option maxRecDepth 40500
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 180000
 
 local instance : DecidableEq Tape := Classical.decEq _
@@ -320,7 +345,7 @@ theorem narrow_request_probes_eq_of_slot_eq
     (hField : req.archive.field = slotID j)
     (hSlotEq : CompactProbeSlotGuardCm.slot (slotID j) (CorrectedArchiveBookMountCm.savedBook req) =
       CompactProbeSlotGuardCm.slot (slotID j) (concreteMergedBook setupOut)) :
-    ∃ hc : req.count = (concreteFamilyOfOpened setupOut).probeCount j,
+    ∃ hc : NativeProbeIdealField.count (req.fields req.field) = (concreteFamilyOfOpened setupOut).probeCount j,
       ∀ q : Fin ((concreteFamilyOfOpened setupOut).probeCount j),
         ProbeSame (req.probes req.field (q.cast hc.symm)).val
           ((concreteFamilyOfOpened setupOut).probes j q) := by
@@ -404,7 +429,7 @@ theorem concreteSlotTraceCertified_of_slot_eq
 /-! ## Section 2. Deterministic `projectedPayload`, Concrete `body`, `BitYFlag.Ready`, & `Caps` -/
 
 /-- Exact syntax tree emitted by `AcceptedFieldArchiveCm.code` on `(outs, rows)`. -/
-def projectedPayload {N n : ℕ} :
+@[expose] def projectedPayload {N n : ℕ} :
     List (Outcome N (Accepted n)) → List T → T
   | [], _ => .nil
   | _ :: _, [] => .nil
@@ -661,7 +686,7 @@ private theorem guard_read_size_le_foldr (xs : List (Option ℤ)) (j : ℕ) :
       exact hLe
 
 /-- Universal `ResidentAcceptedFamilyCm.Bounds` cap for any `P : Proposal N n` and callback fee. -/
-def proposalBoundCap {N n : ℕ} (P : Proposal N n) (cbFee : ℕ) : ℕ :=
+@[expose] def proposalBoundCap {N n : ℕ} (P : Proposal N n) (cbFee : ℕ) : ℕ :=
   max cbFee
     (max P.Q.size
       (max P.r.size
@@ -710,7 +735,7 @@ theorem coreReady_mono {N k C₁ C₂ : ℕ} {F : Family N k} {f : T}
 
 /-- Concrete mixed-family tree `body : T` installed by `CofinalWinningMixedCm` from `setupOut`
 and the Stage-1 Main, Wide, and GroupedAux archive row lists. -/
-def concreteBodyOfOpened
+@[expose] def concreteBodyOfOpened
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -950,7 +975,7 @@ theorem concreteFamily_ready
 
 /-- All sublists of a finite list (used to bound `keyWidths`, `exponentMass`, and rational fold
 `ticks` uniformly over every possible sparse dependency `reply : Pick.Answer`). -/
-def allSublists {α : Type} : List α → List (List α)
+@[expose] def allSublists {α : Type} : List α → List (List α)
   | [] => [[]]
   | x :: xs => allSublists xs ++ (allSublists xs).map (fun s => x :: s)
 
@@ -997,7 +1022,7 @@ private theorem mem_of_mem_chosen {α : Type} {xs : List α} {rs : List (ℕ × 
 `ReachedSignedEvaluatorCm.header N.size N k body` installed by `CofinalCRTResidentContextsCm`),
 satisfying `PrivateMixedRationalTailCm.Fit` for EVERY `reply` and EVERY `ledger` sharing
 `Common reference ledger`! -/
-def concreteCaps {N k : ℕ} (F : Family N k) (reference : Ledger N) :
+@[expose] def concreteCaps {N k : ℕ} (F : Family N k) (reference : Ledger N) :
     PrivateMixedRationalTailCm.Caps :=
   let srcRows := ReachedSignedRationalArchiveCm.rows reference.signed
   let subs := allSublists srcRows
@@ -1045,7 +1070,7 @@ theorem concreteCaps_fit {N k : ℕ} (F : Family N k) (reference ledger : Ledger
     exact le_rfl
 
 /-- Canonical `solverLimit` for any `l : Ledger N`. -/
-def concreteSolverLimit {N : ℕ} (l : Ledger N) : ℕ :=
+@[expose] def concreteSolverLimit {N : ℕ} (l : Ledger N) : ℕ :=
   max 1 (max l.records.length.size
     (l.records.foldr (fun r acc =>
       max (width (ExpandedLedgerSurveyCm.frame r))
@@ -1091,7 +1116,7 @@ theorem concreteSolveFit {N : ℕ} (l : Ledger N) : SolveFit l (concreteSolverLi
     ((le_max_right _ _).trans (le_max_right _ _)).trans hCap⟩
 
 /-- Canonical `recoveryLimit` for any recipe slot list `slots`. -/
-def concreteRecoveryLimit {N k : ℕ} {F : Family N k} (f : T)
+@[expose] def concreteRecoveryLimit {N k : ℕ} {F : Family N k} (f : T)
     (slots : List (ResidentRecipeQueueCm.Source N k F f)) : ℕ :=
   max (width (ResidentRecipeQueueCm.context N f))
     (slots.foldr (fun s acc =>
@@ -1547,6 +1572,11 @@ theorem concrete_stage4_room_ready_eventual_at_bMax
    quantification over non-unique `AcceptedRows` trees!).
 2. Stores the realized `(firstWork, mixWork, outDriver, driverWork)` executions with a SINGLE
    `hBillFits` inequality (avoiding universal quantification over monotonic `Exec` upper bounds!). -/
+theorem project_call_acceptedRows {N : ℕ} {m : Store Tape Cell} {k : CofinalLiveFieldFamilyCm.Kind}
+    (ft : FieldTrace N m k) :
+    ft.AcceptedRows (projectedPayload ft.outs ft.rows) := by
+  exact (project_call_exact ft.typed ft.fit).2.2
+
 structure ExactMemberStage4Inputs
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column privateRates : Parameters) (margin : ℚ) (k mGrp : ℕ)
@@ -1660,7 +1690,7 @@ structure ExactMemberStage4Inputs
     let aExact := projectedPayload ma.outs ma.rows
     let bExact := projectedPayload wi.outs wi.rows
     let cExact := projectedPayload na.outs na.rows
-    let cpExact : na.AcceptedRows cExact := (project_call_exact na.typed na.fit).2.2
+    let cpExact : na.AcceptedRows cExact := project_call_acceptedRows na
     let uIn := snapshotInput snap ma wi na aExact bExact cExact cpExact
     let flds := CofinalWinningMixedCm.store
       (CofinalNativeMixedReachedCm.mirrored src)
@@ -1689,7 +1719,7 @@ structure ExactMemberStage4Inputs
     let aExact := projectedPayload ma.outs ma.rows
     let bExact := projectedPayload wi.outs wi.rows
     let cExact := projectedPayload na.outs na.rows
-    let cpExact : na.AcceptedRows cExact := (project_call_exact na.typed na.fit).2.2
+    let cpExact : na.AcceptedRows cExact := project_call_acceptedRows na
     let uIn := snapshotInput snap ma wi na aExact bExact cExact cpExact
     let flds := CofinalWinningMixedCm.store
       (CofinalNativeMixedReachedCm.mirrored src)

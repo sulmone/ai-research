@@ -1,6 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOddLiveRationalOrderCm
-import NarrowOddHistoryTwoPassCm
+module
+
+public import CofinalOddLiveRationalOrderCm
+public import NarrowOddHistoryTwoPassCm
+import all NarrowOddHistoryCallbackCm
+import all PairedSubstitutionPeelCm
+import all CorrectedBandTargetQueueCm
+import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+import all PrivateSeededPairedBandsCm
+import all RuntimeBandJobFramesCm
+import all HistoryDemandLiveInputCm
+
+@[expose] public section
 
 /-! Retain the descending band closure and exact archive chronology
 through the actual first handoff and later Narrow history roll. -/

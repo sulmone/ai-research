@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalRetimedFieldLawCm
-import CofinalIdealWinningFloorCm
-import FreshAuxPaidSlotCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalRetimedFieldLawCm
+public import CofinalIdealWinningFloorCm
+public import FreshAuxPaidSlotCm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GAuxSourcePopulation
+
+@[expose] public section
 
 /-! Charge the missing field in the literal retimed Main reader. -/
 noncomputable section

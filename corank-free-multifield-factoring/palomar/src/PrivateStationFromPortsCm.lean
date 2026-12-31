@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateStationMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateStationMountCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateStationMountCm
+import all ScheduledPrivateTraceCm
+
+@[expose] public section
 
 /-! Initialize the chronological station on an existing saved plan. -/
 noncomputable section

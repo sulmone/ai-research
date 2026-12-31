@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyLevelCm
-import MainMarkedRationalProfileCm
-import Wave3GMainRoutedWidth
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedEarlyLevelCm
+public import MainMarkedRationalProfileCm
+public import Wave3GMainRoutedWidth
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+import all MainRetimedCutRecurrenceCm
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! Calibrate the unmarked rational sieve at the width of each
 of the ten mounted Main roots, using its actual retained prime. -/

@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandDemandTargetMountCm
-import BitTapeLookupTickets
-import BitTapePackFast
+module
+
+public import BandDemandTargetMountCm
+public import BitTapeLookupTickets
+public import BitTapePackFast
+import all BitTapeLookupTickets
+import all BitTapePackFast
+import all CompactSourceTemplateCm
+
+public section
 
 /-! Translate chronological window frames to the actual Brown lookup
 request wire. Each call reads one window and advances its ticket. -/
@@ -23,8 +30,8 @@ structure Job where
   primeFit : target.prime < 2^width
   indexFit : index < 2^width
 
-def input (j : Job) := j.target.tree
-def context (w i : ℕ) : T := .pair (num i) (num w)
+@[expose] def input (j : Job) := j.target.tree
+@[expose] def context (w i : ℕ) : T := .pair (num i) (num w)
 def env (j : Job) := T.pair (input j) (context j.width j.index)
 def room (j : Job) := j.target.prime.size+j.index.size+j.width+32
 def output (j : Job) := Lookup.requests j.width [(j.target.prime,j.index)]

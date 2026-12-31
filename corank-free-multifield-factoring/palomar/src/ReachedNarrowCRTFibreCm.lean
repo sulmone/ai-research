@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTSelectionCm
-import ReachedNarrowCRTAddressCm
-import ReachedCRTClassDebitCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTSelectionCm
+public import ReachedNarrowCRTAddressCm
+public import ReachedCRTClassDebitCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateMixedCRTCertificateCm
+import all ReachedCRTCompactCm
+import all ReachedSignedEndpointCm
+
+@[expose] public section
 
 /-! Transfer the fixed public selection to the reached driver output on
 a full endpoint-class fibre. The changing coordinates are the private
@@ -24,7 +31,7 @@ open PrivateMixedDriverTailCm (Ledger)
 open InitialMainSignedLedgerCm (ReachedRow)
 open SparseSequentialProducts (coordinates)
 open SelectedRationalRootsCm (chosen)
-open private table_length from PrivateMixedCRTCertificateCm
+open PrivateMixedCRTCertificateCm (table_length)
 open private returned from ReachedCRTCompactCm
 open private chosenMap from ReachedSignedEndpointCm
 open scoped Classical

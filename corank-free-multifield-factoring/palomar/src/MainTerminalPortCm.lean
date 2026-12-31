@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TerminalRelaxedTrialCm
-import MainTerminalMountCm
-import Wave3GMainTerminalTrial
+module
+
+public import TerminalRelaxedTrialCm
+public import MainTerminalMountCm
+public import Wave3GMainTerminalTrial
+
+@[expose] public section
 
 /-! A reached Main residual opens the ranked terminal trial using the
 field closure already on its parent frame. The serialized request uses

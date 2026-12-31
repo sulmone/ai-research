@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPhysicalAxes
-import Wave3GAncestorBadBudget
-import GaussianContent
+module
+
+public import Wave3GPhysicalAxes
+public import Wave3GAncestorBadBudget
+public import GaussianContent
+import all GaussianContent
+
+public section
 
 noncomputable section
 namespace Wave3GScalarProgression
@@ -23,7 +28,7 @@ private theorem reindex_mean {A B : Type*} (e : B ≃ A) (a : A → ℝ) (b : B 
   simp_rw [weight,score,mul_assoc]
   rw [tsum_mul_left,tsum_mul_left,mul_div_mul_left _ _ K0]
 
-def cofactor {n Q r : ℕ} (f : FieldIncidences.Form (n+2)) (w : ℕ×ℕ) (D : ℤ) (z : ℚ) : ℚ :=
+@[expose] def cofactor {n Q r : ℕ} (f : FieldIncidences.Form (n+2)) (w : ℕ×ℕ) (D : ℤ) (z : ℚ) : ℚ :=
   ((FieldIncidences.evaluation f w:ℚ) +
     ((multiplier Q r w:ℚ)*(w.2:ℚ)^(n+1))*z) / D
 

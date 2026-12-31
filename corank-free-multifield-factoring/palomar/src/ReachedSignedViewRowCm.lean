@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedAtomListFramerCm
-import SignedViewPayloadCm
-import PostPeelSignedArchiveCm
-import ExpandedRadixRecoveryCm
-import BitTapeOrderWord
+module
+
+public import SignedAtomListFramerCm
+public import SignedViewPayloadCm
+public import PostPeelSignedArchiveCm
+public import ExpandedRadixRecoveryCm
+public import BitTapeOrderWord
+import all BitTapeOrderWord
+
+public section
 
 /-! Compile one occupied row of the retained post-peel archive into
 the actual picker record for a resident canonical field ID. -/
@@ -22,12 +27,12 @@ inductive Extra
   | field | unread | tmp | reverse | pending | views
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.field, .unread, .tmp, .reverse, .pending, .views}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := Pair.Port ⊕ Extra
 
-def bank (p : Store Pair.Port Cell) (field unread tmp reverse pending views : List Cell) : Store Tape Cell
+@[expose] def bank (p : Store Pair.Port Cell) (field unread tmp reverse pending views : List Cell) : Store Tape Cell
   | .inl i => p i
   | .inr .field => field
   | .inr .unread => unread
@@ -36,18 +41,18 @@ def bank (p : Store Pair.Port Cell) (field unread tmp reverse pending views : Li
   | .inr .pending => pending
   | .inr .views => views
 
-def start (field unread views : List Cell) :=
+@[expose] def start (field unread views : List Cell) :=
   bank (Pair.setup [] [] [] [.bit true]) field unread [] [] [] views
 
-def frame (r : SignedRow) := Packing.segment (PostPeelSignedArchiveCm.frame r)
-def atoms (field : ℕ) (r : SignedRow) := SignedFieldRowSelectCm.fieldAtoms field r
+@[expose] def frame (r : SignedRow) := Packing.segment (PostPeelSignedArchiveCm.frame r)
+@[expose] def atoms (field : ℕ) (r : SignedRow) := SignedFieldRowSelectCm.fieldAtoms field r
 
 private def projectBody : T :=
   .mk (.snd (.fst (.app (.literal SignedFieldRowSelectCm.program) T.arg))) (.literal (.bit true))
 
 private def project : T := .pair projectBody .nil
 
-def projectSteps (field : ℕ) (r : SignedRow) :=
+@[expose] def projectSteps (field : ℕ) (r : SignedRow) :=
   SignedFieldRowSelectCm.steps field r + 15
 
 private theorem projected (field : ℕ) (r : SignedRow) :
@@ -121,13 +126,13 @@ def load := ((((reader.seq copy).seq reverseKey).seq prependField).seq root)
 def output := ((filter.seq atomsOut).seq orient).seq encode
 def block := load.seq output
 
-def readPrice (r : SignedRow) := 2*TreeIO.width (PostPeelSignedArchiveCm.frame r)+2
-def loadPrice (field : ℕ) (r : SignedRow) :=
+@[expose] def readPrice (r : SignedRow) := 2*TreeIO.width (PostPeelSignedArchiveCm.frame r)+2
+@[expose] def loadPrice (field : ℕ) (r : SignedRow) :=
   readPrice r + 1 + (3*TreeIO.width (num field)+4) + 1 + (TreeIO.width (num field)+1) + 1 +
     (TreeIO.width (num field)+1) + 1 + 1
 
-def view (field : ℕ) (r : SignedRow) := SignedAtomListFramerCm.stream (atoms field r)
-def encoded (field : ℕ) (r : SignedRow) := SignedViewPayloadCm.frame (view field r)
+@[expose] def view (field : ℕ) (r : SignedRow) := SignedAtomListFramerCm.stream (atoms field r)
+@[expose] def encoded (field : ℕ) (r : SignedRow) := SignedViewPayloadCm.frame (view field r)
 
 def filterPrice (field : ℕ) (r : SignedRow) :=
   TreeIO.bill project (SignedFieldRowSelectCm.input field r)

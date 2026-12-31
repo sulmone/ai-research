@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteNonUnitSuperexpCm
-import Wave3GConcreteEarlyFibreBoundCm
-import Wave3GConcreteEarlyFibreSpillCm
-import MainPrivateGenusLimit
-import Wave3GPrivateTenCenteredVisit
+module
+
+public import Wave3GConcreteNonUnitSuperexpCm
+public import Wave3GConcreteEarlyFibreBoundCm
+public import Wave3GConcreteEarlyFibreSpillCm
+public import MainPrivateGenusLimit
+public import Wave3GPrivateTenCenteredVisit
+import all MainPrivateGenusLimit
+
+@[expose] public section
 
 /-! Eventual `(3 / 50) * prob admit` combined spill bound covering both
 non-unit `start` and early-fibre non-unit slots. -/

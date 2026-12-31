@@ -1,4 +1,8 @@
-import TerminalExitCm
+module
+
+public import TerminalExitCm
+
+@[expose] public section
 
 /-! The charged terminal search preserves the mounted raw quota exponent
 at fixed depth. Only the distinct terminal keys multiply that exponent. -/

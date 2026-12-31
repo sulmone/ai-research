@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideEnumeratedReachedPrefixCm
-import WideDirectFixedClockCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideEnumeratedReachedPrefixCm
+public import WideDirectFixedClockCm
+public import Batteries.Tactic.OpenPrivate
+import all WideEnumeratedContextCodecCm
+
+@[expose] public section
 
 /-! Charge the literal plan decoding and numerical context compiler
 for one fixed cofinal plan across variable input sizes. -/

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridMarkedGateCm
-import DescendantRecurrence
+module
+
+public import MainHybridMarkedGateCm
+public import DescendantRecurrence
+import all DescendantRecurrence
+
+@[expose] public section
 
 /-! Erase the exact entered children from the marked Main carrier.
 The clean mask is on the same field and uses its ordinary cofactor. -/

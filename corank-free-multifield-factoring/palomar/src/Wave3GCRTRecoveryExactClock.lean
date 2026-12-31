@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TimedChronologicalRecoveryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import TimedChronologicalRecoveryCm
+public import Batteries.Tactic.OpenPrivate
+import all RationalFromSolvedCm
+public import ReachedRecoverStageCm
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +21,6 @@ set_option maxRecDepth 27000
 set_option maxHeartbeats 4600000
 
 open private RationalFromSolvedCm.noOp from RationalFromSolvedCm
-open private ReachedRecoverStageCm.replyPort ReachedRecoverStageCm.rationalPort from ReachedRecoverStageCm
 
 /-- Charge the already-solved dispatch, one copy of its resident reply,
 the reached signed evaluator, and the physical rational result port. -/

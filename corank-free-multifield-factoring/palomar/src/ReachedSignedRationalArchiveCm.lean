@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedSignedRationalRowCm
-import ReachedSignedViewArchiveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedSignedRationalRowCm
+public import ReachedSignedViewArchiveCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedSignedViewArchiveCm
+
+public section
 
 /-! Build the rational picker view directly from the same sealed
 post-peel rows as the multifield recovery, in their original order. -/
@@ -10,22 +15,22 @@ namespace ReachedSignedRationalArchiveCm
 
 open BitTape BitXCode BitTape.Packing
 open PostPeelSignedArchiveCm (SignedRow)
-open ReachedSignedViewArchiveCm (Tape bank dataAt archiveAt openPrice)
+open ReachedSignedViewArchiveCm (Tape bank dataAt archiveAt openPrice openArchive)
 open ReachedSignedRationalRowCm (source)
-open private openArchive rowLink unreadAt reverseAt orientLink finish from ReachedSignedViewArchiveCm
+open private rowLink unreadAt reverseAt orientLink finish from ReachedSignedViewArchiveCm
 
 set_option maxRecDepth 30000
 set_option maxHeartbeats 5200000
 
-def rows (rs : List SignedRow) := rs.map source
-def payload (rs : List SignedRow) := LedgerSelectedRowsCm.source (ReachedSignedEvaluatorCm.view (rows rs))
-def privateKey := TreeIO.tape (num 0)
+@[expose] def rows (rs : List SignedRow) := rs.map source
+@[expose] def payload (rs : List SignedRow) := LedgerSelectedRowsCm.source (ReachedSignedEvaluatorCm.view (rows rs))
+@[expose] def privateKey := TreeIO.tape (num 0)
 private def lap := rowLink.subcall ReachedSignedRationalRowCm.block
-private def walk := lap.loop unreadAt
+def walk := lap.loop unreadAt
 def block := (openArchive.seq walk).seq finish
 
-def steps (rs : List SignedRow) := (rs.map (fun r => ReachedSignedRationalRowCm.price r+2)).sum+1
-def total (rs : List SignedRow) := openPrice rs+1+steps rs+1+((payload rs).length+1)
+@[expose] def steps (rs : List SignedRow) := (rs.map (fun r => ReachedSignedRationalRowCm.price r+2)).sum+1
+@[expose] def total (rs : List SignedRow) := openPrice rs+1+steps rs+1+((payload rs).length+1)
 
 theorem walked (rs : List SignedRow) (sealed prior : List Cell) :
     walk.Exec (bank (ReachedSignedViewRowCm.start privateKey (PostPeelSignedArchiveCm.stream rs) prior) sealed [])

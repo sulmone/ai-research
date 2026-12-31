@@ -21,11 +21,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+module
 
-import LateAuxiliaryMarkNormalization
-import RetimedWideRootTransferCm
-import LateAuxiliaryWeightedSieve
-import Batteries.Tactic.OpenPrivate
+public import LateAuxiliaryMarkNormalization
+public import RetimedWideRootTransferCm
+public import LateAuxiliaryWeightedSieve
+public import Batteries.Tactic.OpenPrivate
+import all LateAuxiliaryMarkNormalization
+import all LateAuxiliaryWeightedSieve
+
+@[expose] public section
 
 /-! Uniform rational environments under the actual reached root
 mark at the retimed auxiliary degree and cutoff. -/

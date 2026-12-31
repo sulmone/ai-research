@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateClassCallCm
-import BitTapeTreeCubic
+module
+
+public import NumericPrivateClassCallCm
+public import BitTapeTreeCubic
+import all BitTapeTreeCubic
+
+@[expose] public section
 
 /-! The actual class draw and its stopped tape call are subexponential
 in the modulus when the raw-array horizon has subexponential bit width. -/

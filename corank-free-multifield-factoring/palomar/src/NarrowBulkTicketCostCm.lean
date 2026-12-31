@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowTicketMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowTicketMountCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowTicketMountCm
+
+@[expose] public section
 
 /-! Expose the measured bill of the existing label-to-ticket preparation. -/
 noncomputable section

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GModularSourceUpper
-import Wave3GPhysicalFibreTape
-import Wave3GExactBulkScore
-import Wave3GRawOrdinary
+module
+
+public import Wave3GModularSourceUpper
+public import Wave3GPhysicalFibreTape
+public import Wave3GExactBulkScore
+public import Wave3GRawOrdinary
+import all Wave3GFinitePair
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GActivatedSource

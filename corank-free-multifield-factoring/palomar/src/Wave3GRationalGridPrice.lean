@@ -1,9 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GRationalNearGuard
-import FifthChildRationalPopulation
-import AuxiliaryPrintedEndpoint
-import AuxiliaryFieldGeometry
-import OriginalWeightedExcess
+module
+
+public import Wave3GRationalNearGuard
+public import FifthChildRationalPopulation
+public import AuxiliaryPrintedEndpoint
+public import AuxiliaryFieldGeometry
+public import OriginalWeightedExcess
+import all FifthChildRationalPopulation
+import all AuxiliaryPrintedEndpoint
+import all AuxiliaryFieldGeometry
+import all OriginalWeightedExcess
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GRationalGridPrice

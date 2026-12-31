@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedChildLoss
-import MainRoutedEarlyExcess
+module
+
+public import Wave3GMainRetimedChildLoss
+public import MainRoutedEarlyExcess
+import all MainRoutedEarlyExcess
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedLoadDebit
@@ -13,7 +18,7 @@ open scoped Classical Topology BigOperators
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 15500
 
-private def sampler (N : ℕ) (B : ℚ) (large : 64 ≤ N.size) : Sampler := by
+def sampler (N : ℕ) (B : ℚ) (large : 64 ≤ N.size) : Sampler := by
   let j := N.size
   let σ := sigma N B
   have sp := sigma_pos B large

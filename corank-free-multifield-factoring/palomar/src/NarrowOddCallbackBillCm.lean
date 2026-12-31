@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHistoryCallbackCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddHistoryCallbackCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowOddHistoryCallbackCm
+
+@[expose] public section
 
 /-! The original odd callback's producer, multiarchive search, exact
 cleanup and scratch sweep have additive measured work. -/

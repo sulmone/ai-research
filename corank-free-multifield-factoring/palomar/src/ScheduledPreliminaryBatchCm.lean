@@ -1,10 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalClockedBatchCm
-import ScheduledNativeClockCm
-import BitTapePrePrice
-import BitTapeQuotaTransfer
-import BitYProbability
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalClockedBatchCm
+public import ScheduledNativeClockCm
+public import BitTapePrePrice
+public import BitTapeQuotaTransfer
+public import BitYProbability
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePrePrice
+import all BitTapeQuotaTransfer
+import all BitYProbability
+public import PanelRetryClosureCm
+import all PanelRetryClosureCm
+
+public section
 
 /-! Reuse the printed preliminary's reached physical trace on the
 cofinal packed index and actual Cm countdown. -/
@@ -40,7 +49,7 @@ private def out (N k : ℕ) (w : Stream) := (finish N k w).choose
 
 private def coins (N k : ℕ) (w : Stream) := (finish N k w).choose_spec.choose
 
-def scale (N k : ℕ) :=
+@[expose] def scale (N k : ℕ) :=
   100*(N.size+(generator.index k N).size+(cutoff k N).size+2)^2
 
 private theorem scale_small : Small BitYParameters.width (fun q=>scale q.N q.k) := by

@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcretePhaseDefsCm
-import Wave3GPhaseFaultsCm
-import Wave3GRealizedCRTViewCm
-import Wave3GActualStoreCm
+module
+
+public import Wave3GConcretePhaseDefsCm
+public import Wave3GPhaseFaultsCm
+public import Wave3GRealizedCRTViewCm
+public import Wave3GActualStoreCm
+
+@[expose] public section
 
 /-! Reduces `Wave3GFloorDataCm.FloorData` (with zero `sorry`) to an `AdmittedSetup`
 together with the four pre-reconstruction phase bounds and the golden-path

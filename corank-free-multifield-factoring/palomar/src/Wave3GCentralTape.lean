@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorMass
-import AuxiliaryActualRootLaw
+module
+
+public import Wave3GAncestorMass
+public import AuxiliaryActualRootLaw
+import all AuxiliaryActualRootLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GCentralTape

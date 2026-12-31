@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: MIT -/
 /- Portions adapted from the Brown formalization, Copyright (c) 2026 Adam Brown. -/
-import MainTenSourceRankCm
-import MainHybridMarkedDebitCm
-import MainTenCounterBudgetCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourceRankCm
+public import MainHybridMarkedDebitCm
+public import MainTenCounterBudgetCm
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridMarkedDebitCm
+
+@[expose] public section
 
 /-! The real unmarked Main root charges the padded congruence rank,
 complete rational and algebraic reports, and the reached child suffix. -/

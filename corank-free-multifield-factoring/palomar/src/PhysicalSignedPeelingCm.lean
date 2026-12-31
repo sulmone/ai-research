@@ -1,8 +1,16 @@
-import SignedPeelingSubstitutionCm
-import BitYReconstructArith
-import BitYReconstructEntry
-import BitTapePrivateLog
-import BitYTrie
+module
+
+public import SignedPeelingSubstitutionCm
+public import BitYReconstructArith
+public import BitYReconstructEntry
+public import BitTapePrivateLog
+public import BitYTrie
+import all BitYReconstructArith
+import all BitYReconstructEntry
+import all BitTapePrivateLog
+import all BitYTrie
+
+public section
 
 /-! Apply one reached ordered substitution to a physical signed row.
 Retain its row identity and ordinal before any radix parity reduction. -/
@@ -23,17 +31,17 @@ structure StampedAtom where
   ordinal : ℕ
   atom : MainInternalRequestLoop.Atom
 
-def atomTree (a : StampedAtom) : T :=
+@[expose] def atomTree (a : StampedAtom) : T :=
   .pair (num a.field) (.pair (num a.ordinal) (BitTape.Private.Log.atomTree a.atom))
 
-def label {Atom : Type} (encode : Atom → T) : Key Atom → T
+@[expose] def label {Atom : Type} (encode : Atom → T) : Key Atom → T
   | .inl k => .pair (.bit false) (.pair (num (LiteralPublicRational.code k)) (keyTree k))
   | .inr a => .pair (.bit true) (encode a)
 
-def entryTree {Atom : Type} (encode : Atom → T) (e : Entry Atom) : T :=
+@[expose] def entryTree {Atom : Type} (encode : Atom → T) (e : Entry Atom) : T :=
   .pair (label encode e.1) (integer e.2)
 
-def wordTree {Atom : Type} (encode : Atom → T) (es : List (Entry Atom)) : T :=
+@[expose] def wordTree {Atom : Type} (encode : Atom → T) (es : List (Entry Atom)) : T :=
   listTree (entryTree encode) es
 
 structure Row (Atom : Type) where
@@ -41,12 +49,12 @@ structure Row (Atom : Type) where
   ordinal : ℕ
   entries : List (Entry Atom)
 
-def Row.identity {Atom : Type} (r : Row Atom) : T := .pair (num r.row) (num r.ordinal)
+@[expose] def Row.identity {Atom : Type} (r : Row Atom) : T := .pair (num r.row) (num r.ordinal)
 
-def Row.tree {Atom : Type} (r : Row Atom) (encode : Atom → T) : T :=
+@[expose] def Row.tree {Atom : Type} (r : Row Atom) (encode : Atom → T) : T :=
   .pair r.identity (wordTree encode r.entries)
 
-def Row.after {Atom : Type} (r : Row Atom) (key : RationalKey) (word : List (Entry Atom)) : Row Atom :=
+@[expose] def Row.after {Atom : Type} (r : Row Atom) (key : RationalKey) (word : List (Entry Atom)) : Row Atom :=
   ⟨r.row, r.ordinal, substitute key word r.entries⟩
 
 private def scaleAppend : T :=
@@ -57,7 +65,7 @@ private def scaleAppend : T :=
   let rest := T.app .self (es.snd.mk after)
   .branch es after (current.mk rest)
 
-def scaleFee {Atom : Type} (n : ℤ) : List (Entry Atom) → ℕ
+@[expose] def scaleFee {Atom : Type} (n : ℤ) : List (Entry Atom) → ℕ
   | [] => 8
   | e::es => scaleFee n es + BitYArithmetic.intMulCost e.2.natAbs.size n.natAbs.size + 35
 
@@ -91,7 +99,7 @@ private def substituteBody : T :=
 private def config {Atom : Type} (encode : Atom → T) (key : RationalKey) (word : List (Entry Atom)) : T :=
   .pair (num (LiteralPublicRational.code key)) (wordTree encode word)
 
-def substitutionFee {Atom : Type} (key : RationalKey) (word : List (Entry Atom)) : List (Entry Atom) → ℕ
+@[expose] def substitutionFee {Atom : Type} (key : RationalKey) (word : List (Entry Atom)) : List (Entry Atom) → ℕ
   | [] => 8
   | (.inl candidate,n)::es =>
     substitutionFee key word es + 76 * min (LiteralPublicRational.code key).size
@@ -181,7 +189,7 @@ theorem physical {Atom : Type} (encode : Atom → T) (key : RationalKey) (word :
   TreeIO.one (counted encode key word row)
 
 theorem identity_preserved {Atom : Type} (key : RationalKey) (word : List (Entry Atom)) (row : Row Atom) :
-    (row.after key word).identity = row.identity := rfl
+    (row.after key word).identity = row.identity := by rfl
 
 theorem value_preserved {Atom G : Type} [CommGroup G] (read : Key Atom → G)
     (key : RationalKey) (word : List (Entry Atom)) (row : Row Atom)
@@ -190,7 +198,7 @@ theorem value_preserved {Atom G : Type} [CommGroup G] (read : Key Atom → G)
       SignedPeelingSubstitutionCm.value read row.entries :=
   SignedPeelingSubstitutionCm.preserve_value read key word row.entries reached
 
-def parityWeight {Atom : Type} (code : Key Atom → ℕ) (key : Key Atom) (word : List (Entry Atom)) : ZMod 2 :=
+@[expose] def parityWeight {Atom : Type} (code : Key Atom → ℕ) (key : Key Atom) (word : List (Entry Atom)) : ZMod 2 :=
   SparseParityRuns.weight code key (word.map fun e => (e.1,(e.2 : ZMod 2)))
 
 theorem scaled_parity {Atom : Type} (code : Key Atom → ℕ) (key : Key Atom) (word : List (Entry Atom)) (n : ℤ) :
@@ -203,7 +211,7 @@ theorem scaled_parity {Atom : Type} (code : Key Atom → ℕ) (key : Key Atom) (
     rw [ih, add_mul]
     by_cases h : code e.1 = code key <;> simp [h]
 
-def dictionaryInput {Atom : Type} (encode : Atom → T) (key : RationalKey) (dictionary : T) (row : Row Atom) :=
+@[expose] def dictionaryInput {Atom : Type} (encode : Atom → T) (key : RationalKey) (dictionary : T) (row : Row Atom) :=
   T.pair (.pair (num (LiteralPublicRational.code key)) dictionary) (row.tree encode)
 
 private def findWord : T :=
@@ -222,7 +230,7 @@ def dictionaryProgram : T := .pair lookupBody .nil
 
 def dictionaryBlock := TreeIO.body dictionaryProgram
 
-def dictionaryFee {Atom : Type} (key : RationalKey) (word : List (Entry Atom)) (row : Row Atom) :=
+@[expose] def dictionaryFee {Atom : Type} (key : RationalKey) (word : List (Entry Atom)) (row : Row Atom) :=
   substitutionFee key word row.entries + 22*(LiteralPublicRational.code key).size + 60
 
 private theorem found_word {Atom : Type} (encode : Atom → T) (key : RationalKey) (dictionary : T)

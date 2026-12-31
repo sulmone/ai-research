@@ -1,10 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveExcessCm
-import Wave3GMainRetimedScalarTape
-import Batteries.Tactic.OpenPrivate
-import MainMarkedEarlyOctaveFarCm
-import MainMarkedEarlyOctavePositiveCm
-import MainMarkedEarlyOctaveProxyCm
+module
+
+public import MainMarkedOctaveExcessCm
+public import Wave3GMainRetimedScalarTape
+public import Batteries.Tactic.OpenPrivate
+public import MainMarkedEarlyOctaveFarCm
+public import MainMarkedEarlyOctavePositiveCm
+public import MainMarkedEarlyOctaveProxyCm
+import all Wave3GMainRetimedScalarTape
+
+@[expose] public section
 
 /-! The actual marked Main octave has its positive first moment
 and its signed residual square on the original completed word. -/

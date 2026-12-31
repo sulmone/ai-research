@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteFibreAllCompleteCm
-import ReachedCRTCompactCm
-import KalaiCompositeAmbient
+module
+
+public import Wave3GConcreteFibreAllCompleteCm
+public import ReachedCRTCompactCm
+public import KalaiCompositeAmbient
+import all KalaiCompositeAmbient
+
+@[expose] public section
 
 /-! Bridge: combine the concrete-fibre completeness theorem with the spill
 reduction to obtain, for every fibre point, a complete target screen reading

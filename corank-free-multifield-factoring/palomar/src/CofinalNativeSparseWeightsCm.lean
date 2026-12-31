@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedMixedLedgerCm
+module
+
+public import ReachedMixedLedgerCm
+import all ReachedMixedLedgerCm
+
+@[expose] public section
 
 /-! Relate the numeric post-peel sparse flags to the weight of the
 actual typed Main, wide and narrow parity callback. -/

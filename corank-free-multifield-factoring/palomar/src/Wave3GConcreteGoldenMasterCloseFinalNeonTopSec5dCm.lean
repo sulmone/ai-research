@@ -1,6 +1,30 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5cCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5cCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalNativePrivateLandingCm
+public import MainTerminalSurveyFormatCm
+import all MainTerminalSurveyFormatCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+import all CofinalPostNarrowRecipeSlotsCm
+import all CofinalWideFirstHistoryCm
+import all CofinalNativeMixedReachedCm
+import all CofinalCRTResidentContextsCm
+import all CofinalPostNarrowArchiveCm
+import all PrivateMixedDriverTailCm
+import all WideActualFreshSetupGeometryCm
+import all WideLiteralFreshSeedCm
+import all WideEnumeratedSetupReceiptCm
+import all FreshSeedMountCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all CofinalOddNarrowRunCm
+import all Wave3GConcreteGoldenOddNarrowReachCm
+import all NarrowWideFactorMountCm
+import all CorrectedBandTargetQueueCm
+
+public section
 
 /-! Section 5d of `TopHelperCm`:
 `buildFibreReplayAndMemberPackage` — constructs per-fibre `ConcreteFibreReplayDataFixedSplit`
@@ -100,7 +124,7 @@ open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5Cm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5bCm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5cCm
 
-open private searchStart from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart)
 open private frameFast from MainTerminalSurveyFormatCm
 open private publicOrPrivate from CofinalWinningDriverCm
 
@@ -108,7 +132,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 24000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -1361,7 +1385,7 @@ theorem buildFibreReplayAndMemberPackage
       ((setupOut.groupedPool.aTailGrp.length + 3).size + (16 * atomW + 60) + probeCntCap +
         probeCntCap * probePrimeSzCap + 3) ^ MainTerminalCharacterCm.selectedOutExp +
       ((16 * atomW + 60) + (setupOut.groupedPool.aTailGrp.length + 3).size + probeCntCap + 3) ^
-        BitYSeed.exp frameFast +
+        Wave3GConcreteGoldenMasterCloseWorkCm.mainFrameFastExp +
       525 * maxExpFinal.size + 220
     -- Build Stage-4 mirrored port invariants on `postScan2MirroredStore dT A.rowCount accCount`
     have hBlanksT := hMirStoreSt1Eq ▸ postScan2MirroredStore_all_stage4_blanks (source privateRates kClock pos)
@@ -1883,7 +1907,7 @@ theorem buildFibreReplayAndMemberPackage
       report := A.narSum.report
       narArchCap := narArchCap
       narFrmCap := narFrmCap
-      hNarCapsEq := ⟨rfl, rfl⟩
+      hNarCapsEq := by exact ⟨rfl, rfl⟩
       hNarWorkLe := hNarWorkLeT
       hNarCounts := ⟨hItemsLenAll, hMultisLenAll.1, hMultisLenAll.2,
         A.hNarReportLen.le.trans (by rw [← hDTfirst, ← hDTlater]; exact hMultisLenAll.1),

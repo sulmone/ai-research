@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSourceRepliesCm
-import BitTapePackFast
+module
+
+public import NarrowSourceRepliesCm
+public import BitTapePackFast
+import all BitTapePackFast
+
+public section
 
 /-! Read one target's matched source replies in order. Keep its first
 complete pair and preserve the original source and bulk trees. -/
@@ -15,7 +20,7 @@ open scoped Classical
 set_option maxRecDepth 28000
 set_option maxHeartbeats 4100000
 
-def choose (old : T) (x : Item) : T :=
+@[expose] def choose (old : T) (x : Item) : T :=
   match old with
   | .nil => x.reply
   | .pair a b => .pair a b
@@ -24,7 +29,7 @@ private theorem chosen_pair (old : T) (x : Item) (h : old≠.nil) : choose old x
   cases old with
   | nil => exact (h rfl).elim
   | pair a b => rfl
-def first (xs : List Item) (old : T) : T := xs.foldl choose old
+@[expose] def first (xs : List Item) (old : T) : T := xs.foldl choose old
 
 private def out (x : T) := ((T.literal .nil).mk x).mk (.literal (.bit false))
 private def body : T := .branch T.arg.snd (out T.arg.fst) (out T.arg.snd)

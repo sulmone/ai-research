@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedAxisShape
-import RetimedWideOrdinaryGeometryCm
-import RetimedWideScalarBoxCm
-import AuxiliaryCroppedDensity
+module
+
+public import Wave3GMainRetimedAxisShape
+public import RetimedWideOrdinaryGeometryCm
+public import RetimedWideScalarBoxCm
+public import AuxiliaryCroppedDensity
+import all AuxiliaryCroppedDensity
+
+@[expose] public section
 
 /-! Pay the ordinary cropped-cell calibration at the actual wide
 smoothness cutoff. Ordinary requests use the sole auxiliary divisor
@@ -77,7 +82,7 @@ theorem at_site (rh : RiemannHypothesis) {B W Yc dc K : ℝ}
   have rootPos : 0<rootScale N := by
     have b := (le_max_right (2*W+3) (Yc+1)).trans rootLarge
     linarith only [b,yp]
-  have pcap : log (1:ℝ) ≤ K*H N := by rw [log_one]; positivity
+  have pcap : log ((1:ℕ):ℝ) ≤ K*H N := by rw [Nat.cast_one, log_one]; positivity
   obtain ⟨Xpos,Tpos,hN,_,_,_,_,_,_,long⟩ := box q h b 1 t qp qOne hp hL hU bL bU t0 t1 qcap pcap
   simp only [Nat.cast_one, div_one] at Xpos long
   change 0 < X at Xpos

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AddressPoolCm
+module
+
+public import AddressPoolCm
+
+public section
 
 /-! Reload the original address reader before each auxiliary field.
 Each round draws one address and one coefficient packet from the unread
@@ -16,22 +20,22 @@ set_option maxRecDepth 26000
 abbrev Slot := LiveSharedPoolCm.Tape
 abbrev Tape := Slot ⊕ (Bool ⊕ Bool)
 
-def header : Tape := .inr (.inl false)
-def seed : Tape := .inr (.inl true)
-def counter : Tape := .inr (.inr false)
-def ledger : Tape := .inr (.inr true)
-def archive : Slot := .inr (some true)
+@[expose] def header : Tape := .inr (.inl false)
+@[expose] def seed : Tape := .inr (.inl true)
+@[expose] def counter : Tape := .inr (.inr false)
+@[expose] def ledger : Tape := .inr (.inr true)
+@[expose] def archive : Slot := .inr (some true)
 
-def bank (m : Store Slot Cell) (h config : List Cell) (n : ℕ) (rows : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store Slot Cell) (h config : List Cell) (n : ℕ) (rows : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr (.inl false) => h
   | .inr (.inl true) => config
   | .inr (.inr false) => Arena.tally n
   | .inr (.inr true) => rows
 
-def idle (h config : List Cell) (n : ℕ) (rows : List Cell) := bank (fun _ => []) h config n rows
+@[expose] def idle (h config : List Cell) (n : ℕ) (rows : List Cell) := bank (fun _ => []) h config n rows
 
-def active (h config : List Cell) : Store Slot Cell
+@[expose] def active (h config : List Cell) : Store Slot Cell
   | .inl i => Pair.setup h [] [] [.bit true] i
   | .inr none => Arena.tally 1
   | .inr (some false) => config
@@ -76,8 +80,8 @@ def save := ((archiveLink.subcall Cat.block).seq (Sweep.program keep)).seq (Orde
 def round := (load.draw.seq (slotLink.drawSub AddressPoolCm.block)).seq save.draw
 def block := round.again counter
 
-def loadFee (h config : List Cell) := 3*h.length + 4 + 1 + (3*config.length + 4) + 1 + 1
-def saveFee (entry : List Cell) (room : ℕ) := 2*entry.length + 2 + 1 + (room + 1) + 1 + 1
+@[expose] def loadFee (h config : List Cell) := 3*h.length + 4 + 1 + (3*config.length + 4) + 1 + 1
+@[expose] def saveFee (entry : List Cell) (room : ℕ) := 2*entry.length + 2 + 1 + (room + 1) + 1 + 1
 
 theorem loaded (h config : List Cell) (n : ℕ) (rows : List Cell) :
     load.Exec (idle h config n rows) (bank (active h config) h config n rows) (loadFee h config) := by
@@ -109,7 +113,7 @@ theorem loaded (h config : List Cell) (n : ℕ) (rows : List Cell) :
     · cases b <;> rfl
   exact (hDone.seq sDone).seq marks
 
-def emptied (m : Store Slot Cell) : Store Slot Cell
+@[expose] def emptied (m : Store Slot Cell) : Store Slot Cell
   | .inr (some true) => []
   | i => m i
 

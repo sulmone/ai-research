@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveFieldCm
+module
+
+public import MainMarkedOctaveFieldCm
+
+@[expose] public section
 
 /-! Price the finite sum of actual complete bands before the
 harmonic sum over entering child primes. -/

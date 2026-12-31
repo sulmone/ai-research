@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourcePrimeBudget
-import Wave3GTerminalNorm
-import SharedRootDrawCm
+module
+
+public import Wave3GSourcePrimeBudget
+public import Wave3GTerminalNorm
+public import SharedRootDrawCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceTagCap

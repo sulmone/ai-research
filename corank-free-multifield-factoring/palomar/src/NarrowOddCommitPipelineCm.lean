@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddLedgerCommitCm
+module
+
+public import NarrowOddLedgerCommitCm
+import all NarrowOddCertificateCommitCm
+
+public section
 
 /-! The actual odd selection and both ledger updates share one reached
 certificate tape. The paid no-match branch writes neither ledger. -/
@@ -26,10 +31,10 @@ private def selectLink : Link Walk.Port Tape :=
 
 def block := (selectLink.subcall NarrowOddLiveCommitCm.block).seq NarrowOddLedgerCommitCm.block
 
-def initial (s : Request) (hits : List Archive) (book : T) (ledger keys : List Cell) :=
+@[expose] def initial (s : Request) (hits : List Archive) (book : T) (ledger keys : List Cell) :=
   bank (Walk.place (NarrowOddHitSelectCm.stream hits) (input s) []) [] (tape book) ledger keys
 
-def Fits (s : Request) (hits : List Archive) (W M B : ℕ) :=
+@[expose] def Fits (s : Request) (hits : List Archive) (W M B : ℕ) :=
   (∀ e∈terms s,e.1.size ≤ W) ∧ ScanFits M s.archive (wanted s) (start s) hits ∧
     NarrowOddCertificateCommitCm.CollectFits B s.archive (wanted s) (found s hits) [] (chosen s hits)
 

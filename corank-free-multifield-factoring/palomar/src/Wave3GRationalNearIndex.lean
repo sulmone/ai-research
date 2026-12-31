@@ -1,8 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryCroppedDensity
-import AuxiliaryFieldGeometry
-import OriginalUniformSignedScales
-import FifthOwnRationalPopulation
+module
+
+public import AuxiliaryCroppedDensity
+public import AuxiliaryFieldGeometry
+public import OriginalUniformSignedScales
+public import FifthOwnRationalPopulation
+import all AuxiliaryCroppedDensity
+import all AuxiliaryFieldGeometry
+import all OriginalUniformSignedScales
+import all FifthOwnRationalPopulation
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GRationalNearIndex

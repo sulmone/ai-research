@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripTranscriptCm
+module
+
+public import NarrowGroupedStripTranscriptCm
+import all NarrowCarrierRankWalkCm
+
+@[expose] public section
 
 /-! A full physical census still inspects every rational rank. After
 the retaining counter reaches zero, project unused accepted replies

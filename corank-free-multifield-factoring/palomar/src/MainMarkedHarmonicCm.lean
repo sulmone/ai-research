@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctavePricedCm
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import MainMarkedOctavePricedCm
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-! Pay the actual finite child-prime harmonic sum inside a Main
 cutoff and absorb its fixed polynomial factor in the step price. -/

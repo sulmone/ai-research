@@ -1,5 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenRows32
+module
+
+public import Wave3GPrivateTenRows32
+import all Wave3GPrivateTenBalanced
+import all Wave3GPrivateTenMask
+import all MainPrivateScreenRepresented
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenCovered

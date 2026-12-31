@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedLevelGeometryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedLevelGeometryCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedLevelGeometryCm
+import all MainRetimedPlanRateCm
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The corrected reserve keeps the reached fast scanner and the
 ordinary report prices within the same aggregate Main fare. -/

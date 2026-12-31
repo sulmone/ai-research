@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenCenteredVisit
-import FifthOwnRationalPopulation
-import IntegerInputScales
+module
+
+public import Wave3GPrivateTenCenteredVisit
+public import FifthOwnRationalPopulation
+public import IntegerInputScales
+import all FifthOwnRationalPopulation
+import all IntegerInputScales
+
+@[expose] public section
 
 /-! Eventual exponential bound `(raw N Bpriv ζ : ℝ) ≤ exp (3 * H N)`. -/
 noncomputable section

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowAddressRunsCm
-import NarrowPaidGroupCm
+module
+
+public import NarrowAddressRunsCm
+public import NarrowPaidGroupCm
+import all NarrowPaidGroupCm
+import all NarrowGroupSliceCm
+
+public section
 
 /-! Traverse the reached address groups. Each group gets one capped
 rational census and the field-specific algebraic sweeps that reuse it. -/
@@ -26,13 +32,13 @@ abbrev Tape := Slice ⊕ Paid
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (left : Store Slice Cell) (right : Store Paid Cell) : Store Tape Cell :=
+@[expose] def bank (left : Store Slice Cell) (right : Store Paid Cell) : Store Tape Cell :=
   Sum.elim left right
 
-def more : Tape := .inl .pending
-def output : Tape := .inr NarrowCensusFieldsCm.archivesAt
+@[expose] def more : Tape := .inl .pending
+@[expose] def output : Tape := .inr NarrowCensusFieldsCm.archivesAt
 
-def start (pending prior : List Cell) : Store Tape Cell :=
+@[expose] def start (pending prior : List Cell) : Store Tape Cell :=
   bank (NarrowGroupSliceCm.bank pending [] [] []) (idle (fun _=>[]) [] prior)
 
 private def slice := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -48,7 +54,7 @@ private def jobs := Block.move (.inl .jobs : Tape) jobsAt (by nofun)
 private def activate := Order.Control.one (fun (_ : View Tape Cell) i =>
   if i=seedFlag then .push (.bit true) else .stay)
 
-private def preserve (i : Tape) := decide (i=more ∨ i=output)
+@[expose] def preserve (i : Tape) := decide (i=more ∨ i=output)
 
 private def clean := Sweep.program preserve
 
@@ -58,7 +64,7 @@ def lap (entry : T) (bulk : Bool) :=
 
 def block (entry : T) (bulk : Bool) := (lap entry bulk).again more
 
-def fee {N : ℕ} (ctx : T) (R : Request N) (cap localFare : ℕ) (fields : List T) (work clearCap : ℕ) :=
+@[expose] def fee {N : ℕ} (ctx : T) (R : Request N) (cap localFare : ℕ) (fields : List T) (work clearCap : ℕ) :=
   NarrowGroupSliceCm.cost (NarrowCensusStartCm.input ctx R cap) fields+1+
     (4*(tape (NarrowCensusStartCm.input ctx R cap)).length+7)+1+
     (4*(batch id fields).length+7)+1+1+1+
@@ -166,7 +172,7 @@ theorem one {N : ℕ} {entry ctx : T} {R : Request N} {bulk : Bool} {cap localFa
 
 open NarrowAddressRunsCm (Group requests)
 
-private def workStore {N : ℕ} (g : Group N) (spare : ℕ) (answers : List (Option (T×T)))
+@[expose] def workStore {N : ℕ} (g : Group N) (spare : ℕ) (answers : List (Option (T×T)))
     (read : List (List T)) (pending prior : List Cell) : Store Tape Cell :=
   bank (NarrowGroupSliceCm.bank pending [] [] [])
     (idle (storage (header (Trial.request g.head.ctx g.head.request) (fuel g.head.request.s) 0 spare)

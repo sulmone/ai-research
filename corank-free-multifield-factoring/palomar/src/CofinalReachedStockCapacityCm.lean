@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNarrowPairCapacityCm
-import CofinalMainPrivateRowsCm
+module
+
+public import CofinalNarrowPairCapacityCm
+public import CofinalMainPrivateRowsCm
+
+@[expose] public section
 
 /-! The measured radix boot inherits bounds from the same capped
 private visits, chronological Main replies and completed certificates

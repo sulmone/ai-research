@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTRecoveryResidency
-import Wave3GCRTRecoveryExactClock
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GCRTRecoveryResidency
+public import Wave3GCRTRecoveryExactClock
+public import Batteries.Tactic.OpenPrivate
+public import MultiFieldFoldCm
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +17,6 @@ open BitTape.Order.Stream (words)
 open MainInternalChildLoop (Outcome)
 open Wave3GCRTItineraryVolumeClock (rowFee itinerary_exact)
 open Wave3GCRTRecoveryExactClock (fieldWork)
-open private MultiFieldFoldCm.advanceCost from MultiFieldFoldCm
 
 set_option maxRecDepth 26000
 

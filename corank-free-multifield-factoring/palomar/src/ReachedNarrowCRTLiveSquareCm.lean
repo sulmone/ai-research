@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTFieldProductsCm
-import ReachedNarrowCRTNormCm
-import InitialMainSignedValueCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTFieldProductsCm
+public import ReachedNarrowCRTNormCm
+public import InitialMainSignedValueCm
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
 
 /-! Recover the exact reference norm square from the signed words
 selected by the native sparse reply and the actual resident field packets. -/

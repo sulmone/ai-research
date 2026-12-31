@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedUniformCleanRecognizableCm
-import MainHybridMarkedCloseCm
+module
+
+public import MainMarkedUniformCleanRecognizableCm
+public import MainHybridMarkedCloseCm
+
+@[expose] public section
 
 /-! The actual regular Main reader may use a smaller clean set:
 erase both failing descendants and the exceptional prime labels

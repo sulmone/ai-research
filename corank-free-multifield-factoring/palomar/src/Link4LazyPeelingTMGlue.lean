@@ -1,9 +1,17 @@
-import BitTapeMerge
-import BitTapeOrder
-import BitTapeRadix
-import InterleavedPivotDAG
-import SparseFiniteSolver
-import UpperTriangularPigeonhole
+module
+
+public import BitTapeMerge
+public import BitTapeOrder
+public import BitTapeRadix
+public import InterleavedPivotDAG
+public import SparseFiniteSolver
+public import UpperTriangularPigeonhole
+import all BitTapeMerge
+import all BitTapeOrder
+import all BitTapeRadix
+import all SparseFiniteSolver
+
+@[expose] public section
 
 /-! The demand set, merge run and pivot ordering for one band.
 The natural keys encode ideal addresses (field, pool, prime, root).

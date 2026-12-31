@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedPublicBlockReaderCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedPublicBlockReaderCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedPublicBlockReaderCm
+
+@[expose] public section
 
 /-! Read back a successful bounded public observation as a native draw
 trace. Its terminal store includes the auxiliary tapes of the rule. -/

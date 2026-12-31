@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourceGuardPrice
+module
+
+public import Wave3GSourceGuardPrice
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceMultiplicityRate

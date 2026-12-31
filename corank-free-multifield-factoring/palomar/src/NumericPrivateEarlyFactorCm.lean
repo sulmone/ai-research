@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import OriginalScheduledPrivateCm
-import PrivateEarlyDispatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import OriginalScheduledPrivateCm
+public import PrivateEarlyDispatchCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericPrivateEntryCm
+import all PlannedPrivateEntryCm
+import all ScheduledPrivateFactorCm
+
+@[expose] public section
 
 /-! Preserve and publish the factor found on the actual numerical private
 archive. The early branch keeps the fair suffix and skips the archive cap. -/
@@ -31,7 +38,7 @@ def state (q : Query) (knobs probe rest : T) (I : Reduced q.N) (d : ℕ)
 
 theorem selected (q : Query) (knobs probe rest : T) (I : Reduced q.N) (d : ℕ)
     (kept : List TenScreenPrivateParityCm.Row) (publicState : Store Compact.Stack Cell) :
-    PrivateEarlyDispatchCm.found (peek (state q knobs probe rest I d kept publicState)) = true := rfl
+    PrivateEarlyDispatchCm.found (peek (state q knobs probe rest I d kept publicState)) = true := by rfl
 
 theorem entry (q : Query) (knobs probe rest : T) (I : Reduced q.N) (d : ℕ)
     (kept : List TenScreenPrivateParityCm.Row) (publicState : Store Compact.Stack Cell)

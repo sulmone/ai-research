@@ -1,4 +1,8 @@
-import RetimedMainCallbackCm
+module
+
+public import RetimedMainCallbackCm
+
+@[expose] public section
 
 /-! Replay Brown's physical private request encoder on the retimed root and
 internal frame blobs. The encoder keeps the same resident field key. -/

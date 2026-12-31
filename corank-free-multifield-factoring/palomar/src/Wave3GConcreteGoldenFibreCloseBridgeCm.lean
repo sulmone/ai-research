@@ -1,12 +1,38 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenFibreMemberCm
-import Wave3GConcreteGoldenStage4ViewBridgeCm
-import Wave3GConcreteGoldenWideExecBridgeCm
-import Wave3GConcreteGoldenStage1BridgeCm
-import Wave3GConcreteGoldenOddNarrowReachCm
-import Wave3GConcreteGoldenPostScan2WorkCm
-import Wave3GConcreteGoldenDriverWorkCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenFibreMemberCm
+public import Wave3GConcreteGoldenStage4ViewBridgeCm
+public import Wave3GConcreteGoldenWideExecBridgeCm
+public import Wave3GConcreteGoldenStage1BridgeCm
+public import Wave3GConcreteGoldenOddNarrowReachCm
+public import Wave3GConcreteGoldenPostScan2WorkCm
+public import Wave3GConcreteGoldenDriverWorkCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalWinningMixedCm
+import all CofinalWinningMixedCm
+public import CofinalDriverLayoutCm
+import all CofinalDriverLayoutCm
+public import CofinalWinningRecoveryBootCm
+public import CofinalMixedEndLiveCm
+import all CofinalMixedEndLiveCm
+public import PrivateMixedErasureDriverCm
+import all PrivateMixedErasureDriverCm
+public import PrivateMixedRecoveryTailCm
+import all PrivateMixedRecoveryTailCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all CofinalWinningDriverCm
+import all CofinalOddNarrowRunCm
+import all PrivateThenSetupCm
+import all Wave3GConcreteGoldenOddNarrowReachCm
+import all RelaxedTerminalReaderCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+
+public section
 
 /-! Turn-key Stage-3-to-Stage-4 fibre closure bridge:
 1. Evaluates EVERY port of `mMix := fun p => (CofinalMixedInstallExecCm.installed flds uIn) (.inl p)`
@@ -87,23 +113,24 @@ open Wave3GConcreteGoldenFibreMemberCm
   (narrowScan2Store stage4TotalStagesWorkCap landingBill_stage4TotalStagesWork_le_cap
    FibreReplayMemberInputs
    buildExactMemberStage4Inputs_for_fibre buildExactMemberStage4Inputs_anchorLedgerEq)
-open private pairAt callAt contextLink contextPort bootLink bootPort residentLink from CofinalWinningMixedCm
+open CofinalWinningMixedCm (pairAt callAt)
+open private contextLink contextPort bootLink bootPort residentLink from CofinalWinningMixedCm
 open private shared from CofinalDriverLayoutCm
-open private publicAt from CofinalWinningRecoveryBootCm
+open CofinalWinningRecoveryBootCm (publicAt)
 open private raw_end from CofinalMixedEndLiveCm
-open private start producer from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (start)
+open private producer from PrivateMixedErasureDriverCm
 open private rationalAt scalarAt recipeAt productAt from PrivateMixedRecoveryTailCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest)
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40500
-set_option maxHeartbeats 1400000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 180000
 set_option linter.style.haveILetI false
 
@@ -362,7 +389,7 @@ theorem installed_raw_contexts (s : Store Full Cell) (x : CofinalMixedInstallExe
     rfl
 
 /-- List of the 22 `Tape` ports written by `CofinalMixedInstallExecCm.installed`. -/
-def installedWrittenPorts : List Tape :=
+@[expose] def installedWrittenPorts : List Tape :=
   [CofinalPostNarrowRulesCm.mixedAt,
    CofinalPostNarrowRecipeSlotsCm.recipeContext,
    CofinalCRTResidentContextsCm.rationalHeader,
@@ -458,7 +485,7 @@ private theorem mark_raw_zero (st : BitTape.Pipeline.Stack) :
     | _ => rfl
 
 /-- Helper: `Tape` port for a `InitialMainSignedLedgerCm.Port` inside the driver store. -/
-def signedTapePort (sp : InitialMainSignedLedgerCm.Port) : Tape :=
+@[expose] def signedTapePort (sp : InitialMainSignedLedgerCm.Port) : Tape :=
   CofinalPrepareReceiptsCm.recoveryAt (.inr (.inr (PrivateMixedDriverTailCm.liveAt (.inl (.inl (.inl (.inl (.inr sp))))))))
 
 /-- **Complete 28/28-Port `viewEqExact` Alignment Theorem**:
@@ -1192,7 +1219,7 @@ theorem viewEqExact_of_mMix {N k : ℕ} [NeZero N]
 /-! ### Section 3. Single 1-Call `buildMemberOfAndAnchorEq` Builder for `Stage34ExecInstBundle` -/
 
 /-- Exact `Tape` port read by `wideStoreOfMix mMix WideReachedMainErasureCm.certPort`. -/
-def wideCertPort : Tape :=
+@[expose] def wideCertPort : Tape :=
   .inr (.inr (.inr (.inl (.inl (.inr (.inl WideReachedMainErasureCm.certPort))))))
 
 theorem wideStoreOfMix_certPort (mMix : Store Tape Cell) :
@@ -1220,7 +1247,7 @@ theorem wideCertPort_not_mem_installedWrittenPorts :
 
 /-- Deterministic upper bound on `Wave3GConcreteMixedWorkBoundsCm.copyWorkBound` for
 `preResumeBase` built from `mMix` on `postScan2MirroredStore dT rowCount accCount`. -/
-def resumeCopyWorkCap {N : ℕ} (dT : TwoPassOddNarrowData N) (rowCount accCount : ℕ) : ℕ :=
+@[expose] def resumeCopyWorkCap {N : ℕ} (dT : TwoPassOddNarrowData N) (rowCount accCount : ℕ) : ℕ :=
   ((((3 * (PrivateCompletionDictionaryCm.frames
       (dT.firstMulti.map ReachedNarrowMultiRuleFramesCm.Multi.certificate)).length + 4) + 1 +
      (3 * (PrivateCompletionDictionaryCm.frames
@@ -1814,7 +1841,7 @@ private theorem snapshotInput_buildPostScan2_fields {N : ℕ}
       (projectedPayload b.ma.outs b.ma.rows)
       (projectedPayload b.wi.outs b.wi.rows)
       (projectedPayload b.na.outs b.na.rows)
-      (project_call_exact b.na.typed b.na.fit).2.2
+      (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows (b.na))
     u0.N = N ∧
     u0.k = (AcceptedFieldArchiveCm.accepted outsN).length + 1 ∧
     u0.family = CofinalCRTResidentContextsCm.family
@@ -1946,7 +1973,7 @@ private structure Stage4SideResult
     let aExact := projectedPayload ma.outs ma.rows
     let bExact := projectedPayload wi.outs wi.rows
     let cExact := projectedPayload na.outs na.rows
-    let cpExact : na.AcceptedRows cExact := (project_call_exact na.typed na.fit).2.2
+    let cpExact : na.AcceptedRows cExact := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows (na))
     let uIn := snapshotInput snap ma wi na aExact bExact cExact cpExact
     let flds := CofinalWinningMixedCm.store mMir (readyFields ma wi na aExact bExact cExact) (fun _ => [])
     let mMix : Store Tape Cell := fun p => (installed flds uIn) (.inl p)
@@ -1985,7 +2012,7 @@ private structure Stage4SideResult
     copyCapRef
   hDriverWorkLe : driverWork ≤ drvCapRef
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 3000000 in
 private def buildStage4SideOfMirrored
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     (column privateRates : Parameters) (margin : ℚ) (kClock : ℕ)
@@ -2090,7 +2117,7 @@ private def buildStage4SideOfMirrored
   let aExact := projectedPayload bundle.ma.outs bundle.ma.rows
   let bExact := projectedPayload bundle.wi.outs bundle.wi.rows
   let cExact := projectedPayload bundle.na.outs bundle.na.rows
-  let cpExact : bundle.na.AcceptedRows cExact := (project_call_exact bundle.na.typed bundle.na.fit).2.2
+  let cpExact : bundle.na.AcceptedRows cExact := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows (bundle.na))
   let uIn := snapshotInput bundle.snap bundle.ma bundle.wi bundle.na aExact bExact cExact cpExact
   let flds := CofinalWinningMixedCm.store
     (postScan2MirroredStore cfd.dT rowCount accCount)
@@ -2243,7 +2270,7 @@ private def buildStage4SideOfMirrored
 
 attribute [local irreducible] buildStage4SideOfMirrored
 
-set_option maxHeartbeats 400000 in
+set_option maxHeartbeats 3000000 in
 /-- Build `FibreReplayMemberInputs` cleanly from `ConcreteFibreReplayData` with `.ledgerT = cfd.ledgerT`. -/
 private def buildFibreReplayMemberInputs_with_ledger
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)

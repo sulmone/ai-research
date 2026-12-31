@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideRootTransferCm
-import OriginalMainVolumeBudget
-import RetimedWideIdealPairBridgeCm
+module
+
+public import RetimedWideRootTransferCm
+public import OriginalMainVolumeBudget
+public import RetimedWideIdealPairBridgeCm
+import all OriginalMainVolumeBudget
+
+@[expose] public section
 
 /-! Transfer a bounded ideal separated-pair residual to the actual
 finite coefficient stream, using the same marked or unmarked fibre. -/

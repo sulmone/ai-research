@@ -1,5 +1,9 @@
-import RetimedMainCofinalResumeCm
-import ScheduledRetimedMainPlannedSetupCm
+module
+
+public import RetimedMainCofinalResumeCm
+public import ScheduledRetimedMainPlannedSetupCm
+
+@[expose] public section
 
 /-! Fill the cofinal setup continuation with the actual retimed Main
 field archive and the compact book at the plan's fixed probe horizon. -/

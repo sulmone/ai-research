@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProjectedEndpoint
-import Wave3GPeelingRanges
+module
+
+public import Wave3GProjectedEndpoint
+public import Wave3GPeelingRanges
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkMass

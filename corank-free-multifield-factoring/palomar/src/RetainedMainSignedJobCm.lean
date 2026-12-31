@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import InitialMainSignedLedgerCm
+module
+
+public import InitialMainSignedLedgerCm
+
+public section
 
 /-! Project the original row identity and exact signed word from an
 already retained Main callback frame. -/
@@ -14,10 +18,10 @@ open TreeIO (state)
 set_option maxRecDepth 26000
 set_option maxHeartbeats 1700000
 
-def identity {N : ℕ} (r : ReachedRow N) :=
+@[expose] def identity {N : ℕ} (r : ReachedRow N) :=
   T.pair (num r.index) (BitYPrivate.rowTree r.row.original)
 
-def job {N : ℕ} (r : ReachedRow N) (signed : Row StampedAtom) :=
+@[expose] def job {N : ℕ} (r : ReachedRow N) (signed : Row StampedAtom) :=
   T.pair (identity r) (signed.tree atomTree)
 
 private def body : T :=

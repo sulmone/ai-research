@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import EnumeratedScheduleCm
-import Wave3GRestrictedDebit
+module
+
+public import EnumeratedScheduleCm
+public import Wave3GRestrictedDebit
+
+@[expose] public section
 
 /-! Pick a late index for a fixed numerical schedule, then charge the
 same good-genus event and five reached failure debits. -/

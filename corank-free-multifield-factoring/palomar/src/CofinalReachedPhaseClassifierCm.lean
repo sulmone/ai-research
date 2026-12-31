@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TaggedBoundedPhaseCm
-import ReachedNarrowDriverCm
+module
+
+public import TaggedBoundedPhaseCm
+public import ReachedNarrowDriverCm
+public import ReachedBandPrivateDriverCm
+public import PrivateMixedErasureDriverCm
+public import PrivateMixedDriverTailCm
+import all ReachedBandPrivateDriverCm
+import all ReachedNarrowDriverCm
+
+public section
 
 /-! Resolve the late timeout phase from the reached control, and decode
 completed failures from the actual narrow and recovery status cell. -/
@@ -15,11 +24,11 @@ set_option maxHeartbeats 7600000
 set_option synthInstance.maxSize 155000
 
 /-- A machine sequence retains the exact two program counters. -/
-def sequence {I : Type} {p q : Draw.Block I} (left : p.PC→Phase) (right : q.PC→Phase) :
+@[expose] def sequence {I : Type} {p q : Draw.Block I} (left : p.PC→Phase) (right : q.PC→Phase) :
     (p.seq q).PC→Phase := Sum.elim left right
 
 /-- The dispatch tick belongs to the stage whose guard is being read. -/
-def branch {Q R : Type} (dispatch : Phase) (left : Q→Phase) (right : R→Phase) :
+@[expose] def branch {Q R : Type} (dispatch : Phase) (left : Q→Phase) (right : R→Phase) :
     Draw.Choice.PC Q R→Phase
   | some (some (.inl q))=>left q
   | some (some (.inr r))=>right r
@@ -43,7 +52,7 @@ def narrowActive : ReachedNarrowDriverCm.fixedBlock.PC→Phase :=
     | .inl _=>.auxiliary
     | .inr q=>afterBandActive q) afterBandActive
 
-def tailRead (onEmpty : Phase) (tag : Option Cell) : Phase :=
+@[expose] def tailRead (onEmpty : Phase) (tag : Option Cell) : Phase :=
   match tag with
   | some (.bit false)=>.auxiliary
   | some .mark=>.sparse
@@ -51,7 +60,7 @@ def tailRead (onEmpty : Phase) (tag : Option Cell) : Phase :=
   | some .last=>.reconstruction
   | _=>onEmpty
 
-def rejected (onEmpty : Phase) (v : View ReachedBandPrivateDriverCm.Tape Cell) : Phase :=
+@[expose] def rejected (onEmpty : Phase) (v : View ReachedBandPrivateDriverCm.Tape Cell) : Phase :=
   tailRead onEmpty (v ReachedBandPrivateDriverCm.tagAt)
 
 theorem later_miss (onEmpty : Phase) (s : Store ReachedBandPrivateDriverCm.Tape Cell)
@@ -76,7 +85,7 @@ theorem recovery_finished (onEmpty : Phase) (s : Store ReachedBandPrivateDriverC
 
 /-- Once the whole driver supplies the enclosing PC cases and actual
 status-head routing, the stamped classifier has literal completed agreement. -/
-def tags (C : BoundedBatchCm.Checked) (active : C.raw.PC→Phase)
+@[expose] def tags (C : BoundedBatchCm.Checked) (active : C.raw.PC→Phase)
     (read : View (BoundedBatchCm.Internal C.raw) Cell→Phase) : BoundedPhaseLawCm.Tags C :=
   ⟨active,fun m=>read (peek m)⟩
 

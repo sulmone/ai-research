@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import DescendantRadixQueriesCm
-import InstalledPrivateRadixMaskCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import DescendantRadixQueriesCm
+public import InstalledPrivateRadixMaskCm
+public import Batteries.Tactic.OpenPrivate
+import all InstalledPrivateRadixMaskCm
+public import PrivateRadixCompletionCm
+import all PrivateRadixCompletionCm
+
+public section
 
 /-! Erase a Main row according to its actual first-band descendant
 request keys. The existing radix table and row boundaries keep the
@@ -14,7 +21,8 @@ open SparseSequentialJoin (attach)
 open PrivateRadixQueriesCm (Cap keys boundaryKey)
 open PrivateCompletionRegroupCm (groupedReplies decoded)
 open PrivateCompletionMaskCm (Certificate covered)
-open private queriesLink join joinLink regroupLink eraseRequest encoded from PrivateRadixCompletionCm
+open PrivateRadixCompletionCm (encoded)
+open private queriesLink join joinLink regroupLink eraseRequest from PrivateRadixCompletionCm
 open private mainLink tables prepareTable lookupTape regroup from InstalledPrivateRadixMaskCm
 
 set_option maxRecDepth 30000
@@ -22,13 +30,13 @@ set_option maxHeartbeats 2500000
 
 abbrev Tape := InstalledPrivateRadixMaskCm.Tape
 
-def observations (certs : List Certificate) (rs : List (List ℕ)) :=
+@[expose] def observations (certs : List Certificate) (rs : List (List ℕ)) :=
   rs.map (List.map (covered certs))
 
-def mask (certs : List Certificate) (rs : List (List ℕ)) :=
+@[expose] def mask (certs : List Certificate) (rs : List (List ℕ)) :=
   bits (rs.map (List.all · (covered certs)))
 
-def input (m : Store Cap Cell) (w : ℕ) (certs : List Certificate) (rs : List (List ℕ)) :=
+@[expose] def input (m : Store Cap Cell) (w : ℕ) (certs : List Certificate) (rs : List (List ℕ)) :=
   InstalledPrivateRadixMaskCm.bank
     (PrivateRadixCompletionCm.bank (DescendantRadixQueriesCm.start m w rs) (Lookup.store [] [] [])
       (PrivateCompletionRegroupCm.input w []))
@@ -43,12 +51,12 @@ def output (m : Store Cap Cell) (w last : ℕ) (certs : List Certificate) (rs : 
       (PrivateCompletionRegroupCm.output w last (groupedReplies (observations certs rs) 0)))
     (PrivateRadixTableCm.output w certs ids rs.length)
 
-def maskSlot : Tape := InstalledPrivateRadixMaskCm.maskSlot
+@[expose] def maskSlot : Tape := InstalledPrivateRadixMaskCm.maskSlot
 
 private def query := mainLink.subcall (queriesLink.subcall DescendantRadixQueriesCm.block)
 def block := ((query.seq prepareTable).seq lookupTape).seq regroup
 
-def fee (w M : ℕ) (certs : List Certificate) (rs : List (List ℕ)) :=
+@[expose] def fee (w M : ℕ) (certs : List Certificate) (rs : List (List ℕ)) :=
   let ids := keys rs 0
   let table := PrivateRadixTableCm.table w certs rs.length
   let found := groupedReplies (observations certs rs) 0

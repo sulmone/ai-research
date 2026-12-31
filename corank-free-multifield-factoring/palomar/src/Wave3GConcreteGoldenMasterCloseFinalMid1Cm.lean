@@ -1,7 +1,29 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalBaseCm
-import ExpandedSignedFieldClockCm
-import Wave3GCRTFieldTotalClock
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalBaseCm
+public import ExpandedSignedFieldClockCm
+public import Wave3GCRTFieldTotalClock
+public import CorrectedArchiveFrameCm
+import all CorrectedArchiveFrameCm
+public import CofinalWidePortsMountCm
+import all CofinalWidePortsMountCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+public import InstalledSetupCopyCm
+import all InstalledSetupCopyCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalHistoryJobsMountCm
+import all CofinalHistoryJobsMountCm
+public import CofinalNativePrivateLandingCm
+import all Wave3GConcreteGoldenDriverWorkCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all Wave3GConcreteGoldenMasterCloseStage4WorkCm
+
+public section
 
 /-! Final end-to-end conditional Coppersmith closure (Sections 6--7):
 proves `stage34_concrete_inst_full`, `subdivided_ideal_floor_data`, and
@@ -155,19 +177,18 @@ open private has_algebraic from CorrectedArchiveFrameCm
 open private here there copied from CofinalWidePortsMountCm
 open private publicOrPrivate from CofinalWinningDriverCm
 open private feeList all from InstalledSetupCopyCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
 open private history from CofinalHistoryJobsMountCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -386,7 +407,7 @@ theorem wide_box_of_top_hit {N W : ℕ} {c : RelaxedDispatchCm.Mount N}
       le_rfl (fun _ mem => mem) (.source p) rootPrime _ _ w hTop
   · simp [live, SmallFactorStreamedTrials.ret] at hTop
 
-def DenomInLive (live : Finset ℕ) : SignedPeelingSubstitutionCm.Key StampedAtom → Prop
+@[expose] def DenomInLive (live : Finset ℕ) : SignedPeelingSubstitutionCm.Key StampedAtom → Prop
   | .inl (.denominator i) => i ∈ live
   | _ => True
 
@@ -898,7 +919,9 @@ def stage4_binding_of_concrete
           (Fw.narrowField req.archive.field).probes :=
         hProbesSlot sl _
       refine ⟨hInNarF, hValNorm1, ?_⟩
-      rw [← hCntEq, hCntIt, hProbesEq])
+      rw [← hCntEq]
+      change NativeProbeIdealField.count (it.job.fields it.job.field) ≤ _
+      rw [hCntIt, hProbesEq])
 
 /-- Bundled witness at `N` for `stage4_quota_with_mainBad_eventual`! -/
 structure QuotaWitness
@@ -968,7 +991,7 @@ theorem stage4_quota_on_witness_eventual
 
 /-! ### Section 6b. Explicit `CofinalWidePortsMountCm` Work & `reportLen`-Linear Rate Wrappers -/
 
-def widePortsWork (m : Store Tape Cell) (N lo hi count : ℕ) (key : T) : ℕ :=
+@[expose] def widePortsWork (m : Store Tape Cell) (N lo hi count : ℕ) (key : T) : ℕ :=
   let vg := m (CofinalWidePortsMountCm.sourceAt WideDirectContextWireCm.geometryAt)
   let vr := m (CofinalWidePortsMountCm.sourceAt WideDirectContextWireCm.rowsAt)
   let vs := m CofinalWidePortsMountCm.savedAt
@@ -1077,7 +1100,7 @@ theorem widePortsWork_rate0 {X : ℕ → Type}
     hVg hVr hVs hLo hHi hCnt hKey
 
 /-- Explicit closed-form `wPrepCap` for `fibre_stage2_mPrep_exec_bounded` across all fibre histories `hT`. -/
-def fibreWPrepCap
+@[expose] def fibreWPrepCap
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {column privateRates : Parameters} {margin : ℚ} {k wFirst wGrouped wPrelude wFeed : ℕ}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPhysicalIdealCoverCm
-import RoughInitializedSetupPacket
+module
+
+public import CofinalPhysicalIdealCoverCm
+public import RoughInitializedSetupPacket
+import all RoughInitializedSetupPacket
+
+@[expose] public section
 
 /-! The primitive reduction and nonzero leading term come from the
 actual accepted rough setup field on each native archive. -/

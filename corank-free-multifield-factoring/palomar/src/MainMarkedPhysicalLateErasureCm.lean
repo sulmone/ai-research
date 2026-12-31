@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctavePricedCm
-import MainMarkedPhysicalErasureCm
+module
+
+public import MainMarkedOctavePricedCm
+public import MainMarkedPhysicalErasureCm
+
+@[expose] public section
 
 /-! Price the actual erased cofactor occurrences in the parent
 bands by the marked mass of their entered child. -/

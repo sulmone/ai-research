@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripTranscriptCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowGroupedStripTranscriptCm
+public import Batteries.Tactic.OpenPrivate
+public import NarrowGroupQueueCm
+import all NarrowCensusFieldMountCm
+import all NarrowCensusFieldsCm
+
+@[expose] public section
 
 /-! Only the census header and current rational census archive can
 contribute to group cleanup. Neither the pending queue nor the
@@ -14,7 +21,7 @@ open NarrowAddressRunsCm (Group)
 open NarrowGroupedStripSpentCm (spare)
 open NarrowCensusFieldMountCm (entries)
 open NarrowCarrierRankWalkCm (header fuel storage)
-open private workStore preserve from NarrowGroupQueueCm
+open NarrowGroupQueueCm (workStore preserve)
 open private blankFrames from NarrowCensusFieldMountCm
 
 set_option maxRecDepth 28000

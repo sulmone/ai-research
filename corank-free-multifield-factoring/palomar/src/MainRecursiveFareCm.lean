@@ -1,5 +1,10 @@
-import MainResidentDispatchCm
-import BitTapePrivateEntryCharge
+module
+
+public import MainResidentDispatchCm
+public import BitTapePrivateEntryCharge
+import all BitTapePrivateEntryCharge
+
+@[expose] public section
 
 /-! Factor the fixed evaluator and room charges out of the retimed
 recursion. The remaining integer recurrence uses exactly the frame

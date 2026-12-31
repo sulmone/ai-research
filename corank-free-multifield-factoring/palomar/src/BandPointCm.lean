@@ -1,4 +1,8 @@
-import ModularAnchorCm
+module
+
+public import ModularAnchorCm
+
+public section
 
 /-! Screen the rational side first. The algebraic program only runs if
 the first report certifies its full cofactor. -/

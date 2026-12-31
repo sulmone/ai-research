@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactCandidateGuardCm
-import CompactCheckedEpilogueCm
+module
+
+public import CompactCandidateGuardCm
+public import CompactCheckedEpilogueCm
+import all CompactCandidateGuardCm
+import all CompactCheckedEpilogueCm
+
+@[expose] public section
 
 /-! Every completed candidate keeps the original modulus and presents
 a binary candidate to the proper-divisor verifier. -/

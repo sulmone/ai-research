@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainUnmarkedSecondMomentRationalCm
-import MainTenSourceWeightCm
-import MainTenSourceMarkedPairCm
-import OriginalMainLocalCount
+module
+
+public import MainUnmarkedSecondMomentRationalCm
+public import MainTenSourceWeightCm
+public import MainTenSourceMarkedPairCm
+public import OriginalMainLocalCount
+import all OriginalMainLocalCount
+
+@[expose] public section
 
 /-! Normalize the actual reciprocal weights and assemble the pooled-load
 moment on the original retimed address and coefficient law. -/

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideAuxJobQueueCm
-import WideRelaxedAuxSourceCm
+module
+
+public import WideAuxJobQueueCm
+public import WideRelaxedAuxSourceCm
+
+@[expose] public section
 
 /-! Instantiate the actual high Main queue with the paid retimed
 wide auxiliary callback. Its archived replies preserve the reached

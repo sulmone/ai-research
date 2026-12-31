@@ -1,5 +1,10 @@
-import BitTapeClockCm
-import BitYDegrees
+module
+
+public import BitTapeClockCm
+public import BitYDegrees
+import all BitYDegrees
+
+@[expose] public section
 
 /-! Compute a tape-supplied rational smoothness cutoff with integer
 arithmetic. No runtime real exponent or rounding choice is needed. -/

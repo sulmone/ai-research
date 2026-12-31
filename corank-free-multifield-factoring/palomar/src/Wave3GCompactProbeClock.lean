@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCompactProbePaid
-import Wave3GCompactProbeRate
-import Wave3GProbeVisitRate
-import BitYCutoffCm
+module
+
+public import Wave3GCompactProbePaid
+public import Wave3GCompactProbeRate
+public import Wave3GProbeVisitRate
+public import BitYCutoffCm
+
+@[expose] public section
 
 noncomputable section
 

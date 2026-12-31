@@ -1,18 +1,30 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteAdmittedUnpackCm
-import Wave3GConcreteOpeningWiringCm
-import Wave3GConcreteStages23ExecCm
-import Wave3GConcreteGoldenStage3InstCm
-import Wave3GConcreteEarlyShortcutCm
-import Wave3GConcretePublicClockFitsCm
-import Wave3GConcreteNarrowAndSparseClosedCm
-import CofinalWideResidentGeometryCm
-import CofinalWideSharpPrefixRateCm
-import WideReachedQueueBookCm
-import WideNarrowReceiptCm
-import WideErasureUseCm
-import WidePeelFromErasureCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteAdmittedUnpackCm
+public import Wave3GConcreteOpeningWiringCm
+public import Wave3GConcreteStages23ExecCm
+public import Wave3GConcreteGoldenStage3InstCm
+public import Wave3GConcreteEarlyShortcutCm
+public import Wave3GConcretePublicClockFitsCm
+public import Wave3GConcreteNarrowAndSparseClosedCm
+public import CofinalWideResidentGeometryCm
+public import CofinalWideSharpPrefixRateCm
+public import WideReachedQueueBookCm
+public import WideNarrowReceiptCm
+public import WideErasureUseCm
+public import WidePeelFromErasureCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import LaterBandTargetLatchCm
+public import WideQualifiedMaskCm
+import all CofinalWinningDriverCm
+
+@[expose] public section
 
 /-! Concrete Stage-3 Wide Execution Bridge & Round-Trip `List (Record N) ↔ List Bool` Codec
 (`Wave3GConcreteGoldenWideExecBridgeCm`):
@@ -70,12 +82,11 @@ open CofinalWinningMixedDriverCm (scan found)
 open CofinalWinningPostNarrowCm (wideRun)
 open Wave3GConcreteGoldenStages23Cm (WidePoolOut)
 open Wave3GConcreteGoldenStage3InstCm (wideRates stage3_scan_exec_factor)
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private firstStart groupedStart preludeStart mainStart searchStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (firstStart groupedStart preludeStart mainStart searchStart firstRest groupedRest preludeRest mainRest)
 open scoped Classical
 
 set_option autoImplicit false
@@ -529,7 +540,7 @@ def receiptOfWideItem {N : ℕ} (it : WideReachedQueueArchiveCm.Item N) :
 
 theorem receiptOfWideItem_signed {N : ℕ} (it : WideReachedQueueArchiveCm.Item N) :
     (receiptOfWideItem it).signed = it.raw :=
-  rfl
+  by rfl
 
 theorem batch_receiptOfWideItem_signed {N : ℕ} (xs : List (WideReachedQueueArchiveCm.Item N)) :
     (batch WideNarrowReceiptCm.Receipt.signed (xs.map receiptOfWideItem)).reverse =
@@ -734,6 +745,17 @@ structure WideErasureConcreteResult {N : ℕ} {valid : ℕ → T → Prop}
   hMaskLen : mask.length = main.length
 
 /-- Construct `WideErasureConcreteResult` directly from `WideErasureUseCm.reached`! -/
+theorem buildWideErasure_latch
+    (live : Store WideQualifiedMaskCm.Mask Cell)
+    (requests : Store WideQualifiedMaskCm.Demand Cell)
+    (wide narrow : List PrivateCompletionMaskCm.Certificate)
+    (firstReport : List Bool) :
+    WideQualifiedMaskCm.bank live requests
+      (WideErasureUseCm.finalGate wide narrow firstReport) []
+      WidePeelFromErasureCm.latchSource =
+      LaterBandTargetLatchCm.latch (LaterBandTargetLatchCm.missed firstReport) := by
+  rfl
+
 def buildWideErasureConcrete {N : ℕ} {valid : ℕ → T → Prop}
     (band : Store LiveDescendantRadixMaskCm.Live Cell)
     (source : Store WideMainDemandCm.Base Cell)
@@ -795,7 +817,7 @@ def buildWideErasureConcrete {N : ℕ} {valid : ℕ → T → Prop}
     erased := hSpec.1
     hActualMask := hSpec.2.1
     hActualCount := hSpec.2.2
-    hLatch := rfl
+    hLatch := buildWideErasure_latch _ _ _ _ firstReport
     hMaskLen := by
       dsimp only [clean, SuccessfulDescendantMaskCm.mask, List.length_zipWith,
         MainOutcomeBitsCm.flags, List.length_map, DescendantMaskCountCm.decisions,

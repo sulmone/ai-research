@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalFormedSparseQuotaCm
-import ProbeRootEnumeration
-import Mathlib.NumberTheory.PrimeCounting
+module
+
+public import CofinalFormedSparseQuotaCm
+public import ProbeRootEnumeration
+public import Mathlib.NumberTheory.PrimeCounting
+import all ProbeRootEnumeration
+
+@[expose] public section
 
 /-! Count only roots over actual rational primes in each terminal
 field's support. Other represented flags have a separate bound. -/

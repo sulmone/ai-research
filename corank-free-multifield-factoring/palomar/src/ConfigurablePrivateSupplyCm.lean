@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ConfigurablePrivateScreensCm
+module
+
+public import ConfigurablePrivateScreensCm
+
+@[expose] public section
 
 /-! The physical ten-screen controller accepts every supplied norm whose
 reached reports are safe and whose verified prime factors fill the windows.

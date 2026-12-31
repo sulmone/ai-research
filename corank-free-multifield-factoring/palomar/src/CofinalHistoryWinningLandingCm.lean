@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateHistoryReceiptCm
-import CofinalClockedBoundedCm
+module
+
+public import CofinalPrivateHistoryReceiptCm
+public import CofinalClockedBoundedCm
+
+@[expose] public section
 
 /-! Finish the history-aware Boolean plan with the real raw observer.
 The landing uses both the chronological rows and the last screen status. -/

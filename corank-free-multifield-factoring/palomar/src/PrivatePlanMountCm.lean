@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivatePlanInputCm
-import FullPrivateAcquisitionCm
+module
+
+public import PrivatePlanInputCm
+public import FullPrivateAcquisitionCm
+
+public section
 
 /-! Route the two decoded private frames into the collector's original
 inputs and preserve the common numerical plan on its own tape. -/
@@ -13,15 +17,15 @@ open PrivateArrayQuotaMountCm (Query)
 abbrev Acquisition := PrivateAcquisitionCm.Tape
 abbrev Tape := Acquisition ⊕ Pair.Port
 
-def bank (m : Store Acquisition Cell) (kept : Store Pair.Port Cell) : Store Tape Cell
+@[expose] def bank (m : Store Acquisition Cell) (kept : Store Pair.Port Cell) : Store Tape Cell
   | .inl i => m i
   | .inr .first | .inr .second => []
   | .inr i => kept i
 
-def shared : Acquisition := .inl (.inl .boot)
-def quotas : Acquisition := .inl (.inr .x)
-def sharedFlag : Acquisition := .inr (.inl .second)
-def quotaFlag : Acquisition := .inl (.inr .second)
+@[expose] def shared : Acquisition := .inl (.inl .boot)
+@[expose] def quotas : Acquisition := .inl (.inr .x)
+@[expose] def sharedFlag : Acquisition := .inr (.inl .second)
+@[expose] def quotaFlag : Acquisition := .inl (.inr .second)
 
 private def decode : Link Pair.Port Tape where
   toSlot
@@ -48,13 +52,13 @@ private def arm (_ : View Tape Cell) : Tape → Cmd Cell
 
 def block := (decode.subcall PrivatePlanInputCm.block).seq (Order.Control.one arm)
 
-def pre (q : Query) (x y : List Cell) (live : Bool) : Store Acquisition Cell :=
+@[expose] def pre (q : Query) (x y : List Cell) (live : Bool) : Store Acquisition Cell :=
   PrivateAcquisitionCm.bank
     (PrivateBootPreparationCm.bank (PrivateBootArrayCm.bank x [] [] [] [])
       (Pair.setup y [] [] (Compact.bin live.toNat)))
     (Pair.setup [] [] [] (Compact.bin live.toNat)) (PrivateAcquisitionCm.startTrace q.N [])
 
-def literal (q : Query) (knobs probe rest : T) (k limit : ℕ) :=
+@[expose] def literal (q : Query) (knobs probe rest : T) (k limit : ℕ) :=
   bank (pre q [] [] false)
     (Pair.setup (TreeIO.tape (PrivatePlanInputCm.saved q knobs probe rest))
       (Compact.bin (BitYBatch.pack k limit)) [] [])

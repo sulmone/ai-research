@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3FCleanWitness
+module
+
+public import Wave3FCleanWitness
+
+@[expose] public section
 
 namespace Wave3FFieldPools
 

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRegularGateCm
-import MainMarkedLateParentPaymentCm
+module
+
+public import MainMarkedRegularGateCm
+public import MainMarkedLateParentPaymentCm
+
+@[expose] public section
 
 /-! Identify the actual ordinary point count and erasure sum of the
 mounted regular Main request with their measured same-field terms. -/

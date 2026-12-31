@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedSparsePortCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedSparsePortCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateMixedSparsePortCm
+
+public section
 
 /-! The sparse entry receives the measured count and opaque frame tape
 from the actual retained producer. The solver's read aliases stay live. -/
@@ -26,11 +31,11 @@ private def frameCopy := Block.copy (.inl framePort : Port) (.inr frameEntry) (b
 
 def block := countCopy.seq frameCopy
 
-def pending (prod : Store Producer Cell) (sparse : Store Sparse Cell) (quota ready : List Cell) :
+@[expose] def pending (prod : Store Producer Cell) (sparse : Store Sparse Cell) (quota ready : List Cell) :
     Store Port Cell :=
   bank prod (DescendantExpandedSparseCm.bank (fun _=>[]) (fun _=>[]) sparse quota ready [])
 
-def price (prod : Store Producer Cell) := 3*(prod countPort).length+4+1+(3*(prod framePort).length+4)
+@[expose] def price (prod : Store Producer Cell) := 3*(prod countPort).length+4+1+(3*(prod framePort).length+4)
 
 theorem mounted (prod : Store Producer Cell) (sparse : Store Sparse Cell) (quota ready : List Cell) :
     block.Exec (pending prod sparse quota ready) (PrivateMixedSparsePortCm.state prod sparse quota ready)

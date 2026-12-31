@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideNarrowHistoryCm
-import OrderedPhysicalPeelCm
-import BitYProbeCountPrime
-import PrivateCompletionDictionaryCm
+module
+
+public import WideNarrowHistoryCm
+public import OrderedPhysicalPeelCm
+public import BitYProbeCountPrime
+public import PrivateCompletionDictionaryCm
+import all BitYProbeCountPrime
+
+public section
 
 /-! Project only reached successful wide replacements. The rule frame
 keeps the original high key. A separate view keeps its actual receipt
@@ -35,7 +40,7 @@ def Record.segment {N : ℕ} (cert : Bool) (r : Record N) : List Cell :=
 def Record.width {N : ℕ} (cert : Bool) (r : Record N) :=
   TreeIO.width r.receipt.signed + TreeIO.width (r.payload cert) + 25
 
-def Record.archive {N : ℕ} (r : Record N) := r.receipt.signed
+@[expose] def Record.archive {N : ℕ} (r : Record N) := r.receipt.signed
 
 private theorem available {N : ℕ} (cert : Bool) :
     Fast (fun r : Record N => .pair r.archive .nil) (Record.width cert)
@@ -91,7 +96,7 @@ theorem compiler (N : ℕ) (cert : Bool) : Emits (Record.archive (N:=N)) (fun _=
   simp only [Emits, eq]
   exact mapped
 
-def block (N : ℕ) (cert : Bool) := Walk.block (compiler N cert).code
+@[expose] def block (N : ℕ) (cert : Bool) := Walk.block (compiler N cert).code
 
 theorem run {N : ℕ} (cert : Bool) (M : ℕ) (rs : List (Record N))
     (fits : ∀ r∈rs, r.width cert≤M) :

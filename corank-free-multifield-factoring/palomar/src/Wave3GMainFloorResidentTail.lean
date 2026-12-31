@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedSmoothTail
+module
+
+public import Wave3GMainRetimedSmoothTail
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorResidentTail

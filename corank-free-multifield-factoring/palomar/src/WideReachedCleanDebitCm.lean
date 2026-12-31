@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedTreeDebitCm
-import LateAuxiliaryExecutionCounts
+module
+
+public import WideReachedTreeDebitCm
+public import LateAuxiliaryExecutionCounts
+import all LateAuxiliaryExecutionCounts
+
+@[expose] public section
 
 /-! Clean hits of the reached wide frame, with loss charged to the
 same resident field and the child slope of the divided report. -/

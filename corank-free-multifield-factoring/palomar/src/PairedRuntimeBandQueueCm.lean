@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedBandTargetQueueCm
-import CorrectedRuntimeBandQueueCm
-import CorrectedBandHandoffCm
+module
+
+public import PairedBandTargetQueueCm
+public import CorrectedRuntimeBandQueueCm
+public import CorrectedBandHandoffCm
+import all CorrectedRuntimeBandQueueCm
+
+public section
 
 /-! Build each later band's requests from its predecessor's actual
 paired public frontier. Accumulate the paired certificates and the
@@ -13,13 +18,13 @@ open BitTape BitXCode BitTape.Packing
 open TreeIO (tape width)
 open CorrectedPrivateSurveyCm (Public)
 open CorrectedArchiveLedgerAppendCm (stream)
-open CorrectedRuntimeBandQueueCm (Job core input schedule readFee)
+open CorrectedRuntimeBandQueueCm (Job core input schedule readFee rolledFee)
 open BandTargetWindowFramesCm (suffix windows)
 open BandDemandTargetMountCm (keys)
 open BandLowerDependenciesCm (bounds)
 open LaterBandTargetLatchCm (latch missed missed_append)
 open PairedBandTargetQueueCm (Tag frames frames_append)
-open private coreLink loaded roll rolled rolledFee live archives_append from CorrectedRuntimeBandQueueCm
+open private coreLink loaded roll rolled live archives_append from CorrectedRuntimeBandQueueCm
 
 set_option maxHeartbeats 4200000
 set_option maxRecDepth 35000
@@ -27,13 +32,13 @@ set_option maxRecDepth 35000
 abbrev Local := CorrectedRuntimeBandQueueCm.Port
 abbrev Port := Local ⊕ (Unit ⊕ (Unit ⊕ Unit))
 
-def bank (m : Store Local Cell) (spare certs failed : List Cell) : Store Port Cell
+@[expose] def bank (m : Store Local Cell) (spare certs failed : List Cell) : Store Port Cell
   | .inl i => m i
   | .inr (.inl ()) => spare
   | .inr (.inr (.inl ())) => certs
   | .inr (.inr (.inr ())) => failed
 
-def failure : Port := .inr (.inr (.inr ()))
+@[expose] def failure : Port := .inr (.inr (.inr ()))
 
 private def localLink : Link Local Port where
   toSlot i := some (.inl i)
@@ -81,7 +86,7 @@ structure ReachedBand (s : Store FreshSetupEntryCm.Tape Cell) (is : List ℕ) (w
     CorrectedPublicLowerDemandCm.quote j.lower j.upper r ≤ limit
   bandTrace : PairedBandTargetQueueCm.Trace s is w (windows j.band (keys (j.requests old))) [] new report certified coins work
 
-def fee (j : Job) (limit : ℕ) (old new : List Public) (work : ℕ) (report : List Bool) :=
+@[expose] def fee (j : Job) (limit : ℕ) (old new : List Public) (work : ℕ) (report : List Bool) :=
   let req := j.requests old
   let w := AnchorBandBody.codeWidth req
   readFee j + 1 + CorrectedBandHandoffCm.fee j.band j.lower j.upper limit old + 1 +

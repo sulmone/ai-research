@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GStage1OpeningBridgeCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GStage1OpeningBridgeCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+
+public section
 
 /-! Package the concrete five-stage opening witness into
 `Wave3GStage1OpeningBridgeCm.OpeningTrace start`. -/
@@ -11,12 +20,11 @@ open BitTape
 open ExpandedRadixRecoveryCm (overlay)
 open CofinalWinningDriverCm (Tape Aux)
 open Wave3GStage1OpeningBridgeCm (OpeningTrace private_choose_yes grouped_choose_yes prelude_choose_yes main_choose_yes)
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
@@ -24,7 +32,7 @@ set_option maxHeartbeats 9000000
 set_option synthInstance.maxSize 178000
 
 /-- Assemble the five nested stage executions into an `OpeningTrace`. -/
-def opening_of_stages (start : Store Compact.Stack Cell)
+@[expose] def opening_of_stages (start : Store Compact.Stack Cell)
     {outPriv : Store PlannedPrivateEntryCm.Tape Cell}
     {outSetup : Store PrivateThenSetupCm.Setup Cell}
     {outAux : Store GroupedAuxAfterMainCm.Aux Cell}
@@ -149,7 +157,7 @@ theorem opening_of_stages_outStore (start : Store Compact.Stack Cell)
       (peek (overlay CofinalWinningDriverCm.main (searchStart start) outMain)) = true) :
     (opening_of_stages start hPriv hReady hSetup hGrpAdm hGrp hWideAdm hWide
       hMainAdm hMain hCont).outStore
-      = overlay CofinalWinningDriverCm.main (searchStart start) outMain := rfl
+      = overlay CofinalWinningDriverCm.main (searchStart start) outMain := by rfl
 
 theorem opening_of_stages_bits (start : Store Compact.Stack Cell)
     {outPriv : Store PlannedPrivateEntryCm.Tape Cell}
@@ -201,7 +209,7 @@ theorem opening_of_stages_bits (start : Store Compact.Stack Cell)
       (peek (overlay CofinalWinningDriverCm.main (searchStart start) outMain)) = true) :
     (opening_of_stages start hPriv hReady hSetup hGrpAdm hGrp hWideAdm hWide
       hMainAdm hMain hCont).bits
-      = cPriv ++ cSetup ++ cAux ++ cWide ++ cMain := rfl
+      = cPriv ++ cSetup ++ cAux ++ cWide ++ cMain := by rfl
 
 theorem opening_of_stages_work (start : Store Compact.Stack Cell)
     {outPriv : Store PlannedPrivateEntryCm.Tape Cell}
@@ -254,7 +262,7 @@ theorem opening_of_stages_work (start : Store Compact.Stack Cell)
     (opening_of_stages start hPriv hReady hSetup hGrpAdm hGrp hWideAdm hWide
       hMainAdm hMain hCont).work
       = ((((wPriv + 1 + (wSetup + 2)) + 1 + (wAux + 2)) + 1 + (wWide + 2)) + 1
-          + (wMain + 2)) := rfl
+          + (wMain + 2)) := by rfl
 
 end Wave3GConcreteTapeOpeningCm
 

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AlignedItineraryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import AlignedItineraryCm
+public import Batteries.Tactic.OpenPrivate
+import all LedgerSelectedRowsCm
+
+@[expose] public section
 
 noncomputable section
 

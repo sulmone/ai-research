@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTCappedAlignmentCm
-import CofinalOversampleMainTrimCm
+module
+
+public import ReachedNarrowCRTCappedAlignmentCm
+public import CofinalOversampleMainTrimCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteTrimmedAlignmentCm
@@ -163,6 +167,26 @@ theorem PreTrimSource.common_address {t : Fibre startClass ends} {base cap : ℕ
   unfold address ReachedNarrowCRTCappedAlignmentCm.sharedAddress
   rw [← PreTrimSource.slots s, List.getElem?_map]
 
+theorem address_base_add {t : Fibre startClass ends} {base cap : ℕ}
+    {ss : List (ReachedRow (u * v))} (s : PreTrimSource t base cap ss)
+    (flags : List Bool) (same : s.flags = flags)
+    {i : ℕ} (left : i < s.captures.length) :
+    ReachedNarrowCRTCappedAlignmentCm.sharedAddress base cap flags (base + i) =
+      (s.captures[i]'left).slot.val := by
+  have h := congrFun (PreTrimSource.common_address s) (base + i)
+  rw [same] at h
+  unfold address at h
+  have hidx : base + i - base = i := by omega
+  rw [hidx, List.getElem?_eq_getElem left] at h
+  simp only [Option.map_some, Option.getD_some] at h
+  exact h.symm
+
+omit [Fact (2 < u)] [Fact (2 < v)] in
+theorem ledger_origins_eq (l : Ledger (u * v)) :
+    l.origins = selected l.original l.mask := by
+  unfold Ledger.origins
+  exact l.selected
+
 def aligned_of_sublist {t : Fibre startClass ends} {base cap : ℕ}
     {ss : List (ReachedRow (u * v))} (s : PreTrimSource t base cap ss)
     (flags : List Bool) (same : s.flags = flags) (l : Ledger (u * v))
@@ -198,19 +222,10 @@ def aligned_of_sublist {t : Fibre startClass ends} {base cap : ℕ}
       have addr : ReachedNarrowCRTCappedAlignmentCm.sharedAddress base cap flags
           (ss[i]'right).index = (s.captures[i]'left).slot.val := by
         rw [number]
-        have h := congrFun (PreTrimSource.common_address s) (base + i)
-        rw [same] at h
-        unfold address at h
-        have hidx : base + i - base = i := by omega
-        rw [hidx, List.getElem?_eq_getElem left] at h
-        simp only [Option.map_some, Option.getD_some] at h
-        exact h.symm
+        exact address_base_add s flags same left
       simp only [archive, List.getElem_map, addr, row]
   have origins_sub : l.origins.Sublist ss := by
-    have h1 : l.origins = selected l.original l.mask := by
-      unfold Ledger.origins
-      exact l.selected
-    rw [h1]
+    rw [ledger_origins_eq l]
     exact (selected_sublist l.original l.mask).trans hsub
   have mapped_sub : (l.origins.map (fun r =>
       (ReachedNarrowCRTCappedAlignmentCm.sharedAddress base cap flags r.index,

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshProbeTapeCm
-import Wave3GProbeVisitRate
+module
+
+public import FreshProbeTapeCm
+public import Wave3GProbeVisitRate
+import all FreshProbeTapeCm
+
+@[expose] public section
 
 noncomputable section
 

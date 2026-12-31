@@ -1,5 +1,11 @@
-import BitTapeRecord
-import BitTapeCompile
+module
+
+public import BitTapeRecord
+public import BitTapeCompile
+import all BitTapeRecord
+import all BitTapeCompile
+
+@[expose] public section
 
 /-! Decode the cell payloads of a materialized ledger. The three-bit
 encoding reserves invalid codes. An invalid payload never releases output. -/

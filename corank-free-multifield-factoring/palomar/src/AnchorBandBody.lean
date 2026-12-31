@@ -1,7 +1,12 @@
-import BitTapePackDemandOrder
-import IdentityRequestTape
-import AnchorCascadeClosure
-import PhysicalDemandDictionary
+module
+
+public import BitTapePackDemandOrder
+public import IdentityRequestTape
+public import AnchorCascadeClosure
+public import PhysicalDemandDictionary
+import all BitTapePackDemandOrder
+
+public section
 
 namespace AnchorBandBody
 
@@ -11,11 +16,11 @@ inductive Tape where
   | requests | count | edges | witnesses | dependencies | newRows | lower | ledger
   deriving DecidableEq
 
-instance : Fintype Tape :=
+@[expose] instance : Fintype Tape :=
   ⟨{.requests, .count, .edges, .witnesses, .dependencies, .newRows, .lower, .ledger},
     by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (requests count edges witnesses dependencies newRows lower ledger : A) : Tape → A
+@[expose] def bank {A : Type} (requests count edges witnesses dependencies newRows lower ledger : A) : Tape → A
   | .requests => requests
   | .count => count
   | .edges => edges
@@ -68,24 +73,24 @@ def block : Block Tape :=
     ((joinLink true).call Merge.rule .start .done Merge.stopped)).seq
     (ledgerLink.subcall Wire.Cat.block)
 
-def codeWidth (requests : List (List ℕ)) : ℕ := Emit.space requests.length (Survey.largest requests)
-def keys (requests : List (List ℕ)) : List ℕ :=
+@[expose] def codeWidth (requests : List (List ℕ)) : ℕ := Emit.space requests.length (Survey.largest requests)
+@[expose] def keys (requests : List (List ℕ)) : List ℕ :=
   SparseOrderedColumns.ordered id requests.flatten
-def edges (requests : List (List ℕ)) : List (ℕ × ℕ) := IdentityRequestTape.selfEdges (keys requests)
+@[expose] def edges (requests : List (List ℕ)) : List (ℕ × ℕ) := IdentityRequestTape.selfEdges (keys requests)
 
-def joined (requests : List (List ℕ)) (table : List Row) : List Cell :=
+@[expose] def joined (requests : List (List ℕ)) (table : List Row) : List Cell :=
   input (codeWidth requests) (SparseSequentialJoin.attach (edges requests) table)
 
-def start (requests : List (List ℕ)) (witnesses dependencies : List Row) (ledger : List Cell) :=
+@[expose] def start (requests : List (List ℕ)) (witnesses dependencies : List Row) (ledger : List Cell) :=
   let w := codeWidth requests
   bank (Emit.stream w requests 0) (Rank.zeros w) [] (output w witnesses) (output w dependencies) [] [] ledger
 
-def done (requests : List (List ℕ)) (witnesses dependencies : List Row) (ledger : List Cell) :=
+@[expose] def done (requests : List (List ℕ)) (witnesses dependencies : List Row) (ledger : List Cell) :=
   let w := codeWidth requests
   bank [] [] (Merge.support w (edges requests)) (output w witnesses) (output w dependencies) []
     (joined requests dependencies) (joined requests witnesses ++ ledger)
 
-def price (requests : List (List ℕ)) (witnesses dependencies : List Row) (ceiling : ℕ) : ℕ :=
+@[expose] def price (requests : List (List ℕ)) (witnesses dependencies : List Row) (ceiling : ℕ) : ℕ :=
   let w := codeWidth requests
   let size := (keys requests).length
   Demand.Dictionary.cost w (Emit.pairs requests 0).length +

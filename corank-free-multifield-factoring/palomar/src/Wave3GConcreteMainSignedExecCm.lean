@@ -1,10 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainResidentFeedCm
-import CofinalPaidMainSchedulerCm
-import CofinalPublicReceiptCostCm
-import CofinalOversampleMainTrimCm
-import CofinalPrepareReceiptsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainResidentFeedCm
+public import CofinalPaidMainSchedulerCm
+public import CofinalPublicReceiptCostCm
+public import CofinalOversampleMainTrimCm
+public import CofinalPrepareReceiptsCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalMainSignedSchedulerCm
+
+@[expose] public section
 
 /-! Concrete execution steps for Main signed scheduling and post-Main
 receipt preparation, composing the resident feed (which clears the
@@ -29,7 +34,8 @@ open MainSettledSettingCm (coordinates)
 open CofinalMainSignedMountCm (capPort savedPlanPort)
 open CofinalMainSignedSchedulerCm (Tape preludePort beforeMain admitted)
 open TreeIO (tape)
-open private link idle from CofinalMainSignedSchedulerCm
+open CofinalMainSignedSchedulerCm (link)
+open private idle from CofinalMainSignedSchedulerCm
 
 set_option autoImplicit false
 set_option maxRecDepth 35000

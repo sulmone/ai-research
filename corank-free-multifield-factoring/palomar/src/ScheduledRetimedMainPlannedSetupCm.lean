@@ -1,7 +1,15 @@
-import MainCofinalTailNoiseMountCm
-import RetimedMainPlannedSetupCm
-import ScheduledCompactSetupCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainCofinalTailNoiseMountCm
+public import RetimedMainPlannedSetupCm
+public import ScheduledCompactSetupCm
+public import Batteries.Tactic.OpenPrivate
+import all PlannedCompactSetupCm
+import all FreshSetupEntryCm
+import all RetimedMainPlannedSetupCm
+import all MainCofinalTailNoiseMountCm
+
+@[expose] public section
 
 /-! Run the cofinal Main setup on the ordinary plan tapes. The saved
 plan provides the Main frame exponents before the first coefficient draw. -/

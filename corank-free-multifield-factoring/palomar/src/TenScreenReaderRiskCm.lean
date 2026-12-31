@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenReportSafetyCm
-import RoughFieldProbeComposition
-import Wave3FReaderFair
+module
+
+public import TenScreenReportSafetyCm
+public import RoughFieldProbeComposition
+public import Wave3FReaderFair
+import all RoughFieldProbeComposition
+import all ConfigurablePrivateSupplyCm
+
+@[expose] public section
 
 /-! The ten paid screens are a single stopped reader. The uniform
 per-residual report bound gives a rejection bound on that very reader

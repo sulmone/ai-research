@@ -21,8 +21,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import Wave3GProjectedGridIntegral
-import Wave3GSignedWindowRectangle
+module
+
+public import Wave3GProjectedGridIntegral
+public import Wave3GSignedWindowRectangle
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedSignedScore

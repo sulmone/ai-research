@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowPaidRationalCensusCm
-import NarrowReportMissCm
+module
+
+public import NarrowPaidRationalCensusCm
+public import NarrowReportMissCm
+
+@[expose] public section
 
 /-! The analytical ordinary rational reader runs on the same finite word
 as the native rational census. It reads nothing at padded and malformed

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddCommitPipelineCm
-import NarrowBandCommitQueueCm
-import LaterBandTargetLatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddCommitPipelineCm
+public import NarrowBandCommitQueueCm
+public import LaterBandTargetLatchCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowBandCommitQueueCm
+
+public section
 
 /-! Read one dense certificate per original target, latch only an
 absent target, and commit the complete multiarchive reply to both ledgers. -/
@@ -22,15 +27,15 @@ set_option maxHeartbeats 8500000
 abbrev Ledger := NarrowOddLedgerCommitCm.Tape
 abbrev Tape := Ledger⊕(Walk.Port⊕Unit)
 
-def bank (writer : Store Ledger Cell) (reader : Store Walk.Port Cell) (failed : List Cell) : Store Tape Cell :=
+@[expose] def bank (writer : Store Ledger Cell) (reader : Store Walk.Port Cell) (failed : List Cell) : Store Tape Cell :=
   Sum.elim writer (Sum.elim reader (fun _=>failed))
 
-def inputPort : Tape := .inr (.inl .src)
-def failurePort : Tape := .inr (.inr ())
-def replyPort : Tape := .inl NarrowOddLedgerCommitCm.ctx
-def ledgerPort : Tape := .inl NarrowOddLedgerCommitCm.ledgerPort
-def keyPort : Tape := .inl NarrowOddLedgerCommitCm.keyPort
-def bookPort : Tape := .inl NarrowOddLedgerCommitCm.bookPort
+@[expose] def inputPort : Tape := .inr (.inl .src)
+@[expose] def failurePort : Tape := .inr (.inr ())
+@[expose] def replyPort : Tape := .inl NarrowOddLedgerCommitCm.ctx
+@[expose] def ledgerPort : Tape := .inl NarrowOddLedgerCommitCm.ledgerPort
+@[expose] def keyPort : Tape := .inl NarrowOddLedgerCommitCm.keyPort
+@[expose] def bookPort : Tape := .inl NarrowOddLedgerCommitCm.bookPort
 
 private def readPort : Walk.Port→Tape
   | .ctx => replyPort
@@ -70,13 +75,13 @@ def lap (late : Bool) :=
 
 def block (late : Bool) := (lap late).loop inputPort
 
-def writer (reply : List Cell) (book : T) (ledger keys : List Cell) : Store Ledger Cell :=
+@[expose] def writer (reply : List Cell) (book : T) (ledger keys : List Cell) : Store Ledger Cell :=
   NarrowOddLedgerCommitCm.bank (Walk.bank [] reply [] [] []) [] (tape book) ledger keys
 
-def state (book : T) (pending ledger keys : List Cell) (failed : Bool) : Store Tape Cell :=
+@[expose] def state (book : T) (pending ledger keys : List Cell) (failed : Bool) : Store Tape Cell :=
   bank (writer [] book ledger keys) (Walk.bank pending [] [] [] []) (latch failed)
 
-def retained : T→Bool
+@[expose] def retained : T→Bool
   | .nil => false
   | .pair _ _ => true
 
@@ -182,7 +187,7 @@ inductive Trace (book : T) :
       (following : Trace book rest mid new midKeys nextKeys later) :
       Trace book (r::rest) old new keys nextKeys (fee r work+2+later)
 
-def missed (rs : List T) : Bool := rs.any (fun r=> !retained r)
+@[expose] def missed (rs : List T) : Bool := rs.any (fun r=> !retained r)
 
 theorem reached {book : T} {rs : List T} {old new keys nextKeys : List Cell} {work : ℕ}
     (trace : Trace book rs old new keys nextKeys work) (late failed : Bool) :

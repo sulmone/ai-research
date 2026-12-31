@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTFibreCm
+module
+
+public import ReachedNarrowCRTFibreCm
+public import PrivateMixedErasureDriverCm
+
+public section
 
 /-! Bind the continued narrow driver and its real Compact answer to the
 fixed fibre event, and average that event over the raw class vector. -/
@@ -23,7 +28,7 @@ open PrivateMixedCRTCertificateCm (table)
 open SelectedRationalRootsCm (chosen)
 open SparseSequentialProducts (coordinates)
 open MainInternalChildLoop (Outcome)
-open private start from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (start)
 open scoped Classical
 
 set_option maxRecDepth 40000

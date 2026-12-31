@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideAuxHandoffCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideAuxHandoffCm
+public import Batteries.Tactic.OpenPrivate
+import all LatePrivateCutoffs
+
+@[expose] public section
 
 /-! Match each physical cutoff to its rounded analytic alphabet.
 The terminal threshold uses the shared rational-base degree. -/

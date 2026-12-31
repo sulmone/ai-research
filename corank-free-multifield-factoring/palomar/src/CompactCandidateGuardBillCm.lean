@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactCandidateGuardCm
-import CompactFinalCheckBillCm
-import BitTapeDrawSweep
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactCandidateGuardCm
+public import CompactFinalCheckBillCm
+public import BitTapeDrawSweep
+public import Batteries.Tactic.OpenPrivate
+import all CompactCandidateGuardCm
+import all BitTapeDrawSweep
+
+@[expose] public section
 
 /-! Account for the successful candidate path from the original Compact source
 through the same modulus save, replay, restore, sanitizer and verifier. -/

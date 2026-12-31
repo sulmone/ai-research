@@ -21,11 +21,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+module
 
-import AuxiliaryScalarBad
-import PhysicalAuxiliaryLatticeTail
-import PhysicalAuxiliaryBaseCenter
-import RetimedWideRootTransferCm
+public import AuxiliaryScalarBad
+public import PhysicalAuxiliaryLatticeTail
+public import PhysicalAuxiliaryBaseCenter
+public import RetimedWideRootTransferCm
+import all AuxiliaryScalarBad
+import all PhysicalAuxiliaryLatticeTail
+import all PhysicalAuxiliaryBaseCenter
+
+@[expose] public section
 
 /-! Astra 6.2. All three scalar exceptions on the actual auxiliary
 coefficient law, including unmarked requests and singleton populations. -/

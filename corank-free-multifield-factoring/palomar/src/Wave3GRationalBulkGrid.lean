@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkRationalReference
-import Wave3GRationalNearIndex
-import Wave3GRationalGridPrice
+module
+
+public import Wave3GBulkRationalReference
+public import Wave3GRationalNearIndex
+public import Wave3GRationalGridPrice
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GRationalBulkGrid

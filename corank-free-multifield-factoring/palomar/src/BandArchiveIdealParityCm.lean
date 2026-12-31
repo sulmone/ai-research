@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandArchiveRationalParityCm
-import BitYFlagIdeal
+module
+
+public import BandArchiveRationalParityCm
+public import BitYFlagIdeal
+import all BitYFlagIdeal
+
+public section
 
 /-! Compute Brown's prime/slope label at the archived point, tag it
 with the archived field, and feed it to the common parity reducer.
@@ -18,26 +23,26 @@ open BandArchiveRationalParityCm (Archive)
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 22000
 
-def factors (a : Archive) : SmallPart.Factors :=
+@[expose] def factors (a : Archive) : SmallPart.Factors :=
   if a.bulk then (a.parent, 1) :: a.algebraic.factors else a.algebraic.factors
 
-noncomputable def letter (a : Archive) (p : ℕ) : Column :=
+@[expose] noncomputable def letter (a : Archive) (p : ℕ) : Column :=
   .ideal a.field (RetainedColumnCodes.label ⟨p, FifthSourceIncidence.pointSlope p a.point⟩)
 
-noncomputable def ideals (a : Archive) : List (Entry Column) :=
+@[expose] noncomputable def ideals (a : Archive) : List (Entry Column) :=
   (factors a).map fun (p, e) => (letter a p, (e : ZMod 2))
 
 structure Request where
   archive : Archive
   characters : List (Entry Column)
 
-noncomputable def input (r : Request) : T :=
+@[expose] noncomputable def input (r : Request) : T :=
   .pair r.archive.tree (BitYFlag.pack Column.code r.characters)
 
-noncomputable def prepared (r : Request) : BandArchiveRationalParityCm.Request :=
+@[expose] noncomputable def prepared (r : Request) : BandArchiveRationalParityCm.Request :=
   ⟨r.archive, ideals r.archive ++ r.characters⟩
 
-noncomputable def room (r : Request) : ℕ :=
+@[expose] noncomputable def room (r : Request) : ℕ :=
   (BitFlagScan.walk BitFlagScan.pair r.archive.algebraic.factors).bits +
     r.archive.parent.size + r.archive.field.size + r.archive.point.1.size + r.archive.point.2.size + 1
 

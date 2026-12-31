@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitYProbability
-import CompiledBatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BitYProbability
+public import CompiledBatchCm
+public import Batteries.Tactic.OpenPrivate
+import all BitYProbability
+import all CompiledBatchCm
+
+@[expose] public section
 
 /-! Reuse the existing preprocessing split and the exact finite sampler scale. -/
 noncomputable section

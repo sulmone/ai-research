@@ -1,6 +1,11 @@
-import MainActualResidentDispatchCm
-import MainResidentFloorDispatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainActualResidentDispatchCm
+public import MainResidentFloorDispatchCm
+public import Batteries.Tactic.OpenPrivate
+import all MainResidentFloorDispatchCm
+
+@[expose] public section
 
 /-! The fixed marked-floor classifier works with the paid live level
 closure as well as the original selector. -/

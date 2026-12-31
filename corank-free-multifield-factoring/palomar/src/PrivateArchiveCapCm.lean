@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateRowChronologyCm
+module
+
+public import PrivateRowChronologyCm
+
+public section
 
 /-! Select the first scheduled private records from the chronological
 tape. Count only complete frames and keep their order for the solver. -/
@@ -12,9 +16,9 @@ inductive Port where
   | src | dst | count
   deriving DecidableEq
 
-instance : Fintype Port := ⟨{.src, .dst, .count}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Port := ⟨{.src, .dst, .count}, by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (input output limit : A) : Port → A
+@[expose] def bank {A : Type} (input output limit : A) : Port → A
   | .src => input
   | .dst => output
   | .count => limit
@@ -47,9 +51,9 @@ private theorem row (count : List Cell) (word : List Bool) (todo archive : List 
 
 abbrev Record := TenScreenPrivateParityCm.Row
 
-def encode (r : Record) := CorrectedPrivateSurveyCm.input (.inl r)
+@[expose] def encode (r : Record) := CorrectedPrivateSurveyCm.input (.inl r)
 
-def stream (rows : List Record) := batch encode rows
+@[expose] def stream (rows : List Record) := batch encode rows
 
 private theorem capped (n : ℕ) (rs : List Record) (archive : List Cell) :
     Runs rule false (bank (stream rs) archive (Arena.tally n)) true

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridSignedLedgerCertifiedCm
-import MainHybridFairReaderCm
-import MainStreamedDebitCm
+module
+
+public import MainHybridSignedLedgerCertifiedCm
+public import MainHybridFairReaderCm
+public import MainStreamedDebitCm
+
+@[expose] public section
 
 /-! Observe the live Main roots in chronological capped-private order.
 The observed retained receipts give the actual signed-ledger execution

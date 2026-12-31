@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTReplyCm
-import PrivateLedgerReplyCm
+module
+
+public import ReachedNarrowCRTReplyCm
+public import PrivateLedgerReplyCm
+import all ExpandedSignedParityCm
+import all LedgerWiedemannCm
+import all ExpandedPublicFrameCm
+
+@[expose] public section
 
 /-! Read the literal marked kernel vector from the same canonical
 reply that enters the reached narrow CRT comparison. -/

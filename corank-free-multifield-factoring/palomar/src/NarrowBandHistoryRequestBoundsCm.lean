@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandHistoryRequestCm
-import BitTapePrePrologueRate
+module
+
+public import NarrowBandHistoryRequestCm
+public import BitTapePrePrologueRate
+import all BitTapePrePrologueRate
+import all NarrowBandWindowRequestsCm
+import all CompactSourceTemplateCm
+
+@[expose] public section
 
 /-! Bound every request-emission call by the live numerical width and
 the single resident band suffix. -/

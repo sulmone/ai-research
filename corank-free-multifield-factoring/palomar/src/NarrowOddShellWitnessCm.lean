@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddBulkDictionaryCm
-import NarrowNativeShellCoverageCm
+module
+
+public import NarrowOddBulkDictionaryCm
+public import NarrowNativeShellCoverageCm
+
+@[expose] public section
 
 /-! The checked clean source event makes every required odd tag
 available in the actual bulk dictionary. Its old one-hit export

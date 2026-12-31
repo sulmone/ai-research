@@ -1,6 +1,22 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowRationalCarrierWidthCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowRationalCarrierWidthCm
+public import Batteries.Tactic.OpenPrivate
+public import ReachedBandCarrierScreenCm
+import all ReachedBandCarrierScreenCm
+public import BandCarrierAlgebraicCm
+import all BandCarrierAlgebraicCm
+public import BandScreenCm
+import all BandScreenCm
+public import NarrowCarrierSweepCm
+import all NarrowCarrierSweepCm
+public import BandCandidateCm
+import all BandCandidateCm
+import all NarrowUniformCarrierWidthCm
+import all NarrowCarrierAlgebraicBillCm
+
+public section
 
 /-! The reached carrier charge has a common per-cell bound from the
 actual rank room, rational archive width and algebraic report. -/
@@ -47,11 +63,11 @@ set_option maxHeartbeats 7600000
 
 variable {N : ℕ}
 
-def wireRoom (N limit carrierBytes : ℕ) :=
+@[expose] def wireRoom (N limit carrierBytes : ℕ) :=
   8*(limit+Trial.Sample.cap limit+jobWidth N limit+carrierBytes+Trial.fs (3*N.size+1)+
     BitYFlagAccept.limit (3*N.size+1)+100)
 
-def reportBound (N limit : ℕ) :=
+@[expose] def reportBound (N limit : ℕ) :=
   (N.size+limit+limit+Request.pointCap false limit+2)^ScreenReport.exponent*(2*genus (rationalCutoff N)+1)
 
 def fare (entry : T) (N limit carrierBytes : ℕ) :=

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RelaxedDispatchCm
+module
+
+public import RelaxedDispatchCm
+
+@[expose] public section
 
 /-! Read the accepted coefficient closure directly from the resident
 wide key. The rational cutoff stays on its separate reached slot. -/

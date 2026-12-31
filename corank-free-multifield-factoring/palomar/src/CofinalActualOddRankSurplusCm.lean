@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalActualOddColumnSupportCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalActualOddColumnSupportCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalResidualColumnCountCm
+
+@[expose] public section
 
 /-! Charge the ranked columns of the actual expanded sparse ledger,
 and apply the split private quota to the resulting finite count. -/

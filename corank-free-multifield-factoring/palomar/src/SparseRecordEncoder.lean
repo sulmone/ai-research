@@ -1,6 +1,13 @@
-import BitTapeOrientSwap
-import BitTapePackMatrix
-import BitTapeSubcall
+module
+
+public import BitTapeOrientSwap
+public import BitTapePackMatrix
+public import BitTapeSubcall
+import all BitTapeOrientSwap
+import all BitTapePackMatrix
+import all BitTapeSubcall
+
+public section
 
 namespace SparseRecordEncoder
 
@@ -10,9 +17,9 @@ inductive Tape where
   | forward | backward | count
   deriving DecidableEq
 
-instance : Fintype Tape := ⟨{.forward, .backward, .count}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Tape := ⟨{.forward, .backward, .count}, by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (forward backward count : A) : Tape → A
+@[expose] def bank {A : Type} (forward backward count : A) : Tape → A
   | .forward => forward
   | .backward => backward
   | .count => count
@@ -52,14 +59,14 @@ def encoder : Block Tape :=
     (swapLink.call Orient.Swap.rule .start .done Orient.Swap.stopped)).seq
     (sortTape .backward)
 
-def edgeRows (w : ℕ) (es : List (ℕ × ℕ)) : List Row :=
+@[expose] def edgeRows (w : ℕ) (es : List (ℕ × ℕ)) : List Row :=
   es.map fun e => (e.1, low e.2 w)
 
-def forward (w : ℕ) (es : List Rank.Edge) := Merge.support w (Rank.withRank es)
-def backward (w : ℕ) (es : List Rank.Edge) :=
+@[expose] def forward (w : ℕ) (es : List Rank.Edge) := Merge.support w (Rank.withRank es)
+@[expose] def backward (w : ℕ) (es : List Rank.Edge) :=
   output w (radix w (edgeRows w ((Rank.withRank es).map Prod.swap)))
 
-def sortFee (w : ℕ) (rows : List Row) : ℕ := w * (3 * (input w rows).length + 3) + 1
+@[expose] def sortFee (w : ℕ) (rows : List Row) : ℕ := w * (3 * (input w rows).length + 3) + 1
 
 theorem encoder_exec {w : ℕ} {es : List Rank.Edge}
     (fit : Rank.Fit w es) (room : es.length < 2^w) (ordered : Rank.Ordered es) :

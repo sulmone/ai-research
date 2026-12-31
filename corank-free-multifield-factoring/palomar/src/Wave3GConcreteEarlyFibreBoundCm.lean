@@ -1,6 +1,12 @@
-import PrivateVirtualUniform
-import CofinalIdealWinningFloorCm
-import KalaiCompositeRow
+module
+
+public import PrivateVirtualUniform
+public import CofinalIdealWinningFloorCm
+public import KalaiCompositeRow
+import all PrivateVirtualUniform
+import all KalaiCompositeRow
+
+@[expose] public section
 
 noncomputable section
 

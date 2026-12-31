@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateLocalEnvelopeCm
-import NumericPrivateScreenPrefixRateCm
-import NumericPrivateExtractionCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivateLocalEnvelopeCm
+public import NumericPrivateScreenPrefixRateCm
+public import NumericPrivateExtractionCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericPrivatePaidRateCm
+
+@[expose] public section
 
 /-! Bound the exact measured collector prefix, including its local
 physical work and exit, under the original per-window visit ceilings. -/

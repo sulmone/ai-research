@@ -1,5 +1,20 @@
-import ScheduledPrivateTraceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ScheduledPrivateTraceCm
+public import Batteries.Tactic.OpenPrivate
+import all ScheduledPrivateTraceCm
+public import TenScreenLiveSlotCm
+import all TenScreenLiveSlotCm
+public import TenScreenLiveParityCm
+import all TenScreenLiveParityCm
+public import ChronologicalPrivateSlotCm
+import all ChronologicalPrivateSlotCm
+public import ScheduledChronologicalPrivateCm
+import all ScheduledChronologicalPrivateCm
+public import TenScreenScheduledSlotCm
+import all TenScreenScheduledSlotCm
+
+public section
 
 /-! Stop the same raw-slot loop when its class reducer returns a
 divisor. The divisor tree and previously retained rows stay resident. -/
@@ -11,8 +26,8 @@ open KalaiClassLaw (Reduced)
 open MainPrivateScreenScan (Caps Counts)
 open ConfigurablePrivateScreensCm (Window windowsTree)
 open BitTape.Private.Capture.Slot (model discovered)
-open ScheduledPrivateTraceCm (Tape Visit Trace kept jobs bank station rawTree rawFrame)
-open private reloadAt step runLink localTapes source slot from ScheduledPrivateTraceCm
+open ScheduledPrivateTraceCm (Tape Visit Trace kept jobs bank station rawTree rawFrame step)
+open private reloadAt runLink localTapes source slot from ScheduledPrivateTraceCm
 open private pairLink flag_run retain slotFlag from TenScreenLiveSlotCm
 open private screened from TenScreenLiveParityCm
 open private slotLink retained appended halt from ChronologicalPrivateSlotCm

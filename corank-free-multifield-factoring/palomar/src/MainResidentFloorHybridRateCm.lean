@@ -1,6 +1,10 @@
-import MainResidentFloorWorkCm
-import RetimedMainFloorSharpRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainResidentFloorWorkCm
+public import RetimedMainFloorSharpRateCm
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
 
 /-! The exact Main floor on the live recursive controller retains the
 literal B−1e−5 retry rate, including physical classifier work. -/

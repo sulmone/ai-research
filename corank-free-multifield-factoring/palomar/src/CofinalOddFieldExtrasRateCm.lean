@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOddArchiveRootReceiptCm
+module
+
+public import CofinalOddArchiveRootReceiptCm
+
+@[expose] public section
 
 /-! Pay bad integer bits and actual book counts separately from the
 Narrow field population and lower ideal cutoff. -/

@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import EvaluationPlane
+module
+
+public import EvaluationPlane
+import all EvaluationPlane
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedRows

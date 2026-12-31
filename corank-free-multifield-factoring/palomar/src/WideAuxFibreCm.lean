@@ -1,6 +1,12 @@
-import WideAuxSourceCm
-import LateAuxiliaryReturnedWord
-import LateAuxiliaryExecutedOriginal
+module
+
+public import WideAuxSourceCm
+public import LateAuxiliaryReturnedWord
+public import LateAuxiliaryExecutedOriginal
+import all LateAuxiliaryReturnedWord
+import all LateAuxiliaryExecutedOriginal
+
+@[expose] public section
 
 /-! Identify the actual wide-source reader on the reached resident
 fibre with Brown's existing finite source tape. -/

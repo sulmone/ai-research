@@ -1,5 +1,9 @@
-import RetimedWideGeometryCm
-import WideRelaxedAuxSourceCm
+module
+
+public import RetimedWideGeometryCm
+public import WideRelaxedAuxSourceCm
+
+@[expose] public section
 
 /-! Rational selectors for the retimed wide source and its twenty-five
 internal frames. The common algebraic floor and independent rational

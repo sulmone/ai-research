@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueEnvelopeCm
-import WideReachedExportRateCm
+module
+
+public import WideReachedQueueEnvelopeCm
+public import WideReachedExportRateCm
+
+@[expose] public section
 
 /-! Replace the finite-reader cost maxima of the physical wide prefix
 with uniform measured bounds per actual requested target. -/

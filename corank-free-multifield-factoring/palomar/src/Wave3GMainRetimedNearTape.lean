@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedUnmarkedPair
-import Wave3GMainRetimedNearPair
+module
+
+public import Wave3GMainRetimedUnmarkedPair
+public import Wave3GMainRetimedNearPair
+import all Wave3GTerminalLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedNearTape

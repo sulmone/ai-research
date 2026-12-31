@@ -1,10 +1,42 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenSingleBandWorkBaseCm
-import Wave3GConcreteGoldenNarrowPlanBridgeCm
-import NarrowPaidGroupRateCm
-import NarrowOddReentryCostCm
-import BitTapeChronoRate
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenSingleBandWorkBaseCm
+public import Wave3GConcreteGoldenNarrowPlanBridgeCm
+public import NarrowPaidGroupRateCm
+public import NarrowOddReentryCostCm
+public import BitTapeChronoRate
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all BitTapeChronoRate
+public import NarrowHistoryCapsMountCm
+import all NarrowHistoryCapsMountCm
+public import NarrowHistoryWidthMountCm
+import all NarrowHistoryWidthMountCm
+public import NarrowOrdinalPlanMountCm
+import all NarrowOrdinalPlanMountCm
+public import NarrowCarrierRankWalkCm
+import all NarrowCarrierRankWalkCm
+public import NarrowShellWindowQueueCm
+import all NarrowShellWindowQueueCm
+public import NarrowFieldPacketRequestsCm
+import all NarrowFieldPacketRequestsCm
+public import NarrowBandShellsCm
+import all NarrowBandShellsCm
+public import NarrowHistoryShellMountCm
+import all NarrowHistoryShellMountCm
+public import NarrowOddOrdinarySupplyCm
+import all NarrowOddOrdinarySupplyCm
+public import NarrowOddTargetDenseSupplyCm
+import all NarrowOddTargetDenseSupplyCm
+import all NarrowHistoryBandWireMountCm
+import all NarrowCensusStartCm
+import all CompactSourceTemplateCm
+import all NarrowCensusCapsWireCm
+import all NarrowOddHitSelectCm
+import all BandShellRequestsCm
+
+public section
 
 /-! Exact closed-form bounded `.Exec` replays for every sub-block inside a single Odd-Narrow
 band (`NarrowHistoryWidthMountCm`, `NarrowOrdinalPlanMountCm`, `NarrowShellWindowQueueCm`,
@@ -46,7 +78,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 180000
 
 local instance : DecidableEq NarrowHistoryShellMountCm.Tape := Classical.decEq _
@@ -56,7 +88,7 @@ local instance : DecidableEq NarrowOrdinalPlanMountCm.Tape := Classical.decEq _
 
 /-! ### Section 1. Bounded `NarrowHistoryWidthMountCm` (`widthMountCap`) -/
 
-def widthMountCap (N headerW : ℕ) : ℕ :=
+@[expose] def widthMountCap (N headerW : ℕ) : ℕ :=
   let wN := NarrowHistoryWidthMountCm.width N
   (((residentProjFeeCap [true, true, true, false] headerW (width (num N)) + 1 + 1) + 1 +
     TreeIO.cubic NarrowHistoryWidthMountCm.program
@@ -170,7 +202,7 @@ end WidthMountExec
 
 /-! ### Section 2. Bounded `NarrowOrdinalPlanMountCm` (`ordinalPlanCap`) -/
 
-def ordinalPlanCap (rowsLen count rowW ordM walkPrice : ℕ) : ℕ :=
+@[expose] def ordinalPlanCap (rowsLen count rowW ordM walkPrice : ℕ) : ℕ :=
   let rawLen := rowsLen * rowW
   let framedLen := rowsLen * (rowW + 1)
   let dataLen := count * (4 * count.size + 5)
@@ -810,11 +842,13 @@ theorem fieldShellPass_of_read_bounded
 
 
 section WindowQueueAndBandShells
-open private worker gather keep setupAt shellContext from NarrowShellWindowQueueCm
-open private source save rearm copyWindow even odd accept idle sources parity from NarrowBandShellsCm
+open private worker gather keep from NarrowShellWindowQueueCm
+open NarrowShellWindowQueueCm (setupAt shellContext)
+open private source save rearm copyWindow even odd accept idle parity from NarrowBandShellsCm
+open NarrowBandShellsCm (sources)
 
 /-- Closed-form upper bound on one `NarrowShellWindowQueueCm.lapKind k` step. -/
-def shellWindowNextCap (winW cap newLen passWorkCap : ℕ) : ℕ :=
+@[expose] def shellWindowNextCap (winW cap newLen passWorkCap : ℕ) : ℕ :=
   let ctxLen := 4 * cap.size + 8
   let cleanCap := max winW ctxLen + passWorkCap
   ((2 * winW + 2) + 1 + (3 * ctxLen + 4)) + 1 + passWorkCap + 1 +
@@ -1105,7 +1139,7 @@ theorem sourceWindows_block_exec_bounded
       · exact ⟨w, List.mem_cons_self, pl.wPrime, hValid1 r hHd⟩
 
 /-- Closed-form upper bound on `NarrowBandShellsCm.block.Exec` work. -/
-def bandShellsCap (srcCap bulkCap bulkWinW srcRowsLen srcBlockWorkCap evWorkCap odWorkCap : ℕ) : ℕ :=
+@[expose] def bandShellsCap (srcCap bulkCap bulkWinW srcRowsLen srcBlockWorkCap evWorkCap odWorkCap : ℕ) : ℕ :=
   let srcCtxLen := 4 * srcCap.size + 8
   let blkCtxLen := 4 * bulkCap.size + 8
   let bulkWinLen := bulkWinW + 1
@@ -1211,7 +1245,8 @@ end WindowQueueAndBandShells
 /-! ### Section 4. Bounded `NarrowHistoryProducerCm` / `NarrowOddHistoryCallbackCm.prefix` -/
 
 section ProducerPrefixBounded
-open private core preserve select from NarrowHistoryShellMountCm
+open NarrowHistoryShellMountCm (select)
+open private core preserve from NarrowHistoryShellMountCm
 
 private theorem select_fromSlot_none_step (p : NarrowHistoryShellMountCm.Tape)
     (h1 : ∀ pS, p ≠ .inl (.inl (NarrowHistoryDensePortsCm.historySetup pS)))
@@ -1240,7 +1275,7 @@ private theorem select_fromSlot_none_step (p : NarrowHistoryShellMountCm.Tape)
       | bulkCap => exact (h4 _ hb.symm).elim
 
 /-- Closed-form upper bound on `(NarrowOddHistoryCallbackCm.prefix NarrowHistoryProducerCm.fixedBlock).Exec` work. -/
-def producerPrefixCap (N headerW bandW prepWork winQueueLen shellWork ticketWork : ℕ) : ℕ :=
+@[expose] def producerPrefixCap (N headerW bandW prepWork winQueueLen shellWork ticketWork : ℕ) : ℕ :=
   let copyWork := 3 * winQueueLen + 4
   let loadWork := capsMountCap N headerW + 1 + bandWireMountCap bandW + 1 + widthMountCap N headerW
   let roomCap := copyWork + 1 + loadWork + 1 + shellWork
@@ -1825,6 +1860,18 @@ theorem denseSupply_exec_bounded (w b M : ℕ) (jobs : List NarrowOddTargetRowsC
       · cases u; rfl)
   exact ((a.seq b').seq c).seq d
 
+open private slotMulti from Wave3GConcreteGoldenNarrowPlanBridgeCm in
+def wrapSlotMulti (srcReqs : List Request) (hs : List (List Archive)) :
+    Option Certificate → List Multi :=
+  slotMulti srcReqs hs
+
+open private slotItems from Wave3GConcreteGoldenNarrowPlanBridgeCm in
+def wrapSlotItems {N n m : ℕ} (P : FieldSlot m → Proposal N n)
+    (book : LateUniformProbeFamily.Tuple P)
+    (srcReqs : List Request) (hs : List (List Archive)) (opt : Option Certificate) :
+    List NarrowOddCertificateSurveyCm.Item :=
+  slotItems P book srcReqs hs opt
+
 open private slotMulti slotItems exact_archive_paired from Wave3GConcreteGoldenNarrowPlanBridgeCm in
 theorem trace_of_slots_items_bounded {N nGrp m : ℕ}
     (P : FieldSlot m → Proposal N nGrp) (book : LateUniformProbeFamily.Tuple P)
@@ -1835,20 +1882,20 @@ theorem trace_of_slots_items_bounded {N nGrp m : ℕ}
       (slotSurveyVisitsCap itemsPerSlotCap oneFeeCap frameWCap) + 22
     ∀ (slots : List (Option Certificate)) (old : List Public) (keys : List Cell),
       (∀ c, some c ∈ slots → some c ∈ NarrowOddHistoryEvidenceCm.options srcReqs hs) →
-      (∀ o ∈ slots, ∀ mu ∈ slotMulti srcReqs hs o, ∀ a ∈ mu.archives, 2 ≤ a.field ∧ a.field ≤ m + 2) →
+      (∀ o ∈ slots, ∀ mu ∈ wrapSlotMulti srcReqs hs o, ∀ a ∈ mu.archives, 2 ≤ a.field ∧ a.field ≤ m + 2) →
       (∀ c, some c ∈ slots → width (PrivateCompletionDictionaryCm.record c) ≤ certWCap) →
-      (∀ o ∈ slots, (slotItems P book srcReqs hs o).length ≤ itemsPerSlotCap ∧
-        (∀ it ∈ slotItems P book srcReqs hs o, NarrowOddCertificateSurveyCm.oneFee it ≤ oneFeeCap) ∧
-        (∀ it ∈ slotItems P book srcReqs hs o, width (CorrectedArchiveFrameCm.frame it.job) ≤ frameWCap)) →
+      (∀ o ∈ slots, (wrapSlotItems P book srcReqs hs o).length ≤ itemsPerSlotCap ∧
+        (∀ it ∈ wrapSlotItems P book srcReqs hs o, NarrowOddCertificateSurveyCm.oneFee it ≤ oneFeeCap) ∧
+        (∀ it ∈ wrapSlotItems P book srcReqs hs o, width (CorrectedArchiveFrameCm.frame it.job) ≤ frameWCap)) →
       ∃ work, work ≤ slots.length * slotCap ∧
         NarrowOddTargetCommitQueueCm.Trace
           (shiftedBook (Wave3GCompactProbeMount.encoded P (some book)))
           (NarrowOddHistoryEvidenceCm.readable slots)
           (CorrectedArchiveLedgerAppendCm.stream old).reverse
           (CorrectedArchiveLedgerAppendCm.stream (old ++ NarrowOddCertificateSurveyCm.rows
-            (slots.flatMap (slotItems P book srcReqs hs)))).reverse
+            (slots.flatMap (wrapSlotItems P book srcReqs hs)))).reverse
           keys
-          ((certificates (slots.flatMap (slotMulti srcReqs hs))).reverse ++ keys)
+          ((certificates (slots.flatMap (wrapSlotMulti srcReqs hs))).reverse ++ keys)
           work
   | [], old, keys, _, _, _, _ =>
       ⟨0, Nat.zero_le _, by
@@ -1868,7 +1915,8 @@ theorem trace_of_slots_items_bounded {N nGrp m : ℕ}
       refine ⟨NarrowOddTargetCommitQueueCm.fee T.nil 5 + 2 + wRest, ?_, ?_⟩
       · simp only [List.length_cons, Nat.add_mul, Nat.one_mul]; omega
       · simpa only [NarrowOddHistoryEvidenceCm.readable, List.map_cons, NarrowOddTargetRowsCm.raw,
-          Option.map_none, Option.getD_none, List.flatMap_cons, slotItems, slotMulti, List.flatMap_nil,
+          Option.map_none, Option.getD_none, List.flatMap_cons, wrapSlotItems, wrapSlotMulti,
+          slotItems, slotMulti, List.flatMap_nil,
           List.nil_append] using NarrowOddTargetCommitQueueCm.Trace.next (.miss _ _) hRest
   | some c :: rest, old, keys, hInCs, hFields, hCertW, hItemsBnd => by
       have hcIn := hInCs c List.mem_cons_self
@@ -1879,8 +1927,8 @@ theorem trace_of_slots_items_bounded {N nGrp m : ℕ}
       let sReq := srcReqs[idx]'h1
       let hits := hs[idx]'h2
       let mu : Multi := ⟨sReq.archive, NarrowOddLiveCommitCm.chosen sReq hits⟩
-      have hMuMem : mu ∈ slotMulti srcReqs hs (some c) := by
-        simp only [slotMulti, dite_eq_left hcIn, List.mem_singleton]; rfl
+      have hMuMem : mu ∈ wrapSlotMulti srcReqs hs (some c) := by
+        simp only [wrapSlotMulti, slotMulti, dite_eq_left hcIn, List.mem_singleton]; rfl
       have hMuCert : c = NarrowOddCertificateCommitCm.certificate mu.source mu.bulk :=
         ex.choose_spec.choose_spec.choose_spec.2
       have hF : ∀ a ∈ mu.archives, 2 ≤ a.field ∧ a.field ≤ m + 2 :=
@@ -1905,20 +1953,20 @@ theorem trace_of_slots_items_bounded {N nGrp m : ℕ}
         (fun o ho => hFields o (List.mem_cons_of_mem _ ho))
         (fun c' hc' => hCertW c' (List.mem_cons_of_mem _ hc'))
         (fun o ho => hItemsBnd o (List.mem_cons_of_mem _ ho))
-      have hSlotItemsEq : slotItems P book srcReqs hs (some c) = r.selected := by
-        simp only [slotItems, slotMulti, dite_eq_left hcIn, List.flatMap_cons, List.flatMap_nil,
+      have hSlotItemsEq : wrapSlotItems P book srcReqs hs (some c) = r.selected := by
+        simp only [wrapSlotItems, slotItems, slotMulti, dite_eq_left hcIn, List.flatMap_cons, List.flatMap_nil,
           List.append_nil]
         exact dite_eq_left hF
-      have hSlotMultiEq : slotMulti srcReqs hs (some c) = [mu] := by
-        simp only [slotMulti, dite_eq_left hcIn]; rfl
+      have hSlotMultiEq : wrapSlotMulti srcReqs hs (some c) = [mu] := by
+        simp only [wrapSlotMulti, slotMulti, dite_eq_left hcIn]; rfl
       have hRowsAssoc : old ++ NarrowOddCertificateSurveyCm.rows r.selected ++
-            NarrowOddCertificateSurveyCm.rows (rest.flatMap (slotItems P book srcReqs hs)) =
-          old ++ NarrowOddCertificateSurveyCm.rows ((some c :: rest).flatMap (slotItems P book srcReqs hs)) := by
+            NarrowOddCertificateSurveyCm.rows (rest.flatMap (wrapSlotItems P book srcReqs hs)) =
+          old ++ NarrowOddCertificateSurveyCm.rows ((some c :: rest).flatMap (wrapSlotItems P book srcReqs hs)) := by
         simp only [List.flatMap_cons, hSlotItemsEq, NarrowOddCertificateSurveyCm.rows, List.map_append,
           List.append_assoc]
-      have hKeysAssoc : (certificates (rest.flatMap (slotMulti srcReqs hs))).reverse ++
+      have hKeysAssoc : (certificates (rest.flatMap (wrapSlotMulti srcReqs hs))).reverse ++
             ((segment (PrivateCompletionDictionaryCm.record c)).reverse ++ keys) =
-          (certificates ((some c :: rest).flatMap (slotMulti srcReqs hs))).reverse ++ keys := by
+          (certificates ((some c :: rest).flatMap (wrapSlotMulti srcReqs hs))).reverse ++ keys := by
         simp only [List.flatMap_cons, hSlotMultiEq, List.singleton_append, certificates,
           PrivateCompletionDictionaryCm.frames, List.map_cons, batch, List.flatMap_cons,
           List.reverse_append, List.append_assoc]

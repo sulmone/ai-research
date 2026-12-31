@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkFibreTail
-import Wave3GBulkSiteRates
-import Wave3GBulkNearMoment
-import Wave3GBulkFarMoment
-import Wave3GBulkSingleMoment
+module
+
+public import Wave3GBulkFibreTail
+public import Wave3GBulkSiteRates
+public import Wave3GBulkNearMoment
+public import Wave3GBulkFarMoment
+public import Wave3GBulkSingleMoment
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GActualBulkTail

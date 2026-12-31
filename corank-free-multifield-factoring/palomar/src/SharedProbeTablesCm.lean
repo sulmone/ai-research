@@ -1,6 +1,12 @@
-import FreshProbeTapeCm
-import BitYSetupTables
-import BitYSetupCalls
+module
+
+public import FreshProbeTapeCm
+public import BitYSetupTables
+public import BitYSetupCalls
+import all BitYSetupTables
+import all BitYSetupCalls
+
+public section
 
 /-! Install Brown's probe lookup closures from a common-degree
 serialized field bank with an arbitrary auxiliary field count. -/
@@ -17,20 +23,20 @@ open LateUniformProbeFamily (width)
 open BitYProbeCount (Tables)
 open BitYProbeCount (access)
 
-def field {n m : ℕ} (records : Accepted n × List (Accepted n))
+@[expose] def field {n m : ℕ} (records : Accepted n × List (Accepted n))
     (length : records.2.length = m) : FieldSlot m → Accepted n
   | none => records.1
   | some i => records.2[i.val]'(length.symm ▸ i.isLt)
 
-def forms {n m : ℕ} (records : Accepted n × List (Accepted n)) (length : records.2.length = m)
+@[expose] def forms {n m : ℕ} (records : Accepted n × List (Accepted n)) (length : records.2.length = m)
     (slot : FieldSlot m) := (field records length slot).field
 
-def degrees (N n : ℕ) (r : T) := T.pair BitYSetup.degree (σ N n n r)
-def proposals (N n : ℕ) (r : T) := T.pair absent (σ N n n r)
-def coeffs (N n : ℕ) (r : T) := T.pair form (σ N n n r)
-def sizes (N n : ℕ) (r : T) := T.pair metadata (σ N n n r)
+@[expose] def degrees (N n : ℕ) (r : T) := T.pair BitYSetup.degree (σ N n n r)
+@[expose] def proposals (N n : ℕ) (r : T) := T.pair absent (σ N n n r)
+@[expose] def coeffs (N n : ℕ) (r : T) := T.pair form (σ N n n r)
+@[expose] def sizes (N n : ℕ) (r : T) := T.pair metadata (σ N n n r)
 
-def visit (N n m B K : ℕ) :=
+@[expose] def visit (N n m B K : ℕ) :=
   access m + (N.size + 2) ^ BitYSeed.exp widthFast +
     (N.size + n + (width N).size + B + K + 2) ^ BitYMetadata.exponent + 150
 
@@ -81,7 +87,7 @@ theorem install_tables {N n m B K : ℕ} {records : Accepted n × List (Accepted
   · unfold visit; omega
   · exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,trivial⟩
 
-def input (N n m A : ℕ) (fields : T) :=
+@[expose] def input (N n m A : ℕ) (fields : T) :=
   T.pair (num N) (.pair (num n) (.pair (num m) (.pair (num A) fields)))
 
 private def close : T :=

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedPublicBlockReaderCm
-import ReachedPrivatePlanMean
-import ReachedNarrowCRTPhysicalCm
+module
+
+public import ReachedPublicBlockReaderCm
+public import ReachedPrivatePlanMean
+public import ReachedNarrowCRTPhysicalCm
+import all ReachedPrivatePlanMean
+
+@[expose] public section
 
 /-! Reblock the finite adaptive experiment into private draws and the
 common public reader. Charge the checked CRT switch at each admitted

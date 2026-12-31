@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenReachedErasure
+module
+
+public import Wave3GPrivateTenReachedErasure
+
+@[expose] public section
 
 /-! Charge each reached masked prime at its actual normalized loss. -/
 noncomputable section

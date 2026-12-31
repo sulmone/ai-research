@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowRationalReaderReachedCm
-import NarrowGroupedStripBatchCm
+module
+
+public import NarrowRationalReaderReachedCm
+public import NarrowGroupedStripBatchCm
+
+@[expose] public section
 
 /-! Run each algebraic report on the actual field occurrence at a
 retained rational carrier. Its analytical reader agrees with the

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWinningRecoveryBootCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWinningRecoveryBootCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalWinningRecoveryBootCm
+
+public section
 
 /-! The mixed recovery boot writes exact native reader states at the
 original modulus width. -/
@@ -11,8 +16,9 @@ open BitTape BitXCode BitTape.Packing
 open TreeIO (tape)
 open CofinalWinningRecoveryBootCm
 open CofinalPrepareReceiptsCm (Tape)
-open private publicAt scratch projection project copy width copyPad padPort padLink pad seedOne
-  setCell pushAll constant numeric from CofinalWinningRecoveryBootCm
+open CofinalWinningRecoveryBootCm (publicAt constant)
+open private scratch projection project copy width copyPad padPort padLink pad seedOne setCell pushAll from CofinalWinningRecoveryBootCm
+open CofinalWinningRecoveryBootCm (numeric)
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
@@ -21,7 +27,7 @@ set_option synthInstance.maxSize 179000
 
 local instance : DecidableEq Full := Classical.decEq _
 
-def write (s : Store Full Cell) (p : Full) (v : List Cell) : Store Full Cell := fun i=>if i=p then v else s i
+@[expose] def write (s : Store Full Cell) (p : Full) (v : List Cell) : Store Full Cell := fun i=>if i=p then v else s i
 
 theorem here (s : Store Full Cell) (p : Full) (v : List Cell) : write s p v p=v := ite_eq_left rfl
 
@@ -125,15 +131,15 @@ structure Blank (m : Store Tape Cell) : Prop where
   queryContext : m CofinalWinningRecoveryBootCm.queryContext=[]
   sparseHeader : m CofinalWinningRecoveryBootCm.sparseHeader=[]
 
-def bank (m : Store Tape Cell) (packet : T) : Store Port Cell := Sum.elim m (fun _=>tape packet)
+@[expose] def bank (m : Store Tape Cell) (packet : T) : Store Port Cell := Sum.elim m (fun _=>tape packet)
 
-def expose (s : Store Full Cell) : Store Port Cell := fun i=>s (.inl i)
+@[expose] def expose (s : Store Full Cell) : Store Port Cell := fun i=>s (.inl i)
 
-def widthState (s : Store Full Cell) (N : ℕ) :=
+@[expose] def widthState (s : Store Full Cell) (N : ℕ) :=
   write (write (write s (publicAt queryWidth) (tape (num N.size))) (publicAt tableWidth) (tape (num N.size)))
     (publicAt scalarWidth) (tape (num N.size))
 
-def numericState (s : Store Full Cell) (N : ℕ) :=
+@[expose] def numericState (s : Store Full Cell) (N : ℕ) :=
   let a := widthState s N
   let b := write a (publicAt queryZeros) (Pick.Scalar.num N.size 0)
   let c := write b (publicAt regroupZeros) (Pick.Scalar.num N.size 0)
@@ -287,12 +293,12 @@ private theorem pieces (s : Store Full Cell) (p : Tape) (xs last : List Cell) :
   | nil => exact Order.Control.exec _ _ _ (fun _=>rfl)
   | cons c cs ih => exact (ih.seq (set_tail s p c (cs++last))).mono (by simp only [List.length_cons]; omega)
 
-def marked (s : Store Full Cell) (p : Tape) := write s (publicAt p) [Cell.bit true]
+@[expose] def marked (s : Store Full Cell) (p : Tape) := write s (publicAt p) [Cell.bit true]
 
 theorem marked_aside (s : Store Full Cell) (p : Tape) (i : Full) (apart : i≠publicAt p) : marked s p i=s i :=
   away s _ _ _ apart
 
-def constantState (s : Store Full Cell) :=
+@[expose] def constantState (s : Store Full Cell) :=
   let a := marked s rowsContext
   let b := marked a peelContext
   let c := marked b peelFlag

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAnchorRetention
+module
+
+public import Wave3GAnchorRetention
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GGuardedRetention

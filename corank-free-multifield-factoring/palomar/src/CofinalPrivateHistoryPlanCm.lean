@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePlanLawCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivatePlanLawCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericPrivatePlanLawCm
+import all NumericFullPrivateTraceCm
+
+@[expose] public section
 
 /-! Preserve the final reported screen status along with the retained
 rows so the Boolean continuation uses the full physical landing store. -/

@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConstantBatch
+module
+
+public import Wave3GConstantBatch
+import all Wave3GConstantBatch
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GRestrictedDebit

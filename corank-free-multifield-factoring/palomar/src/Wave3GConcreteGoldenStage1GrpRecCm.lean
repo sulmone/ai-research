@@ -1,5 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1MainCm
+module
+
+public import Wave3GConcreteGoldenStage1MainCm
+import all FreshSeedMountCm
+import all WideActualFreshSetupGeometryCm
+import all WideLiteralFreshSeedCm
+
+@[expose] public section
 
 /-! Golden Witness Part 1 — GroupedAux Receipt & Argmax Helpers. -/
 noncomputable section
@@ -39,7 +46,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 set_option linter.style.haveILetI false
 
@@ -63,7 +70,7 @@ lemma archiveRows_eq_archive (rows : List T) :
 
 lemma grp_closure_eq (N n h : ℕ) :
     T.pair (.lam BitYBaseCalls.initBody) (FreshSeedMountCm.config n (WideLiteralFreshSeedCm.actual N n h)) =
-      WideActualFreshSetupGeometryCm.closure N n h := rfl
+      WideActualFreshSetupGeometryCm.closure N n h := by rfl
 
 attribute [local irreducible] CofinalSplitPrivateColumnPlanCm.literal WideEnumeratedCofinalPlanCm.plan
   WideLiteralFreshSeedCm.actual BitYBaseCalls.initBody

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueExecCm
-import WideErasureUseCm
-import BitTapePackSurvey
+module
+
+public import WideReachedQueueExecCm
+public import WideErasureUseCm
+public import BitTapePackSurvey
+import all BitTapePackSurvey
+import all OrderedPhysicalPeelCm
+
+public section
 
 /-! Export exactly the row replies of the reached wide queue. The
 certificate retains the whole stamped reply and the rule is taken
@@ -35,36 +41,36 @@ structure Item (N : ℕ) where
 
 variable {N : ℕ}
 
-def Item.raw (x : Item N) := WideAuxSignedCm.output x.occurrence x.ordinal x.prime x.reply
+@[expose] def Item.raw (x : Item N) := WideAuxSignedCm.output x.occurrence x.ordinal x.prime x.reply
 
-def Item.cert (x : Item N) : Option Certificate :=
+@[expose] def Item.cert (x : Item N) : Option Certificate :=
   match x.reply with
   | .row _ => some (x.prime,x.raw)
   | _ => none
 
-def Item.rule (x : Item N) : Option (Rule StampedAtom) :=
+@[expose] def Item.rule (x : Item N) : Option (Rule StampedAtom) :=
   match x.reply with
   | .row w => some (WideAuxSignedCm.rule x.occurrence x.ordinal x.prime w)
   | _ => none
 
-def Item.projection (x : Item N) : Form→T
+@[expose] def Item.projection (x : Item N) : Form→T
   | .cert => record (x.prime,x.raw)
   | .rule => x.raw.right.left
 
-def Item.emit (x : Item N) (kind : Form) : List Cell :=
+@[expose] def Item.emit (x : Item N) (kind : Form) : List Cell :=
   match x.reply with
   | .row _ => segment (x.projection kind)
   | _ => []
 
-def Item.room (x : Item N) (kind : Form) := width x.raw+width (x.projection kind)+3
+@[expose] def Item.room (x : Item N) (kind : Form) := width x.raw+width (x.projection kind)+3
 
-def items (occurrence : ℕ) : ℕ→List ℕ→List (Outcome N Word)→List (Item N)
+@[expose] def items (occurrence : ℕ) : ℕ→List ℕ→List (Outcome N Word)→List (Item N)
   | i,p::ps,o::os => ⟨occurrence,i,p,o⟩::items occurrence (i+1) ps os
   | _,_,_ => []
 
-def certificates (xs : List (Item N)) := xs.filterMap Item.cert
+@[expose] def certificates (xs : List (Item N)) := xs.filterMap Item.cert
 
-def rules (xs : List (Item N)) := xs.filterMap Item.rule
+@[expose] def rules (xs : List (Item N)) := xs.filterMap Item.rule
 
 theorem raw_items (occurrence i : ℕ) (ps : List ℕ) (outs : List (Outcome N Word)) :
     (items occurrence i ps outs).map Item.raw=WideReachedQueueExecCm.replies occurrence i ps outs := by
@@ -106,9 +112,9 @@ theorem rule_target (xs : List (Item N)) {c : Certificate} (present : c∈certif
     · exact List.mem_filterMap.mpr ⟨x,hx,by simp only [Item.rule,h]⟩
     · simp only [WideAuxSignedCm.rule,←cEq]
 
-def Valid (xs : List (Item N)) (p : ℕ) (t : T) : Prop := (p,t)∈certificates xs
+@[expose] def Valid (xs : List (Item N)) (p : ℕ) (t : T) : Prop := (p,t)∈certificates xs
 
-def reachedTags (xs : List (Item N)) : List (ReachedTag (Valid xs)) :=
+@[expose] def reachedTags (xs : List (Item N)) : List (ReachedTag (Valid xs)) :=
   (certificates xs).attach.map (fun x=>⟨x.1.1,x.1.2,x.2⟩)
 
 theorem reached_records (xs : List (Item N)) :
@@ -136,7 +142,7 @@ private theorem project (kind : Form) :
     change Within (projectCode .rule) E (a.projection .rule) 20
     exact x.left.right.fst.mono (by decide)
 
-private theorem emitter (kind : Form) :
+theorem emitter (kind : Form) :
     Emits (fun x : Item N=>x.raw) (fun _=>T.nil) (fun x=>x.room kind)
       (fun x=>x.emit kind) (fun _=>T.nil) := by
   let s := fun x : Item N=>x.room kind
@@ -167,9 +173,9 @@ private theorem emitter (kind : Form) :
       simpa only [Item.emit,hx] using h.mono (by omega : _≤bound a+12)
   exact selected.pair (.const .nil)
 
-def program (N : ℕ) (kind : Form) := (emitter (N:=N) kind).code
+@[expose] def program (N : ℕ) (kind : Form) := (emitter (N:=N) kind).code
 
-def format (N : ℕ) (kind : Form) := Walk.block (program N kind)
+@[expose] def format (N : ℕ) (kind : Form) := Walk.block (program N kind)
 
 theorem format_reached (kind : Form) (xs : List (Item N)) (M : ℕ)
     (fits : ∀x∈xs,x.room kind≤M) :

@@ -1,13 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedNearPhysicalCm
-import MainMarkedCroppedAxisCm
-import MainMarkedOctaveReferenceCm
-import Wave3GMainRetimedCenter
-import Wave3GMainRetimedTypical
-import Wave3GMainRetimedScalarTape
-import OriginalMainProxyConcentration
-import Wave3GMainRetimedPairAt
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedNearPhysicalCm
+public import MainMarkedCroppedAxisCm
+public import MainMarkedOctaveReferenceCm
+public import Wave3GMainRetimedCenter
+public import Wave3GMainRetimedTypical
+public import Wave3GMainRetimedScalarTape
+public import OriginalMainProxyConcentration
+public import Wave3GMainRetimedPairAt
+public import Batteries.Tactic.OpenPrivate
+import all OriginalMainProxyConcentration
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The one-axis proxy and its high moments on the actual marked
 retimed resident tape, at the actual parent octave. -/
@@ -100,10 +106,10 @@ theorem point (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH
     unfold V Wave3GPrivateTenMainInputs.width
     rw [←pow_mul,Nat.mul_comm _ 2]
     exact qcap.trans (Nat.pow_le_pow_right (by decide) exponent)
-  have volume : (1:ℝ)/1≤8*(V:ℝ)^2/q := by
+  have volume : ((1:ℕ):ℝ)/1≤8*(V:ℝ)^2/q := by
     have vc : (q:ℝ)≤(V:ℝ)^2 := by exact_mod_cast qV
     have r := (one_le_div (Nat.cast_pos.mpr qp)).mpr vc
-    rw [one_div_one]
+    rw [Nat.cast_one,one_div_one]
     have expanded : (V:ℝ)^2/q≤8*((V:ℝ)^2/q) :=
       le_mul_of_one_le_left (div_nonneg (sq_nonneg _) (Nat.cast_nonneg _)) (by norm_num)
     exact r.trans (expanded.trans_eq (by ring))

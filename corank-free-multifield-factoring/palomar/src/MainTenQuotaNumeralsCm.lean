@@ -1,7 +1,12 @@
-import MainQuotaRecurrenceCm
-import MainTenRootScannerCm
-import RetimedMainFloorSharpRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainQuotaRecurrenceCm
+public import MainTenRootScannerCm
+public import RetimedMainFloorSharpRateCm
+public import Batteries.Tactic.OpenPrivate
+import all BitAuxiliaryNumberSchedule
+
+@[expose] public section
 
 /-! Literal root and nonterminal Main counters with separate rational
 and algebraic inverse rates. -/

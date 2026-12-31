@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ProbeBookEntryCm
+module
+
+public import ProbeBookEntryCm
+
+public section
 
 /-! Produce the exact serialized probe request prefix and the unary
 probe clock from the runtime numeric configuration. -/
@@ -13,10 +17,10 @@ open BitTape.Compact (bin)
 set_option maxRecDepth 30000
 set_option maxHeartbeats 3800000
 
-def packet (N n A fuel : ℕ) :=
+@[expose] def packet (N n A fuel : ℕ) :=
   T.pair (num N) (.pair (num n) (.pair (num A) (num fuel)))
 
-def prefixWord (N n A : ℕ) : List Bool :=
+@[expose] def prefixWord (N n A : ℕ) : List Bool :=
   false :: (TreeIO.word (num N) ++ false :: (TreeIO.word (num n) ++ false :: TreeIO.word (num A)))
 
 private theorem prefix_size (N n A : ℕ) :
@@ -45,7 +49,7 @@ private def inputCode : T := .fst (.app (.literal (.pair TreeIO.parse .nil)) T.e
 
 def code : T := .app (.lam makeBody) inputCode
 
-def room (N n A fuel : ℕ) :=
+@[expose] def room (N n A fuel : ℕ) :=
   40 * (TreeIO.width (packet N n A fuel) + TreeIO.width (num N) +
     TreeIO.width (num n) + TreeIO.width (num A)) + 100
 
@@ -79,7 +83,7 @@ theorem counted (N n A fuel : ℕ) :
 
 abbrev Tape := Pair.Port ⊕ Unit
 
-def bank (p : Store Pair.Port Cell) (clock : List Cell) : Store Tape Cell :=
+@[expose] def bank (p : Store Pair.Port Cell) (clock : List Cell) : Store Tape Cell :=
   Sum.elim p (fun _ => clock)
 
 private def converter : Link Pair.Port Tape where

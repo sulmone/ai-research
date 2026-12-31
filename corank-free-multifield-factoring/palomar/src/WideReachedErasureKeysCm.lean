@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideMainDemandCm
+module
+
+public import WideMainDemandCm
+
+@[expose] public section
 
 /-! Every physical stock request comes from an original rational
 factor. Split the same queries at the reached narrow upper bound. -/

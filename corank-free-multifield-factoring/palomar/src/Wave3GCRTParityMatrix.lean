@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTParityLabels
-import PrivateLedgerColumnCm
-import MaterializedRecordEncoder
+module
+
+public import Wave3GCRTParityLabels
+public import PrivateLedgerColumnCm
+public import MaterializedRecordEncoder
+
+@[expose] public section
 
 noncomputable section
 

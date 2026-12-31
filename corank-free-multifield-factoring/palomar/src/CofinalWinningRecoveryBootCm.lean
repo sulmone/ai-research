@@ -1,9 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalCRTResidentContextsCm
-import CofinalPostNarrowRulesCm
-import ResidentTreeProjectionCm
-import BitTapePrePad
-import CofinalWinningDriverCm
+module
+
+public import CofinalCRTResidentContextsCm
+public import CofinalPostNarrowRulesCm
+public import ResidentTreeProjectionCm
+public import BitTapePrePad
+public import CofinalWinningDriverCm
+import all BitTapePrePad
+public import PrivateMixedRecoveryTailCm
+import all PrivateMixedRecoveryTailCm
+import all CofinalCRTResidentContextsCm
+
+public section
 
 /-! Initialize recovery with the actual modulus, its measured width,
 the native unit, and the fixed empty reader records. -/
@@ -26,17 +34,17 @@ abbrev Port := Tape ⊕ Unit
 abbrev Full := Port ⊕ Pair.Port
 local instance : DecidableEq Full := Classical.decEq _
 
-def original : Tape := .inl .x
+@[expose] def original : Tape := .inl .x
 
-def localAt (p : PrivateMixedRecoveryTailCm.Tape) : Tape := recoveryAt (.inr (.inr (.inl p)))
-def radixAt (p : DescendantInstalledRadixMaskCm.Tape) : Tape :=
+@[expose] def localAt (p : PrivateMixedRecoveryTailCm.Tape) : Tape := recoveryAt (.inr (.inr (.inl p)))
+@[expose] def radixAt (p : DescendantInstalledRadixMaskCm.Tape) : Tape :=
   recoveryAt (.inr (.inl (.inl (.inl (.inr (.inl p))))))
 
-def queryWidth : Tape := radixAt (.inl (.inl (.inr (.inl false))))
-def queryZeros : Tape := radixAt (.inl (.inl (.inr (.inl true))))
-def queryContext : Tape := radixAt (.inl (.inl (.inl (.inr (.inl .ctx)))))
-def regroupZeros : Tape := radixAt (.inl (.inr (.inr .counter)))
-def tableWidth : Tape := radixAt (.inr (.inl .ctx))
+@[expose] def queryWidth : Tape := radixAt (.inl (.inl (.inr (.inl false))))
+@[expose] def queryZeros : Tape := radixAt (.inl (.inl (.inr (.inl true))))
+@[expose] def queryContext : Tape := radixAt (.inl (.inl (.inl (.inr (.inl .ctx)))))
+@[expose] def regroupZeros : Tape := radixAt (.inl (.inr (.inr .counter)))
+@[expose] def tableWidth : Tape := radixAt (.inr (.inl .ctx))
 
 def scalarWidth : Tape := localAt (scalarAt (.inl (.inr (.inl .x))))
 def scalarMod : Tape := localAt (scalarAt (.inr (.inr .modulus)))
@@ -49,16 +57,16 @@ def rationalViewFlag : Tape := localAt (rationalAt (.inl (.inl (.inr (.inl (.inl
 def rationalEval : Tape := localAt (rationalAt (.inl (.inr (.inr (.inl .x)))))
 def rationalEvalFlag : Tape := localAt (rationalAt (.inl (.inr (.inr (.inl .second)))))
 
-def rowsContext : Tape := producerAt (.inr (.inl (.inl .ctx)))
-def peelContext : Tape := workerAt (.inl (.inl (.inl (.inr (.inl (.inl .ctx))))))
-def peelFlag : Tape := workerAt (.inl (.inl (.inr (.inl .second))))
-def parityFlag : Tape := workerAt (.inl (.inr (.inl .second)))
+@[expose] def rowsContext : Tape := producerAt (.inr (.inl (.inl .ctx)))
+@[expose] def peelContext : Tape := workerAt (.inl (.inl (.inl (.inr (.inl (.inl .ctx))))))
+@[expose] def peelFlag : Tape := workerAt (.inl (.inl (.inr (.inl .second))))
+@[expose] def parityFlag : Tape := workerAt (.inl (.inr (.inl .second)))
 
-def sparseAt (p : ExpandedSparseCm.Tape) : Tape :=
+@[expose] def sparseAt (p : ExpandedSparseCm.Tape) : Tape :=
   localAt (.inl (.inr (.inr (.inr (.inl p)))))
-def sparseHeader : Tape := sparseAt (.inl SparseDimensionMountCm.survey)
+@[expose] def sparseHeader : Tape := sparseAt (.inl SparseDimensionMountCm.survey)
 
-private def publicAt (p : Tape) : Full := .inl (.inl p)
+@[expose] def publicAt (p : Tape) : Full := .inl (.inl p)
 private def scratch (p : Pair.Port) : Full := .inr p
 private def projection : ResidentTreeProjectionCm.Tape→Full
   | .inl p=>scratch p
@@ -90,7 +98,7 @@ private def pushAll (dst : Tape) : List Cell→Block Full
   | []=>Order.Control.one (fun _ _=>.stay)
   | c::cs=>(pushAll dst cs).seq (setCell dst c)
 
-private def constant : Block Full :=
+def constant : Block Full :=
   let a := (setCell rowsContext (.bit true)).seq (setCell peelContext (.bit true))
   let b := a.seq (setCell peelFlag (.bit true))
   let c := b.seq (setCell parityFlag (.bit true))
@@ -101,7 +109,7 @@ private def constant : Block Full :=
   let h := g.seq (setCell queryContext (.bit true))
   h.seq (pushAll sparseHeader (tape (Survey.state .nil 0 0)))
 
-private def numeric :=
+def numeric :=
   let a := (width.seq (copy queryWidth tableWidth (by nofun))).seq (copy queryWidth scalarWidth (by nofun))
   let b := (a.seq copyPad).seq (pad false)
   let c := b.seq (copy queryZeros regroupZeros (by nofun))
@@ -113,7 +121,7 @@ private def numeric :=
 def block : Block Port := BitTape.Mod.Mount.hide (numeric.seq constant)
 
 theorem width_packet (N k : ℕ) (f : T) :
-    RunBandPlanCm.follow [false,true,false] (CofinalCRTResidentContextsCm.output N N.size k f)=num N.size := rfl
+    RunBandPlanCm.follow [false,true,false] (CofinalCRTResidentContextsCm.output N N.size k f)=num N.size := by rfl
 
 theorem fixed_width (N : ℕ) : Compact.bin N=Pick.Scalar.num N.size N := by
   rw [Compact.bin,Pick.Scalar.num,BitTape.Mod.Update.low_eq]

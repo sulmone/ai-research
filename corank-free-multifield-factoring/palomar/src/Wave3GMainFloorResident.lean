@@ -1,10 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorMean
-import Wave3GMainFloorRef
-import Wave3GMainFloorVariance
-import Wave3GMainFloorResidentTail
-import Wave3GMainFloorTypical
-import Wave3GMainTerminalTape
+module
+
+public import Wave3GMainFloorMean
+public import Wave3GMainFloorRef
+public import Wave3GMainFloorVariance
+public import Wave3GMainFloorResidentTail
+public import Wave3GMainFloorTypical
+public import Wave3GMainTerminalTape
+import all MainRoutedOwnTail
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorResident

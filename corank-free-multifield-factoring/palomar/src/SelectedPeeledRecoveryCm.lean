@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedPeeledSquareCm
-import ReachedSignedEndpointCm
+module
+
+public import SelectedPeeledSquareCm
+public import ReachedSignedEndpointCm
+import all ReachedSignedEndpointCm
+
+@[expose] public section
 
 /-! Use the same sparse reply in both readers. The recovered square
 evaluates the original selected norms after the checked replacements. -/

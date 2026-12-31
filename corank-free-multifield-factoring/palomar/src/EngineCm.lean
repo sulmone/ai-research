@@ -1,5 +1,11 @@
-import BitTapePanel
-import BitTapeEngineHeap
+module
+
+public import BitTapePanel
+public import BitTapeEngineHeap
+import all BitTapePanel
+import all BitTapeEngineHeap
+
+@[expose] public section
 
 noncomputable section
 

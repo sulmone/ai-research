@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GroupedAuxTargetLossCm
-import Wave3GAuxFieldAmplification
-import RetimedMainFloorRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import GroupedAuxTargetLossCm
+public import Wave3GAuxFieldAmplification
+public import RetimedMainFloorRateCm
+public import Batteries.Tactic.OpenPrivate
+import all GroupedAuxTargetLossCm
+import all Wave3GAuxFieldAmplification
+import all GroupedAuxFairCm
+
+@[expose] public section
 
 namespace AddressGroupAmplificationCm
 noncomputable section

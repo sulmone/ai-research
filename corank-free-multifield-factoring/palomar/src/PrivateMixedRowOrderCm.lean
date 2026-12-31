@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedLedgersCm
-import BitYLocalAccess
+module
+
+public import PrivateMixedLedgersCm
+public import BitYLocalAccess
+import all BitYLocalAccess
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
+import all BandPointCm
+import all CompactIndexedShellScanCm
+
+@[expose] public section
 
 /-! The two ledgers use the same retained ordinals. The signed row's
 identity comes from the original reached Main receipt. -/

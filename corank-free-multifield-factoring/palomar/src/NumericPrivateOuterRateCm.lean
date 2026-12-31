@@ -1,10 +1,20 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePaidEntryCm
-import NumericPrivateLocalWidthCm
-import NumericPrivateClassRateCm
-import TenScreenNumericPriceCm
-import BitTapePairCost
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivatePaidEntryCm
+public import NumericPrivateLocalWidthCm
+public import NumericPrivateClassRateCm
+public import TenScreenNumericPriceCm
+public import BitTapePairCost
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePairCost
+import all PrivateQuotaPortsCm
+import all TenScreenNumericCm
+import all NumericFullPrivateTraceCm
+import all NumericPrivateArchiveBillCm
+import all NumericPrivateStationBillCm
+
+@[expose] public section
 
 /-! Polynomial charges for the literal station, quota ports and both
 plan decoders. Only the binary source lengths enter these charges. -/

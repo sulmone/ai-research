@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyOctaveAggregateCm
-import Batteries.Tactic.OpenPrivate
-import MainMarkedOctavePricesCm
+module
+
+public import MainMarkedEarlyOctaveAggregateCm
+public import Batteries.Tactic.OpenPrivate
+public import MainMarkedOctavePricesCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! Price the actual computed Main frame and its complete octave sum
 with the reciprocal weight of the entering child. -/

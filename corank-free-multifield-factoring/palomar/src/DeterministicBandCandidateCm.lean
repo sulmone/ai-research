@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandCandidateArchiveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BandCandidateArchiveCm
+public import Batteries.Tactic.OpenPrivate
+public import BandCandidateCm
+import all BandCandidateCm
+
+public section
 
 /-! Evaluate a mounted rank from a deterministic strip walk. The
 screen reads only the subsequent report coins. -/

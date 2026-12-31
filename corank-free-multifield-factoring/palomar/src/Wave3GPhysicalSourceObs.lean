@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourceGuardTape
-import Wave3GOneFieldHit
-import Wave3GPhysicalFibreTape
+module
+
+public import Wave3GSourceGuardTape
+public import Wave3GOneFieldHit
+public import Wave3GPhysicalFibreTape
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalSourceObs

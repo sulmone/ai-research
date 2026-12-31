@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowMultiRuleFramesCm
-import CofinalNarrowHighTraceCm
-import CofinalSignedWordIdealWeightCm
+module
+
+public import ReachedNarrowMultiRuleFramesCm
+public import CofinalNarrowHighTraceCm
+public import CofinalSignedWordIdealWeightCm
+
+@[expose] public section
 
 /-! Read the signed multiarchive rule through the same archive slots used
 by the mixed parity callback. Its ideal weights above the lower Narrow

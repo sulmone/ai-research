@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GContentExclusion
-import Wave3GContentStripping
-import Wave3GProjectedCenter
-import Wave3GPhysicalAxes
+module
+
+public import Wave3GContentExclusion
+public import Wave3GContentStripping
+public import Wave3GProjectedCenter
+public import Wave3GPhysicalAxes
+import all Wave3GContentExclusion
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalBulkSite

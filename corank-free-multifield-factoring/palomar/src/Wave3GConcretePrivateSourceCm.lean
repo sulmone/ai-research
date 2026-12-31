@@ -1,7 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampleProductionObservedCm
-import Wave3GConcreteG1OpeningCm
-import NumericPrivateOversampleEntryCm
+module
+
+public import CofinalOversampleProductionObservedCm
+public import Wave3GConcreteG1OpeningCm
+public import NumericPrivateOversampleEntryCm
+import all NumericPrivateOversampleEntryCm
+import all CappedPrivateFirstBandCm
+import all CofinalCappedSuccessfulMainCm
+import all CompactSourceTemplateCm
+import all PrivateRadixCompletionCm
+import all TenScreenScheduledSlotCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcretePrivateSourceCm

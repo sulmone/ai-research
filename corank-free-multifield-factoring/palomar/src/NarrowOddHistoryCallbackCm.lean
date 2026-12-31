@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddOrdinarySupplyCm
-import NarrowOddTargetDenseSupplyCm
-import NarrowOddTargetCommitQueueCm
-import NarrowHistoryProducerCm
-import MixedProbeBooksCm
+module
+
+public import NarrowOddOrdinarySupplyCm
+public import NarrowOddTargetDenseSupplyCm
+public import NarrowOddTargetCommitQueueCm
+public import NarrowHistoryProducerCm
+public import MixedProbeBooksCm
+
+public section
 
 /-! Keep the physical NarrowHistory dispatcher and reached source
 producer. Route its ordinary lookup, target requests, 2-slot-shifted
@@ -33,54 +37,54 @@ abbrev Tape := Base⊕Extra
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def legacy := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
+@[expose] def legacy := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 
-def sourcePort : NarrowOddOrdinarySupplyCm.Tape→Tape
+@[expose] def sourcePort : NarrowOddOrdinarySupplyCm.Tape→Tape
   | .inl p => .inl (NarrowHistoryBulkInputCm.bulkAt p)
   | .inr p => .inr (.inl p)
 
-def sourceLink := injection sourcePort (by
+@[expose] def sourceLink := injection sourcePort (by
   rintro (i|i) (j|j) h <;> cases h <;> rfl)
 
-def chronoContext : Tape := .inr (.inl (.inr (.inl .ctx)))
-def sourceLog : Tape := sourcePort NarrowOddOrdinarySupplyCm.certificateAt
+@[expose] def chronoContext : Tape := .inr (.inl (.inr (.inl .ctx)))
+@[expose] def sourceLog : Tape := sourcePort NarrowOddOrdinarySupplyCm.certificateAt
 
-def oldRequests : Tape := .inl (.inr (.inl (.inl NarrowBandWindowRequestMountCm.queryAt)))
-def oldWidth : Tape := .inl NarrowHistoryDensePortsCm.pairCtxAt
+@[expose] def oldRequests : Tape := .inl (.inr (.inl (.inl NarrowBandWindowRequestMountCm.queryAt)))
+@[expose] def oldWidth : Tape := .inl NarrowHistoryDensePortsCm.pairCtxAt
 
-def densePort (p : Dense) : Tape :=
+@[expose] def densePort (p : Dense) : Tape :=
   if p=NarrowOddTargetDenseSupplyCm.journalAt then sourceLog
   else if p=NarrowOddTargetDenseSupplyCm.requestAt then oldRequests
   else if p=NarrowOddTargetDenseSupplyCm.widthAt then oldWidth
   else .inr (.inr (.inl p))
 
-def denseLink := injection densePort (by
+@[expose] def denseLink := injection densePort (by
   intro i j h
   unfold densePort at h
   split_ifs at h <;> first | cases h <;> simp_all [sourceLog,sourcePort,oldRequests,oldWidth] |
     simp_all [sourceLog,sourcePort,oldRequests,oldWidth])
 
-def fencePort : Fence→Tape
+@[expose] def fencePort : Fence→Tape
   | .requests => oldRequests
   | .output => densePort NarrowOddTargetDenseSupplyCm.fenceAt
   | p => .inr (.inr (.inr (.inr (.inl p))))
 
-def fenceLink := injection fencePort (by
+@[expose] def fenceLink := injection fencePort (by
   intro i j h
   cases i <;> cases j <;> cases h <;> rfl)
 
 /-- Dedicated `Pair.Port` scratch bank in `Extra` used to build the 2-slot-shifted
 GroupedAux probe book before `NarrowOddTargetCommitQueueCm.block`. -/
-def shiftPort (p : Pair.Port) : Tape := .inr (.inr (.inr (.inr (.inr p))))
+@[expose] def shiftPort (p : Pair.Port) : Tape := .inr (.inr (.inr (.inr (.inr p))))
 
-def shiftLink := injection shiftPort (by
+@[expose] def shiftLink := injection shiftPort (by
   intro i j h
   cases i <;> cases j <;> cases h <;> rfl)
 
 /-- Scratch tape holding the 2-slot-shifted GroupedAux probe book (`shiftPort .x`). -/
-def bookScratch : Tape := shiftPort .x
+@[expose] def bookScratch : Tape := shiftPort .x
 
-def queuePort (p : Queue) : Tape :=
+@[expose] def queuePort (p : Queue) : Tape :=
   if p=NarrowOddTargetCommitQueueCm.inputPort then densePort NarrowOddTargetDenseSupplyCm.outputAt
   else if p=NarrowOddTargetCommitQueueCm.bookPort then bookScratch
   else if p=NarrowOddTargetCommitQueueCm.ledgerPort then .inl (.inl historyLedger)
@@ -88,7 +92,7 @@ def queuePort (p : Queue) : Tape :=
   else if p=NarrowOddTargetCommitQueueCm.failurePort then .inl (.inl historyFailure)
   else .inr (.inr (.inr (.inl p)))
 
-def queueLink := injection queuePort (by
+@[expose] def queueLink := injection queuePort (by
   intro i j h
   unfold queuePort at h
   split_ifs at h <;>
@@ -102,29 +106,29 @@ def queueLink := injection queuePort (by
 /-! ### 2-Slot Probe-Book Shift (`dummyBook0`, `shiftedBook`, `shiftBook`) -/
 
 /-- Empty 0-probe vector (kept for backwards compatibility). -/
-def dummySlot : T := BitTape.Probe.Cache.vec (m := 0) Fin.elim0
+@[expose] def dummySlot : T := BitTape.Probe.Cache.vec (m := 0) Fin.elim0
 
 /-- Single-slot empty compact probe book packet (kept for backwards compatibility). -/
-def dummyBook0 : T :=
+@[expose] def dummyBook0 : T :=
   MixedProbeBooksCm.packet (BitTape.Probe.Cache.bank (m := 0) (fun _ => dummySlot))
 
 /-- Single-slot compact probe book repeating `book`'s own slot-0 probe vector
 (`book.left.left.right.left`), so `shiftedBook` equals `Wave3GCompactProbeMount.encoded`
 for the padded proposal tuple `(PGrp 0, PGrp 0, PGrp 0, PGrp 1, ...)`. -/
-def slot0Book (book : T) : T :=
+@[expose] def slot0Book (book : T) : T :=
   MixedProbeBooksCm.packet (BitTape.Probe.Cache.bank (m := 0) (fun _ => book.left.left.right.left))
 
 /-- Prepend two copies of `book`'s slot-0 vector (`slot0Book book`, `slot0Book book`) to `book`,
 shifting slot `i` to slot `i + 2` (matching `r.archive.field = i + 2`) while ensuring slots `0, 1`
 have valid non-empty printed probe vectors matching `PGrp none`. -/
-def shiftedBook (book : T) : T :=
+@[expose] def shiftedBook (book : T) : T :=
   MixedProbeBooksCm.merged (slot0Book book) (slot0Book book) book
 
 theorem shiftedBook_eq (book : T) :
     shiftedBook book =
       MixedProbeBooksCm.packet (.pair BitTape.Probe.Cache.choose
         (.pair book.left.left.right.left (BitTape.Probe.Cache.cons book.left.left.right.left
-          (BitTape.Probe.Cache.cons book.left.left.right.left book.left.left.right.right)))) := rfl
+          (BitTape.Probe.Cache.cons book.left.left.right.left book.left.left.right.right)))) := by rfl
 
 /-- Exact 2-slot shift identity on any well-formed compact probe book
 `book = packet (bank f)`: slot `i + 2` of `shiftedBook book` equals slot `i` of `book`. -/
@@ -210,7 +214,7 @@ def shiftBookFee (book : T) : ℕ :=
     TreeIO.bill shiftBookProgram book (shiftedBook book) true 64
 
 /-- Store update produced by `shiftBook` on `m` (writes only `shiftPort` in `Extra`). -/
-def setShiftedBook (m : Store Tape Cell) (book : T) : Store Tape Cell :=
+@[expose] def setShiftedBook (m : Store Tape Cell) (book : T) : Store Tape Cell :=
   fun p => match shiftLink.fromSlot p with
     | none => m p
     | some i => TreeIO.state (shiftedBook book) true i
@@ -332,7 +336,7 @@ theorem shiftBook_rate {X : ℕ → Type} (book : ∀ N, X N → T)
 private def seed := Order.Control.one (fun (_ : View Tape Cell) p=>
   if p=chronoContext then .push (.bit true) else .stay)
 
-def setSeed (m : Store Tape Cell) := fun p=>if p=chronoContext then [.bit true] else m p
+@[expose] def setSeed (m : Store Tape Cell) := fun p=>if p=chronoContext then [.bit true] else m p
 
 private theorem seeded (m : Store Tape Cell) (clean : m chronoContext=[]) :
     seed.Exec m (setSeed m) 1 := by
@@ -343,7 +347,7 @@ private theorem seeded (m : Store Tape Cell) (clean : m chronoContext=[]) :
     simp [seed,setSeed,clean,Cmd.act]
   · simp [seed,setSeed,same,Cmd.act]
 
-def install {I : Type} (l : Link I Tape) (m : Store Tape Cell) (y : Store I Cell) :
+@[expose] def install {I : Type} (l : Link I Tape) (m : Store Tape Cell) (y : Store I Cell) :
     Store Tape Cell := fun p=>match l.fromSlot p with | none=>m p | some i=>y i
 
 private theorem initialized {I : Type} [Fintype I] (l : Link I Tape) {p : Block I}
@@ -368,7 +372,7 @@ def search (late : Bool) :=
 private def keepBase : Tape→Bool := fun p=>p.isLeft
 def wipe := Sweep.program keepBase
 
-def «prefix» (produce : Draw.Block Base) := NarrowHistoryDenseSearchCm.prepare.draw.seq produce
+@[expose] def «prefix» (produce : Draw.Block Base) := NarrowHistoryDenseSearchCm.prepare.draw.seq produce
 
 def expanded (produce : Draw.Block Base) (late : Bool) :=
   (((legacy.drawSub («prefix» produce)).seq (search late).draw).seq

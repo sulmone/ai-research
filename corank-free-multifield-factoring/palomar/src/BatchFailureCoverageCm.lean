@@ -1,7 +1,12 @@
-import BatchStageTraceCm
-import CompiledBatchCm
-import BitTapeDrawSweep
-import Wave3DBatchLaws
+module
+
+public import BatchStageTraceCm
+public import CompiledBatchCm
+public import BitTapeDrawSweep
+public import Wave3DBatchLaws
+import all BitTapeDrawSweep
+
+public section
 
 noncomputable section
 namespace BatchFailureCoverageCm
@@ -18,21 +23,21 @@ structure Pipeline (Aux : Type) where
   sparse : Stage (Work Aux)
   recover : Draw.Block (Work Aux)
 
-def Pipeline.before {Aux : Type} (P : Pipeline Aux) : List (Stage (Work Aux)) :=
+@[expose] def Pipeline.before {Aux : Type} (P : Pipeline Aux) : List (Stage (Work Aux)) :=
   [⟨.setup, P.setup.body, P.setup.passed⟩, ⟨.cascade, P.cascade.body, P.cascade.passed⟩,
    ⟨.auxiliary, P.auxiliary.body, P.auxiliary.passed⟩, ⟨.sparse, P.sparse.body, P.sparse.passed⟩]
 
-def Pipeline.last {Aux : Type} (P : Pipeline Aux) : Stage (Work Aux) :=
+@[expose] def Pipeline.last {Aux : Type} (P : Pipeline Aux) : Stage (Work Aux) :=
   ⟨.reconstruction, P.recover, fun view => decide (view (.inl .flag) = some (.bit true))⟩
 
-def Pipeline.stages {Aux : Type} (P : Pipeline Aux) : List (Stage (Work Aux)) :=
+@[expose] def Pipeline.stages {Aux : Type} (P : Pipeline Aux) : List (Stage (Work Aux)) :=
   P.before ++ [P.last]
 
-def widen {Aux : Type} (compact : Store Compact.Stack Cell) : Store (Work Aux) Cell
+@[expose] def widen {Aux : Type} (compact : Store Compact.Stack Cell) : Store (Work Aux) Cell
   | .inl tape => compact tape
   | .inr _ => []
 
-def source {Aux : Type} (N k : ℕ) : Store (Work Aux) Cell :=
+@[expose] def source {Aux : Type} (N k : ℕ) : Store (Work Aux) Cell :=
   widen (Compact.source N (BitTapeClockCm.packedIndex k N) (BitYCutoffCm.f k N))
 
 structure Observation (Aux : Type) where
@@ -71,14 +76,14 @@ private def keepPublic {Aux : Type} : Tape (Work Aux) → Bool
   | .inr (.inl _) => true
   | _ => false
 
-def Driver.taggedBlock {Aux : Type} [Fintype Aux] [DecidableEq Aux] (D : Driver Aux) :=
+@[expose] def Driver.taggedBlock {Aux : Type} [Fintype Aux] [DecidableEq Aux] (D : Driver Aux) :=
   run D.pipeline.stages
 
 def Driver.block {Aux : Type} [Fintype Aux] [DecidableEq Aux] (D : Driver Aux) :
     Draw.Block Compact.Stack :=
   (exportLink Aux).drawSub (D.taggedBlock.seq (Sweep.program keepPublic).draw)
 
-def Driver.out {Aux : Type} (D : Driver Aux) (N k : ℕ) (w : Stream) : Option ℕ :=
+@[expose] def Driver.out {Aux : Type} (D : Driver Aux) (N k : ℕ) (w : Stream) : Option ℕ :=
   if 0 < N then (D.observe N k w).out else none
 
 def Driver.batch {Aux : Type} [Fintype Aux] [DecidableEq Aux] (D : Driver Aux) :
@@ -137,10 +142,10 @@ theorem Driver.failure_tag_on_miss {Aux : Type} (D : Driver Aux)
     rw [flag, empty] at guard
     contradiction
 
-def Driver.failed {Aux : Type} (D : Driver Aux) (N k : ℕ) (phase : Phase) : Set Stream :=
+@[expose] def Driver.failed {Aux : Type} (D : Driver Aux) (N k : ℕ) (phase : Phase) : Set Stream :=
   {w | 0 < N ∧ (D.observe N k w).phase = some phase}
 
-def targets (_N _k : ℕ) : Finset Phase := Finset.univ
+@[expose] def targets (_N _k : ℕ) : Finset Phase := Finset.univ
 
 theorem Driver.failure_disjoint {Aux : Type} (D : Driver Aux) (N k : ℕ)
     {first second : Phase} (different : first ≠ second) :

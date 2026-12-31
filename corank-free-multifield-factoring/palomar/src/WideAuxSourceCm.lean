@@ -1,5 +1,10 @@
-import BitTapeSharpSources
-import CappedPrivateDescendantDemandCm
+module
+
+public import BitTapeSharpSources
+public import CappedPrivateDescendantDemandCm
+import all BitTapeSharpSources
+
+public section
 
 /-! Open a high Main rational demand at one resident auxiliary field
 using Brown's complete wide source itinerary. Keep its exact response
@@ -26,7 +31,7 @@ variable {N k : ℕ}
 def driverExponent :=
   (BitTape.Private.Source.realize Field.dispatch (runner coefficient ScreenReport.block)).choose
 
-def width (k N : ℕ) := BitTape.Public.area ScreenReport.exponent k N
+@[expose] def width (k N : ℕ) := BitTape.Public.area ScreenReport.exponent k N
 
 def work (k N : ℕ) :=
   BitTape.Public.fare driverExponent ScreenReport.exponent k N (BitTape.Public.depth k) +
@@ -46,13 +51,13 @@ theorem leaf (f : Field N) (ready : f.Valid k) (p : ℕ) (fits : p.size ≤ BitT
     (by unfold BitTape.Public.area; omega)
     (f.root_paid ready ScreenReport.all_exec driverExponent p fits) hit
 
-def mount (f : Field N) (occurrence : ℕ) : T :=
+@[expose] def mount (f : Field N) (occurrence : ℕ) : T :=
   .pair (num occurrence) (f.data (f.S.first::f.S.tail))
 
-def input (f : Field N) (occurrence i p : ℕ) : T :=
+@[expose] def input (f : Field N) (occurrence i p : ℕ) : T :=
   .pair (.pair (num i) (num p)) (mount f occurrence)
 
-def receipt (occurrence i p : ℕ) (o : Outcome N Word) : T :=
+@[expose] def receipt (occurrence i p : ℕ) (o : Outcome N Word) : T :=
   .pair (.pair (num i) (.pair (num p) (num occurrence))) (outTree o)
 
 private def prepare : T :=

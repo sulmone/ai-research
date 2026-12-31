@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalCRTMultiRulesCm
-import CofinalOddSelectedArchiveReceiptCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalCRTMultiRulesCm
+public import CofinalOddSelectedArchiveReceiptCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalOddSelectedArchiveReceiptCm
+
+@[expose] public section
 
 /-! Recover each selected bulk report from its actual radix ticket
 and retain its original field, point, and rational report. -/

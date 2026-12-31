@@ -1,33 +1,43 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteProbeManySlotsCm
-import Wave3GConcreteSetupPhaseClosedCm
-import Wave3GConcreteSetupProbeAndSlotCm
-import Wave3GConcreteSetupReadersCm
-import Wave3GConcretePhaseChronologyCm
-import Wave3GConcreteAdmittedUnpackCm
-import Wave3GConcretePublicBudgetRoomCm
-import Wave3GConcretePrivCapCm
-import Wave3GAuxOneSlotAndProbeCm
-import CofinalMainPoolAdmissionCm
-import Wave3GOversampleCleanAdmissionCm
-import CofinalPrivateOversampleAdmissionCm
-import GroupedAuxFairCm
-import GroupedAuxReachedLawCm
-import GroupedAuxNumeralsCm
-import FreshAuxReachedLawCm
-import FreshAuxPaidPoolCm
-import AcceptedFieldArchiveCm
-import SharedProbeTablesCm
-import FixedCompactProbeBudgetCm
-import FreshProbeTapeCm
-import Wave3GProbeVisitRate
-import Wave3GFixedPrefix
-import Wave3GMainTerminalNorm
-import RetimedWideExecutionArithmeticCm
-import RetimedWideGeometryCm
-import RetimedMainFloorSharpRateCm
-import BitYGaussianTape
-import PhysicalRationalBits
+module
+
+public import Wave3GConcreteProbeManySlotsCm
+public import Wave3GConcreteSetupPhaseClosedCm
+public import Wave3GConcreteSetupProbeAndSlotCm
+public import Wave3GConcreteSetupReadersCm
+public import Wave3GConcretePhaseChronologyCm
+public import Wave3GConcreteAdmittedUnpackCm
+public import Wave3GConcretePublicBudgetRoomCm
+public import Wave3GConcretePrivCapCm
+public import Wave3GAuxOneSlotAndProbeCm
+public import CofinalMainPoolAdmissionCm
+public import Wave3GOversampleCleanAdmissionCm
+public import CofinalPrivateOversampleAdmissionCm
+public import GroupedAuxFairCm
+public import GroupedAuxReachedLawCm
+public import GroupedAuxNumeralsCm
+public import FreshAuxReachedLawCm
+public import FreshAuxPaidPoolCm
+public import AcceptedFieldArchiveCm
+public import SharedProbeTablesCm
+public import FixedCompactProbeBudgetCm
+public import FreshProbeTapeCm
+public import Wave3GProbeVisitRate
+public import Wave3GFixedPrefix
+public import Wave3GMainTerminalNorm
+public import RetimedWideExecutionArithmeticCm
+public import RetimedWideGeometryCm
+public import RetimedMainFloorSharpRateCm
+public import BitYGaussianTape
+public import PhysicalRationalBits
+import all BitYGaussianTape
+import all PhysicalRationalBits
+import all FreshAuxReachedLawCm
+import all CofinalRetimedFieldLawCm
+import all ReachedPublicBlockReaderCm
+import all CofinalMainResidentReadCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteOpeningWiringCm
@@ -1982,6 +1992,7 @@ structure SetupOpened (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDiri
 
 end OpenedWitness
 
+set_option maxHeartbeats 1600000 in
 /-- Deterministic unpacking of `admit x ∧ ¬ setupBad`: either the Main pool slot
 returned an early proper factor `.factor d safe`, or all 6 setup sub-stages
 succeeded sequentially on `afterA` producing a full `SetupOpened` witness. -/

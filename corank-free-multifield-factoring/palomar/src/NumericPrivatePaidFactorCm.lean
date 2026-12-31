@@ -1,6 +1,22 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePaidTraceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivatePaidTraceCm
+public import Batteries.Tactic.OpenPrivate
+public import ScheduledPrivateTraceCm
+import all ScheduledPrivateTraceCm
+public import NumericFullPrivateTraceCm
+import all NumericFullPrivateTraceCm
+public import ScheduledPrivateFactorCm
+import all ScheduledPrivateFactorCm
+public import TenScreenLiveSlotCm
+import all TenScreenLiveSlotCm
+public import NumericFullPrivateSlotCm
+import all NumericFullPrivateSlotCm
+public import ChronologicalPrivateSlotCm
+import all ChronologicalPrivateSlotCm
+
+public section
 
 /-! Price the early factor slot on the same numerical collector, then
 charge the clearing of the actual pending frames. -/
@@ -12,12 +28,12 @@ open KalaiClassLaw (Reduced)
 open MainPrivateScreenScan (Caps Counts)
 open CofinalPrivateHistoryPlanCm (History)
 open ScheduledPrivateTraceCm (Visit jobs rawTree rawFrame bank station)
-open NumericFullPrivateTraceCm (Trace)
+open NumericFullPrivateTraceCm (Trace lap)
 open BitTape.Private.Capture.Slot (model discovered bootBand)
 open ScheduledChronologicalPrivateCm (initialBank)
 open ConfigurablePrivateScreensCm (Window)
 open private bootFee reloadAt runLink source from ScheduledPrivateTraceCm
-open private NumericFullPrivateTraceCm.step lap from NumericFullPrivateTraceCm
+open private NumericFullPrivateTraceCm.step from NumericFullPrivateTraceCm
 open private finish_factor from ScheduledPrivateFactorCm
 
 set_option maxRecDepth 33000
@@ -169,7 +185,7 @@ theorem reached (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (odd : Odd N)
     simp [rawFrame,List.append_assoc]
   have all := earlier.trans (lastLap.travel pendingFrame)
   exact ⟨used ++ sampled,bill,by rw [split,suffix,List.append_assoc],order,paid,by
-    simpa only [NumericFullPrivateTraceCm.block,factorWork,tree] using all.exit rfl⟩
+    simpa only [NumericFullPrivateTraceCm.block,factorWork,tree,source] using all.exit rfl⟩
 
 end NumericPrivatePaidFactorCm
 

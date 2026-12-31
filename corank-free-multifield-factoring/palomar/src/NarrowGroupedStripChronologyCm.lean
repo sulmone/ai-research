@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripRawArchiveCm
-import GroupedAuxPoolCm
+module
+
+public import NarrowGroupedStripRawArchiveCm
+public import GroupedAuxPoolCm
+
+@[expose] public section
 
 /-! Keep the actual reached block boundaries alongside the physical
 reverse archive. The indexed producer sees the reverse chronological

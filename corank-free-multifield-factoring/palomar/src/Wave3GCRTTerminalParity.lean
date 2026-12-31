@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTParityLabels
-import BitTapePrivateLog
+module
+
+public import Wave3GCRTParityLabels
+public import BitTapePrivateLog
+import all BitTapePrivateLog
+
+public section
 
 noncomputable section
 
@@ -21,21 +26,21 @@ open BitYFlag (Atoms)
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 26000
 
-def primeEntries (word : Word) : List (Entry Column) :=
+@[expose] def primeEntries (word : Word) : List (Entry Column) :=
   word.flatMap (fun atom=>atom.rational.map (fun (p,e)=>(.prime p,(e:ZMod 2))))
 
-def wordBit (word : Word) : ZMod 2 := (word.map (fun _=>1)).sum
+@[expose] def wordBit (word : Word) : ZMod 2 := (word.map (fun _=>1)).sum
 
 /-- Aggregate the sign and field-denominator columns once per word.
 The occurrence comes from the same stamp used by the signed itinerary. -/
-def report (occurrence : ℕ) (word : Word) : List (Entry Column) :=
+@[expose] def report (occurrence : ℕ) (word : Word) : List (Entry Column) :=
   (.sign,wordBit word)::(.denominator occurrence,wordBit word)::primeEntries word
 
-def signedEntries (occurrence : ℕ) (word : Word) : List (RationalKey×ℤ) :=
+@[expose] def signedEntries (occurrence : ℕ) (word : Word) : List (RationalKey×ℤ) :=
   (word.map (correction occurrence)).flatten
 
 theorem stamped_entries {n : ℕ} (s : StampedWord n) :
-    signedEntries s.fieldOccurrence s.word=FifthRationalLedger.correctionEntries s := rfl
+    signedEntries s.fieldOccurrence s.word=FifthRationalLedger.correctionEntries s := by rfl
 
 theorem wordBit_count (word : Word) : wordBit word=(word.length:ZMod 2) := by
   induction word with
@@ -82,18 +87,18 @@ structure Request where
   word : Word
   other : List (Entry Column)
 
-def input (r : Request) : T :=
+@[expose] def input (r : Request) : T :=
   .pair (.pair (num r.occurrence) (wordTree r.word)) (BitYFlag.pack columnCode r.other)
 
-def room (r : Request) : ℕ :=
+@[expose] def room (r : Request) : ℕ :=
   (BitFlagScan.walk BitFlagScan.atom r.word).bits+r.occurrence.size+
     r.other.length+(r.other.map (fun e=>(columnCode e.1).size)).sum+1
 
-def entries (r : Request) : List (Entry Column) := report r.occurrence r.word++r.other
+@[expose] def entries (r : Request) : List (Entry Column) := report r.occurrence r.word++r.other
 
-def flags (r : Request) := SparseParityRuns.flags columnCode (entries r)
+@[expose] def flags (r : Request) := SparseParityRuns.flags columnCode (entries r)
 
-def codes (r : Request) := (flags r).map columnCode
+@[expose] def codes (r : Request) := (flags r).map columnCode
 
 private theorem atoms : Atoms input room Request.word := by
   refine ⟨fun r=>?_,_,(Fast.input (e:=input) (w:=room)).left.right,fun r=>word_repr r.word⟩

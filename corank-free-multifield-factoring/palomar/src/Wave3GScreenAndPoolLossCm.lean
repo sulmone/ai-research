@@ -1,17 +1,25 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateScreenDebitCm
-import CofinalMainPoolMissCm
-import CofinalRelativeLossCm
-import CofinalMainSlotAvailabilityCm
-import CofinalReachedMainUnitInputsCm
-import CofinalMainChildSampleAgreementCm
-import CofinalMainCappedPrefixChanceCm
-import CofinalIdealWinningFloorCm
-import Wave3GPrivateTenCenteredVisit
-import KalaiCompositeRow
-import IntegerInputScales
-import PrivateVirtualUniform
-import AuxiliaryActualRootLaw
+module
+
+public import CofinalPrivateScreenDebitCm
+public import CofinalMainPoolMissCm
+public import CofinalRelativeLossCm
+public import CofinalMainSlotAvailabilityCm
+public import CofinalReachedMainUnitInputsCm
+public import CofinalMainChildSampleAgreementCm
+public import CofinalMainCappedPrefixChanceCm
+public import CofinalIdealWinningFloorCm
+public import Wave3GPrivateTenCenteredVisit
+public import KalaiCompositeRow
+public import IntegerInputScales
+public import PrivateVirtualUniform
+public import AuxiliaryActualRootLaw
+import all KalaiCompositeRow
+import all IntegerInputScales
+import all PrivateVirtualUniform
+import all AuxiliaryActualRootLaw
+
+@[expose] public section
 
 /-! Relative loss bounds for the screen-missing, Main-pool-miss, and
 eligible-row Main-cascade events on the oversampled admitted experiment. -/

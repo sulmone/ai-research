@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GScalarReference
-import Wave3GProjectedBadMass
+module
+
+public import Wave3GScalarReference
+public import Wave3GProjectedBadMass
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalBadSite

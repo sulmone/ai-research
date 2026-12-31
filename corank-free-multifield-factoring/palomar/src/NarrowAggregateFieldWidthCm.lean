@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowIndexedSourcePlanCm
-import Wave3GCompactProbeMount
-import BitTapeTreeCubic
+module
+
+public import NarrowIndexedSourcePlanCm
+public import Wave3GCompactProbeMount
+public import BitTapeTreeCubic
+import all BitTapeTreeCubic
+
+@[expose] public section
 
 /-! The complete compact book and raw accepted archive have the field
 count rate. Their repeated remapping costs a cubic per indexed call;

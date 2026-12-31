@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenNumericCm
+module
+
+public import TenScreenNumericCm
+import all TenScreenNumericCm
+
+@[expose] public section
 
 /-! The centered window initializer has a polynomial multitape cost in
 the modulus bit width. It does not charge against the report scale. -/

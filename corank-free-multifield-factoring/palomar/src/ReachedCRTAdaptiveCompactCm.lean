@@ -1,10 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedCRTAdaptiveReblockCm
-import ExpandedRadixRecoveryCm
-import WideRetimedMainQueueCm
-import NarrowGroupedPassCm
-import BitTapeDFSReverse
-import BitTapeFairPrefix
+module
+
+public import ReachedCRTAdaptiveReblockCm
+public import ExpandedRadixRecoveryCm
+public import WideRetimedMainQueueCm
+public import NarrowGroupedPassCm
+public import BitTapeDFSReverse
+public import BitTapeFairPrefix
+import all BitTapeDFSReverse
+import all BitTapeFairPrefix
+import all NarrowCensusFieldsCm
+
+@[expose] public section
 
 /-! Connect the finite reblocking theorem to the real Compact flag.
 Public subcalls can be mounted on distinct private stores using only the

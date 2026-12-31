@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceGateCm
-import MainTenSourceErasureRateCm
+module
+
+public import MainTenSourceGateCm
+public import MainTenSourceErasureRateCm
+
+@[expose] public section
 
 /-! Every child requested by a surviving original root point has its
 actual argument and slope in the measured child mask. -/

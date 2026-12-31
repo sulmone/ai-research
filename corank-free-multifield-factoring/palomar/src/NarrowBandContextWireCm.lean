@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusCapsWireCm
-import BandTargetWindowFramesCm
-import ResidentTreeProjectionCm
+module
+
+public import NarrowCensusCapsWireCm
+public import BandTargetWindowFramesCm
+public import ResidentTreeProjectionCm
+import all CompactSourceTemplateCm
+import all RuntimeBandJobFramesCm
+
+public section
 
 /-! Derive the shell bounds and the ordinary bulk window from the
 resident numerical band suffix. -/
@@ -12,8 +18,8 @@ open BitTape BitXCode BitYCost BitTape.Packing
 open CompactSourceTemplateCm (Window)
 open TreeIO (tape)
 
-def limits (w : Window) := BandLowerDependenciesCm.bounds w.lower w.upper
-def bulk (w : Window) := BandTargetWindowFramesCm.atKey w 2
+@[expose] def limits (w : Window) := BandLowerDependenciesCm.bounds w.lower w.upper
+@[expose] def bulk (w : Window) := BandTargetWindowFramesCm.atKey w 2
 
 private def boundBody : T :=
   let cut := T.arg.snd.snd.snd.snd
@@ -35,10 +41,10 @@ theorem bounds (w : Window) :
       (TreeIO.bill boundProgram w.tree.right (limits w) false 40) :=
   TreeIO.one (bound_call w)
 
-def readN := ResidentTreeProjectionCm.block [true,true,true,false]
+@[expose] def readN := ResidentTreeProjectionCm.block [true,true,true,false]
 
 theorem original (N n Q r : ℕ) (seed : T) :
-    RunBandPlanCm.follow [true,true,true,false] (CompactSourceArchivePlanCm.savedHeader N n Q r seed)=num N := rfl
+    RunBandPlanCm.follow [true,true,true,false] (CompactSourceArchivePlanCm.savedHeader N n Q r seed)=num N := by rfl
 
 theorem bulk_frame (w : Window) :
     segment (bulk w).tree = (.bit false :: tape (num 2)) ++ BandTargetWindowFramesCm.suffix w ++ [.last] := by

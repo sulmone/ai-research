@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GScalarProgression
-import Wave3GAncestorReindex
-import Wave3GProjectedSignedScore
+module
+
+public import Wave3GScalarProgression
+public import Wave3GAncestorReindex
+public import Wave3GProjectedSignedScore
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPairProgression

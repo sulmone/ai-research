@@ -1,5 +1,10 @@
-import AcceptedFieldArchiveCm
-import BitTapeRationalBranch
+module
+
+public import AcceptedFieldArchiveCm
+public import BitTapeRationalBranch
+import all BitTapeRationalBranch
+
+public section
 
 /-! Decode the coefficient archive, compact the accepted records, and
 install the probe callbacks on the same physical work bank. -/
@@ -16,12 +21,12 @@ open BitTape.ScanReader (waiting buffer)
 
 abbrev Tape := Pair.Port ⊕ Bool
 
-def bank (s : Store Pair.Port Cell) (archive inputPrefix : List Cell) : Store Tape Cell
+@[expose] def bank (s : Store Pair.Port Cell) (archive inputPrefix : List Cell) : Store Tape Cell
   | .inl i => s i
   | .inr false => archive
   | .inr true => inputPrefix
 
-def inputPrefix (N n A : ℕ) : List Cell :=
+@[expose] def inputPrefix (N n A : ℕ) : List Cell :=
   [Cell.bit false] ++ tape (num N) ++ [Cell.bit false] ++ tape (num n) ++ [Cell.bit false] ++ tape (num A)
 
 theorem prefix_tape (N n A : ℕ) (raw : T) :
@@ -57,7 +62,7 @@ private def arm := Order.Control.one (fun (_ : View Tape Cell) i =>
 
 def begin := ((archiveLink.subcall FieldArchiveDecodeCm.block).seq (catLink.subcall Wire.Cat.block)).seq arm
 
-def price (N n A : ℕ) (trees : List T) :=
+@[expose] def price (N n A : ℕ) (trees : List T) :=
   2 * TreeIO.width (FieldArchiveDecodeCm.listTree trees) + trees.length + 1 + 1 +
     (2 * (inputPrefix N n A).length + 2) + 1 + 1
 

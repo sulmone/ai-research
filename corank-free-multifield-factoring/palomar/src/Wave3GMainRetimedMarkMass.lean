@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedMarkRoot
-import Wave3GTerminalLaw
+module
+
+public import Wave3GMainRetimedMarkRoot
+public import Wave3GTerminalLaw
+import all Wave3GTerminalLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedMarkMass

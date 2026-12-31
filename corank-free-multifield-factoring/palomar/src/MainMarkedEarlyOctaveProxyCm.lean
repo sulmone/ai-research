@@ -1,13 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyPairGeometryCm
-import MainMarkedCroppedAxisCm
-import MainMarkedOctaveReferenceCm
-import Wave3GMainRetimedCenter
-import Wave3GMainRetimedTypical
-import Wave3GMainRetimedScalarTape
-import OriginalMainProxyConcentration
-import Wave3GMainRetimedPairAt
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedEarlyPairGeometryCm
+public import MainMarkedCroppedAxisCm
+public import MainMarkedOctaveReferenceCm
+public import Wave3GMainRetimedCenter
+public import Wave3GMainRetimedTypical
+public import Wave3GMainRetimedScalarTape
+public import OriginalMainProxyConcentration
+public import Wave3GMainRetimedPairAt
+public import Batteries.Tactic.OpenPrivate
+import all OriginalMainProxyConcentration
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The one-axis proxy and its high moments on the actual marked
 retimed resident tape, at the actual parent octave. -/
@@ -113,7 +119,7 @@ theorem point (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH
     have expanded : (V:ℝ)^2/q≤8*((V:ℝ)^2/q) :=
       le_mul_of_one_le_left (div_nonneg (sq_nonneg _) (Nat.cast_nonneg _)) (by norm_num)
     exact r.trans (expanded.trans_eq (by ring))
-  have phys := spectral j j6 q h 1 P₀ 1 v elo above qcap pp plim (by decide) (by norm_num) le_rfl volume
+  have phys := spectral j j6 q h 1 P₀ 1 v elo above qcap pp plim (by decide) (by norm_num) le_rfl (by simpa using volume)
     pt.pos pt.low pt.high den pv.below.le pt.left pt.right
   have eq : X=MainRetimedMarkedAxisCm.axis N B (degree N) q h v := by
     unfold X radius MainRetimedMarkedAxisCm.axis

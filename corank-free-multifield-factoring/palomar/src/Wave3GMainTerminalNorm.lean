@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTerminalNorm
-import Wave3GMainTerminalTape
+module
+
+public import Wave3GTerminalNorm
+public import Wave3GMainTerminalTape
+import all LateAuxiliaryPoolSupport
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainTerminalNorm

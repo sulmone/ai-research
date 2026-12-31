@@ -1,5 +1,9 @@
-import BandLowerArchiveDecodeCm
-import TerminalRequestsCm
+module
+
+public import BandLowerArchiveDecodeCm
+public import TerminalRequestsCm
+
+public section
 
 /-! Mount the terminal dictionary directly on the final cascade request
 and ledger tapes. Decode the binary width into the dictionary counter. -/
@@ -51,13 +55,13 @@ abbrev Cascade := BandLowerDependenciesCm.Tape
 abbrev Terminal := TerminalRequestsCm.Tape
 abbrev Tape := Cascade ⊕ Terminal
 
-def resultWidth : Cascade := .inl (.inr ())
-def resultRequests : Cascade := .inl (.inl .requests)
-def residentLedger : Cascade := .inl (.inl .ledger)
-def zeroCounter : Cascade := .inl (.inl .count)
+@[expose] def resultWidth : Cascade := .inl (.inr ())
+@[expose] def resultRequests : Cascade := .inl (.inl .requests)
+@[expose] def residentLedger : Cascade := .inl (.inl .ledger)
+@[expose] def zeroCounter : Cascade := .inl (.inl .count)
 
-def queueCounter : Terminal := some (.inr .pending)
-def queueLedger : Terminal := some (.inl (.inr true))
+@[expose] def queueCounter : Terminal := some (.inr .pending)
+@[expose] def queueLedger : Terminal := some (.inl (.inr true))
 
 private def shared : Terminal → Option Cascade
   | none => some resultRequests
@@ -75,7 +79,7 @@ private def cascadeLink : Link Cascade Tape where
       rfl
     · cases h
 
-private def widthLink : Link Once.Port Tape where
+@[expose] def widthLink : Link Once.Port Tape where
   toSlot | .x => some (.inl resultWidth) | .out => some (.inl zeroCounter)
   fromSlot
     | .inl (.inl (.inr _)) => some .x
@@ -127,11 +131,11 @@ def store (cascade : Store Cascade Cell) (terminal : Store Terminal Cell) : Stor
   | .inl i => cascade i
   | .inr i => if (shared i).isNone then terminal i else []
 
-private def setCounter (cascade : Store Cascade Cell) (counter : List Cell) : Store Cascade Cell
+@[expose] def setCounter (cascade : Store Cascade Cell) (counter : List Cell) : Store Cascade Cell
   | .inl (.inl .count) => counter
   | i => cascade i
 
-private def terminalResult (cascade : Store Cascade Cell) (terminal : Store Terminal Cell) :
+@[expose] def terminalResult (cascade : Store Cascade Cell) (terminal : Store Terminal Cell) :
     Store Cascade Cell
   | .inl (.inl .requests) => terminal none
   | .inl (.inl .count) => terminal queueCounter

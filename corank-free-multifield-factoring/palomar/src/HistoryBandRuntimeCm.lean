@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryActualBandCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import HistoryActualBandCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+
+public section
 
 /-! Reuse the mixed history callback across the ordered runtime
 schedule. Each band consumes precisely its reached fair prefix. -/
@@ -29,7 +36,7 @@ set_option maxHeartbeats 5400000
 private def active : Port := .inl (.inl (.inr live))
 def block := HistoryBandRollCm.lap.again active
 
-def demandTag {N : ℕ} (j : Job) (main : List (Record N)) (past front : List Public) :=
+@[expose] def demandTag {N : ℕ} (j : Job) (main : List (Record N)) (past front : List Public) :=
   let hdr := metadata j main past front
   let req := requests j main past front
   BandProgressTapesCm.tagged (tape (num hdr.u)) (Emit.stream hdr.u req 0)
@@ -61,7 +68,7 @@ inductive Trace {N : ℕ} (s : Store FreshSetupEntryCm.Tape Cell) (is : List ℕ
         (demandTag j main past front ++ packet) (report++rest) (paired++certs) (coins++tail)
         (HistoryActualBandCm.fee j firstLo firstHi M main past front middle report work+2+later)
 
-def state (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store AnchorBandBody.Tape Cell)
+@[expose] def state (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store AnchorBandBody.Tape Cell)
     (s : Store FreshSetupEntryCm.Tape Cell) (is : List ℕ) (js : List Job)
     (past front : List Public) (firstCerts laterCerts provenance : List Cell) (bad : Bool) :=
   surveyState (HistoryBandRollCm.retained seed (input c s is js (stream front).reverse (stream past).reverse provenance)

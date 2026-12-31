@@ -1,4 +1,9 @@
-import BitTapePackDemandOrder
+module
+
+public import BitTapePackDemandOrder
+import all BitTapePackDemandOrder
+
+@[expose] public section
 
 namespace PhysicalDemandDictionary
 

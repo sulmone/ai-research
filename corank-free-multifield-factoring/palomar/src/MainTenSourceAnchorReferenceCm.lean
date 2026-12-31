@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainUnmarkedCoefficientPairCm
+module
+
+public import MainUnmarkedCoefficientPairCm
+
+@[expose] public section
 
 /-! Compare the ordinary source reference to the moment's fixed
 anchor on the same unmarked box. -/

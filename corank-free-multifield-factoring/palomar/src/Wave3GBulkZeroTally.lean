@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import StrongConcentration
+module
+
+public import StrongConcentration
+import all StrongConcentration
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkZeroTally

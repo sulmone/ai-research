@@ -1,7 +1,14 @@
-import RetimedMainNoiseSlotCm
-import LiveSharedPoolCm
-import Wave3GPrivateTenMainInputs
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedMainNoiseSlotCm
+public import LiveSharedPoolCm
+public import Wave3GPrivateTenMainInputs
+public import Batteries.Tactic.OpenPrivate
+import all SharedSlotTapeCm
+import all LiveSharedPoolCm
+import all FreshAddressTapeCm
+
+@[expose] public section
 
 /-! Use the unchanged live field-pool machine with the Main coefficient
 width in its actual header. Its reached archive reflects that same law. -/

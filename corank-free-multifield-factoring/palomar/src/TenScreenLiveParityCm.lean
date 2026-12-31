@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenLiveSlotCm
-import TenScreenPrivateParityCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import TenScreenLiveSlotCm
+public import TenScreenPrivateParityCm
+public import Batteries.Tactic.OpenPrivate
+import all TenScreenLiveSlotCm
+
+public section
 
 /-! Keep the original chronological row and emit the marked sparse row
 on the successful report branch of the actual private class draw. -/
@@ -39,7 +44,7 @@ def block : Draw.Block Tape :=
 
 variable {N k : ℕ}
 
-def row (r : PrivateChronological.Row N) (s : State r.endpoint.a) : TenScreenPrivateParityCm.Row :=
+@[expose] def row (r : PrivateChronological.Row N) (s : State r.endpoint.a) : TenScreenPrivateParityCm.Row :=
   ⟨BitYPrivate.rowTree r, s.factors⟩
 
 private theorem parity_run (r : PrivateChronological.Row N) (s : State r.endpoint.a)

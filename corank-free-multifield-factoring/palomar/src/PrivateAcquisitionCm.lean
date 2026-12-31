@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateSharedBootCm
-import PrivateBootPreparationCm
-import ScheduledPrivateFactorCm
-import ScheduledPrivateConstantFramesCm
+module
+
+public import PrivateSharedBootCm
+public import PrivateBootPreparationCm
+public import ScheduledPrivateFactorCm
+public import ScheduledPrivateConstantFramesCm
+
+public section
 
 /-! Draw the shared class, physically make the scheduled raw frames,
 and run the chronological private collector on its unread suffix. -/
@@ -25,7 +29,7 @@ abbrev Tape := Prep ⊕ (Pair.Port ⊕ Collector)
 private def boot : Prep := .inl .boot
 private def queue : Prep := .inl .jobs
 
-def bank (p : Store Prep Cell) (s : Store Pair.Port Cell) (c : Store Collector Cell) :
+@[expose] def bank (p : Store Prep Cell) (s : Store Pair.Port Cell) (c : Store Collector Cell) :
     Store Tape Cell
   | .inl i => p i
   | .inr (.inl .x) => []
@@ -85,14 +89,14 @@ private def arrayPhase :=
 def block := (shared.drawSub PrivateSharedBootCm.block).seq
   (Draw.Block.choose admitted arrayPhase stay)
 
-def startTrace (N : ℕ) (todo : List Cell) : Store Collector Cell :=
+@[expose] def startTrace (N : ℕ) (todo : List Cell) : Store Collector Cell :=
   ScheduledPrivateTraceCm.bank (station N false []) todo (TreeIO.tape (num N))
 
-def dropQueue (m : Store Prep Cell) : Store Prep Cell
+@[expose] def dropQueue (m : Store Prep Cell) : Store Prep Cell
   | .inl .jobs => []
   | i => m i
 
-def start (q : Query) (k : ℕ) (ctx : T) (caps : Caps) :=
+@[expose] def start (q : Query) (k : ℕ) (ctx : T) (caps : Caps) :=
   let packet := PrivateSharedBootCm.input q.N k ctx caps
   bank (PrivateBootPreparationCm.start packet q)
     (TreeIO.state packet true) (startTrace q.N [])
@@ -157,7 +161,7 @@ theorem resumed (q : Query) (k : ℕ) (ctx : T) (caps : Caps)
   exact ⟨_, by simpa only [block, arrayPhase, List.nil_append] using initial.seq entered⟩
 
 
-def finish (q : Query) (ctx : T) (caps : Caps) (I : Reduced q.N) (last : Bool)
+@[expose] def finish (q : Query) (ctx : T) (caps : Caps) (I : Reduced q.N) (last : Bool)
     (rows : List TenScreenPrivateParityCm.Row) :=
   let model := PrivateSharedBootCm.model ctx caps I
   bank (dropQueue (PrivateBootPreparationCm.finish model q)) (TreeIO.state model true)

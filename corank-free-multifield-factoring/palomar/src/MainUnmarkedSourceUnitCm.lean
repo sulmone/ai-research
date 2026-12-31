@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridReturnedRationalCm
-import MainStreamedDebitCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainHybridReturnedRationalCm
+public import MainStreamedDebitCm
+public import Batteries.Tactic.OpenPrivate
+import all RelaxedAnchorWitnessCm
+import all MainFloorReturnedParityCm
+import all MainReachedFrameParityCm
+import all RoutedSourceSignedProduct
+
+@[expose] public section
 
 /-! The unmarked head retains the quotient by its source prime.
 Every marked descendant keeps the full rational cofactor. -/

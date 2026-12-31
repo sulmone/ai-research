@@ -1,5 +1,10 @@
-import RelaxedAnchorWitnessCm
-import AuxiliaryReturnedIdealParity
+module
+
+public import RelaxedAnchorWitnessCm
+public import AuxiliaryReturnedIdealParity
+import all AuxiliaryReturnedIdealParity
+
+@[expose] public section
 
 /-! The reached auxiliary tree cancels the algebraic slope columns above
 its mounted floor. The rational report cutoff does not enter the cancellation. -/

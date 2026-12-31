@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateEarlyFactorCm
-import CofinalGroupedAndWideCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivateEarlyFactorCm
+public import CofinalGroupedAndWideCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalGroupedAndWideCm
+import all PrivateThenSetupCm
+import all GroupedAuxAfterMainCm
+
+@[expose] public section
 
 /-! Carry a reached numerical private divisor through the actual Main,
 grouped narrow and wide prelude. Each later setup branch stays idle. -/
@@ -12,7 +19,8 @@ open BitTape BitXCode
 open KalaiClassLaw (Reduced)
 open PrivateArrayQuotaMountCm (Query)
 open NumericPrivateEarlyFactorCm (state model)
-open private privateLink idle from PrivateThenSetupCm
+open PrivateThenSetupCm (privateLink)
+open private idle from PrivateThenSetupCm
 
 set_option maxRecDepth 33000
 set_option maxHeartbeats 6100000
@@ -66,7 +74,9 @@ theorem grouped_not_admitted {N d : ℕ} {m : Store PrivateThenSetupCm.Tape Cell
   cases (m FreshAuxAfterMainCm.saved).head? <;> rfl
 
 section Grouped
-open private front aux stopped from GroupedAuxAfterMainCm
+open GroupedAuxAfterMainCm (aux)
+open GroupedAuxAfterMainCm (front)
+open private stopped from GroupedAuxAfterMainCm
 
 theorem grouped_stop (stage : Draw.Block PrivateThenSetupCm.Setup) {N d : ℕ}
     {initial final : Store PrivateThenSetupCm.Tape Cell} {coins : List Bool} {work : ℕ}
@@ -89,7 +99,9 @@ theorem grouped_stop (stage : Draw.Block PrivateThenSetupCm.Setup) {N d : ℕ}
 end Grouped
 
 section Wide
-open private oldLink wide stopped from CofinalGroupedAndWideCm
+open CofinalGroupedAndWideCm (wide)
+open CofinalGroupedAndWideCm (oldLink)
+open private stopped from CofinalGroupedAndWideCm
 
 theorem wide_stop (stage : Draw.Block PrivateThenSetupCm.Setup) {N d : ℕ}
     {initial final : Store PrivateThenSetupCm.Tape Cell} {coins : List Bool} {work : ℕ}

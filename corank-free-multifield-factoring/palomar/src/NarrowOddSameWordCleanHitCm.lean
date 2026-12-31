@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddSelectorMissCm
-import NarrowOddActualSourceCoverageCm
+module
+
+public import NarrowOddSelectorMissCm
+public import NarrowOddActualSourceCoverageCm
+
+@[expose] public section
 
 /-! The stock clean event already asks for every shell key on its one
 supported coefficient word. Carry that event into the reached selector

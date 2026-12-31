@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FieldArchiveDecodeCm
-import BitTapePackReader
+module
+
+public import FieldArchiveDecodeCm
+public import BitTapePackReader
+import all BitTapePackReader
+
+public section
 
 /-! Add frame terminators to the census archive in one sequential pass. -/
 namespace NarrowCarrierArchiveFramesCm

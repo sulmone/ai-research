@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideScalarScalesCm
-import Stage2PhysicalScales
+module
+
+public import RetimedWideScalarScalesCm
+public import Stage2PhysicalScales
+
+@[expose] public section
 
 /-! The actual retimed scalar boxes satisfy the progression hypotheses
 at separate width and smoothness scales. -/

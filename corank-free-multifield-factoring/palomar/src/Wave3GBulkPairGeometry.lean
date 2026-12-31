@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkCoupled
+module
+
+public import Wave3GBulkCoupled
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkPairGeometry

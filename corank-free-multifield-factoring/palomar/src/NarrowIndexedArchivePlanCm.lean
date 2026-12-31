@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactIndexedArchivePlanCm
-import AcceptedStrongArchiveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactIndexedArchivePlanCm
+public import AcceptedStrongArchiveCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactIndexedArchivePlanCm
+
+public section
 
 /-! Mount requests on the selected coefficient record's address.
 A grouped pool can contain different addresses. -/

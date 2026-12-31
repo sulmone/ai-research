@@ -1,10 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedErasureExchangeCm
-import MainMarkedEarlyOwnMassCm
-import MainMarkedEarlyParentPaymentCm
-import MainMarkedEarlyTotalErasureCm
-import MainMarkedLateStepCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedErasureExchangeCm
+public import MainMarkedEarlyOwnMassCm
+public import MainMarkedEarlyParentPaymentCm
+public import MainMarkedEarlyTotalErasureCm
+public import MainMarkedLateStepCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedErasureExchangeCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The actual late parent failure mask from its ordinary count and
 clean-count gate is bounded by the next marked child mass. -/

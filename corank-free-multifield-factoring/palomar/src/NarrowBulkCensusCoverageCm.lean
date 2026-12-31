@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandRationalCarrierCm
-import Wave3GPhysicalSourceObs
-import FifthChildRationalPopulation
+module
+
+public import BandRationalCarrierCm
+public import Wave3GPhysicalSourceObs
+public import FifthChildRationalPopulation
+import all FifthChildRationalPopulation
+
+@[expose] public section
 
 /-! Cover all marked bulk witnesses with two unmarked strip censuses.
 An eligible marked norm also passes the full upper smoothness screen. -/

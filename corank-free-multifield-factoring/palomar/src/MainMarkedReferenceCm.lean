@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedSmoothPriceCm
-import MainMarkedLevelGeometryCm
-import Wave3GMainRetimedRadius
-import Wave3GMainRetimedStop
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedSmoothPriceCm
+public import MainMarkedLevelGeometryCm
+public import Wave3GMainRetimedRadius
+public import Wave3GMainRetimedStop
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedLevelGeometryCm
+import all MainHybridLevelGapCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! Specialize the marked smooth reference to every regular
 post-prefix parent of the corrected numerical plan. -/

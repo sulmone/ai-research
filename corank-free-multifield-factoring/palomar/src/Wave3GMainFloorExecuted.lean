@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorFrame
+module
+
+public import Wave3GMainFloorFrame
+import all Wave3GTerminalTrial
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorExecuted

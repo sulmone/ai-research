@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPhysicalIdealCoverCm
-import CofinalTypedTerminalAtomCm
+module
+
+public import CofinalPhysicalIdealCoverCm
+public import CofinalTypedTerminalAtomCm
+
+@[expose] public section
 
 /-! Count residual keys once across each reached field. A bad prime
 uses its actual roots and a possible zero slope. Probe keys use the

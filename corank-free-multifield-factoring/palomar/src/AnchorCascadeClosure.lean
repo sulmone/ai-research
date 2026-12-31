@@ -1,5 +1,10 @@
-import BitTapeBlock
-import InterleavedPivotDAG
+module
+
+public import BitTapeBlock
+public import InterleavedPivotDAG
+import all BitTapeBlock
+
+@[expose] public section
 
 namespace AnchorCascadeClosure
 

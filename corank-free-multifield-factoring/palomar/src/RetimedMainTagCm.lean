@@ -1,5 +1,9 @@
-import RetimedMainRootCm
-import TenScreenNumericCm
+module
+
+public import RetimedMainRootCm
+public import TenScreenNumericCm
+
+@[expose] public section
 
 /-! Read the preserved prime against the ten mounted source windows in
 chronological tag order. A hit returns that tag's actual root frame. -/

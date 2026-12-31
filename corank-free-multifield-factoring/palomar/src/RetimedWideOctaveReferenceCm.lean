@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOctaveAxisCm
-import LateAuxiliaryRates
+module
+
+public import RetimedWideOctaveAxisCm
+public import LateAuxiliaryRates
+import all LateAuxiliaryRates
+
+@[expose] public section
 
 /-! The surviving parent primes in a reached octave give a positive
 reference on the actual retimed scalar axis. -/

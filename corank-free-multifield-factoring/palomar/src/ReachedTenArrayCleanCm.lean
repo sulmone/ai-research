@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenReachedArray64
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GPrivateTenReachedArray64
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GPrivateTenReachedArray64
+import all MainPrivateJointSign
+
+@[expose] public section
 
 /-! The array floor needs half the reached field mass to survive the
 ten-bin scarcity test. A polynomially priced erasure suffices. -/

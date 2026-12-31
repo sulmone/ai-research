@@ -1,8 +1,14 @@
-import MaterializedLedgerDecode
-import MaterializedRecordEncoder
-import BitTapeOrderProduct
-import OrderedProductRecovery
-import BitTapeSubcall
+module
+
+public import MaterializedLedgerDecode
+public import MaterializedRecordEncoder
+public import BitTapeOrderProduct
+public import OrderedProductRecovery
+public import BitTapeSubcall
+import all BitTapeOrderProduct
+import all BitTapeSubcall
+
+public section
 
 /-! Hand the physically decoded ledger to the sparse record encoder
 or to the ordered-product consumer on its own tape. -/
@@ -39,7 +45,7 @@ private def consumeLink (I : Type) : Link I (Option I) where
     | none => cases h
     | some _ => cases h; rfl
 
-def store {I : Type} (ledger : List Cell) (localTapes : Store I Cell) : Store (Option I) Cell
+@[expose] def store {I : Type} (ledger : List Cell) (localTapes : Store I Cell) : Store (Option I) Cell
   | none => ledger
   | some i => localTapes i
 

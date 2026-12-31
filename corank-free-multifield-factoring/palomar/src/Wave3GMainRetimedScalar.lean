@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedSmoothTail
-import MainRoutedOwnScalar
+module
+
+public import Wave3GMainRetimedSmoothTail
+public import MainRoutedOwnScalar
+import all MainRoutedOwnScalar
+import all Wave3GTerminalLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedScalar

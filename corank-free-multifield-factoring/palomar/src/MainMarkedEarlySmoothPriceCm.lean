@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyFastAxisCm
-import MainMarkedEarlyAxisCm
-import Wave3GRetimedQuotaDensity
+module
+
+public import MainMarkedEarlyFastAxisCm
+public import MainMarkedEarlyAxisCm
+public import Wave3GRetimedQuotaDensity
+
+@[expose] public section
 
 /-! The actual corrected marked radius gives the ordinary smooth
 reference price on the conditioned cofactor axis. -/

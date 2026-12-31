@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandTargetWindowFramesCm
-import CascadeTerminalWireCm
-import CorrectedBandAllLabelsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BandTargetWindowFramesCm
+public import CascadeTerminalWireCm
+public import CorrectedBandAllLabelsCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedBandTargetQueueCm
+import all CorrectedBandTargetQueueCm
+
+public section
 
 /-! Form the next completed-target input from the actual demand tape
 and the numerical parameters resident for this band. Keep the original
@@ -25,7 +31,7 @@ inductive Extra where
   | band | demandCopy | keys
   deriving DecidableEq
 
-instance : Fintype Extra := ⟨{.band, .demandCopy, .keys}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Extra := ⟨{.band, .demandCopy, .keys}, by intro i; cases i <;> simp⟩
 
 abbrev Cascade := BandLowerDependenciesCm.Tape
 abbrev Target := CorrectedBandTargetQueueCm.Port
@@ -33,7 +39,7 @@ abbrev Port := Cascade ⊕ (Target ⊕ Extra)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (c : Store Cascade Cell) (q : Store Target Cell) (band copy keys : List Cell) : Store Port Cell
+@[expose] def bank (c : Store Cascade Cell) (q : Store Target Cell) (band copy keys : List Cell) : Store Port Cell
   | .inl i => c i
   | .inr (.inl i) => q i
   | .inr (.inr .band) => band
@@ -106,7 +112,7 @@ private def windowFrames := frameLink.subcall BandTargetWindowFramesCm.block
 
 def prepare := (((copyDemand.seq mountWidth).seq dictionary).seq windowFrames).seq startTargets
 
-def keys (requests : List (List ℕ)) := AnchorBandBody.keys requests
+@[expose] def keys (requests : List (List ℕ)) := AnchorBandBody.keys requests
 
 theorem key_mem (requests : List (List ℕ)) (p : ℕ) :
     p ∈ keys requests ↔ ∃ row ∈ requests, p ∈ row := by
@@ -116,7 +122,7 @@ theorem key_mem (requests : List (List ℕ)) (p : ℕ) :
 theorem key_order (requests : List (List ℕ)) : (keys requests).Pairwise (· < ·) :=
   SparseOrderedColumns.sorted_ordered id requests.flatten
 
-def price (band : Window) (requests : List (List ℕ)) : ℕ :=
+@[expose] def price (band : Window) (requests : List (List ℕ)) : ℕ :=
   let w := AnchorBandBody.codeWidth requests
   3 * (Emit.stream w requests 0).length + 4 + 1 +
     CascadeTerminalWireCm.widthPrice w + 1 +

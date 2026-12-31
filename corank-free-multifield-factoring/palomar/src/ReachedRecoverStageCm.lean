@@ -1,5 +1,11 @@
-import ReachedRationalPortCm
-import CompactFactorReturnCm
+module
+
+public import ReachedRationalPortCm
+public import CompactFactorReturnCm
+import all AlignedItineraryCm
+import all CompactFactorReturnCm
+
+public section
 
 /-! Route the reached public rational result. An ordinary row lends its
 actual residue tape to the ordered itinerary. A factor or exhausted
@@ -20,13 +26,13 @@ abbrev Itinerary := AlignedItineraryCm.RecoveryTape
 abbrev Tape := Compact.Stack ⊕ (Pub ⊕ Itinerary)
 
 private def resident : Itinerary := .inl (.inr true)
-private def product : Itinerary := .inr (.inl (.inr true))
-private def replyPort : Pub := .inl (.inl SolverItineraryJoinCm.sparseAnswer)
-private def rationalPort : Pub := ReachedRationalPortCm.numberSlot
-private def factorPort : Itinerary := .inr MultiFieldFactorCm.factorSlot
-private def statusPort : Itinerary := .inr (.inr .status)
+@[expose] def product : Itinerary := .inr (.inl (.inr true))
+@[expose] def replyPort : Pub := .inl (.inl SolverItineraryJoinCm.sparseAnswer)
+@[expose] def rationalPort : Pub := ReachedRationalPortCm.numberSlot
+@[expose] def factorPort : Itinerary := .inr MultiFieldFactorCm.factorSlot
+def statusPort : Itinerary := .inr (.inr .status)
 
-def bank (c : Store Compact.Stack Cell) (p : Store Pub Cell) (f : Store Itinerary Cell) : Store Tape Cell
+@[expose] def bank (c : Store Compact.Stack Cell) (p : Store Pub Cell) (f : Store Itinerary Cell) : Store Tape Cell
   | .inl i => c i
   | .inr (.inl i) => p i
   | .inr (.inr i) => f i
@@ -87,15 +93,15 @@ structure Scratch where
   limit : List Cell
   clock : List Cell
 
-def initial (N : ℕ) (c : Scratch) := Compact.setup (Compact.bin N) c.index c.limit c.clock [] []
+@[expose] def initial (N : ℕ) (c : Scratch) := Compact.setup (Compact.bin N) c.index c.limit c.clock [] []
 
-def parked (f : Store Itinerary Cell) : Store Itinerary Cell
+@[expose] def parked (f : Store Itinerary Cell) : Store Itinerary Cell
   | .inl (.inr true) | .inr (.inl (.inr true)) => []
   | i => f i
 
-def replace (p : Store Pub Cell) (x : List Cell) : Store Pub Cell := fun i => if i = rationalPort then x else p i
+@[expose] def replace (p : Store Pub Cell) (x : List Cell) : Store Pub Cell := fun i => if i = rationalPort then x else p i
 
-def finished (f : Store Itinerary Cell) : Store Itinerary Cell
+@[expose] def finished (f : Store Itinerary Cell) : Store Itinerary Cell
   | .inl i => f (.inl i)
   | .inr i => CompactFactorReturnCm.drained (fun j => f (.inr j)) i
 
@@ -104,12 +110,12 @@ def staged (f : Store Itinerary Cell) (value flag : List Cell) : Store Itinerary
   | .inr (.inr .status) => flag
   | i => f i
 
-def done (N : ℕ) (result : Option ℕ) (p : Store Pub Cell) (f : Store Itinerary Cell) : Store Tape Cell :=
+@[expose] def done (N : ℕ) (result : Option ℕ) (p : Store Pub Cell) (f : Store Itinerary Cell) : Store Tape Cell :=
   bank (Compact.output N result) p (finished f)
 
 
 theorem done_public (N : ℕ) (result : Option ℕ) (p : Store Pub Cell) (f : Store Itinerary Cell)
-    (i : Compact.Stack) : done N result p f (.inl i) = Compact.output N result i := rfl
+    (i : Compact.Stack) : done N result p f (.inl i) = Compact.output N result i := by rfl
 
 private theorem returned (N : ℕ) (c : Scratch) (p : Store Pub Cell) (f : Store Itinerary Cell)
     (result : Option ℕ)
@@ -129,12 +135,12 @@ private theorem tested (c : Store Compact.Stack Cell) (p : Store Pub Cell) (f : 
 
 variable {N : ℕ} [NeZero N]
 
-def fieldInput {rs : List MultiFieldAlignmentCm.Row} {reply : Pick.Answer}
+@[expose] def fieldInput {rs : List MultiFieldAlignmentCm.Row} {reply : Pick.Answer}
     (w : ℕ) (jobs : List (AlignedItineraryCm.Job N rs reply)) (r a : ZMod N) : Store Itinerary Cell :=
   AlignedItineraryCm.sharedBank (AlignedItineraryCm.start w reply (AlignedItineraryCm.jobs jobs) [])
     (MultiFieldFactorCm.bank (MultiFieldFoldCm.start [] a) (num N.size r.val) [] [])
 
-def fieldOutput (A w : ℕ) (reply : Pick.Answer) (r carry : ZMod N) (y : Outcome N (ZMod N)) : Store Itinerary Cell :=
+@[expose] def fieldOutput (A w : ℕ) (reply : Pick.Answer) (r carry : ZMod N) (y : Outcome N (ZMod N)) : Store Itinerary Cell :=
   AlignedItineraryCm.sharedBank (AlignedItineraryCm.start w reply [] []) (MultiFieldFactorCm.output A r carry y)
 
 /-- Use the actual row residue as the ordered accumulator. The saved

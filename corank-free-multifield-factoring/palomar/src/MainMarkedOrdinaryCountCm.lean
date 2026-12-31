@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridMarkedCloseCm
+module
+
+public import MainHybridMarkedCloseCm
+
+@[expose] public section
 
 /-! The ordinary count in the conditional Gaussian estimates is
 exactly the live marked frame's finite cofactor population. -/

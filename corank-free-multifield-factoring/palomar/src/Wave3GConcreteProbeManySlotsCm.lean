@@ -1,17 +1,31 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GClosedAnalyticWitnessesCm
-import BitOrderedBaseSeed
-import LateOpenedFieldColumns
-import ProbeAbsoluteField
-import NativeProbeLiteralField
-import NativeProbeTupleBudget
-import NativeProbeFailureArithmetic
-import NativeProbeRejectionTable
-import NativeProbeActualMetadata
-import RetimedMainFloorSharpRateCm
-import Wave3GExactAuxDegree
-import InputDegreeScale
-import ActualFieldDegree
+module
+
+public import Wave3GClosedAnalyticWitnessesCm
+public import BitOrderedBaseSeed
+public import LateOpenedFieldColumns
+public import ProbeAbsoluteField
+public import NativeProbeLiteralField
+public import NativeProbeTupleBudget
+public import NativeProbeFailureArithmetic
+public import NativeProbeRejectionTable
+public import NativeProbeActualMetadata
+public import RetimedMainFloorSharpRateCm
+public import Wave3GExactAuxDegree
+public import InputDegreeScale
+public import ActualFieldDegree
+import all BitOrderedBaseSeed
+import all LateOpenedFieldColumns
+import all ProbeAbsoluteField
+import all NativeProbeLiteralField
+import all NativeProbeTupleBudget
+import all NativeProbeFailureArithmetic
+import all NativeProbeRejectionTable
+import all NativeProbeActualMetadata
+import all InputDegreeScale
+import all ActualFieldDegree
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteProbeManySlotsCm
@@ -46,13 +60,13 @@ def proposalOfDraw {N n height : ℕ} (odd : Odd N) (hM4 : 4 ≤ height)
 theorem proposalOfDraw_base {N n height : ℕ} (odd : Odd N) (hM4 : 4 ≤ height)
     {Q r : ℕ} (hQ : Q ∈ FifthIncoming.fieldPrimes height)
     (hr : r ∈ FifthIncoming.offsets height) (xs : List (Option ℤ)) :
-    (proposalOfDraw odd hM4 hQ hr xs).base = BitYSetup.Field.baseForm N n Q r := rfl
+    (proposalOfDraw odd hM4 hQ hr xs).base = BitYSetup.Field.baseForm N n Q r := by rfl
 
 theorem proposalOfDraw_form {N n height : ℕ} (odd : Odd N) (hM4 : 4 ≤ height)
     {Q r : ℕ} (hQ : Q ∈ FifthIncoming.fieldPrimes height)
     (hr : r ∈ FifthIncoming.offsets height) (xs : List (Option ℤ)) :
     (proposalOfDraw odd hM4 hQ hr xs).form =
-      MainParentChildIncidences.tapeForm Q r (BitYSetup.Field.baseForm N n Q r) xs := rfl
+      MainParentChildIncidences.tapeForm Q r (BitYSetup.Field.baseForm N n Q r) xs := by rfl
 
 /-! ## Part 2: Many-slot printed count room & ideal/literal field bounds -/
 
@@ -433,7 +447,7 @@ theorem probe_64_grouped_eventual (rh : RiemannHypothesis)
     have h1 := RetimedMainFloorSharpRateCm.units_rate (X := fun _ => Unit) (b := 1) (by norm_num)
     have h8b : BitYBackend.Rate (X := fun _ => Unit) 0 (fun N _ => 8 * N.size) :=
       (BitYBackend.Rate.c 8).left BitYBackend.Rate.bits
-    exact ((h8b.left h1).add ((BitYBackend.Rate.c 1).widen (by norm_num)))
+    simpa only [Rat.cast_one] using ((h8b.left h1).add ((BitYBackend.Rate.c 1).widen (by norm_num)))
   have hscale2 := (ActualFieldDegree.scale Coppersmith.kappa_u_pos).2
   have hgt1 : (1 : ℝ) < Coppersmith.kappa_u := by
     linarith [Coppersmith.kappa_u_bounds.1]

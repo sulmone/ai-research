@@ -1,5 +1,10 @@
-import Wave3GPrivateTenMainInputs
-import BitTapeSharpSources
+module
+
+public import Wave3GPrivateTenMainInputs
+public import BitTapeSharpSources
+import all BitTapeSharpSources
+
+@[expose] public section
 
 /-! A mounted ten-tag Main itinerary, with Brown's original reached private
 reader, recursive child keys, and charged stack. -/

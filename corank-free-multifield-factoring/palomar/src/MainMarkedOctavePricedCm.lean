@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveActualLevelCm
-import MainMarkedOctavePricesCm
+module
+
+public import MainMarkedOctaveActualLevelCm
+public import MainMarkedOctavePricesCm
+
+@[expose] public section
 
 /-! Price the actual computed Main frame and its complete octave sum
 with the reciprocal weight of the entering child. -/

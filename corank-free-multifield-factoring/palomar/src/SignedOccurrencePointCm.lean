@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedFieldOccurrenceExpandCm
-import SignedFieldWordRouteCm
-import TreeNumericPortCm
+module
+
+public import SignedFieldOccurrenceExpandCm
+public import SignedFieldWordRouteCm
+public import TreeNumericPortCm
+
+public section
 
 /-! Read the exact two point coordinates and denominator sign from
 one physically expanded, stamped atom. -/
@@ -23,7 +27,7 @@ private def flags : T := .mk (.literal (num 0))
 def pointCode : T := .app (.lam point) parsed
 def signCode : T := .app (.lam flags) parsed
 
-def visits (o : Occurrence) := 40 * TreeIO.width (tree o) + 40
+@[expose] def visits (o : Occurrence) := 40 * TreeIO.width (tree o) + 40
 
 private theorem reads (o : Occurrence) :
     Within parsed (BitXCursor.Heap.inputCode (TreeIO.token (tree o)) 0 []) (tree o)
@@ -61,7 +65,7 @@ private theorem sign_counted (o : Occurrence) :
 
 abbrev Tape := Pair.Port ⊕ Bool
 
-def bank (pair : Store Pair.Port Cell) (digit flag : List Cell) : Store Tape Cell
+@[expose] def bank (pair : Store Pair.Port Cell) (digit flag : List Cell) : Store Tape Cell
   | .inl p => pair p
   | .inr false => digit
   | .inr true => flag

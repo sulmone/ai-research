@@ -1,5 +1,11 @@
-import BitTapeOrderLiftReady
-import LiteralPublicRootLift
+module
+
+public import BitTapeOrderLiftReady
+public import LiteralPublicRootLift
+import all BitTapeOrderLiftReady
+import all LiteralPublicRootLift
+
+@[expose] public section
 
 noncomputable section
 

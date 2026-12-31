@@ -5,8 +5,6 @@ module
 
 public import Mathlib.Computability.TuringMachine.Tape
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.NumberTheory.LSeries.Nonvanishing
-public import Mathlib.NumberTheory.LSeries.RiemannZeta
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Data.Nat.Size
@@ -104,23 +102,8 @@ def encode : ℕ → ℕ → Word
 end BitXHeap
 
 open BitXHeap
-namespace BitYBatch
-/-- A one marks each following data bit. -/
-def tagged : Word → Word
-  | [] => []
-  | b :: bs => true :: b :: tagged bs
-end BitYBatch
 
 namespace BitZOutput
-open BitYBatch (tagged)
-/-- Zero in tag position ends one factor. -/
-def emit (p : ℕ) : Word := tagged (encode p.size p) ++ [false]
-
-/-- Concatenate the codes of all factors, retaining multiplicity. -/
-def write : List ℕ → Word
-  | [] => []
-  | p::ps => emit p ++ write ps
-
 /-- Accumulate a word in reverse and read it at the delimiter. -/
 def parse (acc : Word) : Word → Option (List ℕ)
   | [] => if acc.isEmpty then some [] else none
@@ -133,22 +116,32 @@ def decode (w : Word) := parse [] w
 end BitZOutput
 
 noncomputable section
-namespace BitZFair
+open BitTape MeasureTheory ProbabilityTheory Filter
+open scoped ENNReal
+namespace OneNorm
+
+/-- A one marks each following data bit. -/
+def tagged : BitXHeap.Word → BitXHeap.Word :=
+  List.foldr (fun b rest => true :: b :: rest) []
+
+/-- Zero in tag position ends one factor. -/
+def emit (p : ℕ) : BitXHeap.Word :=
+  tagged (BitXHeap.encode p.size p) ++ [false]
+
+/-- Concatenate the codes of all factors, retaining multiplicity. -/
+def write (ps : List ℕ) : BitXHeap.Word :=
+  ps.flatMap emit
+
 /-- Countably many coin outcomes. -/
 abbrev Bits := ℕ → Bool
+
 /-- One fair bit. -/
 def coin : Measure Bool := bernoulliMeasure false true ⟨1/2, by constructor <;> norm_num⟩
+
 instance : IsProbabilityMeasure coin := by unfold coin; infer_instance
+
 /-- The product law of independent fair bits. -/
 def law : Measure Bits := Measure.infinitePi (fun _ : ℕ => coin)
-end BitZFair
-
-namespace PaperTheorem
-/-- Critical-strip zero location for primitive nonprincipal characters. -/
-def PrimitiveDirichletGRH : Prop :=
-  ∀ (m : ℕ) [NeZero m] (χ : DirichletCharacter ℂ m) (s : ℂ),
-    χ.IsPrimitive → χ ≠ 1 → 0 < s.re → s.re < 1 →
-      DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2
 
 /-- The logarithmic scale in the subexponential bound. -/
 def scale (N : ℕ) : ℝ :=
@@ -157,11 +150,6 @@ def scale (N : ℕ) : ℝ :=
 /-- Composite numbers tending to infinity. -/
 def compositeAtTop : Filter ℕ :=
   atTop ⊓ Filter.principal {N : ℕ | 1 < N ∧ ¬Nat.Prime N}
-end PaperTheorem
-
-open BitTape PaperTheorem MeasureTheory Filter
-open scoped ENNReal
-namespace OneNorm
 
 variable {A Q : Type}
 
@@ -182,9 +170,9 @@ factors and the work tapes are blank. No ordering of the list is required. -/
 def answer (N : ℕ) (y : State (Bool ⊕ A) Cell Q) : Prop :=
   ∃ ps : List ℕ, ps.prod = N ∧ (∀ q ∈ ps, Nat.Prime q) ∧
     y.tapes (.inl false) = load (bits (BitXHeap.encode N.size N)) ∧
-    y.tapes (.inl true) = load (bits (BitZOutput.write ps)) ∧
+    y.tapes (.inl true) = load (bits (write ps)) ∧
     (∀ a, y.tapes (.inr a) = load []) ∧
-    BitZOutput.decode (BitZOutput.write ps) = some ps
+    BitZOutput.decode (write ps) = some ps
 
 /-- One finite machine works for every binary integer above one. Every halt
 is correct and each fixed input halts almost surely. The two time clauses
@@ -192,19 +180,19 @@ determine elapsed time on every stream, including infinite runs. The same
 machine attains the all-input, eventual and composite-input upper bounds. -/
 theorem completeFactorisation :
     ∃ (A Q : Type) (q : Q) (M : Machine (Bool ⊕ A) Cell Q) (T : ℕ → Stream → ℝ≥0∞),
-    let mean := fun N => ∫ w, (T N w).toReal ∂BitZFair.law
+    let mean := fun N => ∫ w, (T N w).toReal ∂law
     let ratio := fun N => Real.log (max 1 (mean N)) / scale N
     let C := ((92 + 26 * Real.sqrt 13) / 27 : ℝ) ^ (1/3 : ℝ)
     Finite (Bool ⊕ A) ∧ Finite (Option Cell) ∧ Finite Q ∧
     (∀ N : ℕ, 1 < N →
       Measurable (T N) ∧
-      (∫⁻ w, T N w ∂BitZFair.law) < ∞ ∧
-      Integrable (fun w => (T N w).toReal) BitZFair.law ∧
+      (∫⁻ w, T N w ∂law) < ∞ ∧
+      Integrable (fun w => (T N w).toReal) law ∧
       1 ≤ mean N ∧
       (∀ w t, first M q N w t → T N w = t ∧
         answer N ((M.next w)^[t] (initial q N))) ∧
       (∀ w, (¬ ∃ t, first M q N w t) → T N w = ∞) ∧
-      (∀ᵐ w ∂BitZFair.law, ∃ t, first M q N w t ∧
+      (∀ᵐ w ∂law, ∃ t, first M q N w t ∧
         answer N ((M.next w)^[t] (initial q N)))) ∧
     limsup ratio atTop ≤ C ∧
     (∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, mean N ≤ Real.exp ((C + ε) * scale N)) ∧

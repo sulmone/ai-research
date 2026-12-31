@@ -1,21 +1,27 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GWideScheduleBaseCm
-import WideReachedRowLossCm
-import WideReachedMountedLossCm
-import WideDirectScheduleRateCm
-import RetimedWidePaidIncomingCm
-import RetimedWideMarkedDirectDebitCm
-import RetimedWideReachedVolumeQuotaCm
-import RetimedWideExecutionArithmeticCm
-import RetimedWideGateCountCm
-import Mathlib.NumberTheory.Bertrand
+module
+
+public import Wave3GWideScheduleBaseCm
+public import WideReachedRowLossCm
+public import WideReachedMountedLossCm
+public import WideDirectScheduleRateCm
+public import RetimedWidePaidIncomingCm
+public import RetimedWideMarkedDirectDebitCm
+public import RetimedWideReachedVolumeQuotaCm
+public import RetimedWideExecutionArithmeticCm
+public import RetimedWideGateCountCm
+public import Mathlib.NumberTheory.Bertrand
+public import WideAuxNumericScheduleCm
+import all WideReachedGateCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GWideInternalRowCm
 
 set_option autoImplicit false
 set_option maxRecDepth 30000
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 4000000
 set_option linter.style.haveILetI false
 
 open Filter Real Finset IntegerInputScales FifthIncoming FifthIncomingPublic
@@ -437,8 +443,9 @@ theorem wide_internal_row_eventual (rh : RiemannHypothesis) (grh : PaperTheorem.
         refine ⟨⟨hl_pr, hmark.1, hQ, hr, hl_lt_Q, hbox, halg_num, hden_gap, hcut_f, hargs,
           by rw [hc_inv, hbaseEq]; exact Nat.pow_pos (by decide),
           hpaid.1, by rwa [hord_eq], by rwa [hord_eq],
-          by rw [hrat_eq, hc_inv]; exact hpaid.2.1, rfl,
-          by rw [hRwidth, hc_inv]; exact hpaid.2.2⟩, hτ_le⟩
+          by rw [hrat_eq, hc_inv]; exact hpaid.2.1,
+          by simp [AuxiliaryExecutedFrame.Mode.tag, AuxiliaryExecutedFrame.Mode.parent],
+          by rw [hRwidth, hc_inv]; have h := hpaid.2.2; rw [Nat.cast_one] at h; exact h⟩, hτ_le⟩
       have hdeb := WideReachedMountedLossCm.internal rh cg c R rs s (f Q r) xs rfl rfl
         (direct l Q r s xs) hl_pr.pos hτp hnum_cb
       rw [hs_val, hcar_eq, hkeys_eq] at hdeb

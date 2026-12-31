@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideScalarProgressionCm
-import RetimedWideRootTransferCm
-import LateAuxiliaryLowerScalar
+module
+
+public import RetimedWideScalarProgressionCm
+public import RetimedWideRootTransferCm
+public import LateAuxiliaryLowerScalar
+import all LateAuxiliaryLowerScalar
+import all AuxiliaryPrintedNativeMoments
+
+@[expose] public section
 
 /-! Lift the ordinary retimed progression to the actual finite
 coefficient reader on a tagged or marked rational site. -/

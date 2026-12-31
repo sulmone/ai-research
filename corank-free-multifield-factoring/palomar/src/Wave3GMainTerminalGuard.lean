@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link1PrintedGuard
+module
+
+public import Link1PrintedGuard
+import all PhysicalCrtGuardTransfer
+import all OriginalPhysicalSetupPool
+
+@[expose] public section
 
 namespace Wave3GMainTerminalGuard
 

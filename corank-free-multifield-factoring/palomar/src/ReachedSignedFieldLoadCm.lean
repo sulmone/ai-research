@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedSignedViewArchiveCm
-import SelectedSignedSparseReplyCm
+module
+
+public import ReachedSignedViewArchiveCm
+public import SelectedSignedSparseReplyCm
+import all LedgerSelectedRowsCm
+import all ReachedSignedViewArchiveCm
+
+public section
 
 /-! Construct the field loader's actual picker tape from the sealed
 post-peel rows and install the reached sparse reply at that entry. -/
@@ -22,10 +28,10 @@ abbrev Field := SelectedSignedSparseReplyCm.Field
 abbrev Stage := SelectedSignedSparseReplyCm.Tape
 abbrev Tape := Views ⊕ Stage
 
-def bank (views : Store Views Cell) (stage : Store Stage Cell) : Store Tape Cell := Sum.elim views stage
+@[expose] def bank (views : Store Views Cell) (stage : Store Stage Cell) : Store Tape Cell := Sum.elim views stage
 
-def pickerData : Field := .inl (.inl (some .data))
-def packetAt : Tape := .inr (.inr SelectedSignedFieldPacketCm.packetAt)
+@[expose] def pickerData : Field := .inl (.inl (some .data))
+@[expose] def packetAt : Tape := .inr (.inr SelectedSignedFieldPacketCm.packetAt)
 
 private def viewLink : Link Views Tape where
   toSlot i := some (.inl i)
@@ -53,18 +59,18 @@ def prepare := ((viewLink.subcall ReachedSignedViewArchiveCm.block).seq dataMove
 
 def block := prepare.seq (packetLink.subcall SelectedSignedFieldPacketCm.block)
 
-def blank (f : Store Field Cell) : Store Field Cell :=
+@[expose] def blank (f : Store Field Cell) : Store Field Cell :=
   fun i => if i = pickerData then [] else SelectedSignedSparseReplyCm.parked f i
 
-def views {N : ℕ} (r : Recipe N) (rows : List SignedRow) :=
+@[expose] def views {N : ℕ} (r : Recipe N) (rows : List SignedRow) :=
   ReachedSignedViewArchiveCm.bank (ReachedSignedViewRowCm.start (TreeIO.tape (num r.field)) [] [])
     (PostPeelSignedArchiveCm.stream rows).reverse []
 
-def initial {N : ℕ} (s : Store Sparse Cell) (r : Recipe N) (rows : List SignedRow)
+@[expose] def initial {N : ℕ} (s : Store Sparse Cell) (r : Recipe N) (rows : List SignedRow)
     (w : ℕ) (reply : BitTape.Pick.Answer) (tail : List Cell) :=
   bank (views r rows) (SelectedSignedSparseReplyCm.bank s (blank (SelectedSignedFieldPacketCm.start r rows w reply tail)))
 
-def price {N : ℕ} (s : Store Sparse Cell) (r : Recipe N) (rows : List SignedRow) :=
+@[expose] def price {N : ℕ} (s : Store Sparse Cell) (r : Recipe N) (rows : List SignedRow) :=
   ReachedSignedViewArchiveCm.price r.field rows + 1 +
     (4*(ReachedSignedViewArchiveCm.payload r.field rows).length+7) + 1 +
     SelectedSignedSparseReplyCm.copyCost s

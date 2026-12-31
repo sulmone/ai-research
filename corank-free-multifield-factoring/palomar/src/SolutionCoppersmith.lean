@@ -1,6 +1,12 @@
-import BitTapeCertificate
-import BitTapeDFSChargeGeneral
-import CoppersmithUnaryPeeling
+module
+
+public import BitTapeCertificate
+public import BitTapeDFSChargeGeneral
+public import CoppersmithUnaryPeeling
+import all BitTapeCertificate
+import all BitTapeDFSChargeGeneral
+
+@[expose] public section
 
 /-! Compose the production DFS controller at the Coppersmith coefficient
 from a total splitter and a proved growth estimate for that splitter. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ProbePlanNumbersCm
+module
+
+public import ProbePlanNumbersCm
+
+public section
 
 /-! Read the current geometry and saved plan from their resident tapes
 and fill the probe header and clock. -/
@@ -16,10 +20,10 @@ inductive Port where
   | geometry | plan | leftCopy | rightCopy | flag | prep | fuel | clock
   deriving DecidableEq
 
-instance : Fintype Port :=
+@[expose] instance : Fintype Port :=
   ⟨{.geometry, .plan, .leftCopy, .rightCopy, .flag, .prep, .fuel, .clock}, by intro i; cases i <;> simp⟩
 
-def bank (geo plan left right flag prep fuel clock : List Cell) : Store Port Cell
+@[expose] def bank (geo plan left right flag prep fuel clock : List Cell) : Store Port Cell
   | .geometry => geo
   | .plan => plan
   | .leftCopy => left
@@ -71,12 +75,12 @@ private def bundle := ((copyGeo.seq copyPlan).seq (cat.subcall Wire.Cat.block)).
 def block := ((bundle.seq (numeric.subcall (TreeIO.body ProbePlanNumbersCm.code))).seq
   (Block.clear .flag)).seq (ports.subcall ProbePreparationPortsCm.block)
 
-def geo (q : ProbePlanNumbersCm.Query) := TreeIO.tape (Stage3NumericMountCm.plan (ProbePlanNumbersCm.geometry q))
-def saved (q : ProbePlanNumbersCm.Query) := TreeIO.tape (ProbePlanNumbersCm.saved q)
+@[expose] def geo (q : ProbePlanNumbersCm.Query) := TreeIO.tape (Stage3NumericMountCm.plan (ProbePlanNumbersCm.geometry q))
+@[expose] def saved (q : ProbePlanNumbersCm.Query) := TreeIO.tape (ProbePlanNumbersCm.saved q)
 
-def start (q : ProbePlanNumbersCm.Query) := bank (geo q) (saved q) [] [] [] [] [] []
+@[expose] def start (q : ProbePlanNumbersCm.Query) := bank (geo q) (saved q) [] [] [] [] [] []
 
-def finish (q : ProbePlanNumbersCm.Query) :=
+@[expose] def finish (q : ProbePlanNumbersCm.Query) :=
   bank (geo q) (saved q) [] (TreeIO.tape (ProbePlanNumbersCm.output q)) []
     (ProbeBookEntryCm.inputPrefix q.N (ProbePlanNumbersCm.degree q) (ProbePlanNumbersCm.probeWidth q))
     (Compact.bin (FixedCompactProbeBudgetCm.fuel q.N)) (Arena.tally (FixedCompactProbeBudgetCm.fuel q.N))

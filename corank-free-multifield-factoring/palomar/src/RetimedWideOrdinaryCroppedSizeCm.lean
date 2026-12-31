@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideCroppedAxisCm
+module
+
+public import RetimedWideCroppedAxisCm
+
+@[expose] public section
 
 /-! The ordinary retimed reference axis pays the radial crop and the
 local saddle input at the exact floored radius. -/

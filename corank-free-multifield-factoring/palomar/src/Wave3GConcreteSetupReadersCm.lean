@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcretePhase1SetupCm
-import Wave3GAuxOneSlotAndProbeCm
+module
+
+public import Wave3GConcretePhase1SetupCm
+public import Wave3GAuxOneSlotAndProbeCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteSetupReadersCm

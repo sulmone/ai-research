@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPhysicalSourceObs
-import Wave3GTerminalNorm
+module
+
+public import Wave3GPhysicalSourceObs
+public import Wave3GTerminalNorm
+import all LateAuxiliaryPoolSupport
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalSourceCap

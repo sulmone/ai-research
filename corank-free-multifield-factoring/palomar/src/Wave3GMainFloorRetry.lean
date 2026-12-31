@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorResidentMass
-import Wave3GMainResidentRank
+module
+
+public import Wave3GMainFloorResidentMass
+public import Wave3GMainResidentRank
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorRetry

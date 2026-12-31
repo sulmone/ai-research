@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSourceRepliesCm
+module
+
+public import NarrowSourceRepliesCm
+
+@[expose] public section
 
 /-! The native regrouping charge is linear in source labels and in the
 number of small source/bulk pairing calls. -/

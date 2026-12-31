@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowRationalCapCm
-import GroupedAuxCensoredMissCm
-import NarrowCarrierRankWalkCm
+module
+
+public import NarrowRationalCapCm
+public import GroupedAuxCensoredMissCm
+public import NarrowCarrierRankWalkCm
+
+@[expose] public section
 
 /-! Explicit rational caps for the tagged source and ordinary bulk census.
 Both counts refer to the same original address law and rational smooth cutoff. -/

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOctaveAnchorCm
-import RetimedWideRationalRatioCm
+module
+
+public import RetimedWideOctaveAnchorCm
+public import RetimedWideRationalRatioCm
+
+@[expose] public section
 
 /-! Scale the actual reciprocal parent weights by one deterministic
 anchor for the entire entered octave. -/

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideDirectContextBlockCm
-import WideReachedStockLiveCm
-import NativeProbeDeterminantHeight
+module
+
+public import WideDirectContextBlockCm
+public import WideReachedStockLiveCm
+public import NativeProbeDeterminantHeight
+import all NativeProbeDeterminantHeight
+
+@[expose] public section
 
 /-! Discharge the direct interpreter's physical width guard from the
 measured reached row, exact schedule and checked bad-integer bound. -/

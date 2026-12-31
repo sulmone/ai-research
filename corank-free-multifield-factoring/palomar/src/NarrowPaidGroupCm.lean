@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusStartCm
-import NarrowCensusFieldsScreenCm
+module
+
+public import NarrowCensusStartCm
+public import NarrowCensusFieldsScreenCm
+import all NarrowCarrierRankWalkCm
+import all ReachedBandCarrierScreenCm
+import all NarrowCensusStartCm
+import all NarrowCensusFieldsCm
+
+public section
 
 /-! Start a capped rational census from the actual group request.
 Replay its accepted rank tape across all fields in that group. -/
@@ -27,11 +35,11 @@ def block (entry : T) (bulk : Bool) :=
   ((init.subcall NarrowCensusStartCm.block).draw.seq (census.drawSub (NarrowCarrierRankWalkCm.loop entry bulk))).seq
     (NarrowCensusFieldsCm.block (ReachedBandCarrierScreenCm.block entry))
 
-def initial {N : ℕ} (ctx : T) (R : Request N) (cap : ℕ) (fields prior : List Cell) : Store Tape Cell :=
+@[expose] def initial {N : ℕ} (ctx : T) (R : Request N) (cap : ℕ) (fields prior : List Cell) : Store Tape Cell :=
   idle (NarrowCarrierRankWalkCm.bank (TreeIO.state (NarrowCensusStartCm.input ctx R cap) true) (fun _=>[]) [])
     fields prior
 
-def fare {N : ℕ} (ctx : T) (R : Request N) (cap scanWork fieldWork : ℕ) :=
+@[expose] def fare {N : ℕ} (ctx : T) (R : Request N) (cap scanWork fieldWork : ℕ) :=
   TreeIO.bill NarrowCensusStartCm.program (NarrowCensusStartCm.input ctx R cap)
     (header (Trial.request ctx R) 0 (fuel R.s) cap) true (NarrowCensusStartCm.visits R.s)+1+
     (scanWork+1)+1+(fieldWork+1)

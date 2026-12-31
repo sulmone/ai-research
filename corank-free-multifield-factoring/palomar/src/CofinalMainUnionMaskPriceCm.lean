@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalTenBandErasureSumCm
-import ReachedTenArrayCleanCm
+module
+
+public import CofinalTenBandErasureSumCm
+public import ReachedTenArrayCleanCm
+
+@[expose] public section
 
 /-! Charge the union of actual Main address and counting exceptions
 and the normalized child erasure on the same finite field law. -/

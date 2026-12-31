@@ -1,22 +1,40 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteAnchorDirectPackageCm
-import Wave3GConcreteCRTDepositCm
-import Wave3GConcreteMultiMixedExecCm
-import Wave3GConcreteMixedWorkBoundsCm
-import Wave3GConcreteNarrowAndSparseClosedCm
-import Wave3GSparseQuotaInstCm
-import Wave3GConcreteEarlyShortcutCm
-import Wave3GConcreteRunsFromLandingCm
-import Wave3GConcreteStages23ExecCm
-import ReachedNarrowCRTSelectedDepositCm
-import ReachedNarrowCRTMemberMountCm
-import ReachedNarrowCRTWideRulesCm
-import CofinalAcceptedPrimitiveFieldCm
-import CofinalOddIndexedColumnRunCm
-import CofinalMainSignedStockTraceCm
-import NarrowErasureRunCm
-import MixedResidentFamilyCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteAnchorDirectPackageCm
+public import Wave3GConcreteCRTDepositCm
+public import Wave3GConcreteMultiMixedExecCm
+public import Wave3GConcreteMixedWorkBoundsCm
+public import Wave3GConcreteNarrowAndSparseClosedCm
+public import Wave3GSparseQuotaInstCm
+public import Wave3GConcreteEarlyShortcutCm
+public import Wave3GConcreteRunsFromLandingCm
+public import Wave3GConcreteStages23ExecCm
+public import ReachedNarrowCRTSelectedDepositCm
+public import ReachedNarrowCRTMemberMountCm
+public import ReachedNarrowCRTWideRulesCm
+public import CofinalAcceptedPrimitiveFieldCm
+public import CofinalOddIndexedColumnRunCm
+public import CofinalMainSignedStockTraceCm
+public import NarrowErasureRunCm
+public import MixedResidentFamilyCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateMixedErasureDriverCm
+public import CofinalWinningMixedDriverCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all Wave3GRealizedCRTViewCm
+import all ReachedNarrowDriverCm
+import all CofinalMainSignedSchedulerCm
+import all MixedResidentFamilyCm
+import all PrivateThenSetupCm
+import all CofinalGroupedAndWideCm
+import all GroupedAuxAfterMainCm
+
+public section
 
 /-! Bridge the Stage-4 mixed store (`installed fields u` produced by
 `Wave3GConcreteMultiMixedExecCm.wide_first_mixed_exec` and
@@ -71,14 +89,13 @@ open Wave3GFloorReductionCm (admitOn)
 open PrivateChronological (canonPair)
 open RamifiedTranslation
 open MainInternalChildLoop (Outcome)
-open private start from PrivateMixedErasureDriverCm
-open private resume from CofinalWinningMixedDriverCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateMixedErasureDriverCm (start)
+open CofinalWinningMixedDriverCm (resume)
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 open scoped Classical BigOperators Polynomial
 
 set_option autoImplicit false
@@ -91,7 +108,7 @@ set_option synthInstance.maxSize 180000
 /-- Build a `CofinalOddPeeledColumnWeightCm.Geometry` directly from an accepted
 `NativeInitializedField.Proposal N n` whose sampled form has unit content and
 whose leading coefficient divides `bad ≠ 0`. -/
-def geometryOfProposal {N n : ℕ} (P : Proposal N n)
+@[expose] def geometryOfProposal {N n : ℕ} (P : Proposal N n)
     (primitive : PhysicalFieldSetup.content P.form = 1)
     (bad : ℤ) (badNonzero : bad ≠ 0) (leading : P.A ∣ bad) :
     CofinalOddPeeledColumnWeightCm.Geometry where
@@ -107,7 +124,7 @@ def geometryOfProposal {N n : ℕ} (P : Proposal N n)
 /-- Build a `CofinalOddFieldExtrasRateCm.AcceptedBook` witness for
 `geometryOfProposal` from the degree room `2 * (n + 2) ≤ N.size` and
 coefficient height bound `∀ i, (P.form i).natAbs ≤ N`. -/
-def acceptedBookOfProposal {N n : ℕ} (P : Proposal N n)
+@[expose] def acceptedBookOfProposal {N n : ℕ} (P : Proposal N n)
     (primitive : PhysicalFieldSetup.content P.form = 1)
     (bad : ℤ) (badNonzero : bad ≠ 0) (leading : P.A ∣ bad)
     (room : 2 * (n + 2) ≤ N.size)
@@ -124,7 +141,7 @@ def acceptedBookOfProposal {N n : ℕ} (P : Proposal N n)
 /-- Extract `PhysicalFieldSetup.content P.form = 1` from an accepted rough setup
 packet `RoughInitializedSetupPacket.finish base (.row (Q, r)) coefficients = .row a`
 whose printed form matches `P.form`, yielding an `AcceptedBook`. -/
-def acceptedBook_of_rough_finish {N n : ℕ} [NeZero N] [Nontrivial (ZMod N)]
+@[expose] def acceptedBook_of_rough_finish {N n : ℕ} [NeZero N] [Nontrivial (ZMod N)]
     (base : ℕ → ℕ → FieldIncidences.Form (n + 2)) (Q r : ℕ)
     (coefficients : List (Option ℤ)) {a : RoughInitializedSetupPacket.Accepted n}
     (written : RoughInitializedSetupPacket.finish (N := N) base (.row (Q, r))
@@ -282,7 +299,7 @@ theorem rowEvidence_of_mixed {N W : ℕ}
 /-- Build `CofinalActualOddRankSurplusCm.Binding` from the Stage-4 mixed store
 archive book (`GoodRows`), indexed multi-rule certificates (`first ++ later`),
 and per-row `RowEvidence`. -/
-def bindingOfMixedStore {N : ℕ}
+@[expose] def bindingOfMixedStore {N : ℕ}
     (l : Ledger N) (F : CofinalActualOddColumnSupportCm.Fields) (Y A : ℕ)
     (goodRows : CofinalNativeCorrectedArchivesCm.GoodRows l.resident.probes.archive)
     (first later : List ReachedNarrowMultiRuleFramesCm.Multi)
@@ -376,7 +393,7 @@ theorem mixed_store_sparse_quota_eventual {X : ℕ → Type} {target : ℝ} {g :
 
 /-- Exact column-call fee produced by `MixedResidentFamilyCm.ready` for a mixed
 family with `k` narrow fields, core call bound `C`, and probe-count cap `B`. -/
-def wireColumns (k C B : ℕ) : ℕ :=
+@[expose] def wireColumns (k C B : ℕ) : ℕ :=
   MixedFamilyRouteCm.routeFee k C +
     (BitYProbeCount.access (k + 2) + 15 + BitYProbeCount.access B)
 
@@ -403,7 +420,7 @@ theorem wireColumns_rate_zero {X : ℕ → Type} {k C B : Cost X}
 /-- Construct `ReachedNarrowCRTMemberMountCm.Wire` on the post-install mixed
 store (`NarrowErasureRunCm.bandOf n oldBand`), wiring `BitYFlag.Ready` directly
 from `MixedResidentFamilyCm.ready` when supplied or any `BitYFlag.Ready` witness. -/
-def wireOfMixedStore {N k : ℕ} [NeZero N]
+@[expose] def wireOfMixedStore {N k : ℕ} [NeZero N]
     (F : Family N k) (f : T) (big : 1 < N)
     (l : Ledger N) (p : PrivateMixedRationalTailCm.Caps)
     (slots : List (ResidentRecipeQueueCm.Source N k F f))
@@ -467,7 +484,7 @@ def wireOfMixedStore {N k : ℕ} [NeZero N]
 /-- The pre-resume `NarrowWideFactorMountCm.Base` store sitting on the Stage-4
 mixed tape before `NarrowErasureInputsCm.block` copies the narrow/wide
 certificates into the driver ports. -/
-def preResumeBase {N k : ℕ} [NeZero N]
+@[expose] def preResumeBase {N k : ℕ} [NeZero N]
     {F : Family N k} {f : T}
     (l : Ledger N) (p : PrivateMixedRationalTailCm.Caps)
     (slots : List (ResidentRecipeQueueCm.Source N k F f))
@@ -1107,7 +1124,7 @@ theorem multifield_fold_row_or_factor {N : ℕ} (budget : ℕ)
 - Main row receipts and replacement atom units (`CofinalCRTPeeledAtomSupportCm`),
 - Wide and Narrow rule payment (`CofinalCRTMultiRulesCm.compiled`),
 - and non-failure of each slot packet + exclusion of `.factor` from the fold! -/
-def depositRoot_of_mixed_store {N k : ℕ} [NeZero N]
+@[expose] def depositRoot_of_mixed_store {N k : ℕ} [NeZero N]
     (F : Family N k) {f : T} (l : Ledger N)
     (p : PrivateMixedRationalTailCm.Caps)
     (slots : List (ResidentRecipeQueueCm.Source N k F f))

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainSuccessTallyCm
-import CofinalPairedMainCapLoadCm
-import CofinalPublicReceiptCostCm
-import BitTapeDrawSweep
+module
+
+public import CofinalMainSuccessTallyCm
+public import CofinalPairedMainCapLoadCm
+public import CofinalPublicReceiptCostCm
+public import BitTapeDrawSweep
+import all BitTapeDrawSweep
+
+public section
 
 /-! Build the 64-fold unary success ceiling from the 32-fold binary minimum,
 cap both the signed Main frames and projected Main demand receipts to genuine
@@ -29,13 +34,13 @@ set_option synthInstance.maxSize 175000
 abbrev Driver := CofinalWinningDriverCm.Tape
 abbrev Full := CofinalPairedMainCapLoadCm.Tape
 
-def driverSignedAt : Driver := .inr CofinalMainReceiptMountCm.signedAt
-def driverHistoryAt : Driver := .inr CofinalMainReceiptMountCm.historyAt
-def driverWideAt : Driver := .inr CofinalMainReceiptMountCm.wideAt
+@[expose] def driverSignedAt : Driver := .inr CofinalMainReceiptMountCm.signedAt
+@[expose] def driverHistoryAt : Driver := .inr CofinalMainReceiptMountCm.historyAt
+@[expose] def driverWideAt : Driver := .inr CofinalMainReceiptMountCm.wideAt
 
-def fullSignedAt : Full := .inl (.inl driverSignedAt)
-def fullHistoryAt : Full := .inl (.inl driverHistoryAt)
-def fullWideAt : Full := .inl (.inl driverWideAt)
+@[expose] def fullSignedAt : Full := .inl (.inl driverSignedAt)
+@[expose] def fullHistoryAt : Full := .inl (.inl driverHistoryAt)
+@[expose] def fullWideAt : Full := .inl (.inl driverWideAt)
 
 private def scratchLink := injection (J := Full) Sum.inr (fun _ _ h => Sum.inr.inj h)
 private def boolLink := injection (J := Live) Sum.inr (fun _ _ h => Sum.inr.inj h)
@@ -46,7 +51,7 @@ private def scratchSweep : Block Full :=
 private def boolSweep : Block Live :=
   boolLink.subcall (Sweep.program (fun _ : Bool => false))
 
-def put (s : Store Full Cell) (p : Full) (v : List Cell) : Store Full Cell :=
+@[expose] def put (s : Store Full Cell) (p : Full) (v : List Cell) : Store Full Cell :=
   fun i => if i = p then v else s i
 
 private theorem put_here (s : Store Full Cell) (p : Full) (v : List Cell) :
@@ -91,16 +96,16 @@ def innerCap : Draw.Block Live :=
 def block : Draw.Block Driver :=
   BitTape.Private.hide ((CofinalMainSuccessTallyCm.block.draw.seq innerCap).seq boolSweep.draw)
 
-def installed (m : Store Driver Cell) (signed receipt : List Cell) : Store Driver Cell :=
+@[expose] def installed (m : Store Driver Cell) (signed receipt : List Cell) : Store Driver Cell :=
   fun p =>
     if p = driverSignedAt then signed
     else if p = driverHistoryAt ∨ p = driverWideAt then receipt
     else m p
 
-def liveInstalled (live : Store Live Cell) (signed receipt : List Cell) : Store Live Cell :=
+@[expose] def liveInstalled (live : Store Live Cell) (signed receipt : List Cell) : Store Live Cell :=
   Sum.elim (installed (fun p => live (.inl p)) signed receipt) (fun b => live (.inr b))
 
-def writeBackFee (oldSigned oldHistory oldWide newSigned newReceipt : List Cell) : ℕ :=
+@[expose] def writeBackFee (oldSigned oldHistory oldWide newSigned newReceipt : List Cell) : ℕ :=
   ((((oldSigned.length + 2) + 1 + (3 * newSigned.length + 4)) + 1 + (oldHistory.length + 2)) + 1 +
     (3 * newReceipt.length + 4)) + 1 + (oldWide.length + 2) + 1 + (3 * newReceipt.length + 4)
 
@@ -216,7 +221,7 @@ private theorem writeBack_exec {N : ℕ} (live : Store Live Cell) (field lo hi c
   rw [hs6] at joined
   simpa only [writeBack, writeBackFee, Nat.add_assoc] using joined
 
-def innerCapWork {N : ℕ} (live : Store Live Cell) (lo hi M cap : ℕ)
+@[expose] def innerCapWork {N : ℕ} (live : Store Live Cell) (lo hi M cap : ℕ)
     (rs : List (Record N)) (ss : List (ReachedRow N)) : ℕ :=
   let picked := ((ss.zip (flags rs)).filter Prod.snd).take cap
   let newSigned := (batch (ReachedRow.output 0 lo hi ∘ Prod.fst) picked).reverse
@@ -227,7 +232,7 @@ def innerCapWork {N : ℕ} (live : Store Live Cell) (lo hi M cap : ℕ)
     (live (.inl driverWideAt)) newSigned newReceipt
   2 * (step1 + 1 + step2) + 2
 
-def work {N : ℕ} (m : Store Driver Cell) (lo hi M minRows : ℕ)
+@[expose] def work {N : ℕ} (m : Store Driver Cell) (lo hi M minRows : ℕ)
     (rs : List (Record N)) (ss : List (ReachedRow N)) : ℕ :=
   let tallied := CofinalMainSuccessTallyCm.bank m (.bit false :: Compact.bin minRows) (Arena.tally (2 * minRows))
   2 * (CofinalMainSuccessTallyCm.fee minRows + 1 + innerCapWork tallied lo hi M (2 * minRows) rs ss) + 2

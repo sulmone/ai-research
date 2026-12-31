@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPhysicalBadSite
-import SharedRootDrawCm
+module
+
+public import Wave3GPhysicalBadSite
+public import SharedRootDrawCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPhysicalFibreTape

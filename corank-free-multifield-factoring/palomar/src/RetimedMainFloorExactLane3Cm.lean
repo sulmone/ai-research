@@ -1,5 +1,9 @@
-import RetimedMainFloorLawCm
-import Wave3GMainFloorExecuted
+module
+
+public import RetimedMainFloorLawCm
+public import Wave3GMainFloorExecuted
+
+@[expose] public section
 
 /-! The checked Lane 3 stopped reader and the physical ordinary floor
 use the same resident form, quota, and input stream. -/

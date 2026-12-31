@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateQuotaHistoryJoinCm
-import NumericPrivateParityRoomCm
+module
+
+public import CofinalPrivateQuotaHistoryJoinCm
+public import NumericPrivateParityRoomCm
+
+@[expose] public section
 
 /-! Recompute the certified parity width of each reached private report.
 Draws, screen responses and retained history are preserved. -/

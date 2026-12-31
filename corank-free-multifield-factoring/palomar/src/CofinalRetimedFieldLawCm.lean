@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshAuxReachedLawCm
-import RetimedMainExactSetupCm
+module
+
+public import FreshAuxReachedLawCm
+public import RetimedMainExactSetupCm
+
+public section
 
 /-! The reached Main slot uses the same rational address reader and
 its installed retimed coefficient width. -/
@@ -34,7 +38,7 @@ private def address : Outcome N (ℕ × ℕ) → Option (ℕ × ℕ)
   | .row q => some q
   | _ => none
 
-def guarded (N : ℕ) (p : Option (ℕ × ℕ)) : Option (ℕ × ℕ) :=
+@[expose] def guarded (N : ℕ) (p : Option (ℕ × ℕ)) : Option (ℕ × ℕ) :=
   p.filter (fun q => decide (IsUnit (q.1 : ZMod N)))
 
 theorem exact_mean {N M n σ : ℕ} [NeZero N] (noise : 0<σ) (positive : 0 < N.size)
@@ -113,7 +117,7 @@ theorem actual_read {N M n σ Q r : ℕ} [NeZero N]
     (reader N M n σ).read word=some (some ((Q,r),xs),tail) := by
   simp only [reader,execute_bind,addressRead,RoughDyadicCoefficientCursor.read_eq,coefficients,Reader.read]
 
-def rawOf (point : PhysicalRootedLaw.Tape) : Raw := (point.1,point.2)
+@[expose] def rawOf (point : PhysicalRootedLaw.Tape) : Raw := (point.1,point.2)
 
 theorem main_mean {N n : ℕ} [NeZero N] (B : ℚ) (large : 64≤N.size)
     (degree : n+2=Wave3GPrivateTenMainInputs.degree N)

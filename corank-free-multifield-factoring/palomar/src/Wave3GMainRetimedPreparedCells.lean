@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedPairCells
+module
+
+public import Wave3GMainRetimedPairCells
+import all OriginalMainPhysicalVolume
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedPreparedCells

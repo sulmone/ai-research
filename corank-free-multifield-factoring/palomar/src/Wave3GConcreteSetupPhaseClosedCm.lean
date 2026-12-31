@@ -1,11 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteMainOneSlotLossCm
-import Wave3GConcreteSetupProbeAndSlotCm
-import Wave3GConcreteSetupReadersCm
-import Wave3GConcretePhaseChronologyCm
-import CofinalPrivateOversampleAdmissionCm
-import CofinalIdealPrivatePrefixCm
-import Wave3GOversampleCleanAdmissionCm
+module
+
+public import Wave3GConcreteMainOneSlotLossCm
+public import Wave3GConcreteSetupProbeAndSlotCm
+public import Wave3GConcreteSetupReadersCm
+public import Wave3GConcretePhaseChronologyCm
+public import CofinalPrivateOversampleAdmissionCm
+public import CofinalIdealPrivatePrefixCm
+public import Wave3GOversampleCleanAdmissionCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteSetupPhaseClosedCm

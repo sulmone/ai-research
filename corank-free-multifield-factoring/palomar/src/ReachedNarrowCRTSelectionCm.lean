@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedCRTCertificateCm
-import ReachedNarrowDriverCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedCRTCertificateCm
+public import ReachedNarrowDriverCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedCRTCompactCm
+import all PrivateMixedRecoveryTailCm
+
+@[expose] public section
 
 /-! Match the reached private scalar input against the fixed endpoint
 classes, original chronological slots and exact sparse reply. -/

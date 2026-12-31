@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateQuotaPortsCm
-import MaterializedColumnRateCm
+module
+
+public import PrivateQuotaPortsCm
+public import MaterializedColumnRateCm
+
+@[expose] public section
 
 /-! A strict exponent gap pays the exact 32-fold row surplus required
 by the marked sparse bound. -/

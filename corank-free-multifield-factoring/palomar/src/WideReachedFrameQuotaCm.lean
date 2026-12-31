@@ -1,5 +1,11 @@
-import RelaxedTerminalReaderCm
-import RoutedSourceTransactionBounds
+module
+
+public import RelaxedTerminalReaderCm
+public import RoutedSourceTransactionBounds
+import all RoutedSourceTransactionBounds
+import all RelaxedTerminalReaderCm
+
+@[expose] public section
 
 /-! Isolate the one-row probability inputs for independently chosen
 rational and algebraic cutoffs. The same bounded physical reader uses
@@ -54,7 +60,7 @@ theorem prices {inv : ℕ} {D P Z K : Finset Point} {μ volume : ℝ}
 
 variable {N : ℕ}
 
-private def fails (o : Outcome N Word) : ℝ := if o.failedFlag then 1 else 0
+def fails (o : Outcome N Word) : ℝ := if o.failedFlag then 1 else 0
 
 private theorem mapped_drive (m : Mode) (once : Reader (Result N Unit)) (raw alg cand : ℕ) :
     (ReachedFloorCounterDraft.drive (mapped once (raised m)) raw alg cand).mean (fun o => fails o.2) =

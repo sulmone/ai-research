@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedLedgersCm
-import SignedViewPayloadCm
+module
+
+public import PrivateMixedLedgersCm
+public import SignedViewPayloadCm
+
+public section
 
 /-! Read each original scalar from the same retained private frame.
 Emit the native positional picker view without rebuilding the row. -/
@@ -24,12 +28,12 @@ structure Item where
   hi : ℕ
   row : ReachedRow N
 
-def Item.value (r : Item) := r.row.row.original.scalar.val
-def Item.src (r : Item) := r.row.output r.field r.lo r.hi
-def Item.ctx (r : Item) := num r.N.size
-def Item.work (r : Item) := r.N.size + 2
-def view (r : Item) := Tickets.plain r.N.size [r.value]
-def emitted (r : Item) := SignedViewPayloadCm.frame (view r)
+@[expose] def Item.value (r : Item) := r.row.row.original.scalar.val
+@[expose] def Item.src (r : Item) := r.row.output r.field r.lo r.hi
+@[expose] def Item.ctx (r : Item) := num r.N.size
+@[expose] def Item.work (r : Item) := r.N.size + 2
+@[expose] def view (r : Item) := Tickets.plain r.N.size [r.value]
+@[expose] def emitted (r : Item) := SignedViewPayloadCm.frame (view r)
 
 private def input (r : Item) := T.pair r.src r.ctx
 
@@ -70,7 +74,7 @@ private theorem payload (bs : List Bool) :
   rw [parts,encode]
   simp [triples,tail,List.append_assoc]
 
-private theorem fast : Emits Item.src Item.ctx Item.work emitted Item.ctx := by
+theorem fast : Emits Item.src Item.ctx Item.work emitted Item.ctx := by
   have raw : Fast input Item.work input := Fast.input
   have widthBound : Small Item.work (fun r => r.N.size) :=
     Small.scale.mono (fun r => by unfold Item.work; omega)
@@ -102,7 +106,7 @@ private theorem fast : Emits Item.src Item.ctx Item.work emitted Item.ctx := by
   exact BitYList.equal (tagged.pair raw.right) (fun r => by
     simp [emitted,view,Tickets.plain])
 
-def program := Wire.walk fast.code
+@[expose] def program := Wire.walk fast.code
 
 theorem reached (N field lo hi limit : ℕ) (positive : 0<N) (rs : List (ReachedRow N))
     (room : N.size+2 ≤ limit) (ctx : width (num N.size) ≤ limit)

@@ -1,5 +1,9 @@
-import TerminalAuxiliaryCm
-import MaterializedLedgerDecode
+module
+
+public import TerminalAuxiliaryCm
+public import MaterializedLedgerDecode
+
+public section
 
 /-! Frame a returned Brown auxiliary word on the resident ledger tape. -/
 noncomputable section
@@ -114,9 +118,9 @@ private theorem flush (rev ledger : List Cell) :
     simpa [List.reverse_cons, List.append_assoc, Nat.add_comm, Nat.add_assoc] using
       tick.trans (ih (c :: ledger))
 
-def address (w p : ℕ) : List Cell := BitTape.bits (low p w) ++ [.mark, .sep]
+@[expose] def address (w p : ℕ) : List Cell := BitTape.bits (low p w) ++ [.mark, .sep]
 
-def resultTapes {N : ℕ} (w p : ℕ) (o : Outcome N Word) (history : List Cell) :
+@[expose] def resultTapes {N : ℕ} (w p : ℕ) (o : Outcome N Word) (history : List Cell) :
     List Cell × List Cell × List Cell :=
   match o with
   | .row word =>
@@ -124,7 +128,7 @@ def resultTapes {N : ℕ} (w p : ℕ) (o : Outcome N Word) (history : List Cell)
         [(p, TreeIO.tape (BitTape.Private.Log.wordTree word))] ++ history)
   | _ => (TreeIO.tape (outTree o), address w p, history)
 
-def frameCost (w outputWidth : ℕ) : ℕ := 2 * (w + 2) + 6 * outputWidth + 8
+@[expose] def frameCost (w outputWidth : ℕ) : ℕ := 2 * (w + 2) + 6 * outputWidth + 8
 
 private theorem addressLen (w p : ℕ) : (address w p).length = w + 2 := by
   simp [address, BitTape.bits, low]
@@ -238,7 +242,7 @@ private theorem format {N : ℕ} (w p : ℕ) (o : Outcome N Word) (history : Lis
 
 abbrev Port := Pair.Port ⊕ Bool
 
-def store (source : Store Pair.Port Cell) (address ledger : List Cell) : Store Port Cell
+@[expose] def store (source : Store Pair.Port Cell) (address ledger : List Cell) : Store Port Cell
   | .inl i => source i
   | .inr false => address
   | .inr true => ledger
@@ -271,7 +275,7 @@ private def sourceLink : Link Pair.Port Port where
       rfl
     · cases h
 
-def finalSource {N : ℕ} (w p : ℕ) (o : Outcome N Word) (history : List Cell) :
+@[expose] def finalSource {N : ℕ} (w p : ℕ) (o : Outcome N Word) (history : List Cell) :
     Store Pair.Port Cell
   | .x => (resultTapes w p o history).1
   | i => TreeIO.state (outTree o) false i

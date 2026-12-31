@@ -1,6 +1,11 @@
-import PrivateCompletionMaskCm
-import FullPrivateAcquisitionCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateCompletionMaskCm
+public import FullPrivateAcquisitionCm
+public import Batteries.Tactic.OpenPrivate
+import all CompletedPrivateProvenanceCm
+
+@[expose] public section
 
 /-! Identify the physically emitted completion bits with the retained
 raw indices used by the capped private-prefix solver. -/

@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedPrivateRecoveryQueueCm
+module
+
+public import ReachedPrivateRecoveryQueueCm
+import all PrivateMixedSignedHandoffCm
+import all FieldConfigReplayCm
+
+public section
 
 /-! Initialize the loader's read-only mirrors once from the live solver
 and the signed archive before the first native recipe is read. -/
@@ -40,10 +46,10 @@ private def link := injection port (by
 
 private def slots : List Mirror := Finset.univ.toList
 
-def blank (tail : List Cell) : Store Loader Cell :=
+@[expose] def blank (tail : List Cell) : Store Loader Cell :=
   fun p=>if p=ReachedSignedFieldLoadCm.packetAt then tail else []
 
-def installed (c : Context) (tail : List Cell) : Store Loader Cell
+@[expose] def installed (c : Context) (tail : List Cell) : Store Loader Cell
   | .inl (.inr false)=>c.archive
   | .inr (.inl p)=>c.sparse p
   | p=>blank tail p

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWidePrepareRateCm
-import WideDirectFixedClockCm
+module
+
+public import CofinalWidePrepareRateCm
+public import WideDirectFixedClockCm
+
+@[expose] public section
 
 /-! Sum the actual wide preparation and the exact reached queue cap
 at the same charged native wide prefix. -/

@@ -1,9 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedAddressBudgetCm
-import MainMarkedOrdinaryClosedCm
-import Wave3GMainRetimedMarkedMoment
-import Wave3GMainRetimedScalarTape
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedAddressBudgetCm
+public import MainMarkedOrdinaryClosedCm
+public import Wave3GMainRetimedMarkedMoment
+public import Wave3GMainRetimedScalarTape
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRetimedScalarTape
+import all MainMarkedLevelGeometryCm
+import all MainHybridLevelGapCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The real retimed Main law pays the rational-address and ordinary
 cofactor count exceptions before marking child erasures. -/

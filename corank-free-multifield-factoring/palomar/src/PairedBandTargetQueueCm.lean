@@ -1,6 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedTargetReceiptCm
-import LaterBandTargetLatchCm
+module
+
+public import PairedTargetReceiptCm
+public import LaterBandTargetLatchCm
+import all PairedTargetReceiptCm
+public import CorrectedBandTargetQueueCm
+import all CorrectedBandTargetQueueCm
+public import PairedPublicTargetCm
+import all PairedPublicTargetCm
+
+public section
 
 /-! Run the ordered targets with paired archive receipts. The first
 band keeps erasure semantics, while later bands mark exhaustion before
@@ -28,16 +37,16 @@ abbrev Tag := PairedTargetReceiptCm.Tag
 abbrev Local := CorrectedBandTargetQueueCm.Port
 abbrev Port := Local ⊕ (Unit ⊕ (Unit ⊕ Unit))
 
-def bank (m : Store Local Cell) (spare certs failed : List Cell) : Store Port Cell
+@[expose] def bank (m : Store Local Cell) (spare certs failed : List Cell) : Store Port Cell
   | .inl i => m i
   | .inr (.inl ()) => spare
   | .inr (.inr (.inl ())) => certs
   | .inr (.inr (.inr ())) => failed
 
-def certPort : Port := .inr (.inr (.inl ()))
-def failure : Port := .inr (.inr (.inr ()))
+@[expose] def certPort : Port := .inr (.inr (.inl ()))
+@[expose] def failure : Port := .inr (.inr (.inr ()))
 
-def frames (tags : List Tag) :=
+@[expose] def frames (tags : List Tag) :=
   PrivateCompletionDictionaryCm.frames (PrivateCompletionDictionaryCm.records tags)
 
 theorem frames_append (a b : List Tag) : frames (a ++ b) = frames a ++ frames b := by

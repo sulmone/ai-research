@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedReaderStepCm
-import MainHybridMarkedCloseCm
+module
+
+public import MainMarkedReaderStepCm
+public import MainHybridMarkedCloseCm
+
+@[expose] public section
 
 /-! The failure predicate consumed by the actual rank gate agrees
 with the measured child-mask predicate on each entered label. -/

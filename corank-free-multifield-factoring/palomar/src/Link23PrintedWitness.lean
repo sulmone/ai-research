@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import LateAuxiliaryLocalLaws
+module
+
+public import LateAuxiliaryLocalLaws
+import all LateAuxiliaryLocalLaws
+
+@[expose] public section
 
 namespace Link23PrintedWitness
 

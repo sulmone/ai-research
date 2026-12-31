@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainTerminalIdeal
+module
+
+public import Wave3GMainTerminalIdeal
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainTerminalFinite

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenCenteredVisit
+module
+
+public import Wave3GPrivateTenCenteredVisit
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenRows32

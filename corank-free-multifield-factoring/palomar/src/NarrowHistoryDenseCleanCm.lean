@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryDensePortsCm
+module
+
+public import NarrowHistoryDensePortsCm
+
+public section
 
 /-! Clear stale window frames and the per-target live marker, then
 empty the added work tapes before returning to the history scheduler. -/
@@ -26,7 +30,7 @@ private def cleanRule : Rule Tape Cell Bool
 private theorem stopped : Stopped cleanRule true := fun _=>rfl
 private def scrape := (Sweep.identity Tape).call cleanRule false true stopped
 
-def result (s : Store Tape Cell) : Store History Cell :=
+@[expose] def result (s : Store Tape Cell) : Store History Cell :=
   fun p=>if p=historyWindows ∨ p=historyLive then [] else s (.inl p)
 
 private def withoutWindows (s : Store Tape Cell) : Store Tape Cell :=
@@ -39,7 +43,7 @@ private def dropped (s : Store Tape Cell) : Store Tape Cell
   | .inl i=>s (.inl i)
   | .inr i=>(s (.inr i)).drop 1
 
-def scratchWidth (s : Store Tape Cell) := ∑ i : Scratch,(s (.inr i)).length
+@[expose] def scratchWidth (s : Store Tape Cell) := ∑ i : Scratch,(s (.inr i)).length
 
 private theorem scraped (m : Store Tape Cell) (n : ℕ) (cap : ∀ i : Scratch,(m (.inr i)).length≤n) :
     Runs cleanRule false m true (Block.fill Scratch (fun p=>m (.inl p))) (n+1) := by
@@ -87,7 +91,7 @@ private theorem scraped (m : Store Tape Cell) (n : ℕ) (cap : ∀ i : Scratch,(
 
 def block := ((Block.clear (.inl historyWindows : Tape)).seq (Block.clear (.inl historyLive : Tape))).seq scrape
 
-def price (s : Store Tape Cell) :=
+@[expose] def price (s : Store Tape Cell) :=
   (s (.inl historyWindows)).length+2+1+(s (.inl historyLive)).length+2+1+scratchWidth s+1
 
 theorem reached (m : Store Tape Cell) : block.Exec m (Block.fill Scratch (result m)) (price m) := by

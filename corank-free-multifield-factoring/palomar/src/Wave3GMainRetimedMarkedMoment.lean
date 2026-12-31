@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedMarkMass
+module
+
+public import Wave3GMainRetimedMarkMass
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedMarkedMoment

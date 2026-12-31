@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PlannedCompactSetupCm
-import EnumeratedExactAuxNumericCm
-import ExactAuxProbeSourceMountCm
-import SetupFromGeometryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PlannedCompactSetupCm
+public import EnumeratedExactAuxNumericCm
+public import ExactAuxProbeSourceMountCm
+public import SetupFromGeometryCm
+public import Batteries.Tactic.OpenPrivate
+import all PlannedCompactSetupCm
+
+public section
 
 /-! The exact auxiliary degree and height drive the same live compact
 archive, with the count and cutoff chosen independently by the plan. -/

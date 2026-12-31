@@ -1,6 +1,12 @@
-import MainReachedFrameParityCm
-import AuxiliaryReturnedTrace
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainReachedFrameParityCm
+public import AuxiliaryReturnedTrace
+public import Batteries.Tactic.OpenPrivate
+import all MainReachedFrameParityCm
+import all AuxiliaryReturnedTrace
+
+@[expose] public section
 
 /-! Restore the verified incoming algebraic factor on a marked Main
 frame and witness each reached child on that same polynomial. -/

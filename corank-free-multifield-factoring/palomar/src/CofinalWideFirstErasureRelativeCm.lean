@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstErasureLawCm
+module
+
+public import CofinalWideFirstErasureLawCm
+
+@[expose] public section
 
 /-! Integrate the Wide-first debit on earlier admitted public leaves.
 The actual finite field and suffix law remains the original one. -/

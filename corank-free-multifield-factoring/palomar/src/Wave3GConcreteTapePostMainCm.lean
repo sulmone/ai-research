@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GEndToEndTraceCm
-import Wave3GStage2PostMainBridgeCm
-import Wave3GStage3WideNarrowBridgeCm
-import CofinalWideFirstMainFactorMountCm
-import CofinalOversampleMainTrimCm
-import CofinalPrepareReceiptsCm
+module
+
+public import Wave3GEndToEndTraceCm
+public import Wave3GStage2PostMainBridgeCm
+public import Wave3GStage3WideNarrowBridgeCm
+public import CofinalWideFirstMainFactorMountCm
+public import CofinalOversampleMainTrimCm
+public import CofinalPrepareReceiptsCm
+
+@[expose] public section
 
 /-! Compose the opening trace, the receipt mount, the no-early-Main-factor
 mount, the oversample Main trim, the receipt preparation and the

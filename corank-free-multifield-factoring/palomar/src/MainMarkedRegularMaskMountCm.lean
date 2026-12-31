@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedChildMaskBridgeCm
-import MainMarkedSafeReaderStepCm
+module
+
+public import MainMarkedChildMaskBridgeCm
+public import MainMarkedSafeReaderStepCm
+
+@[expose] public section
 
 /-! Mount the exact recurrence mask as the regular frame's erasure
 predicate. Outside the entered interval its value is never read. -/

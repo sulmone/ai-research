@@ -1,12 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GOversampleCleanAdmissionCm
-import Wave3GMainMaskGeometryCm
-import Wave3GSharedUnitSpillCm
-import CofinalOversampleWordDepthCm
-import CofinalOddNarrowRunCm
-import CofinalOversampleMainTrimCm
-import WideActualFreshSetupGeometryCm
-import KalaiClassLaw
+module
+
+public import Wave3GOversampleCleanAdmissionCm
+public import Wave3GMainMaskGeometryCm
+public import Wave3GSharedUnitSpillCm
+public import CofinalOversampleWordDepthCm
+public import CofinalOddNarrowRunCm
+public import CofinalOversampleMainTrimCm
+public import WideActualFreshSetupGeometryCm
+public import KalaiClassLaw
+import all KalaiClassLaw
+
+@[expose] public section
 
 /-! Concrete oversampled admission setup (`before`, `fresh`, `mask`, `admit`, `spill`)
 for `Wave3GFloorDataCm.IdealFloorData`, discharging the depth bound, admission mass

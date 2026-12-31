@@ -1,13 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyOrdinaryCentreTailCm
-import MainMarkedEarlySmoothPriceCm
-import MainMarkedFibreParentMeanCm
-import Batteries.Tactic.OpenPrivate
-import MainMarkedAddressBudgetCm
-import MainMarkedOrdinaryAnchorCm
-import MainMarkedEarlyLevelCm
-import MainMarkedEarlyAxisCm
-import MainMarkedReferenceGrowthCm
+module
+
+public import MainMarkedEarlyOrdinaryCentreTailCm
+public import MainMarkedEarlySmoothPriceCm
+public import MainMarkedFibreParentMeanCm
+public import Batteries.Tactic.OpenPrivate
+public import MainMarkedAddressBudgetCm
+public import MainMarkedOrdinaryAnchorCm
+public import MainMarkedEarlyLevelCm
+public import MainMarkedEarlyAxisCm
+public import MainMarkedReferenceGrowthCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The reached late ordinary Main mean pays the reciprocal weight
 used in the child-load theorem and the physical parent debit. -/

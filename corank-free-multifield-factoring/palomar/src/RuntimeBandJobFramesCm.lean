@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedRuntimeBandQueueCm
+module
+
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+import all CompactSourceTemplateCm
+
+public section
 
 /-! Encode the selected list of numerical band jobs on tape. Each list
 item contains the bounds tree and the numerical window suffix. Add the
@@ -23,9 +29,9 @@ inductive Port where
   | source | pending | reverse | output
   deriving DecidableEq
 
-instance : Fintype Port := ⟨{.source, .pending, .reverse, .output}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Port := ⟨{.source, .pending, .reverse, .output}, by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (source pending reverse output : A) : Port → A
+@[expose] def bank {A : Type} (source pending reverse output : A) : Port → A
   | .source => source
   | .pending => pending
   | .reverse => reverse

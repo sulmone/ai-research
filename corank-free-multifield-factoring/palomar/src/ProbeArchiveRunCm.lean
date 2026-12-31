@@ -1,5 +1,9 @@
-import ProbeBookEntryCm
-import Wave3GProbePrefetchMount
+module
+
+public import ProbeBookEntryCm
+public import Wave3GProbePrefetchMount
+
+public section
 
 /-! Mount a bounded probe prefetch after installing the resident
 lookups from the coefficient archive. -/
@@ -22,7 +26,7 @@ open BitYSetup (PricedRow)
 
 abbrev Tape := ProbeBookEntryCm.Tape ⊕ Unit
 
-def bank (base : Store ProbeBookEntryCm.Tape Cell) (n : ℕ) : Store Tape Cell
+@[expose] def bank (base : Store ProbeBookEntryCm.Tape Cell) (n : ℕ) : Store Tape Cell
   | .inl i => base i
   | .inr _ => Arena.tally n
 

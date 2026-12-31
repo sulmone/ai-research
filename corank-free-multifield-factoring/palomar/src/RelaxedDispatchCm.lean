@@ -1,5 +1,10 @@
-import TerminalRelaxedTrialCm
-import BitTapeSharpSources
+module
+
+public import TerminalRelaxedTrialCm
+public import BitTapeSharpSources
+import all BitTapeSharpSources
+
+public section
 
 /-! The mounted rational cutoff travels in the resident key through each
 child request. Brown's dispatcher still selects frames and rejects out-of-band
@@ -31,20 +36,20 @@ structure Mount (N : ℕ) where
   source : Field N
   rational : ℕ
 
-def Mount.field (c : Mount N) : Field N :=
+@[expose] def Mount.field (c : Mount N) : Field N :=
   {c.source with key := .pair c.source.key (num c.rational)}
 
 namespace Mount
 
 variable (c : Mount N)
 
-def localJob (R : Frame) (m : AuxiliaryExecutedFrame.Mode) (rows : List Frame)
+@[expose] def localJob (R : Frame) (m : AuxiliaryExecutedFrame.Mode) (rows : List Frame)
     (children : BitYSource.Kids.Branch N) :
     Request N :=
   let j := c.field.job R m rows
   {j with params := {j.params with y := c.rational, child := children}}
 
-def descend (m : AuxiliaryExecutedFrame.Mode) : List Frame → Input (Outcome N Word)
+@[expose] def descend (m : AuxiliaryExecutedFrame.Mode) : List Frame → Input (Outcome N Word)
   | [] => ret .failed
   | R :: rows =>
       let children (q : ℕ) (s : ZMod q) : Input (Outcome N Word) :=
@@ -57,32 +62,32 @@ termination_by rows => rows.length
 decreasing_by
   exact (suffix q rows).length_le.trans_lt (by simp)
 
-def children (rows : List Frame) (q : ℕ) (s : ZMod q) : Input (Outcome N Word) :=
+@[expose] def children (rows : List Frame) (q : ℕ) (s : ZMod q) : Input (Outcome N Word) :=
   if inPrimeInterval c.field.S.base c.field.S.first.child q then
     c.descend (.internal q s) (lookup q rows)
   else ret .failed
 
-def job (R : Frame) (m : AuxiliaryExecutedFrame.Mode) (rows : List Frame) : Request N :=
+@[expose] def job (R : Frame) (m : AuxiliaryExecutedFrame.Mode) (rows : List Frame) : Request N :=
   c.localJob R m rows (c.children rows)
 
-def frame (R : Frame) (m : AuxiliaryExecutedFrame.Mode) (rows : List Frame) : Dispatched N :=
+@[expose] def frame (R : Frame) (m : AuxiliaryExecutedFrame.Mode) (rows : List Frame) : Dispatched N :=
   .frame (c.field.resume m rows) (c.job R m rows) c.field.raw c.field.alg (Field.cand N)
 
-def issue (m : AuxiliaryExecutedFrame.Mode) : List Frame → Dispatched N
+@[expose] def issue (m : AuxiliaryExecutedFrame.Mode) : List Frame → Dispatched N
   | [] => .failed
   | R :: rows => c.frame R m rows
 
-def initial (p : ℕ) : Dispatched N :=
+@[expose] def initial (p : ℕ) : Dispatched N :=
   if inPrimeInterval c.field.S.base c.field.S.first.parent p then
     c.frame c.field.S.first (.source p) c.field.S.tail
   else .failed
 
-def next (rows : List Frame) (q : ℕ) (s : ZMod q) : Dispatched N :=
+@[expose] def next (rows : List Frame) (q : ℕ) (s : ZMod q) : Dispatched N :=
   if inPrimeInterval c.field.S.base c.field.S.first.child q then
     c.issue (.internal q s) (lookup q rows)
   else .failed
 
-def top (p : ℕ) : Input (Outcome N Word) :=
+@[expose] def top (p : ℕ) : Input (Outcome N Word) :=
   if inPrimeInterval c.field.S.base c.field.S.first.parent p then
     c.descend (.source p) (c.field.S.first :: c.field.S.tail)
   else ret .failed
@@ -156,7 +161,7 @@ theorem child_call (m : AuxiliaryExecutedFrame.Mode) (rows : List Frame) (q : �
   · exact c.patch_issue _ _
   · exact patch_failed
 
-def coefficient : T :=
+@[expose] def coefficient : T :=
   let key := T.snd .arg
   .pair (.app (.literal BitTape.Public.formCode) key.fst.fst.fst.fst) .nil
 
@@ -167,14 +172,14 @@ theorem coefficient_call {v : T} {K : ℕ}
   apply Call.body
   exact (read.run Within.literal Within.arg.right.left.left.left.left).mono (by omega)
 
-def span (W : ℕ) : ℕ := Field.span W + 4 * c.rational.size + 1
+@[expose] def span (W : ℕ) : ℕ := Field.span W + 4 * c.rational.size + 1
 
 structure Ready (c : Mount N) (W : ℕ) : Prop where
   sized : c.field.Bound W
   childLabels : 3 * N.size + 1 ≤ W
   read : ∀ m rows, Call coefficient (c.field.resume m rows) c.field.code (c.span W)
 
-def mounted {k : ℕ} [NeZero N] {l : BitTape.Probe.Cache.Load k N}
+@[expose] def mounted {k : ℕ} [NeZero N] {l : BitTape.Probe.Cache.Load k N}
     {x : l.D.Probes} {u : List Bool} (r : Resident l x u)
     (i : Fin (BitPublicPivotCursor.draws l.D).length) (geometry : Resident.Geometry l i)
     (S : Schedule) (rational : ℕ) : Mount N :=

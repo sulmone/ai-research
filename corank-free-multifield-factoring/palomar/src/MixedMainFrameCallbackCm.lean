@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MixedPeeledFrameCm
-import ExpandedFrameWalkCm
+module
+
+public import MixedPeeledFrameCm
+public import ExpandedFrameWalkCm
+
+public section
 
 /-! A retained indexed Main receipt becomes one opaque expanded
 frame. Keep the same mixed erasure and probe context across calls. -/
@@ -32,7 +36,7 @@ abbrev Port := Pair.Port ⊕ Work
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def narrowSource : Port := .inr (.inr ())
+@[expose] def narrowSource : Port := .inr (.inr ())
 private def workFrame : Port := .inr (.inl (.inr (.inl .x)))
 private def jobWire : Port := .inr (.inl (.inl (.inr (.inl .x))))
 private def jobFlag : Port := .inr (.inl (.inl (.inr (.inl .second))))
@@ -41,12 +45,12 @@ private def peelWord : Port := .inr (.inl (.inl (.inl (.inr (.inl (.inr .ctx))))
 private def targetRules : Port := .inr (.inl (.inl (.inl (.inr (.inl (.inr .src))))))
 private def savedGuard : Port := .inr (.inl (.inl (.inl (.inr (.inr true)))))
 
-def bank (row : Store Pair.Port Cell) (c : Resident) (base : Store RetainedMainPeelCm.Port Cell)
+@[expose] def bank (row : Store Pair.Port Cell) (c : Resident) (base : Store RetainedMainPeelCm.Port Cell)
     (exp : Store Pair.Port Cell) : Store Port Cell :=
   Sum.elim row (Sum.elim (MixedPeeledFrameCm.bank base exp (tape c.probes.tree) [])
     (fun _=>frames atomTree c.narrow))
 
-def work (c : Resident) : Store Work Cell :=
+@[expose] def work (c : Resident) : Store Work Cell :=
   Sum.elim (MixedPeeledFrameCm.bank
     (RetainedMainPeelCm.bank (RetainedMainPeelCm.initial c.erasure c.wide [] c.aux [])
       (Pair.setup [] [] [] [.bit true]) [])
@@ -70,7 +74,7 @@ private def frameLink : Link MixedPeeledFrameCm.Port Port where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_|(_|_)) i h <;> cases h; rfl
 
-private def unwrap : T := .pair (.mk T.arg.snd (.literal (.bit true))) .nil
+@[expose] def unwrap : T := .pair (.mk T.arg.snd (.literal (.bit true))) .nil
 private def project := inputLink.subcall (TreeIO.body unwrap)
 private def load := Block.move (.inl .x : Port) jobWire (by nofun)
 private def copyRules := Block.copy narrowSource targetRules (by nofun)

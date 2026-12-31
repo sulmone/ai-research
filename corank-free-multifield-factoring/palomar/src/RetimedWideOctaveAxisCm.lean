@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideCroppedAxisCm
+module
+
+public import RetimedWideCroppedAxisCm
+
+@[expose] public section
 
 /-! Cropped scalar saddle and density on the reached wide axis after
 division by any parent in the entered octave envelope. -/

@@ -1,5 +1,41 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1PoolsCm
+module
+
+public import Wave3GConcreteGoldenStage1PoolsCm
+public import PrivateThenSetupCm
+import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all AddressPoolCm
+import all PlannedCompactSetupCm
+import all FreshSetupEntryCm
+import all FreshSetupPhaseCm
+import all CofinalFreshAuxCm
+import all FreshAuxSetupFromGeometryCm
+import all SharedSlotTapeCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateThenSetupCm
+import all CofinalGroupedAndWideCm
+import all AuxiliaryFromPlanCm
+import all CofinalMainResidentReadCm
+import all LiveSharedPoolCm
+import all CompactProbeArchiveCm
+import all ExactAuxProbeInputCm
+import all FreshSetupPacketCm
+import all PrivateEarlyDispatchCm
+import all ProbeSourceMountCm
+import all WideActualFreshSetupGeometryCm
+import all MainCofinalTailNoiseMountCm
+import all WideLiteralFreshSeedCm
+import all RetimedMainPlannedSetupCm
+import all SetupPacketSplitCm
+import all AfterNumericSetupCm
+import all ExactAuxPlanMountCm
+import all ExactPlannedCompactSetupCm
+import all FreshAuxProbeMountCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteGoldenStage1Cm
@@ -34,18 +70,18 @@ open Wave3GConcreteOpeningWiringCm (nMain MMain nGrp MGrp nWide MWide auxCount a
   setupBad setupCoinsCap SetupScales setup_scales_eventual
   MainStageOpened GroupedPoolOpened GroupedProbeOpened WideStageOpened SetupOpened
   groupedAcceptedFields wideAcceptedField)
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux stopped from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart privateStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open private stopped from GroupedAuxAfterMainCm
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart privateStart firstRest groupedRest preludeRest)
 open private flag stop from AddressPoolCm
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxSize 178000
 
 attribute [local irreducible] AddressPoolCm.layout CofinalSplitPrivateColumnPlanCm.literal

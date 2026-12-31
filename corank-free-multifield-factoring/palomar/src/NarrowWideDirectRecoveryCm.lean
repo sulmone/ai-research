@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowWideFactorMountCm
-import WideEnumeratedReachedPrefixCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowWideFactorMountCm
+public import WideEnumeratedReachedPrefixCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowWideFactorMountCm
+
+public section
 
 /-! Connect the direct wide prefix to the factor branch and shared recovery. -/
 noncomputable section
@@ -10,7 +15,8 @@ namespace NarrowWideDirectRecoveryCm
 open BitTape BitXCode BitTape.Packing
 open ExpandedRadixRecoveryCm (injection)
 open NarrowWideFactorMountCm (wideAt scan found)
-open private recover stop from NarrowWideFactorMountCm
+open NarrowWideFactorMountCm (recover)
+open private stop from NarrowWideFactorMountCm
 
 set_option maxRecDepth 37000
 set_option maxHeartbeats 6500000
@@ -21,16 +27,16 @@ abbrev Direct := WideEnumeratedReachedPrefixCm.Port
 abbrev Recover := NarrowWideFactorMountCm.Tape
 abbrev Tape := Recover ⊕ Context
 
-def bank (recovery : Store Recover Cell) (context : Store Context Cell) : Store Tape Cell :=
+@[expose] def bank (recovery : Store Recover Cell) (context : Store Context Cell) : Store Tape Cell :=
   Sum.elim recovery context
 
-def directPort : Direct → Tape
+@[expose] def directPort : Direct → Tape
   | .inl p=>.inr p
   | .inr p=>.inl (wideAt p)
 
-private def wide := injection directPort (by
+@[expose] def wide := injection directPort (by
   rintro (i|i) (j|j) same <;> cases same <;> rfl)
-private def recovery := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
+@[expose] def recovery := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 
 def tail := scan.draw.seq (Draw.Block.choose found stop recover)
 def block (front : Draw.Block Direct) := (wide.drawSub front).seq (recovery.drawSub tail)

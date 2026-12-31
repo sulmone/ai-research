@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPeelingRanges
-import Wave3GPositivePairs
+module
+
+public import Wave3GPeelingRanges
+public import Wave3GPositivePairs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GOneFieldHit

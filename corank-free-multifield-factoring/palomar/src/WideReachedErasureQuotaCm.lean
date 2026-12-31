@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedErasurePoolCm
+module
+
+public import WideReachedErasurePoolCm
+
+@[expose] public section
 
 /-! Price the actual query occurrences by a per-row serialized room,
 then compare the resulting miss debit with the clean 32-fold quota. -/

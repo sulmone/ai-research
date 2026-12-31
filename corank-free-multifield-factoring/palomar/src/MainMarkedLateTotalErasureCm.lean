@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedPhysicalLateErasureCm
-import MainMarkedHarmonicCm
+module
+
+public import MainMarkedPhysicalLateErasureCm
+public import MainMarkedHarmonicCm
+
+@[expose] public section
 
 /-! Sum the reached cofactor erasure debit over the finite entered
 child primes of the computed late frame. -/

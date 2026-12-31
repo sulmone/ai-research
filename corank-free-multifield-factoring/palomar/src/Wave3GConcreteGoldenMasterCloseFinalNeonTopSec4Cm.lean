@@ -1,5 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec3Cm
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec3Cm
+import all CofinalWinningDriverCm
+public import CofinalNativePrivateLandingCm
+import all CofinalHistoryJobsMountCm
+import all CofinalPostNarrowRecipeSlotsCm
+import all CofinalWideFirstHistoryCm
+import all CofinalNativeMixedReachedCm
+import all CofinalHistoryResidentMountCm
+import all Wave3GRealizedCRTViewCm
+import all CompactFactorReturnCm
+
+@[expose] public section
 
 /-! Section 4 of `TopHelperCm`:
 1. `screenFlags`, `screens_complete_visits_with_flags`, `screenFlags_eq_of_match`, and
@@ -72,14 +85,14 @@ open Wave3GConcreteGoldenMasterCloseFinalNeonTopHelperCm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopSec3Cm
 
 open private publicOrPrivate from CofinalWinningDriverCm
-open private searchStart from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart)
 open private history runtime from CofinalHistoryJobsMountCm
 
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 

@@ -1,5 +1,10 @@
-import RetimedMainCallbackCm
-import NativeLateMainLimits
+module
+
+public import RetimedMainCallbackCm
+public import NativeLateMainLimits
+import all NativeLateMainLimits
+
+@[expose] public section
 
 /-! Use the exact ten-route box width and target to bound the exponent
 of the scalar smoothness test. -/

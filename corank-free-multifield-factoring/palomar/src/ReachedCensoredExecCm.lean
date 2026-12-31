@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CensoredDrawCm
+module
+
+public import CensoredDrawCm
+
+@[expose] public section
 
 /-! A certified reached raw execution agrees with the real countdown
 observer whenever its advertised charge fits the supplied fuel. -/

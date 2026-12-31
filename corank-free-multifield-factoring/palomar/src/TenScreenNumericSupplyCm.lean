@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenNumericCm
-import ConfigurablePrivateSupplyCm
-import Wave3GPrivateTenCovered
+module
+
+public import TenScreenNumericCm
+public import ConfigurablePrivateSupplyCm
+public import Wave3GPrivateTenCovered
+import all BitPrivateBandTest
+
+@[expose] public section
 
 /-! Identify the mounted integer records with Lane 3's exact centred
 prime sets and transfer its represented-norm certificates to the

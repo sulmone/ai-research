@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorPrecision
-import Wave3GAncestorMass
+module
+
+public import Wave3GAncestorPrecision
+public import Wave3GAncestorMass
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GExactTilt

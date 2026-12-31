@@ -1,12 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteFibreEndpointMatchCm
-import Wave3GConcreteFibreCompleteBridgeCm
-import Wave3GConcreteG4FibreSpillCm
-import Wave3GConcreteCRTDepositCm
-import Wave3GRealizedCRTViewCm
-import Wave3GActualStoreCm
-import Wave3GFloorReductionCm
-import CofinalRealizedNativeCRTReceiptCm
+module
+
+public import Wave3GConcreteFibreEndpointMatchCm
+public import Wave3GConcreteFibreCompleteBridgeCm
+public import Wave3GConcreteG4FibreSpillCm
+public import Wave3GConcreteCRTDepositCm
+public import Wave3GRealizedCRTViewCm
+public import Wave3GActualStoreCm
+public import Wave3GFloorReductionCm
+public import CofinalRealizedNativeCRTReceiptCm
+import all Wave3GRealizedCRTViewCm
+
+public section
 
 /-! Assemble a `Wave3GRealizedCRTViewCm.FibrePackage` for the anchor `x`
 directly from a narrow CRT selected deposit root and per-member

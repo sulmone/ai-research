@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueCapCm
-import WideReachedQueueCoverageCm
-import WideReachedErasureMountCm
+module
+
+public import WideReachedQueueCapCm
+public import WideReachedQueueCoverageCm
+public import WideReachedErasureMountCm
+
+public section
 
 /-! The reached Main queue feeds the qualified erasure mask on the
 same machine and fair cursor. Raw replies, wide rules, and certificates
@@ -34,15 +38,15 @@ abbrev Port := Q ⊕ (E ⊕ M)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (q : Store Q Cell) (e : Store E Cell) (m : Store M Cell) : Store Port Cell :=
+@[expose] def bank (q : Store Q Cell) (e : Store E Cell) (m : Store M Cell) : Store Port Cell :=
   Sum.elim q (Sum.elim e m)
 
-def replyPort : Port := .inl WideMainJobQueueCm.replyPort
-def archivePort : Port := .inr (.inl (.inl .out))
-def rulesPort : Port := .inr (.inl WideReachedQueueExportCm.rulesPort)
-def certPort : Port := .inr (.inl WideReachedQueueExportCm.certPort)
-def maskPort : Port := .inr (.inr WideQualifiedMaskCm.maskPort)
-def countPort : Port := .inr (.inr WideQualifiedMaskCm.countPort)
+@[expose] def replyPort : Port := .inl WideMainJobQueueCm.replyPort
+@[expose] def archivePort : Port := .inr (.inl (.inl .out))
+@[expose] def rulesPort : Port := .inr (.inl WideReachedQueueExportCm.rulesPort)
+@[expose] def certPort : Port := .inr (.inl WideReachedQueueExportCm.certPort)
+@[expose] def maskPort : Port := .inr (.inr WideQualifiedMaskCm.maskPort)
+@[expose] def countPort : Port := .inr (.inr WideQualifiedMaskCm.countPort)
 
 private def queueLink : Link Q Port where
   toSlot p := some (.inl p)
@@ -69,27 +73,27 @@ private def useMask := maskLink.subcall WideReachedErasureMountCm.block
 
 def block (N : ℕ) := runQueue.seq (((copyReplies.seq (runExport N)).seq useMask).draw)
 
-def exportStart (xs : List Cell) :=
+@[expose] def exportStart (xs : List Cell) :=
   WideReachedQueueExportCm.bank (Walk.place [] T.nil xs) (Walk.place [] T.nil [])
 
-def exportEnd {N : ℕ} (xs : List (Item N)) :=
+@[expose] def exportEnd {N : ℕ} (xs : List (Item N)) :=
   WideReachedQueueExportCm.bank
     (Walk.place (OrderedPhysicalPeelCm.frames PhysicalSignedPeelingCm.atomTree (rules xs)) T.nil [])
     (Walk.place [] T.nil (frames (certificates xs)).reverse)
 
-def tailFee {N : ℕ} {valid : ℕ→T→Prop} (lower firstLo firstHi w room erasureRoom : ℕ)
+@[expose] def tailFee {N : ℕ} {valid : ℕ→T→Prop} (lower firstLo firstHi w room erasureRoom : ℕ)
     (main : List (Record N)) (xs : List (Item N)) (narrow : List (ReachedTag valid)) (report : List Bool) :=
   3*(batch Item.raw xs).length+4 + 1 + WideReachedQueueExportCm.fee xs room + 1 +
     WideReachedErasureMountCm.fee lower firstLo firstHi w erasureRoom main xs narrow report
 
-def queueStart {N : ℕ} (c : Mount N) (source : Store WideMainDemandCm.Base Cell)
+@[expose] def queueStart {N : ℕ} (c : Mount N) (source : Store WideMainDemandCm.Base Cell)
     (lo hi occurrence ordinal : ℕ) :=
   WideMainJobQueueCm.bank
     (WideMainDemandCm.bank source
       (WideDemandDictionaryCm.bank (tape (Survey.state (BandLowerDependenciesCm.bounds lo hi) 0 0)) [] [] []) [])
     (BitTape.Packing.Queue.place (WideAuxJobInputCm.context ordinal (WideAuxSourceCm.mount c.field occurrence)) [] [])
 
-def queueEnd {N : ℕ} (c : Mount N) (source : Store WideMainDemandCm.Base Cell)
+@[expose] def queueEnd {N : ℕ} (c : Mount N) (source : Store WideMainDemandCm.Base Cell)
     (lo hi occurrence ordinal : ℕ) (main : List (Record N)) (xs : List (Item N)) :=
   let hdr := WideMainDemandCm.info lo hi main
   WideMainJobQueueCm.bank

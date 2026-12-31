@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: MIT -/
 /- Portions adapted from the Brown formalization, Copyright (c) 2026 Adam Brown. -/
-import PhysicalOuterComparison
+module
+
+public import PhysicalOuterComparison
+import all PhysicalOuterComparison
+
+@[expose] public section
 
 /-! A marked child can divide the physical axis by one full report
 cutoff. The fixed-content smooth density grows by a fixed power of D
@@ -53,7 +58,7 @@ theorem shift (rh : RiemannHypothesis) :
     change log (8*u)≤4*lam N
     linarith only [r,geo.2.2.2.1]
   have L2 : 2≤TiltedPrimeBand.L u := by
-    have h := log_le_log (by norm_num : (0:ℝ)<8) (mul_le_mul_of_nonneg_left u1 (by norm_num : (0:ℝ)≤8))
+    have h := log_le_log (by norm_num : (0:ℝ)<8) (by linarith only [u1] : (8:ℝ)≤8*u)
     change log (8:ℝ)≤TiltedPrimeBand.L u at h
     rw [show (8:ℝ)=2^3 by norm_num,log_pow] at h
     norm_num only [Nat.cast_ofNat] at h
@@ -96,19 +101,21 @@ theorem compare (rh : RiemannHypothesis) :
   have x0 : 0<(x:ℝ) := Nat.cast_pos.mpr xp
   have X0 : 0<(X:ℝ) := Nat.cast_pos.mpr Xp
   have exp_X : u*levelY e=log (X:ℝ) := by
-    change (log ((X:ℝ)/(1:ℝ))/levelY e)*levelY e=log (X:ℝ)
-    rw [div_one,div_mul_cancel₀ _ Y0.ne']
+    change (log ((X:ℝ)/((1:ℕ):ℝ))/levelY e)*levelY e=log (X:ℝ)
+    rw [Nat.cast_one,div_one,div_mul_cancel₀ _ Y0.ne']
   have exp_x : log (X:ℝ)-J=log (x:ℝ) := by unfold J; rw [log_div X0.ne' x0.ne']; ring
   have b := shift e u J lo hi yl yh gap
   rw [exp_X,exp_x,exp_log x0,exp_log X0] at b
-  have Xd : 0<FixedContentBand.dens e X 1 :=
-    div_pos (SmoothRatios.positive (by exact_mod_cast Xp)) X0
-  have xd : 0<FixedContentBand.dens e x 1 :=
-    div_pos (SmoothRatios.positive (by exact_mod_cast xp)) x0
+  have Xd : 0<FixedContentBand.dens e X 1 := by
+    rw [FixedContentBand.dens,Nat.cast_one,div_one]
+    exact div_pos (SmoothRatios.positive (by exact_mod_cast Xp)) X0
+  have xd : 0<FixedContentBand.dens e x 1 := by
+    rw [FixedContentBand.dens,Nat.cast_one,div_one]
+    exact div_pos (SmoothRatios.positive (by exact_mod_cast xp)) x0
   apply (div_le_iff₀ Xd).mp
   rw [rpow_def_of_pos (zero_lt_one.trans_le geo.1)]
   apply (log_le_iff_le_exp (div_pos xd Xd)).mp
-  rw [mul_comm (log (D N))]
+  rw [mul_comm (log (D N)),FixedContentBand.dens,FixedContentBand.dens,Nat.cast_one,div_one,div_one]
   exact (le_abs_self _).trans b
 
 end MainTenSourceDensityDriftCm

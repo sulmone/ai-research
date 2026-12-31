@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMarkedDictionaryCm
-import BitTapeLookupTickets
-import ExpandedRadixRecoveryCm
+module
+
+public import BulkMarkedDictionaryCm
+public import BitTapeLookupTickets
+public import ExpandedRadixRecoveryCm
+import all BitTapeLookupTickets
+
+public section
 
 /-! Batch all field, prime and slope joins for a band on sequential
 tapes. Each reply keeps the original source label ticket. -/
@@ -26,11 +31,11 @@ structure Entry where
   parent : witness.parent=tag.prime
   slope : witness.slope=tag.slope
 
-def Entry.record (e : Entry) : Row := (key e.tag, TreeIO.word e.witness.tree)
+@[expose] def Entry.record (e : Entry) : Row := (key e.tag, TreeIO.word e.witness.tree)
 
-def rows (es : List Entry) := es.map Entry.record
-def table (w : ℕ) (es : List Entry) := radix w (rows es)
-def keys (ls : List Label) := ls.map key
+@[expose] def rows (es : List Entry) := es.map Entry.record
+@[expose] def table (w : ℕ) (es : List Entry) := radix w (rows es)
+@[expose] def keys (ls : List Label) := ls.map key
 
 theorem some_of_tag {V : Type} (rs : List (ℕ×V)) (k : ℕ)
     (h : ∃ v, (k,v)∈rs) : ∃ v, lookup k rs = some v := by
@@ -72,7 +77,7 @@ theorem exists_reply {w : ℕ} {es : List Entry} {ls : List Label} {i : ℕ} {ta
 
 abbrev Tape := Lookup.Stack ⊕ Bool
 
-def bank (base : Store Lookup.Stack Cell) (zero one : List Cell) : Store Tape Cell :=
+@[expose] def bank (base : Store Lookup.Stack Cell) (zero one : List Cell) : Store Tape Cell :=
   Sum.elim base (fun i => if i then one else zero)
 
 private def sortPort : StableRadix.Stack → Tape
@@ -86,14 +91,14 @@ private def read := injection (J:=Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
 def block := (sort.call StableRadix.rule .start .done StableRadix.stopped).seq
   (read.call Lookup.rule Lookup.start Lookup.done Lookup.stopped)
 
-def start (w : ℕ) (es : List Entry) (ls : List Label) : Store Tape Cell :=
+@[expose] def start (w : ℕ) (es : List Entry) (ls : List Label) : Store Tape Cell :=
   bank (Lookup.store (Lookup.requests w (keys ls).zipIdx) (BitTape.input w (rows es)) []) [] []
 
-def done (w : ℕ) (es : List Entry) (ls : List Label) : Store Tape Cell :=
+@[expose] def done (w : ℕ) (es : List Entry) (ls : List Label) : Store Tape Cell :=
   bank (Lookup.store [] (BitTape.output w (table w es))
     (BitTape.output w (attach (keys ls).zipIdx (table w es)))) [] []
 
-def price (w b : ℕ) (es : List Entry) (ls : List Label) :=
+@[expose] def price (w b : ℕ) (es : List Entry) (ls : List Label) :=
   w*(3*(BitTape.input w (rows es)).length+3)+1+1+Lookup.price w b ls.length es.length
 
 theorem reached (w b : ℕ) (es : List Entry) (ls : List Label)

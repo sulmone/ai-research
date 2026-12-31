@@ -1,19 +1,31 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStages23Cm
-import Wave3GWideScheduleTailCm
-import Wave3GConcreteNarrowAndSparseClosedCm
-import Wave3GConcreteWideAndNarrowExecCm
-import Wave3GConcreteWideNarrowChainCm
-import CofinalWideSetupDimensionsCm
-import CofinalNarrowSurveyLadderCm
-import CofinalPostNarrowArchiveCm
-import CofinalPostNarrowMultiRulesCm
-import CofinalPostNarrowProbeBooksCm
-import CofinalPostNarrowRecipeSlotsCm
-import CofinalNativeMixedReachedCm
-import NarrowPaidGroupRateCm
-import SamplingPrimeTilt
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStages23Cm
+public import Wave3GWideScheduleTailCm
+public import Wave3GConcreteNarrowAndSparseClosedCm
+public import Wave3GConcreteWideAndNarrowExecCm
+public import Wave3GConcreteWideNarrowChainCm
+public import CofinalWideSetupDimensionsCm
+public import CofinalNarrowSurveyLadderCm
+public import CofinalPostNarrowArchiveCm
+public import CofinalPostNarrowMultiRulesCm
+public import CofinalPostNarrowProbeBooksCm
+public import CofinalPostNarrowRecipeSlotsCm
+public import CofinalNativeMixedReachedCm
+public import NarrowPaidGroupRateCm
+public import SamplingPrimeTilt
+public import Batteries.Tactic.OpenPrivate
+import all SamplingPrimeTilt
+import all Wave3GConcreteOpeningWiringCm
+import all CofinalWinningDriverCm
+import all NarrowWideFactorMountCm
+import all CofinalNarrowWideStageCm
+import all PairedSubstitutionPeelCm
+import all PrivateMixedRecoveryTailCm
+import all CofinalFreshAuxCm
+
+@[expose] public section
 
 /-! Golden Witness Stage-3 Instantiation:
 1. Concrete `goldenAuxBad` parameters (`concreteAuxBad`) with discharged room-level bound

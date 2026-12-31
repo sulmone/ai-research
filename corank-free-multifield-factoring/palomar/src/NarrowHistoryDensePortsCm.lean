@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandDenseCommitCm
-import NarrowBandHistoryRequestBoundsCm
-import NarrowHistoryRollCm
-import BitTapePrivateRawPair
+module
+
+public import NarrowBandDenseCommitCm
+public import NarrowBandHistoryRequestBoundsCm
+public import NarrowHistoryRollCm
+public import BitTapePrivateRawPair
+import all BitTapePrivateRawPair
+
+@[expose] public section
 
 /-! Identify the live history ledger, keys, failure marker and resident
 setup as ports of the native narrow commit. -/

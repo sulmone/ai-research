@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedPeelingSubstitutionCm
-import Wave3GCRTParityLabels
+module
+
+public import SignedPeelingSubstitutionCm
+public import Wave3GCRTParityLabels
+
+@[expose] public section
 
 /-! The source and bulk archives form a word for the original target.
 Both atoms remain in recovery. Their matching unit ideal incidences

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideVolumeQuotaCm
-import WideRelativeCarrierPriceCm
-import RetimedWideRationalCertificatesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedWideVolumeQuotaCm
+public import WideRelativeCarrierPriceCm
+public import RetimedWideRationalCertificatesCm
+public import Batteries.Tactic.OpenPrivate
+import all RetimedWideCarrierCm
+
+@[expose] public section
 
 /-! Numeric report quotas at the exact retimed source and internal
 cutoffs, on the actual rational population passing the lower test. -/

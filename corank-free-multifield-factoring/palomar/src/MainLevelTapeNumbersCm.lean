@@ -1,7 +1,14 @@
-import MainRetimedCutRecurrenceCm
-import RetimedMainSigmaFrameCm
-import BitYNumberLevel
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedCutRecurrenceCm
+public import RetimedMainSigmaFrameCm
+public import BitYNumberLevel
+public import Batteries.Tactic.OpenPrivate
+import all BitYNumberLevel
+import all BitAuxiliaryNumberSchedule
+import all BitSeedSelection
+
+@[expose] public section
 
 /-! Compute the Main MainRetimedCutRecurrenceCm.level exponent from the literal binary input and
 cofinal floor coefficients. Every iteration is charged on the tape. -/

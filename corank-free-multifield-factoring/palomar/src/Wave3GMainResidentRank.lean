@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTerminalRank
-import Wave3GMainFloorRational
-import Wave3GMainWidenedRoom
-import Wave3GBulkCandidate
+module
+
+public import Wave3GTerminalRank
+public import Wave3GMainFloorRational
+public import Wave3GMainWidenedRoom
+public import Wave3GBulkCandidate
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainResidentRank

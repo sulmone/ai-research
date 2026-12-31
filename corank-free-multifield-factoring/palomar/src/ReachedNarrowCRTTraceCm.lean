@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTSelectionCm
-import ScheduledPrivateFibreCm
+module
+
+public import ReachedNarrowCRTSelectionCm
+public import ScheduledPrivateFibreCm
+
+public section
 
 /-! Keep physical descendant ordinals separate from the original raw
 draw addresses, and follow the actual erasure mask on both sequences. -/
@@ -25,7 +29,7 @@ set_option maxHeartbeats 5800000
 variable {u v raw : ℕ} [Fact (2<u)] [Fact (2<v)]
 variable {ends : Fin raw → Classes u v}
 
-def capture {I : Reduced (u*v)} (vs : List (Visit I)) (bound : vs.length ≤ raw)
+@[expose] def capture {I : Reduced (u*v)} (vs : List (Visit I)) (bound : vs.length ≤ raw)
     (start : Classes u v) (initial : classEquiv I=start) (t : Fibre start ends)
     (classes : ∀ i : Fin vs.length, classEquiv (vs.get i).draw=(t (Fin.castLE bound i)).val)
     (i : Fin vs.length) : Captured start t where
@@ -37,7 +41,7 @@ def capture {I : Reduced (u*v)} (vs : List (Visit I)) (bound : vs.length ≤ raw
     rw [←initial,Equiv.symm_apply_apply]
     exact (vs.get i).endpoint
 
-def fromVisits {I : Reduced (u*v)} (vs : List (Visit I)) (bound : vs.length ≤ raw)
+@[expose] def fromVisits {I : Reduced (u*v)} (vs : List (Visit I)) (bound : vs.length ≤ raw)
     (start : Classes u v) (initial : classEquiv I=start) (t : Fibre start ends)
     (classes : ∀ i : Fin vs.length, classEquiv (vs.get i).draw=(t (Fin.castLE bound i)).val) :
     List (Captured start t) :=
@@ -57,7 +61,7 @@ theorem visited {I : Reduced (u*v)} (vs : List (Visit I)) (bound : vs.length ≤
     ∃ r : Captured start t, r.slot=i :=
   ⟨capture vs bound start initial t classes ⟨i.val,inPrefix⟩,Fin.ext rfl⟩
 
-def address {start : Classes u v} {t : Fibre start ends}
+@[expose] def address {start : Classes u v} {t : Fibre start ends}
     (base : ℕ) (rs : List (Captured start t)) (i : ℕ) : ℕ :=
   ((rs[i-base]?).map (fun r => r.slot.val)).getD 0
 

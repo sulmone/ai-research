@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainSourceCountMasksCm
-import CofinalMainUnionMaskPriceCm
-import CofinalMainPoolAdmissionCm
-import ReachedTenArrayCleanCm
+module
+
+public import CofinalMainSourceCountMasksCm
+public import CofinalMainUnionMaskPriceCm
+public import CofinalMainPoolAdmissionCm
+public import ReachedTenArrayCleanCm
+
+@[expose] public section
 
 /-! Take the union of the two literal unmarked source exceptions and
 child erasure on the finite word read by the physical Main address slot. -/

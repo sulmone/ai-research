@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainEarlyPopulation
-import MainRoutedPoolPrices
+module
+
+public import Wave3GMainEarlyPopulation
+public import MainRoutedPoolPrices
+import all MainRoutedPoolPrices
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainPooledCells

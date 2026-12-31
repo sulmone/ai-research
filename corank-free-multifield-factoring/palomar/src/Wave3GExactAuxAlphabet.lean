@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GExactAuxDegree
-import AuxiliaryPrintedScales
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GExactAuxDegree
+public import AuxiliaryPrintedScales
+public import Batteries.Tactic.OpenPrivate
+import all AuxiliaryPrintedScales
+import all BitSeedSelection
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GExactAuxAlphabet

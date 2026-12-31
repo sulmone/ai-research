@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenArrayRateCm
+module
+
+public import TenScreenArrayRateCm
+
+@[expose] public section
 
 /-! Charge only the screens actually visited before an early private factor.
 The existing finite charge accepts any reached prefix length. -/

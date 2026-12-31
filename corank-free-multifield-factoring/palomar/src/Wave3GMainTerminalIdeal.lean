@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainTerminalBox
-import Wave3GMainTerminalProgression
+module
+
+public import Wave3GMainTerminalBox
+public import Wave3GMainTerminalProgression
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainTerminalIdeal

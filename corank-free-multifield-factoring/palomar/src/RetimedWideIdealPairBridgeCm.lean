@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryFiniteTransfer
-import FifthChildAnyModulus
+module
+
+public import AuxiliaryFiniteTransfer
+public import FifthChildAnyModulus
+import all AuxiliaryFiniteTransfer
+import all FifthChildAnyModulus
+
+@[expose] public section
 
 /-! Transfer a bounded ideal separated-pair residual to the actual
 finite coefficient stream, using the same marked or unmarked fibre. -/

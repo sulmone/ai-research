@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeVerifyFinish
-import CompactFactorReturnCm
-import ExpandedRadixRecoveryCm
-import BitTapeModMount
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BitTapeVerifyFinish
+public import CompactFactorReturnCm
+public import ExpandedRadixRecoveryCm
+public import BitTapeModMount
+public import Batteries.Tactic.OpenPrivate
+import all BitTapeVerifyFinish
+import all CompactFactorReturnCm
+import all BitTapeModMount
+
+public section
 
 /-! Check the actual final candidate against the preserved input modulus. -/
 noncomputable section
@@ -20,7 +27,7 @@ set_option maxHeartbeats 4000000
 abbrev Tape := Compact.Stack ⊕ Unit
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (tapes : Store Compact.Stack Cell) (raw : List Cell) : Store Tape Cell := Sum.elim tapes (fun _=>raw)
+@[expose] def bank (tapes : Store Compact.Stack Cell) (raw : List Cell) : Store Tape Cell := Sum.elim tapes (fun _=>raw)
 
 private def checkPort : Verify.Finish.Port → Tape
   | .x=>.inl .x
@@ -37,7 +44,7 @@ def inside := (((pull.seq flag).seq (verifier.subcall Verify.Finish.block)).seq
   (base.subcall CompactFactorReturnCm.cleanup))
 def block := BitTape.Mod.Mount.hide inside
 
-def answer (N : ℕ) (digits : List Bool) := Verify.finishValue (encode N.size N) digits
+@[expose] def answer (N : ℕ) (digits : List Bool) := Verify.finishValue (encode N.size N) digits
 
 theorem safe (N : ℕ) (digits : List Bool) {d : ℕ} (read : answer N digits=some d) : BitXHeap.Safe N d := by
   let x := encode N.size N

@@ -1,5 +1,10 @@
-import MultiFieldFactorCm
-import BitTapeCompact
+module
+
+public import MultiFieldFactorCm
+public import BitTapeCompact
+import all BitTapeCompact
+
+public section
 
 /-! Transfer the terminal factor and status to the compact public ports.
 The modulus tape survives, and the schedule and clock tapes are cleared. -/
@@ -11,7 +16,7 @@ open BitTape.Pick.Scalar (num)
 
 abbrev Tape := Compact.Stack ⊕ MultiFieldFactorCm.Tape
 
-def bank (publicTapes : Store Compact.Stack Cell) (field : Store MultiFieldFactorCm.Tape Cell) : Store Tape Cell :=
+@[expose] def bank (publicTapes : Store Compact.Stack Cell) (field : Store MultiFieldFactorCm.Tape Cell) : Store Tape Cell :=
   Sum.elim publicTapes field
 
 private def factor := (Sum.inr MultiFieldFactorCm.factorSlot : Tape)
@@ -20,7 +25,7 @@ private def status := (Sum.inr (.inr .status) : Tape)
 private def moveFactor := Block.move factor (.inl .d) (by decide)
 private def moveStatus := Block.move status (.inl .flag) (by decide)
 
-def cleanup : Block Compact.Stack := ((Block.clear .j).seq (Block.clear .f)).seq (Block.clear .clock)
+@[expose] def cleanup : Block Compact.Stack := ((Block.clear .j).seq (Block.clear .f)).seq (Block.clear .clock)
 
 private def publicLink : Link Compact.Stack Tape where
   toSlot i := some (.inl i)
@@ -62,13 +67,13 @@ private theorem cleanup_exec (N : ℕ) (j f c : List Cell) (result : Option ℕ)
     (by intro i h; cases i <;> first | rfl | exact (h rfl).elim)
   exact ((x.seq y).seq z).mono (by omega)
 
-def source (N : ℕ) (j f c : List Cell) (m : Store MultiFieldFactorCm.Tape Cell) : Store Tape Cell :=
+@[expose] def source (N : ℕ) (j f c : List Cell) (m : Store MultiFieldFactorCm.Tape Cell) : Store Tape Cell :=
   bank (Compact.setup (Compact.bin N) j f c [] []) m
 
 def target (N : ℕ) (result : Option ℕ) (m : Store MultiFieldFactorCm.Tape Cell) : Store Tape Cell :=
   bank (Compact.output N result) (drained m)
 
-def price (N : ℕ) (j f c : List Cell) (result : Option ℕ) :=
+@[expose] def price (N : ℕ) (j f c : List Cell) (result : Option ℕ) :=
   4*(Arena.payload N.size result).length+7+1+(4+7)+1+(j.length+f.length+c.length+8)
 
 /-- Publish the actual terminal factor and status as the canonical

@@ -1,12 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalGeneratedRoomCm
-import WideEnumeratedCofinalPlanCm
-import RetimedWideGeometryCm
-import Wave3GSparseQuotaInstCm
-import Wave3GConcreteSparseStageCm
-import Wave3GNarrowBandDebitCm
-import Wave3GPhaseFaultsCm
-import CofinalPrivateSizeRatesCm
+module
+
+public import CofinalGeneratedRoomCm
+public import WideEnumeratedCofinalPlanCm
+public import RetimedWideGeometryCm
+public import Wave3GSparseQuotaInstCm
+public import Wave3GConcreteSparseStageCm
+public import Wave3GNarrowBandDebitCm
+public import Wave3GPhaseFaultsCm
+public import CofinalPrivateSizeRatesCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteNarrowAndSparseClosedCm

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorPairFacts
-import Wave3GMainFloorFarPair
-import Wave3GMainFloorNearPair
+module
+
+public import Wave3GMainFloorPairFacts
+public import Wave3GMainFloorFarPair
+public import Wave3GMainFloorNearPair
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorMarkedAt

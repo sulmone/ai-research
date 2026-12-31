@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridSignedLedgerCm
-import MainHybridNumberedFactorProofCm
+module
+
+public import MainHybridSignedLedgerCm
+public import MainHybridNumberedFactorProofCm
+
+@[expose] public section
 
 /-! At the live signed-ledger block the same chronological output
 receipts carry the proved rational factor certificates. -/

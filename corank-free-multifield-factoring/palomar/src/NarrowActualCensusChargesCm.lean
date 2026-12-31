@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupQueueCm
+module
+
+public import NarrowGroupQueueCm
+
+@[expose] public section
 
 /-! Count the reached accepted rational rows and charge the actual
 field-by-field traversal of that same retained census. -/

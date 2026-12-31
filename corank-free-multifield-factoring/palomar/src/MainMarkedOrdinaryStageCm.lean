@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedConditionalCountCm
-import MainMarkedFarPairCm
-import MainMarkedNearPairCm
-import MainMarkedProxyPointCm
+module
+
+public import MainMarkedConditionalCountCm
+public import MainMarkedFarPairCm
+public import MainMarkedNearPairCm
+public import MainMarkedProxyPointCm
+
+@[expose] public section
 
 /-! The actual marked Main ordinary count concentrates on the
 original completed word. The remaining inputs are rational strip

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridRunCm
-import MainActualResidentDispatchCm
-import InitialMainSignedLedgerCm
+module
+
+public import MainHybridRunCm
+public import MainActualResidentDispatchCm
+public import InitialMainSignedLedgerCm
+
+@[expose] public section
 
 /-! Run the actual retimed Main callback on every retained private
 row. Preserve the reached signed word and the absolute private ordinal. -/

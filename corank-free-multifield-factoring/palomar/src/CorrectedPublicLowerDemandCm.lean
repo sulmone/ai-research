@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandDemandTargetMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BandDemandTargetMountCm
+public import Batteries.Tactic.OpenPrivate
+public import BandLowerDependenciesCm
+import all BandLowerDependenciesCm
+
+public section
 
 /-! Recover the lower-band rational requests directly from actual
 corrected public frames. Their archive branch retains the original
@@ -18,16 +24,16 @@ open private surveyLink headerLink emitLink from BandLowerDependenciesCm
 set_option maxHeartbeats 2900000
 set_option maxRecDepth 28000
 
-def frame (r : Public) : T := input (.inr r)
+@[expose] def frame (r : Public) : T := input (.inr r)
 
-def arch (r : Wave3GCRTParityRow.Request) : Archived :=
+@[expose] def arch (r : Wave3GCRTParityRow.Request) : Archived :=
   ⟨r.archive.metadata, r.archive.rational, r.archive.algebraic⟩
 
-def labels (lower upper : ℕ) : Public → List ℕ
+@[expose] def labels (lower upper : ℕ) : Public → List ℕ
   | .archive r _ _ => (arch r).labels lower upper
   | .terminal _ _ _ => []
 
-def quote (lower upper : ℕ) : Public → ℕ
+@[expose] def quote (lower upper : ℕ) : Public → ℕ
   | .archive r _ _ => BandLowerDependenciesCm.quote lower upper (arch r) + 20
   | .terminal _ _ _ => 20
 
@@ -55,9 +61,9 @@ theorem project (lower upper : ℕ) (r : Public) :
   | terminal r w fit =>
     exact (a.right.right.left.yes Within.literal).mono (by change _ ≤ 20; decide)
 
-def requests (lower upper : ℕ) (publicRows : List Public) := publicRows.map (labels lower upper)
+@[expose] def requests (lower upper : ℕ) (publicRows : List Public) := publicRows.map (labels lower upper)
 
-def info (lower upper : ℕ) (publicRows : List Public) : Survey.Before.Info :=
+@[expose] def info (lower upper : ℕ) (publicRows : List Public) : Survey.Before.Info :=
   ⟨publicRows.length, Survey.largest (requests lower upper publicRows), bounds lower upper⟩
 
 def survey := Wire.walk (Survey.solver program).code

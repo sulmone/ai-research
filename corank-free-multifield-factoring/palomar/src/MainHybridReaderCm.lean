@@ -1,4 +1,8 @@
-import MainActualFloorWorkCm
+module
+
+public import MainActualFloorWorkCm
+
+@[expose] public section
 
 /-! The live retimed Main reader enters the exact ordinary floor at the
 marked branch. Every normal frame invokes this same recursive reader. -/
@@ -23,7 +27,7 @@ def withChild (r : Request N) (child : BitYSource.Kids.Branch N) : Request N :=
   {r with params := {r.params with child}}
 
 theorem withChild_tree (r : Request N) (child : BitYSource.Kids.Branch N) (ctx : BitXCode.T) :
-    BitTape.Trial.request ctx (withChild r child) = BitTape.Trial.request ctx r := rfl
+    BitTape.Trial.request ctx (withChild r child) = BitTape.Trial.request ctx r := by rfl
 
 def descend (c : Plan N) (a : Setting k N) : ℕ → ℕ → (q : ℕ) → ZMod q → Input (Outcome N Word)
   | 0,_,_,_ => ret .failed

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactSourcePlanCm
-import ResidentAcceptedFamilyCm
-import RetimedMainNoiseResidentCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactSourcePlanCm
+public import ResidentAcceptedFamilyCm
+public import RetimedMainNoiseResidentCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactSourcePlanCm
+
+public section
 
 /-! Recover the executable field family from the live accepted archive
 and its saved coefficient initializer. The setup tapes stay resident. -/
@@ -33,13 +38,13 @@ private def family : T :=
 private def body : T := .app (.lam family) (.app (.literal AcceptedFieldArchiveCm.code) T.arg.snd)
 def program : T := .pair body .nil
 
-def input (N n Q r : ℕ) (seed : T) (rows : List T) : T :=
+@[expose] def input (N n Q r : ℕ) (seed : T) (rows : List T) : T :=
   .pair (savedHeader N n Q r seed) (AcceptedFieldArchiveCm.cells rows)
 
-def inputWith (σ N n Q r : ℕ) (seed : T) (rows : List T) : T :=
+@[expose] def inputWith (σ N n Q r : ℕ) (seed : T) (rows : List T) : T :=
   .pair (RetimedMainNoiseResidentCm.header σ N n Q r seed) (AcceptedFieldArchiveCm.cells rows)
 
-def visits (size cap : ℕ) := size * AcceptedFieldArchiveCm.lapFee cap + 160
+@[expose] def visits (size cap : ℕ) := size * AcceptedFieldArchiveCm.lapFee cap + 160
 
 private theorem family_call_sigma (σ N n Q r accepted : ℕ) (seed payload : T) (rows : List T) (cap : ℕ)
     (kept : Call AcceptedFieldArchiveCm.code (AcceptedFieldArchiveCm.cells rows)

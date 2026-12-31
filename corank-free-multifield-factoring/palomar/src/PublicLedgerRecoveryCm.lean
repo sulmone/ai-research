@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ChronologicalRecoveryCm
+module
+
+public import ChronologicalRecoveryCm
+
+public section
 
 /-! Reverse the reached public ledger onto the actual Survey input.
 The chronological private prefix joins it in the next stage. -/
@@ -12,17 +16,17 @@ open scoped Classical
 abbrev Local := ChronologicalRecoveryCm.Tape
 abbrev Tape := Local ⊕ Unit
 
-def forwardAt : ChronologicalSparseCm.Base := .inl (.inl (.inl (some .forward)))
-def publicPort : Local := .inl (.inr (.inl (.inl (.inl forwardAt))))
+@[expose] def forwardAt : ChronologicalSparseCm.Base := .inl (.inl (.inl (some .forward)))
+@[expose] def publicPort : Local := .inl (.inr (.inl (.inl (.inl forwardAt))))
 
-def bank (m : Store Local Cell) (records : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store Local Cell) (records : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr _ => records
 
-def orient (m : Store Local Cell) (data : List Cell) : Store Local Cell :=
+@[expose] def orient (m : Store Local Cell) (data : List Cell) : Store Local Cell :=
   fun i => if i = publicPort then data ++ m i else m i
 
-private def transfer : Link Bool Tape where
+@[expose] def transfer : Link Bool Tape where
   toSlot | false => some (.inr ()) | true => some (.inl publicPort)
   fromSlot | .inr () => some false | .inl i => if i = publicPort then some true else none
   forward := by intro i j h; cases i <;> cases h <;> simp

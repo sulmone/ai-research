@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCompactProbeMount
+module
+
+public import Wave3GCompactProbeMount
+
+public section
 
 /-! Combine the reached Main, wide, and narrow probe books. Main is
 slot 0, wide is slot 1, and narrow slots begin at 2. -/
@@ -16,15 +20,15 @@ open TreeIO (state)
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2700000
 
-def order (main wide first : T) (tail : Fin m → T) : FieldSlot (m+2) → T
+@[expose] def order (main wide first : T) (tail : Fin m → T) : FieldSlot (m+2) → T
   | none => main
   | some i => Fin.cases wide (Fin.cases first tail) i
 
-def input (main wide auxiliary : T) := T.pair main (.pair wide auxiliary)
+@[expose] def input (main wide auxiliary : T) := T.pair main (.pair wide auxiliary)
 
-def packet (book : T) := T.pair (.pair book .nil) .nil
+@[expose] def packet (book : T) := T.pair (.pair book .nil) .nil
 
-def merged (main wide auxiliary : T) : T :=
+@[expose] def merged (main wide auxiliary : T) : T :=
   let a := main.left.left
   let b := wide.left.left
   let c := auxiliary.left.left

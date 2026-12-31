@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueExportCm
-import WideReachedLiteralEmitterCm
+module
+
+public import WideReachedQueueExportCm
+public import WideReachedLiteralEmitterCm
+
+public section
 
 /-! Replay the actual reverse reply archive into the forward rule
 tape and reverse completion-certificate tape. -/
@@ -39,7 +43,7 @@ private def certificate :=
 
 def block := (duplicate.seq layout).seq certificate
 
-def fee {N : ℕ} (xs : List (Item N)) (M : ℕ) :=
+@[expose] def fee {N : ℕ} (xs : List (Item N)) (M : ℕ) :=
   let raw := (batch Item.raw xs).length
   let cert := (PrivateCompletionDictionaryCm.frames (certificates xs)).length
   (3*raw+4)+1+(raw+1+1+WideReachedLiteralEmitterCm.fee .rule M xs.length)+1+

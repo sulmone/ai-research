@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryWidthMountCm
-import NarrowHistoryBandWireMountCm
-import NarrowHistoryRollCm
+module
+
+public import NarrowHistoryWidthMountCm
+public import NarrowHistoryBandWireMountCm
+public import NarrowHistoryRollCm
+import all NarrowHistoryBandWireMountCm
+
+@[expose] public section
 
 /-! Install the reached band numerals, emit the two shell tapes,
 and prepare the one native join for this history band. -/

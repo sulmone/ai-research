@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GroupedAuxSetupFromGeometryCm
-import TreeNumericPortCm
-import ResidentTreeProjectionCm
-import BitYPreCutoff
+module
+
+public import GroupedAuxSetupFromGeometryCm
+public import TreeNumericPortCm
+public import ResidentTreeProjectionCm
+public import BitYPreCutoff
+import all BitYPreCutoff
+
+public section
 
 /-! Interpret the exact auxiliary geometry as eight address groups per
 input bit, with the scheduled coefficient count reused for each group. -/
@@ -16,9 +21,9 @@ open ExpandedRadixRecoveryCm (injection)
 set_option maxRecDepth 29000
 set_option maxHeartbeats 4300000
 
-def groups (N : ℕ) := 8*N.size
+@[expose] def groups (N : ℕ) := 8*N.size
 
-def output (N n h size : ℕ) : T := .pair (packet N n h (groups N)) (num size)
+@[expose] def output (N n h size : ℕ) : T := .pair (packet N n h (groups N)) (num size)
 
 private def body : T :=
   let N := T.arg.fst
@@ -29,7 +34,7 @@ private def body : T :=
   (p.mk T.arg.snd.snd.snd).mk (.literal (.bit true))
 
 def program : T := .pair body .nil
-def visits (N : ℕ) := 800*(N.size+1)
+@[expose] def visits (N : ℕ) := 800*(N.size+1)
 
 theorem counted (N n h size : ℕ) :
     Call program (packet N n h size) (.pair (output N n h size) (.bit true)) (visits N) := by
@@ -51,7 +56,7 @@ theorem computed (N n h size : ℕ) :
 
 abbrev Tape := Pair.Port ⊕ Unit
 
-def bank (p : Store Pair.Port Cell) (count : List Cell) : Store Tape Cell :=
+@[expose] def bank (p : Store Pair.Port Cell) (count : List Cell) : Store Tape Cell :=
   Sum.elim p (fun _ => count)
 
 private def reader := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -64,8 +69,8 @@ private def expand := injection expandPort (by intro x y h; cases x <;> cases y 
 
 def sizeBlock := (reader.subcall (TreeNumericPortCm.block false)).seq (expand.subcall Expand.block)
 
-def sizeStart (n : ℕ) := bank (Pair.setup (TreeIO.tape (num n)) [] [] []) []
-def sizeDone (n : ℕ) := bank (Pair.setup (TreeIO.tape (num n)) [] (Compact.bin n) []) (Arena.tally n)
+@[expose] def sizeStart (n : ℕ) := bank (Pair.setup (TreeIO.tape (num n)) [] [] []) []
+@[expose] def sizeDone (n : ℕ) := bank (Pair.setup (TreeIO.tape (num n)) [] (Compact.bin n) []) (Arena.tally n)
 
 theorem tally (n : ℕ) :
     ∃ work, sizeBlock.Exec (sizeStart n) (sizeDone n) work := by

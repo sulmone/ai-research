@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateClassCallCm
-import BitTapePrivateCaptureSlotRun
+module
+
+public import NumericPrivateClassCallCm
+public import BitTapePrivateCaptureSlotRun
+import all BitTapePrivateCaptureSlotRun
+
+@[expose] public section
 
 /-! A physical slot uses the actual array horizon carried in its
 resident context when it chooses the class precision. -/

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedRationalRootsCm
-import Wave3GReachedCRTSwitch
+module
+
+public import SelectedRationalRootsCm
+public import Wave3GReachedCRTSwitch
+
+@[expose] public section
 
 noncomputable section
 

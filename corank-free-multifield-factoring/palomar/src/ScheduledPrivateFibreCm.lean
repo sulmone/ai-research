@@ -1,6 +1,11 @@
-import ScheduledPrivateTraceCm
-import ReachedCRTCompactCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ScheduledPrivateTraceCm
+public import ReachedCRTCompactCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedCRTCompactCm
+
+@[expose] public section
 
 /-! A retained row indexes its original draw slot. This index follows the
 physical tape through skipped rows and gives coverage of selected raw slots. -/

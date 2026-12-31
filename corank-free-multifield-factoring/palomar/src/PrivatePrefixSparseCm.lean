@@ -1,8 +1,16 @@
-import LedgerWiedemannCm
-import BitTapeFairPacket
-import BitTapeFairPrefix
-import BitTapeCountdownMath
-import BitXCodeNatBits
+module
+
+public import LedgerWiedemannCm
+public import BitTapeFairPacket
+public import BitTapeFairPrefix
+public import BitTapeCountdownMath
+public import BitXCodeNatBits
+import all BitTapeFairPacket
+import all BitTapeFairPrefix
+import all BitTapeCountdownMath
+import all BitXCodeNatBits
+
+public section
 
 /-! The retained private prefix supplies the mark budget. The mounted
 matrix and its four random solver vectors still use every row. -/
@@ -18,7 +26,7 @@ open BitTape.Packing
 
 variable {n : ℕ} {C : Type} [Fintype C] {A : Matrix (Fin n) C (ZMod 2)}
 
-def mark (P : Pattern A) {retained : ℕ} (positive : 0 < retained) (fit : retained ≤ n)
+@[expose] def mark (P : Pattern A) {retained : ℕ} (positive : 0 < retained) (fit : retained ≤ n)
     (b : KalaiExactCoin.Word retained.log2) : Fin n :=
   P.rowOrder.symm ⟨KalaiExactCoin.value _ b, by
     have lt := (KalaiExactCoin.value_lt _ b).trans_le ((Nat.log2_self_le positive.ne').trans fit)
@@ -109,7 +117,7 @@ private def backend : Link LedgerWiedemannCm.Tape Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_|_) i h <;> cases h; rfl
 
-def bank (count : List Cell) (m : Store LedgerWiedemannCm.Tape Cell) : Store Tape Cell
+@[expose] def bank (count : List Cell) (m : Store LedgerWiedemannCm.Tape Cell) : Store Tape Cell
   | none => count
   | some i => m i
 
@@ -185,7 +193,7 @@ private def attach (m c k : ℕ) : Seed.Tape k (Fin m) (Fin c) ≃ Law.Input m c
   left_inv _ := rfl
   right_inv t := by rcases t with ⟨⟨⟩,t⟩; rfl
 
-def missed (P : Pattern A) {retained : ℕ} (positive : 0 < retained) (fit : retained ≤ n) (w : ℕ)
+@[expose] def missed (P : Pattern A) {retained : ℕ} (positive : 0 < retained) (fit : retained ≤ n) (w : ℕ)
     (b : KalaiExactCoin.Word retained.log2) (coins : SolverBits n (Fintype.card C)) : Prop :=
   let i := mark P positive fit b
   let s := AutoField.seed i

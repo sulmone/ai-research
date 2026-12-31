@@ -1,5 +1,19 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonCm
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonCm
+public import PrivateMixedLedgersCm
+import all RelaxedAnchorWitnessCm
+import all PhysicalSignedPeelingCm
+import all MainFloorReturnedParityCm
+import all MainTerminalSurveyFormatCm
+import all ExpandedSignedParityCm
+import all OrderedPhysicalPeelCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all ExpandedPublicFrameCm
+import all NarrowOddHistoryCallbackCm
+
+@[expose] public section
 
 /-! Helper lemmas constructing `hProposalTape`, `hPeelBands`, `hPostPeelFlags`,
 `erasureMaxCap`/`inputMaxCap`, `FibreBillWitness`, and `ConcreteFibreReplayDataFixedSplit`
@@ -161,7 +175,7 @@ open RelaxedAnchorWitnessCm (TracedWitness trial_trace)
 open MainInternalChildLoop (orderedEntry)
 open CorrectedPrivateSurveyCm (Public)
 
-open private work from PrivateMixedLedgersCm
+open PrivateMixedLedgersCm (work)
 open private bounded_row from RelaxedAnchorWitnessCm
 open private config from PhysicalSignedPeelingCm
 open private noChildren from MainFloorReturnedParityCm
@@ -171,7 +185,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 24000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -2182,7 +2196,7 @@ theorem hPostPeelFlags_of_concrete
       ((setupOut.groupedPool.aTailGrp.length + 3).size + (16 * atomW + 60) + probeCntCap +
         probeCntCap * probePrimeSzCap + 3) ^ MainTerminalCharacterCm.selectedOutExp +
       ((16 * atomW + 60) + (setupOut.groupedPool.aTailGrp.length + 3).size + probeCntCap + 3) ^
-        BitYSeed.exp frameFast +
+        Wave3GConcreteGoldenMasterCloseWorkCm.mainFrameFastExp +
       525 * maxExpFinal.size + 220
     maxFlagCap ≤ 4 * atomW + 4 * probeCntCap + 40 ∧
     mixedStepsCap ≤ BitYProbeCount.access (setupOut.groupedPool.aTailGrp.length + 3) +
@@ -2190,7 +2204,7 @@ theorem hPostPeelFlags_of_concrete
       ((setupOut.groupedPool.aTailGrp.length + 3).size + (16 * atomW + 60) + probeCntCap +
         probeCntCap * probePrimeSzCap + 3) ^ MainTerminalCharacterCm.selectedOutExp +
       ((16 * atomW + 60) + (setupOut.groupedPool.aTailGrp.length + 3).size + probeCntCap + 3) ^
-        BitYSeed.exp frameFast +
+        Wave3GConcreteGoldenMasterCloseWorkCm.mainFrameFastExp +
       525 * maxExpFinal.size + 220 ∧
     (∀ r ∈ ref.records,
       r.expanded.terms.length ≤
@@ -2281,7 +2295,10 @@ theorem hPostPeelFlags_of_concrete
       cases j with
       | none => simp [slotID]
       | some v => simp [slotID]; omega
-    have hCntLe : m.source.count ≤ probeCntCap := hc.symm ▸ (hFamCnt j).1
+    have hCntLe : m.source.count ≤ probeCntCap := by
+      change NativeProbeIdealField.count (m.source.fields m.source.field) ≤ _
+      rw [hc]
+      exact (hFamCnt j).1
     have hPrSz : ∀ q : Fin m.source.count,
         (MainTerminalCharacterCm.prime (MainExpandedAtomParityCm.reader m.input) q).size ≤ probePrimeSzCap := by
       intro q
@@ -2409,7 +2426,10 @@ theorem hPostPeelFlags_of_concrete
       unfold NarrowOddHistoryCallbackCm.shiftedBook
       exact shiftedBook_slot_eq_concreteMergedBook setupOut _ _ (hjEq ▸ h2Le)
     obtain ⟨hc, _⟩ := narrow_request_probes_eq_of_slot_eq setupOut j it.job hjEq hSlotEq
-    have hCntLe : it.job.count ≤ probeCntCap := hc.symm ▸ (hFamCnt j).1
+    have hCntLe : it.job.count ≤ probeCntCap := by
+      change NativeProbeIdealField.count (it.job.fields it.job.field) ≤ _
+      rw [hc]
+      exact (hFamCnt j).1
     have hArchTree : width it.job.archive.tree ≤ narArchCap := hNarItemArch it hItMem
     have hSubB := archive_tree_sub_bounds it.job.archive hArchTree
     have hAlgL : it.job.archive.algebraic.factors.length ≤ narArchCap := hSubB.2.2

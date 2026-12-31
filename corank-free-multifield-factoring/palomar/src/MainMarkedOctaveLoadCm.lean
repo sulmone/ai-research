@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOrdinaryClosedCm
-import AuxiliaryActualIncidence
-import Wave3GMainRetimedLoadDebit
+module
+
+public import MainMarkedOrdinaryClosedCm
+public import AuxiliaryActualIncidence
+public import Wave3GMainRetimedLoadDebit
+import all AuxiliaryActualIncidence
+
+@[expose] public section
 
 /-! The weighted cofactor incidences at an actual Main marked child
 are bounded by the reached complete-band count on that same field. -/

@@ -1,5 +1,11 @@
-import MainRetimedPlanRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedPlanRateCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+import all MainRetimedCutRecurrenceCm
+
+@[expose] public section
 
 /-! The retimed Main itinerary reaches the exact floor within the
 resident callback's bounded level stack. -/
@@ -19,7 +25,7 @@ set_option autoImplicit false
 set_option maxRecDepth 27000
 set_option maxHeartbeats 5200000
 
-private def descend (N : ℕ) (B : ℚ) (e : ℕ) := step N B e (BitPrivateNumberSchedule.high N e)
+def descend (N : ℕ) (B : ℚ) (e : ℕ) := step N B e (BitPrivateNumberSchedule.high N e)
 
 theorem shrink {N : ℕ} {B : ℚ} (b0 : 0≤B) (b1 : B≤24/25) (large : 100≤timeBits N)
     (fast : ∀ e, BitPrivateNumberSchedule.high N e=true → 40*timeBits N≤e) (e : ℕ) :

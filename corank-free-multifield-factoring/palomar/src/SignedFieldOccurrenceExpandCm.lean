@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedAtomMultiplicityCm
-import ExpandedSignedFieldPacketCm
-import BitYReconstructWordSupport
+module
+
+public import SignedAtomMultiplicityCm
+public import ExpandedSignedFieldPacketCm
+public import BitYReconstructWordSupport
+import all BitYReconstructWordSupport
+
+public section
 
 /-! Compile the exact physical signed atom frame to copies of the
 same stamped occurrence with the reached denominator flag. -/
@@ -18,9 +23,9 @@ open BitYReconstruct (copiesCode copies_counted)
 set_option maxHeartbeats 650000
 set_option maxRecDepth 26000
 
-def tree (o : Occurrence) := T.pair (atomTree o.1) (.bit o.2)
+@[expose] def tree (o : Occurrence) := T.pair (atomTree o.1) (.bit o.2)
 
-def output (e : SignedAtom) := listTree tree (copies e)
+@[expose] def output (e : SignedAtom) := listTree tree (copies e)
 
 private def rep : T := copiesCode T.arg.snd.fst (T.arg.fst.mk T.arg.snd.snd)
 
@@ -29,7 +34,7 @@ private def body : T := .mk rep (.literal (.bit true))
 def program : T := .pair body .nil
 def repeatBlock := TreeIO.body program
 
-def steps (n : ℕ) := n*(15*n.size+22)+30
+@[expose] def steps (n : ℕ) := n*(15*n.size+22)+30
 
 theorem repeated (e : SignedAtom) :
     Call program (SignedAtomMultiplicityCm.output (atomTree e.1) e.2)

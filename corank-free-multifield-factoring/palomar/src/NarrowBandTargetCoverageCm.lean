@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandTargetDenseMountCm
+module
+
+public import NarrowBandTargetDenseMountCm
+
+@[expose] public section
 
 /-! One actual source with one supplied shell label is sufficient for
 the original target ticket to carry a nonempty reached pair. -/

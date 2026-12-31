@@ -1,11 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteReaderFubiniCm
-import Wave3GScreenAndPoolLossCm
-import Wave3GConcretePhaseChronologyCm
-import CofinalMainCappedPrefixChanceCm
-import CofinalPrivateOversampleEligibleCm
-import CofinalRelativeLossCm
-import Wave3GConstantBatch
+module
+
+public import Wave3GConcreteReaderFubiniCm
+public import Wave3GScreenAndPoolLossCm
+public import Wave3GConcretePhaseChronologyCm
+public import CofinalMainCappedPrefixChanceCm
+public import CofinalPrivateOversampleEligibleCm
+public import CofinalRelativeLossCm
+public import Wave3GConstantBatch
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteCascadePhaseClosedCm

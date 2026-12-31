@@ -1,5 +1,10 @@
-import MultiFieldAlignmentCm
-import MultiFieldFoldCm
+module
+
+public import MultiFieldAlignmentCm
+public import MultiFieldFoldCm
+import all LedgerSelectedRowsCm
+
+public section
 
 /-! A fixed field view of the aligned rows is selected by the physical
 binary answer. Decode its selected coefficients and prepend one complete
@@ -14,11 +19,11 @@ inductive Extra where
   | coefficients | prefix | itinerary
   deriving DecidableEq
 
-instance : Fintype Extra := ⟨{.coefficients, .prefix, .itinerary}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Extra := ⟨{.coefficients, .prefix, .itinerary}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := Option Pick.Stack ⊕ Extra
 
-def bank (selection : Store (Option Pick.Stack) Cell) (coeff header itinerary : List Cell) : Store Tape Cell
+@[expose] def bank (selection : Store (Option Pick.Stack) Cell) (coeff header itinerary : List Cell) : Store Tape Cell
   | .inl i => selection i
   | .inr .coefficients => coeff
   | .inr .prefix => header
@@ -62,7 +67,7 @@ def block : Block Tape := (((selectLink.subcall LedgerSelectedRowsCm.block).seq
   (decodeLink.call MaterializedLedgerDecode.rule .start .done MaterializedLedgerDecode.stopped)).seq
   (turn false)).seq (turn true)
 
-def consumed (s : Store (Option Pick.Stack) Cell) : Store (Option Pick.Stack) Cell
+@[expose] def consumed (s : Store (Option Pick.Stack) Cell) : Store (Option Pick.Stack) Cell
   | none => []
   | some i => s (some i)
 

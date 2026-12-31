@@ -1,11 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOctaveResidualBudgetCm
-import RetimedWideOctaveProxyMomentsCm
-import RetimedWideOctaveLoadCm
-import RetimedWideGridEnergyCm
-import RetimedWideRationalSecondCm
-import RetimedWideResidualRateCm
-import AuxiliaryObservedHalfTail
+module
+
+public import RetimedWideOctaveResidualBudgetCm
+public import RetimedWideOctaveProxyMomentsCm
+public import RetimedWideOctaveLoadCm
+public import RetimedWideGridEnergyCm
+public import RetimedWideRationalSecondCm
+public import RetimedWideResidualRateCm
+public import AuxiliaryObservedHalfTail
+import all AuxiliaryObservedHalfTail
+import all LateAuxiliaryMarkNormalization
+
+@[expose] public section
 
 /-! The full within-octave second moment on the original physical
 child-mark law. The scalar reference envelope is paid separately. -/

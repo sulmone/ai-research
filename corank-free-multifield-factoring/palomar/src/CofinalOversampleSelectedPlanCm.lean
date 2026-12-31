@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalSplitPrivateColumnPlanCm
+module
+
+public import CofinalSplitPrivateColumnPlanCm
+import all RationalBandSpecsCm
+import all CofinalExecutablePlanCm
+
+@[expose] public section
 
 /-! Narrow the private slack inside the existing strict clock gap.
 The resulting one literal pays an oversampled Main row batch. -/

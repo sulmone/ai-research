@@ -1,5 +1,9 @@
-import ScheduledThresholdCm
-import FreshSeedMountCm
+module
+
+public import ScheduledThresholdCm
+public import FreshSeedMountCm
+
+public section
 
 /-! Compile the fresh Stage 3 degree, address height and field count
 from rational schedule parameters and the original binary input. -/
@@ -20,20 +24,20 @@ structure Query where
   countDenominatorPos : 0 < countDenominator
   countBound : countNumerator ≤ 3 * countDenominator
 
-def input (q : Query) :=
+@[expose] def input (q : Query) :=
   T.pair (num q.N) (.pair (num q.degreeNumerator) (.pair (num q.degreeDenominator)
     (.pair (num q.countNumerator) (num q.countDenominator))))
 
-def width (q : Query) :=
+@[expose] def width (q : Query) :=
   q.N.size + q.degreeNumerator.size + q.degreeDenominator.size + q.countNumerator.size + q.countDenominator.size
 
-def degree (q : Query) := ScheduledThresholdCm.degree q.N q.degreeNumerator q.degreeDenominator
+@[expose] def degree (q : Query) := ScheduledThresholdCm.degree q.N q.degreeNumerator q.degreeDenominator
 
-def height (q : Query) := ScheduledThresholdCm.height q.N q.degreeNumerator q.degreeDenominator
+@[expose] def height (q : Query) := ScheduledThresholdCm.height q.N q.degreeNumerator q.degreeDenominator
 
-def fields (q : Query) := ScheduledThresholdCm.cutoff q.N q.countNumerator q.countDenominator
+@[expose] def fields (q : Query) := ScheduledThresholdCm.cutoff q.N q.countNumerator q.countDenominator
 
-def plan (q : Query) := T.pair (num q.N) (.pair (num (degree q - 2)) (.pair (num (height q)) (num (fields q))))
+@[expose] def plan (q : Query) := T.pair (num q.N) (.pair (num (degree q - 2)) (.pair (num (height q)) (num (fields q))))
 
 theorem exact_geometry (q : Query) :
     degree q = ActualFieldDegree.degree ((q.degreeNumerator : ℝ) / q.degreeDenominator) q.N ∧

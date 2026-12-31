@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddTargetRowsCm
-import NarrowBandTargetDenseCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddTargetRowsCm
+public import NarrowBandTargetDenseCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowBandTargetLookupCm
+import all BulkMarkedRadixCm
+
+@[expose] public section
 
 /-! Stable lookup for complete multiarchive certificates. A target
 with no complete source receives the existing framed absent marker. -/

@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCompactProbeBook
-import BitYFlagLookups
+module
+
+public import Wave3GCompactProbeBook
+public import BitYFlagLookups
+import all BitYFlagLookups
+public import FreshProbeTapeCm
+import all FreshProbeTapeCm
+
+public section
 
 noncomputable section
 
@@ -24,7 +31,7 @@ set_option maxRecDepth 38000
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 20000
 
-def header (N slots A : ℕ) (d p f y : T) :=
+@[expose] def header (N slots A : ℕ) (d p f y : T) :=
   T.pair (FreshProbeTapeCm.header N slots A d p f y) (.pair y (num slots))
 
 private def flatten : T :=
@@ -49,20 +56,20 @@ variable {N slots : ℕ} {n : FieldSlot slots→ℕ}
   (cert : ∀ i,a i=numbers (P i) (LateUniformProbeFamily.width N)) (ok : Correct) (A : ℕ)
 variable {d p f y : T} {L K B H : ℕ}
 
-def encoded (x : Option (LateUniformProbeFamily.Tuple P)) : T :=
+@[expose] def encoded (x : Option (LateUniformProbeFamily.Tuple P)) : T :=
   match x with
   | none => .pair .nil .nil
   | some b => .pair (.pair (packed P b) .nil) .nil
 
-def output (v : Option (Option (LateUniformProbeFamily.Tuple P) × List Bool)) : T :=
+@[expose] def output (v : Option (Option (LateUniformProbeFamily.Tuple P) × List Bool)) : T :=
   v.elim .nil (fun q=>encoded P q.1)
 
-def visit (N m L B H : ℕ) :=
+@[expose] def visit (N m L B H : ℕ) :=
   FreshProbeTapeCm.visit N m L B H + collectorPrice N m L + 150
 
-def cap (N m L B H : ℕ) := 10*visit N m L B H+1
+@[expose] def cap (N m L B H : ℕ) := 10*visit N m L B H+1
 
-def limitWidth (N m : ℕ) :=
+@[expose] def limitWidth (N m : ℕ) :=
   BitTape.Probe.Cache.space m
     (BitTape.Probe.Cache.span (N.size^8) (8*BitTape.Probe.primeBits N+7))+4
 

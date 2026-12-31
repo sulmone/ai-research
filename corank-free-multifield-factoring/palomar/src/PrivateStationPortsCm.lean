@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenNumericCm
+module
+
+public import TenScreenNumericCm
+
+public section
 
 /-! Produce the chronological collector's fixed modulus and ten-window
 tapes directly from the original binary input. -/
@@ -16,7 +20,7 @@ def code : T := .mk (write T.env.fst) (write windows)
 
 def block := Pair.block code
 
-def visits (N : ℕ) :=
+@[expose] def visits (N : ℕ) :=
   40 * TreeIO.width (num N) + 40 * TreeIO.width (TenScreenNumericCm.schedule N) +
     TenScreenNumericCm.valuePrice N + 40
 

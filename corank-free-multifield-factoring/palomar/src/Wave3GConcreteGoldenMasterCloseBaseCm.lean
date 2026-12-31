@@ -1,19 +1,50 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1BridgeCm
-import Wave3GConcreteGoldenStage1LiteralCm
-import Wave3GConcreteGoldenStage2ReadyCm
-import Wave3GConcreteGoldenStage24EventualCm
-import Wave3GConcreteGoldenWideExecBridgeCm
-import Wave3GConcreteGoldenOddNarrowBandExecCm
-import Wave3GConcreteGoldenOddNarrowLossCm
-import Wave3GConcreteGoldenAdaptiveNarrowCm
-import Wave3GConcreteGoldenNarrowPlanBridgeCm
-import Wave3GConcreteGoldenFibreMemberCm
-import Wave3GConcreteGoldenStage4ViewBridgeCm
-import Wave3GConcreteGoldenFibreCloseBridgeCm
-import Wave3GConcreteGoldenStage34InstCloseCm
-import ReachedNarrowCRTMainReceiptObservationCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage1BridgeCm
+public import Wave3GConcreteGoldenStage1LiteralCm
+public import Wave3GConcreteGoldenStage2ReadyCm
+public import Wave3GConcreteGoldenStage24EventualCm
+public import Wave3GConcreteGoldenWideExecBridgeCm
+public import Wave3GConcreteGoldenOddNarrowBandExecCm
+public import Wave3GConcreteGoldenOddNarrowLossCm
+public import Wave3GConcreteGoldenAdaptiveNarrowCm
+public import Wave3GConcreteGoldenNarrowPlanBridgeCm
+public import Wave3GConcreteGoldenFibreMemberCm
+public import Wave3GConcreteGoldenStage4ViewBridgeCm
+public import Wave3GConcreteGoldenFibreCloseBridgeCm
+public import Wave3GConcreteGoldenStage34InstCloseCm
+public import ReachedNarrowCRTMainReceiptObservationCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalNativePrivateLandingCm
+public import CofinalHistoryJobsMountCm
+import all CofinalHistoryJobsMountCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+public import CofinalDriverLayoutCm
+import all CofinalDriverLayoutCm
+public import NarrowGroupedStripIndexedCm
+import all NarrowGroupedStripIndexedCm
+public import RelaxedTerminalReaderCm
+import all RelaxedTerminalReaderCm
+public import CompactCheckedEpilogueCm
+import all CompactCheckedEpilogueCm
+import all CofinalPostNarrowRecipeSlotsCm
+import all CofinalWinningRecoveryBootCm
+import all CofinalCRTResidentContextsCm
+import all CofinalHistoryResidentMountCm
+import all ExactAuxJobCodecCm
+import all SuccessfulDescendantMaskCm
+import all AddressPoolCm
+import all AuxiliaryFromPlanCm
+import all NarrowFieldPacketRequestsCm
+import all NarrowBandShellsCm
+import all PrivateMixedErasureDriverCm
+import all CofinalOddNarrowRunCm
+import all CofinalGroupedAndWideCm
+
+public section
 
 /-! Master concrete Stage 1 -> Stage 2 -> Stage 3 -> Stage 4 closure module
 (`Wave3GConcreteGoldenMasterCloseCm`):
@@ -148,10 +179,10 @@ open Wave3GConcreteGoldenStage34InstCloseCm
    overrideRawReadersMainBounds concrete_stage4_room_ready_eventual_at_bFull
    Stage34ConcreteInstFullPackage SubdividedGoldenIdealFloorData
    subdivided_ideal_floor_data_of_stage34_inst_full coppersmithGoal_of_stage34_inst_full)
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open CofinalNativePrivateLandingCm (searchStart)
+open CofinalNativePrivateLandingCm (mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest)
 open private history runtime from CofinalHistoryJobsMountCm
-open private link from CofinalMainSignedSchedulerCm
+open CofinalMainSignedSchedulerCm (link)
 open private publicOrPrivate from CofinalWinningDriverCm
 open private shared from CofinalDriverLayoutCm
 open private index_map member_address from NarrowGroupedStripIndexedCm
@@ -160,7 +191,7 @@ open scoped Classical Topology
 
 set_option autoImplicit false
 set_option maxRecDepth 42000
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 
@@ -191,6 +222,106 @@ theorem canonicalDecodeRec_frame {N : ℕ} (lo hi : ℕ) (r : Record N) :
   unfold canonicalDecodeRec
   exact Function.leftInverse_invFun (frame_inj lo hi) r
 
+private theorem descend_cons_eq {N : ℕ} (c : RelaxedDispatchCm.Mount N) (m : AuxiliaryExecutedFrame.Mode)
+    (R : BitAuxiliaryNumberSchedule.Frame) (rest : List BitAuxiliaryNumberSchedule.Frame) :
+    RelaxedTerminalReaderCm.descendReader c m (R :: rest) =
+      RelaxedTerminalReaderCm.frameReader (c.job R m rest) m c.field.rh c.field.grh
+        (fun q s => if ReachedAuxiliarySource.inPrimeInterval c.field.S.base c.field.S.first.child q then
+          RelaxedTerminalReaderCm.descendReader c (.internal q s) (BitTape.Public.lookup q rest)
+        else .done .failed) c.field.raw c.field.alg (BitTape.Public.Field.cand N) := by
+  rw [RelaxedTerminalReaderCm.descendReader]
+
+private theorem descend_nil_eq {N : ℕ} (c : RelaxedDispatchCm.Mount N) (m : AuxiliaryExecutedFrame.Mode) :
+    RelaxedTerminalReaderCm.descendReader c m [] = .done .failed := by
+  rw [RelaxedTerminalReaderCm.descendReader]
+
+private theorem once_congr_abs {N : ℕ} (r₁ r₂ : BitYSource.Rank.Request N) (m : AuxiliaryExecutedFrame.Mode)
+    (hs : r₁.s = r₂.s)
+    (hGot : ∀ i, BitTape.Trial.got r₁ i = BitTape.Trial.got r₂ i)
+    (hTask : ∀ i,
+      let t₁ := BitTape.Trial.Auxiliary.task r₁ (BitTape.Trial.Auxiliary.inside m) i
+      let t₂ := BitTape.Trial.Auxiliary.task r₂ (BitTape.Trial.Auxiliary.inside m) i
+      t₁.p = t₂.p ∧ t₁.y = t₂.y ∧ t₁.Y = t₂.Y ∧ t₁.a = t₂.a ∧ t₁.b = t₂.b ∧
+      t₁.v = t₂.v ∧ t₁.room = t₂.room ∧ t₁.base = t₂.base ∧ t₁.bad = t₂.bad)
+    (rh₁ rh₂ : RiemannHypothesis) (grh₁ grh₂ : CharacterAbel.GRH)
+    (child : ∀ q : ℕ, ZMod q → Reader (Outcome N Word)) :
+    RelaxedTerminalReaderCm.onceReader r₁ m rh₁ grh₁ child =
+      RelaxedTerminalReaderCm.onceReader r₂ m rh₂ grh₂ child := by
+  unfold RelaxedTerminalReaderCm.onceReader
+  have hRank : RelaxedTerminalReaderCm.rankReader r₁ = RelaxedTerminalReaderCm.rankReader r₂ := by
+    unfold RelaxedTerminalReaderCm.rankReader
+    rw [hs]
+  rw [hRank]
+  congr 1
+  funext i
+  rw [hGot i]
+  split_ifs
+  · obtain ⟨hp, hy, hY, ha, hb, hv, hrm, hbs, hbd⟩ := hTask i
+    unfold RelaxedTerminalReaderCm.pointReader RelaxedTerminalReaderCm.childrenReader
+    rw [hp, hy, hY, ha, hb, hv, hrm, hbs, hbd]
+  · rfl
+
+private theorem frame_congr_abs {N : ℕ} (r₁ r₂ : BitYSource.Rank.Request N) (m : AuxiliaryExecutedFrame.Mode)
+    (rh₁ rh₂ : RiemannHypothesis) (grh₁ grh₂ : CharacterAbel.GRH)
+    (child₁ child₂ : ∀ q : ℕ, ZMod q → Reader (Outcome N Word))
+    (raw₁ raw₂ alg₁ alg₂ cand : ℕ)
+    (hChild : child₁ = child₂)
+    (hOnce : RelaxedTerminalReaderCm.onceReader r₁ m rh₁ grh₁ child₂ =
+      RelaxedTerminalReaderCm.onceReader r₂ m rh₂ grh₂ child₂)
+    (hRaw : raw₁ = raw₂) (hAlg : alg₁ = alg₂) :
+    RelaxedTerminalReaderCm.frameReader r₁ m rh₁ grh₁ child₁ raw₁ alg₁ cand =
+      RelaxedTerminalReaderCm.frameReader r₂ m rh₂ grh₂ child₂ raw₂ alg₂ cand := by
+  subst hChild
+  unfold RelaxedTerminalReaderCm.frameReader
+  rw [hOnce, hRaw, hAlg]
+
+private theorem request_got_congr {N : ℕ} (r₁ r₂ : BitYSource.Rank.Request N)
+    (hs : r₁.s = r₂.s) (i : ℕ) :
+    BitTape.Trial.got r₁ i = BitTape.Trial.got r₂ i := by
+  have hPt : r₁.point i = r₂.point i := by
+    unfold BitYSource.Rank.Request.point; rw [hs]
+  have hV : (r₁.job i).v = (r₂.job i).v := by
+    unfold BitYSource.Rank.Job.v BitYSource.Rank.Request.job; dsimp only; rw [hPt]
+  unfold BitTape.Trial.got
+  change ((BitYPublic.Floor.Rank.decoded (r₁.point i)).1.isSome && BitPrivatePointInput.rawTest (r₁.job i).v) =
+    ((BitYPublic.Floor.Rank.decoded (r₂.point i)).1.isSome && BitPrivatePointInput.rawTest (r₂.job i).v)
+  rw [hPt, hV]
+
+private theorem request_task_congr {N : ℕ} (r₁ r₂ : BitYSource.Rank.Request N)
+    (m : AuxiliaryExecutedFrame.Mode)
+    (hs : r₁.s = r₂.s)
+    (hp : r₁.params.p = r₂.params.p) (hy : r₁.params.y = r₂.params.y) (hY : r₁.params.Y = r₂.params.Y)
+    (hRoom : r₁.params.room = r₂.params.room)
+    (hBase : r₁.params.base = r₂.params.base) (hBad : r₁.params.bad = r₂.params.bad)
+    (hNorm : ∀ v, BitPrivateInternalInput.norm r₁.F v = BitPrivateInternalInput.norm r₂.F v)
+    (i : ℕ) :
+    let t₁ := BitTape.Trial.Auxiliary.task r₁ (BitTape.Trial.Auxiliary.inside m) i
+    let t₂ := BitTape.Trial.Auxiliary.task r₂ (BitTape.Trial.Auxiliary.inside m) i
+    t₁.p = t₂.p ∧ t₁.y = t₂.y ∧ t₁.Y = t₂.Y ∧ t₁.a = t₂.a ∧ t₁.b = t₂.b ∧
+    t₁.v = t₂.v ∧ t₁.room = t₂.room ∧ t₁.base = t₂.base ∧ t₁.bad = t₂.bad := by
+  have hPt : r₁.point i = r₂.point i := by
+    unfold BitYSource.Rank.Request.point; rw [hs]
+  have hV : (r₁.job i).v = (r₂.job i).v := by
+    unfold BitYSource.Rank.Job.v BitYSource.Rank.Request.job; dsimp only; rw [hPt]
+  dsimp only [BitTape.Trial.Auxiliary.task]
+  refine ⟨hp, hy, hY, ?_, ?_, hV, hRoom, hBase, hBad⟩
+  · unfold BitTape.Trial.Auxiliary.left
+    change BitTape.Trial.Auxiliary.divide
+        ((r₁.point i).r * (r₁.job i).v.2 - (r₁.point i).Q * (r₁.job i).v.1)
+        (if BitTape.Trial.Auxiliary.inside m then 1 else (r₁.point i).q) =
+      BitTape.Trial.Auxiliary.divide
+        ((r₂.point i).r * (r₂.job i).v.2 - (r₂.point i).Q * (r₂.job i).v.1)
+        (if BitTape.Trial.Auxiliary.inside m then 1 else (r₂.point i).q)
+    rw [hPt, hV]
+  · unfold BitTape.Trial.Auxiliary.right
+    change BitTape.Trial.Auxiliary.divide
+        (BitPrivateInternalInput.norm r₁.F (r₁.job i).v)
+        (if BitTape.Trial.Auxiliary.inside m then (r₁.point i).q else 1) =
+      BitTape.Trial.Auxiliary.divide
+        (BitPrivateInternalInput.norm r₂.F (r₂.job i).v)
+        (if BitTape.Trial.Auxiliary.inside m then (r₂.point i).q else 1)
+    rw [hPt, hV, hNorm]
+
 /-- Two `RelaxedDispatchCm.Mount N` structures agreeing on `(rational, S, Q, r, d, F, bad, rh, grh)`
 induce the exact same `RelaxedTerminalReaderCm.descendReader` (hence the same `rootReader` and
 `WideReachedQueueBookCm.reader`). -/
@@ -208,18 +339,34 @@ private theorem descendReader_congr_aux {N : ℕ}
       rows.length ≤ k →
       RelaxedTerminalReaderCm.descendReader c₁ m rows =
         RelaxedTerminalReaderCm.descendReader c₂ m rows := by
+  have hNormEq : ∀ v, BitPrivateInternalInput.norm c₁.source.F v =
+      BitPrivateInternalInput.norm c₂.source.F v := by
+    have hNorm : ∀ (d₁ d₂ : ℕ) (hd : d₁ = d₂) (F₁ : FieldIncidences.Form d₁)
+        (F₂ : FieldIncidences.Form d₂), HEq F₁ F₂ → ∀ v,
+        BitPrivateInternalInput.norm F₁ v = BitPrivateInternalInput.norm F₂ v := by
+      intro d₁ d₂ hd F₁ F₂ hf v
+      subst hd; cases eq_of_heq hf; rfl
+    exact hNorm _ _ hD c₁.source.F c₂.source.F hF
+  have hRawEq : c₁.field.raw = c₂.field.raw := by
+    change FifthPrintedStoppedSource.rawFromInverse c₁.source.S.inverse N =
+      FifthPrintedStoppedSource.rawFromInverse c₂.source.S.inverse N
+    rw [hS]
+  have hAlgEq : c₁.field.alg = c₂.field.alg := by
+    change RoutedSourceTransaction.algebraicCap N c₁.source.S.inverse =
+      RoutedSourceTransaction.algebraicCap N c₂.source.S.inverse
+    rw [hS]
   induction k with
   | zero =>
     intro m rows hlen
     cases rows with
-    | nil => simp [RelaxedTerminalReaderCm.descendReader]
+    | nil => rw [descend_nil_eq, descend_nil_eq]
     | cons _ _ => simp at hlen
   | succ k ih =>
     intro m rows hlen
     cases rows with
-    | nil => simp [RelaxedTerminalReaderCm.descendReader]
+    | nil => rw [descend_nil_eq, descend_nil_eq]
     | cons R rest =>
-      rw [RelaxedTerminalReaderCm.descendReader, RelaxedTerminalReaderCm.descendReader]
+      rw [descend_cons_eq, descend_cons_eq]
       have hChildEq :
           (fun (q : ℕ) (s : ZMod q) =>
             if ReachedAuxiliarySource.inPrimeInterval c₁.field.S.base c₁.field.S.first.child q then
@@ -245,103 +392,14 @@ private theorem descendReader_congr_aux {N : ℕ}
           BitPrivateBudgetedRank.Strip.mk m.prime c₂.source.S.height R.width c₂.source.Q c₂.source.r
           (LateAuxiliaryFloorRank.residue c₂.source.Q c₂.source.r m).val
         rw [hS, hQ, hR]
-      have hPtAt : ∀ i : ℕ, (c₁.job R m rest).point i = (c₂.job R m rest).point i := by
-        intro i
-        unfold BitYSource.Rank.Request.point
-        rw [hStrip]
-      have hNormEq : ∀ v, BitPrivateInternalInput.norm (c₁.job R m rest).F v =
-          BitPrivateInternalInput.norm (c₂.job R m rest).F v := by
-        have hNorm : ∀ (d₁ d₂ : ℕ) (hd : d₁ = d₂) (F₁ : FieldIncidences.Form d₁)
-            (F₂ : FieldIncidences.Form d₂), HEq F₁ F₂ → ∀ v,
-            BitPrivateInternalInput.norm F₁ v = BitPrivateInternalInput.norm F₂ v := by
-          intro d₁ d₂ hd F₁ F₂ hf v
-          subst hd; cases eq_of_heq hf; rfl
-        exact hNorm _ _ hD c₁.source.F c₂.source.F hF
-      have hGotEq : ∀ i : ℕ, BitTape.Trial.got (c₁.job R m rest) i = BitTape.Trial.got (c₂.job R m rest) i := by
-        intro i
-        have hPt := hPtAt i
-        have hV : ((c₁.job R m rest).job i).v = ((c₂.job R m rest).job i).v := by
-          unfold BitYSource.Rank.Job.v BitYSource.Rank.Request.job
-          dsimp only
-          rw [hPt]
-        unfold BitTape.Trial.got
-        change ((BitYPublic.Floor.Rank.decoded ((c₁.job R m rest).point i)).1.isSome &&
-            BitPrivatePointInput.rawTest ((c₁.job R m rest).job i).v) =
-          ((BitYPublic.Floor.Rank.decoded ((c₂.job R m rest).point i)).1.isSome &&
-            BitPrivatePointInput.rawTest ((c₂.job R m rest).job i).v)
-        rw [hPt, hV]
-      have hTaskFields : ∀ i : ℕ,
-          let t₁ := BitTape.Trial.Auxiliary.task (c₁.job R m rest) (BitTape.Trial.Auxiliary.inside m) i
-          let t₂ := BitTape.Trial.Auxiliary.task (c₂.job R m rest) (BitTape.Trial.Auxiliary.inside m) i
-          t₁.p = t₂.p ∧ t₁.y = t₂.y ∧ t₁.Y = t₂.Y ∧ t₁.a = t₂.a ∧ t₁.b = t₂.b ∧
-          t₁.v = t₂.v ∧ t₁.room = t₂.room ∧ t₁.base = t₂.base ∧ t₁.bad = t₂.bad := by
-        intro i
-        have hPt := hPtAt i
-        have hV : ((c₁.job R m rest).job i).v = ((c₂.job R m rest).job i).v := by
-          unfold BitYSource.Rank.Job.v BitYSource.Rank.Request.job
-          dsimp only
-          rw [hPt]
-        dsimp only [BitTape.Trial.Auxiliary.task]
-        refine ⟨rfl, hRat, rfl, ?_, ?_, hV, rfl, ?_, hBad⟩
-        · unfold BitTape.Trial.Auxiliary.left
-          change BitTape.Trial.Auxiliary.divide
-              (((c₁.job R m rest).point i).r * ((c₁.job R m rest).job i).v.2 -
-                ((c₁.job R m rest).point i).Q * ((c₁.job R m rest).job i).v.1)
-              (if BitTape.Trial.Auxiliary.inside m then 1 else ((c₁.job R m rest).point i).q) =
-            BitTape.Trial.Auxiliary.divide
-              (((c₂.job R m rest).point i).r * ((c₂.job R m rest).job i).v.2 -
-                ((c₂.job R m rest).point i).Q * ((c₂.job R m rest).job i).v.1)
-              (if BitTape.Trial.Auxiliary.inside m then 1 else ((c₂.job R m rest).point i).q)
-          rw [hPt, hV]
-        · unfold BitTape.Trial.Auxiliary.right
-          change BitTape.Trial.Auxiliary.divide
-              (BitPrivateInternalInput.norm (c₁.job R m rest).F ((c₁.job R m rest).job i).v)
-              (if BitTape.Trial.Auxiliary.inside m then ((c₁.job R m rest).point i).q else 1) =
-            BitTape.Trial.Auxiliary.divide
-              (BitPrivateInternalInput.norm (c₂.job R m rest).F ((c₂.job R m rest).job i).v)
-              (if BitTape.Trial.Auxiliary.inside m then ((c₂.job R m rest).point i).q else 1)
-          rw [hPt, hV, hNormEq]
-        · change c₁.source.S.base = c₂.source.S.base
-          rw [hS]
-      have hOnceEq :
-          RelaxedTerminalReaderCm.onceReader (c₁.job R m rest) m c₁.field.rh c₁.field.grh
-            (fun q s => if ReachedAuxiliarySource.inPrimeInterval c₁.field.S.base c₁.field.S.first.child q then
-              RelaxedTerminalReaderCm.descendReader c₁ (.internal q s) (BitTape.Public.lookup q rest)
-              else .done .failed) =
-          RelaxedTerminalReaderCm.onceReader (c₂.job R m rest) m c₂.field.rh c₂.field.grh
-            (fun q s => if ReachedAuxiliarySource.inPrimeInterval c₂.field.S.base c₂.field.S.first.child q then
-              RelaxedTerminalReaderCm.descendReader c₂ (.internal q s) (BitTape.Public.lookup q rest)
-              else .done .failed) := by
-        rw [hChildEq]
-        unfold RelaxedTerminalReaderCm.onceReader
-        have hRank :
-            (FairCursorLaw.mapped (SmallFactorFairBlocks.digit
-              ((ReachedStripDigit.population (c₁.job R m rest).s.q (c₁.job R m rest).s.M
-                (c₁.job R m rest).s.V (c₁.job R m rest).s.Q (c₁.job R m rest).s.r
-                (c₁.job R m rest).s.slope) - 1).size) Fin.val) =
-            (FairCursorLaw.mapped (SmallFactorFairBlocks.digit
-              ((ReachedStripDigit.population (c₂.job R m rest).s.q (c₂.job R m rest).s.M
-                (c₂.job R m rest).s.V (c₂.job R m rest).s.Q (c₂.job R m rest).s.r
-                (c₂.job R m rest).s.slope) - 1).size) Fin.val) := by
-          rw [hStrip]
-        congr 1
-        funext i
-        rw [hGotEq i]
-        split_ifs
-        · obtain ⟨hp, hy, hY, ha, hb, hv, hrm, hbs, hbd⟩ := hTaskFields i
-          unfold pointReader childrenReader
-          rw [hp, hy, hY, ha, hb, hv, hrm, hbs, hbd]
-        · rfl
-      have hRawEq : c₁.field.raw = c₂.field.raw := by
-        change FifthPrintedStoppedSource.rawFromInverse c₁.source.S.inverse N =
-          FifthPrintedStoppedSource.rawFromInverse c₂.source.S.inverse N
-        rw [hS]
-      have hAlgEq : c₁.field.alg = c₂.field.alg := by
-        change RoutedSourceTransaction.algebraicCap N c₁.source.S.inverse =
-          RoutedSourceTransaction.algebraicCap N c₂.source.S.inverse
-        rw [hS]
-      unfold RelaxedTerminalReaderCm.frameReader
-      rw [hOnceEq, hRawEq, hAlgEq]
+      have hBase : (c₁.job R m rest).params.base = (c₂.job R m rest).params.base := by
+        change c₁.source.S.base = c₂.source.S.base; rw [hS]
+      exact frame_congr_abs _ _ _ _ _ _ _ _ _ _ _ _ _ _ hChildEq
+        (once_congr_abs _ _ _ hStrip
+          (request_got_congr _ _ hStrip)
+          (request_task_congr _ _ _ hStrip rfl hRat rfl rfl hBase hBad hNormEq)
+          _ _ _ _ _)
+        hRawEq hAlgEq
 
 /-- Congruence of `WideReachedQueueBookCm.reader` across mounts with identical `(rational, S, Q, r, d, F, bad)`. -/
 theorem wideReachedQueueReader_congr {N : ℕ}
@@ -390,7 +448,7 @@ theorem wideMounted_reader_eq_concrete
     (ps : List ℕ) :
     WideReachedQueueBookCm.reader
       (WideDirectContextBlockCm.mounted (wideRates column margin)
-        (concreteWideInput pos hDegWide setupOut rowCount wideRaw hWideRaw)) ps =
+        (concreteWideInput pos hDegWide setupOut rowCount wideRaw hWideRaw)) ps ≍
     WideReachedQueueBookCm.reader
       (wideMountConcrete rh grh column margin (u * v)
         setupOut.wide.QWide setupOut.wide.rWide setupOut.wide.xsWide) ps := by
@@ -452,6 +510,7 @@ theorem wideMounted_reader_eq_concrete
             · simp only [ite_eq_right hC1] at hRun
               split_ifs at hRun
       rw [← hFin, hFeq, hXs']
+  apply heq_of_eq
   apply wideReachedQueueReader_congr
   · rfl
   · rfl
@@ -799,7 +858,7 @@ theorem stockAuxPlan_contiguous_bands
 /-- Explicit post-Stage-2 `mPrep` store constructed directly from `mRec`, `outPrelude'`, and
 `(completed, numbered)` via `CofinalOversampleMainTrimCm` + `CofinalHistoryResidentMountCm` +
 `CofinalHistoryJobsMountCm` + `CofinalWidePortsMountCm` + `CofinalPrepareReceiptsCm`! -/
-def mPrepExplicit {N : ℕ}
+@[expose] def mPrepExplicit {N : ℕ}
     (mRec : Store Tape Cell)
     (outPrelude : Store CofinalGroupedAndWideCm.Tape Cell)
     (q : ProbePlanNumbersCm.Query)
@@ -1648,7 +1707,7 @@ theorem mMix_erasure_and_keptBand {N : ℕ}
 
 /-- Unattached base query `qWideBase` whose `WideEnumeratedContextPlanCm.attach` is definitionally
 `splitQuery column privateRates margin N pos`! -/
-def qWideBase (column privateRates : Parameters) (_margin : ℚ) (N : ℕ) (pos : 0 < N) :
+@[expose] def qWideBase (column privateRates : Parameters) (_margin : ℚ) (N : ℕ) (pos : 0 < N) :
     ProbePlanNumbersCm.Query :=
   let base := CofinalCommonBaseCm.query column N pos
   PrivateThenSetupCm.withPrivate (privateQuery privateRates N pos) base.main.knobs
@@ -1658,13 +1717,13 @@ theorem attach_qWideBase_eq_splitQuery (column privateRates : Parameters) (margi
     (N : ℕ) (pos : 0 < N) :
     WideEnumeratedContextPlanCm.attach (qWideBase column privateRates margin N pos)
       (wideRates column margin) =
-      splitQuery column privateRates margin N pos := rfl
+      splitQuery column privateRates margin N pos := by rfl
 
 theorem wideSaved_qWideBase_eq_splitQuery (column privateRates : Parameters) (margin : ℚ)
     (N : ℕ) (pos : 0 < N) :
     WideEnumeratedContextWireCm.saved (qWideBase column privateRates margin N pos)
       (wideRates column margin) =
-      tape (ProbePlanNumbersCm.saved (splitQuery column privateRates margin N pos)) := rfl
+      tape (ProbePlanNumbersCm.saved (splitQuery column privateRates margin N pos)) := by rfl
 
 /-- Universal Stage-1 → Stage-2 preservation: for any non-Compact `p : CofinalMainSignedMountCm.Cofinal`
 other than `sourceDPort`, `mPrepExplicit` evaluates at `CofinalWinningDriverCm.mainPort (.inl (.inl p))`
@@ -2875,12 +2934,12 @@ theorem narrow_band_scales_eventual
 
 /-- Normalize `ReachedRow.work := 0` (leaving `index`, `row`, `answer`, `receipt`, `output`,
 `sparse`, `observed`, `PreTrimSource`, and `MainReceipt` 100% invariant!). -/
-def zeroWorkRow {N : ℕ} (r : ReachedRow N) : ReachedRow N :=
+@[expose] def zeroWorkRow {N : ℕ} (r : ReachedRow N) : ReachedRow N :=
   { r with work := 0 }
 
 /-- Deterministic reconstruction of `original` (`picked.map Prod.fst |>.map zeroWorkRow`) purely
 from `(rows, mainRecs)` — independent of Stage-2 coins and `ReachedRow.work`! -/
-def reconstructOriginal {N : ℕ} (rows : List (Row N)) (mainRecs : List (Record N)) :
+@[expose] def reconstructOriginal {N : ℕ} (rows : List (Row N)) (mainRecs : List (Record N)) :
     List (ReachedRow N) :=
   mainRecs.filterMap fun rec => (rows[rec.1]?).map fun row => ⟨rec.1, row, rec.2, 0⟩
 
@@ -2969,7 +3028,7 @@ theorem reconstructOriginal_eq_picked_zeroWork {N : ℕ}
       exact congrArg (zeroWorkRow r :: ·) (ih (fun x hx => hMem x (List.mem_cons_of_mem _ hx)))
   exact go (picked.map Prod.fst) hSubPicked
 
-def preTrimSource_map_zeroWorkRow {u v raw : ℕ} [Fact (2 < u)] [Fact (2 < v)]
+@[expose] def preTrimSource_map_zeroWorkRow {u v raw : ℕ} [Fact (2 < u)] [Fact (2 < v)]
     {ends : Fin raw → Classes u v} {startClass : Classes u v}
     {t : Fibre startClass ends} {base cap : ℕ} {ss : List (ReachedRow (u * v))}
     (src : Wave3GConcreteTrimmedAlignmentCm.PreTrimSource t base cap ss) :

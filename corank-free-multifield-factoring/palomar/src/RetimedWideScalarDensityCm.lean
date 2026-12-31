@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideScalarBoxCm
+module
+
+public import RetimedWideScalarBoxCm
+
+@[expose] public section
 
 /-! Convert the RH density on floored endpoints to the exact
 real-endpoint density used by the physical progression estimate. -/

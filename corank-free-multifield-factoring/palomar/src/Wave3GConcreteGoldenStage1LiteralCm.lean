@@ -1,6 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1LitBaseCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage1LitBaseCm
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GConcreteGoldenStage1Cm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalNativePrivateLandingCm
+import all AddressPoolCm
+public import FreshAuxAfterMainCm
+
+@[expose] public section
 
 /-! Master Stage-1 literal characterization theorem `st1_literal_rows_and_key`:
 re-exports `Wave3GConcreteGoldenStage1LitBaseCm` in `namespace Wave3GConcreteGoldenStage1LiteralCm`
@@ -53,18 +64,17 @@ open Wave3GConcreteGoldenStage2InstCm (treeIO_tape_inj)
 open Wave3GConcreteGoldenStage4ExecPackCm (projectedPayload)
 open private stage1_main_budgets_auto stage1_grp_budgets_auto stage1_wide_budgets_auto
   from Wave3GConcreteGoldenStage1Cm
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalNativePrivateLandingCm (preludeStart groupedStart firstStart firstRest groupedRest preludeRest)
 open private flag live stop from AddressPoolCm
-open private restore from FreshAuxAfterMainCm
+open FreshAuxAfterMainCm (restore)
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 set_option linter.style.haveILetI false
 

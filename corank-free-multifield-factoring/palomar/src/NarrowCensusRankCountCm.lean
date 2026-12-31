@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowRationalCapCm
-import NarrowCarrierRankWalkCm
+module
+
+public import NarrowRationalCapCm
+public import NarrowCarrierRankWalkCm
+
+@[expose] public section
 
 /-! Charge each accepted rank to one distinct point of the paid
 smooth rational carrier. Padded rank entries contribute nothing. -/

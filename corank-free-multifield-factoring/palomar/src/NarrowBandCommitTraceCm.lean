@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowTargetBandCommitCm
-import NarrowBandDenseCommitCm
+module
+
+public import NarrowTargetBandCommitCm
+public import NarrowBandDenseCommitCm
+
+@[expose] public section
 
 /-! Build the native commit trace from the actual selected pair or
 empty reply at each deduplicated target ticket. -/

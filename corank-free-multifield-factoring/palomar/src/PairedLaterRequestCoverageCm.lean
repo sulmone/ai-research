@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedRuntimeBandQueueCm
+module
+
+public import PairedRuntimeBandQueueCm
+
+@[expose] public section
 
 /-! When the later-band latch clears, every in-band prime extracted
 from a previous reached archive has a matching paired certificate. -/

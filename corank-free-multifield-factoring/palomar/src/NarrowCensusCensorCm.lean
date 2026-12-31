@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GroupedAuxFairCm
+module
+
+public import GroupedAuxFairCm
+
+@[expose] public section
 
 /-! Apply census limits to the address before drawing any coefficients.
 An address that survives keeps its original conditional coefficient law. -/

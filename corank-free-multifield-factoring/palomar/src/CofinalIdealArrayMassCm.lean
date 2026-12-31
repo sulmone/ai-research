@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealGenusFloorCm
-import ReachedTenArrayCleanCm
+module
+
+public import CofinalIdealGenusFloorCm
+public import ReachedTenArrayCleanCm
+
+@[expose] public section
 
 /-! Express the checked clean-field floor on the ideal plan's exact
 shared class, raw class array and finite public word. -/

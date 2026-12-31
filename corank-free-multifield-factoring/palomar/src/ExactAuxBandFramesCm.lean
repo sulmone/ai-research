@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScaleBandPlanCm
-import ExactAuxDegreeMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ScaleBandPlanCm
+public import ExactAuxDegreeMountCm
+public import Batteries.Tactic.OpenPrivate
+import all ScaleBandPlanCm
+public import ScaleBandJobCm
+import all ScaleBandJobCm
+
+public section
 
 /-! Compile scheduled band frames using the exact auxiliary field height
 on the numeric tape. Cutoff rates come from the same saved plan. -/
@@ -20,15 +27,15 @@ open private width_entry from ScaleBandPlanCm
 set_option maxRecDepth 30000
 set_option maxHeartbeats 4900000
 
-def job (q : Query) (h : ℕ) (a : Spec) : Job :=
+@[expose] def job (q : Query) (h : ℕ) (a : Spec) : Job :=
   let old := ScaleBandJobCm.job q a
   { old with band := { old.band with height := h } }
 
-def jobs (q : Query) (h : ℕ) (xs : List Spec) := xs.map (job q h)
+@[expose] def jobs (q : Query) (h : ℕ) (xs : List Spec) := xs.map (job q h)
 
-def result (q : Query) (h : ℕ) (a : Spec) := RuntimeBandJobFramesCm.Job.tree (job q h a)
+@[expose] def result (q : Query) (h : ℕ) (a : Spec) := RuntimeBandJobFramesCm.Job.tree (job q h a)
 
-def geometry (q : Query) (h : ℕ) := T.pair (num q.N) (num h)
+@[expose] def geometry (q : Query) (h : ℕ) := T.pair (num q.N) (num h)
 
 theorem one (q : Query) (h : ℕ) (a : Spec) (outer : T) :
     Within body (.pair (.pair (geometry q h) a.tree) outer) (result q h a) (budget (room (q,a))) := by
@@ -49,9 +56,9 @@ theorem one (q : Query) (h : ℕ) (a : Spec) (outer : T) :
   have window := geom.mk (source.mk (bulk.mk (rational.mk (alo.mk (ahi.mk (base.mk flag))))))
   exact ((lo.mk hi).mk window).mono (by unfold budget; omega)
 
-def input (q : Query) (xs : List Spec) := T.pair (ExactAuxDegreeMountCm.packet q) (ScaleBandPlanCm.specs xs)
+@[expose] def input (q : Query) (xs : List Spec) := T.pair (ExactAuxDegreeMountCm.packet q) (ScaleBandPlanCm.specs xs)
 
-def output (q : Query) (xs : List Spec) : T :=
+@[expose] def output (q : Query) (xs : List Spec) : T :=
   .pair (num q.N) (T.pair (ExactAuxDegreeMountCm.packet q)
     (RunBandPlanCm.jobs (jobs q (ExactAuxDegreeMountCm.height q) xs)))
 
@@ -62,7 +69,7 @@ private def allFrames : T :=
   (header.fst.mk (header.mk rows)).mk (.literal (.bit false))
 
 def program : T := .pair allFrames .nil
-def visits (q : Query) (xs : List Spec) := xs.length * (ScaleBandPlanCm.itemBound q xs + 32) + 80
+@[expose] def visits (q : Query) (xs : List Spec) := xs.length * (ScaleBandPlanCm.itemBound q xs + 32) + 80
 
 private theorem list_eq (q : Query) (h : ℕ) (xs : List Spec) : packList (xs.map (result q h)) = RunBandPlanCm.jobs (jobs q h xs) := by
   unfold jobs

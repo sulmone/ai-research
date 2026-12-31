@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedPrefixSolveCm
-import TreeNumericPortCm
+module
+
+public import CorrectedPrefixSolveCm
+public import TreeNumericPortCm
+
+public section
 
 /-! The reached survey and dense dictionary supply the solver
 dimensions. Convert their tapes to the literal solver input. -/
@@ -14,15 +18,15 @@ open scoped Classical
 abbrev Base := CorrectedPrefixSolveCm.Tape
 abbrev Tape := Base ⊕ Fin 3
 
-def bank (base : Store Base Cell) (widthBin : List Cell) : Store Tape Cell
+@[expose] def bank (base : Store Base Cell) (widthBin : List Cell) : Store Tape Cell
   | .inl i => base i
   | .inr i => if i = 2 then widthBin else []
 
-def survey : Base := .inl (.inl (.inr ()))
-def header : Base := .inl (.inl (.inl none))
-def count : Base := .inl (.inl (.inl (some .count)))
+@[expose] def survey : Base := .inl (.inl (.inr ()))
+@[expose] def header : Base := .inl (.inl (.inl none))
+@[expose] def count : Base := .inl (.inl (.inl (some .count)))
 
-def control (i : Pipeline.Extra) : Base := .inl (.inr (.inr i))
+@[expose] def control (i : Pipeline.Extra) : Base := .inl (.inr (.inr i))
 
 private def rowPort : Pair.Port → Tape
   | .x => .inl survey
@@ -78,21 +82,21 @@ private def expandWidth := tallyLink.subcall Expand.block
 
 def block := (((extractRows.seq extractWidth).seq expandCols).seq expandWidth)
 
-def archive (a : Survey.Before.Info) (cols : ℕ) (forward backward : List Cell) :
+@[expose] def archive (a : Survey.Before.Info) (cols : ℕ) (forward backward : List Cell) :
     Store CorrectedPrivateSurveyCm.Tape Cell :=
   CorrectedPrivateSurveyCm.bank (TreeIO.tape a.h)
     (MaterializedRecordEncoder.bank (TreeIO.tape (num a.u)) forward backward (Compact.bin cols))
 
-def stage (a : Survey.Before.Info) (cols retained : ℕ) (forward backward : List Cell)
+@[expose] def stage (a : Survey.Before.Info) (cols retained : ℕ) (forward backward : List Cell)
     (m n w : ℕ) (widthBin : List Cell) : Store Tape Cell :=
   bank (CorrectedPrefixSolveCm.bank (archive a cols forward backward)
     (Mark.raw m n w 0 []) (Compact.bin retained) []) widthBin
 
-def readerPrice (first : Bool) (x : T) (n : ℕ) :=
+@[expose] def readerPrice (first : Bool) (x : T) (n : ℕ) :=
   Pair.cost (TreeIO.token x) 0
     (BitZGate.fuel (TreeNumericPortCm.code first) (TreeIO.token x) 0 (TreeNumericPortCm.visits x)) n 0
 
-def price (a : Survey.Before.Info) (cols : ℕ) :=
+@[expose] def price (a : Survey.Before.Info) (cols : ℕ) :=
   readerPrice true a.h a.i + 1 + readerPrice false (num a.u) a.u +
     1 + Expand.price cols.size cols + 1 + Expand.price a.u.size a.u
 

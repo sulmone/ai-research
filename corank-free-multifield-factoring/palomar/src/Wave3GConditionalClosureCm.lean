@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GFloorDataCm
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopCm
+module
+
+public import Wave3GFloorDataCm
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopCm
+
+@[expose] public section
 
 /-! Phase B closure: end-to-end conditional Coppersmith theorem
 (`RiemannHypothesis -> PaperTheorem.PrimitiveDirichletGRH -> ChallengeShapeAudit.CoppersmithGoal`). -/

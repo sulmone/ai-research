@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Non-Maximal Quadratic-Order `2`-Torsion Switch & Multi-Slot Coin-Parity Theorem

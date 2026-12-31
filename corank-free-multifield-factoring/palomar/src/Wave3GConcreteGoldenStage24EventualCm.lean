@@ -1,11 +1,23 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1BridgeCm
-import Wave3GConcreteGoldenFibreMemberCm
-import MainMarkedLevelGeometryCm
-import CofinalOddIndexedColumnRunCm
-import Wave3GConcreteNarrowAndSparseClosedCm
-import Wave3GConcretePrivMaxRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage1BridgeCm
+public import Wave3GConcreteGoldenFibreMemberCm
+public import MainMarkedLevelGeometryCm
+public import CofinalOddIndexedColumnRunCm
+public import Wave3GConcreteNarrowAndSparseClosedCm
+public import Wave3GConcretePrivMaxRateCm
+public import Batteries.Tactic.OpenPrivate
+public import MainLevelTapeNumbersCm
+import all MainLevelTapeNumbersCm
+public import BitAuxiliaryNumberSchedule
+import all BitAuxiliaryNumberSchedule
+public import ScheduledPrivateDivisorReturnCm
+import all ScheduledPrivateDivisorReturnCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all CofinalTypedTerminalAtomCm
+
+public section
 
 /-! Eventual arithmetic, geometry, early-bill, and Stage-4 quota discharges for `MasterCloseCm`:
 
@@ -70,7 +82,7 @@ open scoped Classical Topology
 
 set_option autoImplicit false
 set_option maxRecDepth 35000
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 125000
 set_option linter.style.haveILetI false
 
@@ -128,8 +140,8 @@ private theorem H_mul_le_size_eventual (K : ℝ) (hK : 1 ≤ K) :
 
 private theorem timeBits_le_div100_eventual :
     ∀ᶠ N : ℕ in atTop, 100 * (FifthWindowCase.timeBits N + 1) ≤ N.size := by
-  have hU := (LatePrivateCutoffs.units_limit (by norm_num : (0 : ℝ) < 1)).eventually
-    (Iio_mem_nhds (by norm_num : (1 : ℝ) < 2))
+  have hU := (LatePrivateCutoffs.units_limit (c := (1 : ℚ)) (by norm_num : (0 : ℝ) < ((1 : ℚ) : ℝ))).eventually
+    (Iio_mem_nhds (by norm_num : ((1 : ℚ) : ℝ) < 2))
   filter_upwards [hU, FifthOwnRationalPopulation.timeTop.eventually_gt_atTop 0,
     H_mul_le_size_eventual 800 (by norm_num), eventually_ge_atTop (2 ^ 200 : ℕ)] with N hU1 hHpos hKH hBig
   have hLogU : Real.log (LatePrivateCutoffs.units 1 N : ℝ) < 2 * IntegerInputScales.H N :=
@@ -450,7 +462,7 @@ theorem stage2_mainOrigin_geometry_eventual
 /-- One-line wrapper constructing `ConcreteMainOriginCert` directly from `Stage1BridgeData` +
 `stage2_mainOrigin_geometry_eventual` + Stage-2 `completed`/`numbered`/`hPaid`, with ZERO manual
 `V` / `hFloorCut` / `hTopV` / `hLaterV` / `hFloorV` / `hSame*` obligations! -/
-def concreteMainOriginCert_of_stage12
+@[expose] def concreteMainOriginCert_of_stage12
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {column privateRates : Parameters} {margin : ℚ} {k : ℕ}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusFieldsCm
+module
+
+public import NarrowCensusFieldsCm
+
+@[expose] public section
 
 /-! Specialize the repeated census scan to actual coefficient field
 requests at the same Brown strip and exact stored ranks. -/

@@ -1,9 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainChildIterationActualCm
-import CofinalMainTotalSampleSettingCm
-import MainMarkedRegularNumeralsCm
-import BitAdmissible
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainChildIterationActualCm
+public import CofinalMainTotalSampleSettingCm
+public import MainMarkedRegularNumeralsCm
+public import BitAdmissible
+public import Batteries.Tactic.OpenPrivate
+import all BitAdmissible
+import all MainRetimedPlanRateCm
+import all MainHybridLevelGapCm
+import all MainMarkedLevelGeometryCm
+import all MainRetimedCutRecurrenceCm
+
+@[expose] public section
 
 /-! The admissible core branch and the reached basis supply the
 exact arithmetic ranges and total setting input of the native

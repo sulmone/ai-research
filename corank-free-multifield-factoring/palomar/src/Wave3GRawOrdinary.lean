@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NativeAuxiliarySamplerLaw
-import AuxiliaryFiniteTransfer
-import SharedRootDrawCm
+module
+
+public import NativeAuxiliarySamplerLaw
+public import AuxiliaryFiniteTransfer
+public import SharedRootDrawCm
+import all NativeAuxiliarySamplerLaw
+import all AuxiliaryFiniteTransfer
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GRawOrdinary

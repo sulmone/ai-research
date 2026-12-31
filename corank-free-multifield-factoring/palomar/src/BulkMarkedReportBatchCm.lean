@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMarkedRadixEmitCm
+module
+
+public import BulkMarkedRadixEmitCm
+import all BandShellRequestsCm
+import all Wave3GCRTParityRow
+
+public section
 
 /-! Extract the actual shell labels from one completed ordinary bulk
 report and emit its bounded radix records. Iteration over the whole
@@ -21,13 +27,13 @@ structure Report where
   width : ℕ
   fit : ∀ l∈labels shell, BulkMarkedDictionaryCm.key l<2^width
 
-def item (r : Report) (l : Label) (mem : l∈labels r.shell) : Job :=
+@[expose] def item (r : Report) (l : Label) (mem : l∈labels r.shell) : Job :=
   ⟨r.shell.archive,l,r.shell.lower,r.width,r.fit l mem⟩
 
-def jobs (r : Report) := (labels r.shell).attach.map (fun a=>item r a.1 a.2)
-def context (r : Report) : T := .pair r.shell.archive.tree (.pair (num r.shell.lower) (num r.width))
-def input (r : Report) := BandShellRequestsCm.input r.shell
-def output (r : Report) := (jobs r).flatMap BulkMarkedRadixEmitCm.output
+@[expose] def jobs (r : Report) := (labels r.shell).attach.map (fun a=>item r a.1 a.2)
+@[expose] def context (r : Report) : T := .pair r.shell.archive.tree (.pair (num r.shell.lower) (num r.width))
+@[expose] def input (r : Report) := BandShellRequestsCm.input r.shell
+@[expose] def output (r : Report) := (jobs r).flatMap BulkMarkedRadixEmitCm.output
 
 private def append (a b : T) :=
   let rev := T.literal (.pair Packing.rev .nil)

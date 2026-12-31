@@ -1,10 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ParsevalPrimeStrip
-import NativePrimeTwistConstant
-import Mathlib.NumberTheory.LSeries.Nonvanishing
-import OriginalSmoothRationalGrid
-import GaussianFibres
-import PhysicalSmoothSieve
+module
+
+public import ParsevalPrimeStrip
+public import NativePrimeTwistConstant
+public import Mathlib.NumberTheory.LSeries.Nonvanishing
+public import OriginalSmoothRationalGrid
+public import GaussianFibres
+public import PhysicalSmoothSieve
+import all NativePrimeTwistConstant
+import all OriginalSmoothRationalGrid
+import all GaussianFibres
+import all PhysicalSmoothSieve
+
+@[expose] public section
 
 /-! Finite source-to-bulk counting and the available character-prefix estimate.
 The slope count uses variance and source occupancy as separate premises. -/
@@ -318,6 +326,7 @@ theorem ordinary_smooth_window_divisor (rh : RiemannHypothesis) :
   have hB : 0 < B := hMass
   have hf : 0 ≤ f := Real.rpow_nonneg (Nat.cast_nonneg _) _
   change |((ScalarPopulations.segment y x len a).card : ℝ) - B*f| ≤ B*f*PhysicalSmoothWindow.precision u at hNum
+  rw [Nat.cast_one] at hDen
   change |((ScalarPopulations.segment y x len 1).card : ℝ) - B*(1 : ℝ)^(-β)| ≤ B*(1 : ℝ)^(-β)*PhysicalSmoothWindow.precision u at hDen
   simp only [Real.one_rpow, mul_one] at hDen
   have smallB := mul_le_mul_of_nonneg_left hErr hB.le

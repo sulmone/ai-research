@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SharedRootDrawCm
-import BitNumericalRationalSetup
-import RoughReachedSetupData
+module
+
+public import SharedRootDrawCm
+public import BitNumericalRationalSetup
+public import RoughReachedSetupData
+import all BitNumericalRationalSetup
+import all RoughReachedSetupData
+
+@[expose] public section
 
 namespace Wave3FFreshAddress
 

@@ -1,7 +1,13 @@
-import LedgerBatchFeed
-import MultiFieldSparseTrial
-import BitTapePreHitMainMark
-import BitTapePickPattern
+module
+
+public import LedgerBatchFeed
+public import MultiFieldSparseTrial
+public import BitTapePreHitMainMark
+public import BitTapePickPattern
+import all BitTapePreHitMainMark
+import all BitTapePickPattern
+
+public section
 
 /-! The materialized relation ledger is physically encoded and passed to
 Brown's sampled marked Wiedemann trial. The trial reads the emitted tape. -/
@@ -14,7 +20,7 @@ noncomputable section
 
 abbrev Tape := Option MaterializedRecordEncoder.Tape ⊕ Pipeline.Stack
 
-def bank (ledger : List Cell) (sparse : Store MaterializedRecordEncoder.Tape Cell)
+@[expose] def bank (ledger : List Cell) (sparse : Store MaterializedRecordEncoder.Tape Cell)
     (trial : Store Pipeline.Stack Cell) : Store Tape Cell :=
   Sum.elim (LedgerBatchFeed.store ledger sparse) trial
 
@@ -125,7 +131,7 @@ theorem incidence_support (rows : List (List ℕ)) :
 
 /-- The solver's precise matrix on the decoded ledger. Empty rows remain
 in its row index, and the columns are the ranked distinct keys. -/
-def rowMount (rows : List (List ℕ)) :=
+@[expose] def rowMount (rows : List (List ℕ)) :=
   BitSparseLiveReserve.fromSupports (LatePublicSparseErasure.supports id rows rows.length)
 
 private theorem rowProper (rows : List (List ℕ)) (sorted : ∀ row ∈ rows, row.Pairwise (· < ·)) :

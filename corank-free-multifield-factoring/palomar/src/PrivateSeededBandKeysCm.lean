@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateSeededRuntimeBandCm
-import CompletedBandKeyQueueCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateSeededRuntimeBandCm
+public import CompletedBandKeyQueueCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateSeededRuntimeBandCm
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+
+public section
 
 /-! Run the actual private-seeded first band with success-key logging.
 The normal later-band controller then inherits its reached frontier. -/
@@ -19,7 +26,8 @@ open BandDemandTargetMountCm (keys)
 open PrivateSeededRuntimeBandCm (seeds demandStamp)
 open private runtimeLink bandLink seedLink issue routed
   from PrivateSeededRuntimeBandCm
-open private loaded rolled rolledFee roll from CorrectedRuntimeBandQueueCm
+open CorrectedRuntimeBandQueueCm (rolledFee)
+open private loaded rolled roll from CorrectedRuntimeBandQueueCm
 
 set_option maxHeartbeats 4200000
 set_option maxRecDepth 34000
@@ -28,7 +36,7 @@ abbrev Seed := CappedPrivateFirstBandCm.Port
 abbrev Base := PrivateSeededRuntimeBandCm.Port
 abbrev Port := Base ⊕ Unit
 
-def bank (base : Store Base Cell) (successKeys : List Cell) : Store Port Cell :=
+@[expose] def bank (base : Store Base Cell) (successKeys : List Cell) : Store Port Cell :=
   Sum.elim base (fun _ => successKeys)
 
 private def baseLink : Link Base Port where
@@ -69,7 +77,7 @@ private def active (c : Store AnchorBandBody.Tape Cell) (s : Store FreshSetupEnt
     (CorrectedLedgerNextBandCm.bank (CorrectedBandTargetQueueCm.input s is [] []) next [])
     (schedule js) [.mark] hist prov
 
-def firstFee {N : ℕ} (j : Job) (xs : List (Record N)) (rows : List Public) (charged : ℕ) :=
+@[expose] def firstFee {N : ℕ} (j : Job) (xs : List (Record N)) (rows : List Public) (charged : ℕ) :=
   let rs := seeds j xs
   let w := AnchorBandBody.codeWidth rs
   readFee j + 1 + PrivateSeededRuntimeBandCm.issueFee j xs + 1 + BandDemandTargetMountCm.price j.band rs + 1 +

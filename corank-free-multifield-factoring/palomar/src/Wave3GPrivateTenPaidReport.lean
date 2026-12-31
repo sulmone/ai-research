@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenArray
-import LatePrivateReports
-import BitGenusVerifiedHandoff
+module
+
+public import Wave3GPrivateTenArray
+public import LatePrivateReports
+public import BitGenusVerifiedHandoff
+import all LatePrivateReports
+import all BitGenusVerifiedHandoff
+import all Wave3GPrivateTenCutoffs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenPaidReport

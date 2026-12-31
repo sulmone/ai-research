@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeMergeTransfer
-import BitTapeSweep
+module
+
+public import BitTapeMergeTransfer
+public import BitTapeSweep
+import all BitTapeMergeTransfer
+import all BitTapeSweep
+
+public section
 
 /-! Compare the next successful label ticket with the current source
 fence. Restore both native records and expose only the strict hit bit. -/
@@ -17,7 +23,7 @@ private inductive PC
   | start | scan (q : Order) | rewindFence | rewindReply | done
   deriving Fintype, DecidableEq
 
-def active (q : Order) (prior : List Cell) :=
+@[expose] def active (q : Order) (prior : List Cell) :=
   match q with | .higher=>Cell.mark::prior | _=>prior
 
 private def publish (q : Order) : Cmd Cell :=
@@ -84,7 +90,7 @@ private theorem restoreReply (e x a b o y : List Cell) :
       using step.trans (ih (z::x))
 
 def block := (Sweep.identity Stack).call rule .start .done (fun _=>rfl)
-def flag (i j : ℕ) : List Cell := if j<i then [.mark] else []
+@[expose] def flag (i j : ℕ) : List Cell := if j<i then [.mark] else []
 
 theorem compare {i j w : ℕ} (fitFence : i<2^w) (fitReply : j<2^w)
     (a b : List Bool) (e x : List Cell) :

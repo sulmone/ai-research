@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenPaidScan
+module
+
+public import Wave3GPrivateTenPaidScan
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenPaidTape

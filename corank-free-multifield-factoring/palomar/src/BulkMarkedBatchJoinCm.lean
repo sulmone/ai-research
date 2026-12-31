@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMarkedReportBatchCm
+module
+
+public import BulkMarkedReportBatchCm
+
+public section
 
 /-! Join the emitted bulk copies to source labels on the actual
 record tape. Keep original label tickets in the reply. -/
@@ -17,9 +21,9 @@ open SparseSequentialJoin (attach)
 set_option maxRecDepth 33000
 set_option maxHeartbeats 5100000
 
-def entry (j : Job) : Entry := ⟨j.tag,j.marked,rfl,rfl,rfl,rfl⟩
-def active (js : List Job) := (js.filter Job.good).map entry
-def entries (rs : List Report) := rs.flatMap (fun r=>active (BulkMarkedReportBatchCm.jobs r))
+@[expose] def entry (j : Job) : Entry := ⟨j.tag,j.marked,rfl,rfl,rfl,rfl⟩
+@[expose] def active (js : List Job) := (js.filter Job.good).map entry
+@[expose] def entries (rs : List Report) := rs.flatMap (fun r=>active (BulkMarkedReportBatchCm.jobs r))
 
 private theorem encoded (js : List Job) (w : ℕ) (fits : ∀ j∈js,j.width=w) :
     js.flatMap BulkMarkedRadixEmitCm.output = BitTape.input w (BulkMarkedRadixCm.rows (active js)) := by
@@ -49,12 +53,12 @@ theorem records (rs : List Report) (w : ℕ) (fits : ∀ r∈rs,r.width=w) :
 
 abbrev Tape := Walk.Port ⊕ BulkMarkedRadixCm.Tape
 
-def bank (a : Store Walk.Port Cell) (b : Store BulkMarkedRadixCm.Tape Cell) : Store Tape Cell :=
+@[expose] def bank (a : Store Walk.Port Cell) (b : Store BulkMarkedRadixCm.Tape Cell) : Store Tape Cell :=
   Sum.elim a b
 
 private def emit := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 
-def joinPort : BulkMarkedRadixCm.Tape → Tape
+@[expose] def joinPort : BulkMarkedRadixCm.Tape → Tape
   | .inl .values => .inl .src
   | i => .inr i
 
@@ -73,9 +77,9 @@ private def join := injection joinPort (fun i j eq=>Option.some.inj ((inverts i)
 
 def block := (emit.subcall BulkMarkedReportBatchCm.block).seq (join.subcall BulkMarkedRadixCm.block)
 
-def valuePort : Tape := .inl .src
-def requestPort : Tape := .inr (.inl .edges)
-def resultPort : Tape := .inr (.inl .result)
+@[expose] def valuePort : Tape := .inl .src
+@[expose] def requestPort : Tape := .inr (.inl .edges)
+@[expose] def resultPort : Tape := .inr (.inl .result)
 
 private def ledger (w : ℕ) (ls : List Label) : Store BulkMarkedRadixCm.Tape Cell :=
   BulkMarkedRadixCm.bank (Lookup.store (Lookup.requests w (BulkMarkedRadixCm.keys ls).zipIdx) [] []) [] []
@@ -83,7 +87,7 @@ private def ledger (w : ℕ) (ls : List Label) : Store BulkMarkedRadixCm.Tape Ce
 def start (w : ℕ) (rs : List Report) (ls : List Label) : Store Tape Cell :=
   bank (Walk.place (batch BulkMarkedReportBatchCm.input rs) (num w) []) (ledger w ls)
 
-def done (w : ℕ) (rs : List Report) (ls : List Label) : Store Tape Cell :=
+@[expose] def done (w : ℕ) (rs : List Report) (ls : List Label) : Store Tape Cell :=
   bank (Walk.place (BitTape.output w (BulkMarkedRadixCm.table w (entries rs))) (num w) [])
     (fun i=>if i=.inl .values then [] else BulkMarkedRadixCm.done w (entries rs) ls i)
 

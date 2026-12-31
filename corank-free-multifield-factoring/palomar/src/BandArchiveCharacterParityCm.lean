@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandArchiveIdealParityCm
-import Wave3GCompactProbeBook
-import BitYFlagPower
+module
+
+public import BandArchiveIdealParityCm
+public import Wave3GCompactProbeBook
+public import BitYFlagPower
+import all BitYFlagPower
+
+public section
 
 /-! Read the resident field's compact probe vector and evaluate every
 actual Brown character at the archived point. Feed those field-tagged
@@ -33,20 +38,20 @@ structure Request where
   field : FieldSlot slots
   sameField : archive.field = slotID field
 
-noncomputable def Request.count (r : Request) := NativeProbeIdealField.count (r.fields r.field)
+@[expose] noncomputable def Request.count (r : Request) := NativeProbeIdealField.count (r.fields r.field)
 
-noncomputable def input (r : Request) : T :=
+@[expose] noncomputable def input (r : Request) : T :=
   .pair r.archive.tree
     (.pair (Wave3GCompactProbeBook.packed r.fields r.probes) (num r.count))
 
-noncomputable def prime (r : Request) (j : Fin r.count) : ℕ := (r.probes r.field j).val.p
-noncomputable def root (r : Request) (j : Fin r.count) : ZMod (prime r j) := (r.probes r.field j).val.r
+@[expose] noncomputable def prime (r : Request) (j : Fin r.count) : ℕ := (r.probes r.field j).val.p
+@[expose] noncomputable def root (r : Request) (j : Fin r.count) : ZMod (prime r j) := (r.probes r.field j).val.r
 
-noncomputable def value (r : Request) (j : Fin r.count) : ZMod 2 :=
+@[expose] noncomputable def value (r : Request) (j : Fin r.count) : ZMod 2 :=
   if LiteralPublicFlags.probeBit ((r.archive.point.1 : ZMod (prime r j)) -
       (r.archive.point.2 : ZMod (prime r j)) * root r j) then 1 else 0
 
-noncomputable def characters (r : Request) : List (Entry Column) :=
+@[expose] noncomputable def characters (r : Request) : List (Entry Column) :=
   List.ofFn fun j => (.character r.archive.field j.val, value r j)
 
 theorem field_tags (r : Request) : ∀ c ∈ characters r, ∃ j, c.1 = .character r.archive.field j := by
@@ -63,12 +68,12 @@ theorem character_negative (r : Request) (j : Fin r.count)
   unfold value
   split <;> simp_all
 
-noncomputable def room (r : Request) :=
+@[expose] noncomputable def room (r : Request) :=
   r.archive.field.size + r.archive.point.1.size + r.archive.point.2.size +
     r.slots + r.count + (List.ofFn fun j => (prime r j).size).sum + 1
 
 /-- Slot-independent room for the post-selection parity evaluation (`Rate 0`, zero `r.slots`). -/
-noncomputable def selectedRoom (r : Request) : ℕ :=
+@[expose] noncomputable def selectedRoom (r : Request) : ℕ :=
   r.archive.field.size + r.archive.point.1.size + r.archive.point.2.size +
     r.count + (List.ofFn fun j => (prime r j).size).sum + 1
 
@@ -113,7 +118,7 @@ private theorem vectorFast : Fast input room fieldVector :=
 noncomputable def selectedInput (r : Request) : T :=
   .pair r.archive.tree (.pair (fieldVector r) (num r.count))
 
-private theorem selectedFast : Fast input room selectedInput :=
+theorem selectedFast : Fast input room selectedInput :=
   archiveFast.pair (vectorFast.pair countFast.fast)
 
 /-! ### Explicit Linear-Access Field Vector Selection (`selectExplicit`) -/
@@ -163,7 +168,7 @@ private theorem vectorExplicit_counted (r : Request) (environment : T) :
 private def selectExplicit : T :=
   T.arg.fst.mk (vectorExplicit.mk T.arg.snd.snd)
 
-noncomputable def selectExplicitFee (r : Request) : ℕ :=
+@[expose] noncomputable def selectExplicitFee (r : Request) : ℕ :=
   access r.slots + 15 * r.archive.field.size + 65
 
 private theorem selectExplicit_counted (r : Request) (environment : T) :
@@ -236,13 +241,13 @@ private theorem charsFast :
   exact BitYFlag.item (BitYFlag.pairing (.const 2) (BitYFlag.pairing field indexedNumber))
     (BitYFlag.digit (BitYFlag.test indexedModulus indexedRoot a b))
 
-noncomputable def prepared (r : Request) : BandArchiveIdealParityCm.Request := ⟨r.archive, characters r⟩
+@[expose] noncomputable def prepared (r : Request) : BandArchiveIdealParityCm.Request := ⟨r.archive, characters r⟩
 
 theorem prepareSelected :
     Fast selectedInput selectedRoom (fun r => BandArchiveIdealParityCm.input (prepared r)) :=
   selectedArchive.pair charsFast
 
-noncomputable def selectProgram : T := BitYSeed.body selectedFast
+@[expose] noncomputable def selectProgram : T := BitYSeed.body selectedFast
 
 /-- The field selector runs once per entered archive, before iterating
 over the selected compact vector. -/
@@ -254,7 +259,7 @@ theorem select_counted (r : Request) (environment : T) :
 noncomputable def prepareProgram : T :=
   .app (.lam (BitYSeed.body prepareSelected)) selectExplicit
 
-noncomputable def prepareFee (r : Request) :=
+@[expose] noncomputable def prepareFee (r : Request) :=
   selectExplicitFee r + (selectedRoom r + 2) ^ BitYSeed.exp prepareSelected + 5
 
 theorem prepareFee_le (r : Request) :
@@ -275,9 +280,9 @@ theorem prepare_counted (r : Request) (environment : T) :
 noncomputable def treeProgram : T :=
   .app (.lam BandArchiveIdealParityCm.treeProgram) prepareProgram
 
-noncomputable def visits (r : Request) := prepareFee r + BandArchiveIdealParityCm.visits (prepared r) + 2
+@[expose] noncomputable def visits (r : Request) := prepareFee r + BandArchiveIdealParityCm.visits (prepared r) + 2
 
-noncomputable def row (r : Request) : List ℕ :=
+@[expose] noncomputable def row (r : Request) : List ℕ :=
   BandArchiveRationalParityCm.codes (BandArchiveIdealParityCm.prepared (prepared r))
 
 theorem counted (r : Request) (env : T) :

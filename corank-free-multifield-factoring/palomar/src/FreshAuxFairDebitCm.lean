@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GFixedPrefix
+module
+
+public import Wave3GFixedPrefix
+
+@[expose] public section
 
 /-! Charge the union of all target misses on the physical fresh-pool
 reader. All targets may use the same sampled field sequence. -/

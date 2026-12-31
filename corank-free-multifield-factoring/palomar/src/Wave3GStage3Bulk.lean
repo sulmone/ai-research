@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GActualBulkTail
-import Wave3GBulkBase
-import Wave3GBulkTags
-import Wave3GRationalGuardRate
+module
+
+public import Wave3GActualBulkTail
+public import Wave3GBulkBase
+public import Wave3GBulkTags
+public import Wave3GRationalGuardRate
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GStage3Bulk

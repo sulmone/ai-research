@@ -1,7 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedRationalViewCm
-import ReachedRationalPortCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedRationalViewCm
+public import ReachedRationalPortCm
+public import Batteries.Tactic.OpenPrivate
+public import ReachedSignedEvaluatorCm
+import all LedgerSelectedRowsCm
+import all ReachedSignedEvaluatorCm
+import all ReachedSignedViewRowCm
+import all PrivateRadixCompletionCm
+import all CappedPrivateFirstBandCm
+import all MainTerminalSurveyFormatCm
+
+public section
 
 /-! Run the signed rational fold with the view built from the actual
 post-peel rows, the reached mixed family and the canonical sparse reply. -/
@@ -13,7 +24,7 @@ open MainInternalChildLoop (Outcome)
 open NativeMixedLedger (Family)
 open BitPublicRationalReserve (exponentMass)
 open BitPublicBackendClock (keyWidths)
-open private arithmeticBank from ReachedSignedEvaluatorCm
+open ReachedSignedEvaluatorCm (arithmeticBank)
 open scoped Classical
 
 set_option maxRecDepth 35500
@@ -26,13 +37,13 @@ abbrev Tape := View ⊕ Evaluate
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (reached : Store View Cell) (evaluated : Store Evaluate Cell) : Store Tape Cell :=
+@[expose] def bank (reached : Store View Cell) (evaluated : Store Evaluate Cell) : Store Tape Cell :=
   Sum.elim reached evaluated
 
 private def dataAt : Evaluate := .inl (some .data)
-private def answerAt : Tape := .inr (.inl (some .answer))
-private def statusAt : Tape := .inr (.inl (some .status))
-def resultAt : Tape := .inr (.inr (.inl .x))
+@[expose] def answerAt : Tape := .inr (.inl (some .answer))
+@[expose] def statusAt : Tape := .inr (.inl (some .status))
+@[expose] def resultAt : Tape := .inr (.inr (.inl .x))
 
 private def link : Link Evaluate Tape where
   toSlot

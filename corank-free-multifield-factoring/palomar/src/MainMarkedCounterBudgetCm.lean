@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedSmoothPriceCm
-import MainTenCounterBudgetCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedSmoothPriceCm
+public import MainTenCounterBudgetCm
+public import Batteries.Tactic.OpenPrivate
+import all MainTenCounterBudgetCm
+
+@[expose] public section
 
 /-! The literal fast and ordinary Main quotas pay their different
 marked smooth-reference losses with the same rational carrier reserve. -/

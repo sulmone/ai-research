@@ -1,5 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenOddNarrowBandBaseCm
+module
+
+public import Wave3GConcreteGoldenOddNarrowBandBaseCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+public import CorrectedRuntimeBandQueueCm
+import all CorrectedRuntimeBandQueueCm
+public import NarrowHistoryShellMountCm
+import all Wave3GConcreteGoldenOddNarrowReachCm
+import all CofinalOddNarrowRunCm
+import all NarrowOddCertificateCommitCm
+import all HistoryDemandEmitCm
+
+public section
 
 noncomputable section
 namespace Wave3GConcreteGoldenOddNarrowBandExecCm
@@ -43,14 +56,15 @@ open Wave3GConcreteGoldenOddNarrowReachCm
    NarrowMultiCertFields narrowMultiCert_from_commit_and_reports
    BandReadOut NarrowAfterWideOut readBandsFrom assembleNarrowAfterWide narrowAfterWide)
 open private publicOrPrivate from CofinalWinningDriverCm
-open private rolledFee from CorrectedRuntimeBandQueueCm
+open CorrectedRuntimeBandQueueCm (rolledFee)
+open CorrectedRuntimeBandQueueCm (rolledFee)
 open private widthPort demands from CorrectedRuntimeBandQueueCm
-open private select from NarrowHistoryShellMountCm
+open NarrowHistoryShellMountCm (select)
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 39500
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 
 local instance : DecidableEq Tape := Classical.decEq _
 local instance : DecidableEq NarrowOddHistoryCallbackCm.Tape := Classical.decEq _
@@ -69,7 +83,7 @@ attribute [local irreducible]
 
 /-- Build `List NarrowOddTargetRowsCm.Job` from `cs : List (Option Certificate)` when every
 certificate parent fits below `2 ^ w`. -/
-def mkDenseJobs (w : ℕ) : (cs : List (Option Certificate)) →
+@[expose] def mkDenseJobs (w : ℕ) : (cs : List (Option Certificate)) →
     (∀ c ∈ cs, NarrowOddTargetRowsCm.key c < 2 ^ w) → List NarrowOddTargetRowsCm.Job
   | [], _ => []
   | c :: rest, h =>

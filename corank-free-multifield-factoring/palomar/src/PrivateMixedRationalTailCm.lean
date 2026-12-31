@@ -1,21 +1,46 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedRationalResultCm
-import BitTapeModMount
-import BitTapeRadix
-import BitTapeOrder
-import BitTapePackWalk
-import BitTapePackFast
-import PrivateRowChronologyCm
-import BitPublicRationalPrice
-import BitYReconstructGuard
-import BitYReconstructSignedPower
-import BitYReconstructKeyResidue
-import BitYReconstructArith
-import BitYReconstructTests
-import BitYPreCutoff
-import BitYPrePrimitives
-import BitYPreResidue
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedRationalResultCm
+public import BitTapeModMount
+public import BitTapeRadix
+public import BitTapeOrder
+public import BitTapePackWalk
+public import BitTapePackFast
+public import PrivateRowChronologyCm
+public import BitPublicRationalPrice
+public import BitYReconstructGuard
+public import BitYReconstructSignedPower
+public import BitYReconstructKeyResidue
+public import BitYReconstructArith
+public import BitYReconstructTests
+public import BitYPreCutoff
+public import BitYPrePrimitives
+public import BitYPreResidue
+public import Batteries.Tactic.OpenPrivate
+import all BitTapeModMount
+import all BitTapeRadix
+import all BitTapeOrder
+import all BitTapePackWalk
+import all BitTapePackFast
+import all BitPublicRationalPrice
+import all BitYReconstructGuard
+import all BitYReconstructSignedPower
+import all BitYReconstructKeyResidue
+import all BitYReconstructArith
+import all BitYReconstructTests
+import all BitYPreCutoff
+import all BitYPrePrimitives
+import all BitYPreResidue
+public import ReachedSignedEvaluatorCm
+public import PrivateMixedRationalRunCm
+import all PrivateMixedRationalRunCm
+public import ReachedRationalPortCm
+import all ReachedRationalPortCm
+import all PrivateMixedRationalViewCm
+import all ExpandedRadixRecoveryCm
+
+public section
 
 /-! Preserve the complete report register state for the physical
 decoder, then run the signed rational recovery via a streaming BitTape
@@ -34,8 +59,10 @@ open FifthSignedSourceWord (RationalKey)
 open BitPublicRationalReserve (exponentMass)
 open BitPublicBackendClock (keyWidths rationalRun)
 open PrivateMixedRationalRunCm (View Evaluate waiting)
-open private arithmeticBank metadata from ReachedSignedEvaluatorCm
-open private dataAt answerAt statusAt picking copyAnswer copyStatus link from PrivateMixedRationalRunCm
+open ReachedSignedEvaluatorCm (arithmeticBank metadata)
+open PrivateMixedRationalRunCm (answerAt)
+open PrivateMixedRationalRunCm (statusAt)
+open private dataAt picking copyAnswer copyStatus link from PrivateMixedRationalRunCm
 open scoped Classical
 
 set_option maxRecDepth 38000
@@ -125,7 +152,7 @@ abbrev Live := PrivateMixedRationalViewCm.Live
 abbrev Tape := PrivateMixedRationalResultCm.Tape
 abbrev Run := PrivateMixedRationalRunCm.Tape
 
-def livePort (i : Live) : Tape := .inl (.inl (.inl i))
+@[expose] def livePort (i : Live) : Tape := .inl (.inl (.inl i))
 
 structure Caps where
   budget : ℕ
@@ -135,10 +162,10 @@ structure Caps where
   rowLength : ℕ
   ticks : ℕ
 
-def picked (rs : List SignedRow) (reply : Pick.Answer) :=
+@[expose] def picked (rs : List SignedRow) (reply : Pick.Answer) :=
   ReachedSignedEvaluatorCm.picked (ReachedSignedRationalArchiveCm.rows rs) reply
 
-def eval {N k : ℕ} (p : Caps) (F : Family N k) (rs : List SignedRow) (reply : Pick.Answer) :=
+@[expose] def eval {N k : ℕ} (p : Caps) (F : Family N k) (rs : List SignedRow) (reply : Pick.Answer) :=
   ReachedSignedEvaluatorCm.outcome p.budget F (picked rs reply)
 
 structure Fit {N k : ℕ} (p : Caps) (F : Family N k) (rs : List SignedRow) (reply : Pick.Answer) : Prop where
@@ -156,7 +183,7 @@ private def viewWire : Link View Tape where
   forward := by intro _ _ h; cases h; rfl
   backward := by rintro ((_|_)|_) _ h; cases h; rfl; cases h; cases h
 
-def start (N k : ℕ) (p : Caps) (f : T) (live : Store Live Cell) : Store Tape Cell :=
+@[expose] def start (N k : ℕ) (p : Caps) (f : T) (live : Store Live Cell) : Store Tape Cell :=
   PrivateMixedRationalResultCm.bank
     (waiting (PrivateMixedRationalViewCm.start live) (ReachedSignedEvaluatorCm.header p.budget N k f))
     (Compact.bin N)
@@ -1155,7 +1182,7 @@ private theorem streamStep_combine_eq {N : ℕ} [NeZero N] (r : RationalKey → 
     dsimp only
     have hStep0 : streamStep acc (some (code a.1, r a.1, e0)) (some (code b.1, r b.1, b.2)) =
         if code a.1 = code b.1 then (acc, some (code a.1, r a.1, e0 + b.2))
-        else (stepOutcome acc (r a.1) e0, some (code b.1, r b.1, b.2)) := rfl
+        else (stepOutcome acc (r a.1) e0, some (code b.1, r b.1, b.2)) := by rfl
     rw [hStep0]
     by_cases hEq : code a.1 = code b.1
     · rw [ite_true_eq _ _ hEq]

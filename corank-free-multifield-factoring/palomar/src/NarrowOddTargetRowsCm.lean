@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddSourceQueueCm
-import NarrowOddCertificateCommitCm
-import BitTapePackFast
+module
+
+public import NarrowOddSourceQueueCm
+public import NarrowOddCertificateCommitCm
+public import BitTapePackFast
+import all BitTapePackFast
+
+public section
 
 /-! Emit one target-keyed row per complete certificate from the actual
 chronological source scan. Preserve singleton source-only certificates. -/
@@ -16,24 +21,24 @@ open PrivateCompletionDictionaryCm (record)
 set_option maxRecDepth 35000
 set_option maxHeartbeats 5200000
 
-def raw (c : Option Certificate) : T := (c.map record).getD .nil
+@[expose] def raw (c : Option Certificate) : T := (c.map record).getD .nil
 
-def numbered (c : Option Certificate) : Option Row := c.map (fun cert=>(cert.1,TreeIO.word (record cert)))
+@[expose] def numbered (c : Option Certificate) : Option Row := c.map (fun cert=>(cert.1,TreeIO.word (record cert)))
 
-def rows (cs : List (Option Certificate)) : List Row := cs.filterMap numbered
+@[expose] def rows (cs : List (Option Certificate)) : List Row := cs.filterMap numbered
 
-def key (c : Option Certificate) := (c.map Prod.fst).getD 0
+@[expose] def key (c : Option Certificate) := (c.map Prod.fst).getD 0
 
 structure Job where
   certificate : Option Certificate
   width : ℕ
   fits : key certificate < 2^width
 
-def input (j : Job) : T := raw j.certificate
-def context (j : Job) : T := num j.width
-def env (j : Job) : T := .pair (input j) (context j)
-def room (j : Job) : ℕ := j.width + TreeIO.width (input j) + 32
-def output (j : Job) : L := BitTape.input j.width (numbered j.certificate).toList
+@[expose] def input (j : Job) : T := raw j.certificate
+@[expose] def context (j : Job) : T := num j.width
+@[expose] def env (j : Job) : T := .pair (input j) (context j)
+@[expose] def room (j : Job) : ℕ := j.width + TreeIO.width (input j) + 32
+@[expose] def output (j : Job) : L := BitTape.input j.width (numbered j.certificate).toList
 
 private theorem presence : Fast env room (fun j=>.bit j.certificate.isSome) := by
   refine ⟨T.branch T.arg.fst (.literal (.bit false)) (.literal (.bit true)),fun _=>12,.const 12,?_⟩

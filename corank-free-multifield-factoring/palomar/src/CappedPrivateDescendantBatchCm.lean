@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CappedPrivateDescendantWalkCm
+module
+
+public import CappedPrivateDescendantWalkCm
+
+public section
 
 /-! Walk the actual capped augmented private ledger on a working
 chronological copy. The original capped ledger is preserved. -/
@@ -22,14 +26,14 @@ abbrev Port := Cap ⊕ (Reg ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (m : Store Cap Cell) (walk : Store Reg Cell) (rev : List Cell) : Store Port Cell
+@[expose] def bank (m : Store Cap Cell) (walk : Store Reg Cell) (rev : List Cell) : Store Port Cell
   | .inl i => m i
   | .inr (.inl i) => walk i
   | .inr (.inr ()) => rev
 
-def archivePort : Port := .inl (.inl PrivateArchiveCapMountCm.ledger)
-def orderedPort : Port := .inr (.inl .src)
-def descendantPort : Port := .inr (.inl .rev)
+@[expose] def archivePort : Port := .inl (.inl PrivateArchiveCapMountCm.ledger)
+@[expose] def orderedPort : Port := .inr (.inl .src)
+@[expose] def descendantPort : Port := .inr (.inl .rev)
 
 private def scratch : Port := .inr (.inr ())
 private def copy := Block.copy archivePort scratch (by nofun)
@@ -56,17 +60,17 @@ private def walkLink : Link Reg Port where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_ | (_ | _)) i h <;> cases h; rfl
 
-def input (m : Store Cap Cell) (N lo hi : ℕ) (ctx : T) (i : ℕ) (ledger : List Cell) : Store Port Cell :=
+@[expose] def input (m : Store Cap Cell) (N lo hi : ℕ) (ctx : T) (i : ℕ) (ledger : List Cell) : Store Port Cell :=
   bank m (place (context N lo hi ctx i) [] ledger) []
 
-def output (m : Store Cap Cell) (N lo hi : ℕ) (ctx : T) (i : ℕ)
+@[expose] def output (m : Store Cap Cell) (N lo hi : ℕ) (ctx : T) (i : ℕ)
     (ledger : List Cell) : Store Port Cell :=
   bank m (place (context N lo hi ctx i) [] ledger) []
 
 def block (P : Draw.Block Pair.Port) (field : T) :=
   (copy.seq rotate).draw.seq (walkLink.drawSub (CappedPrivateDescendantWalkCm.block P field))
 
-def loadPrice {N : ℕ} (rows : List (Row N)) := 3 * (source rows).length + 4 + 1 + ((source rows).length + 1)
+@[expose] def loadPrice {N : ℕ} (rows : List (Row N)) := 3 * (source rows).length + 4 + 1 + ((source rows).length + 1)
 
 private theorem load {N : ℕ} (m : Store Cap Cell) (lo hi : ℕ) (ctx : T) (i : ℕ)
     (rows : List (Row N)) (ledger : List Cell)

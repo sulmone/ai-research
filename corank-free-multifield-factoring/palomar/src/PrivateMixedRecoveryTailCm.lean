@@ -1,8 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedRationalTailCm
-import PrivateMixedScalarRecoveryCm
-import ResidentRecipeRecoveryMountCm
-import ReachedCRTOutcomeCloseCm
+module
+
+public import PrivateMixedRationalTailCm
+public import PrivateMixedScalarRecoveryCm
+public import ResidentRecipeRecoveryMountCm
+public import ReachedCRTOutcomeCloseCm
+import all ResidentRecipeRecoveryMountCm
+import all ReachedCRTOutcomeCloseCm
+import all PrivateMixedSparsePortCm
+import all PrivateMixedRationalRunCm
+import all PrivateMixedScalarRecoveryCm
+import all PrivateMixedRationalTailCm
+
+public section
 
 /-! Run rational recovery first. A reached row enters scalar selection
 and ordered field recovery. Other tags return through Compact. -/
@@ -43,7 +53,7 @@ def bank (live : Store Live Cell) (s : Local) : Store Tape Cell
   | .inr (.inr (.inr (.inr (.inl i))))=>s.recipe i
   | .inr (.inr (.inr (.inr (.inr i))))=>s.product i
 
-def compactAt (i : Compact.Stack) : Tape := .inr (.inl i)
+@[expose] def compactAt (i : Compact.Stack) : Tape := .inr (.inl i)
 private def rationalAt (i : Rational) : Tape := .inr (.inr (.inl i))
 private def scalarAt (i : Scalar) : Tape := .inr (.inr (.inr (.inl i)))
 private def recipeAt (i : Recipe) : Tape := .inr (.inr (.inr (.inr (.inl i))))
@@ -107,11 +117,11 @@ private theorem closeAway (i : Live) : closeLink.fromSlot (.inl i)=none := by
   simp only [closeLink,injection,dite_eq_right absent]
 
 private def close := closeLink.subcall ReachedCRTOutcomeCloseCm.block
-private def scalar := scalarLink.subcall PrivateMixedScalarRecoveryCm.block
-private def rational := rationalLink.subcall PrivateMixedRationalTailCm.block
+def scalar := scalarLink.subcall PrivateMixedScalarRecoveryCm.block
+def rational := rationalLink.subcall PrivateMixedRationalTailCm.block
 private def fixedRecipe := recipeLink.subcall ResidentRecipeRecoveryMountCm.fixedBlock
 set_option linter.unusedVariables false in
-private def recipe {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :=
+def recipe {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :=
   fixedRecipe
 private def rowTag (v : View Tape Cell) := v tagAt == some (.bit true)
 
@@ -124,7 +134,7 @@ def block {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :=
 def fixedBlock := rational.seq (Rational.Branch.choose rowTag ((scalar.seq fixedRecipe).seq close) close)
 
 theorem block_fixed {N k : ℕ} {F : Family N k} {f : T} (big : 1<N) :
-    block (F:=F) (f:=f) big=fixedBlock := rfl
+    block (F:=F) (f:=f) big=fixedBlock := by rfl
 
 private theorem excluded {I : Type} (l : Link I Tape) (p : Tape) (off : l.fromSlot p=none)
     (i : I) (on : l.toSlot i=some p) : False := by
@@ -254,7 +264,7 @@ structure Windows where
 def scalarRoot {N : ℕ} [NeZero N] (start : ZMod N) (rs : List (ReachedRow N)) (reply : Pick.Answer) :=
   SelectedRationalRootsCm.privateRoot start (rs.map fun r=>some r.row.original.scalar) reply
 
-def result {N : ℕ} [NeZero N] (A : ℕ) (privateRoot : ZMod N) (ps : List (MultiFieldFoldCm.Packet N)) :
+@[expose] def result {N : ℕ} [NeZero N] (A : ℕ) (privateRoot : ZMod N) (ps : List (MultiFieldFoldCm.Packet N)) :
     Outcome N (ZMod N)→Option ℕ
   | .failed=>none
   | .factor d _=>some d

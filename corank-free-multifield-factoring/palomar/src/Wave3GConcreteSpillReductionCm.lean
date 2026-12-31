@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GFloorReductionCm
-import Wave3GConcreteEarlySpillEventualCm
-import Wave3GConcreteAuxPoolSetupCm
+module
+
+public import Wave3GFloorReductionCm
+public import Wave3GConcreteEarlySpillEventualCm
+public import Wave3GConcreteAuxPoolSetupCm
+
+@[expose] public section
 
 /-! Upgraded reduction of `Wave3GFloorDataCm.FloorData` where `spill` covers
 both non-unit `start` and early-fibre non-unit slots, so `golden` receives

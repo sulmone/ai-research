@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveLoadCm
+module
+
+public import MainMarkedOctaveLoadCm
+
+@[expose] public section
 
 /-! A positive actual Main cofactor incidence has the full child mark
 on the same reached coefficient vector. Exchange the finite parent

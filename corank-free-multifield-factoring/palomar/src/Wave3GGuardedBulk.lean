@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GRationalNearGuard
-import Wave3GNearDebit
+module
+
+public import Wave3GRationalNearGuard
+public import Wave3GNearDebit
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GGuardedBulk

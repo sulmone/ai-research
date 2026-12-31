@@ -1,8 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteMultiMixedExecCm
-import NarrowErasureInputsCm
-import CofinalNativeResumeCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteMultiMixedExecCm
+public import NarrowErasureInputsCm
+public import CofinalNativeResumeCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowErasureInputsCm
+import all NarrowWideFactorMountCm
+public import CofinalWinningMixedDriverCm
+import all CofinalNativeResumeCm
+import all ReachedNarrowDriverCm
+
+@[expose] public section
 
 /-! Explicit algebraic work bounds for the Stage-4 post-Narrow mixed and
 resume blocks, together with their arithmetic rate bounds. -/
@@ -19,8 +28,9 @@ open CofinalMixedInstallExecCm (installed)
 open private narrowFirst narrowLater narrowFirstMiss narrowLaterMiss
   copyFirst copyLater copyFirstMiss copyLaterMiss copyWide at_dst elsewhere
   from NarrowErasureInputsCm
-open private base tail recover from NarrowWideFactorMountCm
-open private resume from CofinalWinningMixedDriverCm
+open NarrowWideFactorMountCm (base recover)
+open private tail from NarrowWideFactorMountCm
+open CofinalWinningMixedDriverCm (resume)
 
 set_option autoImplicit false
 set_option maxRecDepth 40500

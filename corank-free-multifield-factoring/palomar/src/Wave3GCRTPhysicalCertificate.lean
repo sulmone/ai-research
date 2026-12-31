@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTReducedSwitch
-import PrivateLedgerColumnCm
+module
+
+public import Wave3GCRTReducedSwitch
+public import PrivateLedgerColumnCm
+
+@[expose] public section
 
 noncomputable section
 

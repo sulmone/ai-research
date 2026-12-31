@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkSiteRates
-import Wave3GProjectedProxy
+module
+
+public import Wave3GBulkSiteRates
+public import Wave3GProjectedProxy
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkProxy

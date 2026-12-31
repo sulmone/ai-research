@@ -1,10 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link23BezoutGaussianGlue
-import AuxiliaryUniformDensity
-import AcceptedCountTransfer
-import Mathlib.Data.Nat.Factorization.Basic
-import PrimeHarmonic
-import NativePrimeCharacterBound
+module
+
+public import Link23BezoutGaussianGlue
+public import AuxiliaryUniformDensity
+public import AcceptedCountTransfer
+public import Mathlib.Data.Nat.Factorization.Basic
+public import PrimeHarmonic
+public import NativePrimeCharacterBound
+import all AuxiliaryUniformDensity
+import all AcceptedCountTransfer
+import all PrimeHarmonic
+import all NativePrimeCharacterBound
+
+@[expose] public section
 
 namespace Link23AsymptoticClosure
 

@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowMultiRuleFramesCm
-import ReachedNarrowCRTRuleBookCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowMultiRuleFramesCm
+public import ReachedNarrowCRTRuleBookCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedNarrowCRTArchiveRulesCm
+import all PairedBandRuleSemanticsCm
+import all PairedPeelingWordCm
+
+@[expose] public section
 
 /-! Pay the original source word and every bulk attachment in the
 physical multi-archive rule at the same field specialization. -/

@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FifthChildSlopeGrid
+module
+
+public import FifthChildSlopeGrid
+import all FifthChildSlopeGrid
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GRationalNearGuard
@@ -105,7 +110,7 @@ theorem discard {q y j M V Q r : ℕ} [Fact q.Prime] (jp : 0<j) (vp : 0<V)
   rw [FifthChildSlopeGrid.pairSetCard] at l
   have na : (S.offDiag.card:ℝ)≤13*(A+1)^2*m^2/(j:ℝ) := l.trans h
   by_cases small : S.card≤1
-  · exact (Nat.cast_le.mpr small : (S.card:ℝ)≤1).trans (by linarith only [m8])
+  · exact (by exact_mod_cast small : (S.card:ℝ)≤1).trans (by linarith only [m8])
   have big : 2≤S.card := by omega
   have subNat : S.card≤S.card*S.card := Nat.le_mul_of_pos_right _ (by omega)
   rw [offDiag_card,Nat.cast_sub subNat,Nat.cast_mul] at na

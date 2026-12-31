@@ -21,9 +21,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import Wave3GMainFloorNearSetup
-import Wave3GMainFloorGaussian
-import PhysicalAuxiliaryLatticeTail
+module
+
+public import Wave3GMainFloorNearSetup
+public import Wave3GMainFloorGaussian
+public import PhysicalAuxiliaryLatticeTail
+import all PhysicalAuxiliaryLatticeTail
+
+@[expose] public section
 
 noncomputable section
 namespace RetimedWidePositivePlaneCm

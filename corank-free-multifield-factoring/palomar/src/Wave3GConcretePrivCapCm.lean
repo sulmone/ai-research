@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalScheduledWinsCm
-import CofinalPrivateSizeRatesCm
-import BitYCutoffCm
-import CoppersmithConstants
+module
+
+public import CofinalScheduledWinsCm
+public import CofinalPrivateSizeRatesCm
+public import BitYCutoffCm
+public import CoppersmithConstants
+
+@[expose] public section
 
 /-! Derive `(B privateRates : ℝ) < 1` directly from the clock-room hypothesis
 `2 * (value privateRates.base : ℝ) + (z : ℝ) < coefficient k` and `0 < z`. -/

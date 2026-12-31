@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideQueueAdminScaleCm
+module
+
+public import WideQueueAdminScaleCm
+
+@[expose] public section
 
 /-! Bound the signed formatter charge by the raw tree width and the
 measured size of its prime and field tags. -/

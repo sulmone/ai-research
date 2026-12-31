@@ -1,8 +1,16 @@
-import BitTapeLink
-import BitTapeMerge
-import BitTapeOrder
-import BitTapeRadix
-import Link4LazyPeelingTMGlue
+module
+
+public import BitTapeLink
+public import BitTapeMerge
+public import BitTapeOrder
+public import BitTapeRadix
+public import Link4LazyPeelingTMGlue
+import all BitTapeLink
+import all BitTapeMerge
+import all BitTapeOrder
+import all BitTapeRadix
+
+public section
 
 namespace CrossBandAnchorCascade
 
@@ -31,10 +39,10 @@ def sortAndJoin : Block Merge.Stack :=
   (onEdgeTape.call StableRadix.rule .start .done StableRadix.stopped).seq
     (mergeLink.call Merge.rule .start .done Merge.stopped)
 
-def requestRows (w : ℕ) (es : List (ℕ × ℕ)) : List Row :=
+@[expose] def requestRows (w : ℕ) (es : List (ℕ × ℕ)) : List Row :=
   es.map (fun e => (e.1, low e.2 w))
 
-def joinPrice (w b : ℕ) (edges : List (ℕ × ℕ)) (rows : List Row) : ℕ :=
+@[expose] def joinPrice (w b : ℕ) (edges : List (ℕ × ℕ)) (rows : List Row) : ℕ :=
   w * (3 * (input w (requestRows w edges)).length + 3) + 1 + 1 +
     (edges.length + rows.length + 1) * (10 * (w + b) + 30)
 

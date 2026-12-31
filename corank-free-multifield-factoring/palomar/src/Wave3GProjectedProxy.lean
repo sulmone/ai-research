@@ -21,8 +21,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import Wave3GAncestorCertificate
-import OriginalMainScalarTypical
+module
+
+public import Wave3GAncestorCertificate
+public import OriginalMainScalarTypical
+import all OriginalMainScalarTypical
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedProxy

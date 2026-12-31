@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PhysicalAuxiliaryBaseCenter
-import AuxiliaryFiniteTransfer
-import OriginalSignedRootTape
+module
+
+public import PhysicalAuxiliaryBaseCenter
+public import AuxiliaryFiniteTransfer
+public import OriginalSignedRootTape
+import all PhysicalAuxiliaryBaseCenter
+import all AuxiliaryFiniteTransfer
+import all OriginalSignedRootTape
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GFinitePair

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalColumnVolumeCm
-import DescendantSparseProbabilityCm
-import PrivateMixedDriverTailCm
+module
+
+public import CofinalColumnVolumeCm
+public import DescendantSparseProbabilityCm
+public import PrivateMixedDriverTailCm
+
+@[expose] public section
 
 /-! The probability debit uses the ranked columns and measured
 retained count of the same physically formed sparse input. -/

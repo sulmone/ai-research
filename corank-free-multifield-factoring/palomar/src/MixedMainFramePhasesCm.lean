@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MixedMainFrameCallbackCm
-import PostPeelSignedArchiveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MixedMainFrameCallbackCm
+public import PostPeelSignedArchiveCm
+public import Batteries.Tactic.OpenPrivate
+import all MixedMainFrameCallbackCm
+import all OrderedPhysicalPeelCm
+
+public section
 
 /-! The mixed callback exposes its reached signed word between peeling
 and projection, so one physical copy can serve the recovery archive. -/
@@ -34,7 +40,7 @@ def peelPhase := ((project.seq load).seq copyRules).seq peel
 
 def suffix := ((expand.seq answer).seq stop).seq reset
 
-def signedSource : Port := .inr (.inl (.inl RetainedMainPeelCm.signed))
+@[expose] def signedSource : Port := .inr (.inl (.inl RetainedMainPeelCm.signed))
 
 theorem run {N limit : ℕ} (c : Resident) (ctx : T) (field lo hi : ℕ) (source : ReachedRow N) (row : Row StampedAtom)
     (valid : source.sparse field = some row) (report : List Bool)

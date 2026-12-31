@@ -1,6 +1,22 @@
-import FullPrivateParityCm
-import ScheduledPrivateFactorCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import FullPrivateParityCm
+public import ScheduledPrivateFactorCm
+public import Batteries.Tactic.OpenPrivate
+public import TenScreenLiveSlotCm
+import all TenScreenLiveSlotCm
+public import TenScreenLiveParityCm
+import all TenScreenLiveParityCm
+public import ChronologicalPrivateSlotCm
+import all ChronologicalPrivateSlotCm
+public import ScheduledChronologicalPrivateCm
+import all ScheduledChronologicalPrivateCm
+public import TenScreenScheduledSlotCm
+import all TenScreenScheduledSlotCm
+import all FullPrivateParityCm
+import all ScheduledPrivateFactorCm
+
+public section
 
 /-! Store the full reached ten-screen exponent record with each private
 row. The schedule, chronological framing, scalar and sparse parity stay
@@ -20,7 +36,7 @@ set_option maxHeartbeats 700000
 
 variable {N k : ℕ}
 
-def row (r : PrivateChronological.Row N) (s : State r.endpoint.a) :=
+@[expose] def row (r : PrivateChronological.Row N) (s : State r.endpoint.a) :=
   FullPrivateParityCm.augmented (TenScreenLiveParityCm.row r s)
 
 theorem scalar (r : PrivateChronological.Row N) (s : State r.endpoint.a) (ctx : T) :
@@ -33,7 +49,7 @@ theorem factors (r : PrivateChronological.Row N) (s : State r.endpoint.a) (ctx :
 
 theorem parity_eq (r : PrivateChronological.Row N) (s : State r.endpoint.a) :
     TenScreenPrivateParityCm.publicRow (row r s).factors =
-      TenScreenPrivateParityCm.publicRow s.factors := rfl
+      TenScreenPrivateParityCm.publicRow s.factors := by rfl
 
 namespace Live
 
@@ -166,7 +182,7 @@ private def appendIfKept := Draw.Block.choose retained appended halt
 
 def block := (slotLink.drawSub Live.block).seq appendIfKept
 
-def returnBank (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row)
+@[expose] def returnBank (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row)
     (r : PrivateChronological.Row N) (response : Option (State r.endpoint.a)) : Store Tape Cell :=
   response.elim (output windows .nil false rs) (fun s => committed windows (rs ++ [row r s]))
 

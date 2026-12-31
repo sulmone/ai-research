@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactFinalCheckCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CompactFinalCheckCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactFinalCheckCm
+import all CompactFactorReturnCm
+
+@[expose] public section
 
 /-! Bill the final canonical Compact check on its actual input tapes. -/
 noncomputable section

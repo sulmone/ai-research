@@ -1,6 +1,21 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericFullPrivateSlotCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericFullPrivateSlotCm
+public import Batteries.Tactic.OpenPrivate
+import all NumericFullPrivateSlotCm
+public import TenScreenPrivateSlotCm
+import all TenScreenPrivateSlotCm
+public import FullPrivateParityCm
+import all FullPrivateParityCm
+public import TenScreenLiveSlotCm
+import all TenScreenLiveSlotCm
+public import TenScreenLiveParityCm
+import all TenScreenLiveParityCm
+public import ChronologicalPrivateSlotCm
+import all ChronologicalPrivateSlotCm
+
+public section
 
 /-! Expose the cost of the actual numeric class draw, mounted ten screens,
 parity writer, and chronology append for a reached private visit. -/
@@ -191,7 +206,7 @@ open private slotLink write from ChronologicalPrivateSlotCm
 open private NumericFullPrivateSlotCm.Chronological.appendIfKept
   NumericFullPrivateSlotCm.Chronological.preserveTape from NumericFullPrivateSlotCm
 
-def appendPrice (r : PrivateChronological.Row N) (response : Option (State r.endpoint.a)) : ℕ :=
+@[expose] def appendPrice (r : PrivateChronological.Row N) (response : Option (State r.endpoint.a)) : ℕ :=
   response.elim 3 (fun s => TreeIO.width (TenScreenPrivateParityCm.result (row r s)) + 7 + 2)
 
 theorem accepted (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (odd : Odd N)

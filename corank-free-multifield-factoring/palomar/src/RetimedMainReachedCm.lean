@@ -1,4 +1,8 @@
-import RetimedMainWidthCm
+module
+
+public import RetimedMainWidthCm
+
+@[expose] public section
 
 /-! Run the mounted retimed Main dispatcher with the bounded depth and
 level that actually reach the private factor-list callback. -/

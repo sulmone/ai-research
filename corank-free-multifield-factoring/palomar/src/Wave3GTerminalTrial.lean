@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTerminalNorm
-import Wave3FReaderFair
+module
+
+public import Wave3GTerminalNorm
+public import Wave3FReaderFair
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GTerminalTrial

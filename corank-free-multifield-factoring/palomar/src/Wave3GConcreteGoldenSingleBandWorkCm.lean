@@ -1,11 +1,36 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenSingleBandWorkStepCm
-import BulkMarkedBatchRateCm
-import BitTapeLookupPrice
-import BitTapePackDemandOrder
-import BitTapePackBefore
-import BitTapeSupplyBlock
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenSingleBandWorkStepCm
+public import BulkMarkedBatchRateCm
+public import BitTapeLookupPrice
+public import BitTapePackDemandOrder
+public import BitTapePackBefore
+public import BitTapeSupplyBlock
+public import Batteries.Tactic.OpenPrivate
+import all BitTapeLookupPrice
+import all BitTapePackDemandOrder
+import all BitTapePackBefore
+import all BitTapeSupplyBlock
+public import CascadeTerminalWireCm
+import all CascadeTerminalWireCm
+public import NarrowBulkJoinInputCm
+import all NarrowBulkJoinInputCm
+public import NarrowOddTargetRowsCm
+import all NarrowOddTargetRowsCm
+public import Wave3GConcreteGoldenOddNarrowBandExecCm
+import all Wave3GConcreteGoldenOddNarrowBandExecCm
+public import Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+public import CorrectedRuntimeBandQueueCm
+import all Wave3GConcreteGoldenSingleBandWorkStepCm
+import all BulkMarkedReportBatchCm
+import all NarrowSourceTicketBatchCm
+import all NarrowOddCertificateCommitCm
+import all NarrowFieldPacketRequestsCm
+import all BandLowerDependenciesCm
+
+public section
 
 /-! Deterministic coin-independent work caps, bounded single-band Odd-Narrow execution
 (`singleBand_exec_of_shifted_bundle_bounded`), single-band `Rate` (`singleBandWorkCap_rate`),
@@ -54,7 +79,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 6000000
 set_option synthInstance.maxSize 180000
 
 local instance : DecidableEq NarrowOddHistoryCallbackCm.Tape := Classical.decEq _
@@ -199,7 +224,7 @@ structure SingleBandWorkParams where
   surveyOneFeeCap : ℕ
 
 /-- Derived archive-tree room `A` across source, evenBulk, and oddBulk passes. -/
-def SingleBandWorkParams.archiveRoom (P : SingleBandWorkParams) : ℕ :=
+@[expose] def SingleBandWorkParams.archiveRoom (P : SingleBandWorkParams) : ℕ :=
   max (decodedArchiveRoom P.N P.Lsrc)
     (max (decodedArchiveRoom P.N P.Lev) (decodedArchiveRoom P.N P.Lod))
 
@@ -349,6 +374,7 @@ open private sourceLink_fromSlot_none fenceLink_fromSlot_none denseLink_fromSlot
 open private slotMulti slotItems exact_archive_paired mkSourceJobs mkBulkJobs
   mkSourceJobs_frames mkBulkJobs_frames key_bounds_of_requests from Wave3GConcreteGoldenNarrowPlanBridgeCm
 
+set_option maxHeartbeats 16000000 in
 /-- Bounded single-band execution theorem: exact drop-in upgrade of
 `Wave3GConcreteGoldenNarrowPlanBridgeCm.singleBand_exec_of_shifted_bundle` delivering
 explicit `size = tape (num info.u)`, `demands = Emit.stream info.u req 0`, AND
@@ -757,7 +783,11 @@ theorem singleBand_exec_of_shifted_bundle_bounded
       (CorrectedArchiveLedgerAppendCm.stream []).reverse
       (CorrectedArchiveLedgerAppendCm.stream (NarrowOddCertificateSurveyCm.rows bOut.items)).reverse
       laterKeys ((certificates bOut.multis).reverse ++ laterKeys) commitWork := by
-    simpa only [List.nil_append, hBOutEq] using hCommitRaw
+    have hItemsWrap : Wave3GConcreteGoldenSingleBandWorkStepCm.wrapSlotItems PProp book srcReqs hs =
+        slotItems PProp book srcReqs hs := rfl
+    have hMultiWrap : Wave3GConcreteGoldenSingleBandWorkStepCm.wrapSlotMulti srcReqs hs =
+        slotMulti srcReqs hs := rfl
+    simpa only [List.nil_append, hBOutEq, hItemsWrap, hMultiWrap] using hCommitRaw
   -- 5. Assemble `SingleBandOddCallbackInputs` with `draw_block_exec_tape_len_le` `cap` & `clean` bounds!
   let raw := HistoryOpenedBandCm.state seed c s is bandJob remJobs past front firstKeys laterKeys provenance beforeMiss
   let before := HistoryDemandEmitCm.surveyState raw [] []
@@ -2013,7 +2043,7 @@ structure OddNarrowTotalWorkParams where
   keysPerBandCap : ℕ
 
 /-- Deterministic closed-form upper bound on `CofinalOddNarrowReachedClockCm.work (buildOddNarrowReach d)`. -/
-def oddNarrowTotalWorkCap (T : OddNarrowTotalWorkParams) : ℕ :=
+@[expose] def oddNarrowTotalWorkCap (T : OddNarrowTotalWorkParams) : ℕ :=
   let perBandRoll := T.workCap + 6 * T.itemsStreamCap + 3 * T.jobCtxWCap + 3 * T.jobBandWCap +
     T.sizeLenCap + T.demandsLenCap + 64
   let frontCap := perBandRoll + 1
@@ -2109,7 +2139,7 @@ structure GuardedShiftedAdaptiveExecBounded {N nGrp mSlot m : ℕ}
               provenance size demands (bad || missed bOut.bandReport)) [] [])
           coins work
 
-open private rolledFee from CorrectedRuntimeBandQueueCm in
+open CorrectedRuntimeBandQueueCm (rolledFee) in
 private theorem roll_fee_le_perBand (j : Job) (front new : List Public) (size demands : List Cell)
     (work : ℕ) (T : OddNarrowTotalWorkParams)
     (hWork : work ≤ T.workCap)

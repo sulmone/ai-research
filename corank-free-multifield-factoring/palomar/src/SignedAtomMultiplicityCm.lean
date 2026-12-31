@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedFieldProductCm
-import BitYPrePrimitives
+module
+
+public import SignedFieldProductCm
+public import BitYPrePrimitives
+import all BitYPrePrimitives
+
+public section
 
 /-! Read the real signed exponent and retain the stamped atom,
 its absolute multiplicity, and the denominator flag. -/
@@ -9,9 +14,9 @@ namespace SignedAtomMultiplicityCm
 
 open BitTape BitXCode BitYCost
 
-def input (atom : T) (e : ℤ) := T.pair atom (integer e)
+@[expose] def input (atom : T) (e : ℤ) := T.pair atom (integer e)
 
-def output (atom : T) (e : ℤ) := T.pair atom (.pair (num e.natAbs) (.bit (decide (e < 0))))
+@[expose] def output (atom : T) (e : ℤ) := T.pair atom (.pair (num e.natAbs) (.bit (decide (e < 0))))
 
 private def absolute : T :=
   .branch T.arg.snd.fst T.arg.snd.snd (.app succCode T.arg.snd.snd)
@@ -21,7 +26,7 @@ private def body : T :=
 
 def program : T := .pair body .nil
 
-def visits (e : ℤ) := 15 * e.natAbs.size + 45
+@[expose] def visits (e : ℤ) := 15 * e.natAbs.size + 45
 
 theorem counted (atom : T) (e : ℤ) :
     Call program (input atom e) (.pair (output atom e) (.bit true)) (visits e) := by

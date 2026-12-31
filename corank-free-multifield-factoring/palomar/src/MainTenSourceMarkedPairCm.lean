@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceLoadMomentCm
-import MainTenSourcePointBridgeCm
-import MainMarkedEarlyOrdinaryPositiveCm
-import Wave3GMainRetimedMarkRoot
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourceLoadMomentCm
+public import MainTenSourcePointBridgeCm
+public import MainMarkedEarlyOrdinaryPositiveCm
+public import Wave3GMainRetimedMarkRoot
+public import Batteries.Tactic.OpenPrivate
+import all FifthIncomingDebit
+public import Wave3GMainRetimedLoadDebit
+import all Wave3GTerminalLaw
+
+@[expose] public section
 
 /-! The pooled marked source uses the literal cofactor at each reached
 point. Its positive pair calculation pays the probability of the same
@@ -24,13 +31,17 @@ open MainRetimedCutRecurrenceCm (base)
 open Wave3GMainRetimedSite (siteOf radius)
 open PhysicalPointTest OriginalMainCalibration
 open private decoded from FifthIncomingDebit
-open private sampler from Wave3GMainRetimedLoadDebit
+open Wave3GMainRetimedLoadDebit (sampler)
 open private degreeFits from Wave3GTerminalLaw
 open scoped Classical Topology
 
 set_option autoImplicit false
 set_option maxRecDepth 30000
 set_option maxHeartbeats 9100000
+
+def exceptionCoefficient (N : ℕ) : ℝ :=
+  let U := (2*(N.size:ℝ)+3)*(5*(D N)^(300000:ℝ)+1)+1
+  8*(U^2+2)+1
 
 theorem testAt {n q z y M V Q r : ℕ} [Fact q.Prime] (f : FieldIncidences.Form (n+2))
     (s : ZMod q) {v : ℕ×ℕ} (pv : PointData q y M V Q r s v) :
@@ -56,14 +67,15 @@ theorem testAt {n q z y M V Q r : ℕ} [Fact q.Prime] (f : FieldIncidences.Form 
         rw [←word]
         exact Int.natAbs_ediv_of_dvd intDiv
       rw [Set.indicator_of_mem (root.mpr h),eq]
-      simp only [sourcePointTest,complete,true_and,ScalarPopulations.ordinary]
-      change (if FieldIncidences.isRoot F q s.val ∧ q∣FieldIncidences.norm F v ∧ _ then _ else _) = _
-      rw [h,divs,true_and,true_and]
+      simp only [sourcePointTest,complete,not_false_eq_true,true_and,ScalarPopulations.ordinary]
+      change (if FieldIncidences.isRoot F q s.val ∧ q∣FieldIncidences.norm F v ∧ SmoothIntervals.smooth z (FieldIncidences.norm F v/q) then (1:ℝ) else 0) = _
+      simp only [h, divs, true_and]
     · rw [Set.indicator_of_notMem (fun yes=>h (root.mp yes))]
       have fail : ¬ (none∉xs ∧ FieldIncidences.isRoot F q s.val ∧
           q∣FieldIncidences.norm F v ∧ SmoothIntervals.smooth z (FieldIncidences.norm F v/q)) :=
         fun yes=>h yes.2.1
-      simpa only [sourcePointTest,ite_eq_right fail]
+      dsimp only [sourcePointTest]
+      exact ite_eq_right fail
   · have miss : xs≠VectorCoefficientLaw.listed (PhysicalFiniteSampler.decode (n+2) xs) :=
       fun word=>complete ((decoded len).mpr word)
     have fail : ¬ (none∉xs ∧ FieldIncidences.isRoot (sampledForm Q r f xs) q s.val ∧
@@ -94,13 +106,11 @@ theorem exactPair {N n q z y M V Q r : ℕ} [Fact q.Prime] {B : ℚ} (big : 64�
     rw [testAt f s pv xs len,testAt f s pw xs len]
     unfold DyadicSearchLaw.completed
     split
-    · rename_i word
-      simp only [word,ite_true]
-      by_cases root : PhysicalFiniteSampler.decode (n+2) xs∈E
+    · dsimp only [E, test]
+      by_cases root : PhysicalFiniteSampler.decode (n+2) xs ∈ event (Q:=Q) (r:=r) f s
       · simp only [Set.indicator_of_mem root]
-      · simp only [Set.indicator_of_notMem root,mul_zero]
-    · rename_i word
-      simp only [word,ite_false,mul_zero]
+      · simp only [Set.indicator_of_notMem root, mul_zero]
+    · simp only [mul_zero]
   rw [exactEq]
   by_cases zero : finiteMass N.size (sigma N B) E=0
   · rw [zero,zero_mul]
@@ -120,17 +130,18 @@ theorem exactPair {N n q z y M V Q r : ℕ} [Fact q.Prime] {B : ℚ} (big : 64�
       intro xs _
       unfold DyadicSearchLaw.completed
       split
-      · apply Set.indicator_le
-        intro x
-        unfold test ScalarPopulations.ordinary
-        split <;> split <;> norm_num
+      · by_cases hx : PhysicalFiniteSampler.decode (n+2) xs ∈ E
+        · simp only [Set.indicator_of_mem hx]
+          unfold test ScalarPopulations.ordinary
+          split <;> split <;> norm_num
+        · simp only [Set.indicator_of_notMem hx, le_rfl]
       · exact le_rfl
     dsimp only [C] at nonneg le
     rw [original,original] at le
     rw [original] at nonneg
     exact le_antisymm (le.trans_eq zero) nonneg
   · unfold OriginalSignedRootTape.finiteMean
-    rw [mul_div_cancel₀' _ zero]
+    rw [mul_comm, div_mul_cancel₀ _ zero]
 
 theorem measured (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {B : ℚ} (lo : (9508/10000:ℝ)≤B) (hi : B≤24/25) :
@@ -153,7 +164,7 @@ theorem measured (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichlet
       ∀ c : ℝ,0≤c → 0≤d v → 0≤d w → d v≤c → d w≤c →
       DyadicCoefficientDraw.tape (sigma N B) N.size (n+2)
         (fun xs=>sourcePointTest q (2^e') Q r f s v xs*sourcePointTest q (2^e') Q r f s w xs)≤
-        3*OriginalMainLocalCount.exceptionCoefficient N*c^2/q := by
+        3*exceptionCoefficient N*c^2/q := by
   have dp : (0:ℝ)<Wave3GPrivateTenMainInputs.δ := by norm_num [Wave3GPrivateTenMainInputs.δ,TenScreenSchedule.delta_10]
   have du : Wave3GPrivateTenMainInputs.δ<2 := by norm_num [Wave3GPrivateTenMainInputs.δ,TenScreenSchedule.delta_10]
   filter_upwards [MainMarkedEarlyOrdinaryPositiveCm.positivePair rh grh lo hi,
@@ -171,7 +182,7 @@ theorem measured (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichlet
   have paid := Wave3GMainRetimedMarkRoot.per_mark (B:=B) size (deg.trans_le fit) top q2 f s adm
   have massCap : mass≤3/q := (le_div_iff₀ q0).mpr (by rw [mul_comm]; exact paid)
   have big : 64≤N.size := (by decide : 64≤2000).trans size
-  have mass0 : 0≤mass := by
+  have mass0 : 0 ≤ mass := by
     unfold mass finiteMass
     rw [←original _ _ (sigma_pos B big) ((by decide : 0<64).trans_le big)]
     apply Law.mean_nonneg
@@ -179,12 +190,12 @@ theorem measured (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichlet
     unfold DyadicSearchLaw.completed
     split <;> try exact le_rfl
     exact Set.indicator_nonneg (fun _ _=>zero_le_one) _
-  have bound : |E|≤OriginalMainLocalCount.exceptionCoefficient N*d v*d w :=
+  have bound : |E|≤exceptionCoefficient N*d v*d w :=
     (positive j deg q2 qcap j6 live above hQ hr s adm family pv pw uv uw diff).1
-  have K0 : 0≤OriginalMainLocalCount.exceptionCoefficient N := by
-    unfold OriginalMainLocalCount.exceptionCoefficient
+  have K0 : 0≤exceptionCoefficient N := by
+    unfold exceptionCoefficient
     positivity
-  have score : E≤OriginalMainLocalCount.exceptionCoefficient N*c^2 := by
+  have score : E≤exceptionCoefficient N*c^2 := by
     have h := mul_le_mul dv dw dw0 c0
     rw [pow_two]
     exact (le_abs_self _).trans (bound.trans (by

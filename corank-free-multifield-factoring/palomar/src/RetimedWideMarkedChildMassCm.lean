@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideRetimedDebitCm
-import AuxiliaryChildDebit
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideRetimedDebitCm
+public import AuxiliaryChildDebit
+public import Batteries.Tactic.OpenPrivate
+import all AuxiliaryChildDebit
+import all LateAuxiliarySourceSupply
+
+@[expose] public section
 
 /-! The physical marked-child integral retains its suffix failure
 mask until the same-field second moment has paid it. -/

@@ -23,7 +23,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import OriginalMainNearScale
+module
+
+public import OriginalMainNearScale
+import all OriginalMainNearScale
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPositiveRows

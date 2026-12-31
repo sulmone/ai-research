@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRationalProfileCm
-import MainInternalRationalCells
-import AuxiliaryFieldGeometry
-import MainRoutedSchedule
+module
+
+public import MainMarkedRationalProfileCm
+public import MainInternalRationalCells
+public import AuxiliaryFieldGeometry
+public import MainRoutedSchedule
+import all MainInternalRationalCells
+import all AuxiliaryFieldGeometry
+import all MainRoutedSchedule
+
+@[expose] public section
 
 /-! The actual corrected Main strip and entered label meet the
 rational-grid phase and prime-interval bounds. -/

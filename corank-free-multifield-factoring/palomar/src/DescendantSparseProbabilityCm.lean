@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import DescendantExpandedSparseCm
-import BitTapeFairTrial
-import BitTapeFairPrefix
+module
+
+public import DescendantExpandedSparseCm
+public import BitTapeFairTrial
+public import BitTapeFairPrefix
+import all BitTapeFairTrial
+import all BitTapeFairPrefix
+
+@[expose] public section
 
 /-! Charge the actual descendant sparse answer on its native fair packet.
 The mark is selected from the retained prefix. The subsequent solver

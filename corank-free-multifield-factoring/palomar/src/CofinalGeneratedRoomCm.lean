@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import GeneratedScheduleIndexCm
-import CofinalCommonBaseCm
-import BatchPriceBudgetCm
+module
+
+public import GeneratedScheduleIndexCm
+public import CofinalCommonBaseCm
+public import BatchPriceBudgetCm
+
+@[expose] public section
 
 /-! Choose the clock generation before the rational plan. Its certified
 positive gap over C_m buys both the common-base margin and room to pay

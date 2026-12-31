@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowAcceptedOrdinalCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowAcceptedOrdinalCm
+public import Batteries.Tactic.OpenPrivate
+public import BulkMarkedReportBatchCm
+import all BulkMarkedReportBatchCm
+
+public section
 
 /-! Number accepted narrow fields in their reached archive order and
 serialize their mixed-family slot keys. -/
@@ -18,10 +24,10 @@ set_option autoImplicit false
 set_option maxRecDepth 33000
 set_option maxHeartbeats 5500000
 
-def slot (i : ℕ) : T := .pair (num i) .nil
+@[expose] def slot (i : ℕ) : T := .pair (num i) .nil
 
-def slots (i n : ℕ) := (List.range' i n).flatMap (fun j=>Packing.segment (slot j))
-def leading : List Cell := Packing.segment T.nil++Packing.segment (slot 0)
+@[expose] def slots (i n : ℕ) := (List.range' i n).flatMap (fun j=>Packing.segment (slot j))
+@[expose] def leading : List Cell := Packing.segment T.nil++Packing.segment (slot 0)
 
 private def serialized := T.app (.literal (.pair TreeIO.write .nil))
   ((T.arg.snd.mk (.literal .nil)).mk (.literal .nil))
@@ -33,7 +39,7 @@ private def body := T.branch T.arg.fst.fst.fst skip (T.branch T.arg.fst.fst.fst.
 def program : T := .pair body .nil
 def block := Walk.block program
 
-def fee (i : ℕ) := 100*(TreeIO.width (slot i)+i.size+1)+200
+@[expose] def fee (i : ℕ) := 100*(TreeIO.width (slot i)+i.size+1)+200
 
 theorem counted {N n : ℕ} {o : Outcome N (Accepted n)} {y : T}
     (valid : OutcomeR N (Strong n) o y) (i : ℕ) :
@@ -69,7 +75,7 @@ theorem counted {N n : ℕ} {o : Outcome N (Accepted n)} {y : T}
     simpa only [e,TreeIO.frame,body,emit,keep,ite_true,Bool.toNat_true,Packing.segment]
       using (tag.yes (tag.right.no yes)).mono (j:=fee i) (by rw [TreeIO.tape_len]; unfold fee; omega)
 
-def numeric (M i : ℕ) := fee i ≤ M ∧ TreeIO.width (num i) ≤ M ∧
+@[expose] def numeric (M i : ℕ) := fee i ≤ M ∧ TreeIO.width (num i) ≤ M ∧
   TreeIO.width (num (i+1)) ≤ M ∧ (Packing.segment (slot i)).length ≤ M
 
 theorem numbered {N n : ℕ} {outs : List (Outcome N (Accepted n))} {rows : List T}

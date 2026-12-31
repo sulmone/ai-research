@@ -1,9 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapePackArchive
-import BitTapePackDecoder
-import BitTapePackBefore
-import BitTapeTicketsCore
-import BitYRatio
+module
+
+public import BitTapePackArchive
+public import BitTapePackDecoder
+public import BitTapePackBefore
+public import BitTapeTicketsCore
+public import BitYRatio
+import all BitTapePackArchive
+import all BitTapePackDecoder
+import all BitTapePackBefore
+import all BitTapeTicketsCore
+import all BitYRatio
+
+public section
 
 /-! Read the maximum serialized request width directly from the
 measured survey header. Keep at least the input modulus bit width. -/
@@ -21,12 +30,12 @@ structure Input where
   survey : Survey.Before.Info
   modulusWidth : ℕ
 
-def input (x : Input) : T := .pair x.survey.h (num x.modulusWidth)
-def chosen (x : Input) : ℕ := max x.survey.d x.modulusWidth
+@[expose] def input (x : Input) : T := .pair x.survey.h (num x.modulusWidth)
+@[expose] def chosen (x : Input) : ℕ := max x.survey.d x.modulusWidth
 
-def zeros (x : Input) : List Cell := List.replicate (chosen x) (.bit false)
-def output (x : Input) : T := .pair (Walk.cells (zeros x)) (num (chosen x))
-def room (x : Input) := width (input x)+chosen x
+@[expose] def zeros (x : Input) : List Cell := List.replicate (chosen x) (.bit false)
+@[expose] def output (x : Input) : T := .pair (Walk.cells (zeros x)) (num (chosen x))
+@[expose] def room (x : Input) := width (input x)+chosen x
 
 theorem covers (x : Input) : x.survey.d ≤ chosen x ∧ x.modulusWidth ≤ chosen x :=
   ⟨le_max_left _ _,le_max_right _ _⟩

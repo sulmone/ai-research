@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandTargetDenseMountCm
+module
+
+public import NarrowBandTargetDenseMountCm
+import all NarrowBandTargetRowsCm
+
+public section
 
 /-! Run the bulk dictionary once on the complete band and feed its
 reached pair log through one target lookup and densification. -/

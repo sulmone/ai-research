@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateDrawCm
-import ReachedPrintedClassBudget
+module
+
+public import NumericPrivateDrawCm
+public import ReachedPrintedClassBudget
+import all ReachedPrintedClassBudget
+
+@[expose] public section
 
 /-! Apply the bounded class-draw retention law at the exact physical
 array horizon, allowing the reached public draws between slots. -/

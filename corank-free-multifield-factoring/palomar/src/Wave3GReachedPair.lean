@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPeelingPlane
-import Wave3GFinitePair
+module
+
+public import Wave3GPeelingPlane
+public import Wave3GFinitePair
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GReachedPair

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceCleanCm
+module
+
+public import MainTenSourceCleanCm
+
+@[expose] public section
 
 /-! The separate measured rank, rational and candidate counters on the
 actual Main source after the retained child mask is applied. -/

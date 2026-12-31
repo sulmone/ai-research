@@ -1,5 +1,9 @@
-import ProbeArchiveRunCm
-import Wave3GCompactProbePaid
+module
+
+public import ProbeArchiveRunCm
+public import Wave3GCompactProbePaid
+
+public section
 
 /-! Install the accepted field archive and write the compact prime/root
 book using one fixed fair prefix and one physical probe call. -/

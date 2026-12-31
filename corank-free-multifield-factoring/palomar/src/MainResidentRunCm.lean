@@ -1,7 +1,12 @@
-import MainResidentDispatchCm
-import MainRecursiveFareCm
-import RetimedMainReachedCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainResidentDispatchCm
+public import MainRecursiveFareCm
+public import RetimedMainReachedCm
+public import Batteries.Tactic.OpenPrivate
+import all RetimedMainReachedCm
+
+@[expose] public section
 
 /-! Run the physically resident Main plan through the same recursive
 interpreter for every numerical input and every mounted itinerary. -/

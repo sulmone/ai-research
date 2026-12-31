@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateRowChronologyCm
+module
+
+public import PrivateRowChronologyCm
+
+public section
 
 /-! Conjoin two ordinal-preserving private masks cell by cell. -/
 namespace PrivateMaskConjunctionCm
@@ -9,9 +13,9 @@ open BitTape
 inductive Port where | success | keys | out
   deriving DecidableEq
 
-instance : Fintype Port := ⟨{.success,.keys,.out}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Port := ⟨{.success,.keys,.out}, by intro i; cases i <;> simp⟩
 
-def bank (success keys out : List Cell) : Store Port Cell
+@[expose] def bank (success keys out : List Cell) : Store Port Cell
   | .success => success
   | .keys => keys
   | .out => out

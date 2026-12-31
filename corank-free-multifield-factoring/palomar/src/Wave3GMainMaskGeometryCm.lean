@@ -1,19 +1,27 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainActualSelectedMaskCm
-import CofinalMainIterationLiveInputCm
-import CofinalRetimedFieldMissCm
-import MainTenSourcePoolGeometryCm
-import MainUnmarkedCoefficientPairCm
-import MainTenSourceRationalLawCm
-import Wave3GMainRoute10
-import Wave3GMainRoute10Scales
-import Wave3GMainRoutedPoint
-import Wave3GPrivateTenBoxes
-import Wave3GPrivateTenReachedErasure
-import FifthOwnSource
-import FifthSourcePairCase
-import ActualFieldDegree
-import BitAdmissible
+module
+
+public import CofinalMainActualSelectedMaskCm
+public import CofinalMainIterationLiveInputCm
+public import CofinalRetimedFieldMissCm
+public import MainTenSourcePoolGeometryCm
+public import MainUnmarkedCoefficientPairCm
+public import MainTenSourceRationalLawCm
+public import Wave3GMainRoute10
+public import Wave3GMainRoute10Scales
+public import Wave3GMainRoutedPoint
+public import Wave3GPrivateTenBoxes
+public import Wave3GPrivateTenReachedErasure
+public import FifthOwnSource
+public import FifthSourcePairCase
+public import ActualFieldDegree
+public import BitAdmissible
+import all FifthOwnSource
+import all FifthSourcePairCase
+import all ActualFieldDegree
+import all BitAdmissible
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainMaskGeometryCm

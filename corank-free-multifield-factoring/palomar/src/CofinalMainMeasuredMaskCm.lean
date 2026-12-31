@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceErasureRateCm
-import MainMarkedExactReaderIterationCm
+module
+
+public import MainTenSourceErasureRateCm
+public import MainMarkedExactReaderIterationCm
+
+@[expose] public section
 
 /-! Combine the normalized per-prime Main load moment with the actual
 finite child harmonic failure. This pays the original rooted erasure mask. -/

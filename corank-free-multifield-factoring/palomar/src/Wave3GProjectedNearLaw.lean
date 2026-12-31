@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProjectedNearRows
-import Wave3GPhysicalPairLaw
-import Wave3GAncestorNear
-import AuxiliaryActualRootLaw
+module
+
+public import Wave3GProjectedNearRows
+public import Wave3GPhysicalPairLaw
+public import Wave3GAncestorNear
+public import AuxiliaryActualRootLaw
+import all AuxiliaryActualRootLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedNearLaw

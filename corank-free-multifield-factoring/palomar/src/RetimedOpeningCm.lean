@@ -1,6 +1,12 @@
-import BitTapeOpeningStart
-import BitTapeClockCm
-import BitYScale
+module
+
+public import BitTapeOpeningStart
+public import BitTapeClockCm
+public import BitYScale
+import all BitTapeOpeningStart
+import all BitYScale
+
+@[expose] public section
 
 /-! Reuse the original opening sampler at the new budget. OpenBoot
 takes both packed budget words as data. The opening reader therefore

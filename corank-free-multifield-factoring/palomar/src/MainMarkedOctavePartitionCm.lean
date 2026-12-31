@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveLoadCm
+module
+
+public import MainMarkedOctaveLoadCm
+
+@[expose] public section
 
 /-! Every realized parent prime in the active interval occurs in
 exactly one complete dyadic band used by the incoming load. -/

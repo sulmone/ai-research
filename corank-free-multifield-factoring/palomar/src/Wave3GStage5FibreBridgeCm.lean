@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GRealizedCRTViewCm
-import Wave3GActualStoreCm
-import Wave3GGoldenWholeRunCm
-import CofinalRealizedNativeCRTReceiptCm
-import ReachedNarrowDriverCm
+module
+
+public import Wave3GRealizedCRTViewCm
+public import Wave3GActualStoreCm
+public import Wave3GGoldenWholeRunCm
+public import CofinalRealizedNativeCRTReceiptCm
+public import ReachedNarrowDriverCm
+
+@[expose] public section
 
 /-! Assemble `Wave3GRealizedCRTViewCm.FibrePackage` on `checked` and
 `Wave3GActualStoreCm.actualStore` from per-member golden runs and the

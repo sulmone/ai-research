@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedExpandedSignedRowsCm
-import SignedFieldWordStreamCm
-import SignedFieldPacketWriterCm
+module
+
+public import SelectedExpandedSignedRowsCm
+public import SignedFieldWordStreamCm
+public import SignedFieldPacketWriterCm
+
+public section
 
 /-! A field job takes the exact reached signed rows and validated
 reply, builds both coefficient streams, and writes its packet. -/
@@ -26,7 +30,7 @@ structure Recipe (N : ℕ) where
   root : ZMod N
   positive : 0 < modulus.length
 
-def Recipe.packet {N : ℕ} (r : Recipe N) (rows : List SignedRow) (reply : Pick.Answer) :
+@[expose] def Recipe.packet {N : ℕ} (r : Recipe N) (rows : List SignedRow) (reply : Pick.Answer) :
     MultiFieldFoldCm.Packet N where
   modulus := r.modulus
   factors := numerator r.ownLeading (selected rows r.field reply)
@@ -38,7 +42,7 @@ def Recipe.packet {N : ℕ} (r : Recipe N) (rows : List SignedRow) (reply : Pick
     obtain ⟨o, _, rfl⟩ := List.mem_map.mp mem
     simp [ExpandedSignedFieldPacketCm.numeratorWord, LiteralPublicOrder.scale, atomWord]
 
-def Recipe.link {N : ℕ} (r : Recipe N) (rows : List SignedRow) (reply : Pick.Answer)
+@[expose] def Recipe.link {N : ℕ} (r : Recipe N) (rows : List SignedRow) (reply : Pick.Answer)
     (m : ZMod N) (leadingUnit : (ZMod N)ˣ)
     (leading_eq : (leadingUnit : ZMod N) = (r.ownLeading : ZMod N))
     (root_eq : r.root = (r.ownLeading : ZMod N) * m) :
@@ -59,12 +63,12 @@ abbrev Words := SignedFieldWordStreamCm.Tape
 abbrev Writer := SignedFieldPacketWriterCm.Tape
 abbrev Tape := Select ⊕ (Words ⊕ Writer)
 
-def bank (s : Store Select Cell) (w : Store Words Cell) (p : Store Writer Cell) : Store Tape Cell
+@[expose] def bank (s : Store Select Cell) (w : Store Words Cell) (p : Store Writer Cell) : Store Tape Cell
   | .inl i => s i
   | .inr (.inl i) => w i
   | .inr (.inr i) => p i
 
-def packetAt : Tape := .inr (.inr (.inr .packet))
+@[expose] def packetAt : Tape := .inr (.inr (.inr .packet))
 
 private def selectLink := injection (J := Tape) Sum.inl (fun _ _ => Sum.inl.inj)
 
@@ -91,11 +95,11 @@ private def writerLink := injection writerPort (by
 def block := ((selectLink.subcall SelectedExpandedSignedRowsCm.block).seq
   (wordLink.subcall SignedFieldWordStreamCm.block)).seq (writerLink.subcall SignedFieldPacketWriterCm.block)
 
-def Recipe.config {N : ℕ} (r : Recipe N) :=
+@[expose] def Recipe.config {N : ℕ} (r : Recipe N) :=
   let one := initial r.modulus.length 1
   Field.running r.modulus r.ownLeading r.root [] one one
 
-def start {N : ℕ} (r : Recipe N) (rows : List SignedRow) (w : ℕ) (reply : Pick.Answer) (tail : List Cell) :=
+@[expose] def start {N : ℕ} (r : Recipe N) (rows : List SignedRow) (w : ℕ) (reply : Pick.Answer) (tail : List Cell) :=
   let p := r.packet rows reply
   let before := SelectedRationalRootsCm.bank (LedgerSelectedRowsCm.input w
     (SelectedExpandedSignedRowsCm.view rows r.field) reply) (fun _ => [])
@@ -103,7 +107,7 @@ def start {N : ℕ} (r : Recipe N) (rows : List SignedRow) (w : ℕ) (reply : Pi
     (SignedFieldPacketWriterCm.bank (Add.bank (word p.initial) [] (word r.modulus)) [] [] []
       (SignedFieldPacketWriterCm.stem p).reverse (.mark::tail))
 
-def price {N : ℕ} (r : Recipe N) (rows : List SignedRow) (A w : ℕ) (reply : Pick.Answer) :=
+@[expose] def price {N : ℕ} (r : Recipe N) (rows : List SignedRow) (A w : ℕ) (reply : Pick.Answer) :=
   let atoms := selected rows r.field reply
   SelectedExpandedSignedRowsCm.measured w rows r.field reply + 1 +
     SignedFieldWordStreamCm.price A r.config r.modulus r.ownLeading atoms + 1 +

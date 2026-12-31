@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainTerminalRank
-import Wave3GMainTerminalNorm
-import Wave3GTerminalTrial
+module
+
+public import Wave3GMainTerminalRank
+public import Wave3GMainTerminalNorm
+public import Wave3GTerminalTrial
+import all Wave3GTerminalTrial
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainTerminalTrial

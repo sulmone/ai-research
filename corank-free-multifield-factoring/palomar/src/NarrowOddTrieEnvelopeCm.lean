@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddSourceNeedCm
+module
+
+public import NarrowOddSourceNeedCm
+import all NarrowOddHitSelectCm
+
+@[expose] public section
 
 /-! A reached hit removes an existing trie value without growing the
 trie. Charge dictionary width to the measured source prime sizes. -/

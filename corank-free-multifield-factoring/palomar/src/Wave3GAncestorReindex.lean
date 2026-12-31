@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorGridLaw
-import Wave3GAncestorGrid
+module
+
+public import Wave3GAncestorGridLaw
+public import Wave3GAncestorGrid
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorReindex

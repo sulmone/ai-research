@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalActualMainRootDebitCm
-import MainTenRootCountPriceCm
+module
+
+public import CofinalActualMainRootDebitCm
+public import MainTenRootCountPriceCm
+
+@[expose] public section
 
 /-! The native gate's clean set is the ordinary set less the reached
 child mask. Its counters use the original measured carrier and centre. -/

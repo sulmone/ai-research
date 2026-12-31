@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedFrameWalkCm
-import ExpandedPublicFrameCm
+module
+
+public import ExpandedFrameWalkCm
+public import ExpandedPublicFrameCm
+import all ExpandedSignedParityCm
+import all ExpandedFrameWalkCm
+import all ExpandedPublicFrameCm
+
+public section
 
 /-! Append actual public corrected frames after the private expanded
 prefix on the same chronological ledger. -/
@@ -32,7 +39,7 @@ structure Row where
   bound : ℕ
   fits : ∀ k∈columns raw, k.size≤bound
 
-def Row.expanded (r : Row) := record r.raw r.bound r.fits
+@[expose] def Row.expanded (r : Row) := record r.raw r.bound r.fits
 
 def cost (ctx : T) (r : Row) :=
   TreeIO.bill project (.pair ctx (raw r.raw)) (ExpandedLedgerSurveyCm.frame r.expanded) false

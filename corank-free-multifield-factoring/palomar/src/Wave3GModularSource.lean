@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GScalarBox
-import Wave3GFinitePair
-import OriginalMainScalarObservation
-import NativeAuxiliarySamplerLaw
+module
 
+public import Wave3GScalarBox
+public import Wave3GFinitePair
+public import OriginalMainScalarObservation
+public import NativeAuxiliarySamplerLaw
+import all OriginalMainScalarObservation
+import all NativeAuxiliarySamplerLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GModularSource

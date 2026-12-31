@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveReferenceCm
-import Wave3GRetimedQuotaDensity
+module
+
+public import MainMarkedOctaveReferenceCm
+public import Wave3GRetimedQuotaDensity
+
+@[expose] public section
 
 /-! The sharp corrected Main radius bound also pays the complete
 parent-band reference relative to the physical rational carrier. -/

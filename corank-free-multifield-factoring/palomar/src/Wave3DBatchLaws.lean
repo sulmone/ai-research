@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Link1SubpoolClosure
-import BitZFair
-import NativeLiteralPrimeTest
+module
+
+public import Link1SubpoolClosure
+public import BitZFair
+public import NativeLiteralPrimeTest
+import all BitZFair
+import all NativeLiteralPrimeTest
+
+@[expose] public section
 
 namespace Wave3DBatchLaws
 

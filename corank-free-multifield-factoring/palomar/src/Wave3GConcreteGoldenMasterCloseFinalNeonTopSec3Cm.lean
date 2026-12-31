@@ -1,5 +1,29 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonTopHelperCm
+module
+
+public import Wave3GConcreteGoldenMasterCloseFinalNeonTopHelperCm
+import all Wave3GConcreteGoldenMasterCloseFinalNeonTopHelperCm
+public import PrivateMixedLedgersCm
+import all PhysicalSignedPeelingCm
+import all WideErasureUseCm
+import all CofinalCRTResidentContextsCm
+public import HistoryDemandSurveyCm
+import all ArchivedMixedMainCm
+import all PairedSubstitutionPeelCm
+import all SuccessfulDescendantMaskCm
+import all ReachedCRTOutcomeCloseCm
+import all RadixCompletionRecoveryCm
+import all AddressPoolCm
+import all BulkMarkedBatchJoinCm
+import all PrivateMixedRationalViewCm
+import all CappedPrivateFirstBandCm
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
+import all MainTerminalSurveyFormatCm
+import all PrivateMixedRecoveryTailCm
+import all QualifiedRetainedMainCm
+
+@[expose] public section
 
 /-! Section 3 of `TopHelperCm`:
 1. `erasureMaxCapOf` & `erasureMaxCap_of_exec`: zero-double-counting port-length bound on
@@ -32,20 +56,20 @@ open Wave3GConcreteGoldenMasterCloseFinalNeonSec12Cm
 open Wave3GConcreteGoldenMasterCloseFinalNeonCm
 open Wave3GConcreteGoldenMasterCloseFinalNeonTopHelperCm
 
-open private work from PrivateMixedLedgersCm
+open PrivateMixedLedgersCm (work)
 open private config from PhysicalSignedPeelingCm
 open private reader select readerLink gateLink from WideErasureUseCm
 open private countBody from CofinalCRTResidentContextsCm
 open private width_num_ge_size factorsTree_len_and_width nat_pair_size_le_l
   wordTree_width_le_l entryTree_width_le_l archive_tree_sub_bounds
   from Wave3GConcreteGoldenMasterCloseFinalNeonTopHelperCm
-open private mainCode from HistoryDemandSurveyCm
+open HistoryDemandSurveyCm (mainCode)
 
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 48000
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 12000000
 set_option synthInstance.maxSize 190000
 set_option linter.style.haveILetI false
 

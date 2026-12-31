@@ -1,5 +1,9 @@
-import MainTenRootDensityRatioCm
-import Wave3GRetimedQuotaDensity
+module
+
+public import MainTenRootDensityRatioCm
+public import Wave3GRetimedQuotaDensity
+
+@[expose] public section
 
 /-! Apply the RH smoothness lower bound to the attained Main root
 window using its exact target and tighter width-to-target ratio. -/

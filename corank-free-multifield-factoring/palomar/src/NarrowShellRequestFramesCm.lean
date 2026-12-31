@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusFieldMountCm
-import BulkMarkedReportBatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowCensusFieldMountCm
+public import BulkMarkedReportBatchCm
+public import Batteries.Tactic.OpenPrivate
+import all BulkMarkedReportBatchCm
+
+public section
 
 /-! Form shell requests from the algebraic screen archive. -/
 noncomputable section
@@ -16,9 +21,9 @@ open scoped Classical
 set_option maxRecDepth 31000
 set_option maxHeartbeats 5300000
 
-def raw (r : Option Request) : T := r.elim .nil (fun a=>a.archive.tree)
-def kept (r : Option Request) : L := r.elim [] (fun a=>Packing.segment (BandShellRequestsCm.input a))
-def bounds (lo hi : ℕ) := BandLowerDependenciesCm.bounds lo hi
+@[expose] def raw (r : Option Request) : T := r.elim .nil (fun a=>a.archive.tree)
+@[expose] def kept (r : Option Request) : L := r.elim [] (fun a=>Packing.segment (BandShellRequestsCm.input a))
+@[expose] def bounds (lo hi : ℕ) := BandLowerDependenciesCm.bounds lo hi
 
 private def body : T :=
   let old := T.arg.fst
@@ -30,7 +35,7 @@ private def body : T :=
 
 def code : T := .pair body .nil
 def block := Walk.block code
-def visits (r : Option Request) :=
+@[expose] def visits (r : Option Request) :=
   r.elim 12 (fun a=>100*(TreeIO.width (BandShellRequestsCm.input a)+1)+50)
 
 theorem counted (lo hi : ℕ) (r : Option Request)

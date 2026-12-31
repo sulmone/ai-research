@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedIncidence
-import Wave3GMainRetimedUnmarkedPair
+module
+
+public import Wave3GMainRetimedIncidence
+public import Wave3GMainRetimedUnmarkedPair
+
+@[expose] public section
 
 /-! The actual source strip, and its marked pooled version, fit the
 native point and pair charts without changing evaluation coordinates. -/

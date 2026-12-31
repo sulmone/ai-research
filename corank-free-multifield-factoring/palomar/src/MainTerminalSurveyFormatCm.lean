@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedPrivateSurveyCm
+module
+
+public import CorrectedPrivateSurveyCm
+
+public section
 
 /-! Format the corrected Terminal Survey row from the reached word.
 Each algebraic factor uses the same field occurrence, its prime, and
@@ -32,7 +36,7 @@ structure Row where
   word : Word
   characters : List (Entry Column)
 
-def fromAtom (field : ℕ) (a : Atom) : List (Entry Column) :=
+@[expose] def fromAtom (field : ℕ) (a : Atom) : List (Entry Column) :=
   a.algebraic.map fun (p,e) =>
     (.ideal field (RetainedColumnCodes.label ⟨p, FifthSourceIncidence.pointSlope p a.point⟩), (e : ZMod 2))
 
@@ -46,7 +50,7 @@ def record (r : Row) (width : ℕ)
     CorrectedPrivateSurveyCm.Record :=
   .inr (.terminal (request r) width bounded)
 
-def otherInput (r : Row) : T := BitYFlag.pack code r.characters
+@[expose] def otherInput (r : Row) : T := BitYFlag.pack code r.characters
 
 def input (r : Row) : T := .pair r.key.tree (.pair (wordTree r.word) (otherInput r))
 
@@ -122,7 +126,7 @@ theorem counted (r : Row) : Call program (input r) (frame r) (visits r) :=
 
 theorem input_exact (r : Row) (w : ℕ)
     (bounded : ∀ e ∈ Wave3GCRTTerminalParity.entries (request r), (code e.1).size ≤ w) :
-    frame r = CorrectedPrivateSurveyCm.input (record r w bounded) := rfl
+    frame r = CorrectedPrivateSurveyCm.input (record r w bounded) := by rfl
 
 end MainTerminalSurveyFormatCm
 

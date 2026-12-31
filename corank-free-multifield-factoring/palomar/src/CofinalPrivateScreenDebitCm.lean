@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenVerifiedRiskCm
-import CofinalIdealPrivatePrefixCm
-import CofinalIdealWinningFloorCm
-import Wave3GPrivateTenPaidProbability
-import Batteries.Tactic.OpenPrivate
+module
+
+public import TenScreenVerifiedRiskCm
+public import CofinalIdealPrivatePrefixCm
+public import CofinalIdealWinningFloorCm
+public import Wave3GPrivateTenPaidProbability
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GPrivateTenPaidProbability
+
+@[expose] public section
 
 /-! Charge the actual rejected screens for any norm that a later Main field
 can represent. The failure observer reads only the private prefix. -/

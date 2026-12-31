@@ -1,7 +1,15 @@
-import BitTapeCompareGuard
-import LiteralPublicFactorJoin
-import KalaiCompositeRow
-import BitTapeLaw
+module
+
+public import BitTapeCompareGuard
+public import LiteralPublicFactorJoin
+public import KalaiCompositeRow
+public import BitTapeLaw
+import all BitTapeCompareGuard
+import all LiteralPublicFactorJoin
+import all KalaiCompositeRow
+import all BitTapeLaw
+
+@[expose] public section
 
 /-! Brown's class-fibre half bound transfers to the physical square and
 GCD guard once the reached packets carry the required sign involution. -/

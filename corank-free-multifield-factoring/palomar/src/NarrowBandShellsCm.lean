@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowShellWindowQueueCm
+module
+
+public import NarrowShellWindowQueueCm
+import all CorrectedBandTargetQueueCm
+import all NarrowShellWindowQueueCm
+
+public section
 
 /-! Run every source window, then two shared bulk parity passes. -/
 noncomputable section
@@ -30,9 +36,9 @@ def bank (band : Store Band Cell) (source template cap : List Cell) : Store Tape
   | .inr .bulkCap=>cap
 
 def sourceAt : Tape := .inr .source
-def bulkAt : Tape := .inl outputAt
-def bulkWindowAt : Tape := .inr .bulkWindow
-def bulkCapAt : Tape := .inr .bulkCap
+@[expose] def bulkAt : Tape := .inl outputAt
+@[expose] def bulkWindowAt : Tape := .inr .bulkWindow
+@[expose] def bulkCapAt : Tape := .inr .bulkCap
 
 private def source := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def save := Block.move bulkAt sourceAt (by nofun)
@@ -44,13 +50,13 @@ private def odd := (copyWindow.draw).seq (source.drawSub (NarrowShellWindowQueue
 private def accept (v : View Tape Cell) := (v bulkWindowAt).isSome
 private def idle := (Order.Control.one (fun (_ : View Tape Cell) _=>.stay)).draw
 
-private def sources := (source.drawSub NarrowShellWindowQueueCm.block).seq (save.seq rearm).draw
+def sources := (source.drawSub NarrowShellWindowQueueCm.block).seq (save.seq rearm).draw
 
 def block := sources.seq
   (Draw.Block.choose accept (even.seq odd) idle)
 
-def context (cap : ℕ) := tape (NarrowGroupFramesCm.context none cap)
-def window (bulk : Option Window) := bulk.elim [] (fun w=>CorrectedBandTargetQueueCm.queue [w])
+@[expose] def context (cap : ℕ) := tape (NarrowGroupFramesCm.context none cap)
+@[expose] def window (bulk : Option Window) := bulk.elim [] (fun w=>CorrectedBandTargetQueueCm.queue [w])
 
 def start (s : Store FreshSetupEntryCm.Tape Cell) (b : T) (sourceCap bulkCap : ℕ)
     (windows : List Window) (bulk : Option Window) : Store Tape Cell :=

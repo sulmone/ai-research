@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideScalarDensityCm
-import Wave3GMainTerminalProgression
+module
+
+public import RetimedWideScalarDensityCm
+public import Wave3GMainTerminalProgression
+
+@[expose] public section
 
 /-! Apply the ordinary GRH progression bound to the retimed wide
 window, with a separate degree for the exact smoothness threshold. -/

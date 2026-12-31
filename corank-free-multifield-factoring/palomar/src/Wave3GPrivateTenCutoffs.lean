@@ -1,5 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateBudget
+module
+
+public import Wave3GPrivateBudget
+import all MainPrivateEntropyLimit
+import all BitScreenPrice
+import all LateInternalGatePrices
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenCutoffs

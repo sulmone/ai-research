@@ -1,6 +1,13 @@
-import MainActualLevelTapeCm
-import MainActualFloorDispatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainActualLevelTapeCm
+public import MainActualFloorDispatchCm
+public import Batteries.Tactic.OpenPrivate
+import all MainActualLevelTapeCm
+public import MainLevelTapeNumbersCm
+import all MainLevelTapeNumbersCm
+
+public section
 
 /-! Compute the exact Main ordinary-floor width, rational cutoff and
 quota from the same saved binary floor coefficients. -/

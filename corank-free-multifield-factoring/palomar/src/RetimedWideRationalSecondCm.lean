@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideGridProbabilityCm
-import AuxiliaryActualRationalLaw
+module
+
+public import RetimedWideGridProbabilityCm
+public import AuxiliaryActualRationalLaw
+import all AuxiliaryActualRationalLaw
+
+@[expose] public section
 
 /-! The exact rational-carrier upper second moment at the retimed
 width and rational cutoff, before the parent root mark. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage2PhysicalScales
+module
+
+public import Stage2PhysicalScales
+
+@[expose] public section
 
 noncomputable section
 namespace Stage2PhysicalCarrier

@@ -1,6 +1,13 @@
-import SelectedRationalRootsCm
-import AlignedItineraryCm
-import SelectedDenominatorCm
+module
+
+public import SelectedRationalRootsCm
+public import AlignedItineraryCm
+public import SelectedDenominatorCm
+import all LedgerSelectedRowsCm
+import all SelectedDenominatorCm
+import all AlignedItineraryCm
+
+public section
 
 /-! The reached signed rational value becomes the public starting
 product. The reached private scalar value becomes the comparison root.
@@ -20,7 +27,7 @@ abbrev Tape := (Public ⊕ Private) ⊕ AlignedItineraryCm.RecoveryTape
 
 private def initialProduct : AlignedItineraryCm.RecoveryTape := .inr (.inl (.inr true))
 private def comparisonRoot : AlignedItineraryCm.RecoveryTape := .inr (.inr .rational)
-def factorSlot : Tape := .inr (.inr (.inr .factor))
+@[expose] def factorSlot : Tape := .inr (.inr (.inr .factor))
 
 private def publicLink : Link Public Tape where
   toSlot
@@ -58,16 +65,16 @@ private def itineraryLink : Link AlignedItineraryCm.RecoveryTape Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (j|j) i h <;> cases h; rfl
 
-def bank (p : Store Public Cell) (s : Store Private Cell) (r : Store AlignedItineraryCm.RecoveryTape Cell) : Store Tape Cell
+@[expose] def bank (p : Store Public Cell) (s : Store Private Cell) (r : Store AlignedItineraryCm.RecoveryTape Cell) : Store Tape Cell
   | .inl (.inl i) => p i
   | .inl (.inr i) => s i
   | .inr i => r i
 
-def parkedPublic (p : Store Public Cell) : Store Public Cell
+@[expose] def parkedPublic (p : Store Public Cell) : Store Public Cell
   | .inr .acc | .inr .factor => []
   | i => p i
 
-def parkedPrivate (s : Store Private Cell) : Store Private Cell
+@[expose] def parkedPrivate (s : Store Private Cell) : Store Private Cell
   | .inr .acc => []
   | i => s i
 
@@ -82,31 +89,31 @@ def block : Block Tape := publicFold.seq resume
 
 variable {N : ℕ} [NeZero N]
 
-def preparedPublic (r : RationalKey → ZMod N) (keyWidth exponentWidth w : ℕ)
+@[expose] def preparedPublic (r : RationalKey → ZMod N) (keyWidth exponentWidth w : ℕ)
     (rows : List (List Entry)) (reply : Pick.Answer) : Store Public Cell :=
   SelectedRationalRootsCm.bank (LedgerSelectedRowsCm.input w (signedView r keyWidth exponentWidth rows) reply)
     (Rational.ready N [])
 
-def donePublic (r : RationalKey → ZMod N) (keyWidth exponentWidth _w : ℕ)
+@[expose] def donePublic (r : RationalKey → ZMod N) (keyWidth exponentWidth _w : ℕ)
     (rows : List (List Entry)) (reply : Pick.Answer) (y : Outcome N (ZMod N)) : Store Public Cell :=
   parkedPublic (SelectedRationalRootsCm.bank
     (drained (LedgerSelectedRowsCm.output (signedView r keyWidth exponentWidth rows) reply)) (Rational.result y))
 
-def preparedPrivate (w : ℕ) (a : ZMod N) (rows : List (Option (ZMod N))) (reply : Pick.Answer) : Store Private Cell :=
+@[expose] def preparedPrivate (w : ℕ) (a : ZMod N) (rows : List (Option (ZMod N))) (reply : Pick.Answer) : Store Private Cell :=
   SelectedRationalRootsCm.bank (LedgerSelectedRowsCm.input w (scalarView rows) reply)
     (Pick.Fold.bank (num N.size a.val) (num N.size N) [] [])
 
-def donePrivate (a : ZMod N) (rows : List (Option (ZMod N))) (reply : Pick.Answer) : Store Private Cell :=
+@[expose] def donePrivate (a : ZMod N) (rows : List (Option (ZMod N))) (reply : Pick.Answer) : Store Private Cell :=
   parkedPrivate (SelectedRationalRootsCm.bank (drained (LedgerSelectedRowsCm.output (scalarView rows) reply))
     (Pick.Fold.bank (num N.size a.val) (num N.size N) [] (num N.size (privateRoot a rows reply).val)))
 
-def preparedItinerary {rows : List MultiFieldAlignmentCm.Row} {reply : Pick.Answer}
+@[expose] def preparedItinerary {rows : List MultiFieldAlignmentCm.Row} {reply : Pick.Answer}
     (w : ℕ) (jobs : List (AlignedItineraryCm.Job N rows reply)) (pub priv factor : List Cell) :
     Store AlignedItineraryCm.RecoveryTape Cell :=
   AlignedItineraryCm.sharedBank (AlignedItineraryCm.start w reply (AlignedItineraryCm.jobs jobs) [])
     (MultiFieldFactorCm.bank (Loader.pack (Loader.plain [] [] [] []) (num N.size N) pub) priv factor [])
 
-private def publicFee (r : RationalKey → ZMod N) (keyWidth exponentWidth w : ℕ) (rows : List (List Entry))
+@[expose] def publicFee (r : RationalKey → ZMod N) (keyWidth exponentWidth w : ℕ) (rows : List (List Entry))
     (reply : Pick.Answer) := fee w (signedView r keyWidth exponentWidth rows) reply
   (Rational.fee keyWidth exponentWidth N.size (selectedEntries rows reply).length)
 
@@ -210,7 +217,7 @@ theorem public_stop {rows : List MultiFieldAlignmentCm.Row} {reply : Pick.Answer
 
 open Order.Stream (word)
 
-def jobStem {N rows reply} (j : AlignedItineraryCm.Job N rows reply) : List Cell :=
+@[expose] def jobStem {N rows reply} (j : AlignedItineraryCm.Job N rows reply) : List Cell :=
   j.data.reverse ++ [.sep] ++ (word j.packet.initial).reverse ++ [.sep] ++
     (Order.Height.nat N).reverse ++ [.sep] ++ (Order.Evaluate.enc j.packet.root).reverse ++ [.sep] ++
     (word j.packet.modulus).reverse ++ [.sep]
@@ -244,7 +251,7 @@ private def residentReply : Tape := .inr (.inl (.inr true))
 private def publicReply : Tape := .inl (.inl (.inl (some .answer)))
 private def privateReply : Tape := .inl (.inr (.inl (some .answer)))
 
-def blankReply {I : Type} (s : Store (SelectedRationalRootsCm.Tape I) Cell) :
+@[expose] def blankReply {I : Type} (s : Store (SelectedRationalRootsCm.Tape I) Cell) :
     Store (SelectedRationalRootsCm.Tape I) Cell
   | .inl (some .answer) => []
   | i => s i

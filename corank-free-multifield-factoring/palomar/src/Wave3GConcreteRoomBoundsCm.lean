@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GOversampleCleanAdmissionCm
-import Wave3GConcreteRawRateBoundCm
-import Wave3GConcreteEarlySpillEventualCm
-import Wave3GConcreteAuxPoolSetupCm
+module
+
+public import Wave3GOversampleCleanAdmissionCm
+public import Wave3GConcreteRawRateBoundCm
+public import Wave3GConcreteEarlySpillEventualCm
+public import Wave3GConcreteAuxPoolSetupCm
+
+@[expose] public section
 
 /-! Clean rational/real inequalities extracted from the `IdealFloorData`
 hypotheses, feeding `raw_le_exp_three`, `combined_spill_eventual`, and

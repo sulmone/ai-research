@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridMarkedDebitCm
-import MainHybridLevelGapCm
+module
+
+public import MainHybridMarkedDebitCm
+public import MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! Pay the padded strip rank of a marked frame from the literal
 retimed width, its rational carrier, and the clean cofactor count. -/

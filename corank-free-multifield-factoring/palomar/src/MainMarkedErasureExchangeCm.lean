@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedLateTotalErasureCm
-import MainMarkedLateParentPaymentCm
+module
+
+public import MainMarkedLateTotalErasureCm
+public import MainMarkedLateParentPaymentCm
+
+@[expose] public section
 
 /-! Exchange the realised parent-first erasure sum with the finite
 child-first complete-band load on the very same tape. -/

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivateClassCm
-import BitTapePrivateCaptureClass
+module
+
+public import NumericPrivateClassCm
+public import BitTapePrivateCaptureClass
+import all BitTapePrivateCaptureClass
+
+@[expose] public section
 
 /-! Prepare the physical class call from the actual binary modulus
 and raw-array length already on the caller's tape. -/

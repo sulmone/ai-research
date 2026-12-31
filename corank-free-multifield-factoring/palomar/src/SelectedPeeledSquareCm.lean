@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedSignedFieldSequenceRecoverCm
-import Wave3GCRTRecordProduct
+module
+
+public import SelectedSignedFieldSequenceRecoverCm
+public import Wave3GCRTRecordProduct
+
+@[expose] public section
 
 /-! The live rational and field packet selectors partition the same
 post-peeling row. A repeated field identifier would count its atoms twice. -/

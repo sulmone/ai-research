@@ -1,9 +1,21 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RadixCompletionRecoveryCm
-import ExpandedRecoveryCm
-import ExpandedSignedLedgerAppendCm
-import PrivateCompletionMaskBridgeCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RadixCompletionRecoveryCm
+public import ExpandedRecoveryCm
+public import ExpandedSignedLedgerAppendCm
+public import PrivateCompletionMaskBridgeCm
+public import Batteries.Tactic.OpenPrivate
+public import ChronologicalRecoveryCm
+import all ChronologicalRecoveryCm
+public import CompletedChronologicalRecoveryCm
+import all CompletedChronologicalRecoveryCm
+public import ReachedRecoverStageCm
+import all PrivateRadixCompletionCm
+import all RadixCompletionRecoveryCm
+import all CompactFactorReturnCm
+
+public section
 
 /-! Consume the measured clean private count and the reached expanded
 relation ledger at a shared sparse-recovery entry. -/
@@ -18,7 +30,7 @@ open RadixCompletionRecoveryCm (entries capLedger capQuota maskResult)
 open ExpandedLedgerSurveyCm (Record)
 open private port from ChronologicalRecoveryCm
 open private empty_exec from CompletedChronologicalRecoveryCm
-open private factorPort statusPort from ReachedRecoverStageCm
+open ReachedRecoverStageCm (factorPort statusPort)
 
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 29000
@@ -30,8 +42,8 @@ abbrev Tape := Mask ⊕ (Recovery ⊕ (Gate ⊕ Unit))
 
 def retainedPort : Recovery := .inl (port (.inr false))
 def framePort : Recovery := .inl (port (.inl (.inl (.inl (some .forward)))))
-def publicSlot (i : Compact.Stack) : Tape := .inr (.inl (.inl (.inl i)))
-def reverseAt : Tape := .inr (.inr (.inr ()))
+@[expose] def publicSlot (i : Compact.Stack) : Tape := .inr (.inl (.inl (.inl i)))
+@[expose] def reverseAt : Tape := .inr (.inr (.inr ()))
 
 def gatePort : Gate → Tape
   | .inl .resident => .inl capLedger
@@ -43,7 +55,7 @@ def gatePort : Gate → Tape
 theorem gatePort_inj : Function.Injective gatePort := by
   rintro (i|i) (j|j) h <;> cases i <;> cases j <;> first | rfl | cases h
 
-def injection {I J : Type} (f : I → J) (injective : Function.Injective f) : Link I J where
+@[expose] def injection {I J : Type} (f : I → J) (injective : Function.Injective f) : Link I J where
   toSlot i := some (f i)
   fromSlot j := if h : ∃ i, f i = j then some (Classical.choose h) else none
   forward := by
@@ -59,7 +71,7 @@ def injection {I J : Type} (f : I → J) (injective : Function.Injective f) : Li
       exact congrArg some (Option.some.inj h ▸ Classical.choose_spec found)
     · simp [found] at h
 
-def overlay {I J : Type} (l : Link I J) (s : Store J Cell) (t : Store I Cell) :
+@[expose] def overlay {I J : Type} (l : Link I J) (s : Store J Cell) (t : Store I Cell) :
     Store J Cell := fun j => match l.fromSlot j with | some i => t i | none => s j
 
 theorem overlay_at {I J : Type} (l : Link I J) (s : Store J Cell) (t : Store I Cell)
@@ -87,7 +99,7 @@ theorem drawSub {I J : Type} [Fintype I] (l : Link I J) (f : I → J)
     (fun i => by simpa only [Link.get, slot i] using (overlay_at l m t (slot i)).symm)
     (fun j e => (overlay_off l m t e).symm)
 
-def maskLink : Link Mask Tape where
+@[expose] def maskLink : Link Mask Tape where
   toSlot i := some (.inl i)
   fromSlot | .inl i => some i | _ => none
   forward := by intro i j h; cases h; rfl
@@ -98,7 +110,7 @@ def maskLink : Link Mask Tape where
 
 def gateLink := injection gatePort gatePort_inj
 
-def recoveryLink : Link Recovery Tape where
+@[expose] def recoveryLink : Link Recovery Tape where
   toSlot i := some (.inr (.inl i))
   fromSlot | .inr (.inl i) => some i | _ => none
   forward := by intro i j h; cases h; rfl
@@ -121,7 +133,7 @@ private def compactLink : Link ReachedRecoverStageCm.Tape Tape where
     rintro (_|((_|_)|_)) i h <;> cases h
     rfl
 
-def bank (m : Store Mask Cell) (g : Store Gate Cell) (r : Store Recovery Cell)
+@[expose] def bank (m : Store Mask Cell) (g : Store Gate Cell) (r : Store Recovery Cell)
     (expanded : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr (.inl i) => r i
@@ -141,21 +153,21 @@ def reject := (compactLink.subcall CompletedChronologicalRecoveryCm.emptyReturn)
 def dispatch := Draw.Block.choose ready active reject
 def block := prepare.seq dispatch
 
-def reverseFrames (rs : List Record) := (ExpandedSignedLedgerAppendCm.stream rs).reverse
+@[expose] def reverseFrames (rs : List Record) := (ExpandedSignedLedgerAppendCm.stream rs).reverse
 
-def initialRecovery (c : Store Compact.Stack Cell) (p : Store ExpandedRecoveryCm.Pub Cell)
+@[expose] def initialRecovery (c : Store Compact.Stack Cell) (p : Store ExpandedRecoveryCm.Pub Cell)
     (f : Store ExpandedRecoveryCm.Itinerary Cell) : Store Recovery Cell :=
   let s := ExpandedSparseCm.start [] 0
   ExpandedRecoveryCm.store s (ExpandedRecoveryCm.recoveryInput s c p f)
 
-def start (m : Store Cap Cell) (w : ℕ) (certs : List Certificate) (frames : List Cell)
+@[expose] def start (m : Store Cap Cell) (w : ℕ) (certs : List Certificate) (frames : List Cell)
     (c : Store Compact.Stack Cell) (p : Store ExpandedRecoveryCm.Pub Cell)
     (f : Store ExpandedRecoveryCm.Itinerary Cell) :=
   bank (InstalledPrivateRadixMaskCm.input m w certs)
     (CompletedPrivateQuotaGateCm.bank (CompletedPrivatePrefixCm.bank [] [] [] 0) [] [])
     (initialRecovery c p f) frames
 
-def counted (rs : List PrivateRow) (certs : List Certificate) :=
+@[expose] def counted (rs : List PrivateRow) (certs : List Certificate) :=
   CompletedPrivatePrefixCm.retained (entries rs certs)
 
 structure OrderedLedger (privateRows : List TenScreenPrivateParityCm.Row)
@@ -170,7 +182,7 @@ structure OrderedLedger (privateRows : List TenScreenPrivateParityCm.Row)
   marked : ∀ r ∈ privateFrames, r.expanded.retained = true
   unmarked : ∀ r ∈ publicFrames, r.expanded.retained = false
 
-def OrderedLedger.frames {ps qs} (order : OrderedLedger ps qs) :=
+@[expose] def OrderedLedger.frames {ps qs} (order : OrderedLedger ps qs) :=
   order.privateFrames ++ order.publicFrames
 
 theorem OrderedLedger.prefix_length {ps qs} (order : OrderedLedger ps qs) :
@@ -207,7 +219,7 @@ theorem injection_off {I J : Type} (f : I → J) (inj : Function.Injective f) {j
   have absent : ¬ ∃ i, f i = j := fun ⟨i, same⟩ => apart i same
   simp [injection, absent]
 
-def gateResult (ps : List PrivateRow) (certs : List Certificate) (q : ℕ) : Store Gate Cell :=
+@[expose] def gateResult (ps : List PrivateRow) (certs : List Certificate) (q : ℕ) : Store Gate Cell :=
   CompletedPrivateQuotaGateCm.bank (CompletedPrivatePrefixCm.output (entries ps certs))
     [] (Compact.bin (decide (q ≤ (counted ps certs).length)).toNat)
 
@@ -215,7 +227,7 @@ def prepared (s : Store Tape Cell) (done : Store Mask Cell)
     (ps : List PrivateRow) (certs : List Certificate) (q : ℕ) :=
   overlay gateLink (overlay maskLink s done) (gateResult ps certs q)
 
-def gateWork (ps : List PrivateRow) (certs : List Certificate) (q : ℕ) :=
+@[expose] def gateWork (ps : List PrivateRow) (certs : List Certificate) (q : ℕ) :=
   CompletedPrivatePrefixCm.price (entries ps certs) + 1 +
     CompletedPrivateQuotaGateCm.price (counted ps certs).length q
 
@@ -299,7 +311,7 @@ theorem prepared_reverse (s : Store Tape Cell) (done : Store Mask Cell)
   rw [prepared, overlay_off _ _ _ missing]
   rfl
 
-def liveRecovery (rs : List Record) (n : ℕ) (c : Store Compact.Stack Cell)
+@[expose] def liveRecovery (rs : List Record) (n : ℕ) (c : Store Compact.Stack Cell)
     (p : Store ExpandedRecoveryCm.Pub Cell) (f : Store ExpandedRecoveryCm.Itinerary Cell) :=
   let s := ExpandedSparseCm.start rs n
   ExpandedRecoveryCm.store s (ExpandedRecoveryCm.recoveryInput s c p f)

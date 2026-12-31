@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenVerifiedDescendantCm
-import PrivateCompletionMaskCm
+module
+
+public import TenScreenVerifiedDescendantCm
+public import PrivateCompletionMaskCm
+import all FullPrivateParityCm
+
+public section
 
 /-! Open the full factor list in an augmented private archive row
 on the resident Main callback and verify the descendant reply. -/
@@ -26,30 +31,30 @@ structure Row (N : ℕ) where
   legal : ∀ p ∈ factors, p.1.Prime ∧ 0 < p.2
   norm : SmallPart.value factors = original.endpoint.a
 
-def Row.retained {N : ℕ} (r : Row N) : TenScreenPrivateParityCm.Row :=
+@[expose] def Row.retained {N : ℕ} (r : Row N) : TenScreenPrivateParityCm.Row :=
   ⟨rowTree r.original, r.factors⟩
 
-def Row.archive {N : ℕ} (r : Row N) : T := PrivateCompletionMaskCm.record r.retained
+@[expose] def Row.archive {N : ℕ} (r : Row N) : T := PrivateCompletionMaskCm.record r.retained
 
-def Row.fromScreen {N : ℕ} (rh : RiemannHypothesis) (grh : CharacterAbel.GRH)
+@[expose] def Row.fromScreen {N : ℕ} (rh : RiemannHypothesis) (grh : CharacterAbel.GRH)
     (row : PrivateChronological.Row N) {s first : State row.endpoint.a} {windows : List Window}
     {coins tail : List Bool} (read : scan rh grh N windows first coins = some (some s, tail)) : Row N :=
   ⟨row, s.factors, s.valid, (TenScreenShortDescentCm.full_factors rh grh read).2⟩
 
 variable {N : ℕ}
 
-def input (ctx : T) (i : ℕ) (r : Row N) : T :=
+@[expose] def input (ctx : T) (i : ℕ) (r : Row N) : T :=
   .pair (num N) (.pair (.pair (num i) ctx) r.archive)
 
-def accepted (Q r : ℕ) (row : Row N) (rs : Records) : Bool :=
+@[expose] def accepted (Q r : ℕ) (row : Row N) (rs : Records) : Bool :=
   BitPrivateRowVerify.passes N Q r row.original.endpoint.a row.factors rs
 
-def result (Q r : ℕ) (row : Row N) : Outcome N Records → Outcome N Records
+@[expose] def result (Q r : ℕ) (row : Row N) : Outcome N Records → Outcome N Records
   | .row rs => if accepted Q r row rs then .row rs else .failed
   | .failed => .failed
   | .factor d proper => .factor d proper
 
-def output (i : ℕ) (o : Outcome N Records) : T := .pair (num i) (FactorScan.tree o)
+@[expose] def output (i : ℕ) (o : Outcome N Records) : T := .pair (num i) (FactorScan.tree o)
 
 private theorem factors_eq (fs : SmallPart.Factors) : factorsTree fs = Log.factorsTree fs := by
   induction fs with
@@ -88,9 +93,9 @@ private def commitBody (field : T) : T :=
   .branch o.fst keep
     (.branch o.fst.snd (.app (.lam verifyBody) (.app (.literal field) context.snd)) keep)
 
-private def commit (field : T) : T := .pair (commitBody field) .nil
+def commit (field : T) : T := .pair (commitBody field) .nil
 
-def verifyPrice (N Q r a C W : ℕ) : ℕ := C + FactorScan.testPrice N Q r a W + 160
+@[expose] def verifyPrice (N Q r a C W : ℕ) : ℕ := C + FactorScan.testPrice N Q r a W + 160
 
 theorem commit_row (field ctx : T) (Q r C W i : ℕ) (row : Row N) (rs : Records)
     (pos : 0 < N) (read : Call field ctx (.pair (num Q) (num r)) C)

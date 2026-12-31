@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SetupFromGeometryCm
-import FreshAuxProbeMountCm
+module
+
+public import SetupFromGeometryCm
+public import FreshAuxProbeMountCm
+
+public section
 
 /-! Initialize the exact auxiliary geometry and run the fresh-address
 pool followed by the existing probe routine. -/
@@ -20,7 +24,7 @@ abbrev Setup := FreshSetupEntryCm.Tape
 abbrev Scratch := FreshAuxPoolCm.Slot
 abbrev Tape := Setup ⊕ Scratch
 
-def store (s : Store Setup Cell) (scratch : Store Scratch Cell) : Store Tape Cell := Sum.elim s scratch
+@[expose] def store (s : Store Setup Cell) (scratch : Store Scratch Cell) : Store Tape Cell := Sum.elim s scratch
 
 private def boot : Link Setup Tape where
   toSlot i := some (.inl i)
@@ -28,7 +32,7 @@ private def boot : Link Setup Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_ | _) i h <;> cases h; rfl
 
-def auxPort : FreshAuxProbeMountCm.Tape → Tape
+@[expose] def auxPort : FreshAuxProbeMountCm.Tape → Tape
   | .inl i => .inl (.inl (.inr i))
   | .inr i => .inr i
 
@@ -44,7 +48,7 @@ private def aux : Link FreshAuxProbeMountCm.Tape Tape where
 def block := (boot.subcall SetupFromGeometryCm.block).draw.seq
   (aux.drawSub FreshAuxProbeMountCm.block)
 
-def initial (N index cutoff n h fields A fuel : ℕ) : Store Tape Cell :=
+@[expose] def initial (N index cutoff n h fields A fuel : ℕ) : Store Tape Cell :=
   store (bank (configured N index cutoff (packet N n h fields))
     (blank (ProbeBookEntryCm.inputPrefix N n A) fuel) [] []) (fun _ => [])
 

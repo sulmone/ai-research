@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeClockCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BitTapeClockCm
+public import Batteries.Tactic.OpenPrivate
+import all BitTapeClockCm
+
+@[expose] public section
 
 /-! Use the generation to price the native cutoff while retaining the
 caller index in the packed binary schedule input. -/

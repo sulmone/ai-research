@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourcePointBridgeCm
-import FifthChildPointCase
-import FifthIncomingPublic
+module
+
+public import MainTenSourcePointBridgeCm
+public import FifthChildPointCase
+public import FifthIncomingPublic
+import all FifthChildPointCase
+import all FifthIncomingPublic
+
+@[expose] public section
 
 /-! Use the actual tag of each pooled point. Its smooth cofactor is paid by
 the preprocessing roughness, and the tag uses the separate unit guard. -/

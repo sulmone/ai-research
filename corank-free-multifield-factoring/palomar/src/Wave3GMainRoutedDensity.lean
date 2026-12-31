@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRoutedSpectrum
-import TenScreenSchedule
+module
+
+public import Wave3GMainRoutedSpectrum
+public import TenScreenSchedule
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRoutedDensity

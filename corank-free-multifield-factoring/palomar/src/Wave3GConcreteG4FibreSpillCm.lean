@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GFloorReductionCm
-import ReachedNarrowCRTPrivatePrefixCm
-import CofinalPrivateOversampleAdmissionCm
+module
+
+public import Wave3GFloorReductionCm
+public import ReachedNarrowCRTPrivatePrefixCm
+public import CofinalPrivateOversampleAdmissionCm
+
+@[expose] public section
 
 /-! Fibre transfer of `admitOn` across non-early members of a CRT endpoint fibre
 via `ReachedNarrowCRTPrivatePrefixCm.fibre` and endpoint invariance of `hit`. -/

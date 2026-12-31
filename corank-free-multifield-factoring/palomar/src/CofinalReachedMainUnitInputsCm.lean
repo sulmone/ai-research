@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalReachedMainSourceCm
-import FreshAddressTapeCm
+module
+
+public import CofinalReachedMainSourceCm
+public import FreshAddressTapeCm
+
+@[expose] public section
 
 /-! The Main root's unit and geometric premises come from the existing
 fresh address guard and the actual chronological accepted endpoint. -/

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage2RelaxedCarrier
-import Wave3GMainRowLengths
+module
+
+public import Stage2RelaxedCarrier
+public import Wave3GMainRowLengths
+
+@[expose] public section
 
 namespace Wave3GMainTerminalProgression
 

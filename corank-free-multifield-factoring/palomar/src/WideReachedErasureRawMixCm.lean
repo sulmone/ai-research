@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedErasurePoolCm
-import FiniteExpectation
+module
+
+public import WideReachedErasurePoolCm
+public import FiniteExpectation
+import all FiniteExpectation
+
+@[expose] public section
 
 /-! Transfer the retained-count law through the actual finite field
 probabilities. A rejected field is handled by the setup phase. -/

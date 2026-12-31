@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateFullQuotaOversampleCm
-import TenScreenShortDescentCm
+module
+
+public import CofinalPrivateFullQuotaOversampleCm
+public import TenScreenShortDescentCm
+import all FullPrivateParityCm
+
+@[expose] public section
 
 /-! Count the actual represented archive occurrences and keep
 their identity through the larger pre-Main physical cap. -/

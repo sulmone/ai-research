@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenMask
-import MainTopUsableSplit
+module
+
+public import Wave3GPrivateTenMask
+public import MainTopUsableSplit
+import all MainTopUsableSplit
+import all Wave3GPrivateTenBoxes
+import all Wave3GPrivateTenCutoffs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenSplit

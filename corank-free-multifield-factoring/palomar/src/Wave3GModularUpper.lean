@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GModularSource
-import Wave3GProjectedSingleLaw
+module
+
+public import Wave3GModularSource
+public import Wave3GProjectedSingleLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GModularUpper

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetainedMainPeelCm
-import MixedExpandedFlagsCm
-import TreeTapePairCm
+module
+
+public import RetainedMainPeelCm
+public import MixedExpandedFlagsCm
+public import TreeTapePairCm
+import all MixedExpandedFlagsCm
+import all ExpandedSignedParityCm
+
+public section
 
 /-! Build one expanded private frame from the actually peeled signed
 row, its original ordinal, and the installed mixed probe context. -/
@@ -22,16 +28,14 @@ abbrev Port := Base ⊕ (Pair.Port ⊕ Bool)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-local instance : DecidableEq Port := Classical.decEq _
-
-def bank (base : Store Base Cell) (work : Store Pair.Port Cell) (resident temporary : List Cell) : Store Port Cell
+@[expose] def bank (base : Store Base Cell) (work : Store Pair.Port Cell) (resident temporary : List Cell) : Store Port Cell
   | .inl p => base p
   | .inr (.inl p) => work p
   | .inr (.inr false) => resident
   | .inr (.inr true) => temporary
 
-def residentPort : Port := .inr (.inr false)
-def framePort : Port := .inr (.inl .x)
+@[expose] def residentPort : Port := .inr (.inr false)
+@[expose] def framePort : Port := .inr (.inl .x)
 private def temp : Port := .inr (.inr true)
 private def yesPort : Port := .inr (.inl .second)
 
@@ -55,7 +59,7 @@ private def armRule (_ : View Port Cell) : Port → Cmd Cell
   | .inr (.inl .second) => .push (.bit true)
   | _ => .stay
 private def arm := Order.Control.one armRule
-private def marker : T := .pair (((T.literal (.bit true)).mk T.arg.fst).mk (.literal (.bit false))) .nil
+def marker : T := .pair (((T.literal (.bit true)).mk T.arg.fst).mk (.literal (.bit false))) .nil
 private def mark := pairLink.subcall (TreeIO.body marker)
 private def split := pairLink.subcall ExpandedSignedSplitCm.block
 private def pair := joinLink.subcall TreeTapePairCm.block

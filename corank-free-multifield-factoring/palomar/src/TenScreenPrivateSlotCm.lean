@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ConfigurablePrivateSupplyCm
-import BitTapePrivateCaptureSlot
+module
+
+public import ConfigurablePrivateSupplyCm
+public import BitTapePrivateCaptureSlot
+import all BitTapePrivateCaptureSlot
+
+public section
 
 /-! Mount the configured scanner on Brown's accepted private class row.
 The original row accompanies the accepted factor record through the
@@ -25,11 +30,11 @@ set_option maxHeartbeats 1900000
 
 variable {N : ℕ}
 
-def input (context : T) (pair : PairCode) (caps : Caps) (countdown credit : ℕ) (counts : Counts)
+@[expose] def input (context : T) (pair : PairCode) (caps : Caps) (countdown credit : ℕ) (counts : Counts)
     (row : PrivateChronological.Row N) (windows : List Window) : T :=
   .pair (accept (model N context pair caps countdown credit counts) row) (windowsTree windows)
 
-def output (row : PrivateChronological.Row N) : Option (State row.endpoint.a) → T
+@[expose] def output (row : PrivateChronological.Row N) : Option (State row.endpoint.a) → T
   | none => .nil
   | some s => .pair (rowTree row) (factorsTree s.factors)
 

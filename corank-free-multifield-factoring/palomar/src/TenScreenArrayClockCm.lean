@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenTracePriceCm
-import TenScreenLocalClockCm
+module
+
+public import TenScreenTracePriceCm
+public import TenScreenLocalClockCm
+
+@[expose] public section
 
 /-! Sum charged numerical scans over the same array whose original
 norms have the verified analytical prefix counts. -/

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import LatePrivateCutoffs
-import Mathlib.NumberTheory.Chebyshev
+module
+
+public import LatePrivateCutoffs
+public import Mathlib.NumberTheory.Chebyshev
+import all LatePrivateCutoffs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainColumnVolume

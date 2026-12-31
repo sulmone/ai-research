@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedRadius
-import Wave3GMainRetimedRefCompare
-import Wave3GMainRetimedPairSpectrum
-import Wave3GMainRoutedPoint
+module
+
+public import Wave3GMainRetimedRadius
+public import Wave3GMainRetimedRefCompare
+public import Wave3GMainRetimedPairSpectrum
+public import Wave3GMainRoutedPoint
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedSite
@@ -160,8 +164,8 @@ theorem calibrate (rh : RiemannHypothesis) {B : ℚ} (bp : (0:ℝ)<B) (bhi : (B:
   have time : H N≤2*Y := by linarith only [Yh,Hp]
   have ax : AxisBounds N e e' X := axis e e' X (log (V:ℝ)) X2 time Vlog Vlo YL YU XL XU
     (fun p pp pE=>(pLog p pp pE).1)
-  have simple : (1:ℝ)/1≤8*(V:ℝ)^2/1 := by
-    simp only [div_one]
+  have simple : ((1:ℕ):ℝ)/1≤8*(V:ℝ)^2/((1:ℕ):ℝ) := by
+    simp only [Nat.cast_one,div_one]
     have v : (1:ℝ)≤V := Nat.one_le_cast.mpr Vp
     nlinarith only [v,sq_nonneg ((V:ℝ)-1)]
   have data := pair M V 1 h 1 1 1 X Y Mp Vp (by decide) site.pos (by decide) (by decide) (by norm_num)

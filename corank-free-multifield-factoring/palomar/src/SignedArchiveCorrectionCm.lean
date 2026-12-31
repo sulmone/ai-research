@@ -1,6 +1,12 @@
-import BandArchiveRationalParityCm
-import BitYReconstructEntry
-import BitYRetainSigned
+module
+
+public import BandArchiveRationalParityCm
+public import BitYReconstructEntry
+public import BitYRetainSigned
+import all BitYReconstructEntry
+import all BitYRetainSigned
+
+@[expose] public section
 
 /-! Emit the signed rational correction from the actual archive.
 The stored rational report stays divided on the ordinary source path. -/

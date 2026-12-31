@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSourceTicketBatchCm
-import BulkMatchedOrdinaryCm
+module
+
+public import NarrowSourceTicketBatchCm
+public import BulkMatchedOrdinaryCm
+
+public section
 
 /-! Emit source tickets into the physical bulk join input while
 retaining the original source request tape. -/
@@ -19,11 +23,11 @@ abbrev Join := BulkMatchedOrdinaryCm.Tape
 abbrev Tape := Join ⊕ (Walk.Port ⊕ Tickets.Stack)
 local instance : DecidableEq Join := Classical.decEq _
 
-def bank (j : Store Join Cell) (w : Store Walk.Port Cell) (t : Store Tickets.Stack Cell) : Store Tape Cell :=
+@[expose] def bank (j : Store Join Cell) (w : Store Walk.Port Cell) (t : Store Tickets.Stack Cell) : Store Tape Cell :=
   Sum.elim j (Sum.elim w t)
 
-def sourceAt : Tape := .inl (.inr (.inl .src))
-def requestsAt : Tape := .inl (.inl BulkMarkedBatchJoinCm.requestPort)
+@[expose] def sourceAt : Tape := .inl (.inr (.inl .src))
+@[expose] def requestsAt : Tape := .inl (.inl BulkMarkedBatchJoinCm.requestPort)
 
 private def walkPort (i : Walk.Port) : Tape := .inr (.inl i)
 private def walk := injection walkPort (fun _ _ h=>Sum.inl.inj (Sum.inr.inj h))
@@ -43,10 +47,10 @@ private def ordinary := tickets.call Tickets.rule Tickets.start Tickets.done Tic
 def prep := (copy.seq (walk.subcall NarrowSourceTicketBatchCm.block)).seq ordinary
 def block := prep.seq (front.subcall BulkMatchedOrdinaryCm.block)
 
-def start (j : Store Join Cell) (w : ℕ) : Store Tape Cell :=
+@[expose] def start (j : Store Join Cell) (w : ℕ) : Store Tape Cell :=
   bank j (Walk.place [] (num w) []) (Tickets.setup [] (Tickets.template w) [])
 
-def ids (rs : List Report) := BulkMarkedRadixCm.keys ((rs.map Report.shell).flatMap labels)
+@[expose] def ids (rs : List Report) := BulkMarkedRadixCm.keys ((rs.map Report.shell).flatMap labels)
 
 theorem emitted (rs : List Report) (w : ℕ) (same : ∀ r∈rs,r.w=w) :
     rs.flatMap output=Tickets.plain w (ids rs) := by
@@ -57,10 +61,10 @@ theorem emitted (rs : List Report) (w : ℕ) (same : ∀ r∈rs,r.w=w) :
     rw [List.flatMap_cons,ih (fun r mem=>same r (List.mem_cons_of_mem _ mem))]
     simp [NarrowSourceTicketBatchCm.output,ids,current,Tickets.plain,BulkMarkedRadixCm.keys,List.flatMap_append]
 
-def put (j : Store Join Cell) (q : List Cell) : Store Join Cell :=
+@[expose] def put (j : Store Join Cell) (q : List Cell) : Store Join Cell :=
   fun i=>if i=.inl BulkMarkedBatchJoinCm.requestPort then q else j i
 
-def prepared (j : Store Join Cell) (w : ℕ) (rs : List Report) : Store Tape Cell :=
+@[expose] def prepared (j : Store Join Cell) (w : ℕ) (rs : List Report) : Store Tape Cell :=
   bank (put j (Lookup.requests w (ids rs).zipIdx))
     (Walk.place (Tickets.plain w (ids rs)) (num w) []) (Tickets.setup [] [] [])
 

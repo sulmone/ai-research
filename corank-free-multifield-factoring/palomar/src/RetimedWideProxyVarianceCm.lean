@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideOrdinaryVarianceCm
-import AuxiliaryClosePairs
+module
+
+public import RetimedWideOrdinaryVarianceCm
+public import AuxiliaryClosePairs
+import all AuxiliaryClosePairs
+
+@[expose] public section
 
 /-! Separate the two quantitative obligations of the printed
 variance proof on the retimed ordinary count: proxy error and

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedErasureWeightedCm
+module
+
+public import WideReachedErasureWeightedCm
+
+@[expose] public section
 
 /-! Debit the actual measured clean-mask count. A proper factor makes
 the row-count test irrelevant and contributes zero to the loss budget. -/

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryFromPlanCm
-import CofinalWideNumericCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import AuxiliaryFromPlanCm
+public import CofinalWideNumericCm
+public import Batteries.Tactic.OpenPrivate
+import all AuxiliaryFromPlanCm
+
+public section
 
 /-! Open the wide setup numerals from the saved plan and publish the
 separate field geometry and fixed probe header on the actual ports. -/
@@ -11,7 +16,8 @@ namespace WideFromSavedPlanCm
 open BitTape TreeIO
 open ProbePlanNumbersCm (Query)
 open AuxiliaryFromPlanCm (Port Tape bank decodeWith)
-open private empty geometry probe from AuxiliaryFromPlanCm
+open AuxiliaryFromPlanCm (empty)
+open private geometry probe from AuxiliaryFromPlanCm
 
 set_option maxRecDepth 27500
 set_option maxHeartbeats 3700000
@@ -20,9 +26,9 @@ def block := ((decodeWith CofinalWideNumericCm.program).seq
     (geometry.subcall (ResidentTreeProjectionCm.block [false]))).seq
   (probe.subcall (ResidentTreeProjectionCm.block [true]))
 
-def start (q : Query) := bank (tape (CofinalWideNumericCm.input q)) [] [] [] [] empty
+@[expose] def start (q : Query) := bank (tape (CofinalWideNumericCm.input q)) [] [] [] [] empty
 
-def finished (q : Query) :=
+@[expose] def finished (q : Query) :=
   let out := CofinalWideNumericCm.output q
   bank (tape (CofinalWideNumericCm.input q)) (tape out) (tape out.left) [] (tape out.right) empty
 

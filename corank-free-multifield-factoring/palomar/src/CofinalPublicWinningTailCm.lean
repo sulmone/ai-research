@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedPublicBlockReadbackCm
-import CofinalClockedTransportCm
-import NumericPrivatePlanLawCm
-import PlannedPrivateEntryCm
+module
+
+public import ReachedPublicBlockReadbackCm
+public import CofinalClockedTransportCm
+public import NumericPrivatePlanLawCm
+public import PlannedPrivateEntryCm
+import all PrivateStationMountCm
+import all PlannedPrivateEntryCm
+import all BoundedBatchCm
+
+@[expose] public section
 
 /-! Use the selected raw clocked machine as the post-private reader of
 one Boolean plan. A successful read supplies the native winning suffix. -/

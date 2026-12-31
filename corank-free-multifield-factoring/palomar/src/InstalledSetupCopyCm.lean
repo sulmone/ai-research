@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshSetupEntryCm
-import BitTapeOrderControl
+module
+
+public import FreshSetupEntryCm
+public import BitTapeOrderControl
+import all BitTapeOrderControl
+
+public section
 
 /-! Copy the finite installed setup bank once, keeping the original
 book and archive tapes in place for the runtime reader. -/
@@ -14,7 +19,7 @@ abbrev Port := Setup ⊕ Setup
 
 local instance : DecidableEq Setup := Classical.decEq _
 
-def bank (s t : Store Setup Cell) : Store Port Cell := Sum.elim s t
+@[expose] def bank (s t : Store Setup Cell) : Store Port Cell := Sum.elim s t
 
 private def idle := Order.Control.one (fun (_ : View Port Cell) _ => .stay)
 

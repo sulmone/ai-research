@@ -1,11 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRegularNumeralsCm
-import MainMarkedUniformRegularClassificationCm
-import MainMarkedRegularMaskMountCm
-import MainMarkedLateFibreQuotaCm
-import MainMarkedEarlyFibreQuotaCm
-import MainMarkedRegularArgumentsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedRegularNumeralsCm
+public import MainMarkedUniformRegularClassificationCm
+public import MainMarkedRegularMaskMountCm
+public import MainMarkedLateFibreQuotaCm
+public import MainMarkedEarlyFibreQuotaCm
+public import MainMarkedRegularArgumentsCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The actual supported regular Main reader's failure has the
 measured own-statistic or charged child-erasure cause. -/

@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStages23Cm
-import Wave3GConcreteGoldenStage2InstCm
-import Wave3GConcreteGoldenStage3InstCm
-import Wave3GConcreteGoldenStage4InstCm
+module
+
+public import Wave3GConcreteGoldenStages23Cm
+public import Wave3GConcreteGoldenStage2InstCm
+public import Wave3GConcreteGoldenStage3InstCm
+public import Wave3GConcreteGoldenStage4InstCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+
+@[expose] public section
 
 /-! Concrete Stage-3 Execution Package (`Wave3GConcreteGoldenStage3ExecPackCm`):
 1. Concrete `Stage34RawReaders` (matching `Wave3GConcreteGoldenWitnessCm.ConcreteStage34RawReaders`)
@@ -57,8 +63,8 @@ open Wave3GConcreteGoldenStage3InstCm
    afterNarrowRules afterNarrowRecipes stage3_postNarrow_mixed_exec
    stage3_concrete_quota_and_no_miss stage3_fibre_invariance)
 open Wave3GConcreteGoldenStage4InstCm (sparseTailBudget)
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart mainRest from CofinalNativePrivateLandingCm
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart mainRest)
 open scoped Classical
 
 set_option autoImplicit false

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScheduledCompactEvenBatchCm
-import ScheduledPreliminaryMixCm
+module
+
+public import ScheduledCompactEvenBatchCm
+public import ScheduledPreliminaryMixCm
+
+@[expose] public section
 
 /-! Run the literal checked factor two branch before the independent
 preliminary/core selection on the scheduled native clock. -/

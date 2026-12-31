@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripOriginCm
-import ReachedNarrowCRTArchiveRulesCm
-import ReachedNarrowBulkRuleOriginCm
+module
+
+public import NarrowGroupedStripOriginCm
+public import ReachedNarrowCRTArchiveRulesCm
+public import ReachedNarrowBulkRuleOriginCm
+
+@[expose] public section
 
 /-! Recover the full rational cofactor certificate of a selected
 grouped archive from its literal reached output and census receipt. -/

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandTargetRowsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowBandTargetRowsCm
+public import Batteries.Tactic.OpenPrivate
+import all BulkMarkedRadixCm
+import all NarrowBandTargetRowsCm
+
+@[expose] public section
 
 /-! Stable radix keeps the first reached pair for each requested
 rational parent. The native lookup preserves original target tickets. -/

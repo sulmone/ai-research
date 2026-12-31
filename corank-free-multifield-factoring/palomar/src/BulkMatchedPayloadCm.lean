@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeRecord
-import PrivateRowChronologyCm
-import BitTapeMove
+module
+
+public import BitTapeRecord
+public import PrivateRowChronologyCm
+public import BitTapeMove
+import all BitTapeRecord
+import all BitTapeMove
+
+public section
 
 /-! Read one native Brown reply body. Its fixed-width ticket is
 discarded and its payload is either moved verbatim or skipped. -/
@@ -17,9 +23,9 @@ inductive Tape where
   | source | scratch | output
   deriving DecidableEq
 
-instance : Fintype Tape := ⟨{.source,.scratch,.output},by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Tape := ⟨{.source,.scratch,.output},by intro i; cases i <;> simp⟩
 
-def bank (s rev out : List Cell) : Store Tape Cell
+@[expose] def bank (s rev out : List Cell) : Store Tape Cell
   | .source=>s
   | .scratch=>rev
   | .output=>out
@@ -82,7 +88,7 @@ private def turn : Link Bool Tape where
   backward := by intro p _ h; cases p <;> cases h <;> rfl
 
 def block (retain : Bool) := (take retain).seq (turn.subcall PrivateRowChronologyCm.flush)
-def fee (retain : Bool) (w : ℕ) (bs : List Bool) := w+bs.length+5+(if retain then bs.length else 0)
+@[expose] def fee (retain : Bool) (w : ℕ) (bs : List Bool) := w+bs.length+5+(if retain then bs.length else 0)
 
 theorem reached (retain : Bool) (w i : ℕ) (bs : List Bool) (rest out : List Cell) :
     (block retain).Exec (bank (BitTape.ready w (i,bs)++rest) [] out)

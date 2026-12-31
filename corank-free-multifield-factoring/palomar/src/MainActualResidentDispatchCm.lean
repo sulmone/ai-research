@@ -1,5 +1,11 @@
-import MainResidentDispatchCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainResidentDispatchCm
+public import Batteries.Tactic.OpenPrivate
+import all MainResidentDispatchCm
+import all RetimedMainRootCm
+
+@[expose] public section
 
 /-! The fixed resident dispatcher reads the two paid selectors from
 its live key. The level selector may be the uniform numeric closure. -/

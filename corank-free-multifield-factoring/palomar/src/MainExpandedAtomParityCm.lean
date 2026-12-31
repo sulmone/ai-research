@@ -1,6 +1,12 @@
-import MainTerminalCharacterCm
-import PhysicalSignedPeelingCm
-import BitYReconstructArith
+module
+
+public import MainTerminalCharacterCm
+public import PhysicalSignedPeelingCm
+public import BitYReconstructArith
+import all BitYReconstructArith
+import all MainTerminalSurveyFormatCm
+
+public section
 
 /-! The signed exponent controls the contribution of the actual stamped
 point. The compact probe book is read at the stamped field occurrence. -/
@@ -28,23 +34,23 @@ structure Input where
   exponent : ℤ
   sameField : atom.field = slotID source.field
 
-def signedAtom (x : Input) : T := .pair (atomTree x.atom) (integer x.exponent)
+@[expose] def signedAtom (x : Input) : T := .pair (atomTree x.atom) (integer x.exponent)
 
-def key (x : Input) : MainTerminalSurveyFormatCm.Key := ⟨x.atom.field, x.atom.atom.parent, 0⟩
+@[expose] def key (x : Input) : MainTerminalSurveyFormatCm.Key := ⟨x.atom.field, x.atom.atom.parent, 0⟩
 
-def reader (x : Input) : MainTerminalCharacterCm.Input :=
+@[expose] def reader (x : Input) : MainTerminalCharacterCm.Input :=
   ⟨{x.source with key := key x, sameField := x.sameField}, [x.atom.atom]⟩
 
-def other (x : Input) : List (Entry Column) :=
+@[expose] def other (x : Input) : List (Entry Column) :=
   (request (MainTerminalCharacterCm.formatted (reader x))).other
 
-def flags (x : Input) : List (Entry Column) :=
+@[expose] def flags (x : Input) : List (Entry Column) :=
   if x.exponent.natAbs % 2 = 0 then [] else other x
 
-def input (x : Input) : T :=
+@[expose] def input (x : Input) : T :=
   .pair (signedAtom x) (.pair x.source.book (num x.source.count))
 
-def output (x : Input) : T :=
+@[expose] def output (x : Input) : T :=
   .pair (signedAtom x) (BitYFlag.pack code (flags x))
 
 theorem sign_parity (e : ℤ) : e.natAbs % 2 = 0 ↔ (e : ZMod 2) = 0 := by
@@ -90,7 +96,7 @@ private def body : T :=
 
 def program : T := .pair body .nil
 
-def steps (x : Input) : ℕ :=
+@[expose] def steps (x : Input) : ℕ :=
   MainTerminalCharacterCm.visits (reader x) +
     MainTerminalSurveyFormatCm.visits (MainTerminalCharacterCm.formatted (reader x)) +
     15*x.exponent.natAbs.size + BitYArithmetic.divCost x.exponent.natAbs 2 + 140

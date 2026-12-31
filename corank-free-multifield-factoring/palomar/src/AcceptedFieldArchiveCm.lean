@@ -1,5 +1,9 @@
-import FieldArchiveDecodeCm
-import SharedProbeTablesCm
+module
+
+public import FieldArchiveDecodeCm
+public import SharedProbeTablesCm
+
+public section
 
 /-! Project only accepted coefficient rows out of the decoded field
 archive. Preserve the coefficient closures and count the selected fields. -/
@@ -12,7 +16,7 @@ open RoughInitializedSetupPacket (Accepted)
 open BitYSetup.Field (Strong OutcomeR)
 open BitYSetup (PricedRow)
 
-def accepted {N n : ℕ} : List (Outcome N (Accepted n)) → List (Accepted n) :=
+@[expose] def accepted {N n : ℕ} : List (Outcome N (Accepted n)) → List (Accepted n) :=
   List.filterMap (fun o => match o with | .row a => some a | _ => none)
 
 private def add : T :=
@@ -26,8 +30,8 @@ private def body : T :=
     (.branch tag tail (.branch tag.snd (.app (.lam add) tail) tail))
 
 def code : T := .pair body .nil
-def cells (rows : List T) := FieldArchiveDecodeCm.listTree (rows.map fun y => .pair y .nil)
-def lapFee (cap : ℕ) := 15 * cap.size + 75
+@[expose] def cells (rows : List T) := FieldArchiveDecodeCm.listTree (rows.map fun y => .pair y .nil)
+@[expose] def lapFee (cap : ℕ) := 15 * cap.size + 75
 
 theorem project_call {N n cap : ℕ}
     {outs : List (Outcome N (Accepted n))} {rows : List T}
@@ -83,7 +87,7 @@ theorem project_call {N n cap : ℕ}
       omega
 
 
-def mountInput (N n A : ℕ) (raw : T) :=
+@[expose] def mountInput (N n A : ℕ) (raw : T) :=
   T.pair (num N) (.pair (num n) (.pair (num A) raw))
 
 private def finish : T :=
@@ -97,9 +101,9 @@ private def mountBody : T :=
 
 def mountProgram : T := .pair mountBody .nil
 
-def price (size cap : ℕ) := size * lapFee cap + 15 * cap.size + 120
+@[expose] def price (size cap : ℕ) := size * lapFee cap + 15 * cap.size + 120
 
-def ready (N n A count : ℕ) (payload : T) : T × Bool :=
+@[expose] def ready (N n A count : ℕ) (payload : T) : T × Bool :=
   match count with
   | 0 => (.nil, false)
   | m + 1 => (SharedProbeTablesCm.input N n m A payload, true)

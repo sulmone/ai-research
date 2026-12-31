@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMarkedBatchJoinCm
-import BitTapeLookupPrice
-import BitYBackendRate
+module
+
+public import BulkMarkedBatchJoinCm
+public import BitTapeLookupPrice
+public import BitYBackendRate
+import all BitTapeLookupPrice
+import all BitYBackendRate
+import all BulkMarkedReportBatchCm
+
+@[expose] public section
 
 /-! Include the real per-report evaluation, the sequential bulk
 sort, and the ticketed merge in the narrow band work budget. -/

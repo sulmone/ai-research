@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BatchStageTraceCm
-import CompactCheckedEpilogueCm
-import TaggedBoundedPhaseCm
+module
+
+public import BatchStageTraceCm
+public import CompactCheckedEpilogueCm
+public import TaggedBoundedPhaseCm
+import all BatchStageTraceCm
+import all CompactCheckedEpilogueCm
+
+public section
 
 /-! Sequence the reached native stages and retain their physical phase tags. -/
 noncomputable section
@@ -22,10 +28,10 @@ structure Native (A : Type) where
   active : block.PC → Phase
   ready : View (Work A) Cell → Bool
 
-def Native.stage {A : Type} (n : Native A) : Stage (Work A) :=
+@[expose] def Native.stage {A : Type} (n : Native A) : Stage (Work A) :=
   ⟨n.phase,n.block,fun v=>(v (.inl .flag)).isNone && n.ready v⟩
 
-def listed {A : Type} (n : List (Native A)) : List (Stage (Work A)) := n.map Native.stage
+@[expose] def listed {A : Type} (n : List (Native A)) : List (Stage (Work A)) := n.map Native.stage
 
 def active {A : Type} [Fintype A] [DecidableEq A] : (ss : List (Native A)) →
     (BatchStageTraceCm.run (listed ss)).PC → Phase
@@ -37,7 +43,7 @@ def active {A : Type} [Fintype A] [DecidableEq A] : (ss : List (Native A)) →
 abbrev Inside (A Scratch : Type) := (Phase ⊕ Work A) ⊕ Scratch
 abbrev Outside (A Scratch : Type) := Compact.Stack ⊕ ((Phase ⊕ A) ⊕ Scratch)
 
-def reshape {A Scratch : Type} : Ports (Inside A Scratch) (Outside A Scratch) where
+@[expose] def reshape {A Scratch : Type} : Ports (Inside A Scratch) (Outside A Scratch) where
   slot
     | .inl (.inl p)=>.inr (.inl (.inl p))
     | .inl (.inr (.inl p))=>.inl p
@@ -51,7 +57,7 @@ def reshape {A Scratch : Type} : Ports (Inside A Scratch) (Outside A Scratch) wh
   own := by rintro ((_|(_|_))|_) <;> rfl
   unique := by rintro (_|((_ | _)|_)) i h <;> cases h <;> rfl
 
-def beforeCheck {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) : Draw.Block Compact.Stack :=
+@[expose] def beforeCheck {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) : Draw.Block Compact.Stack :=
   let p := BatchStageTraceCm.run (listed ss)
   { Aux := (Phase ⊕ A) ⊕ p.Aux
     PC := p.PC
@@ -60,17 +66,17 @@ def beforeCheck {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) : 
     done := p.done
     stopped := Draw.wire_stopped reshape p.stopped }
 
-def body {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) : Draw.Block Compact.Stack :=
+@[expose] def body {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) : Draw.Block Compact.Stack :=
   (beforeCheck ss).seq CompactFinalCheckCm.block.draw
 
-def activeBody {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) : (body ss).PC → Phase
+@[expose] def activeBody {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) : (body ss).PC → Phase
   | .inl p=>active ss p
   | .inr _=>.reconstruction
 
-def phaseAt {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) (p : Phase) :
+@[expose] def phaseAt {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A)) (p : Phase) :
     BoundedBatchCm.Internal (body ss) := .inr (.inl (.inl (.inl p)))
 
-def reject {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A))
+@[expose] def reject {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A))
     (last : View (BoundedBatchCm.Internal (body ss)) Cell → Option Phase)
     (v : View (BoundedBatchCm.Internal (body ss)) Cell) : Phase :=
   match last v with
@@ -82,7 +88,7 @@ def reject {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A))
     else if (v (phaseAt ss .sparse)).isSome then .sparse
     else .reconstruction
 
-def candidate {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A))
+@[expose] def candidate {A : Type} [Fintype A] [DecidableEq A] (ss : List (Native A))
     (written : ∀ N k,0<N → ∀ s coins work,
       Draw.Runs (beforeCheck ss).rule (beforeCheck ss).start
         (Block.fill (beforeCheck ss).Aux (BoundedBatchCm.input N k)) (beforeCheck ss).done s coins work →

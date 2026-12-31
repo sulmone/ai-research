@@ -1,5 +1,10 @@
-import BitYExact
-import CoppersmithConstants
+module
+
+public import BitYExact
+public import CoppersmithConstants
+import all BitYExact
+
+@[expose] public section
 
 /-! Compute an upper dyadic approximation to Coppersmith's coefficient
 using one exact integer comparison at each precision. -/

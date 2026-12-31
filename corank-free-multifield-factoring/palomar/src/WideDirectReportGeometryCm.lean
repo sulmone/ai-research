@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideDirectSharpFareCm
-import WideRetimedThresholdCm
-import WideReachedStockLiveCm
-import MainTenQuotaNumeralsCm
+module
+
+public import WideDirectSharpFareCm
+public import WideRetimedThresholdCm
+public import WideReachedStockLiveCm
+public import MainTenQuotaNumeralsCm
+
+@[expose] public section
 
 /-! The literal retimed geometry bounds all direct report cutoffs by
 the checked stock cutoff. The existing stock genus price pays them. -/

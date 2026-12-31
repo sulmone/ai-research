@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenRootPointPriceCm
-import Wave3GMainRetimedSmoothTail
+module
+
+public import MainTenRootPointPriceCm
+public import Wave3GMainRetimedSmoothTail
+
+@[expose] public section
 
 /-! Sum the sharper point density on the actual retimed Main carrier. -/
 noncomputable section

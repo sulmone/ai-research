@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateDescendantTagsCm
-import BitTapePackQueueLap
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateDescendantTagsCm
+public import BitTapePackQueueLap
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePackQueueLap
+public import PrivateRowChronologyCm
+import all PrivateRowChronologyCm
+
+public section
 
 /-! Walk the chronological copy of the capped private ledger. The
 resident context carries the row ordinal and first-band limits. -/
@@ -24,10 +31,10 @@ set_option maxHeartbeats 2100000
 
 variable {N : ℕ}
 
-def context (N lo hi : ℕ) (ctx : T) (i : ℕ) : T :=
+@[expose] def context (N lo hi : ℕ) (ctx : T) (i : ℕ) : T :=
   .pair (num N) (.pair (.pair (num i) ctx) (BandLowerDependenciesCm.bounds lo hi))
 
-def source (rows : List (Row N)) : List Cell := batch Row.archive rows
+@[expose] def source (rows : List (Row N)) : List Cell := batch Row.archive rows
 
 private def prepare : T :=
   let c := T.arg.fst
@@ -163,13 +170,13 @@ private theorem advance_run (lo hi N i : ℕ) (ctx : T) (pending ledger : List C
     (by intro j; cases j <;> rfl) (by intro j; cases j <;> rfl) (by intro j h; cases j <;> first | rfl | cases h)
   exact active.seq paid
 
-private def lap (P : Draw.Block Pair.Port) (field : T) :=
+def lap (P : Draw.Block Pair.Port) (field : T) :=
   (((((BitTape.Packing.Queue.Read.block.draw.seq (callback.subcall (TreeIO.body prepare)).draw).seq
     (callback.drawSub (CappedPrivateDescendantSlotCm.block P field))).seq tags.draw).seq write.draw).seq advance.draw)
 
 def block (P : Draw.Block Pair.Port) (field : T) := (lap P field).again Reg.src
 
-def receipt (lo hi i Q r : ℕ) (row : Row N) (o : Outcome N Records) : T :=
+@[expose] def receipt (lo hi i Q r : ℕ) (row : Row N) (o : Outcome N Records) : T :=
   PrivateDescendantTagsCm.output lo hi i (CappedPrivateDescendantSlotCm.result Q r row o)
 
 def lapPrice (field ctx : T) (lo hi i Q r C W : ℕ) (row : Row N) (o : Outcome N Records) :=

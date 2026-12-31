@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandScreenCm
-import AuxiliaryExecutedGatePrice
+module
+
+public import BandScreenCm
+public import AuxiliaryExecutedGatePrice
+import all AuxiliaryExecutedGatePrice
+
+@[expose] public section
 
 /-! Retain the strong confidence factor for an ordinary narrow
 report on the exact stopped reader used by the physical screen. -/

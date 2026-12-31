@@ -1,5 +1,10 @@
-import MainHybridReaderCm
-import MainHybridParityCm
+module
+
+public import MainHybridReaderCm
+public import MainHybridParityCm
+import all MainFloorHybridTrialCm
+
+public section
 
 /-! The fixed Main controller executes the same reader whose high
 columns cancel. Regular frames reenter through the original child port. -/
@@ -62,7 +67,7 @@ structure Paid (c : Plan N) (a : Setting k N) (S U W : ℕ) (cost : ℕ → ℕ 
 
 variable {cost : ℕ → ℕ → ℕ} {top : ℕ}
 
-def Promise (c : Plan N) (a : Setting k N) (U W : ℕ) (cost : ℕ → ℕ → ℕ) (h j : ℕ) : Prop :=
+@[expose] def Promise (c : Plan N) (a : Setting k N) (U W : ℕ) (cost : ℕ → ℕ → ℕ) (h j : ℕ) : Prop :=
   ∀ p (s : ZMod p), p.Prime → p.size ≤ 3*N.size+1 → ∀ key,
     Boundary dispatch key (skip c a s h j) W → Runs N W U h key (descend c a h j p s) (cost h j)
 

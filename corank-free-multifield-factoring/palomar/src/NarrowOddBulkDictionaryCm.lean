@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddShellParityCm
-import BulkMarkedBatchJoinCm
+module
+
+public import NarrowOddShellParityCm
+public import BulkMarkedBatchJoinCm
+
+@[expose] public section
 
 /-! Read every required odd shell key from the same physically sorted
 bulk dictionary. Colliding archive records are safe because every

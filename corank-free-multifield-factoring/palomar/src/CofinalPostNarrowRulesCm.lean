@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrepareReceiptsCm
-import PairedPrivateOrdinalMountCm
-import ReachedNarrowPairRuleFramesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPrepareReceiptsCm
+public import PairedPrivateOrdinalMountCm
+public import ReachedNarrowPairRuleFramesCm
+public import Batteries.Tactic.OpenPrivate
+public import PairedSubstitutionPeelCm
+import all PairedSubstitutionPeelCm
+
+public section
 
 /-! The actual first and later narrow certificates feed a single linear
 rule compiler. Its base is the reached Main cursor, and its output is
@@ -31,20 +37,20 @@ abbrev Full := Tape ⊕ Native
 local instance : DecidableEq Tape := Classical.decEq _
 local instance : DecidableEq Full := Classical.decEq _
 
-def producerAt (p : Producer) : Tape := recoveryAt (.inr (.inr (PrivateMixedDriverTailCm.liveAt (.inl p))))
-def workerAt (p : MixedMainFrameCallbackCm.Work) : Tape := producerAt (.inr (.inl (.inr (.inl p))))
-def narrowAt : Tape := workerAt (.inr ())
-def wideAt : Tape := workerAt (.inl (.inl (.inl (.inr (.inr false)))))
-def mixedAt : Tape := workerAt (.inl MixedPeeledFrameCm.residentPort)
+@[expose] def producerAt (p : Producer) : Tape := recoveryAt (.inr (.inr (PrivateMixedDriverTailCm.liveAt (.inl p))))
+@[expose] def workerAt (p : MixedMainFrameCallbackCm.Work) : Tape := producerAt (.inr (.inl (.inr (.inl p))))
+@[expose] def narrowAt : Tape := workerAt (.inr ())
+@[expose] def wideAt : Tape := workerAt (.inl (.inl (.inl (.inr (.inr false)))))
+@[expose] def mixedAt : Tape := workerAt (.inl MixedPeeledFrameCm.residentPort)
 
-def wideSource : Tape :=
+@[expose] def wideSource : Tape :=
   .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.wideAt WideReachedMainErasureCm.rulesPort))))
 
-def historyReceipt : Tape := .inr CofinalMainReceiptMountCm.historyAt
+@[expose] def historyReceipt : Tape := .inr CofinalMainReceiptMountCm.historyAt
 
-def maskReceipt : Tape := recoveryAt (.inl (.inl HistoryDemandLiveInputCm.mainLedger))
+@[expose] def maskReceipt : Tape := recoveryAt (.inl (.inl HistoryDemandLiveInputCm.mainLedger))
 
-def bandAt (p : Band) : Tape :=
+@[expose] def bandAt (p : Band) : Tape :=
   if p=countSource then mainCursor else CofinalHistoryJobsMountCm.historyAt (.inl p)
 
 private theorem band_injective : Function.Injective bandAt := by
@@ -89,7 +95,7 @@ private def clear := Block.clear counterAt
 
 def block : Block Tape := BitTape.Mod.Mount.hide ((wired.subcall compiler).seq clear)
 
-def bandView (m : Store Tape Cell) : Store Band Cell := fun p=>m (bandAt p)
+@[expose] def bandView (m : Store Tape Cell) : Store Band Cell := fun p=>m (bandAt p)
 
 theorem reads (m : Store Tape Cell) :
     bandView m countSource=m mainCursor ∧
@@ -187,8 +193,8 @@ theorem reached (m : Store Tape Cell) (N lo hi base room : ℕ) (key : T)
     Block.clear_exec _ (ite_eq_left rfl) rfl (fun _ h=>ite_eq_right h)
   exact ⟨_,BitTape.Mod.Mount.hide_exec (mounted.seq done)⟩
 
-def mirrorWide := Block.copy wideSource wideAt (by nofun)
-def mirrorMain := Block.copy historyReceipt maskReceipt (by nofun)
+@[expose] def mirrorWide := Block.copy wideSource wideAt (by nofun)
+@[expose] def mirrorMain := Block.copy historyReceipt maskReceipt (by nofun)
 
 theorem wide_mirrored (m : Store Tape Cell) (free : m wideAt=[]) :
     mirrorWide.Exec m (write m wideAt (m wideSource)) (3*(m wideSource).length+4) :=

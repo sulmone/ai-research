@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideBilledRunCm
-import CofinalWideFirstHistoryCm
-import CofinalOddNarrowReachedClockCm
-import CofinalWideFirstNarrowScheduleCoverCm
+module
+
+public import CofinalWideBilledRunCm
+public import CofinalWideFirstHistoryCm
+public import CofinalOddNarrowReachedClockCm
+public import CofinalWideFirstNarrowScheduleCoverCm
+
+@[expose] public section
 
 /-! Concrete Wide + Odd-Narrow stage composition: the billed Wide run and
 the first history install are packaged together, and the odd Narrow run is

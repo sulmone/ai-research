@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedMarkRoot
-import Wave3GMainRetimedSmoothTail
+module
+
+public import Wave3GMainRetimedMarkRoot
+public import Wave3GMainRetimedSmoothTail
+import all Wave3GMainRetimedMarkRoot
+import all Wave3GTerminalLaw
+import all MainRoutedOwnPair
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedPairKernel

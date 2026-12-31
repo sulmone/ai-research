@@ -1,7 +1,15 @@
-import WideRelaxedAuxShapeCm
-import WideDirectDescentCm
-import WideAuxSignedCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideRelaxedAuxShapeCm
+public import WideDirectDescentCm
+public import WideAuxSignedCm
+public import Batteries.Tactic.OpenPrivate
+public import WideAuxSourceCm
+import all WideAuxSourceCm
+import all WideAuxSignedCm
+import all CappedPrivateDescendantDemandCm
+
+public section
 
 /-! A numbered high Main demand opens its actual saved coefficient closure
 through the direct separate-cutoff interpreter. The output retains both the
@@ -16,10 +24,9 @@ open MainInternalChildLoop (Outcome)
 open MainInternalRequestLoop (Word)
 open RelaxedDispatchCm (Mount)
 open WideAuxSourceCm (input)
-open WideAuxSignedCm (output fee close_row close_other rule)
+open WideAuxSignedCm (output fee close close_row close_other rule)
 open FifthSignedSourceWord (RationalKey)
 open private prepare from WideAuxSourceCm
-open private close from WideAuxSignedCm
 
 set_option autoImplicit false
 set_option maxRecDepth 26000
@@ -29,7 +36,7 @@ variable {N W : ℕ} {c : Mount N}
 
 def block := Suspend.step prepare close WideDirectDescentCm.engine
 
-def price (c : Mount N) (W algCost occurrence i p : ℕ) (o : Outcome N Word) :=
+@[expose] def price (c : Mount N) (W algCost occurrence i p : ℕ) (o : Outcome N Word) :=
   WideAuxSignedCm.price c.field occurrence i p o (WideDirectDescentCm.price c W algCost)
 
 theorem run (ready : WideDirectCoefficientCm.Ready c W) (algCost : ℕ)

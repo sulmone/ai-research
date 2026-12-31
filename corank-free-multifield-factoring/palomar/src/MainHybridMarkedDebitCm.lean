@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridMarkedGateCm
-import MainHybridChildBookCm
+module
+
+public import MainHybridMarkedGateCm
+public import MainHybridChildBookCm
+
+@[expose] public section
 
 /-! A reached live nonterminal Main parent obeys Brown's stopped
 failure debit with its actual disjoint counters and child reader. -/

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyFibreParentMeanCm
-import MainMarkedCounterBudgetCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedEarlyFibreParentMeanCm
+public import MainMarkedCounterBudgetCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The counted rational carrier and its actual early ordinary
 mean pay the exact fast report and rank inverses. -/

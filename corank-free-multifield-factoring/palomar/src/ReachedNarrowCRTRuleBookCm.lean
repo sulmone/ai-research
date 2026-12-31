@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTGroupedReportsCm
-import ReachedNarrowCRTCommitRulesCm
-import ReachedNarrowCRTWideRulesCm
+module
+
+public import ReachedNarrowCRTGroupedReportsCm
+public import ReachedNarrowCRTCommitRulesCm
+public import ReachedNarrowCRTWideRulesCm
+
+@[expose] public section
 
 /-! Charge the actual survivor rule list in the common resident
 interpretation, including the first-band eligibility gate. -/

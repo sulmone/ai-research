@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridReturnedRationalCm
-import CappedPrivateDescendantDemandCm
+module
+
+public import MainHybridReturnedRationalCm
+public import CappedPrivateDescendantDemandCm
+
+@[expose] public section
 
 /-! The actual chronological Main receipt keeps the certified rational
 factor lists of the reached descendant words. -/

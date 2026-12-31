@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSharedUnitSpillCm
-import MainPrivateGenusLimit
+module
+
+public import Wave3GSharedUnitSpillCm
+public import MainPrivateGenusLimit
+import all MainPrivateGenusLimit
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteNonUnitSuperexpCm

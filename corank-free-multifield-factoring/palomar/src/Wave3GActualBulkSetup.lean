@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkCandidate
-import Wave3GRationalBulkGrid
+module
+
+public import Wave3GBulkCandidate
+public import Wave3GRationalBulkGrid
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GActualBulkSetup

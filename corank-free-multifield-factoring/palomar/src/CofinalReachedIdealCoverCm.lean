@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPhysicalIdealCoverCm
-import CofinalNativeTerminalCancellationCm
+module
+
+public import CofinalPhysicalIdealCoverCm
+public import CofinalNativeTerminalCancellationCm
+
+@[expose] public section
 
 /-! A nonzero terminal flag identifies an actual verified atom in the
 same post-peel word. High good primes already cancel, so the observed

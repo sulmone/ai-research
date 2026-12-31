@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandBulkRequestCm
+module
+
+public import BandBulkRequestCm
+
+public section
 
 /-! Read the original address from a field request. The physical
 group guard requests a new rational census only when that address changes. -/
@@ -17,18 +21,18 @@ set_option compiler.extract_closed false
 
 abbrev Address := ℕ×ℕ
 
-noncomputable def word (q : Address) := T.pair (num q.1) (num q.2)
-noncomputable def address {N : ℕ} (R : Request N) : Address := (R.s.Q,R.s.r)
+@[expose] noncomputable def word (q : Address) := T.pair (num q.1) (num q.2)
+@[expose] noncomputable def address {N : ℕ} (R : Request N) : Address := (R.s.Q,R.s.r)
 
-noncomputable def input {N : ℕ} (old : Option Address) (ctx : T) (R : Request N) : T :=
+@[expose] noncomputable def input {N : ℕ} (old : Option Address) (ctx : T) (R : Request N) : T :=
   .pair (old.elim .nil word) (Trial.request ctx R)
 
-noncomputable def changed {N : ℕ} (old : Option Address) (R : Request N) : Bool :=
+@[expose] noncomputable def changed {N : ℕ} (old : Option Address) (R : Request N) : Bool :=
   match old with
   | none => true
   | some a => !(decide (a.1=R.s.Q) && decide (a.2=R.s.r))
 
-noncomputable def output {N : ℕ} (ctx : T) (R : Request N) : T :=
+@[expose] noncomputable def output {N : ℕ} (ctx : T) (R : Request N) : T :=
   .pair (word (address R)) (Trial.request ctx R)
 
 private noncomputable def body : T :=
@@ -47,7 +51,7 @@ private noncomputable def body : T :=
 noncomputable def program : T := .pair body .nil
 noncomputable def block := TreeIO.body program
 
-noncomputable def visits {N : ℕ} (R : Request N) := 100*(R.s.Q.size+R.s.r.size+6)
+@[expose] noncomputable def visits {N : ℕ} (R : Request N) := 100*(R.s.Q.size+R.s.r.size+6)
 
 theorem counted {N : ℕ} (old : Option Address) (ctx : T) (R : Request N) :
     Call program (input old ctx R) (.pair (output ctx R) (.bit (changed old R))) (visits R) := by

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueExportCm
-import WideErasureUseCm
+module
+
+public import WideReachedQueueExportCm
+public import WideErasureUseCm
+
+public section
 
 /-! Supply the actual wide certificate wire to the reached qualified
 erasure block. The reached rule wire is retained in the export bank. -/
@@ -21,13 +25,13 @@ set_option synthInstance.maxSize 100000
 abbrev Port := WideReachedQueueExportCm.Port ⊕ WideQualifiedMaskCm.Port
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (e : Store WideReachedQueueExportCm.Port Cell)
+@[expose] def bank (e : Store WideReachedQueueExportCm.Port Cell)
     (m : Store WideQualifiedMaskCm.Port Cell) : Store Port Cell := Sum.elim e m
 
-def certAt : Port := .inl WideReachedQueueExportCm.certPort
-def gateAt : Port := .inr (.inr (.inr (.inl .wide)))
-def maskPort : Port := .inr WideQualifiedMaskCm.maskPort
-def countPort : Port := .inr WideQualifiedMaskCm.countPort
+@[expose] def certAt : Port := .inl WideReachedQueueExportCm.certPort
+@[expose] def gateAt : Port := .inr (.inr (.inr (.inl .wide)))
+@[expose] def maskPort : Port := .inr WideQualifiedMaskCm.maskPort
+@[expose] def countPort : Port := .inr WideQualifiedMaskCm.countPort
 
 private def erasureLink : Link WideQualifiedMaskCm.Port Port where
   toSlot p := some (.inr p)
@@ -38,13 +42,13 @@ private def erasureLink : Link WideQualifiedMaskCm.Port Port where
 private def transfer := Block.copy certAt gateAt (by nofun)
 def block := transfer.seq (erasureLink.subcall WideErasureUseCm.block)
 
-def mixed {N : ℕ} (xs : List (Item N)) (narrow : ℕ→T→Prop) (p : ℕ) (t : T) :=
+@[expose] def mixed {N : ℕ} (xs : List (Item N)) (narrow : ℕ→T→Prop) (p : ℕ) (t : T) :=
   Valid xs p t ∨ narrow p t
 
-def wideTags {N : ℕ} (xs : List (Item N)) (narrow : ℕ→T→Prop) : List (ReachedTag (mixed xs narrow)) :=
+@[expose] def wideTags {N : ℕ} (xs : List (Item N)) (narrow : ℕ→T→Prop) : List (ReachedTag (mixed xs narrow)) :=
   (reachedTags xs).map fun x=>⟨x.prime,x.witness,Or.inl x.reached⟩
 
-def narrowTags {N : ℕ} (xs : List (Item N)) {narrow : ℕ→T→Prop}
+@[expose] def narrowTags {N : ℕ} (xs : List (Item N)) {narrow : ℕ→T→Prop}
     (tags : List (ReachedTag narrow)) : List (ReachedTag (mixed xs narrow)) :=
   tags.map fun x=>⟨x.prime,x.witness,Or.inr x.reached⟩
 
@@ -61,17 +65,17 @@ def narrowTags {N : ℕ} (xs : List (Item N)) {narrow : ℕ→T→Prop}
   rw [List.map_map]
   rfl
 
-def selected {N : ℕ} (xs : List (Item N)) {valid : ℕ→T→Prop}
+@[expose] def selected {N : ℕ} (xs : List (Item N)) {valid : ℕ→T→Prop}
     (narrow : List (ReachedTag valid)) (report : List Bool) :=
   WideCompletionGateCm.qualified report (certificates xs) (records narrow)
 
-def start (band : Store LiveDescendantRadixMaskCm.Live Cell)
+@[expose] def start (band : Store LiveDescendantRadixMaskCm.Live Cell)
     (source : Store WideMainDemandCm.Base Cell) {valid : ℕ→T→Prop}
     (N lower w : ℕ) (narrow : List (ReachedTag valid)) (report : List Bool) :=
   WideQualifiedMaskCm.bank (WideQualifiedMaskCm.startRadix band w [] [])
     (WideErasureUseCm.initialRequests N lower source) (WideErasureUseCm.initialGate [] (records narrow) report) []
 
-def fee {N : ℕ} (lower firstLo firstHi w M : ℕ) (main : List (Record N))
+@[expose] def fee {N : ℕ} (lower firstLo firstHi w M : ℕ) (main : List (Record N))
     (xs : List (Item N)) {valid : ℕ→T→Prop} (narrow : List (ReachedTag valid)) (report : List Bool) :=
   let wide := (frames (certificates xs)).reverse
   let cs := selected xs narrow report

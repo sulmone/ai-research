@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainColumnVolume
-import PrivateSurplusRateCm
-import PrivateLedgerColumnCm
+module
+
+public import Wave3GMainColumnVolume
+public import PrivateSurplusRateCm
+public import PrivateLedgerColumnCm
+
+@[expose] public section
 
 /-! Pay the two terminal fields from their actual degree and prime
 count. A strict margin on the remaining columns buys the row surplus. -/

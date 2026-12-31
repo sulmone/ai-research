@@ -1,11 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourceDensityDriftCm
-import MainTenSourcePointBridgeCm
-import MainMarkedEarlyLevelCm
-import MainTenSourceAxisOneCm
-import Wave3GMainRetimedSite
-import Wave3GMainRetimedPairAt
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourceDensityDriftCm
+public import MainTenSourcePointBridgeCm
+public import MainMarkedEarlyLevelCm
+public import MainTenSourceAxisOneCm
+public import Wave3GMainRetimedSite
+public import Wave3GMainRetimedPairAt
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRetimedPairAt
+
+@[expose] public section
 
 /-! Transport the divided marked reference to the same unmarked
 source box and pay the diagonal of the exact pooled coefficient moment. -/

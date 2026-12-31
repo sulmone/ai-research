@@ -1,8 +1,15 @@
-import SignedArchiveCorrectionCm
-import SelectedRationalRootsCm
-import BitYReconstructRational
-import BitYReconstructEncounterAtom
-import BitTapePackWire
+module
+
+public import SignedArchiveCorrectionCm
+public import SelectedRationalRootsCm
+public import BitYReconstructRational
+public import BitYReconstructEncounterAtom
+public import BitTapePackWire
+import all BitYReconstructRational
+import all BitYReconstructEncounterAtom
+import all BitTapePackWire
+
+public section
 
 /-! Select the actual archive and terminal trees with the validated
 reply. The signed correction is evaluated after selection on those trees,
@@ -29,22 +36,22 @@ inductive Source where
   | terminal (field : ℕ) (word : Word)
   | signed (entries : List Entry)
 
-def entries : Source → List Entry
+@[expose] def entries : Source → List Entry
   | .archive a => SignedArchiveCorrectionCm.entries a
   | .terminal field word => word.flatMap (correction field)
   | .signed es => es
 
-def tree : Source → T
+@[expose] def tree : Source → T
   | .archive a => .pair (.bit true) a.tree
   | .terminal field word => .pair (.bit false) (.pair (.bit true)
     (.pair (num field) (BitTape.Private.Log.wordTree word)))
   | .signed es => .pair (.bit false) (.pair (.bit false) (listTree entryTree es))
 
-def shape (W : ℕ) : Source → Prop
+@[expose] def shape (W : ℕ) : Source → Prop
   | .terminal field word => field.size ≤ W ∧ ∀ a ∈ word, BitFlagRowData.Atoms a W W
   | _ => True
 
-def rowCost (W : ℕ) : Source → ℕ
+@[expose] def rowCost (W : ℕ) : Source → ℕ
   | .archive a => SignedArchiveCorrectionCm.visits a + 20
   | .terminal _ ws => blockPrice (atomPrice W) (W+2) ws.length + 40
   | .signed _ => 20
@@ -96,7 +103,7 @@ theorem row_call (W : ℕ) (Wpos : 1 ≤ W) (s : Source) (fits : shape W s) :
     have value := gather_run (BitTape.Private.Log.word_repr word) atomBounds produce callback h.right.right.right
     exact (Within.no h.left (Within.yes h.right.left value)).mono (by simp [rowCost]; omega)
 
-private def metadata (budget N k : ℕ) (family : T) :=
+@[expose] def metadata (budget N k : ℕ) (family : T) :=
   T.pair (num budget) (.pair (num N) (.pair (num k) family))
 
 private def afterRows : T :=
@@ -108,12 +115,12 @@ private def evaluateBody : T :=
 
 def program := T.pair evaluateBody .nil
 
-def signed (rs : List Source) := rs.flatMap entries
+@[expose] def signed (rs : List Source) := rs.flatMap entries
 
-def outcome {N k : ℕ} (budget : ℕ) (F : Family N k) (rs : List Source) :=
+@[expose] def outcome {N k : ℕ} (budget : ℕ) (F : Family N k) (rs : List Source) :=
   rationalRun budget F.keyResidue (signed rs)
 
-def work {N k : ℕ} (budget W K L B C : ℕ) (F : Family N k) (rs : List Source) :=
+@[expose] def work {N k : ℕ} (budget W K L B C : ℕ) (F : Family N k) (rs : List Source) :=
   blockPrice K L rs.length +
     rationalWork (budget.size+N.size+k.size+B+C+W+1)*((outcome budget F rs).2+1)+80
 
@@ -142,10 +149,10 @@ theorem counted {N k C : ℕ} (budget W M K L B : ℕ) (F : Family N k) (f : T)
 
 /-- Each retained row contributes one cons cell. The nil terminator is
 added once after the physical binary reply selects its actual row trees. -/
-def fragment (r : Source) := Cell.bit false :: TreeIO.tape (tree r)
-def view (rs : List Source) := rs.map fragment
+@[expose] def fragment (r : Source) := Cell.bit false :: TreeIO.tape (tree r)
+@[expose] def view (rs : List Source) := rs.map fragment
 
-def picked (rs : List Source) (reply : Pick.Answer) := SelectedRationalRootsCm.chosen rs reply
+@[expose] def picked (rs : List Source) (reply : Pick.Answer) := SelectedRationalRootsCm.chosen rs reply
 
 private theorem listTape (rs : List Source) :
     (rs.map fragment).flatten ++ [.bit true] = TreeIO.tape (listTree tree rs) := by
@@ -164,7 +171,7 @@ theorem view_exact (rs : List Source) (reply : Pick.Answer) :
 
 abbrev Arithmetic := Pair.Port ⊕ Bool
 
-private def arithmeticBank (p : Store Pair.Port Cell) (fragments header : List Cell) : Store Arithmetic Cell
+@[expose] def arithmeticBank (p : Store Pair.Port Cell) (fragments header : List Cell) : Store Arithmetic Cell
   | .inl i => p i
   | .inr false => fragments
   | .inr true => header
@@ -195,7 +202,7 @@ private def arithmetic := ((assemble false).seq (assemble true)).seq (evaluateLi
 
 def block := SelectedRationalRootsCm.block (Sum.inr false) arithmetic
 
-def header (budget N k : ℕ) (f : T) : List Cell := .bit false :: TreeIO.tape (metadata budget N k f)
+@[expose] def header (budget N k : ℕ) (f : T) : List Cell := .bit false :: TreeIO.tape (metadata budget N k f)
 
 def price {N k : ℕ} (budget W K L B C : ℕ) (F : Family N k) (f : T) (rs : List Source) :=
   let input := T.pair (metadata budget N k f) (listTree tree rs)

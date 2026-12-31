@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNarrowOrdinalParityCm
-import NarrowHistoryTwoPassCm
-import ReachedBandEndpointsCm
+module
+
+public import CofinalNarrowOrdinalParityCm
+public import NarrowHistoryTwoPassCm
+public import ReachedBandEndpointsCm
+import all HistoryDemandEmitCm
+import all CorrectedRuntimeBandQueueCm
+import all HistoryBandRollCm
+import all HistoryDemandLiveInputCm
+
+@[expose] public section
 
 /-! Carry one public-archive and certificate order through the exact
 first frontier closure and every later native history lap. -/
@@ -127,7 +135,7 @@ theorem final_ports (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store
       closed NarrowHistoryTwoPassCm.laterAt=laterKeys ∧
       closed (.inl (.inl HistoryDemandLiveInputCm.oldLedger))=(stream past).reverse ∧
       closed (.inl (.inl HistoryDemandLiveInputCm.liveLedger))=(stream front).reverse :=
-  ⟨rfl,rfl,rfl,rfl⟩
+  by exact ⟨rfl,rfl,rfl,rfl⟩
 
 /-- The real two-pass draw produces the same archive order and rule
 log. The first pass clears the active controls before the later loop

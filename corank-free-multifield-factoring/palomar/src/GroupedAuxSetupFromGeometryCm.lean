@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SetupFromGeometryCm
-import GroupedAuxProbeMountCm
+module
+
+public import SetupFromGeometryCm
+public import GroupedAuxProbeMountCm
+
+public section
 
 /-! Mount the grouped sampler after the exact numeric setup. The group
 size stays on its own tape while the common setup installs the count. -/
@@ -20,7 +24,7 @@ abbrev Setup := FreshSetupEntryCm.Tape
 abbrev Scratch := FreshAuxPoolCm.Slot ⊕ Unit
 abbrev Tape := Setup ⊕ Scratch
 
-def store (s : Store Setup Cell) (scratch : Store Scratch Cell) : Store Tape Cell := Sum.elim s scratch
+@[expose] def store (s : Store Setup Cell) (scratch : Store Scratch Cell) : Store Tape Cell := Sum.elim s scratch
 
 private def boot : Link Setup Tape where
   toSlot i := some (.inl i)
@@ -28,7 +32,7 @@ private def boot : Link Setup Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_ | _) i h <;> cases h; rfl
 
-def auxPort : GroupedAuxProbeMountCm.Tape → Tape
+@[expose] def auxPort : GroupedAuxProbeMountCm.Tape → Tape
   | .inl (.inl i) => .inl (.inl (.inr i))
   | .inl (.inr i) => .inr (.inl i)
   | .inr () => .inr (.inr ())
@@ -43,13 +47,13 @@ private def aux : Link GroupedAuxProbeMountCm.Tape Tape where
   forward := by rintro ((_ | _) | _) j h <;> cases h <;> rfl
   backward := by rintro (((_ | _) | _) | (_ | _)) i h <;> cases h <;> rfl
 
-def groupScratch (size : ℕ) : Store Scratch Cell :=
+@[expose] def groupScratch (size : ℕ) : Store Scratch Cell :=
   Sum.elim (fun _ => []) (fun _ => Arena.tally size)
 
 def block := (boot.subcall SetupFromGeometryCm.block).draw.seq
   (aux.drawSub GroupedAuxProbeMountCm.block)
 
-def initial (N index cutoff n h groups size A fuel : ℕ) : Store Tape Cell :=
+@[expose] def initial (N index cutoff n h groups size A fuel : ℕ) : Store Tape Cell :=
   store (bank (configured N index cutoff (packet N n h groups))
     (blank (ProbeBookEntryCm.inputPrefix N n A) fuel) [] []) (groupScratch size)
 

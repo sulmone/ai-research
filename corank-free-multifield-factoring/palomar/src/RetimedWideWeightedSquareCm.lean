@@ -21,8 +21,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+module
 
-import OriginalMainWeightedAggregate
+public import OriginalMainWeightedAggregate
+import all OriginalMainWeightedAggregate
+
+@[expose] public section
 
 /-! The exact ordered close-pair sum with point-dependent smooth
 reference weights. The separated charge uses the full squared weight. -/

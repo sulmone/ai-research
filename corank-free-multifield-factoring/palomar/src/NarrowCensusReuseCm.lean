@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusFieldMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowCensusFieldMountCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowCensusFieldMountCm
+
+public section
 
 /-! Reuse the same paid census with a later coefficient field. -/
 noncomputable section
@@ -23,7 +28,7 @@ def block (screen : Draw.Block Pair.Port) :=
 def bankState (c : Store Census Cell) (template : T) (prior : List Cell) : Store Tape Cell :=
   store c blankFrames (idle [] template prior)
 
-def fee (xs : List T) (work : ℕ) :=
+@[expose] def fee (xs : List T) (work : ℕ) :=
   3*(FieldArchiveDecodeCm.archive xs).length+4+1+
     (2*(batch id xs).length+xs.length+2)+1+(work+1)
 

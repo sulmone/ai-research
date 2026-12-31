@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedReaderStepCm
-import Wave3GMainRetimedMarkMass
-import OriginalWeightedExcess
+module
+
+public import MainMarkedReaderStepCm
+public import Wave3GMainRetimedMarkMass
+public import OriginalWeightedExcess
+import all OriginalWeightedExcess
+
+@[expose] public section
 
 /-! Pay the numerical recognition exceptions as their actual marked
 reciprocal prime mass on the original Main field. -/

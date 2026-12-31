@@ -1,6 +1,21 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1GrpCm
-import Wave3GConcreteGoldenStage1WideCm
+module
+
+public import Wave3GConcreteGoldenStage1GrpCm
+public import Wave3GConcreteGoldenStage1WideCm
+public import PrivateThenSetupCm
+import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all BitSeedSelection
+import all AddressPoolCm
+public import FreshAuxAfterMainCm
+import all Wave3GConcreteGoldenStage1PoolsCm
+import all CofinalWinningDriverCm
+import all CofinalMainResidentFeedCm
+
+@[expose] public section
 
 /-! Golden Witness Part 1 — Unified Stage-1 Opening Theorem.
 Re-exports all Stage-1 declarations from `Wave3GConcreteGoldenStage1BaseCm` and
@@ -39,21 +54,21 @@ open Wave3GConcreteOpeningWiringCm (nMain MMain nGrp MGrp nWide MWide auxCount a
   setupBad setupCoinsCap SetupScales setup_scales_eventual
   MainStageOpened GroupedPoolOpened GroupedProbeOpened WideStageOpened SetupOpened
   groupedAcceptedFields wideAcceptedField)
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux stopped from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart privateStart
-  firstRest groupedRest preludeRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open private stopped from GroupedAuxAfterMainCm
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart privateStart firstRest groupedRest preludeRest)
 open private mainTime_eq from BitSeedSelection
 open private flag stop from AddressPoolCm
-open private restore from FreshAuxAfterMainCm
+open FreshAuxAfterMainCm (restore)
 open private preparePrice_mono_bound from Wave3GConcreteGoldenStage1PoolsCm
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 set_option linter.style.haveILetI false
 

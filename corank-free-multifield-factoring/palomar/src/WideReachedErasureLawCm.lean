@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedMainErasureCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedMainErasureCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateRadixTableCm
+
+@[expose] public section
 
 /-! Charge an actual retained-row miss to a reached wide root failure.
 The narrow certificate coverage is the remaining cross-phase premise. -/

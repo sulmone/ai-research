@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapePrivateCaptureSlotRun
-import BitTapePrivateCaptureClass
+module
+
+public import BitTapePrivateCaptureSlotRun
+public import BitTapePrivateCaptureClass
+import all BitTapePrivateCaptureSlotRun
+import all BitTapePrivateCaptureClass
+
+public section
 
 /-! Use the genuine first class reply as the resident shared pair
 for every raw slot of the ten-screen array. -/
@@ -12,10 +18,10 @@ open KalaiClassLaw (Reduced)
 open MainPrivateScreenScan (Caps zeroCounts)
 open BitTape.Private.Capture (config counts)
 
-def input (N k : ℕ) (context : T) (caps : Caps) :=
+@[expose] def input (N k : ℕ) (context : T) (caps : Caps) :=
   T.pair (.pair (num k) (num N)) (.pair context (config caps))
 
-def model {N : ℕ} (ctx : T) (caps : Caps) (I : Reduced N) :=
+@[expose] def model {N : ℕ} (ctx : T) (caps : Caps) (I : Reduced N) :=
   BitTape.Private.Capture.Slot.model N ctx (.ofAccepted I) caps 1 0 zeroCounts
 
 private def prepare : T := .pair (.mk T.arg.fst (.literal (.bit true))) .nil
@@ -31,7 +37,7 @@ private def commit : T := .pair closeBody .nil
 
 def block := Suspend.step prepare commit BitTape.Private.Capture.ClassCall.block
 
-def output {N : ℕ} (ctx : T) (caps : Caps) : Option (Reduced N) → T
+@[expose] def output {N : ℕ} (ctx : T) (caps : Caps) : Option (Reduced N) → T
   | none => .nil
   | some I => model ctx caps I
 

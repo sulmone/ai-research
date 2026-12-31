@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedArchiveParityOrdinalCm
+module
+
+public import PairedArchiveParityOrdinalCm
+
+public section
 
 /-! Read a band archive using its rebased atom ordinal. Retain the
 original stamp and return false for a stamp below the band base. -/
@@ -16,10 +20,10 @@ set_option warningAsError true
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2100000
 
-def localAtom (base : ℕ) (a : SignedAtom) : SignedAtom :=
+@[expose] def localAtom (base : ℕ) (a : SignedAtom) : SignedAtom :=
   (⟨a.1.field, a.1.ordinal-base, a.1.atom⟩, a.2)
 
-def input (base : ℕ) (a : SignedAtom) (dict : T) :=
+@[expose] def input (base : ℕ) (a : SignedAtom) (dict : T) :=
   T.pair (num base) (.pair (signedAtomTree a) dict)
 
 private def moveBase : T :=
@@ -41,10 +45,10 @@ private def body : T := .branch enough refuse (.app (.lam reattach) moveBase)
 def program : T := .pair body .nil
 def block := TreeIO.body program
 
-def fee (base : ℕ) (a : SignedAtom) :=
+@[expose] def fee (base : ℕ) (a : SignedAtom) :=
   PairedArchiveParityOrdinalCm.fee (localAtom base a) + 220*(base.size+a.1.ordinal.size+1)
 
-def output (base : ℕ) (a : SignedAtom) (r : Wave3GCRTParityRow.Request) : T :=
+@[expose] def output (base : ℕ) (a : SignedAtom) (r : Wave3GCRTParityRow.Request) : T :=
   .pair (.pair (signedAtomTree a) r.archive.tree)
     (BitYFlag.pack code (PairedArchiveParityOrdinalCm.flags (localAtom base a) r))
 

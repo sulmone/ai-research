@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowHistoryProducerCm
-import NarrowFirstResultHandoffCm
+module
+
+public import NarrowHistoryProducerCm
+public import NarrowFirstResultHandoffCm
+
+public section
 
 /-! Save the first narrow result and its miss latch before running later bands. -/
 noncomputable section
@@ -21,7 +25,7 @@ private def onHistory := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 def block (first later : Draw.Block History) :=
   ((onHistory.drawSub first).seq NarrowFirstResultHandoffCm.block.draw).seq (onHistory.drawSub later)
 
-def firstStage := NarrowHistoryProducerCm.callback.seq HistoryBandRollCm.closeBlock.draw
+@[expose] def firstStage := NarrowHistoryProducerCm.callback.seq HistoryBandRollCm.closeBlock.draw
 
 def fixedBlock := block firstStage NarrowHistoryProducerCm.roll
 
@@ -46,8 +50,8 @@ theorem first_rolled (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Stor
     provenance size demands afterMiss
   exact ⟨_,by simpa only [firstStage,NarrowHistoryRollCm.state,List.append_nil] using first.seq close.draw⟩
 
-def laterAt : Tape := .inl (.inl PrivateSeededPairedBandsCm.laterKeyPort)
-def laterMiss : Tape := .inl (.inl PrivateSeededPairedBandsCm.failurePort)
+@[expose] def laterAt : Tape := .inl (.inl PrivateSeededPairedBandsCm.laterKeyPort)
+@[expose] def laterMiss : Tape := .inl (.inl PrivateSeededPairedBandsCm.failurePort)
 
 private theorem preserve {P : Draw.Block History} {m out : Store History Cell} {coins : List Bool} {work : ℕ}
     (ran : P.Exec m out coins work) (saved : List Cell) :

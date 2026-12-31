@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTerminalTrial
-import LateAuxiliaryMarkNormalization
-import NativeAuxiliarySamplerLaw
+module
+
+public import Wave3GTerminalTrial
+public import LateAuxiliaryMarkNormalization
+public import NativeAuxiliarySamplerLaw
+import all LateAuxiliaryMarkNormalization
+import all NativeAuxiliarySamplerLaw
+import all Wave3GTerminalLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GTerminalAddress

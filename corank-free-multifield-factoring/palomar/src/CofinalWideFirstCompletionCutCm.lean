@@ -1,7 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstFailurePhasesCm
-import DrawChainCutCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideFirstFailurePhasesCm
+public import DrawChainCutCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactCandidateGuardCm
+import all CofinalClockedGuardCm
+import all CompactCandidateBitsCm
+import all CompactFinalCheckCm
+import all CofinalWideFirstCoreCm
+import all CompactCheckedEpilogueCm
+
+@[expose] public section
 
 /-! Recover the actual opening and pre-sweep states from the completed
 production suffix. The physical phase latches are read before cleanup. -/

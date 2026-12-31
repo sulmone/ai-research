@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOrdinaryCenterCm
-import MainMarkedEarlyOrdinaryFarCm
-import MainMarkedEarlyOrdinaryPositiveCm
-import MainMarkedEarlyOrdinaryProxyCm
+module
+
+public import MainMarkedOrdinaryCenterCm
+public import MainMarkedEarlyOrdinaryFarCm
+public import MainMarkedEarlyOrdinaryPositiveCm
+public import MainMarkedEarlyOrdinaryProxyCm
+
+@[expose] public section
 
 /-! Bound the actual ordinary Main conditional mean against
 the sum of the tested scalar references on the same resident field. -/

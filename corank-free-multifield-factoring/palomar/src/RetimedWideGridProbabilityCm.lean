@@ -21,9 +21,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+module
 
-import RetimedWideGridCellsCm
-import AuxiliaryRationalGridException
+public import RetimedWideGridCellsCm
+public import AuxiliaryRationalGridException
+import all AuxiliaryRationalGridException
+
+@[expose] public section
 
 /-! The actual retimed wide rational grid has uniformly bounded
 cell sizes off an averaged exponentially small exceptional set. -/

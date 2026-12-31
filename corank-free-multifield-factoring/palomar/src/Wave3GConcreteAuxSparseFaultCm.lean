@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPhaseFaultsCm
-import Wave3GNarrowBandDebitCm
-import Wave3GSparseQuotaInstCm
-import Wave3GSetupLossCm
-import Wave3GWideScheduleTailCm
-import Wave3GConstantBatch
+module
+
+public import Wave3GPhaseFaultsCm
+public import Wave3GNarrowBandDebitCm
+public import Wave3GSparseQuotaInstCm
+public import Wave3GSetupLossCm
+public import Wave3GWideScheduleTailCm
+public import Wave3GConstantBatch
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteAuxSparseFaultCm

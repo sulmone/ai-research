@@ -1,6 +1,14 @@
-import RetimedMainSigmaNumbersCm
-import ScheduledThresholdCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedMainSigmaNumbersCm
+public import ScheduledThresholdCm
+public import Batteries.Tactic.OpenPrivate
+public import BitSeedSelection
+import all BitSeedSelection
+import all RetimedMainSigmaNumbersCm
+import all CompactSourceTemplateCm
+
+public section
 
 /-! Compute the binary Main width frame at the actual input N and a
 fixed rational floor knob. Its cofinal encoding contains no N-dependent
@@ -27,11 +35,11 @@ structure Knobs where
   positive : 0 < N
   denominator : 0 < b
 
-def input (q : Knobs) := T.pair (num q.N) (.pair (num q.a) (num q.b))
+@[expose] def input (q : Knobs) := T.pair (num q.N) (.pair (num q.a) (num q.b))
 
-def room (q : Knobs) := q.N.size+q.a.size+q.b.size
+@[expose] def room (q : Knobs) := q.N.size+q.a.size+q.b.size
 
-def frame (q : Knobs) : Frame := ⟨q.N,mainTop q.N,exponent q.N q.a q.b⟩
+@[expose] def frame (q : Knobs) : Frame := ⟨q.N,mainTop q.N,exponent q.N q.a q.b⟩
 
 theorem frame_eq (q : Knobs) :
     frame q = printed q.N (coefficient q.a q.b) := by

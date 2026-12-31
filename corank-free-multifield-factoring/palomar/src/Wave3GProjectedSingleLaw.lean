@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProjectedNearLaw
+module
+
+public import Wave3GProjectedNearLaw
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedSingleLaw

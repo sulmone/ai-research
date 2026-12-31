@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTPrivatePrefixCm
-import Wave3GConcreteEndpointFactorCm
+module
+
+public import ReachedNarrowCRTPrivatePrefixCm
+public import Wave3GConcreteEndpointFactorCm
+import all FullPrivateParityCm
+
+@[expose] public section
 
 /-! Completeness of the concrete fibre: if the anchor family's screens read
 `.complete hA`, and every accepted anchor endpoint is matched by an accepted

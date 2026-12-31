@@ -1,15 +1,36 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1BridgeCm
-import Wave3GConcreteGoldenStage2ReadyCm
-import Wave3GConcreteGoldenOddNarrowReachCm
-import Wave3GConcreteGoldenWideExecBridgeCm
-import Wave3GConcreteGoldenStage3ExecPackCm_draft
-import Wave3GConcreteGoldenStage4ExecPackCm_draft
-import Wave3GConcreteGoldenExecInstCm_draft
-import Wave3GConcreteCRTDepositRootCm
-import Wave3GConcreteMixedWorkBoundsCm
-import Wave3GConcreteGoldenDriverWorkCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage1BridgeCm
+public import Wave3GConcreteGoldenStage2ReadyCm
+public import Wave3GConcreteGoldenOddNarrowReachCm
+public import Wave3GConcreteGoldenWideExecBridgeCm
+public import Wave3GConcreteGoldenStage3ExecPackCm_draft
+public import Wave3GConcreteGoldenStage4ExecPackCm_draft
+public import Wave3GConcreteGoldenExecInstCm_draft
+public import Wave3GConcreteCRTDepositRootCm
+public import Wave3GConcreteMixedWorkBoundsCm
+public import Wave3GConcreteGoldenDriverWorkCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalWinningDriverCm
+import all CofinalDriverLayoutCm
+public import PrivateMixedErasureDriverCm
+public import CofinalNativeResumeCm
+public import CofinalOddNarrowRunCm
+public import CofinalNarrowWideStageCm
+import all CofinalPostNarrowRecipeSlotsCm
+import all CofinalWideFirstHistoryCm
+import all CofinalNativeMixedReachedCm
+import all CofinalOddNarrowRunCm
+import all CorrectedBandTargetQueueCm
+import all Wave3GConcreteGoldenOddNarrowReachCm
+import all PrivateThenSetupCm
+import all RelaxedTerminalReaderCm
+import all CompactFactorReturnCm
+import all BandPointCm
+import all NarrowBulkJoinInputCm
+
+@[expose] public section
 
 /-! Stage-3-to-Stage-4 Post-`scan2` Port Preservation, `viewEqExact` Alignment, and
 Concrete `ReachedNarrowDriverCm` Execution (`Wave3GConcreteGoldenStage4ViewBridgeCm` — Blocker 4):
@@ -80,12 +101,12 @@ open Wave3GConcreteGoldenWideExecBridgeCm (mWideOfPrep mWideOfPrep_other)
 open Wave3GConcreteCRTDepositRootCm (wireOfMixedStore preResumeBase)
 open private publicOrPrivate from CofinalWinningDriverCm
 open private shared from CofinalDriverLayoutCm
-open private start from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (start)
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 180000
 
 local instance : DecidableEq Tape := Classical.decEq _
@@ -665,7 +686,7 @@ theorem viewEqExact_of_port_checks {N k : ℕ} [NeZero N]
 `narrowPort i` from `mNar`, `nStoreOfMix` directly inherits `firstKeys`, `laterKeys`, `firstMiss`,
 and `laterMiss` from `returned_oddNarrow_stage4_ports`! -/
 theorem nStoreOfMix_eq_narrowPort (mMix : Store Tape Cell) (i : NarrowErasureInputsCm.Narrow) :
-    nStoreOfMix mMix i = mMix (narrowPort i) :=
+    nStoreOfMix mMix i = mMix (narrowPort i) := by
   rfl
 
 /-- Extract `clearMiss`, `readFirstCerts`, and `readLaterCerts` on `nStoreOfMix mMix` directly

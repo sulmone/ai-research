@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideGeometryCm
+module
+
+public import RetimedWideGeometryCm
+
+@[expose] public section
 
 /-! Uniform saddle and spectral margins on the retimed wide windows. -/
 noncomputable section

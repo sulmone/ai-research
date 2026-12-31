@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage3NumericMountCm
-import Wave3GExactAuxDegree
+module
+
+public import Stage3NumericMountCm
+public import Wave3GExactAuxDegree
+
+public section
 
 /-! Mount the exact algebraic degree by a finite search with natural
 arithmetic. -/
@@ -48,9 +52,9 @@ theorem degree_small (N : Num e w n) : Small w (fun s => degree (n s)) := by
 
 open Stage3NumericMountCm (Query input width fields)
 
-def height (q : Query) := BitSeedSelection.IntegerSchedule.height q.N (degree q.N)
+@[expose] def height (q : Query) := BitSeedSelection.IntegerSchedule.height q.N (degree q.N)
 
-def packet (q : Query) :=
+@[expose] def packet (q : Query) :=
   T.pair (num q.N) (.pair (num (degree q.N - 2)) (.pair (num (height q)) (num (fields q))))
 
 theorem exact (q : Query) :
@@ -62,7 +66,7 @@ theorem exact (q : Query) :
   rw [height, BitSeedSelection.IntegerSchedule.height_exact q.N _ q.positive positive, deg]
   rfl
 
-private theorem fast : Fast input width packet := by
+theorem fast : Fast input width packet := by
   have a : Fast input width input := Fast.input
   have n : Num input width Query.N :=
     ⟨Small.scale.mono (fun q => by unfold width; omega), a.left⟩
@@ -75,7 +79,7 @@ private theorem fast : Fast input width packet := by
   have count := ScheduledThresholdCm.fast n c d Query.positive Query.countDenominatorPos Query.countBound
   exact n.fast.pair ((deg.sub (.const 2)).fast.pair (h.fast.pair count.fast))
 
-def code := T.pair (.mk (BitYSeed.body fast) (.literal (.bit true))) .nil
+@[expose] def code := T.pair (.mk (BitYSeed.body fast) (.literal (.bit true))) .nil
 
 theorem exec (q : Query) :
     (TreeIO.body code).Exec (TreeIO.state (input q) true) (TreeIO.state (packet q) true)

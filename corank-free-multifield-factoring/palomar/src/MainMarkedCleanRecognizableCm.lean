@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridMarkedCleanCm
-import MainMarkedReportConfidenceCm
+module
+
+public import MainHybridMarkedCleanCm
+public import MainMarkedReportConfidenceCm
+
+@[expose] public section
 
 /-! Test numerical recognition on the actual clean cofactor carrier.
 Each prime divisor in the active interval has its literal child slope. -/

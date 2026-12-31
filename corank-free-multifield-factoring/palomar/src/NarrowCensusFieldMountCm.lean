@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCarrierSweepCm
+module
+
+public import NarrowCarrierSweepCm
+
+public section
 
 /-! Connect the actual capped rational census to the sequential
 algebraic sweep via its physical archive tape. -/
@@ -16,7 +20,7 @@ open BitYSource.Rank (Request)
 set_option maxRecDepth 33000
 set_option maxHeartbeats 5400000
 
-def entries (i : ℕ) : List (Option (T×T)) → List T
+@[expose] def entries (i : ℕ) : List (Option (T×T)) → List T
   | [] => []
   | answer::rest => entries (i+1) rest ++
       (answer.map (fun v=>T.pair (num i) (T.pair v.1 v.2))).toList
@@ -35,12 +39,12 @@ abbrev Frames := FieldArchiveDecodeCm.Tape
 abbrev Sweep := NarrowCarrierSweepCm.Tape
 abbrev Tape := Census ⊕ (Frames ⊕ Sweep)
 
-def store (c : Store Census Cell) (f : Store Frames Cell) (s : Store Sweep Cell) : Store Tape Cell :=
+@[expose] def store (c : Store Census Cell) (f : Store Frames Cell) (s : Store Sweep Cell) : Store Tape Cell :=
   Sum.elim c (Sum.elim f s)
 
 private def census := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 
-def framePort : Frames → Tape
+@[expose] def framePort : Frames → Tape
   | .output => .inr (.inr source)
   | i => .inr (.inl i)
 

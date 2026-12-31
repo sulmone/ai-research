@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowPaidGroupCm
-import NarrowGroupedStripSpentCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowPaidGroupCm
+public import NarrowGroupedStripSpentCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowPaidGroupCm
+
+@[expose] public section
 
 /-! Replay a reached paid group with its exact remaining counter.
 The physical block and its tape ports are unchanged. -/

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GRationalNearGuard
-import Wave3GCollisionRate
-import Wave3GBulkMass
+module
+
+public import Wave3GRationalNearGuard
+public import Wave3GCollisionRate
+public import Wave3GBulkMass
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkRetained

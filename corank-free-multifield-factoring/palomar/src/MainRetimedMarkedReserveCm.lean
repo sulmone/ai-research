@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainRetimedCutRecurrenceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedCutRecurrenceCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRetimedCutRecurrenceCm
+
+@[expose] public section
 
 /-! The resident retimed Main field needs a larger width reserve in
 the post-prefix schedule. The larger reserve keeps the same contraction. -/

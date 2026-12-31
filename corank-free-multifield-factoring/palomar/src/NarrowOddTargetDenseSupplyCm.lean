@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddTargetLookupCm
-import NarrowBandTargetDenseMountCm
+module
+
+public import NarrowOddTargetLookupCm
+public import NarrowBandTargetDenseMountCm
+
+public section
 
 /-! Mount the stable certificate lookup and exact dense target stream on
 the live reverse source certificate journal. -/
@@ -21,15 +25,15 @@ abbrev LookupTape := NarrowOddTargetLookupCm.Tape
 abbrev Dense := NarrowBandTargetDenseCm.Tape
 abbrev Tape := Walk.Port⊕(LookupTape⊕(Dense⊕Unit))
 
-def bank (source : Store Walk.Port Cell) (lookup : Store LookupTape Cell)
+@[expose] def bank (source : Store Walk.Port Cell) (lookup : Store LookupTape Cell)
     (dense : Store Dense Cell) (journal : List Cell) : Store Tape Cell :=
   Sum.elim source (Sum.elim lookup (Sum.elim dense (fun _=>journal)))
 
-def journalAt : Tape := .inr (.inr (.inr ()))
-def outputAt : Tape := .inr (.inr (.inl NarrowBandTargetDenseCm.resultAt))
-def fenceAt : Tape := .inr (.inr (.inl NarrowBandTargetDenseCm.fenceAt))
-def requestAt : Tape := .inr (.inl (.inl .edges))
-def widthAt : Tape := .inl .ctx
+@[expose] def journalAt : Tape := .inr (.inr (.inr ()))
+@[expose] def outputAt : Tape := .inr (.inr (.inl NarrowBandTargetDenseCm.resultAt))
+@[expose] def fenceAt : Tape := .inr (.inr (.inl NarrowBandTargetDenseCm.fenceAt))
+@[expose] def requestAt : Tape := .inr (.inl (.inl .edges))
+@[expose] def widthAt : Tape := .inl .ctx
 
 private def orient := injection (fun b : Bool=>if b then (.inl .src : Tape) else journalAt) (by
   intro i j h
@@ -62,16 +66,16 @@ def block := (((orient.subcall PrivateRowChronologyCm.flush).seq
   (lookupLink.subcall NarrowOddTargetLookupCm.block)).seq
   (denseLink.subcall NarrowBandTargetDenseCm.block)
 
-def prepare (w : ℕ) (targets : List ℕ) (journal : List Cell) :=
+@[expose] def prepare (w : ℕ) (targets : List ℕ) (journal : List Cell) :=
   bank (Walk.place [] (num w) []) (NarrowOddTargetLookupCm.start w [] targets)
     (NarrowBandTargetDenseMountCm.standby w targets) journal
 
-def initial (w : ℕ) (targets : List ℕ) (framed : List T) := prepare w targets (batch id framed).reverse
+@[expose] def initial (w : ℕ) (targets : List ℕ) (framed : List T) := prepare w targets (batch id framed).reverse
 
-def parked (k : Store LookupTape Cell) : Store LookupTape Cell :=
+@[expose] def parked (k : Store LookupTape Cell) : Store LookupTape Cell :=
   fun p=>if p=(.inl .values : LookupTape) ∨ p=.inl .result then [] else k p
 
-def final (w : ℕ) (cs : List (Option Certificate)) (targets : List ℕ) :=
+@[expose] def final (w : ℕ) (cs : List (Option Certificate)) (targets : List ℕ) :=
   let looked := NarrowOddTargetLookupCm.done w cs targets
   bank (Walk.place (looked (.inl .values)) (num w) []) (parked looked)
     (NarrowBandTargetDenseCm.done (NarrowOddTargetLookupCm.slots cs targets)) []

@@ -1,5 +1,12 @@
-import PrivatePrefixSparseCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivatePrefixSparseCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivatePrefixSparseCm
+public import LedgerWiedemannCm
+import all LedgerWiedemannCm
+
+public section
 
 /-! Reuse the encoded matrix already on tape. The private mark reads
 its own prefix bits; the solver receives the full prepared matrix. -/

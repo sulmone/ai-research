@@ -1,10 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandRationalCarrierCm
-import BandCensusNumeralsCm
-import ExpandedRadixRecoveryCm
-import BitTapePackWire
-import AddressGroupAmplificationCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BandRationalCarrierCm
+public import BandCensusNumeralsCm
+public import ExpandedRadixRecoveryCm
+public import BitTapePackWire
+public import AddressGroupAmplificationCm
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePackWire
+
+public section
 
 /-! Walk the padded index interval of one fixed physical strip. Each retained
 frame stores its exact rank beside the rational carrier. The archive is on
@@ -21,20 +26,20 @@ open Filter BitYBackend
 set_option maxRecDepth 29000
 set_option maxHeartbeats 5200000
 
-def header (request : T) (i fuel slots : ℕ) : T :=
+@[expose] def header (request : T) (i fuel slots : ℕ) : T :=
   .pair (num i) (.pair (num fuel) (.pair (num slots) request))
 
-def reply : Option (T × T) → T
+@[expose] def reply : Option (T × T) → T
   | none => .nil
   | some (a, b) => .pair a b
 
-def kept (i : ℕ) (answer : Option (T × T)) (slots : ℕ) : Option T :=
+@[expose] def kept (i : ℕ) (answer : Option (T × T)) (slots : ℕ) : Option T :=
   if slots = 0 then none else answer.map (fun v => .pair (num i) (.pair v.1 v.2))
 
-def remaining (answer : Option (T × T)) (slots : ℕ) : ℕ :=
+@[expose] def remaining (answer : Option (T × T)) (slots : ℕ) : ℕ :=
   if answer.isSome then slots - 1 else slots
 
-def packet (request : T) (i fuel slots : ℕ) (answer : Option (T × T)) : T :=
+@[expose] def packet (request : T) (i fuel slots : ℕ) (answer : Option (T × T)) : T :=
   .pair (header request (i+1) fuel (remaining answer slots))
     ((kept i answer slots).getD .nil)
 
@@ -64,7 +69,7 @@ theorem open_called (request : T) (i fuel slots : ℕ) :
   apply Call.body
   exact ((Within.arg.left.mk Within.arg.right.right.right).mk Within.literal).mono (by decide)
 
-def visits (i fuel slots : ℕ) := 80*(i.size+(fuel+1).size+slots.size+1)
+@[expose] def visits (i fuel slots : ℕ) := 80*(i.size+(fuel+1).size+slots.size+1)
 
 theorem close_called (request : T) (i fuel slots : ℕ) (answer : Option (T × T)) :
     Call closeRank (.pair (reply answer) (header request i (fuel+1) slots))
@@ -153,15 +158,15 @@ theorem bit_rate {X : ℕ → Type} {B margin η loss : ℝ}
 
 abbrev Tape := Pair.Port ⊕ (Pair.Port ⊕ Unit)
 
-def archive : Tape := .inr (.inr ())
-def live : Tape := .inl .second
+@[expose] def archive : Tape := .inr (.inr ())
+@[expose] def live : Tape := .inl .second
 
-def bank (main scratch : Store Pair.Port Cell) (rows : List Cell) : Store Tape Cell
+@[expose] def bank (main scratch : Store Pair.Port Cell) (rows : List Cell) : Store Tape Cell
   | .inl p => main p
   | .inr (.inl p) => scratch p
   | .inr (.inr _) => rows
 
-def storage (data : T) (running : Bool) (rows : List Cell) : Store Tape Cell :=
+@[expose] def storage (data : T) (running : Bool) (rows : List Cell) : Store Tape Cell :=
   bank (state data running) (fun _ => []) rows
 
 private def mainLink : Link Pair.Port Tape := ExpandedRadixRecoveryCm.injection Sum.inl Sum.inl_injective
@@ -267,7 +272,7 @@ private theorem restart_called (request : T) (i fuel slots : ℕ) (answer : Opti
   | succ n =>
     exact (x.left.mk (c.positive (by omega) Within.literal)).mono (by decide)
 
-def retainedCells (entry : Option T) (rows : List Cell) : List Cell :=
+@[expose] def retainedCells (entry : Option T) (rows : List Cell) : List Cell :=
   (entry.toList.flatMap tape) ++ rows
 
 private theorem saved (main : Store Pair.Port Cell) (row : Option T) (rows : List Cell) :
@@ -417,9 +422,9 @@ open FifthIncoming (fieldPrimes offsets)
 open Real IntegerInputScales
 open FifthOwnRationalPopulation (timeTop)
 
-def rawBudget (V q : ℕ) : ℕ := 4*(V^2/q)+2
+@[expose] def rawBudget (V q : ℕ) : ℕ := 4*(V^2/q)+2
 
-def fuel (s : Strip) := min (BandCensusNumeralsCm.count s) (rawBudget s.V s.q)
+@[expose] def fuel (s : Strip) := min (BandCensusNumeralsCm.count s) (rawBudget s.V s.q)
 
 private theorem fuel_num : Num tree size fuel := by
   let count := (Num.const 2).pow BitYSource.Rank.width_num BitYSource.Rank.width_small
@@ -509,12 +514,12 @@ theorem raw_budget_rate {X : ℕ → Type} {q V : Cost X} {u W B margin : ℝ}
   exact ((Rate.c 4).left quotient).add ((Rate.c 2).widen sign)
 
 /-- The archive contents, in descending physical-rank order. -/
-def archiveOf (i cap : ℕ) (rows : List Cell) : List (Option (T × T)) → List Cell
+@[expose] def archiveOf (i cap : ℕ) (rows : List Cell) : List (Option (T × T)) → List Cell
   | [] => rows
   | answer::rest => archiveOf (i+1) (remaining answer cap)
       (retainedCells (kept i answer cap) rows) rest
 
-def allAccepted (i : ℕ) (rows : List Cell) : List (Option (T × T)) → List Cell
+@[expose] def allAccepted (i : ℕ) (rows : List Cell) : List (Option (T × T)) → List Cell
   | [] => rows
   | answer::rest => allAccepted (i+1)
       (retainedCells (answer.map (fun v => .pair (num i) (.pair v.1 v.2))) rows) rest

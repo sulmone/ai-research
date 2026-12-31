@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainSignedMountCm
-import BitTapePackWire
-import BitTapeTreeStep
+module
+
+public import CofinalMainSignedMountCm
+public import BitTapePackWire
+public import BitTapeTreeStep
+import all BitTapePackWire
+import all BitTapeTreeStep
+
+public section
 
 /-! Install the native Main queue context from the cofinal plan,
 the resident field key, and the reached rational bounds. -/
@@ -28,19 +34,19 @@ inductive Config where
   | key | bounds
   deriving DecidableEq
 
-instance : Fintype Config := ⟨{.key,.bounds},by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Config := ⟨{.key,.bounds},by intro i; cases i <;> simp⟩
 
 abbrev Tape := Native ⊕ (Config ⊕ Pair.Port)
 
-def keyPort : Tape := .inr (.inl .key)
-def boundsPort : Tape := .inr (.inl .bounds)
-def planPort : Tape := .inl (.inl savedPlanPort)
-def contextPort : Tape := .inl CofinalMainSignedMountCm.contextPort
-def signedPort : Tape := .inl CofinalMainSignedMountCm.signedPort
-private def tempPort : Tape := .inr (.inr .arg)
-private def flagPort : Tape := .inr (.inr .second)
+@[expose] def keyPort : Tape := .inr (.inl .key)
+@[expose] def boundsPort : Tape := .inr (.inl .bounds)
+@[expose] def planPort : Tape := .inl (.inl savedPlanPort)
+@[expose] def contextPort : Tape := .inl CofinalMainSignedMountCm.contextPort
+@[expose] def signedPort : Tape := .inl CofinalMainSignedMountCm.signedPort
+@[expose] def tempPort : Tape := .inr (.inr .arg)
+@[expose] def flagPort : Tape := .inr (.inr .second)
 
-def bank (native : Store Native Cell) (key bounds : List Cell) : Store Tape Cell
+@[expose] def bank (native : Store Native Cell) (key bounds : List Cell) : Store Tape Cell
   | .inl i => native i
   | .inr (.inl .key) => key
   | .inr (.inl .bounds) => bounds
@@ -119,7 +125,7 @@ private def pairPort : Pair.Port→Tape
 
 private def pairLink := injection pairPort (by intro i j h; cases i <;> cases j <;> cases h <;> rfl)
 
-def input (key bounds plan : T) : T := .pair key (.pair bounds plan)
+@[expose] def input (key bounds plan : T) : T := .pair key (.pair bounds plan)
 
 private def formatBody :=
   let req := T.arg
@@ -231,11 +237,11 @@ private def nativeLink := injection (J:=Tape) Sum.inl (fun _ _ eq=>Sum.inl.inj e
 
 def block : Draw.Block Tape := prepare.draw.seq (nativeLink.drawSub CofinalMainSignedMountCm.block)
 
-def blankQueue (ledger : List Cell) : Store CofinalMainSignedMountCm.Queue Cell
+@[expose] def blankQueue (ledger : List Cell) : Store CofinalMainSignedMountCm.Queue Cell
   | .inl .rev => ledger
   | _ => []
 
-def start (source : Store CofinalMainSignedMountCm.Cofinal Cell)
+@[expose] def start (source : Store CofinalMainSignedMountCm.Cofinal Cell)
     (key : T) (lo hi : ℕ) (ledger : List Cell) : Store Tape Cell :=
   bank (CofinalMainSignedMountCm.bank source (blankQueue ledger))
     (tape key) (tape (BandLowerDependenciesCm.bounds lo hi))

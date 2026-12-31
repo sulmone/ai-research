@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import LateAuxiliaryResidualRates
-import LateAuxiliaryRates
+module
+
+public import LateAuxiliaryResidualRates
+public import LateAuxiliaryRates
+import all LateAuxiliaryResidualRates
+import all LateAuxiliaryRates
+
+@[expose] public section
 
 /-! Pay the exact retimed diagonal and ordered close-pair charges
 under a positive exponential lower bound on the reference sum. -/

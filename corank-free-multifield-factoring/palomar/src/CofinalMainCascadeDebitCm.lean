@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainJoinedSignedDriverCm
-import RetainedPivotBudget
+module
+
+public import MainJoinedSignedDriverCm
+public import RetainedPivotBudget
+import all RetainedPivotBudget
+
+@[expose] public section
 
 /-! Charge the live signed Main batch on the actual chronological
 rows, with a finite public suffix left for later stages. -/

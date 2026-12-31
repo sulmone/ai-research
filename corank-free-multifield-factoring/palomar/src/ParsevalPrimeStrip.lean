@@ -1,8 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.Tactic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace ParsevalPrimeStrip
 

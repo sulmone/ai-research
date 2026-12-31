@@ -1,5 +1,10 @@
-import CompletedPrivatePrefixCm
-import BitYPrePrimitives
+module
+
+public import CompletedPrivatePrefixCm
+public import BitYPrePrimitives
+import all BitYPrePrimitives
+
+public section
 
 /-! Compare the actual completed private count with the required count
 before the sparse mark reader can run. -/
@@ -55,14 +60,14 @@ private def filterLink : Link CompletedPrivatePrefixCm.Tape Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_|_) i h <;> cases h; rfl
 
-def bank (s : Store CompletedPrivatePrefixCm.Tape Cell) (target ready : List Cell) : Store Tape Cell
+@[expose] def bank (s : Store CompletedPrivatePrefixCm.Tape Cell) (target ready : List Cell) : Store Tape Cell
   | .inl i => s i
   | .inr false => target
   | .inr true => ready
 
-def ready : Tape := .inr true
+@[expose] def ready : Tape := .inr true
 
-def passed (v : View Tape Cell) : Bool := v ready == some (.bit true)
+@[expose] def passed (v : View Tape Cell) : Bool := v ready == some (.bit true)
 
 def check := port.subcall (Pair.block program)
 

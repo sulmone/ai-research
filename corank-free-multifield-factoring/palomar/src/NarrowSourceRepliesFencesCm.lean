@@ -1,9 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandShellRequestsCm
-import BitYFlagBlock
-import BitYFeasibleNat
-import BitTapePackFast
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BandShellRequestsCm
+public import BitYFlagBlock
+public import BitYFeasibleNat
+public import BitTapePackFast
+public import Batteries.Tactic.OpenPrivate
+import all BandShellRequestsCm
+import all BitYFlagBlock
+import all BitYFeasibleNat
+import all BitTapePackFast
+
+@[expose] public section
 
 /-! Emit one Brown fence record per reached source. Its key is the
 exclusive next label ticket, read from the same exact shell release. -/

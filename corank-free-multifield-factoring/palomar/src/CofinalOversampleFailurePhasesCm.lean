@@ -1,9 +1,20 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampledWideFirstCoreCm
-import CofinalWideFirstFailurePhasesCm
-import CofinalReachedPhaseClassifierCm
-import CofinalProductionPublicNegativeClockCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalWideFirstFailurePhasesCm
+public import CofinalReachedPhaseClassifierCm
+public import CofinalProductionPublicNegativeClockCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalOversampledWideFirstCoreCm
+import all CofinalWideFirstMixedCm
+import all CofinalOversampleNativeOpeningCm
+import all CofinalWinningDriverCm
+import all CofinalMainSignedSchedulerCm
+import all CofinalWideFirstMainFactorMountCm
+import all CofinalClockedGuardCm
+
+public section
 
 /-! Resolve actual raw deadline controls and reached native terminal
 tags of the oversampled Wide-first production branch. -/
@@ -50,7 +61,7 @@ def active (narrow trim : Draw.Block Tape) :
   | .inl (.inl (.inl (.inr q))) => insideAt narrow trim q
   | _ => .reconstruction
 
-def Deadline (narrow trim : Draw.Block Tape)
+@[expose] def Deadline (narrow trim : Draw.Block Tape)
     (land : CofinalPublicWinningTailCm.Landing (CofinalOversampledWideFirstCoreCm.checked narrow trim))
     (budget : ℕ) (bits : List Bool) (phase : Phase) : Prop :=
   let C := CofinalOversampledWideFirstCoreCm.checked narrow trim

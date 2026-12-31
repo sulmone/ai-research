@@ -1,6 +1,12 @@
-import PhysicalSignedPeelingCm
-import CappedPrivateDescendantDemandCm
-import BitYReconstructEncounterNumbers
+module
+
+public import PhysicalSignedPeelingCm
+public import CappedPrivateDescendantDemandCm
+public import BitYReconstructEncounterNumbers
+import all BitYReconstructEncounterNumbers
+import all FullPrivateParityCm
+
+public section
 
 /-! Read the checked Main words and use each raw norm factor's
 multiplicity as the exponent of its descendant word. -/
@@ -26,20 +32,20 @@ set_option maxHeartbeats 2700000
 abbrev SignedEntry := Entry StampedAtom
 abbrev SignedRow := Row StampedAtom
 
-def factors (e : ℕ) (fs : SmallPart.Factors) : List SignedEntry :=
+@[expose] def factors (e : ℕ) (fs : SmallPart.Factors) : List SignedEntry :=
   fs.map (fun f => (.inl (.prime f.1), (e:ℤ)*(-(f.2:ℤ))))
 
-def terms (field i e : ℕ) (a : Atom) : List SignedEntry :=
+@[expose] def terms (field i e : ℕ) (a : Atom) : List SignedEntry :=
   (.inl .sign, e) :: (.inl (.denominator field), e) ::
     (factors e a.rational ++ [(Sum.inr (α:=RationalKey) (⟨field,i,a⟩ : StampedAtom), (e:ℤ))])
 
-def words (field i e : ℕ) (w : Word) : List SignedEntry :=
+@[expose] def words (field i e : ℕ) (w : Word) : List SignedEntry :=
   w.flatMap (terms field i e)
 
-def entries (field i : ℕ) (records : Records) : List SignedEntry :=
+@[expose] def entries (field i : ℕ) (records : Records) : List SignedEntry :=
   records.flatMap fun r => words field i r.1.2 r.2
 
-def signedRow (field i : ℕ) (records : Records) : SignedRow :=
+@[expose] def signedRow (field i : ℕ) (records : Records) : SignedRow :=
   ⟨i, i, entries field i records⟩
 
 theorem terms_scale (field i e : ℕ) (a : Atom) :
@@ -82,7 +88,7 @@ private def primeBody : T :=
   let rest := T.app .self (T.arg.fst.snd.mk T.arg.snd)
   .branch T.arg.fst T.arg.snd ((label.mk power).mk rest)
 
-def primeFee (e : ℕ) : SmallPart.Factors → ℕ
+@[expose] def primeFee (e : ℕ) : SmallPart.Factors → ℕ
   | [] => 8
   | f::fs => primeFee e fs + arith f.1.size + arith (max e.size f.2.size) + 85
 
@@ -123,9 +129,9 @@ private def wordBody : T :=
   let sign := (T.literal (PhysicalSignedPeelingCm.label atomTree (.inl .sign))).mk exp
   .branch T.arg.fst T.arg.snd (sign.mk (denom.mk corrections))
 
-def wordCfg (field i e : ℕ) := T.pair (num field) (.pair (num i) (num e))
+@[expose] def wordCfg (field i e : ℕ) := T.pair (num field) (.pair (num i) (num e))
 
-def wordFee (field e : ℕ) : Word → ℕ
+@[expose] def wordFee (field e : ℕ) : Word → ℕ
   | [] => 8
   | a::w => wordFee field e w + primeFee e a.rational + arith field.size + 140
 
@@ -165,7 +171,7 @@ private def recordsBody : T :=
   let cfg := T.outer.fst.mk (T.outer.snd.mk r.fst.snd)
   .branch .arg (.literal .nil) (.app ((T.literal wordBody).mk cfg) (r.snd.mk tail))
 
-def entriesFee (field : ℕ) : Records → ℕ
+@[expose] def entriesFee (field : ℕ) : Records → ℕ
   | [] => 8
   | r::rs => entriesFee field rs + wordFee field r.1.2 r.2 + 45
 
@@ -186,15 +192,15 @@ private theorem records_run (field i : ℕ) (rs : Records) :
 
 variable {N : ℕ}
 
-def input (field lo hi i : ℕ) (row : CappedPrivateDescendantSlotCm.Row N)
+@[expose] def input (field lo hi i : ℕ) (row : CappedPrivateDescendantSlotCm.Row N)
     (o : Outcome N Records) : T :=
   .pair (num field) (.pair row.archive (PrivateDescendantTagsCm.output lo hi i o))
 
-def signed {N : ℕ} (field i : ℕ) : Outcome N Records → T
+@[expose] def signed {N : ℕ} (field i : ℕ) : Outcome N Records → T
   | .row rs => .pair ((signedRow field i rs).tree atomTree) .nil
   | _ => .nil
 
-def output (field lo hi i : ℕ) (row : CappedPrivateDescendantSlotCm.Row N)
+@[expose] def output (field lo hi i : ℕ) (row : CappedPrivateDescendantSlotCm.Row N)
     (o : Outcome N Records) : T :=
   .pair (.pair (rowTree row.original) (PrivateDescendantTagsCm.output lo hi i o)) (signed field i o)
 
@@ -213,7 +219,7 @@ private def body : T :=
 def program := T.pair body .nil
 def block := TreeIO.body program
 
-def steps (field : ℕ) : Outcome N Records → ℕ
+@[expose] def steps (field : ℕ) : Outcome N Records → ℕ
   | .row rs => entriesFee field rs + 110
   | _ => 110
 

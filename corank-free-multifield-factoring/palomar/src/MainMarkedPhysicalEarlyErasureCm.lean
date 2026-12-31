@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyOctavePricedCm
-import Batteries.Tactic.OpenPrivate
-import MainMarkedPhysicalErasureCm
+module
+
+public import MainMarkedEarlyOctavePricedCm
+public import Batteries.Tactic.OpenPrivate
+public import MainMarkedPhysicalErasureCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! Price the actual erased cofactor occurrences in the parent
 bands by the marked mass of their entered child. -/

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMatchedSelectCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BulkMatchedSelectCm
+public import Batteries.Tactic.OpenPrivate
+import all BulkMatchedSelectCm
+
+public section
 
 /-! Keep every dictionary reply in a reached source fence as a delimited
 archive on the same physical pass. -/
@@ -19,7 +24,7 @@ set_option maxHeartbeats 6900000
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def collected (prior : List Cell) (hits : List Row) : List Cell :=
+@[expose] def collected (prior : List Cell) (hits : List Row) : List Cell :=
   hits.foldl (fun out r=>bits r.2++(.last::out)) prior
 
 private def stamp : Block Tape :=
@@ -31,8 +36,8 @@ private def clear := Block.clear hitAt
 private def lap := (((stamp.seq (harvest true)).seq clear).seq compare)
 
 def block := compare.seq (lap.loop hitAt)
-def charge (w b n : ℕ) := n*(5*w+2*b+32)+1
-def fee (w b n : ℕ) := 3*w+8+1+charge w b n
+@[expose] def charge (w b n : ℕ) := n*(5*w+2*b+32)+1
+@[expose] def fee (w b n : ℕ) := 3*w+8+1+charge w b n
 
 private theorem collectOne (w : ℕ) (r : Row) (rest fence prior : List Cell) :
     (stamp.seq (harvest true)).Exec (bank fence (BitTape.ready w r++rest) [.mark] prior [])

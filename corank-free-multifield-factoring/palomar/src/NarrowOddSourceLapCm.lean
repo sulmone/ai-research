@@ -1,8 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddLiveCommitCm
-import NarrowOddSourceFencesCm
-import NarrowSourceRepliesCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddLiveCommitCm
+public import NarrowOddSourceFencesCm
+public import NarrowSourceRepliesCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateRowChronologyCm
+import all PrivateRowChronologyCm
+import all NarrowOddHitSelectCm
+import all NarrowOddCertificateCommitCm
+
+public section
 
 /-! Consume the exact next reached source fence and every matching
 lookup reply before that fence. Emit the resulting complete certificate
@@ -25,12 +33,12 @@ set_option maxHeartbeats 8500000
 abbrev Bulk := BulkMatchedSelectCm.Tape
 abbrev Tape := Bulk⊕(Walk.Port⊕(Walk.Port⊕Unit))
 
-def bank (bulk : Store Bulk Cell) (order pick : Store Walk.Port Cell) (journal : List Cell) :
+@[expose] def bank (bulk : Store Bulk Cell) (order pick : Store Walk.Port Cell) (journal : List Cell) :
     Store Tape Cell := Sum.elim bulk (Sum.elim order (Sum.elim pick (fun _=>journal)))
 
-def fenceAt : Tape := .inl BulkMatchedSelectCm.fenceAt
-def repliesAt : Tape := .inl BulkMatchedSelectCm.repliesAt
-def journalAt : Tape := .inr (.inr (.inr ()))
+@[expose] def fenceAt : Tape := .inl BulkMatchedSelectCm.fenceAt
+@[expose] def repliesAt : Tape := .inl BulkMatchedSelectCm.repliesAt
+@[expose] def journalAt : Tape := .inr (.inr (.inr ()))
 
 private def bulkLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def sourcePort : BulkMatchedPayloadCm.Tape → Tape
@@ -72,14 +80,14 @@ def lap := ((((bulkLink.subcall BulkMatchedCollectAllCm.block).seq
 
 def block := lap.loop fenceAt
 
-def output (s : Request) (hits : List Archive) :=
+@[expose] def output (s : Request) (hits : List Archive) :=
   NarrowOddCertificateCommitCm.selectedTree s.archive (chosen s hits) (wanted s) (found s hits)
 
-def state (fences replies journal : List Cell) :=
+@[expose] def state (fences replies journal : List Cell) :=
   bank (BulkMatchedSelectCm.bank fences replies [] [] []) (Walk.place [] .nil [])
     (Walk.bank [] [] [] [] []) journal
 
-def price (w b M W S B : ℕ) (s : Request) (hits : List Archive) :=
+@[expose] def price (w b M W S B : ℕ) (s : Request) (hits : List Archive) :=
   BulkMatchedCollectAllCm.fee w b hits.length+1+
     BulkMatchedPayloadCm.fee true w (word (BandShellRequestsCm.input s))+1+
     NarrowAllHitChronologyCm.price M hits.length+1+NarrowOddLiveCommitCm.price s hits W S B+

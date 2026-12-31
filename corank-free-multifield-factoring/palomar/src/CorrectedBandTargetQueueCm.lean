@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedIndexedPublicScanCm
-import RelaxedTerminalQueueCm
+module
+
+public import CorrectedIndexedPublicScanCm
+public import RelaxedTerminalQueueCm
+import all CompactIndexedSourceScanCm
+import all RelaxedTerminalQueueCm
+
+public section
 
 /-! Read the numerical targets in their supplied order. At each target,
 run the completed occurrence scan with the same field pool. Keep the
@@ -83,7 +89,7 @@ private def arm := Order.Control.one armStep
 
 def load := (read.seq copy).seq arm
 
-def loadFee (w : Window) (is : List ℕ) := 2 * width w.tree + 2 + 1 + (3 * (records is).length + 4) + 1 + 1
+@[expose] def loadFee (w : Window) (is : List ℕ) := 2 * width w.tree + 2 + 1 + (3 * (records is).length + 4) + 1 + 1
 
 private theorem read_window (s : Store FreshSetupEntryCm.Tape Cell) (ledger : List Cell)
     (w : Window) (ws : List Window) (is : List ℕ) :
@@ -154,7 +160,7 @@ private def eraseWindow := Block.clear window
 private def eraseStatus := Block.clear status
 private def reset := ((eraseIndex.seq eraseWindow).seq eraseStatus).seq next
 
-def resetFee (w : Window) (rest : List ℕ) (retained : Bool) :=
+@[expose] def resetFee (w : Window) (rest : List ℕ) (retained : Bool) :=
   ((records rest).length + 2) + 1 + (width w.tree + 2) + 1 +
     ((Compact.bin retained.toNat).length + 2) + 1 + 1
 
@@ -206,7 +212,7 @@ def lap := (load.draw.seq (scanLink.drawSub CorrectedIndexedPublicScanCm.block))
 
 def block := lap.again live
 
-def lapFee (w : Window) (is rest : List ℕ) (retained : Bool) (work : ℕ) :=
+@[expose] def lapFee (w : Window) (is rest : List ℕ) (retained : Bool) (work : ℕ) :=
   loadFee w is + 1 + work + 1 + resetFee w rest retained
 
 theorem lap_run (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (ws : List Window)

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalQuotaGuardPlanCm
-import CofinalPrivateHistoryPlanCm
-import Wave3GPrivateTenArray64
+module
+
+public import CofinalQuotaGuardPlanCm
+public import CofinalPrivateHistoryPlanCm
+public import Wave3GPrivateTenArray64
+
+@[expose] public section
 
 /-! Use the same actual ten visitation counters that define the
 admitted ideal array. The guard only limits credited winning words. -/

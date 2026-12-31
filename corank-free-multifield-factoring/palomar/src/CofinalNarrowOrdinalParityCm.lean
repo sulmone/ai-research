@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNativeCommitOrdinalCm
-import MixedExpandedFlagsCm
-import WideAuxJobInputCm
+module
+
+public import CofinalNativeCommitOrdinalCm
+public import MixedExpandedFlagsCm
+public import WideAuxJobInputCm
+
+@[expose] public section
 
 /-! The exact dense certificate order is also the parity archive order.
 Pair j uses the two reached archive records at positions 2j and 2j+1. -/

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateSharedBootCm
-import PrivateArrayQuotaMountCm
-import EnumeratedScheduleCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateSharedBootCm
+public import PrivateArrayQuotaMountCm
+public import EnumeratedScheduleCm
+public import Batteries.Tactic.OpenPrivate
+import all EnumeratedScheduleCm
+
+public section
 
 /-! Read the private rates and chosen index from the actual schedule.
 Prepare the shared-class request and the numeric raw-array request. -/
@@ -17,16 +22,16 @@ open private selected from EnumeratedScheduleCm
 set_option maxRecDepth 26000
 set_option maxHeartbeats 4200000
 
-def caps : Caps := ⟨fun _ => 0, 0, 1⟩
+@[expose] def caps : Caps := ⟨fun _ => 0, 0, 1⟩
 
-def context (k : ℕ) : T := .pair (.pair .nil (.pair (num k) .nil)) .nil
+@[expose] def context (k : ℕ) : T := .pair (.pair .nil (.pair (num k) .nil)) .nil
 
-theorem correct_key (k : ℕ) : BitTape.Private.Capture.Slot.bootBand (context k) = num k := rfl
+theorem correct_key (k : ℕ) : BitTape.Private.Capture.Slot.bootBand (context k) = num k := by rfl
 
-def rates (q : Query) : T := .pair (num q.bNum) (.pair (num q.bDen)
+@[expose] def rates (q : Query) : T := .pair (num q.bNum) (.pair (num q.bDen)
   (.pair (num q.slackNum) (num q.slackDen)))
 
-def saved (q : Query) (knobs probe rest : T) :=
+@[expose] def saved (q : Query) (knobs probe rest : T) :=
   EnumeratedScheduleCm.packet q.N (.pair knobs (.pair probe (.pair (rates q) rest)))
 
 private def write (x : T) := T.app (.literal (.pair TreeIO.write .nil)) (.mk x (.literal .nil))
@@ -45,7 +50,7 @@ def code : T := .app (.lam body) (.mk decodePlan OpenBoot.indexCode)
 
 def block := Pair.block code
 
-def room (q : Query) (k : ℕ) (knobs probe rest : T) :=
+@[expose] def room (q : Query) (k : ℕ) (knobs probe rest : T) :=
   40 * (TreeIO.width (saved q knobs probe rest) +
     TreeIO.width (PrivateSharedBootCm.input q.N k (context k) caps) +
     TreeIO.width (PrivateArrayQuotaMountCm.input q)) + 16 * (k.size+1) + 150

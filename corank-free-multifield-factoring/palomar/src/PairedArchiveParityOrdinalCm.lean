@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedBandOrdinalCm
-import ReversePublicFrontierTreeCm
-import MainExpandedAtomParityCm
-import ExpandedSignedSplitCm
+module
+
+public import PairedBandOrdinalCm
+public import ReversePublicFrontierTreeCm
+public import MainExpandedAtomParityCm
+public import ExpandedSignedSplitCm
+
+public section
 
 /-! Store corrected public frames directly as the chronological list tree
 on tape (`indexBlock` is a 1-tick no-op) and provide linear ordinal lookup
@@ -23,9 +27,9 @@ set_option warningAsError true
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2300000
 
-def table (_ : ℕ) (rs : List Public) : T := rows rs
+@[expose] def table (_ : ℕ) (rs : List Public) : T := rows rs
 
-def listRead : T → ℕ → T
+@[expose] def listRead : T → ℕ → T
   | .nil, _ => .nil
   | .pair x _, 0 => .pair x .nil
   | .pair _ xs, j + 1 => listRead xs j
@@ -43,7 +47,7 @@ theorem at_ordinal (rs : List Public) (i j : ℕ) (r : Public) (hit : rs[j]? = s
     | succ j =>
       simpa [rows, listRead] using ih j (by simpa using hit)
 
-def indexBlock : Block Pair.Port := Order.Control.one (fun _ _ => .stay)
+@[expose] def indexBlock : Block Pair.Port := Order.Control.one (fun _ _ => .stay)
 
 theorem indexed (rs : List Public) :
     indexBlock.Exec (state (rows rs) true) (state (table 0 rs) true) 1 := by
@@ -51,12 +55,12 @@ theorem indexed (rs : List Public) :
   intro _
   rfl
 
-def Input (a : SignedAtom) (dict : T) := T.pair (signedAtomTree a) dict
+@[expose] def Input (a : SignedAtom) (dict : T) := T.pair (signedAtomTree a) dict
 
-def flags (a : SignedAtom) (r : Wave3GCRTParityRow.Request) :=
+@[expose] def flags (a : SignedAtom) (r : Wave3GCRTParityRow.Request) :=
   if a.2.natAbs % 2 = 0 then [] else r.other
 
-def output (a : SignedAtom) (r : Wave3GCRTParityRow.Request) : T :=
+@[expose] def output (a : SignedAtom) (r : Wave3GCRTParityRow.Request) : T :=
   .pair (T.pair (signedAtomTree a) r.archive.tree) (BitYFlag.pack code (flags a r))
 
 private def nthBody : T :=
@@ -113,7 +117,7 @@ private def found : T :=
 
 def program : T := .pair (.app (.lam found) stored) .nil
 
-def fee (a : SignedAtom) :=
+@[expose] def fee (a : SignedAtom) :=
   a.1.ordinal * (15 * a.1.ordinal.size + 30) + 15 * a.2.natAbs.size +
     BitYArithmetic.divCost a.2.natAbs 2 + 160
 

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import LedgerSelectedRowsCm
-import BitTapeSweep
+module
+
+public import LedgerSelectedRowsCm
+public import BitTapeSweep
+import all BitTapeSweep
+
+public section
 
 /-! Encode each reached row payload into the native three-bit pick
 archive. A row with no atoms still writes its two archive delimiters. -/
@@ -13,7 +18,7 @@ inductive PC where
   | begin | read | middle (b c : Bool) | last (b : Bool) | done
   deriving DecidableEq
 
-instance : Fintype PC :=
+@[expose] instance : Fintype PC :=
   ⟨{.begin, .read, .middle false false, .middle false true, .middle true false, .middle true true,
     .last false, .last true, .done}, by
       intro i
@@ -22,7 +27,7 @@ instance : Fintype PC :=
       | last b => cases b <;> simp
       | begin | read | done => simp⟩
 
-def bank {A : Type} (source reverse : A) : Bool → A
+@[expose] def bank {A : Type} (source reverse : A) : Bool → A
   | false => source
   | true => reverse
 
@@ -47,7 +52,7 @@ theorem stopped : Stopped rule .done := fun _ => rfl
 
 def block := (Sweep.identity Bool).call rule .begin .done stopped
 
-def frame (input : List Cell) := Pick.record 0 none (MaterializedLedgerDecode.encodePayload input)
+@[expose] def frame (input : List Cell) := Pick.record 0 none (MaterializedLedgerDecode.encodePayload input)
 
 private theorem cell (c : Cell) (tail prior : List Cell) :
     Runs rule .read (bank (c::tail) prior) .read
@@ -92,7 +97,9 @@ theorem exec (input prior : List Cell) :
     (fun _ => rfl) (fun _ => rfl) (by intro _ no; cases no)
 
 theorem archive (views : List (List Cell)) :
-    LedgerSelectedRowsCm.source views = views.flatMap frame := rfl
+    LedgerSelectedRowsCm.source views = views.flatMap frame := by
+  unfold LedgerSelectedRowsCm.source frame
+  rfl
 
 end SignedViewPayloadCm
 

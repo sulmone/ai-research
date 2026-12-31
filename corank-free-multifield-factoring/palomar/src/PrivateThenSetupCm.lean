@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import OriginalScheduledPrivateCm
-import PrivateEarlyDispatchCm
-import ExactPlannedCompactSetupCm
-import ExpandedRadixRecoveryCm
+module
+
+public import OriginalScheduledPrivateCm
+public import PrivateEarlyDispatchCm
+public import ExactPlannedCompactSetupCm
+public import ExpandedRadixRecoveryCm
+
+public section
 
 /-! Collect private rows before the shared-address and field draw.
 Both stages read the same plan index on the original Compact tapes. -/
@@ -21,28 +25,28 @@ abbrev Private := PlannedPrivateEntryCm.Tape
 abbrev Setup := PlannedCompactSetupCm.Tape
 abbrev Tape := Private ⊕ Setup
 
-def withPrivate (q : Query) (K : Knobs) (a b : ℕ) (positive : 0 < b)
+@[expose] def withPrivate (q : Query) (K : Knobs) (a b : ℕ) (positive : 0 < b)
     (bounded : a ≤ 3*b) (next : T) : ProbePlanNumbersCm.Query :=
   ⟨q.N, q.positive, K, a, b, positive, bounded, .pair (PrivatePlanInputCm.rates q) next⟩
 
-def probeCutoff (a b : ℕ) := T.pair (num a) (num b)
+@[expose] def probeCutoff (a b : ℕ) := T.pair (num a) (num b)
 
 theorem plan_agrees (q : Query) (K : Knobs) (a b : ℕ) (positive : 0 < b)
     (bounded : a ≤ 3*b) (next : T) :
     PlannedCompactSetupCm.schedulePlan (withPrivate q K a b positive bounded next) =
-      PlannedPrivateEntryCm.plan q K.tail (probeCutoff a b) next := rfl
+      PlannedPrivateEntryCm.plan q K.tail (probeCutoff a b) next := by rfl
 
-def setupPort : Setup → Tape
+@[expose] def setupPort : Setup → Tape
   | .inl (.inl (.inl i)) => .inl (PlannedPrivateEntryCm.compactPort i)
   | i => .inr i
 
-private def privateLink : Link Private Tape where
+@[expose] def privateLink : Link Private Tape where
   toSlot i := some (.inl i)
   fromSlot | .inl i => some i | .inr _ => none
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_ | _) i h <;> cases h; rfl
 
-private def setupLink : Link Setup Tape where
+@[expose] def setupLink : Link Setup Tape where
   toSlot i := some (setupPort i)
   fromSlot
     | .inl (.inl (.inr i)) => some (.inl (.inl (.inl i)))
@@ -51,19 +55,19 @@ private def setupLink : Link Setup Tape where
   forward := by rintro (((_ | _) | _) | _) j h <;> cases h <;> rfl
   backward := by rintro (((_ | _) | _) | (((_ | _) | _) | _)) i h <;> cases h <;> rfl
 
-def bank (p : Store Private Cell) (s : Store Setup Cell) : Store Tape Cell := Sum.elim p s
+@[expose] def bank (p : Store Private Cell) (s : Store Setup Cell) : Store Tape Cell := Sum.elim p s
 
-def input (N k : ℕ) : Store Tape Cell :=
+@[expose] def input (N k : ℕ) : Store Tape Cell :=
   bank (OriginalScheduledPrivateCm.blank (BoundedBatchCm.input N k)) (fun _ => [])
 
-def ready (view : View Tape Cell) : Bool :=
+@[expose] def ready (view : View Tape Cell) : Bool :=
   let p := fun i => view (.inl i)
   !PrivateEarlyDispatchCm.found p && NumericPrivateEntryCm.completed p
 
 private def idle := (Order.Control.one (fun (_ : View Private Cell) _ => .stay)).draw
 
 def front := privateLink.drawSub PlannedPrivateEntryCm.block
-def opening (stage : Draw.Block Setup) := setupLink.drawSub stage
+@[expose] def opening (stage : Draw.Block Setup) := setupLink.drawSub stage
 def failed := privateLink.drawSub (PrivateEarlyDispatchCm.finish idle)
 def block (stage : Draw.Block Setup) := front.seq (Draw.Block.choose ready (opening stage) failed)
 

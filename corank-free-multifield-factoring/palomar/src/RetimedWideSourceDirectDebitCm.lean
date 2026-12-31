@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideReachedTwoTailCm
-import PhysicalAuxiliaryCountLaw
-import AuxiliaryCleanTape
-import LateAuxiliaryRates
+module
+
+public import RetimedWideReachedTwoTailCm
+public import PhysicalAuxiliaryCountLaw
+public import AuxiliaryCleanTape
+public import LateAuxiliaryRates
+import all PhysicalAuxiliaryCountLaw
+import all AuxiliaryCleanTape
+import all LateAuxiliaryRates
+
+@[expose] public section
 
 /-! The direct source failure on the actual unmarked finite tape,
 including exhaustion, the two rational tests, and ordinary count bounds. -/

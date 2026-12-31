@@ -1,5 +1,11 @@
-import BitTapeAuxFinish
-import BitTapePrivateSourceWork
+module
+
+public import BitTapeAuxFinish
+public import BitTapePrivateSourceWork
+import all BitTapeAuxFinish
+import all BitTapePrivateSourceWork
+
+@[expose] public section
 
 /-! The reached auxiliary rank and report screen with independent rational,
 algebraic, and child cutoffs. The tape controller is Brown's existing runner.

@@ -1,16 +1,24 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealWinningFloorCm
-import CofinalPrivateOversampleAdmissionCm
-import CofinalMainPoolAdmissionCm
-import CofinalChronologicalCleanAdmissionCm
-import Wave3GConstantBatch
-import Wave3GPrivateTenMask
-import Wave3GPrivateTenCenteredVisit
-import KalaiCompositeRow
-import PhysicalRootedLaw
-import PrivateVirtualUniform
-import FairStoppedSuffix
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalIdealWinningFloorCm
+public import CofinalPrivateOversampleAdmissionCm
+public import CofinalMainPoolAdmissionCm
+public import CofinalChronologicalCleanAdmissionCm
+public import Wave3GConstantBatch
+public import Wave3GPrivateTenMask
+public import Wave3GPrivateTenCenteredVisit
+public import KalaiCompositeRow
+public import PhysicalRootedLaw
+public import PrivateVirtualUniform
+public import FairStoppedSuffix
+public import Batteries.Tactic.OpenPrivate
+import all KalaiCompositeRow
+import all PhysicalRootedLaw
+import all PrivateVirtualUniform
+import all FairStoppedSuffix
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSetupLossCm
@@ -24,7 +32,7 @@ open FairStoppedSuffix (Reader)
 open PrivateVirtualUniform (prob prob_mono prob_prod prob_equiv prob_false prob_or indicator)
 open CofinalIdealWinningFloorCm (Seeded Word readEvent read_mass)
 open KalaiCompositeRow (Classes)
-open private tapeOf from CofinalMainPoolAdmissionCm
+open CofinalMainPoolAdmissionCm (tapeOf)
 open scoped Classical BigOperators
 
 /-! ### Part 1: master chronological post-admission lemma -/

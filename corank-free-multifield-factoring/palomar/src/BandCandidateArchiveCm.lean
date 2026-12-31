@@ -1,9 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandCandidateReportsCm
-import BandCandidateStreamCm
-import MaterializedLedgerDecode
-import BitTapeRadix
-import BitTapeOrder
+module
+
+public import BandCandidateReportsCm
+public import BandCandidateStreamCm
+public import MaterializedLedgerDecode
+public import BitTapeRadix
+public import BitTapeOrder
+import all BitTapeRadix
+import all BitTapeOrder
+
+public section
 
 /-! Keep the reached field and point while calling the two screens.
 Only a pair of complete factor reports produces an archive row. -/
@@ -15,10 +21,10 @@ open BitYSource.Rank (Request)
 open FifthPrintedGateWiring (Report)
 open TreeIO (state tape)
 
-noncomputable def row (metadata : T) (rat alg : Report) : T :=
+@[expose] noncomputable def row (metadata : T) (rat alg : Report) : T :=
   .pair metadata (.pair (BitYPrivate.factorsTree rat.factors) (BitYPrivate.factorsTree alg.factors))
 
-noncomputable def reply (accepted : Bool) (r : Report) : T :=
+@[expose] noncomputable def reply (accepted : Bool) (r : Report) : T :=
   .pair (.bit accepted) (ScreenReport.output r)
 
 private noncomputable def openCode : T := .pair (.mk T.arg.fst (.literal (.bit true))) .nil
@@ -167,13 +173,13 @@ theorem bulk_from_reports {N limit i field : ℕ} {R : Request N} {entry ctx : T
 
 /-- The caller supplies the active demand's index. This uses the same
 payload codec as the materialized witness ledger. -/
-def witness (key : ℕ) (archive : T) : BitTape.Row :=
+@[expose] def witness (key : ℕ) (archive : T) : BitTape.Row :=
   (key, MaterializedLedgerDecode.encodePayload (tape archive))
 
 theorem witness_frame (w key : ℕ) (archive : T) :
-    BitTape.input w [witness key archive] = MaterializedLedgerDecode.frame w [(key, tape archive)] := rfl
+    BitTape.input w [witness key archive] = MaterializedLedgerDecode.frame w [(key, tape archive)] := by rfl
 
-def table (w : ℕ) (archives : List (ℕ × T)) : List BitTape.Row :=
+@[expose] def table (w : ℕ) (archives : List (ℕ × T)) : List BitTape.Row :=
   radix w (archives.map fun (key, archive) => witness key archive)
 
 /-- Turn serialized keyed archive rows into the ordered values tape for

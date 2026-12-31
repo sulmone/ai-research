@@ -21,10 +21,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import Wave3GMainFloorMarkedAt
-import Wave3GMainFloorProxy
-import Wave3GMainRetimedScalarTape
-import MainRoutedEarlyResidual
+module
+
+public import Wave3GMainFloorMarkedAt
+public import Wave3GMainFloorProxy
+public import Wave3GMainRetimedScalarTape
+public import MainRoutedEarlyResidual
+import all Wave3GMainRetimedScalarTape
+import all MainRoutedEarlyResidual
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorSquare

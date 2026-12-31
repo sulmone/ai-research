@@ -1,14 +1,26 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage2JointYieldClosure
-import AuxiliaryRationalReference
-import AuxiliaryPointDensity
-import AuxiliaryActualRationalLaw
-import OriginalMainScalarObservation
-import PaperTheorem
-import Link1AcceptedClosure
-import OriginalMainOrdinaryWindows
-import OriginalMainOrdinaryEulerPrices
-import OriginalMainOrdinaryTailPrices
+module
+
+public import Stage2JointYieldClosure
+public import AuxiliaryRationalReference
+public import AuxiliaryPointDensity
+public import AuxiliaryActualRationalLaw
+public import OriginalMainScalarObservation
+public import PaperTheorem
+public import Link1AcceptedClosure
+public import OriginalMainOrdinaryWindows
+public import OriginalMainOrdinaryEulerPrices
+public import OriginalMainOrdinaryTailPrices
+import all AuxiliaryRationalReference
+import all AuxiliaryPointDensity
+import all AuxiliaryActualRationalLaw
+import all OriginalMainScalarObservation
+import all PaperTheorem
+import all OriginalMainOrdinaryWindows
+import all OriginalMainOrdinaryEulerPrices
+import all OriginalMainOrdinaryTailPrices
+
+@[expose] public section
 
 namespace Stage2RelaxedCarrier
 
@@ -312,9 +324,9 @@ theorem terminal_common_carrier_density (rh : RiemannHypothesis)
   have geom := AuxiliaryTaggedPoints.physicalWithTag phase pp hQ hr hPoint
   have rate := algebraicRate q 1 (max y p) Q r qp Nat.zero_lt_one qCap
     (Nat.one_le_pow _ _ (by decide)) hQ hr phase point geom x
-  change (X / 1) / (2 * (Y : ℝ)^C) ≤ x → x ≤ X / 1 → _ at rate
-  obtain ⟨xPos, alg⟩ := rate (by simpa only [div_one] using xLow)
-    (by simpa only [div_one] using xHigh)
+  change (X / ((1:ℕ):ℝ)) / (2 * (Y : ℝ)^C) ≤ x → x ≤ X / ((1:ℕ):ℝ) → _ at rate
+  obtain ⟨xPos, alg⟩ := rate (by simpa only [Nat.cast_one, div_one] using xLow)
+    (by simpa only [Nat.cast_one, div_one] using xHigh)
   refine ⟨xPos, ?_⟩
   have rat := rationalRate q p pp pCap kind jointCap
   have product := mul_le_mul rat alg (exp_pos _).le ((exp_pos _).le.trans rat)

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainPaidSignedLedgerCm
-import CofinalMainSignedMountCm
+module
+
+public import MainPaidSignedLedgerCm
+public import CofinalMainSignedMountCm
+
+@[expose] public section
 
 /-! Mount the original reached Main callback with its measured charge
 and preserve the actual signed ledger and numbered reports. -/

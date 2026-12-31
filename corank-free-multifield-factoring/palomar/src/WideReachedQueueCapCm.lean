@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueExecCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedQueueExecCm
+public import Batteries.Tactic.OpenPrivate
+import all WideAuxSourceCm
+public import WideAuxSignedCm
+import all WideAuxJobQueueCm
+import all WideAuxSignedCm
+
+@[expose] public section
 
 /-! Charge the actual retimed callbacks by a fixed finite cap from
 their reached readers. Keep the bounded descent charge additive. -/
@@ -14,7 +22,7 @@ open RelaxedDispatchCm (Mount)
 open MainInternalChildLoop (Outcome)
 open MainInternalRequestLoop (Word)
 open private prepare from WideAuxSourceCm
-open private close from WideAuxSignedCm
+open WideAuxSignedCm (close)
 
 set_option maxRecDepth 24500
 set_option maxHeartbeats 5800000

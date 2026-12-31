@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWinningDriverCm
-import BitTapeExpand
+module
+
+public import CofinalWinningDriverCm
+public import BitTapeExpand
+import all BitTapeExpand
+
+public section
 
 /-! Double the actual 32-fold minimum to build the 64-fold success cap. -/
 noncomputable section
@@ -18,7 +23,7 @@ set_option maxHeartbeats 6600000
 abbrev Tape := CofinalWinningDriverCm.Tape
 abbrev TapeWithTally := Tape ⊕ Bool
 
-def minimumAt : Tape := .inr (.inl (CofinalMainSignedSchedulerCm.preludePort
+@[expose] def minimumAt : Tape := .inr (.inl (CofinalMainSignedSchedulerCm.preludePort
   (CofinalMainSignedMountCm.capPort (.inr .minimum))))
 
 private def slot (i : Bool) : TapeWithTally := .inr i
@@ -27,12 +32,12 @@ private def copy := Block.copy (.inl minimumAt : TapeWithTally) (slot false) Sum
 private def double := Order.Control.one (fun (_ : View TapeWithTally Cell) i=>
   if i=slot false then .push (.bit false) else .stay)
 
-def bank (s : Store Tape Cell) (binary unary : List Cell) : Store TapeWithTally Cell :=
+@[expose] def bank (s : Store Tape Cell) (binary unary : List Cell) : Store TapeWithTally Cell :=
   Sum.elim s (Expand.setup binary unary)
 
 def block := (copy.seq double).seq (writer.subcall Expand.block)
 
-def fee (n : ℕ) := (3*(Compact.bin n).length+4)+1+1+1+Expand.price (n.size+1) (2*n)
+@[expose] def fee (n : ℕ) := (3*(Compact.bin n).length+4)+1+1+1+Expand.price (n.size+1) (2*n)
 
 theorem reached (s : Store Tape Cell) (n : ℕ) (minimum : s minimumAt=Compact.bin n) :
     block.Exec (Block.fill Bool s) (bank s (.bit false::Compact.bin n) (Arena.tally (2*n))) (fee n) := by

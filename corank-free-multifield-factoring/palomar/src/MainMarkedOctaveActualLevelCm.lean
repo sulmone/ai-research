@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveAggregateCm
-import MainMarkedOctaveLevelCm
+module
+
+public import MainMarkedOctaveAggregateCm
+public import MainMarkedOctaveLevelCm
+
+@[expose] public section
 
 /-! Specialize the measured octave charge to the checked, computed
 post-prefix Main frame and its exact live cofactor cutoff. -/

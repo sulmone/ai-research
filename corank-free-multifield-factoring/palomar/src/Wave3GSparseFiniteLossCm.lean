@@ -1,12 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAuxOneSlotAndProbeCm
-import CofinalFormedSparseQuotaCm
-import DescendantSparseProbabilityCm
-import PrivatePrefixSparseCm
-import BitTapeFairPacket
-import DescendantExpandedSparseCm
-import Wave3GConstantBatch
-import CofinalIdealWinningFloorCm
+module
+
+public import Wave3GAuxOneSlotAndProbeCm
+public import CofinalFormedSparseQuotaCm
+public import DescendantSparseProbabilityCm
+public import PrivatePrefixSparseCm
+public import BitTapeFairPacket
+public import DescendantExpandedSparseCm
+public import Wave3GConstantBatch
+public import CofinalIdealWinningFloorCm
+import all BitTapeFairPacket
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSparseFiniteLossCm

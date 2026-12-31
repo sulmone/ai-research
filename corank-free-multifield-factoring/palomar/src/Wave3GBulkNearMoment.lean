@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkPairGeometry
+module
+
+public import Wave3GBulkPairGeometry
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkNearMoment

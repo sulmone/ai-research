@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealPrivatePrefixCm
-import ReachedNarrowCRTPrivatePrefixCm
+module
+
+public import CofinalIdealPrivatePrefixCm
+public import ReachedNarrowCRTPrivatePrefixCm
+
+@[expose] public section
 
 /-! Early-slot factor extraction for `CofinalIdealPrivatePrefixCm.screens`. -/
 noncomputable section

@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapePanel
-import BitTapeVerifyFinish
-import BitTapeChoice
+module
+
+public import BitTapePanel
+public import BitTapeVerifyFinish
+public import BitTapeChoice
+import all BitTapePanel
+import all BitTapeVerifyFinish
+import all BitTapeChoice
+
+public section
 
 /-! Test the low bit of the canonical Compact input before entering
 the odd-composite search. The existing verifier pads and checks the
@@ -19,7 +26,7 @@ set_option autoImplicit false
 set_option maxRecDepth 19000
 set_option maxHeartbeats 3300000
 
-def lowEven (v : View Stack Cell) : Bool := decide (v .x=some (.bit false))
+@[expose] def lowEven (v : View Stack Cell) : Bool := decide (v .x=some (.bit false))
 
 theorem lowEven_eq (N : ℕ) (positive : 0<N) (j f : List Cell) :
     lowEven (peek (setup (bin N) j f [] [] []))=decide (2∣N) := by
@@ -38,9 +45,9 @@ theorem lowEven_eq (N : ℕ) (positive : 0<N) (j f : List Cell) :
         omega
       simp [bits,mod,even]
 
-def two : List Bool := [false,true]
+@[expose] def two : List Bool := [false,true]
 
-def checked (N : ℕ) : Option ℕ := finishValue (encode N.size N) two
+@[expose] def checked (N : ℕ) : Option ℕ := finishValue (encode N.size N) two
 
 private theorem value_zeros (n : ℕ) : value (List.replicate n false)=0 := by
   induction n with
@@ -109,7 +116,7 @@ private def cleanup := (Block.clear (.j : Stack)).seq (Block.clear .f)
 
 def validator : Block Stack := (literalTwo.seq validate).seq cleanup
 
-def price (N : ℕ) (j f : List Cell) : ℕ :=
+@[expose] def price (N : ℕ) (j f : List Cell) : ℕ :=
   (3+1+BitTape.Verify.Finish.price N.size 2)+1+((j.length+2)+1+(f.length+2))
 
 theorem validated (N : ℕ) (j f : List Cell) :

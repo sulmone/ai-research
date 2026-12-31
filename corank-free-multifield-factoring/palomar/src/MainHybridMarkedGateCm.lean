@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridTrialLawCm
-import AuxiliaryExecutedGatePrice
+module
+
+public import MainHybridTrialLawCm
+public import AuxiliaryExecutedGatePrice
+import all AuxiliaryExecutedGatePrice
+
+@[expose] public section
 
 /-! The local marked Main trial uses the rational strip and ordinary
 norm cofactor of its actual parent, with a paid child for each clean label. -/

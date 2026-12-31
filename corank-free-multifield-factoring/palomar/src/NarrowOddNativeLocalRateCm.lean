@@ -1,6 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHistoryCallbackCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddHistoryCallbackCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowAllHitChronologyCm
+import all NarrowBandCommitQueueCm
+import all NarrowOddTargetCommitQueueCm
+import all NarrowOddHitSelectCm
+import all NarrowOddLiveCommitCm
+import all NarrowBulkJoinInputCm
+import all PairedBandLedgerCm
+import all PairedBandKeyCm
+
+@[expose] public section
 
 /-! Separate per-request formatting from the work linear in all reached
 ordinary hits. Only selected certificates enter the target commit. -/

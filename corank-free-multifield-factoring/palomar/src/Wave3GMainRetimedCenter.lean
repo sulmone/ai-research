@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedSite
+module
+
+public import Wave3GMainRetimedSite
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRetimedCenter

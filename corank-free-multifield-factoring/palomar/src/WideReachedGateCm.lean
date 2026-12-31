@@ -1,5 +1,10 @@
-import WideReachedTrialLawCm
-import LateAuxiliaryExecutedFrame
+module
+
+public import WideReachedTrialLawCm
+public import LateAuxiliaryExecutedFrame
+import all LateAuxiliaryExecutedFrame
+
+public section
 
 /-! A marked internal slope supplies the coprimality used to pay the
 retimed rational report. The rational cutoff can exceed its entered
@@ -74,10 +79,10 @@ def admissibleMode (Q r : ℕ) : Mode → Prop
   | .source _ => True
   | .internal q s => admissible q Q r s
 
-def rationalPoints (c : Mount N) (R : Frame) (m : Mode) :=
+@[expose] def rationalPoints (c : Mount N) (R : Frame) (m : Mode) :=
   m.rationalSet c.rational c.field.S.height R.width c.field.Q c.field.r
 
-def ordinaryPoints (c : Mount N) (R : Frame) (m : Mode) :=
+@[expose] def ordinaryPoints (c : Mount N) (R : Frame) (m : Mode) :=
   m.ordinarySet c.field.F R.child c.rational c.field.S.height R.width c.field.Q c.field.r
 
 theorem gates (c : Mount N) (R : Frame) (m : Mode) [Fintype C] (book : ∀ q : ℕ, ZMod q → C → Outcome N Word)

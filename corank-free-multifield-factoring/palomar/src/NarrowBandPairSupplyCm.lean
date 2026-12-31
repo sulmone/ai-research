@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandTargetLookupCm
+module
+
+public import NarrowBandTargetLookupCm
+
+public section
 
 /-! Mount one target lookup directly on the reached pair ledger. Only
 the pair log is consumed on the original bulk carrier. -/
@@ -20,12 +24,12 @@ abbrev Bulk := BulkMatchedOrdinaryCm.Tape
 abbrev Target := NarrowBandTargetLookupCm.Tape
 abbrev Tape := Bulk ⊕ (Walk.Port ⊕ Target)
 
-def bank (bulk : Store Bulk Cell) (format : Store Walk.Port Cell) (targets : Store Target Cell) :
+@[expose] def bank (bulk : Store Bulk Cell) (format : Store Walk.Port Cell) (targets : Store Target Cell) :
     Store Tape Cell := Sum.elim bulk (Sum.elim format targets)
 
-def resultAt : Tape := .inr (.inr NarrowBandTargetLookupCm.resultAt)
+@[expose] def resultAt : Tape := .inr (.inr NarrowBandTargetLookupCm.resultAt)
 
-def drained (bulk : Store Bulk Cell) : Store Bulk Cell :=
+@[expose] def drained (bulk : Store Bulk Cell) : Store Bulk Cell :=
   fun p=>if p=BulkMatchedOrdinaryCm.resultAt then [] else bulk p
 
 private def flushPort : Bool→Tape
@@ -55,18 +59,18 @@ private theorem off {I : Type} (link : Link I Tape) (p : Tape) (no : link.fromSl
 def block := ((orient.subcall PrivateRowChronologyCm.flush).seq
   (emit.subcall NarrowBandTargetRowsCm.block)).seq (lookup.subcall NarrowBandTargetLookupCm.block)
 
-def parked (look : Store Target Cell) : Store Target Cell
+@[expose] def parked (look : Store Target Cell) : Store Target Cell
   | .inl .values=>[]
   | p=>look p
 
-def start (bulk : Store Bulk Cell) (w : ℕ) (targets : List ℕ) :=
+@[expose] def start (bulk : Store Bulk Cell) (w : ℕ) (targets : List ℕ) :=
   bank bulk (Walk.place [] (num w) []) (parked (NarrowBandTargetLookupCm.start w [] targets))
 
-def done (bulk : Store Bulk Cell) (w : ℕ) (items : List Item) (targets : List ℕ) :=
+@[expose] def done (bulk : Store Bulk Cell) (w : ℕ) (items : List Item) (targets : List ℕ) :=
   let look := NarrowBandTargetLookupCm.done w items targets
   bank (drained bulk) (Walk.place (look (.inl .values)) (num w) []) (parked look)
 
-def price (w b M : ℕ) (items : List Item) (targets : List ℕ) :=
+@[expose] def price (w b M : ℕ) (items : List Item) (targets : List ℕ) :=
   (archive items).length+1+1+NarrowBandTargetRowsCm.price M items.length+1+
     NarrowBandTargetLookupCm.price w b items targets
 
@@ -133,7 +137,7 @@ theorem reached (bulk : Store Bulk Cell) (w b M : ℕ) (jobs : List Job) (target
   simpa only [block,price,saved,items,List.length_map,Nat.add_assoc] using (orientRun.seq emitRun).seq read
 
 theorem result (bulk : Store Bulk Cell) (w : ℕ) (items : List Item) (targets : List ℕ) :
-    done bulk w items targets resultAt=BitTape.output w (replies w items targets) := rfl
+    done bulk w items targets resultAt=BitTape.output w (replies w items targets) := by rfl
 
 end NarrowBandPairSupplyCm
 

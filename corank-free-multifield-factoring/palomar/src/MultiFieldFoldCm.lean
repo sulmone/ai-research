@@ -1,6 +1,11 @@
-import LedgerOrderedAnswerCm
-import BitTapePreHitMainFieldLoop
-import CoefficientPrefixCm
+module
+
+public import LedgerOrderedAnswerCm
+public import BitTapePreHitMainFieldLoop
+public import CoefficientPrefixCm
+import all BitTapePreHitMainFieldLoop
+
+public section
 
 /-! A stream of prepared field packets feeds the same checked Hensel
 answer and running modular product. The first failed field or early factor
@@ -22,9 +27,9 @@ structure Packet (N : ℕ) where
   positive : 0 < modulus.length
   nonempty : ∀ q ∈ factors, q ≠ []
 
-def Packet.initial {N : ℕ} (p : Packet N) := LiteralPublicOrder.initial p.modulus.length 1
+@[expose] def Packet.initial {N : ℕ} (p : Packet N) := LiteralPublicOrder.initial p.modulus.length 1
 
-def Packet.product {N : ℕ} (p : Packet N) := OrderedProductRecovery.orderedProduct p.modulus p.factors
+@[expose] def Packet.product {N : ℕ} (p : Packet N) := OrderedProductRecovery.orderedProduct p.modulus p.factors
 
 theorem Packet.width {N : ℕ} (p : Packet N) : p.product.length = p.modulus.length := by
   have width (s : Word) (h : s.length = p.modulus.length) (qs : List Word) :
@@ -34,21 +39,21 @@ theorem Packet.width {N : ℕ} (p : Packet N) : p.product.length = p.modulus.len
     | cons q qs ih => exact ih _ (LiteralPublicOrder.multiply_length p.modulus s q p.positive)
   exact width _ (initial_length _ _) _
 
-def Packet.prefix {N : ℕ} (p : Packet N) : List Cell :=
+@[expose] def Packet.prefix {N : ℕ} (p : Packet N) : List Cell :=
   Params.piece (word p.initial) (Height.nat N) (Evaluate.enc p.root)
     (word p.modulus) (word p.denominator)
 
-def Packet.entry {N : ℕ} (p : Packet N) : List Cell := p.prefix ++ CoefficientPrefixCm.encode p.factors
+@[expose] def Packet.entry {N : ℕ} (p : Packet N) : List Cell := p.prefix ++ CoefficientPrefixCm.encode p.factors
 
-def Packet.answer {N : ℕ} (p : Packet N) (A : ℕ) : Outcome N (ZMod N) :=
+@[expose] def Packet.answer {N : ℕ} (p : Packet N) (A : ℕ) : Outcome N (ZMod N) :=
   (answerRun A p.modulus p.product p.denominator p.root).1
 
-def Packet.cost {N : ℕ} (p : Packet N) (A : ℕ) : ℕ :=
+@[expose] def Packet.cost {N : ℕ} (p : Packet N) (A : ℕ) : ℕ :=
   2 * (p.prefix.length + 4 + 1 + ((words p.factors).length + 1) + 1 +
     36 * (productRun A p.modulus p.factors p.initial).2 + 1 + Answer.price N p.modulus.length
       (answerRun A p.modulus p.product p.denominator p.root).2) + 2
 
-def stream {N : ℕ} (ps : List (Packet N)) : List Cell := ps.flatMap Packet.entry
+@[expose] def stream {N : ℕ} (ps : List (Packet N)) : List Cell := ps.flatMap Packet.entry
 
 private def loaded {N : ℕ} (p : Packet N) (s : List Cell) (y : List Cell) : Store Loader.Reg Cell :=
   Loader.bank s (word p.product) [] (Height.nat N) (Evaluate.enc p.root)
@@ -115,9 +120,9 @@ def step : Block Loader.Wide := (Loader.localPorts.subcall solve).seq Loader.adv
 
 def block : Block Loader.Wide := step.loop (.inl .src)
 
-def start (s : List Cell) (a : ZMod N) := Loader.state (Loader.plain s [] [] []) a
+@[expose] def start (s : List Cell) (a : ZMod N) := Loader.state (Loader.plain s [] [] []) a
 
-def outcome (A : ℕ) : List (Packet N) → ZMod N → Outcome N (ZMod N)
+@[expose] def outcome (A : ℕ) : List (Packet N) → ZMod N → Outcome N (ZMod N)
   | [], a => .row a
   | p::ps, a =>
     match p.answer A with
@@ -125,12 +130,12 @@ def outcome (A : ℕ) : List (Packet N) → ZMod N → Outcome N (ZMod N)
     | .failed => .failed
     | .factor d good => .factor d good
 
-def endState (a : ZMod N) : Outcome N (ZMod N) → Store Loader.Wide Cell
+@[expose] def endState (a : ZMod N) : Outcome N (ZMod N) → Store Loader.Wide Cell
   | .row b => Loader.state (Loader.plain [] [] [] []) b
   | .factor d _ => Loader.state (Loader.plain [] [] [] (num N.size d)) a
   | .failed => Loader.state (Loader.plain [] [] [] [.mark]) a
 
-private def advanceCost (N : ℕ) := 5*N.size+Mod.Update.price N.size+19
+@[expose] def advanceCost (N : ℕ) := 5*N.size+Mod.Update.price N.size+19
 
 private theorem advance_row (s : List Cell) (a b : ZMod N) :
     Loader.advance.Exec (Loader.state (Loader.ready s [] N (Answer.result (.row b))) a)
@@ -146,7 +151,7 @@ private theorem advance_row (s : List Cell) (a b : ZMod N) :
   exact (Rational.Branch.choose_no (P := Loader.localPorts.subcall Loader.extractFactor) j d).mono
     (by unfold advanceCost; omega)
 
-def bill (A : ℕ) (ps : List (Packet N)) :=
+@[expose] def bill (A : ℕ) (ps : List (Packet N)) :=
   (ps.map fun p => p.cost A + advanceCost N + 3).sum + (stream ps).length + 1
 
 /-- The total branch overhead is linear in the number of fields. The

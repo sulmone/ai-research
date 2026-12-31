@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourceProbability
-import Wave3GReachedPair
+module
+
+public import Wave3GSourceProbability
+public import Wave3GReachedPair
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceMoments

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MixedProbeBooksCm
-import BitYFlagAccess
+module
+
+public import MixedProbeBooksCm
+public import BitYFlagAccess
+import all BitYFlagAccess
+
+public section
 
 /-! A canonical field slot calls the matching reached family accessor.
 The compact probe book is already in canonical slot order. -/
@@ -20,11 +25,11 @@ inductive Origin (k : ℕ) where
   | wide
   | narrow (slot : FieldSlot k)
 
-def origin {k : ℕ} : FieldSlot (k+2) → Origin k
+@[expose] def origin {k : ℕ} : FieldSlot (k+2) → Origin k
   | none => .main
   | some i => Fin.cases .wide (fun j=>Fin.cases (.narrow none) (fun r=>.narrow (some r)) j) i
 
-def routeFee (k C : ℕ) := C + 45*(k+2).size + 65
+@[expose] def routeFee (k C : ℕ) := C + 45*(k+2).size + 65
 
 private def previous : T := .app predCode T.arg.fst
 private def narrowArg : T :=
@@ -84,7 +89,7 @@ theorem routed {k C : ℕ} (main wide narrow z : T) (i : FieldSlot (k+2))
         have found := source.run (ρ:=ρ) Within.outer.right.right rename
         exact (x.yes (x.left.positive (by omega : 0 < j.val+2) found)).mono (by unfold routeFee; omega)
 
-def mix (main : Family N 0) (wide : Family N 0) (narrow : Family N k) : Family N (k+2) where
+@[expose] def mix (main : Family N 0) (wide : Family N 0) (narrow : Family N k) : Family N (k+2) where
   level i := match origin i with
     | .main=>main.level none | .wide=>wide.level none | .narrow j=>narrow.level j
   proposal i := match origin i with
@@ -96,7 +101,7 @@ def mix (main : Family N 0) (wide : Family N 0) (narrow : Family N k) : Family N
   probes i := match origin i with
     | .main=>main.probes none | .wide=>wide.probes none | .narrow j=>narrow.probes j
 
-def input (main wide narrow probes : T) := T.pair main (.pair wide (.pair narrow probes))
+@[expose] def input (main wide narrow probes : T) := T.pair main (.pair wide (.pair narrow probes))
 
 def output (main wide narrow probes : T) :=
   T.pair (route main.left wide.left narrow.left)

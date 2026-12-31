@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOrdinaryCenterCm
-import MainMarkedFarPairCm
-import MainMarkedNearPairCm
-import MainMarkedProxyPointCm
+module
+
+public import MainMarkedOrdinaryCenterCm
+public import MainMarkedFarPairCm
+public import MainMarkedNearPairCm
+public import MainMarkedProxyPointCm
+
+@[expose] public section
 
 /-! Bound the actual ordinary Main conditional mean against
 the sum of the tested scalar references on the same resident field. -/

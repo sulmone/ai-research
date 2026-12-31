@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideRuleProjectionCm
-import BitTapePackWire
+module
+
+public import WideRuleProjectionCm
+public import BitTapePackWire
+import all BitTapePackWire
+import all OrderedPhysicalPeelCm
+import all WideRuleProjectionCm
+
+public section
 
 /-! Prepend the reached wide signed replacement frames to the
 narrow frames physically before the ordered peel. -/
@@ -16,7 +23,7 @@ set_option maxHeartbeats 2400000
 
 abbrev Port := Walk.Port ⊕ Walk.Port
 
-def bank (wide narrow : Store Walk.Port Cell) : Store Port Cell := Sum.elim wide narrow
+@[expose] def bank (wide narrow : Store Walk.Port Cell) : Store Port Cell := Sum.elim wide narrow
 
 private def catLink : Link Once.Port Port where
   toSlot | .x => some (.inl .src) | .out => some (.inr .src)

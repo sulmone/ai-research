@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyAxisCm
+module
+
+public import MainMarkedEarlyAxisCm
+
+@[expose] public section
 
 /-! Both marked pair charts use the exact printed early cutoff.
 The determinant period and the spectral margin use that same chart. -/

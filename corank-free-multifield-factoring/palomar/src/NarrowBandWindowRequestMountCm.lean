@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandWindowRequestsCm
-import HistoryBandTargetsCm
-import NarrowBandPairSupplyReadyCm
+module
+
+public import NarrowBandWindowRequestsCm
+public import HistoryBandTargetsCm
+public import NarrowBandPairSupplyReadyCm
+import all CorrectedBandTargetQueueCm
+
+public section
 
 /-! Read the installed history windows and the same mounted numerical
 width, leaving the originals available to the source producer. -/
@@ -25,26 +30,26 @@ abbrev Tape := History ⊕ (Pair ⊕ Walk.Port)
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (history : Store History Cell) (pair : Store Pair Cell) (work : Store Walk.Port Cell) : Store Tape Cell :=
+@[expose] def bank (history : Store History Cell) (pair : Store Pair Cell) (work : Store Walk.Port Cell) : Store Tape Cell :=
   Sum.elim history (Sum.elim pair work)
 
-def bandTargets : BandDemandTargetMountCm.Port := .inr (.inl (.inr .targets))
-def bandWidth : BandDemandTargetMountCm.Port := .inl CascadeTerminalWireCm.resultWidth
+@[expose] def bandTargets : BandDemandTargetMountCm.Port := .inr (.inl (.inr .targets))
+@[expose] def bandWidth : BandDemandTargetMountCm.Port := .inl CascadeTerminalWireCm.resultWidth
 
-def fromQueue (p : BandDemandTargetMountCm.Port) : History :=
+@[expose] def fromQueue (p : BandDemandTargetMountCm.Port) : History :=
   .inl (.inl (.inr (.inl (.inr (.inl p)))))
 
-def windowAt : History := fromQueue bandTargets
-def widthAt : History := fromQueue bandWidth
-def queryAt : Pair := .inl NarrowBandPairSupplyReadyCm.queryAt
+@[expose] def windowAt : History := fromQueue bandTargets
+@[expose] def widthAt : History := fromQueue bandWidth
+@[expose] def queryAt : Pair := .inl NarrowBandPairSupplyReadyCm.queryAt
 
-def request (pair : Store Pair Cell) (fresh : List Cell) : Store Pair Cell :=
+@[expose] def request (pair : Store Pair Cell) (fresh : List Cell) : Store Pair Cell :=
   fun p=> if p=queryAt then fresh else pair p
 
-def start (history : Store History Cell) (pair : Store Pair Cell) : Store Tape Cell :=
+@[expose] def start (history : Store History Cell) (pair : Store Pair Cell) : Store Tape Cell :=
   bank history pair (Walk.bank [] [] [] [] [])
 
-def done (history : Store History Cell) (pair : Store Pair Cell) (w : ℕ) (ps : List ℕ) : Store Tape Cell :=
+@[expose] def done (history : Store History Cell) (pair : Store Pair Cell) (w : ℕ) (ps : List ℕ) : Store Tape Cell :=
   bank history (request pair (Lookup.requests w ps.zipIdx)) (Walk.place [] (context w ps.length) [])
 
 private def windowCopy := Block.copy (.inl windowAt : Tape) (.inr (.inr .src)) (by nofun)
@@ -57,7 +62,7 @@ private def walk := injection (fun p : Walk.Port => (.inr (.inr p) : Tape)) (fun
 def block := ((((windowCopy.seq widthCopy).seq arm).seq
   (walk.subcall NarrowBandWindowRequestsCm.block)).seq moveResult)
 
-def price (w M : ℕ) (ts : List Window) :=
+@[expose] def price (w M : ℕ) (ts : List Window) :=
   3*(CorrectedBandTargetQueueCm.queue ts).length+4+1+3*(TreeIO.tape (num w)).length+4+
     1+3+1+NarrowBandWindowRequestsCm.price M ts.length+1+
     4*(Lookup.requests w (ts.map Window.prime).zipIdx).length+7
@@ -134,7 +139,7 @@ theorem reached (history : Store History Cell) (pair : Store Pair Cell) (w M : �
       · cases r <;> first | rfl | exact (n rfl).elim
   simpa only [block,price,src,len,ps,data,Nat.add_assoc] using (((a.seq b).seq armed).seq encode).seq move
 
-def pending (bulk : Store BulkMatchedOrdinaryCm.Tape Cell) (w : ℕ) (ps : List ℕ) : Store Pair Cell :=
+@[expose] def pending (bulk : Store BulkMatchedOrdinaryCm.Tape Cell) (w : ℕ) (ps : List ℕ) : Store Pair Cell :=
   NarrowBandPairSupplyReadyCm.bank (NarrowBandPairSupplyReadyCm.pending bulk w ps)
 
 theorem demand (history : Store History Cell) (bulk : Store BulkMatchedOrdinaryCm.Tape Cell)

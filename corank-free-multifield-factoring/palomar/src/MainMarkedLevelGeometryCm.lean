@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainRetimedMarkedReserveCm
-import MainHybridLevelGapCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedMarkedReserveCm
+public import MainHybridLevelGapCm
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+import all MainRetimedCutRecurrenceCm
+import all MainRetimedPlanRateCm
+
+@[expose] public section
 
 /-! The widened reserve keeps every corrected child cutoff below the
 physical denominator strip, and keeps its last parent in the floor range. -/

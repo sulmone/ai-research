@@ -1,9 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenNumericSupplyCm
-import ConfigurablePrivateScreenReaderCm
-import FastEllipticTargetTree
-import RoughFieldProbeComposition
-import Batteries.Tactic.OpenPrivate
+module
+
+public import TenScreenNumericSupplyCm
+public import ConfigurablePrivateScreenReaderCm
+public import FastEllipticTargetTree
+public import RoughFieldProbeComposition
+public import Batteries.Tactic.OpenPrivate
+import all FastEllipticTargetTree
+import all RoughFieldProbeComposition
+import all BitSeedSelection
+import all Wave3GPrivateTenCutoffs
+
+@[expose] public section
 
 /-! The numerical ten-screen plan uses the existing uniform composite
 report bound on each actual represented-norm residual. -/

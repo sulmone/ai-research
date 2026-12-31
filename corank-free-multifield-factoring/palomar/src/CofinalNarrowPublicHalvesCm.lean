@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOddNarrowReachedClockCm
-import CofinalPublicWorkArithmeticCm
-import CofinalScheduleBudgetSplitCm
+module
+
+public import CofinalOddNarrowReachedClockCm
+public import CofinalPublicWorkArithmeticCm
+public import CofinalScheduleBudgetSplitCm
+
+@[expose] public section
 
 /-! Include the exact reached Narrow invoice in the additive public
 continuation and spend the two independently proved rates under one

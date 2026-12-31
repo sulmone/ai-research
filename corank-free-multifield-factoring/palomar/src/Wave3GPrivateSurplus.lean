@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import LatePrivateQuotaFromColumns
-import BitPrivateInitializedSlot
-import BitScreenPrice
-import CoppersmithUnaryPeeling
+module
+
+public import LatePrivateQuotaFromColumns
+public import BitPrivateInitializedSlot
+public import BitScreenPrice
+public import CoppersmithUnaryPeeling
+import all LatePrivateQuotaFromColumns
+import all BitPrivateInitializedSlot
+import all BitScreenPrice
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateSurplus

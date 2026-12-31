@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedFixedPrefixCm
-import WideDirectQueueTraceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedFixedPrefixCm
+public import WideDirectQueueTraceCm
+public import Batteries.Tactic.OpenPrivate
+import all WideReachedFixedPrefixCm
+public import WideReachedMainErasureCm
+import all WideReachedMainErasureCm
+
+public section
 
 /-! Standalone reached wide prefix. The rule and certificate outputs
 can be mounted by an independently owned later erasure stage. -/
@@ -31,7 +38,7 @@ local instance : DecidableEq Port := Classical.decEq _
 private def runQueue := queueLink.drawSub (WideMainJobQueueCm.block WideDirectSourceCm.block)
 def block := runQueue.seq ((copyReplies.seq runExport).draw)
 
-def cap {N : ℕ} (c : Mount N) (W algCost occurrence ordinal lo hi firstLo firstHi B K : ℕ)
+@[expose] def cap {N : ℕ} (c : Mount N) (W algCost occurrence ordinal lo hi firstLo firstHi B K : ℕ)
     (main : List (Record N)) :=
   let ps := WideMainDemandCm.primes lo hi main
   let adr := (WideMainDemandCm.info lo hi main).u
@@ -81,7 +88,7 @@ theorem reached {N W : ℕ} {c : Mount N} (ready : WideDirectCoefficientCm.Ready
     (s:=bank q (exportStart []) mask)
     (fun _=>rfl) (fun _=>rfl) (by rintro (_|_) h; cases h; rfl)
   have saved := copy_reached q mask xs rfl
-  have printed := export_reached q mask xs B fitWide
+  have printed := WideReachedFixedPrefixCm.export_reached q mask xs B fitWide
   have run := queue.seq ((saved.seq printed).draw)
   rw [List.append_nil] at run
   obtain ⟨tail,read⟩ := WideReachedQueueBookCm.book_read c ps b

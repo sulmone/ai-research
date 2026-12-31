@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddSourceLapCm
-import NarrowSourceRepliesCostsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddSourceLapCm
+public import NarrowSourceRepliesCostsCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowSourceRepliesCm
+import all NarrowOddSourceLapCm
+import all BulkMarkedRadixCm
+
+@[expose] public section
 
 /-! Process the actual chronological source fences against the one
 ordinary bulk lookup result. Each source serializes one complete reply

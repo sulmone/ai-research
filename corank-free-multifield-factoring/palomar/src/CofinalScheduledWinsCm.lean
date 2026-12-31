@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalClockedTransportCm
-import CofinalClockedPanelCm
-import ScheduledCompositeBatchCm
-import Link1AcceptedClosure
+module
+
+public import CofinalClockedTransportCm
+public import CofinalClockedPanelCm
+public import ScheduledCompositeBatchCm
+public import Link1AcceptedClosure
+
+@[expose] public section
 
 /-! The core's admitted winning traces and the preliminary controller
 share the exact schedule-dependent clock. -/

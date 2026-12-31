@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapeTreeStep
+module
+
+public import BitTapeTreeStep
+import all BitTapeTreeStep
+
+@[expose] public section
 
 /-! Convert a numbered tree field to the compact binary tape the
 sparse dimension initializer reads. Preserve the original tree. -/

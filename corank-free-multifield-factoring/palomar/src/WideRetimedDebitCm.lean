@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import LateAuxiliarySourceSupply
-import Batteries.Tactic.OpenPrivate
+module
+
+public import LateAuxiliarySourceSupply
+public import Batteries.Tactic.OpenPrivate
+import all LateAuxiliarySourceSupply
+
+@[expose] public section
 
 /-! Pool the marked child losses over a fixed-depth retimed wide
 descent. The recurrence takes its losses from the reached readers. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPhysicalSourceObs
+module
+
+public import Wave3GPhysicalSourceObs
+
+@[expose] public section
 
 /-! Remove lower-smooth sources using pointwise moments at two cutoffs
 on the very same physical coefficient law. -/

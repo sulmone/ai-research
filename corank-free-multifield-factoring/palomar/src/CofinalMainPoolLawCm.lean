@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalRetimedFieldLawCm
-import RetimedMainNoisePoolCm
-import AcceptedFieldArchiveCm
-import CofinalLastAcceptedFieldLawCm
-import PhysicalAcceptedMoments
+module
+
+public import CofinalRetimedFieldLawCm
+public import RetimedMainNoisePoolCm
+public import AcceptedFieldArchiveCm
+public import CofinalLastAcceptedFieldLawCm
+public import PhysicalAcceptedMoments
+import all PhysicalAcceptedMoments
+import all CofinalRetimedFieldLawCm
+import all FreshAuxReachedLawCm
+
+public section
 
 /-! Bound the loss on the selected resident by the sum of losses over
 the actual same-address coefficient slots. -/
@@ -40,12 +47,12 @@ theorem pool_eq (N n Q r σ slots : ℕ) [NeZero N] (bits : List Bool) :
       | none => rfl
       | some rest => cases rest; rfl
 
-def raw {n : ℕ} (a : Accepted n) : Raw := ((a.Q,a.r),a.coefficients)
+@[expose] def raw {n : ℕ} (a : Accepted n) : Raw := ((a.Q,a.r),a.coefficients)
 
-def selected {N n : ℕ} (rows : List (Outcome N (Accepted n))) : Option Raw :=
+@[expose] def selected {N n : ℕ} (rows : List (Outcome N (Accepted n))) : Option Raw :=
   ((AcceptedFieldArchiveCm.accepted rows.reverse).head?).map raw
 
-def selectReader (N n σ fields : ℕ) [NeZero N] : Reader (Option Raw) :=
+@[expose] def selectReader (N n σ fields : ℕ) [NeZero N] : Reader (Option Raw) :=
   (FreshAddressTapeCm.reader N (Wave3GPrivateTenMainInputs.fieldHeight N)).bind (fun out=>
     match out with
     | .row (Q,r) => (pool (RetimedMainNoiseSlotCm.reader σ N n Q r) fields).bind

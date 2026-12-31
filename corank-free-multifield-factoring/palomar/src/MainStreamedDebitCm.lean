@@ -1,6 +1,12 @@
-import MainSettledAccessorCm
-import InitialMainSignedLedgerCm
-import FairStoppedSuffix
+module
+
+public import MainSettledAccessorCm
+public import InitialMainSignedLedgerCm
+public import FairStoppedSuffix
+import all FairStoppedSuffix
+public import CappedPrivateDescendantSlotCm
+
+@[expose] public section
 
 /-! Pay the actual ordered private factor read. Reached accepted
 descendants feed the signed-row view using the same suffix. -/

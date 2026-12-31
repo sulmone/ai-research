@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowCensusRankCountCm
-import Wave3GPairSourcePopulation
+module
+
+public import NarrowCensusRankCountCm
+public import Wave3GPairSourcePopulation
+
+@[expose] public section
 
 /-! Every analytic source witness occurs at a paid physical ordinal. -/
 noncomputable section

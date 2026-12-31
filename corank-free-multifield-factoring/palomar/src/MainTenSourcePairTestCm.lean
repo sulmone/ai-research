@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourcePairGeometryCm
-import MainTenSourcePointBridgeCm
-import MainTenSourcePairTransferCm
-import Wave3GMainRetimedCenter
+module
+
+public import MainTenSourcePairGeometryCm
+public import MainTenSourcePointBridgeCm
+public import MainTenSourcePairTransferCm
+public import Wave3GMainRetimedCenter
+import all Wave3GMainRetimedPairAt
+
+@[expose] public section
 
 /-! Positive and separated signed pair tests on the actual unmarked
 ten-tag Main carrier at the printed source cutoff. -/

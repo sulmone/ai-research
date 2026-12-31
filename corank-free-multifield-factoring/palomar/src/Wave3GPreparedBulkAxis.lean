@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorWindows
-import Wave3GSignedParameters
-import Wave3GConditionedPrice
+module
+
+public import Wave3GAncestorWindows
+public import Wave3GSignedParameters
+public import Wave3GConditionedPrice
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPreparedBulkAxis

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CappedPrivateDescendantBatchCm
-import BandLowerDependenciesCm
+module
+
+public import CappedPrivateDescendantBatchCm
+public import BandLowerDependenciesCm
+
+public section
 
 /-! Open the descendant receipts as the first band's numbered
 Survey requests. Receipt ordinals match the capped private rows. -/
@@ -22,10 +26,10 @@ variable {N : ℕ}
 
 abbrev Record (N : ℕ) := ℕ × Outcome N Records
 
-def frame (lo hi : ℕ) (r : Record N) : T :=
+@[expose] def frame (lo hi : ℕ) (r : Record N) : T :=
   PrivateDescendantTagsCm.output lo hi r.1 r.2
 
-def requests (lo hi : ℕ) (rows : List (Record N)) : List (List ℕ) :=
+@[expose] def requests (lo hi : ℕ) (rows : List (Record N)) : List (List ℕ) :=
   rows.map (fun r => PrivateDescendantTagsCm.keys lo hi r.2)
 
 /-- The actual output frames retain the same ordinals that identified
@@ -55,7 +59,7 @@ private theorem project_run (lo hi : ℕ) (r : Record N) :
 
 def survey := Wire.walk (Survey.solver project).code
 
-def info (lo hi : ℕ) (rows : List (Record N)) : Survey.Before.Info :=
+@[expose] def info (lo hi : ℕ) (rows : List (Record N)) : Survey.Before.Info :=
   ⟨rows.length, Survey.largest (requests lo hi rows), .nil⟩
 
 def price (limit : ℕ) (rows : List (Record N)) :=

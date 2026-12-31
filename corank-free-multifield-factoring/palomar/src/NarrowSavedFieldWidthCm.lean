@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AcceptedStrongArchiveCm
-import NarrowIndexedArchivePlanCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import AcceptedStrongArchiveCm
+public import NarrowIndexedArchivePlanCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowIndexedArchivePlanCm
+import all AcceptedFieldArchiveCm
+import all CompactIndexedArchivePlanCm
+
+@[expose] public section
 
 /-! The physical accepted-row projector and ordinal selector retain
 actual raw row widths. The selected node is a subtree of an original
@@ -100,10 +107,10 @@ theorem selected {N n Q r cap B : ℕ} (i : ℕ) (w : Window) (seed book : T)
     (size : rows.length≤cap) (room : ∀ y∈rows,TreeIO.width y≤B) (index : i<(accepted outs).length) :
     ∃ selectedTree, let a := (accepted outs)[i]'index
       let f := field w N n a.Q a.r selectedTree
-      let received := if (CompactProbeSlotGuardCm.slot i book).isSome then result i f else .pair .nil (.bit false)
+      let received := if (CompactProbeSlotGuardCm.slot i book).isSome then result (i+2) f else .pair .nil (.bit false)
       TreeIO.width selectedTree≤B ∧ PricedRow n (access (n+3)+20) a selectedTree ∧
       Call NarrowIndexedArchivePlanCm.program (input i w (savedHeader N n Q r seed) book (cells rows)) received
-        (scanPrice rows.length cap i+2*access i+100+CompactSourceTemplateCm.visits f) := by
+        (scanPrice rows.length cap i+2*access i+15*i.size+320+CompactSourceTemplateCm.visits f) := by
   obtain ⟨payload,projected,related⟩ := NarrowSavedFieldWidthCm.project_call rowMatch size room
   obtain ⟨selectedTree,lookup,strong,bounded⟩ := BitYSetup.nth related i index
   refine ⟨selectedTree,bounded,strong.2,?_⟩
@@ -131,11 +138,13 @@ theorem selected {N n Q r cap B : ℕ} (i : ℕ) (w : Window) (seed book : T)
   have config := saved.left.right.mk (hdr.right.right.left.mk (hdr.right.right.right.left.mk
     (q.mk (r.mk picked.snd.snd.snd.fst))))
   have bookRun := (CompactProbeSlotGuardCm.counted i book).run Within.literal (ix.mk saved.right.right.left)
-  have completed := finish_exec i f (CompactProbeSlotGuardCm.slot i book) inner
+  have canonical := BitYPre.add_apply ix (Within.literal (y:=num 2))
+  have completed := finish_exec (i+2) f (CompactProbeSlotGuardCm.slot i book) inner
   have compiled := Within.app Within.lam scanned
-    (test.yes (a:=closed) (Within.app Within.lam (ix.mk (config.mk bookRun)) completed))
+    (test.yes (a:=closed) (Within.app Within.lam (canonical.mk (config.mk bookRun)) completed))
   have minimum := min_le_left i.size (accepted outs).length.size
-  change Within body env _ (scanPrice rows.length cap i+2*access i+100+CompactSourceTemplateCm.visits f)
+  change Within body env _ (scanPrice rows.length cap i+2*access i+15*i.size+320+CompactSourceTemplateCm.visits f)
+  have two : (2:ℕ).size=2 := by decide
   exact compiled.mono (by unfold scanPrice; omega)
 
 end NarrowSizedOrdinalProjectionCm

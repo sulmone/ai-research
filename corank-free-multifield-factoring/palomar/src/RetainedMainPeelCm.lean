@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetainedMainSignedJobCm
-import WidePeelFromErasureCm
+module
+
+public import RetainedMainSignedJobCm
+public import WidePeelFromErasureCm
+
+public section
 
 /-! Move the signed word from an actual retained Main callback to
 the physical mixed peel. Keep its original identity on a sibling
@@ -25,11 +29,11 @@ abbrev Port := Base ⊕ (Pair.Port ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (wide : Store Base Cell) (pair : Store Pair.Port Cell) (raw : List Cell) : Store Port Cell :=
+@[expose] def bank (wide : Store Base Cell) (pair : Store Pair.Port Cell) (raw : List Cell) : Store Port Cell :=
   Sum.elim wide (Sum.elim pair (fun _=>raw))
 
-def original : Port := .inr (.inr ())
-def signed : Port := .inl (.inr (.inl (.inr .ctx)))
+@[expose] def original : Port := .inr (.inr ())
+@[expose] def signed : Port := .inl (.inr (.inl (.inr .ctx)))
 private def pairWire : Port := .inr (.inl .x)
 
 private def pairLink : Link Pair.Port Port where
@@ -55,13 +59,13 @@ private def peel := baseLink.subcall WidePeelFromErasureCm.block
 
 def block := (((decode.seq keep).seq extract).seq move).seq peel
 
-def initial (erasure : Store WideQualifiedMaskCm.Port Cell) (wide narrow : List (Rule StampedAtom))
+@[expose] def initial (erasure : Store WideQualifiedMaskCm.Port Cell) (wide narrow : List (Rule StampedAtom))
     (aux : T) (row : List Cell) : Store Base Cell :=
   WidePeelFromErasureCm.bank erasure
     (WideNarrowPeelGateCm.bank (WideNarrowRuleWireCm.bank (Walk.place [] aux [])
       (Walk.bank (frames atomTree narrow) row [] [] [])) (frames atomTree wide) [])
 
-def finished (erasure : Store WideQualifiedMaskCm.Port Cell) (wide : List (Rule StampedAtom))
+@[expose] def finished (erasure : Store WideQualifiedMaskCm.Port Cell) (wide : List (Rule StampedAtom))
     (report : List Bool) (aux out : T) : Store Base Cell :=
   WidePeelFromErasureCm.bank erasure
     (WideNarrowPeelGateCm.bank (WideNarrowRuleWireCm.bank (Walk.place [] aux [])

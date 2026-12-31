@@ -1,7 +1,13 @@
-import EngineCm
-import BitYCutoffCm
-import BitYClockPack
-import BitYClock
+module
+
+public import EngineCm
+public import BitYCutoffCm
+public import BitYClockPack
+public import BitYClock
+import all BitYClockPack
+import all BitYClock
+
+@[expose] public section
 
 /-! Use the existing binary arithmetic compiler and physical pair tape
 reader to compute the Coppersmith budget on the ordinary panel tapes. -/

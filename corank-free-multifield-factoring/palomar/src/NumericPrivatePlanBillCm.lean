@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import OriginalScheduledPrivateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import OriginalScheduledPrivateCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivatePlanMountCm
+import all PlannedPrivateEntryCm
+import all NumericPrivatePlanMountCm
+import all NumericPrivatePlanInputCm
+
+@[expose] public section
 
 /-! Bill the actual packed plan decoder and the numerical private query
 reader while retaining the original public modulus, index, and cutoff. -/

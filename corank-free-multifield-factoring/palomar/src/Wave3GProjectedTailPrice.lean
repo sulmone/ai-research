@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GProjectedBadMass
-import AuxiliaryActualRootLaw
-import OriginalMainProxyRadial
-import OriginalUniformSignedScales
+module
+
+public import Wave3GProjectedBadMass
+public import AuxiliaryActualRootLaw
+public import OriginalMainProxyRadial
+public import OriginalUniformSignedScales
+import all AuxiliaryActualRootLaw
+import all OriginalMainProxyRadial
+import all OriginalUniformSignedScales
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedTailPrice

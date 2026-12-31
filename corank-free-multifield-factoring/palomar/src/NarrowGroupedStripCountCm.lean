@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowAddressRunsCm
+module
+
+public import NarrowAddressRunsCm
+
+@[expose] public section
 
 /-! The runtime group marker counts chronological address changes.
 Removing rejected rows or probe-less requests cannot increase the

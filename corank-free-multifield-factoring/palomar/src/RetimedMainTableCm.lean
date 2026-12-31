@@ -1,4 +1,8 @@
-import RetimedMainWalkCm
+module
+
+public import RetimedMainWalkCm
+
+@[expose] public section
 
 /-! Serialize the finite Main itinerary and read its actual levels. -/
 noncomputable section

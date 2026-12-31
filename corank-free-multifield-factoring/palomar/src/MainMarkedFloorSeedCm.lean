@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedFloorPowerCm
-import Wave3GMainFloorExecuted
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedFloorPowerCm
+public import Wave3GMainFloorExecuted
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainFloorExecuted
+import all Wave3GTerminalTrial
+
+@[expose] public section
 
 noncomputable section
 namespace MainMarkedFloorSeedCm

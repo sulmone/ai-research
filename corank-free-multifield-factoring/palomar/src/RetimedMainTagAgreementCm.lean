@@ -1,6 +1,10 @@
-import RetimedMainTagCm
-import TenScreenNumericSupplyCm
-import Wave3GPrivateTenDescendants
+module
+
+public import RetimedMainTagCm
+public import TenScreenNumericSupplyCm
+public import Wave3GPrivateTenDescendants
+
+@[expose] public section
 
 /-! The on-tape finite scan selects the same source tag as the analytic
 callback on each reached prime. -/

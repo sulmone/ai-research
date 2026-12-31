@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedEarlyPairGeometryCm
-import MainMarkedCroppedAxisCm
-import MainMarkedOctaveReferenceCm
-import Wave3GMainRetimedPairAt
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedEarlyPairGeometryCm
+public import MainMarkedCroppedAxisCm
+public import MainMarkedOctaveReferenceCm
+public import Wave3GMainRetimedPairAt
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! Positive ordinary pair and marginal estimates on the same
 conditioned Main word at a complete reached octave. -/

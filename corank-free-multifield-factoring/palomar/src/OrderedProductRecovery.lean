@@ -1,5 +1,10 @@
-import BitTapeOrderProduct
-import OrderedHenselPackets
+module
+
+public import BitTapeOrderProduct
+public import OrderedHenselPackets
+import all BitTapeOrderProduct
+
+public section
 
 /-! Fold the selected coefficient records in one field, then feed the
 resulting ordered product into the physical 2-adic recovery routine. -/
@@ -13,9 +18,9 @@ inductive Tape where
   | modulus | factors | product | recovered
   deriving DecidableEq
 
-instance : Fintype Tape := ⟨{.modulus, .factors, .product, .recovered}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Tape := ⟨{.modulus, .factors, .product, .recovered}, by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (modulus factors product recovered : A) : Tape → A
+@[expose] def bank {A : Type} (modulus factors product recovered : A) : Tape → A
   | .modulus => modulus
   | .factors => factors
   | .product => product
@@ -36,7 +41,7 @@ private def rootLink : Link Order.Add.Port Tape where
 def block : Block Tape :=
   (foldLink.subcall Order.Stream.fold).seq (rootLink.subcall Order.Recover.block)
 
-def orderedProduct (modulus : Word) (factors : List Word) : Word :=
+@[expose] def orderedProduct (modulus : Word) (factors : List Word) : Word :=
   factors.foldl (multiply modulus) (initial modulus.length 1)
 
 private theorem foldWidth (modulus : Word) (positive : 0 < modulus.length)
@@ -47,7 +52,7 @@ private theorem foldWidth (modulus : Word) (positive : 0 < modulus.length)
   | cons p rest ih =>
     exact ih (multiply modulus seed p) (multiply_length _ _ _ positive)
 
-def price (A : ℕ) (modulus : Word) (factors : List Word) : ℕ :=
+@[expose] def price (A : ℕ) (modulus : Word) (factors : List Word) : ℕ :=
   36 * (productRun A modulus factors (initial modulus.length 1)).2 + 1 +
     Order.Recover.price modulus.length (BitPublicLiftClock.recoverRun A modulus (orderedProduct modulus factors)).2
 

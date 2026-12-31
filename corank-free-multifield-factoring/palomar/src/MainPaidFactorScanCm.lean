@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitTapePrivateFactorScan
+module
+
+public import BitTapePrivateFactorScan
+import all BitTapePrivateFactorScan
+
+@[expose] public section
 
 /-! Charge each actual Main callback on its certified work. Run the
 same factor scan and keep the original unread fair suffix. -/

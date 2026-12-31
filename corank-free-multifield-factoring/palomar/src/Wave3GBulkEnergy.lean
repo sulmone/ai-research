@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkZeroTally
-import Wave3GProxyMoment
+module
+
+public import Wave3GBulkZeroTally
+public import Wave3GProxyMoment
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkEnergy

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridFrameDebitCm
+module
+
+public import MainHybridFrameDebitCm
+
+@[expose] public section
 
 /-! Reindex the live Main strip rank and both actual report readers
 onto the finite transaction book used for the stopped debit. -/

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowFieldPacketRequestsCm
-import NarrowGroupedPassCm
+module
+
+public import NarrowFieldPacketRequestsCm
+public import NarrowGroupedPassCm
+
+public section
 
 /-! Read an emitted field request tape and preserve the other two. -/
 noncomputable section
@@ -22,13 +26,13 @@ abbrev Pass := NarrowGroupedPassCm.Tape
 abbrev Tape := Pack ⊕ Pass
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (p : Store Pack Cell) (s : Store Pass Cell) : Store Tape Cell := Sum.elim p s
-def drain (p : Store Pack Cell) (k : Kind) : Store Pack Cell := fun i=>if i=requestAt k then [] else p i
-def entry := CompactSourceTemplateCm.entry
-def bulk : Kind → Bool
+@[expose] def bank (p : Store Pack Cell) (s : Store Pass Cell) : Store Tape Cell := Sum.elim p s
+@[expose] def drain (p : Store Pack Cell) (k : Kind) : Store Pack Cell := fun i=>if i=requestAt k then [] else p i
+@[expose] def entry := CompactSourceTemplateCm.entry
+@[expose] def bulk : Kind → Bool
   | .source=>false
   | _=>true
-def output : Tape := .inr NarrowGroupedPassCm.output
+@[expose] def output : Tape := .inr NarrowGroupedPassCm.output
 
 private def pass := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
 private def packets := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -40,7 +44,7 @@ def consume (k : Kind) :=
 
 def block (k : Kind) := (packets.subcall NarrowFieldPacketRequestsCm.mountedBlock).draw.seq (consume k)
 
-def price {N : ℕ} (cap M : ℕ) (gs : List (Group N)) (work : ℕ) :=
+@[expose] def price {N : ℕ} (cap M : ℕ) (gs : List (Group N)) (work : ℕ) :=
   4*(batch template (joined gs)).length+7+1+NarrowGroupedPassCm.fee cap M gs work
 
 theorem consumed {N : ℕ} (k : Kind) (p : Store Pack Cell) (prior : List Cell)

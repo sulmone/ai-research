@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideEnumeratedContextCodecCm
-import WideDirectContextWireCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideEnumeratedContextCodecCm
+public import WideDirectContextWireCm
+public import Batteries.Tactic.OpenPrivate
+import all WideDirectContextWireCm
+import all WideReachedResidentRowCm
+import all WideEnumeratedContextCodecCm
+
+public section
 
 /-! Read the preserved enumerated plan on a separate tape and join
 its numerical wide table to the exact reached resident row. -/
@@ -26,13 +33,13 @@ set_option synthInstance.maxSize 160000
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (old : Store Old Cell) (saved scratch : List Cell) : Store Port Cell
+@[expose] def bank (old : Store Old Cell) (saved scratch : List Cell) : Store Port Cell
   | .inl p => old p
   | .inr false => saved
   | .inr true => scratch
 
-def planAt : Port := .inr false
-def contextAt : Port := .inl WideDirectContextWireCm.contextAt
+@[expose] def planAt : Port := .inr false
+@[expose] def contextAt : Port := .inl WideDirectContextWireCm.contextAt
 private def dataAt : Port := .inr true
 
 private def oldLink : Link Old Port := injection Sum.inl (fun _ _ h=>Sum.inl.inj h)
@@ -61,15 +68,15 @@ private def compile := oldLink.subcall (pairLink.subcall WideEnumeratedContextCo
 def block :=
   ((((((oldLink.subcall prepareRow).seq copyPlan).seq select).seq join).seq move).seq pair).seq compile
 
-def saved (q : ProbePlanNumbersCm.Query) (r : Rates) := tape (ProbePlanNumbersCm.saved (attach q r))
+@[expose] def saved (q : ProbePlanNumbersCm.Query) (r : Rates) := tape (ProbePlanNumbersCm.saved (attach q r))
 
-def start (wide : Store Wide Cell) (x : Input) (plan : List Cell) :=
+@[expose] def start (wide : Store Wide Cell) (x : Input) (plan : List Cell) :=
   bank (WideDirectContextWireCm.start wide (tape (WideReachedResidentRowCm.stamps x.row))) plan []
 
-def done (r : Rates) (wide : Store Wide Cell) (x : Input) (plan : List Cell) :=
+@[expose] def done (r : Rates) (wide : Store Wide Cell) (x : Input) (plan : List Cell) :=
   bank (WideDirectContextWireCm.done r wide x) plan []
 
-def rowFee (x : Input) (u : T) :=
+@[expose] def rowFee (x : Input) (u : T) :=
   WideDirectContextWireCm.packFee x u+1+
     TreeIO.bill WideDirectContextBlockCm.normalize (WideDirectContextBlockCm.input x u)
       (WideReachedResidentRowCm.input x.row) true 50+1+
@@ -102,7 +109,7 @@ private theorem row_prepared (wide : Store Wide Cell) (x : Input) (u : T)
       · cases b <;> rfl)
   exact (mounted.seq normalize).seq resident
 
-def fee (r : Rates) (q : ProbePlanNumbersCm.Query) (x : Input) (u : T) :=
+@[expose] def fee (r : Rates) (q : ProbePlanNumbersCm.Query) (x : Input) (u : T) :=
   let descriptor := table r
   let data : WideEnumeratedContextCodecCm.Input := ⟨x,r⟩
   let old := tape (WideReachedContextCodecCm.input x)

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorSquare
-import Wave3GMainFloorCloseCells
+module
+
+public import Wave3GMainFloorSquare
+public import Wave3GMainFloorCloseCells
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorVariance

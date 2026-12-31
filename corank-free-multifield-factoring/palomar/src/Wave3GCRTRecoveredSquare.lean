@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MultiFieldFoldCm
-import SelectedRationalRootsCm
+module
+
+public import MultiFieldFoldCm
+public import SelectedRationalRootsCm
+
+@[expose] public section
 
 noncomputable section
 

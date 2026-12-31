@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPublicForwardClockCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPublicForwardClockCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedPublicBlockReaderCm
+import all ReachedPublicBlockReadbackCm
+
+@[expose] public section
 
 /-! A false production public observation is either a complete rejected
 native suffix or an actual live deadline on the same finite word. -/

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOneGroupReaderCm
+module
+
+public import NarrowOneGroupReaderCm
+
+@[expose] public section
 
 /-! Traverse the actual ordered groups on a single finite fair prefix.
 Opening an address consumes only its own rational and algebraic bits.

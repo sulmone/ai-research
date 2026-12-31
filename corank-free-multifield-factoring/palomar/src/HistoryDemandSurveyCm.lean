@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CappedPrivateDescendantDemandCm
-import CorrectedPublicLowerDemandCm
-import BitTapePackWire
+module
+
+public import CappedPrivateDescendantDemandCm
+public import CorrectedPublicLowerDemandCm
+public import BitTapePackWire
+import all BitTapePackWire
+import all CorrectedPublicLowerDemandCm
+import all CappedPrivateDescendantDemandCm
+
+public section
 
 /-! Refilter the original Main receipts at the current bounds. Then
 continue the same numbered survey over all earlier public archives. -/
@@ -18,15 +25,15 @@ open BandLowerDependenciesCm (bounds)
 set_option maxRecDepth 31000
 set_option maxHeartbeats 3600000
 
-def mainFrame {N : ℕ} (firstLo firstHi : ℕ) (r : Record N) :=
+@[expose] def mainFrame {N : ℕ} (firstLo firstHi : ℕ) (r : Record N) :=
   CappedPrivateDescendantDemandCm.frame firstLo firstHi r
 
-def mainKeys {N : ℕ} (lo hi : ℕ) (r : Record N) := PrivateDescendantTagsCm.keys lo hi r.2
+@[expose] def mainKeys {N : ℕ} (lo hi : ℕ) (r : Record N) := PrivateDescendantTagsCm.keys lo hi r.2
 
-private def mainCode : T :=
+@[expose] def mainCode : T :=
   .pair (T.app (.literal PrivateDescendantTagsCm.program) (.mk T.arg.fst T.arg.snd.fst) |>.fst.snd) .nil
 
-def mainFee {N : ℕ} (lo hi : ℕ) (r : Record N) :=
+@[expose] def mainFee {N : ℕ} (lo hi : ℕ) (r : Record N) :=
   PrivateDescendantTagsCm.cost lo hi r.2 + 15
 
 theorem main_counted {N : ℕ} (lo hi firstLo firstHi : ℕ) (r : Record N) :
@@ -43,12 +50,12 @@ theorem main_counted {N : ℕ} (lo hi firstLo firstHi : ℕ) (r : Record N) :
   exact run.left.right.mono budget
 
 
-def mainSurvey := Wire.walk (Survey.solver mainCode).code
+@[expose] def mainSurvey := Wire.walk (Survey.solver mainCode).code
 
-def mainPrice (M n : ℕ) :=
+@[expose] def mainPrice (M n : ℕ) :=
   Walk.price (Survey.solver mainCode).code ((Survey.solver mainCode).fee (Survey.cap M)) n
 
-def publicPrice (M n : ℕ) :=
+@[expose] def publicPrice (M n : ℕ) :=
   Walk.price (Survey.solver CorrectedPublicLowerDemandCm.program).code
     ((Survey.solver CorrectedPublicLowerDemandCm.program).fee (Survey.cap M)) n
 

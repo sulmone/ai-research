@@ -1,8 +1,16 @@
-import LedgerBatchFeed
-import BitTapeOrderAnswer
-import BitTapePreHitMainNormalize
-import BitTapeRationalBranch
-import BitTapeCompareGuard
+module
+
+public import LedgerBatchFeed
+public import BitTapeOrderAnswer
+public import BitTapePreHitMainNormalize
+public import BitTapeRationalBranch
+public import BitTapeCompareGuard
+import all BitTapeOrderAnswer
+import all BitTapePreHitMainNormalize
+import all BitTapeRationalBranch
+import all BitTapeCompareGuard
+
+public section
 
 /-! Fold a selected field ledger directly into the ordered-answer block.
 An evaluated root is normalized, then compared to the rational root on
@@ -22,12 +30,12 @@ inductive Extra where
   | ledger | factors | rational | modulus | factor | status
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.ledger, .factors, .rational, .modulus, .factor, .status}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := Lift.Slot ⊕ Extra
 
-def bank (v : Lift.Mem) (ledger factors rational modulus factor status : List Cell) : Store Tape Cell
+@[expose] def bank (v : Lift.Mem) (ledger factors rational modulus factor status : List Cell) : Store Tape Cell
   | .inl i => v i
   | .inr .ledger => ledger
   | .inr .factors => factors
@@ -109,21 +117,21 @@ def block : Block Tape := ((foldLink.subcall LedgerBatchFeed.fieldProduct).seq
 
 variable {N : ℕ} [NeZero N]
 
-def prepared (l p v : Word) (m rational : ZMod N) (ledger : List Cell) : Store Tape Cell :=
+@[expose] def prepared (l p v : Word) (m rational : ZMod N) (ledger : List Cell) : Store Tape Cell :=
   bank (Answer.input l p v m) ledger [] (num N.size rational.val) (num N.size N) [] []
 
-def answered (l p v : Word) (m rational : ZMod N) (y : Outcome N (ZMod N)) : Store Tape Cell :=
+@[expose] def answered (l p v : Word) (m rational : ZMod N) (y : Outcome N (ZMod N)) : Store Tape Cell :=
   bank (Lift.put (Answer.input l p v m) 5 (Answer.result y)) [] []
     (num N.size rational.val) (num N.size N) [] []
 
-def verdict (A : ℕ) (l p v : Word) (m rational : ZMod N) : Outcome N (ZMod N) → Store Tape Cell
+@[expose] def verdict (A : ℕ) (l p v : Word) (m rational : ZMod N) : Outcome N (ZMod N) → Store Tape Cell
   | .row z =>
     let ans := Compare.Guard.answer A rational z
     bank (Lift.put (Lift.put (Answer.input l p v m) 5 (num N.size z.val)) 0 []) [] []
       (num N.size rational.val) (num N.size N) ((ans.map (num N.size)).getD []) [.bit ans.isSome]
   | y => answered l p v m rational y
 
-def terminalPrice (rational : ZMod N) : Outcome N (ZMod N) → ℕ
+@[expose] def terminalPrice (rational : ZMod N) : Outcome N (ZMod N) → ℕ
   | .row z => 5*N.size + 12 + 1 + Compare.Guard.price N.size rational z + 2
   | _ => 4
 
@@ -219,7 +227,7 @@ theorem exec (A addressWidth : ℕ) (records : List (ℕ × List Cell)) (l v : W
 
 /-- Failure is a rejected ordered answer or a rejected physical square
 comparison. An ordered factor can terminate before the comparison. -/
-def result (A : ℕ) (rational : ZMod N) : Outcome N (ZMod N) → Option ℕ
+@[expose] def result (A : ℕ) (rational : ZMod N) : Outcome N (ZMod N) → Option ℕ
   | .row z => Compare.Guard.answer A rational z
   | .factor d _ => some d
   | .failed => none

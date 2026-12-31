@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainRetimedMarkedReserveCm
-import Wave3GTerminalLaw
-import PhysicalOuterSpan
-import Wave3GMainNoiseLimit
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainRetimedMarkedReserveCm
+public import Wave3GTerminalLaw
+public import PhysicalOuterSpan
+public import Wave3GMainNoiseLimit
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GTerminalLaw
+import all PhysicalOuterSpan
+import all LateInternalQuotaCost
+
+@[expose] public section
 
 /-! Bound the actual divided marked radius at every post-prefix
 regular frame. The field height and the retained coefficient noise

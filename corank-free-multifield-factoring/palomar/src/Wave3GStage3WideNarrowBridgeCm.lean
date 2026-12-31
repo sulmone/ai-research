@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstMixedCm
-import CofinalOddNarrowReachedClockCm
-import Wave3GGoldenCandidateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideFirstMixedCm
+public import CofinalOddNarrowReachedClockCm
+public import Wave3GGoldenCandidateCm
+public import Batteries.Tactic.OpenPrivate
+public import CofinalWinningMixedDriverCm
+
+public section
 
 /-! Package the Wide-first run, the no-early-Wide scan, the Main mirror,
 the Wide-first Narrow demand installation, the two-pass Odd Narrow run,
@@ -17,7 +22,7 @@ open CofinalWinningMixedDriverCm (scan found)
 open CofinalWinningPostNarrowCm (wideRun)
 open CofinalPostNarrowRulesCm (mirrorMain)
 open CofinalWideFirstHistoryCm (install)
-open private resume from CofinalWinningMixedDriverCm
+open CofinalWinningMixedDriverCm (resume)
 
 set_option autoImplicit false
 set_option maxRecDepth 40000

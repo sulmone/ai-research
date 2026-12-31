@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedCountTailCm
+module
+
+public import MainMarkedCountTailCm
+
+@[expose] public section
 
 /-! Turn physical point and pair estimates into the centered ordinary
 count tail on the exact completed marked Main tape. -/

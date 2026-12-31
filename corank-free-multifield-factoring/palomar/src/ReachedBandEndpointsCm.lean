@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScaleAndMountBandPlanCm
-import HistoryDemandInitialCoverageCm
-import RetimedMainCallbackCm
+module
+
+public import ScaleAndMountBandPlanCm
+public import HistoryDemandInitialCoverageCm
+public import RetimedMainCallbackCm
+
+@[expose] public section
 
 /-! Adjacent rational endpoints survive exact numerical rounding.
 Record the stock Main cutoff separately from the ladder endpoint. -/

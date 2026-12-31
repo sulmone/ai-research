@@ -1,4 +1,8 @@
-import BatchPriceBudgetCm
+module
+
+public import BatchPriceBudgetCm
+
+@[expose] public section
 
 /-! Price row surplus from the distinct columns actually observed in
 the materialized ledger. The auxiliary residual need only be counted

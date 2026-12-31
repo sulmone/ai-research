@@ -1,14 +1,77 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScheduledRetimedMainCofinalResumeCm
-import WideCanonicalSetupFromGeometryCm
-import WideActualFreshSetupGeometryCm
-import BitTapePairCost
-import BitYBasePrice
-import BitYFixedPacket
-import BitYSetupPacket
-import CofinalMainResidentFeedCm
-import CofinalPaidMainSchedulerCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ScheduledRetimedMainCofinalResumeCm
+public import WideCanonicalSetupFromGeometryCm
+public import WideActualFreshSetupGeometryCm
+public import BitTapePairCost
+public import BitYBasePrice
+public import BitYFixedPacket
+public import BitYSetupPacket
+public import CofinalMainResidentFeedCm
+public import CofinalPaidMainSchedulerCm
+public import Batteries.Tactic.OpenPrivate
+import all BitTapePairCost
+import all BitYBasePrice
+import all BitYFixedPacket
+import all BitYSetupPacket
+import all CofinalMainResidentFeedCm
+public import BitSeedSelection
+import all BitSeedSelection
+public import FreshSetupBootCm
+import all FreshSetupBootCm
+public import EnumeratedFreshNumericCm
+import all EnumeratedFreshNumericCm
+public import ProbePlanNumbersCm
+public import ProbePreparationPortsCm
+import all ProbePreparationPortsCm
+public import ProbeSourceMountCm
+import all ProbeSourceMountCm
+public import MainCofinalNoiseMountCm
+import all MainCofinalNoiseMountCm
+public import MainCofinalTailNoiseMountCm
+public import FreshSetupPhaseCm
+import all FreshSetupPhaseCm
+public import ProbeBookEntryCm
+import all ProbeBookEntryCm
+public import AcceptedFieldArchiveCm
+import all AcceptedFieldArchiveCm
+public import CompactProbeArchiveCm
+import all CompactProbeArchiveCm
+public import AddressPoolCm
+import all AddressPoolCm
+public import PlannedCompactSetupCm
+import all PlannedCompactSetupCm
+import all FreshAddressTapeCm
+import all ExactAuxJobCodecCm
+import all RuntimeBandJobFramesCm
+import all ExactAuxJobListCm
+import all MainMarkedRootTagSelectorCm
+import all MainMarkedLevelTapeCm
+import all MainActualFloorPacketCm
+public import FreshSetupEntryCm
+import all FreshSetupEntryCm
+public import CofinalMainSignedContextCm
+import all MainCofinalTailNoiseMountCm
+import all WideActualFreshSetupGeometryCm
+import all EnumeratedScheduleCm
+import all SetupPacketSplitCm
+import all RetimedMainSigmaFrameCm
+import all RetimedMainSigmaNumbersCm
+import all SharedSlotTapeCm
+import all RetimedMainNoiseInstallCm
+import all RetimedMainPlannedSetupCm
+import all CofinalMainSignedContextCm
+import all CofinalMainSignedMountCm
+import all CofinalMainSignedSchedulerCm
+import all LiveSharedPoolCm
+import all CofinalMainCorrectedKeyCm
+import all CompactSourceTemplateCm
+import all FreshSetupPacketCm
+import all ProbeArchiveRunCm
+import all Stage3NumericMountCm
+
+public section
 
 /-! Explicit work-bounded `.Exec` and `BitYBackend.Rate` theorems for:
 1. The retimed Main planned setup (`RetimedMainPlannedSetupCm.block` on
@@ -363,7 +426,7 @@ open private numericLink from FreshSetupBootCm
 open private compact projectCode project numeric copied project_exec from EnumeratedFreshNumericCm
 
 /-- Explicit work of `EnumeratedScheduleCm.block`. -/
-def enumeratedSchedulePrice (N : ℕ) (plan : T) (padding j : ℕ) : ℕ :=
+@[expose] def enumeratedSchedulePrice (N : ℕ) (plan : T) (padding j : ℕ) : ℕ :=
   3 * (bin j).length + 4 + 1 +
     Pair.cost N j (BitZGate.fuel EnumeratedScheduleCm.code N j (EnumeratedScheduleCm.visits N plan padding))
       (TreeIO.token (EnumeratedScheduleCm.packet N plan)) 1
@@ -567,12 +630,12 @@ end Stage1Numeric
 
 section Stage2Probes
 
-open private fast from ProbePlanNumbersCm
+open ProbePlanNumbersCm (fast)
 open private converter expand from ProbePreparationPortsCm
 open private cat numeric ports frame copyGeo copyPlan bundle from ProbeSourceMountCm
 
 /-- Explicit work of `ProbePreparationPortsCm.block`. -/
-def probePreparationPrice (N n A fuel : ℕ) : ℕ :=
+@[expose] def probePreparationPrice (N n A fuel : ℕ) : ℕ :=
   let tok := TreeIO.token (ProbePreparationPortsCm.packet N n A fuel)
   Pair.cost tok 0
     (BitZGate.fuel ProbePreparationPortsCm.code tok 0 (ProbePreparationPortsCm.room N n A fuel))
@@ -835,11 +898,11 @@ end Stage3Geometry
 
 section Stage4Noise
 
-open MainCofinalNoiseMountCm (Tape planPort phasePort numberPort replace seedReplace)
+open MainCofinalNoiseMountCm (Tape planPort phasePort numberPort scratch flag replace seedReplace)
 open RetimedMainNoiseInstallCm (seedPort)
 open RetimedMainSigmaNumbersCm (printed)
-open private scratch flag unpackLink installerLink copied arm install clear from MainCofinalNoiseMountCm
-open private selected from MainCofinalTailNoiseMountCm
+open private unpackLink installerLink copied arm install clear from MainCofinalNoiseMountCm
+open MainCofinalTailNoiseMountCm (selected)
 local instance (priority := high) : DecidableEq Tape := MainCofinalNoiseMountCm.tapeEq
 
 /-- Explicit work of `MainCofinalTailNoiseMountCm.block`. -/
@@ -1121,20 +1184,20 @@ private theorem single_accepted_payload {N n : ℕ} (A : ℕ) {acc : Accepted n}
 
 /-- Uniform upper bound on the probe-book header and preparation bills for a
 single-slot archive whose serialized row fits in `W`. -/
-def σTableConst : ℕ :=
+@[expose] def σTableConst : ℕ :=
   width BitYSetup.degree + width BitYSetup.absent + width BitYSetup.form + width BitYSetup.metadata + 40
 
-def probeHdrCap (N n m A W : ℕ) : ℕ :=
+@[expose] def probeHdrCap (N n m A W : ℕ) : ℕ :=
   4 * N.size + 4 * m.size + 4 * A.size +
     4 * (4 * N.size + 8 * n.size + (W + 2) + 20) + σTableConst + 40
 
-def bookHeadCap (N n m A W : ℕ) : ℕ :=
+@[expose] def bookHeadCap (N n m A W : ℕ) : ℕ :=
   2 * probeHdrCap N n m A W + 4 * m.size + 20
 
-def mountInCap (N n A W : ℕ) : ℕ :=
+@[expose] def mountInCap (N n A W : ℕ) : ℕ :=
   4 * N.size + 4 * n.size + 4 * A.size + W + 20
 
-def sptInCap (N n m A W : ℕ) : ℕ :=
+@[expose] def sptInCap (N n m A W : ℕ) : ℕ :=
   4 * N.size + 4 * n.size + 4 * m.size + 4 * A.size + (W + 2) + 20
 
 def bookPrepCap (σ N n M m A D K W Q r : ℕ) (u : T) : ℕ :=
@@ -2138,7 +2201,7 @@ section MainResidentFeed
 open scoped Classical
 open CofinalMainResidentFeedCm (Main Tape bands readyWith loadJobs prepare inside)
 open private jobs scalePort scale copy arm clearJobs from CofinalMainResidentFeedCm
-open private flagPort from CofinalMainSignedContextCm
+open CofinalMainSignedContextCm (flagPort)
 
 /-- Explicit work of `CofinalMainResidentFeedCm.loadJobs`. -/
 def loadJobsPrice (p : CofinalAuxInputCm.Plan) : ℕ :=

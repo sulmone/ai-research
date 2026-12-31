@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkRadius
-import PhysicalAuxiliaryBaseCenter
-import FifthSourcePairCase
+module
+
+public import Wave3GBulkRadius
+public import PhysicalAuxiliaryBaseCenter
+public import FifthSourcePairCase
+import all PhysicalAuxiliaryBaseCenter
+import all FifthSourcePairCase
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkBase

@@ -1,11 +1,24 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateEarlyPreludeCm
-import CofinalNativeCoreCm
-import CofinalWideFirstCoreCm
-import CompactCandidateGuardBillCm
-import CompactCheckedEpilogueCm
-import CofinalClockedTransportCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPrivateEarlyPreludeCm
+public import CofinalNativeCoreCm
+public import CofinalWideFirstCoreCm
+public import CompactCandidateGuardBillCm
+public import CompactCheckedEpilogueCm
+public import CofinalClockedTransportCm
+public import Batteries.Tactic.OpenPrivate
+import all CompactCheckedEpilogueCm
+import all CofinalMainSignedSchedulerCm
+import all CofinalWinningDriverCm
+import all PrivateThenSetupCm
+import all RelaxedTerminalReaderCm
+import all CofinalClockedGuardCm
+import all CofinalNarrowWideStageCm
+import all CompactFactorReturnCm
+import all TerminalExitCm
+
+@[expose] public section
 
 /-! Lift an early private factor into the single native core. Its Main and
 recovery gates stay idle and the ordinary checked suffix validates the factor. -/
@@ -17,7 +30,8 @@ open ExpandedRadixRecoveryCm (drawSub overlay overlay_at)
 open CofinalWinningDriverCm (Tape Aux Main mainPort mainCompact inputPort)
 open CofinalMainSignedSchedulerCm (preludePort beforeMain)
 open CofinalPrivateEarlyPreludeCm (preludeBank privateBank compactAt)
-open private link idle from CofinalMainSignedSchedulerCm
+open CofinalMainSignedSchedulerCm (link)
+open private idle from CofinalMainSignedSchedulerCm
 open private publicOrPrivate from CofinalWinningDriverCm
 open private decoded_output from CompactCheckedEpilogueCm
 

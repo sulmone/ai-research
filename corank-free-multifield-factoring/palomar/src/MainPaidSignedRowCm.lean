@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainPaidFactorScanCm
-import InitialMainSignedReachedCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainPaidFactorScanCm
+public import InitialMainSignedReachedCm
+public import Batteries.Tactic.OpenPrivate
+public import CappedPrivateDescendantSlotCm
+import all CappedPrivateDescendantSlotCm
+import all InitialMainSignedReachedCm
+
+public section
 
 /-! Carry the actual prime-callback fare through the unchanged checked
 row and signed archive writers. -/
@@ -22,8 +29,8 @@ set_option maxHeartbeats 4200000
 variable {N : ℕ}
 
 namespace Slot
-open CappedPrivateDescendantSlotCm (input output verifyPrice commit_row)
-open private prepare commit prepare_run commit_other from CappedPrivateDescendantSlotCm
+open CappedPrivateDescendantSlotCm (input output verifyPrice commit commit_row)
+open private prepare prepare_run commit_other from CappedPrivateDescendantSlotCm
 
 def price (ctx field : T) (Q r C W fare i : ℕ) (row : Row N) (o : Outcome N Records) : ℕ :=
   Suspend.roundFee prepare (commit field) (input ctx i row) (FactorScan.input ctx row.factors)

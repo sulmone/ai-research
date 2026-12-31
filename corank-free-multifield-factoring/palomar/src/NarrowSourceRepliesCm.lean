@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSourceRepliesFencesCm
-import NarrowSourceRepliesPairCm
-import BulkMarkedRadixCm
+module
+
+public import NarrowSourceRepliesFencesCm
+public import NarrowSourceRepliesPairCm
+public import BulkMarkedRadixCm
+
+public section
 
 /-! Regroup the reached radix replies by consecutive label tickets.
 Each source contributes one reply, with a checked match for any hit. -/
@@ -26,10 +30,10 @@ private def select := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def lap := (select.subcall BulkMatchedSelectCm.block).seq NarrowSourceRepliesPairCm.block
 def block := lap.loop NarrowSourceRepliesPairCm.fencesAt
 
-def localReplies (w : ℕ) (es : List Entry) (start : ℕ) (r : Request) :=
+@[expose] def localReplies (w : ℕ) (es : List Entry) (start : ℕ) (r : Request) :=
   attach ((keys (labels r)).zipIdx start) (table w es)
 
-def replies (w : ℕ) (es : List Entry) (start : ℕ) (rs : List Request) :=
+@[expose] def replies (w : ℕ) (es : List Entry) (start : ℕ) (rs : List Request) :=
   attach ((keys (rs.flatMap labels)).zipIdx start) (table w es)
 
 theorem replies_cons (w : ℕ) (es : List Entry) (i : ℕ) (r : Request) (rs : List Request) :
@@ -72,12 +76,12 @@ structure Item where
   bulk : Option Archive
   tickets : ℕ
 
-def Item.reply (s : Item) := NarrowSourceRepliesPairCm.reply s.source.archive.tree (s.bulk.map Archive.tree)
-def Item.good (s : Item) : Prop := ∀ b ∈ s.bulk.toList, PairedBandShellCm.Match s.source b
-def Item.fee (w b : ℕ) (s : Item) :=
+@[expose] def Item.reply (s : Item) := NarrowSourceRepliesPairCm.reply s.source.archive.tree (s.bulk.map Archive.tree)
+@[expose] def Item.good (s : Item) : Prop := ∀ b ∈ s.bulk.toList, PairedBandShellCm.Match s.source b
+@[expose] def Item.fee (w b : ℕ) (s : Item) :=
   BulkMatchedSelectCm.fee w b s.tickets+1+NarrowSourceRepliesPairCm.fee w s.source.archive.tree (s.bulk.map Archive.tree)
 
-def exactHits (w : ℕ) (es : List Entry) : ℕ → List Item → Prop
+@[expose] def exactHits (w : ℕ) (es : List Entry) : ℕ → List Item → Prop
   | _,[]=>True
   | i,item::rest=>
     item.tickets=(localReplies w es i item.source).length ∧
@@ -85,9 +89,9 @@ def exactHits (w : ℕ) (es : List Entry) : ℕ → List Item → Prop
       (item.bulk=none ↔ localReplies w es i item.source=[]) ∧
       exactHits w es (lastTicket i item.source) rest
 
-def fee (w b : ℕ) (items : List Item) := (items.map (Item.fee w b)).sum+2*items.length+1
+@[expose] def fee (w b : ℕ) (items : List Item) := (items.map (Item.fee w b)).sum+2*items.length+1
 
-def archive (items : List Item) := batch Item.reply items
+@[expose] def archive (items : List Item) := batch Item.reply items
 
 theorem selected_match (w start : ℕ) (es : List Entry) (r : Request) :
     ∃ bulk : Option Archive,

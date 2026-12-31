@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ResidentRecipeQueueCm
-import BitTapeModMount
+module
+
+public import ResidentRecipeQueueCm
+public import BitTapeModMount
+import all BitTapeModMount
+
+public section
 
 /-! A single resident-recipe queue reads every input size and every family
 from its resident context in two streaming `Walk.block` passes:

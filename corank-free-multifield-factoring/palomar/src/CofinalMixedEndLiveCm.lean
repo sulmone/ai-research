@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMixedSourcesLiveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMixedSourcesLiveCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalMixedSourcesLiveCm
+import all CofinalWinningMixedCm
+public import CofinalWinningRecoveryBootCm
+
+@[expose] public section
 
 /-! Rebuild the final ordinal and parity layout from physically
 preserved cursor, stamp, archive and mixed callable inputs. -/
@@ -14,8 +21,9 @@ open CofinalWinningMixedCm (Full packetAt residentAt store)
 open CofinalMixedInstallExecCm (Tape Input archived booked bundled measured withContexts withRadix withScalar booted cleared withOrdinals)
 open CofinalMixedInstallBuffersCm (joinedView joined_exact write away at_write)
 open CofinalMixedInstallJunctionsCm (call_exact call_aside context_exact contextView bootView residentView ordinalInput ordinalResult)
-open private pairAt callAt contextLink contextPort bootLink bootPort joinedPort from CofinalWinningMixedCm
-open private publicAt from CofinalWinningRecoveryBootCm
+open CofinalWinningMixedCm (pairAt callAt joinedPort)
+open private contextLink contextPort bootLink bootPort from CofinalWinningMixedCm
+open CofinalWinningRecoveryBootCm (publicAt)
 open private measured_aside from CofinalMixedSourcesLiveCm
 
 set_option autoImplicit false

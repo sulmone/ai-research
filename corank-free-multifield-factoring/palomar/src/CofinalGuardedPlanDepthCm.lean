@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalGuardedIdealFloorCm
-import CofinalIdealPrivatePrefixCm
-import CofinalPublicWinningTailCm
+module
+
+public import CofinalGuardedIdealFloorCm
+public import CofinalIdealPrivatePrefixCm
+public import CofinalPublicWinningTailCm
+
+@[expose] public section
 
 /-! A quota guard truncates the fixed reader. -/
 noncomputable section

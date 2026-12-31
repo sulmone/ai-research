@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GTripleMass
-import Wave3GProjectedRows
+module
+
+public import Wave3GTripleMass
+public import Wave3GProjectedRows
+import all Wave3GTripleMass
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GTriplePlane

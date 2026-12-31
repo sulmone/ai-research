@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RationalPeelingPlanCm
+module
+
+public import RationalPeelingPlanCm
+
+@[expose] public section
 
 namespace PeelingSubdivisionCm
 

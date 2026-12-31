@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowReachedGroupBillsCm
-import NarrowScheduledCapsCm
-import CofinalOddNarrowCostCm
-import CofinalFixedIndexClosureCm
-import ScheduledNativeClockCm
+module
+
+public import NarrowReachedGroupBillsCm
+public import NarrowScheduledCapsCm
+public import CofinalOddNarrowCostCm
+public import CofinalFixedIndexClosureCm
+public import ScheduledNativeClockCm
+
+@[expose] public section
 
 /-! Combine the source rational budget, both bulk census passes, the
 source and shared-bulk retained charges, and measured native overhead.

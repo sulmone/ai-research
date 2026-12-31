@@ -1,10 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOversampleConditionalAssemblyCm
-import CofinalOversamplePointwiseCoverageCm
-import CofinalOversampleMainTrimCm
-import CofinalOddNarrowRunCm
-import CofinalPrivateOversampleAdmissionCm
-import CofinalGuardedIdealCRTCm
+module
+
+public import CofinalOversampleConditionalAssemblyCm
+public import CofinalOversamplePointwiseCoverageCm
+public import CofinalOversampleMainTrimCm
+public import CofinalOddNarrowRunCm
+public import CofinalPrivateOversampleAdmissionCm
+public import CofinalGuardedIdealCRTCm
+
+@[expose] public section
 
 /-! Install the reached phase failure events and oversampled chronological
 admission event (`CofinalPrivateOversampleAdmissionCm.admitted`) in the

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideReachedTwoTailCm
-import LateAuxiliaryRates
-import RetimedWideMarkNormalizationCm
+module
+
+public import RetimedWideReachedTwoTailCm
+public import LateAuxiliaryRates
+public import RetimedWideMarkNormalizationCm
+import all LateAuxiliaryRates
+import all LateAuxiliaryMarkNormalization
+
+@[expose] public section
 
 /-! Direct failure of a reached internal row under its physical
 root mark. It includes both rational tests and the two-sided ordinary

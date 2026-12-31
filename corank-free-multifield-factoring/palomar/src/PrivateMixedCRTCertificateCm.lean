@@ -1,8 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedSelectedParityCm
-import PrivateMixedRowOrderCm
-import ReachedCRTCompactCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedSelectedParityCm
+public import PrivateMixedRowOrderCm
+public import ReachedCRTCompactCm
+public import Batteries.Tactic.OpenPrivate
+public import ReachedSignedEndpointCm
+import all ReachedSignedEndpointCm
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
+
+public section
 
 /-! A validated reply on the actual private-only matrix selects the
 same chronological raw slots as the reached signed recovery. -/
@@ -27,14 +35,14 @@ variable {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
 
 abbrev Inventory := List (Ready (N:=u*v) c field report limit)
 
-def table (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit)) :=
+@[expose] def table (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit)) :=
   rows (rs.map Ready.expanded)
 
 omit [Fact (2<u)] [Fact (2<v)] in
-private theorem table_length (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit)) :
+theorem table_length (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit)) :
     (table rs).length = rs.length := by simp [table,rows]
 
-def view (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit))
+@[expose] def view (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit))
     (i : Fin (table rs).length) := rs.get (Fin.cast (table_length rs) i)
 
 theorem certificate (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit))

@@ -1,5 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenPhysical
+module
+
+public import Wave3GPrivateTenPhysical
+import all Wave3GPrivateTenWindows
+import all Wave3GPrivateTenBoxes
+import all Wave3GPrivateTenCutoffs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenCentered

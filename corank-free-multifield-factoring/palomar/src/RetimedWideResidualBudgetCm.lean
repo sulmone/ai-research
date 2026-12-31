@@ -1,9 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWidePositivePairCm
-import RetimedWideProxyPointCm
-import RetimedWideCompletedDebtCm
-import RetimedWideProxyVarianceCm
-import RetimedWideWeightedSquareCm
+module
+
+public import RetimedWidePositivePairCm
+public import RetimedWideProxyPointCm
+public import RetimedWideCompletedDebtCm
+public import RetimedWideProxyVarianceCm
+public import RetimedWideWeightedSquareCm
+
+@[expose] public section
 
 /-! The completed ordinary-hit sum minus the reached radial proxy.
 The close-pair term keeps the actual smooth-reference weights. -/

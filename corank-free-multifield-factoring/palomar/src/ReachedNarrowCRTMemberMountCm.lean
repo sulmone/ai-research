@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTLiveReceiptCm
-import ReachedCRTAdaptiveCompactCm
-import ReachedNarrowCRTCommonMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTLiveReceiptCm
+public import ReachedCRTAdaptiveCompactCm
+public import ReachedNarrowCRTCommonMountCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateMixedErasureDriverCm
+
+public section
 
 /-! Deposit a member from the already reached solver and recovery tail.
 The live private scalar remains in its native recovery seed port. -/
@@ -23,7 +28,7 @@ open KalaiCompositeRow (Classes)
 open KalaiCompositeHalving RamifiedTranslation
 open Wave3GCRTEndpointCertificate (Fibre)
 open PrivateChronological (canonPair)
-open private start from PrivateMixedErasureDriverCm
+open PrivateMixedErasureDriverCm (start)
 open scoped Classical
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ variable {N k : ℕ} [NeZero N] {F : Family N k} {f : T} {big : 1<N}
 variable {l : Ledger N} {p : PrivateMixedRationalTailCm.Caps}
 variable {slots : List (ResidentRecipeQueueCm.Source N k F f)}
 
-def Wire.input (w : Wire F f big l p slots) (seed : ZMod N) (q : ℕ) : Store Tape Cell :=
+@[expose] def Wire.input (w : Wire F f big l p slots) (seed : ZMod N) (q : ℕ) : Store Tape Cell :=
   let s := PrivateMixedLiveEchoCm.waiting p w.scratch seed slots
   let driver := start l s q (fun _ => []) (fun _ => [])
   ReachedNarrowCertificatesCm.place w.band w.mask w.requests w.wide w.firstMiss [] [] driver

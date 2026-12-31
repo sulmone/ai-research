@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AcceptedProposalAccessCm
-import MixedFamilyReadyCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import AcceptedProposalAccessCm
+public import MixedFamilyReadyCm
+public import Batteries.Tactic.OpenPrivate
+import all AcceptedProposalAccessCm
+
+public section
 
 /-! Build four callable accessors from the physical accepted catalogue
 and its original coefficient initializer. Probe calls are mounted later. -/
@@ -25,7 +30,7 @@ set_option maxRecDepth 34000
 set_option maxHeartbeats 5300000
 set_option synthInstance.maxSize 100000
 
-def model {N n m : ℕ} (P : FieldSlot m→Proposal N n) (sample : LateUniformProbeFamily.Tuple P) :
+@[expose] def model {N n m : ℕ} (P : FieldSlot m→Proposal N n) (sample : LateUniformProbeFamily.Tuple P) :
     Family N m where
   level := fun _=>n
   proposal := P
@@ -37,7 +42,7 @@ private def metadata : T := .app .outer .arg
 private def badBody : T := metadata.fst
 private def countBody : T := metadata.snd.snd.snd.snd.fst
 
-def input (N n : ℕ) (rows init : T) := T.pair (num N) (.pair (num n) (.pair rows init))
+@[expose] def input (N n : ℕ) (rows init : T) := T.pair (num N) (.pair (num n) (.pair rows init))
 def output (N n : ℕ) (rows init : T) :=
   T.pair (SharedProbeTablesCm.degrees N n rows)
     (.pair (AcceptedProposalAccessCm.accessor N n rows init)

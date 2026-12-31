@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PlannedPrivateEntryCm
-import ScheduledPrivateDivisorReturnCm
+module
+
+public import PlannedPrivateEntryCm
+public import ScheduledPrivateDivisorReturnCm
+
+public section
 
 /-! Read the real private outcome before starting later work. A reached
 divisor or an exhausted array returns through the same Compact ports. -/
@@ -15,10 +19,10 @@ abbrev Collector := ScheduledPrivateTraceCm.Tape
 set_option maxRecDepth 30000
 set_option maxHeartbeats 5300000
 
-def publicAt (i : Compact.Stack) : Tape := .inl (.inr i)
-def slotAt (i : Collector) : Tape := .inl (.inl (.inl (.inr (.inr i))))
+@[expose] def publicAt (i : Compact.Stack) : Tape := .inl (.inr i)
+@[expose] def slotAt (i : Collector) : Tape := .inl (.inl (.inl (.inr (.inr i))))
 
-private def factorLink : Link ScheduledPrivateDivisorReturnCm.Tape Tape where
+@[expose] def factorLink : Link ScheduledPrivateDivisorReturnCm.Tape Tape where
   toSlot | .inl i => some (publicAt i) | .inr j => some (slotAt j)
   fromSlot
     | .inl (.inr i) => some (.inl i)
@@ -28,9 +32,9 @@ private def factorLink : Link ScheduledPrivateDivisorReturnCm.Tape Tape where
   backward := by
     rintro ((((a | (b | c)) | d) | i) | j) t h <;> cases h <;> rfl
 
-def found (v : View Tape Cell) := v (.inl (.inl PrivateStationMountCm.slotPort)) == some (.bit false)
+@[expose] def found (v : View Tape Cell) := v (.inl (.inl PrivateStationMountCm.slotPort)) == some (.bit false)
 
-private def keep : Tape → Bool
+@[expose] def keep : Tape → Bool
   | .inl (.inr .x) => true
   | .inl (.inr _) => false
   | _ => true
@@ -41,7 +45,7 @@ private def stamp (_ : View Tape Cell) : Tape → Cmd Cell
 
 def reject := (Sweep.program keep).seq (Order.Control.one stamp)
 
-def rejectBank (m : Store Tape Cell) : Store Tape Cell
+@[expose] def rejectBank (m : Store Tape Cell) : Store Tape Cell
   | .inl (.inr .x) => m (publicAt .x)
   | .inl (.inr .flag) => [.bit false]
   | .inl (.inr _) => []

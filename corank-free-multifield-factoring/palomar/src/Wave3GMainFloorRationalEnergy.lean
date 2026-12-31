@@ -21,8 +21,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
-import MainInternalRationalCells
-import Wave3GMainFloorRational
+module
+
+public import MainInternalRationalCells
+public import Wave3GMainFloorRational
+import all MainInternalRationalCells
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorRationalEnergy

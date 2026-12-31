@@ -1,5 +1,9 @@
-import RetimedMainTagCm
-import RetimedMainTableCm
+module
+
+public import RetimedMainTagCm
+public import RetimedMainTableCm
+
+@[expose] public section
 
 /-! Connect the mounted ten-tag root and the finite same-field level table
 to the original private stack's dispatch port. -/

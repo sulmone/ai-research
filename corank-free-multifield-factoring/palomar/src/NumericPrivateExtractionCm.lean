@@ -1,9 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePlanLawCm
-import NumericPrivateClassCm
-import LiteralIntervalRetry
-import PrivatePlanInputCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivatePlanLawCm
+public import NumericPrivateClassCm
+public import LiteralIntervalRetry
+public import PrivatePlanInputCm
+public import Batteries.Tactic.OpenPrivate
+import all LiteralIntervalRetry
+import all NumericFullPrivateTraceCm
+
+@[expose] public section
 
 /-! Extract the actual chronological private visits from an accepted
 numerical plan word, with the concrete margin required by the sampler. -/

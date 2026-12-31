@@ -1,5 +1,9 @@
-import MainSettledFieldCm
-import RetimedMainWidthCm
+module
+
+public import MainSettledFieldCm
+public import RetimedMainWidthCm
+
+public section
 
 /-! One accessor for the Main slot specializes the original basis
 closure at the reached Q,r and rebuilds the field guard from the
@@ -22,32 +26,32 @@ set_option autoImplicit false
 set_option maxRecDepth 27000
 set_option maxHeartbeats 3200000
 
-def options (k : ℕ) (numeric : T) := T.pair (num k) numeric
+@[expose] def options (k : ℕ) (numeric : T) := T.pair (num k) numeric
 
-def carry (data numeric probes : T) : T :=
+@[expose] def carry (data numeric probes : T) : T :=
   .pair (.pair .nil (.pair .nil .nil)) (.pair data (.pair numeric probes))
 
-def accessor : T := .pair T.arg.snd.fst .nil
+@[expose] def accessor : T := .pair T.arg.snd.fst .nil
 
-def coordinates : T :=
+@[expose] def coordinates : T :=
   .pair (T.arg.snd.fst.snd.fst.mk T.arg.snd.fst.snd.snd.fst) .nil
 
-def readerInput (N n k : ℕ) (seed selected probes numeric : T) : T :=
+@[expose] def readerInput (N n k : ℕ) (seed selected probes numeric : T) : T :=
   MainSettledFieldCm.packet N n (options k numeric) seed selected probes
 
 variable {N n k A D K B : ℕ} {leaf : Accepted n} {selected seed base middle : T}
 
-def source (N : ℕ) (leaf : Accepted n) (base : T) (K B : ℕ)
+@[expose] def source (N : ℕ) (leaf : Accepted n) (base : T) (K B : ℕ)
     (read : ∀ i, Call base (num i.val) (integer (baseForm N n leaf.Q leaf.r i)) K)
     (bounded : ∀ i, (BitYSetup.Field.Guard.read leaf.coefficients i).natAbs.size ≤ B) : Input :=
   ⟨1,n,leaf.Q,leaf.r,baseForm N n leaf.Q leaf.r,base,leaf.coefficients,K,max B (formBits N n leaf.Q leaf.r),
     by decide, read, (fun i => (base_bound N n leaf.Q leaf.r i).trans (le_max_right _ _)),
     (fun i => (bounded i).trans (le_max_left _ _))⟩
 
-def discriminant (N : ℕ) (leaf : Accepted n) :=
+@[expose] def discriminant (N : ℕ) (leaf : Accepted n) :=
   (BitIntegerProbeCursor.numbers N n leaf.field (width N)).bad
 
-def setting (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (s : Input)
+@[expose] def setting (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (s : Input)
     (bad : ℤ) (numeric probes : T) : Setting k N :=
   let a : Setting k N := ⟨rh, grh, s, bad, .nil⟩
   {a with key := carry a.data numeric probes}
@@ -94,7 +98,7 @@ private def body : T :=
 def program : T := .pair body .nil
 def block := TreeIO.body program
 
-def fee (N n k A D K B : ℕ) :=
+@[expose] def fee (N n k A D K B : ℕ) :=
   A + D + (N.size+2)^BitYSeed.exp widthFast +
     (N.size+n+(width N).size+B+K+2)^BitYMetadata.exponent + openFee k N + 235
 

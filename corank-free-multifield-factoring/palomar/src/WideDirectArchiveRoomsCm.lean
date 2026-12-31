@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideSignedFormatterWidthCm
-import WideDirectDescentCm
+module
+
+public import WideSignedFormatterWidthCm
+public import WideDirectDescentCm
+
+@[expose] public section
 
 /-! Every reached archive item has the required physical export room
 from the same raw descent and queue ordinal bounds. -/

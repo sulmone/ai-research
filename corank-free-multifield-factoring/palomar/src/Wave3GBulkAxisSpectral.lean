@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConditionedPrice
-import Wave3GAncestorCofactor
-import Wave3GProjectedEndpoint
-import AuxiliaryFieldGeometry
+module
+
+public import Wave3GConditionedPrice
+public import Wave3GAncestorCofactor
+public import Wave3GProjectedEndpoint
+public import AuxiliaryFieldGeometry
+import all AuxiliaryFieldGeometry
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkAxisSpectral

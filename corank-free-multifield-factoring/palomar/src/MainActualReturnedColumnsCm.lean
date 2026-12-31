@@ -1,5 +1,9 @@
-import MainHybridRunCm
-import MainHybridReturnedNormCm
+module
+
+public import MainHybridRunCm
+public import MainHybridReturnedNormCm
+
+@[expose] public section
 
 /-! A single reached Main run returns its physical word and cancels
 its high good ideal and norm columns on the original resident field. -/

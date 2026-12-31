@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import DescendantExpandedSparseCm
+module
+
+public import DescendantExpandedSparseCm
+import all SuccessfulDescendantMaskCm
+
+@[expose] public section
 
 /-! The reached expanded private prefix follows the same ordered mask
 whose measured count drives the sparse solver. -/

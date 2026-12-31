@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddCertificateCommitCm
+module
+
+public import NarrowOddCertificateCommitCm
+import all NarrowOddHitSelectCm
+import all NarrowOddCertificateCommitCm
+
+public section
 
 /-! Keep the measured need beside the reached source throughout the
 chronological hit scan. The certificate count test consumes the exact
@@ -19,10 +25,10 @@ set_option autoImplicit false
 set_option maxRecDepth 39000
 set_option maxHeartbeats 8200000
 
-def header (source : Archive) (wanted : ℕ) (s : Context) : T :=
+@[expose] def header (source : Archive) (wanted : ℕ) (s : Context) : T :=
   .pair source.tree (.pair (num wanted) s.tree)
 
-def start (s : Request) : Context := ⟨(initial s).need,0⟩
+@[expose] def start (s : Request) : Context := ⟨(initial s).need,0⟩
 
 private def installBody : T :=
   let sender := T.outer.fst.snd
@@ -35,7 +41,7 @@ private def initBody : T :=
 
 def initProgram : T := .pair initBody .nil
 
-def initVisits (s : Request) (W : ℕ) := NarrowOddSourceNeedCm.visits s W+50
+@[expose] def initVisits (s : Request) (W : ℕ) := NarrowOddSourceNeedCm.visits s W+50
 
 theorem initialized (s : Request) (W : ℕ) (fits : ∀ e∈terms s,e.1.size≤W) :
     Call initProgram (input s)
@@ -64,7 +70,7 @@ private def scanBody : T :=
 
 def scanProgram : T := .pair scanBody .nil
 
-def scanVisits (v : Visit) := NarrowOddHitSelectCm.visits v+60
+@[expose] def scanVisits (v : Visit) := NarrowOddHitSelectCm.visits v+60
 
 theorem matched (source : Archive) (wanted : ℕ) (v : Visit) :
     Call scanProgram (.pair v.source.tree (header source wanted v.before))
@@ -86,7 +92,7 @@ theorem matched (source : Archive) (wanted : ℕ) (v : Visit) :
     ((reply.left.left.mk (saved.left.mk (saved.right.left.mk reply.left.right))).mk reply.right)).mono
     (by unfold scanVisits; omega)
 
-def ScanFits (M : ℕ) (source : Archive) (wanted : ℕ) : Context → List Archive → Prop
+@[expose] def ScanFits (M : ℕ) (source : Archive) (wanted : ℕ) : Context → List Archive → Prop
   | _,[] => True
   | s,a::tail =>
     scanVisits ⟨a,s⟩≤M ∧ width a.tree≤M ∧ width (header source wanted s)≤M ∧
@@ -146,9 +152,9 @@ private theorem evaluated (source : List Cell) {p before after : T} {calls : ℕ
       cases i <;> first | rfl | cases h)
   exact a.seq b
 
-def chosen (s : Request) (hits : List Archive) := keepList (start s) hits
-def found (s : Request) (hits : List Archive) := (final (start s) hits).count
-def wanted (s : Request) := (initial s).count
+@[expose] def chosen (s : Request) (hits : List Archive) := keepList (start s) hits
+@[expose] def found (s : Request) (hits : List Archive) := (final (start s) hits).count
+@[expose] def wanted (s : Request) := (initial s).count
 
 def block := ((evaluate initProgram).seq (Walk.block scanProgram)).seq
   ((evaluate prepareProgram).seq NarrowOddCertificateCommitCm.block)

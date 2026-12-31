@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteTapeOpeningCm
-import PrivateThenSetupCm
-import GroupedAuxAfterMainCm
-import CofinalGroupedAndWideCm
+module
+
+public import Wave3GConcreteTapeOpeningCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+
+@[expose] public section
 
 /-! Concrete port-alignment helpers for Stage 1 opening (`PrivateThenSetupCm.ready`
 and `PrivateThenSetupCm.setup_input`). -/

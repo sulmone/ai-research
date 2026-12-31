@@ -1,8 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NewestPublicFrameCm
-import CorrectedBandAllLabelsCm
-import PrivateCompletionDictionaryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NewestPublicFrameCm
+public import CorrectedBandAllLabelsCm
+public import PrivateCompletionDictionaryCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateRowChronologyCm
+import all PrivateRowChronologyCm
+import all CompactIndexedSourceScanCm
+import all CompactSourceTemplateCm
+
+public section
 
 /-! Record the original numerical target together with the genuinely
 accepted divided archive. Read only the newly appended public frame,
@@ -22,10 +30,10 @@ open private transfer transferExec finish from PrivateRowChronologyCm
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 30000
 
-def certificate (w : Window) (r : Request) : Certificate := (w.prime, r.archive.tree)
+@[expose] def certificate (w : Window) (r : Request) : Certificate := (w.prime, r.archive.tree)
 
 theorem occurrence (w : Window) (r : Request) :
-    (PrivateCompletionDictionaryCm.record (certificate w r)).right.left.left = num r.archive.field := rfl
+    (PrivateCompletionDictionaryCm.record (certificate w r)).right.left.left = num r.archive.field := by rfl
 
 /-- The certificate identifies a reached band witness. Completion of
 the archive's remaining algebraic and rational descendants is separate. -/

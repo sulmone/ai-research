@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import HistoryDemandSurveyCm
-import ScheduledPrivateDivisorReturnCm
+module
+
+public import HistoryDemandSurveyCm
+public import ScheduledPrivateDivisorReturnCm
+
+public section
 
 /-! Scan the actual numbered Main outcome frames for the first proper
 factor, retaining a packet accepted by the existing Compact return. -/
@@ -18,13 +22,13 @@ set_option maxHeartbeats 3200000
 
 abbrev Proper (N : ℕ) := {d : ℕ // 1<d ∧ d<N ∧ d∣N}
 
-def pick {N : ℕ} (r : Record N) : Option (Proper N) :=
+@[expose] def pick {N : ℕ} (r : Record N) : Option (Proper N) :=
   match r.2 with
   | .factor d h => some ⟨d,h⟩
   | _ => none
 
-def first {N : ℕ} (rs : List (Record N)) := rs.findSome? pick
-def saved {N : ℕ} (d : Option (Proper N)) : T := d.elim .nil (fun k => discovered .nil k.val)
+@[expose] def first {N : ℕ} (rs : List (Record N)) := rs.findSome? pick
+@[expose] def saved {N : ℕ} (d : Option (Proper N)) : T := d.elim .nil (fun k => discovered .nil k.val)
 
 private def outcome := T.arg.fst.fst.snd
 private def tag := outcome.fst
@@ -68,7 +72,7 @@ theorem counted {N : ℕ} (lo hi : ℕ) (r : Record N) (old : Option (Proper N))
     have next := x.right.yes (a:=fresh) x.right
     exact ((Within.literal.mk next).mk Within.literal).mono (by decide)
 
-def Fits {N : ℕ} (lo hi M : ℕ) (rs : List (Record N)) :=
+@[expose] def Fits {N : ℕ} (lo hi M : ℕ) (rs : List (Record N)) :=
   45≤M ∧ ∀ r∈rs, width (mainFrame lo hi r)≤M ∧ width (saved (pick r))≤M
 
 private theorem rounds {N : ℕ} (lo hi M : ℕ) (rs : List (Record N)) (old : Option (Proper N))

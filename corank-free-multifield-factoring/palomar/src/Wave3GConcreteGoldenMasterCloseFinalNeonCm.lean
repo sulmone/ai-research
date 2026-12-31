@@ -1,8 +1,42 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenMasterCloseFinalNeonSec12Cm
-import Batteries.Tactic.OpenPrivate
+module
 
-set_option maxHeartbeats 4000000
+public import Wave3GConcreteGoldenMasterCloseFinalNeonSec12Cm
+public import Batteries.Tactic.OpenPrivate
+public import ReachedSignedEvaluatorCm
+public import CappedPrivateDescendantWalkCm
+import all CappedPrivateDescendantWalkCm
+public import BandLowerDependenciesCm
+import all BandLowerDependenciesCm
+public import ExpandedSignedParityCm
+import all ExpandedSignedParityCm
+public import MainTerminalSurveyFormatCm
+import all MainTerminalSurveyFormatCm
+public import FreshAuxAfterMainCm
+public import Wave3GConcreteMainSetupBoundsCm
+import all Wave3GConcreteMainSetupBoundsCm
+public import NativeProbeMetadata
+import all NativeProbeMetadata
+public import Wave3GConcreteGoldenStage1Cm
+import all Wave3GConcreteGoldenStage1Cm
+public import Wave3GConcreteGoldenStage1LiteralCm
+import all Wave3GConcreteGoldenStage1LiteralCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all ResidentAcceptedFamilyCm
+import all Wave3GConcreteGoldenStage2ReadyCm
+import all Wave3GConcreteGoldenMasterCloseCm
+import all MixedFamilyRouteCm
+import all CofinalCRTResidentContextsCm
+import all CompactSourceTemplateCm
+import all Wave3GConcreteGoldenStage2ReadyBaseCm
+
+public section
+
+set_option maxHeartbeats 12000000
 set_option linter.style.haveILetI false
 
 /-! Final end-to-end conditional Coppersmith closure:
@@ -13,7 +47,7 @@ proves `stage34_concrete_inst_full`, `subdivided_ideal_floor_data`, and
 noncomputable section
 namespace Wave3GConcreteGoldenMasterCloseFinalNeonCm
 
-open private metadata from ReachedSignedEvaluatorCm
+open ReachedSignedEvaluatorCm (metadata)
 open private tick from CappedPrivateDescendantWalkCm
 open private rowFee from BandLowerDependenciesCm
 
@@ -165,21 +199,21 @@ open Wave3GConcreteGoldenMasterCloseFinalMidCm
 open Wave3GConcreteGoldenMasterCloseFinalNeonSec12Cm
 open Wave3GConcreteGoldenSingleBandWorkBaseCm (width_left_le width_right_le)
 
-open private keyFee labelWidth from ExpandedSignedParityCm
+open ExpandedSignedParityCm (keyFee)
+open private labelWidth from ExpandedSignedParityCm
 open private frameFast from MainTerminalSurveyFormatCm
-open private restore from FreshAuxAfterMainCm
+open FreshAuxAfterMainCm (restore)
 open private pair_width_rate num_width_rate from Wave3GConcreteMainSetupBoundsCm
 open private printed_H_bound bits_of_bound from NativeProbeMetadata
 open private stage1_main_budgets_auto stage1_grp_budgets_auto stage1_wide_budgets_auto
   from Wave3GConcreteGoldenStage1Cm
 open private st1_main_lit_bundle st1_grp_lit_bundle st1_wide_lit_bundle
   from Wave3GConcreteGoldenStage1LiteralCm
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 
 open scoped Classical
 
@@ -681,7 +715,7 @@ theorem wideItem_raw_rule_room_le {N : ℕ}
 /-- Deterministic `Rate 0` upper bound on `stage2FrameCap` depending ONLY on
 `(column, privateRates, margin, kClock, N)` (so `oddNarrowTotalParamsOf_rate` and
 `bandItemsCap_rate` apply directly without pointwise monotonicity!). -/
-def stage2MCap (column privateRates : Parameters) (margin : ℚ) (kClock N : ℕ) : ℕ :=
+@[expose] def stage2MCap (column privateRates : Parameters) (margin : ℚ) (kClock N : ℕ) : ℕ :=
   if h : 0 < N then
     stage2FrameCap N (stage2ConcreteW column privateRates margin kClock N h)
       (stage2ArchWCap N)
@@ -740,7 +774,7 @@ theorem stage2MCap_rate0 {X : ℕ → Type}
   · exact Nat.zero_le _
 
 /-- `Rate 0` bound on `HistoryDemandSurveyCm.mainFrame` across BOTH `mainRecs` and `wideRecs`! -/
-def stage23MainAllFrameWCap (column privateRates : Parameters) (margin : ℚ) (kClock : ℕ)
+@[expose] def stage23MainAllFrameWCap (column privateRates : Parameters) (margin : ℚ) (kClock : ℕ)
     (wideWordCap : ℕ → ℕ) (N : ℕ) : ℕ :=
   stage2MCap column privateRates margin kClock N +
     (wideWordCap N + 1) * (wideWordCap N + 1) *
@@ -773,7 +807,7 @@ theorem oddNarrowItemArchFrame_rate0 {X : ℕ → Type}
 /-- Bundled witness at `N` for `stage1234_fibre_bill_fits_publicBudget_eventual`!
 Carries the exact Stage 1–4 objects of a fibre replay (matching `ConcreteFibreReplayDataFixedSplit`)
 together with the elementary structural caps proved deterministically during replay. -/
-def encBookSlotW (N : ℕ) : ℕ :=
+@[expose] def encBookSlotW (N : ℕ) : ℕ :=
   width BitTape.Probe.Cache.dispatch +
     (N.size ^ 8 * (width BitTape.Probe.Cache.dispatch + (8 * ((20 * N.size ^ 6) ^ 8 + 1) + 30) + 6) + 1) +
     (6 + width BitTape.Probe.Cache.choose + 20)
@@ -1212,7 +1246,7 @@ structure FibreBillWitnessCore
       ((setupOut.groupedPool.aTailGrp.length + 3).size + (16 * atomW + 60) + probeCntCap +
         probeCntCap * probePrimeSzCap + 3) ^ MainTerminalCharacterCm.selectedOutExp +
       ((16 * atomW + 60) + (setupOut.groupedPool.aTailGrp.length + 3).size + probeCntCap + 3) ^
-        BitYSeed.exp frameFast +
+        Wave3GConcreteGoldenMasterCloseWorkCm.mainFrameFastExp +
       525 * maxExpFinal.size + 220 ∧
     (∀ r ∈ ref.records,
       r.expanded.terms.length ≤
@@ -1233,11 +1267,11 @@ structure FibreBillWitness
       wFirst wGrouped wPrelude wFeed wideWordCap where
   huv : u * v = N
 
-instance {rh grh target g room column privateRates z margin kClock wFirst wGrouped wPrelude wFeed wideWordCap N}
+@[expose] instance {rh grh target g room column privateRates z margin kClock wFirst wGrouped wPrelude wFeed wideWordCap N}
     (w : FibreBillWitness rh grh (target := target) (g := g) room column privateRates z margin kClock
       wFirst wGrouped wPrelude wFeed wideWordCap N) : Fact (2 < w.u) := w.hu
 
-instance {rh grh target g room column privateRates z margin kClock wFirst wGrouped wPrelude wFeed wideWordCap N}
+@[expose] instance {rh grh target g room column privateRates z margin kClock wFirst wGrouped wPrelude wFeed wideWordCap N}
     (w : FibreBillWitness rh grh (target := target) (g := g) room column privateRates z margin kClock
       wFirst wGrouped wPrelude wFeed wideWordCap N) : Fact (2 < w.v) := w.hv
 
@@ -2234,6 +2268,7 @@ private theorem fibreBill_stage3_rates
   exact ⟨hWideValR, hScan1R, hMirR, hInstR, hNarR, hScan2R, hmGrpR, hRowsGrpLenR, hUCapR,
     hWideItemsLenR, hMainWideLenR, hWideRawCapR⟩
 
+set_option maxHeartbeats 32000000 in
 /-- Helper 3c: Stage-4 pre-driver rates (`wideFirstMixedWorkBound src firstCap mixCap`,
 `resumeCopyWorkCap dT rowCount accCount`, plus `body` width `Rate η` and `dT` items `Rate b`)! -/
 private theorem fibreBill_stage4_preDriver_rates
@@ -3427,7 +3462,7 @@ private theorem fibreBill_stage4_preDriver_rates
         let aE := projectedPayload (maN N w).outs (maN N w).rows
         let bE := projectedPayload (wiN N w).outs (wiN N w).rows
         let cE := projectedPayload (naN N w).outs (naN N w).rows
-        let cpE := (project_call_exact (naN N w).typed (naN N w).fit).2.2
+        let cpE := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows ((naN N w)))
         width (snapshotInput (snapN N w) (maN N w) (wiN N w) (naN N w) aE bE cE cpE).resident.mixed.counts) := by
       let Ccnt := width (CofinalCRTResidentContextsCm.counts .nil) + 10
       refine (hBodyW.add ((c Ccnt).widen hη)).mono (Eventually.of_forall fun N w => ?_)
@@ -3451,7 +3486,7 @@ private theorem fibreBill_stage4_preDriver_rates
         let aE := projectedPayload (maN N w).outs (maN N w).rows
         let bE := projectedPayload (wiN N w).outs (wiN N w).rows
         let cE := projectedPayload (naN N w).outs (naN N w).rows
-        let cpE := (project_call_exact (naN N w).typed (naN N w).fit).2.2
+        let cpE := (Wave3GConcreteGoldenStage4ExecPackCm.project_call_acceptedRows ((naN N w)))
         width (snapshotInput (snapN N w) (maN N w) (wiN N w) (naN N w) aE bE cE cpE).packet) := by
       let Cpkt := width (CofinalCRTResidentContextsCm.output 0 0 0 .nil) + 80
       refine ((((c 4).left hBodyW).add ((((c 20).left bits).add ((c 8).left hAccLenR.size)).widen hη)).add
@@ -3556,7 +3591,7 @@ private theorem fibreBill_stage4_preDriver_rates
         dsimp only; omega)
   exact ⟨hWideFirstMixR, hCopyR, hItemsCapR, hBodyW, hMergedBookW, hNarArchR, hNarFrmR⟩
 
-set_option maxHeartbeats 6000000 in
+set_option maxHeartbeats 32000000 in
 /-- Helper 3d: Stage-4 `driverWorkCap` has `Rate (2 * B privateRates + z / 2)` on `FibreBillWitness`! -/
 private theorem fibreBill_stage4_driver_rate
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
@@ -4572,7 +4607,7 @@ private theorem fibreBill_stage4_driver_rate
         (hProbeCntR.left hProbePrimeSzR)).add (c 3)).pow _
     have hFrmPow : Rate 0 (fun N (w : X N) =>
         ((16 * atomWC N w + 60) + (w.setupOut.groupedPool.aTailGrp.length + 3).size + N.size ^ 8 + 3) ^
-          BitYSeed.exp frameFast) :=
+          Wave3GConcreteGoldenMasterCloseWorkCm.mainFrameFastExp) :=
       ((((((c 16).left hAtomWR).add (c 60)).add hm3SzR).add hProbeCntR).add (c 3)).pow _
     refine (((((hAccR.add (((c 15).left hm3SzR).widen hη)).add (hSelPow.widen hη)).add
       (hFrmPow.widen hη)).add (((c 525).left hMaxExpR.size).widen hη)).add ((c 220).widen hη)).mono

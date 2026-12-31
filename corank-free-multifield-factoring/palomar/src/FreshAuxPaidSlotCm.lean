@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshAuxUnitDebitCm
-import Wave3GAuxSourcePopulation
-import Batteries.Tactic.OpenPrivate
+module
+
+public import FreshAuxUnitDebitCm
+public import Wave3GAuxSourcePopulation
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GAuxSourcePopulation
+
+@[expose] public section
 
 /-! Pay the address exhaustion and modulus guard against the ideal
 auxiliary hit floor. -/

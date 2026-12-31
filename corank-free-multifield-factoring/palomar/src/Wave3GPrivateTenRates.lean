@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenCutoffs
+module
+
+public import Wave3GPrivateTenCutoffs
+import all LateInternalGatePrices
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenRates

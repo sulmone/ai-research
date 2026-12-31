@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTLiveSquareCm
-import PairedBandRuleSemanticsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTLiveSquareCm
+public import PairedBandRuleSemanticsCm
+public import Batteries.Tactic.OpenPrivate
+import all PairedBandRuleSemanticsCm
+
+@[expose] public section
 
 /-! Interpret the actual matched source and bulk archives in the
 resident field used by signed CRT recovery. -/
@@ -33,7 +38,7 @@ def rule (i : ℕ) (source bulk : Archive) : Rule StampedAtom :=
     terms bulk.field (i+1) 1 (atom bulk))
 
 theorem old_rule (i : ℕ) (p : PairedBandSubstitutionCm.PairReceipt) :
-    PairedBandSubstitutionCm.rule i p=rule i p.source p.bulk := rfl
+    PairedBandSubstitutionCm.rule i p=rule i p.source p.bulk := by rfl
 
 def magnitude (Q r : ℕ) (a : Archive) := BandCandidateCm.rational Q r a.point
 

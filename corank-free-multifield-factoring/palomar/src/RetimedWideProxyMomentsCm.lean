@@ -21,11 +21,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
+module
 
-import RetimedWideProxyPointCm
-import RetimedWideScalarExceptionsCm
-import RetimedWideCompletedDebtCm
-import OriginalMainProxyConcentration
+public import RetimedWideProxyPointCm
+public import RetimedWideScalarExceptionsCm
+public import RetimedWideCompletedDebtCm
+public import OriginalMainProxyConcentration
+import all OriginalMainProxyConcentration
+
+@[expose] public section
 
 /-! Weighted moments of the one-axis retimed proxy on the completed
 coefficient stream, including a separate exhaustion term. -/

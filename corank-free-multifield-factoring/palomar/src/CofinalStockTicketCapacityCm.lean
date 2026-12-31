@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainStockReceiptCm
-import CofinalRadixCapacityCm
-import WideReachedQueueArchiveCm
-import BitYBackendRate
+module
+
+public import CofinalMainStockReceiptCm
+public import CofinalRadixCapacityCm
+public import WideReachedQueueArchiveCm
+public import BitYBackendRate
+import all BitYBackendRate
+
+@[expose] public section
 
 /-! Bound the actual Main survey keys, wide certificates, and ticket
 population at the original input size. The row width remains the
@@ -28,7 +33,7 @@ theorem exp_lt_input (a : ℝ) (C : ℕ) (positive : 0<C) :
     ∀ᶠ N : ℕ in atTop,(C:ℝ)*exp (a*H N)≤(N:ℝ) := by
   let c := log (C:ℝ)
   have Cpos : (0:ℝ)<C := Nat.cast_pos.mpr positive
-  have c0 : 0≤c := log_nonneg (Nat.cast_le.mpr (Nat.succ_le_iff.mpr positive))
+  have c0 : 0≤c := log_nonneg (Nat.one_le_cast.mpr positive)
   have grows := (tendsto_rpow_atTop (by norm_num : (0:ℝ)<2/3)).comp Dtop
   filter_upwards [geometry,grows.eventually_ge_atTop (a+c),timeTop.eventually_ge_atTop 1,
     eventually_gt_atTop (0:ℕ)] with N g big large Npos

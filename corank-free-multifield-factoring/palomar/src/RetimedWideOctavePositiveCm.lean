@@ -1,13 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWidePositivePlaneCm
-import RetimedWideOrdinaryCroppedSizeCm
-import RetimedWideRootTransferCm
-import RetimedWideCroppedAxisCm
-import RetimedWideOctaveAxisCm
-import RetimedWideOctaveReferenceCm
-import RetimedWideSeparatedTransferCm
-import RetimedWidePairGeometryCm
-import PhysicalAuxiliaryBaseCenter
+module
+
+public import RetimedWidePositivePlaneCm
+public import RetimedWideOrdinaryCroppedSizeCm
+public import RetimedWideRootTransferCm
+public import RetimedWideCroppedAxisCm
+public import RetimedWideOctaveAxisCm
+public import RetimedWideOctaveReferenceCm
+public import RetimedWideSeparatedTransferCm
+public import RetimedWidePairGeometryCm
+public import PhysicalAuxiliaryBaseCenter
+import all PhysicalAuxiliaryBaseCenter
+
+@[expose] public section
 
 /-! Positive two-point and one-point bounds on the actual finite
 wide tape, at the requested parent-octave test. -/

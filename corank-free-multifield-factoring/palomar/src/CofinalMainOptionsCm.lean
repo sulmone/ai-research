@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainResidentStageCm
-import EnumeratedScheduleCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainResidentStageCm
+public import EnumeratedScheduleCm
+public import Batteries.Tactic.OpenPrivate
+import all EnumeratedScheduleCm
+
+public section
 
 /-! Decode the actual scheduled index from the cofinal Compact
 input. Install the Main archive accessor options without modifying
@@ -23,19 +28,19 @@ set_option synthInstance.maxSize 135000
 
 abbrev Tape := CofinalMainResidentStageCm.Tape
 
-def word (p : Compact.Stack) : Tape :=
+@[expose] def word (p : Compact.Stack) : Tape :=
   .inl (.inl (.inl (CofinalMainSignedMountCm.mainPort (FreshAuxAfterMainCm.original p))))
 
-def result : Tape := .inl (.inr (.inr .first))
-private def argument : Tape := .inl (.inr (.inr .arg))
-private def flag : Tape := .inl (.inr (.inr .second))
+@[expose] def result : Tape := .inl (.inr (.inr .first))
+@[expose] def argument : Tape := .inl (.inr (.inr .arg))
+@[expose] def flag : Tape := .inl (.inr (.inr .second))
 
-def code : T :=
+@[expose] def code : T :=
   let pair := OpenBoot.indexCode.mk (.literal .nil)
   let encode := T.app (.literal (.pair TreeIO.write .nil)) (pair.mk (.literal .nil))
   encode.mk (.literal (num 0))
 
-def visits (k : ℕ) := 16*(k.size+1)+40*width (options k .nil)+60
+@[expose] def visits (k : ℕ) := 16*(k.size+1)+40*width (options k .nil)+60
 
 theorem counted (N k limit : ℕ) :
     Within code (BitXCursor.Heap.inputCode N (BitYBatch.pack k limit) [])
@@ -60,10 +65,10 @@ private def copy := Block.copy (word .j) argument (by nofun)
 
 def block := copy.seq (readOptions.subcall (Pair.block code))
 
-def output (m : Store Tape Cell) (k : ℕ) :=
+@[expose] def output (m : Store Tape Cell) (k : ℕ) :=
   Function.update m result (tape (options k .nil))
 
-def fare (N k limit : ℕ) :=
+@[expose] def fare (N k limit : ℕ) :=
   3*(Compact.bin (BitYBatch.pack k limit)).length+4+1+
     Pair.cost N (BitYBatch.pack k limit)
       (BitZGate.fuel code N (BitYBatch.pack k limit) (visits k)) (TreeIO.token (options k .nil)) 0

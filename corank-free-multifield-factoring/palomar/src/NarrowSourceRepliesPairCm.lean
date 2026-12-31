@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BulkMatchedSelectCm
-import PairedBandShellCm
-import TreeTapePairCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import BulkMatchedSelectCm
+public import PairedBandShellCm
+public import TreeTapePairCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateRowChronologyCm
+import all PrivateRowChronologyCm
+
+public section
 
 /-! Emit one exact paired reply for the current source. The local tree
 call sees only that source and its one selected bulk witness. -/
@@ -21,13 +27,13 @@ set_option synthInstance.maxSize 100000
 abbrev Tape := BulkMatchedSelectCm.Tape ⊕ (Pair.Port ⊕ Unit)
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (fence replies hit chosen scratch src flag ledger : List Cell) : Store Tape Cell :=
+@[expose] def bank (fence replies hit chosen scratch src flag ledger : List Cell) : Store Tape Cell :=
   Sum.elim (BulkMatchedSelectCm.bank fence replies hit chosen scratch)
     (Sum.elim (Pair.setup src [] [] flag) (fun _=>ledger))
 
-def repliesAt : Tape := .inl BulkMatchedSelectCm.repliesAt
-def fencesAt : Tape := .inl BulkMatchedSelectCm.fenceAt
-def ledgerAt : Tape := .inr (.inr ())
+@[expose] def repliesAt : Tape := .inl BulkMatchedSelectCm.repliesAt
+@[expose] def fencesAt : Tape := .inl BulkMatchedSelectCm.fenceAt
+@[expose] def ledgerAt : Tape := .inr (.inr ())
 private def bulkAt : Tape := .inl BulkMatchedSelectCm.chosenAt
 private def sourceAt : Tape := .inr (.inl .x)
 private def flagAt : Tape := .inr (.inl .second)
@@ -57,14 +63,14 @@ private def arm := Order.Control.one (fun (_ : View Tape Cell) p => match p with
   | .inr (.inl .second)=>.push (.bit true)
   | _=>.stay)
 
-def reply (source : T) : Option T→T
+@[expose] def reply (source : T) : Option T→T
   | none=>.nil
   | some bulk=>PairedBandShellCm.pairReply source bulk .nil
 
 private def treeBody : T :=
   let combined := (T.arg.fst.mk T.arg.snd).mk (.literal .nil)
   (T.branch T.arg.snd (.literal .nil) combined).mk (.literal (.bit false))
-private def program := T.pair treeBody .nil
+def program := T.pair treeBody .nil
 
 theorem called (src : T) (bulk : Option T) (present : ∀ b∈bulk.toList,b≠.nil) :
     Call program (.pair src (bulk.getD .nil)) (.pair (reply src bulk) (.bit false)) 22 := by

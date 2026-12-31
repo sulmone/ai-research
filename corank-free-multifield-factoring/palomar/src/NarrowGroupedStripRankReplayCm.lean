@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripRationalSoundCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowGroupedStripRationalSoundCm
+public import Batteries.Tactic.OpenPrivate
+public import BandRationalCarrierCm
+import all BandRationalCarrierCm
+
+public section
 
 /-! Project one reached rational report into the capped rank lap with
 its exact clock and physical ranked label. -/
@@ -18,7 +24,7 @@ open private extract extracted finish finalized from BandRationalCarrierCm
 set_option maxRecDepth 34500
 set_option maxHeartbeats 4500000
 
-def answer {N : ℕ} (bulk : Bool) (field : ℕ) (R : Request N) (i : ℕ) (accepted : Bool) (rat : Report) :
+@[expose] def answer {N : ℕ} (bulk : Bool) (field : ℕ) (R : Request N) (i : ℕ) (accepted : Bool) (rat : Report) :
     Option (T×T) :=
   if accepted then some (metadata bulk field R i,ScreenReport.output rat) else none
 

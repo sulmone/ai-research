@@ -1,9 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import EnumeratedClosureCm
-import NumericPrivateClassLawCm
-import ReachedCensoredExecCm
-import BoundedPhaseLawCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import EnumeratedClosureCm
+public import NumericPrivateClassLawCm
+public import ReachedCensoredExecCm
+public import BoundedPhaseLawCm
+public import Batteries.Tactic.OpenPrivate
+import all CompiledBatchCm
+import all BoundedBatchCm
+import all BatchFailureCoverageCm
+
+@[expose] public section
 
 /-! Transport successful ideal outcomes to the physical batch before
 using the retry panel. Unsuccessful prefixes require no replay receipt. -/

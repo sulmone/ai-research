@@ -1,6 +1,18 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NumericPrivatePaidTraceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NumericPrivatePaidTraceCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateAcquisitionCm
+import all PrivateAcquisitionCm
+public import NumericFullPrivateAcquisitionCm
+import all NumericFullPrivateAcquisitionCm
+public import PrivateSharedBootCm
+import all PrivateSharedBootCm
+public import PrivateBootPreparationCm
+import all PrivateBootPreparationCm
+
+public section
 
 /-! State the exact outer acquisition bill above a reached paid collector.
 The numerical shared draw and frame allocator run on the original tapes. -/
@@ -57,13 +69,13 @@ theorem array_price (boot : T) (rows : ℕ) :
 section Frames
 open private quota decode arrayLink from PrivateBootPreparationCm
 
-def decodePrice (q : Query) : ℕ :=
+@[expose] def decodePrice (q : Query) : ℕ :=
   let data := PrivateArrayQuotaMountCm.output q
   Pair.cost (TreeIO.token data) 0
     (BitZGate.fuel (TreeNumericPortCm.code true) (TreeIO.token data) 0 (TreeNumericPortCm.visits data))
     (raw q) 0
 
-def framePrice (boot : T) (q : Query) : ℕ :=
+@[expose] def framePrice (boot : T) (q : Query) : ℕ :=
   ((PrivateArrayQuotaMountCm.price q + 1 + 3) + 1 + decodePrice q) + 1 + PrivateBootArrayCm.price boot (raw q)
 
 theorem frames (boot : T) (q : Query) :

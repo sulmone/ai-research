@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTLiveReceiptCm
-import ReachedNarrowCRTRuleBookCm
+module
+
+public import ReachedNarrowCRTLiveReceiptCm
+public import ReachedNarrowCRTRuleBookCm
+
+@[expose] public section
 
 /-! Use the exact accepted sparse reply to pick the signed rows whose
 field fold and original Main norms certify the public CRT root. -/

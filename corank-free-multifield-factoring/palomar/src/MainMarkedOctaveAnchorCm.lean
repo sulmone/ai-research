@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveNormalizationCm
-import Wave3GMainRetimedRefCompare
-import Wave3GMainRetimedSite
+module
+
+public import MainMarkedOctaveNormalizationCm
+public import Wave3GMainRetimedRefCompare
+public import Wave3GMainRetimedSite
+
+@[expose] public section
 
 /-! The actual marked site reference is bounded by the scalar
 anchor of the same complete parent octave. -/

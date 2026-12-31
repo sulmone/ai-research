@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPostNarrowRulesCm
-import MixedExpandedResidentMountCm
-import ReversePublicFrontierTreeCm
-import CofinalWinningDriverCm
+module
+
+public import CofinalPostNarrowRulesCm
+public import MixedExpandedResidentMountCm
+public import ReversePublicFrontierTreeCm
+public import CofinalWinningDriverCm
+
+public section
 
 /-! Index the exact chronological narrow public archive for mixed parity.
 Both live reverse logs are kept for the CRT interpretation. -/
@@ -28,9 +32,9 @@ abbrev Full := Joined ⊕ Scratch
 
 local instance : DecidableEq Full := Classical.decEq _
 
-def pastAt : Tape := CofinalHistoryJobsMountCm.historyAt (.inl HistoryDemandLiveInputCm.oldLedger)
-def frontAt : Tape := CofinalHistoryJobsMountCm.historyAt (.inl HistoryDemandLiveInputCm.liveLedger)
-def archiveAt : Resident := .inr .archive
+@[expose] def pastAt : Tape := CofinalHistoryJobsMountCm.historyAt (.inl HistoryDemandLiveInputCm.oldLedger)
+@[expose] def frontAt : Tape := CofinalHistoryJobsMountCm.historyAt (.inl HistoryDemandLiveInputCm.liveLedger)
+@[expose] def archiveAt : Resident := .inr .archive
 
 private def raw (i : Once.Port) : Full := .inr (.inl i)
 private def pair (i : Pair.Port) : Full := .inr (.inr i)
@@ -52,9 +56,9 @@ private def inside := ((((((copyPast.seq copyFront).seq merge).seq tree).seq arm
 
 def block : Block Joined := BitTape.Mod.Mount.hide inside
 
-def bank (m : Store Tape Cell) (resident : Store Resident Cell) : Store Joined Cell := Sum.elim m resident
+@[expose] def bank (m : Store Tape Cell) (resident : Store Resident Cell) : Store Joined Cell := Sum.elim m resident
 
-def installed (resident : Store Resident Cell) (xs : List Public) : Store Resident Cell
+@[expose] def installed (resident : Store Resident Cell) (xs : List Public) : Store Resident Cell
   | .inr .archive=>tape (PairedArchiveParityOrdinalCm.table 0 xs)
   | i=>resident i
 

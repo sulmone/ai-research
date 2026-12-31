@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCompactProbeBook
-import Wave3GCompactProbeMount
-import BitYPreScan
+module
+
+public import Wave3GCompactProbeBook
+public import Wave3GCompactProbeMount
+public import BitYPreScan
+import all BitYPreScan
+
+public section
 
 /-! A checked index walk on the serialized compact book. A missing
 or misshapen cell returns false. An existing field may itself have
@@ -13,16 +18,16 @@ open BitXCode BitYCost BitTape
 open BitTape.Probe.Cache (vec cons)
 open NativeMixedLedger (FieldSlot)
 
-def paired : T → Bool
+@[expose] def paired : T → Bool
   | .nil => false
   | .pair _ _ => true
 
-def find : ℕ → T → Option T
+@[expose] def find : ℕ → T → Option T
   | 0, .pair _ (.pair value _) => some value
   | i + 1, .pair _ (.pair _ tail) => find i tail
   | _, _ => none
 
-def slot (i : ℕ) (book : T) : Option T :=
+@[expose] def slot (i : ℕ) (book : T) : Option T :=
   match book with
   | .pair (.pair (.pair _ (.pair first rest)) .nil) .nil =>
     match i with
@@ -30,7 +35,7 @@ def slot (i : ℕ) (book : T) : Option T :=
     | j + 1 => find j rest
   | _ => none
 
-def packed : Option T → T
+@[expose] def packed : Option T → T
   | none => .pair .nil (.bit false)
   | some value => .pair value (.bit true)
 
@@ -44,7 +49,7 @@ private noncomputable def walk : T :=
   let rest := T.app .self (.mk (.app predCode idx) body.snd)
   .branch data closed (.branch body closed (.branch idx found rest))
 
-def walkPrice : ℕ → ℕ
+@[expose] def walkPrice : ℕ → ℕ
   | 0 => 30
   | i + 1 => walkPrice i + 15 * (i + 1).size + 80
 
@@ -94,7 +99,7 @@ private noncomputable def body : T :=
 
 noncomputable def program : T := .pair body .nil
 
-def fee (i : ℕ) := walkPrice i + 15 * i.size + 70
+@[expose] def fee (i : ℕ) := walkPrice i + 15 * i.size + 70
 
 /-- The actual compact-vector wrapper is checked before entering the
 index walk. A failed shape or exhausted walk yields a closed flag. -/

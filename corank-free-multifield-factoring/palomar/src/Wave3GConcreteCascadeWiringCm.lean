@@ -1,11 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteCascadePhaseClosedCm
-import Wave3GConcreteCascadeCleanBridgeCm
-import Wave3GConcreteAdmittedUnpackCm
-import CofinalPrivateOversampleEligibleCm
-import CofinalOversampleMainTrimCm
-import Wave3GConcretePrivCapCm
-import Wave3GOversampleCleanAdmissionCm
+module
+
+public import Wave3GConcreteCascadePhaseClosedCm
+public import Wave3GConcreteCascadeCleanBridgeCm
+public import Wave3GConcreteAdmittedUnpackCm
+public import CofinalPrivateOversampleEligibleCm
+public import CofinalOversampleMainTrimCm
+public import Wave3GConcretePrivCapCm
+public import Wave3GOversampleCleanAdmissionCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteCascadeWiringCm

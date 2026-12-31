@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueCoverageCm
+module
+
+public import WideReachedQueueCoverageCm
+
+@[expose] public section
 
 /-! Each queued target reads its actual suffix. Its marginal reply
 has the corresponding root law, even when all targets share the field. -/

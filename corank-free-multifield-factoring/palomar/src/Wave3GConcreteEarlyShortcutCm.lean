@@ -1,11 +1,28 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteRunsFromLandingCm
-import Wave3GStage1OpeningBridgeCm
-import CofinalWideFirstMainFactorMountCm
-import CofinalWideFirstMixedCm
-import CofinalOversampledWideFirstCoreCm
-import CofinalPrivateEarlyPreludeCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteRunsFromLandingCm
+public import Wave3GStage1OpeningBridgeCm
+public import CofinalWideFirstMainFactorMountCm
+public import CofinalWideFirstMixedCm
+public import CofinalOversampledWideFirstCoreCm
+public import CofinalPrivateEarlyPreludeCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalWideFirstMixedCm
+public import PrivateThenSetupCm
+import all GroupedAuxAfterMainCm
+import all CofinalGroupedAndWideCm
+import all CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all CofinalNativeCoreCm
+import all CofinalOversampledWideFirstCoreCm
+import all CofinalNativePrivateLandingCm
+import all CofinalWinningDriverCm
+import all CofinalDriverLayoutCm
+import all CofinalMainResidentFeedCm
+import all CofinalMainSignedContextCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteEarlyShortcutCm
@@ -18,12 +35,12 @@ open CofinalPrivateEarlyPreludeCm (compactAt)
 open CofinalNativePrivateLandingCm (Cut)
 open CofinalPublicWinningTailCm (Landing Full)
 open CofinalOversampleProductionObservedCm (checked source privateOut)
-open private privateLink from PrivateThenSetupCm
-open private front aux stopped from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front aux)
+open private stopped from GroupedAuxAfterMainCm
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 open scoped Classical
 
 set_option autoImplicit false

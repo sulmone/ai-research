@@ -1,6 +1,22 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage2ReadyBaseCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage2ReadyBaseCm
+public import Batteries.Tactic.OpenPrivate
+public import Wave3GConcreteGoldenStage2InstCm
+import all Wave3GConcreteGoldenStage2InstCm
+public import CofinalWinningDriverCm
+import all CofinalWinningDriverCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import CofinalHistoryJobsMountCm
+import all CofinalHistoryJobsMountCm
+import all MainPaidSignedLedgerCm
+
+public section
 
 /-! Concrete Stage-1 -> Stage-2 Entry Helpers & Plug-and-Play Prelude Wrapper (Part 3).
 
@@ -42,18 +58,17 @@ open CofinalOversampleProductionObservedCm (source privateOut)
 open Wave3GConcreteGoldenStage2InstCm (Stage2PrepPost flags_and_no_factor_of_map_frame_eq)
 open private batch_picked_receipt_eq from Wave3GConcreteGoldenStage2InstCm
 open private publicOrPrivate from CofinalWinningDriverCm
-open private privateLink from PrivateThenSetupCm
-open private front from GroupedAuxAfterMainCm
-open private oldLink from CofinalGroupedAndWideCm
-open private link from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink)
+open GroupedAuxAfterMainCm (front)
+open CofinalGroupedAndWideCm (oldLink)
+open CofinalMainSignedSchedulerCm (link)
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart firstRest groupedRest preludeRest mainRest)
 open private runtime history from CofinalHistoryJobsMountCm
 open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 
 /-! ### Section 3. Stage-2 Entry Helpers (`hRecFits`, `hPickFits`, `hTime30`, `hFrameWidth`,
@@ -64,7 +79,7 @@ section Stage2EntryHelpers
 /-- Explicit `Rate 0` frame-width cap `M` simultaneously discharging `30 ≤ M`,
 `MainReceiptProjectionCm.fits lo hi M completed`, `MainFactorPickCm.Fits lo hi M numbered`,
 and `∀ r ∈ numbered, width (HistoryDemandSurveyCm.mainFrame lo hi r) ≤ M`. -/
-def stage2FrameCap (N W archW endOrdinal lo hi : ℕ) : ℕ :=
+@[expose] def stage2FrameCap (N W archW endOrdinal lo hi : ℕ) : ℕ :=
   120 * (CofinalReachedMainSurveyWidthCm.envelope N W endOrdinal lo hi + 1) +
   archW + signedWidthCap (BitTape.Private.FactorScan.bound N W) endOrdinal.size +
   4 * N.size + 200
@@ -229,11 +244,11 @@ theorem compactIn_of_outPrelude
 
 /-- Exact initial seed store for the Narrow first-band ledger on `mTrim`: blank everywhere
 except `CappedPrivateFirstBandCm.ledger`, which holds `receiptCells`. -/
-def initialSeedFirst (receiptCells : List Cell) : Store CappedPrivateFirstBandCm.Port Cell :=
+@[expose] def initialSeedFirst (receiptCells : List Cell) : Store CappedPrivateFirstBandCm.Port Cell :=
   fun p => if p = CappedPrivateFirstBandCm.ledger then receiptCells else []
 
 /-- Extracted grouped auxiliary setup bank stored on `outPrelude`. -/
-def preludeSetupBank (outPrelude : Store CofinalGroupedAndWideCm.Tape Cell) :
+@[expose] def preludeSetupBank (outPrelude : Store CofinalGroupedAndWideCm.Tape Cell) :
     Store FreshSetupEntryCm.Tape Cell :=
   fun i => outPrelude (.inl (GroupedAuxAfterMainCm.entryPort (CofinalGroupedAuxCm.openPort (.inl i))))
 

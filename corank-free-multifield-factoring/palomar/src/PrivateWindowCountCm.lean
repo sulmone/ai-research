@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BitYScreenTally
+module
+
+public import BitYScreenTally
+import all BitYScreenTally
+
+@[expose] public section
 
 /-! Count distinct prime labels in a supplied interval. The tape code
 reuses Brown's verified duplicate test without selecting a printed band. -/

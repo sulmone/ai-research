@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandArchiveIdealParityCm
-import MainWordIdealParity
-import BitYSparsePacked
+module
+
+public import BandArchiveIdealParityCm
+public import MainWordIdealParity
+public import BitYSparsePacked
+import all MainWordIdealParity
+import all BitYSparsePacked
+
+@[expose] public section
 
 /-! Cancel every excess algebraic slope by attaching exactly one
 ordinary bulk report at each odd source shell label. The parity test

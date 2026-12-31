@@ -1,4 +1,8 @@
-import LiveSharedPoolCm
+module
+
+public import LiveSharedPoolCm
+
+@[expose] public section
 
 /-! Reframe concatenated self-delimiting coefficient replies as a
 serialized list. Count the unfinished positions of each tree. -/

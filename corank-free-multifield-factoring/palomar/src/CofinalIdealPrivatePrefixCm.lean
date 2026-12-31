@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateHistoryPlanCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPrivateHistoryPlanCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedPrivatePlanAgreement
+
+@[expose] public section
 
 /-! After the ideal class array is fixed, the native ten screens leave
 one exact public suffix and a full private history or an early verdict. -/

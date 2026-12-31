@@ -1,5 +1,11 @@
-import BitTapePreHitMainLoader
-import BitTapeOrderProduct
+module
+
+public import BitTapePreHitMainLoader
+public import BitTapeOrderProduct
+import all BitTapePreHitMainLoader
+import all BitTapeOrderProduct
+
+public section
 
 /-! Read the reversed coefficient stream of one field. Its records use
 separator cells, so a mark delimits the group from the next field. -/
@@ -48,7 +54,7 @@ private theorem words_clean (ps : List LiteralPublicOrder.Word) : Cell.mark ∉ 
   | nil => simp [words]
   | cons p ps ih => simp [Stream.words_cons, word_clean, ih]
 
-def encode (factors : List LiteralPublicOrder.Word) : List Cell := (words factors).reverse ++ [.mark]
+@[expose] def encode (factors : List LiteralPublicOrder.Word) : List Cell := (words factors).reverse ++ [.mark]
 
 theorem exec (s key modulus root low den out : List Cell) (factors : List LiteralPublicOrder.Word) :
     block.Exec (Loader.bank (encode factors ++ s) key [] modulus root low den out)

@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedPeelingWordCm
+module
+
+public import PairedPeelingWordCm
+
+@[expose] public section
 
 /-! Separate signed field factors into the positive product and a
 denominator. The latter fits the existing squared-denominator port. -/

@@ -1,12 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideSignedVolumeCm
-import RetimedWideCroppedAxisCm
-import RetimedWideOctaveAxisCm
-import RetimedWideOctaveReferenceCm
-import Wave3GMainRetimedFarPair
-import RetimedWideSeparatedTransferCm
-import RetimedWidePairGeometryCm
-import PhysicalAuxiliaryBaseCenter
+module
+
+public import RetimedWideSignedVolumeCm
+public import RetimedWideCroppedAxisCm
+public import RetimedWideOctaveAxisCm
+public import RetimedWideOctaveReferenceCm
+public import Wave3GMainRetimedFarPair
+public import RetimedWideSeparatedTransferCm
+public import RetimedWidePairGeometryCm
+public import PhysicalAuxiliaryBaseCenter
+import all PhysicalAuxiliaryBaseCenter
+
+@[expose] public section
 
 /-! The separated Gaussian projection on the same finite wide
 coefficient tape, with the requested parent-octave test. -/

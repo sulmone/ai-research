@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideDirectReportGeometryCm
-import WideDirectResidentBoundCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideDirectReportGeometryCm
+public import WideDirectResidentBoundCm
+public import Batteries.Tactic.OpenPrivate
+import all WideAuxCarrierMountCm
+
+@[expose] public section
 
 /-! Size the literal 26-frame schedule and its reached field height.
 The fixed rounded exponents give subexponential numeral widths. -/

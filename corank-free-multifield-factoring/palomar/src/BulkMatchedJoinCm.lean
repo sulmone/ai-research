@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowSourceRepliesCm
+module
+
+public import NarrowSourceRepliesCm
+
+public section
 
 /-! The source fence emitter and regroup scan share one forward tape.
 The scan drains Brown's actual ticketed result and keeps the radix table. -/
@@ -20,10 +24,10 @@ abbrev Table := BulkMarkedRadixCm.Tape
 abbrev Replies := NarrowSourceRepliesCm.Tape
 abbrev Tape := Table ⊕ (Walk.Port ⊕ Replies)
 
-def bank (lookup : Store Table Cell) (fences : Store Walk.Port Cell) (localState : Store Replies Cell) :
+@[expose] def bank (lookup : Store Table Cell) (fences : Store Walk.Port Cell) (localState : Store Replies Cell) :
     Store Tape Cell := Sum.elim lookup (Sum.elim fences localState)
 
-def resultAt : Tape := .inr (.inr NarrowSourceRepliesPairCm.ledgerAt)
+@[expose] def resultAt : Tape := .inr (.inr NarrowSourceRepliesPairCm.ledgerAt)
 
 private def emitLink : Link Walk.Port Tape where
   toSlot i:=some (.inr (.inl i))
@@ -48,7 +52,7 @@ private def chooseLink := injection choosePort (by
 def block := (emitLink.subcall NarrowSourceRepliesFencesCm.block).seq
   (chooseLink.subcall NarrowSourceRepliesCm.block)
 
-def drained (state : Store Table Cell) : Store Table Cell
+@[expose] def drained (state : Store Table Cell) : Store Table Cell
   | .inl .result=>[]
   | p=>state p
 

@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorEndpoint
-import Wave3GMainRetimedStop
-import Wave3GMainRetimedSite
-import AuxiliaryUniformDensity
+module
+
+public import Wave3GMainFloorEndpoint
+public import Wave3GMainRetimedStop
+public import Wave3GMainRetimedSite
+public import AuxiliaryUniformDensity
+import all AuxiliaryUniformDensity
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorAxes

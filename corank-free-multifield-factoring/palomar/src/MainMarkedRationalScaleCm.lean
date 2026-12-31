@@ -1,10 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRationalPriceCm
-import MainRetimedMarkedReserveCm
-import MainHybridLevelGapCm
-import Wave3GMainNoiseLimit
-import Wave3GMainRetimedStop
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedRationalPriceCm
+public import MainRetimedMarkedReserveCm
+public import MainHybridLevelGapCm
+public import Wave3GMainNoiseLimit
+public import Wave3GMainRetimedStop
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+import all BitAuxiliaryNumberSchedule
+
+@[expose] public section
 
 /-! The actual Main rational width and entered prime meet the
 marked rational reference price on each physical regular strip. -/

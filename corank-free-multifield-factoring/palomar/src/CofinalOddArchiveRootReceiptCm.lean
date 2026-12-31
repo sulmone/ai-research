@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalActualOddRankSurplusCm
-import ReachedNarrowBulkRuleOriginCm
-import PhysicalProbeSourceLaw
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalActualOddRankSurplusCm
+public import ReachedNarrowBulkRuleOriginCm
+public import PhysicalProbeSourceLaw
+public import Batteries.Tactic.OpenPrivate
+import all PhysicalProbeSourceLaw
+import all BulkReportPeelCm
+
+@[expose] public section
 
 /-! Validate the full restored norm of the exact reached Narrow archive
 and bound its actual compact probe count from its accepted field. -/

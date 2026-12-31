@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ScaleBandPlanCm
+module
+
+public import ScaleBandPlanCm
+
+public section
 
 /-! Scale the selected rational subtree and format the numerical
 result into the mounted runtime band queue. -/
@@ -41,7 +45,7 @@ private def scale (path : List Bool) := scaleLink.subcall (ScaleBandPlanCm.block
 
 def block (path : List Bool) := (arm.seq (scale path)).seq (RunBandPlanCm.format [true, true])
 
-def fee (path : List Bool) (q : Query) (raw : T) (xs : List Spec) :=
+@[expose] def fee (path : List Bool) (q : Query) (raw : T) (xs : List Spec) :=
   1 + 1 + TreeIO.bill (ScaleBandPlanCm.fromPath path) (.pair (num q.N) raw)
     (ScaleBandPlanCm.output q xs) false (ScaleBandPlanCm.pathFee path q xs) + 1 +
     RunBandPlanCm.fee [true, true] (ScaleBandPlanCm.output q xs) (ScaleBandPlanCm.jobs q xs)

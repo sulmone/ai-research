@@ -1,6 +1,10 @@
-import MainActualFloorDispatchCm
-import MainActualLevelTapeCm
-import MainResidentFloorWorkCm
+module
+
+public import MainActualFloorDispatchCm
+public import MainActualLevelTapeCm
+public import MainResidentFloorWorkCm
+
+@[expose] public section
 
 /-! Run the marked Main floor on the actual paid level closure. The
 entered field, slope, exact finite retries and unread suffix stay paired. -/

@@ -1,7 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPairedSuccessfulMainCapCm
-import CofinalWinningDriverCm
-import MainOutcomeBitsCm
+module
+
+public import CofinalPairedSuccessfulMainCapCm
+public import CofinalWinningDriverCm
+public import MainOutcomeBitsCm
+import all CofinalCappedSuccessfulMainCm
+import all CorrectedBandTargetQueueCm
+import all CappedPrivateFirstBandCm
+import all CompactIndexedSourceScanCm
+import all CompactSourceTemplateCm
+import all RelaxedTerminalQueueCm
+
+public section
 
 /-! Copy the already reached Main receipts and signed archive into the
 paired success cap. Read the success cells once from the copied
@@ -29,24 +39,24 @@ abbrev Cap := CofinalPairedSuccessfulMainCapCm.Tape
 abbrev Scratch := Cap⊕(Walk.Port⊕Unit)
 abbrev Tape := Live⊕Scratch
 
-def historyAt : Live := .inl (.inr CofinalMainReceiptMountCm.historyAt)
-def signedAt : Live := .inl (.inr CofinalMainReceiptMountCm.signedAt)
-def tallyAt : Live := .inr true
+@[expose] def historyAt : Live := .inl (.inr CofinalMainReceiptMountCm.historyAt)
+@[expose] def signedAt : Live := .inl (.inr CofinalMainReceiptMountCm.signedAt)
+@[expose] def tallyAt : Live := .inr true
 
-def capPort (p : Cap) : Tape := .inr (.inl p)
-def walkPort (p : Walk.Port) : Tape := .inr (.inr (.inl p))
+@[expose] def capPort (p : Cap) : Tape := .inr (.inl p)
+@[expose] def walkPort (p : Walk.Port) : Tape := .inr (.inr (.inl p))
 private def reversedAt : Tape := .inr (.inr (.inr ()))
 
-def signedResident : Tape := capPort (.inl (.inl .resident))
-def receiptResident : Tape := capPort (.inr (.inl .resident))
-def signedFlags : Tape := capPort (.inl (.inl .completion))
-def receiptFlags : Tape := capPort (.inr (.inl .completion))
-def signedTally : Tape := capPort (.inl (.inr .count))
-def receiptTally : Tape := capPort (.inr (.inr .count))
-def signedOut : Tape := capPort (.inl (.inr .dst))
-def receiptOut : Tape := capPort (.inr (.inr .dst))
+@[expose] def signedResident : Tape := capPort (.inl (.inl .resident))
+@[expose] def receiptResident : Tape := capPort (.inr (.inl .resident))
+@[expose] def signedFlags : Tape := capPort (.inl (.inl .completion))
+@[expose] def receiptFlags : Tape := capPort (.inr (.inl .completion))
+@[expose] def signedTally : Tape := capPort (.inl (.inr .count))
+@[expose] def receiptTally : Tape := capPort (.inr (.inr .count))
+@[expose] def signedOut : Tape := capPort (.inl (.inr .dst))
+@[expose] def receiptOut : Tape := capPort (.inr (.inr .dst))
 
-def bank (live : Store Live Cell) (cap : Store Cap Cell)
+@[expose] def bank (live : Store Live Cell) (cap : Store Cap Cell)
     (work : Store Walk.Port Cell) (reversed : List Cell) : Store Tape Cell :=
   Sum.elim live (Sum.elim cap (Sum.elim work (fun _=>reversed)))
 
@@ -226,13 +236,13 @@ private theorem cleaned (live : Store Live Cell) (cap : Store Cap Cell) (mask : 
       · cases u; rfl)
   exact a.seq b
 
-def signedRows {N : ℕ} (field lo hi : ℕ) (rs : List (Record N)) (ss : List (ReachedRow N)) :=
+@[expose] def signedRows {N : ℕ} (field lo hi : ℕ) (rs : List (Record N)) (ss : List (ReachedRow N)) :=
   (ss.map (ReachedRow.output field lo hi)).zip (flags rs)
 
-def receiptRows {N : ℕ} (lo hi : ℕ) (rs : List (Record N)) :=
+@[expose] def receiptRows {N : ℕ} (lo hi : ℕ) (rs : List (Record N)) :=
   (rs.map (mainFrame lo hi)).zip (flags rs)
 
-def loaded {N : ℕ} (live : Store Live Cell) (field lo hi cap : ℕ) (rs : List (Record N))
+@[expose] def loaded {N : ℕ} (live : Store Live Cell) (field lo hi cap : ℕ) (rs : List (Record N))
     (ss : List (ReachedRow N)) : Store Tape Cell :=
   bank live (CofinalPairedSuccessfulMainCapCm.bank
     (CofinalCappedSuccessfulMainCm.input (signedRows field lo hi rs ss) cap)
@@ -303,7 +313,7 @@ theorem load_reached {N : ℕ} (live : Store Live Cell) (field lo hi M cap : ℕ
   rw [target] at c
   exact (a.seq b).seq c
 
-def returned {N : ℕ} (live : Store Live Cell) (field lo hi cap : ℕ) (rs : List (Record N))
+@[expose] def returned {N : ℕ} (live : Store Live Cell) (field lo hi cap : ℕ) (rs : List (Record N))
     (ss : List (ReachedRow N)) : Store Tape Cell :=
   bank live (CofinalPairedSuccessfulMainCapCm.bank
     (CofinalCappedSuccessfulMainCm.output (signedRows field lo hi rs ss) cap)

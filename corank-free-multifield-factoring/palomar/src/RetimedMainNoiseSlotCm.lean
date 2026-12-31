@@ -1,6 +1,11 @@
-import SharedSlotTapeCm
-import Wave3GPrivateTenMainInputs
-import Batteries.Tactic.OpenPrivate
+module
+
+public import SharedSlotTapeCm
+public import Wave3GPrivateTenMainInputs
+public import Batteries.Tactic.OpenPrivate
+import all SharedSlotTapeCm
+
+@[expose] public section
 
 /-! The fixed physically paid coefficient slot reads the real Main
 width from its own serialized header. -/

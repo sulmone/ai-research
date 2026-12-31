@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideMainDemandCm
-import LateAuxiliarySchedule
+module
+
+public import WideMainDemandCm
+public import LateAuxiliarySchedule
+import all LateAuxiliarySchedule
+
+@[expose] public section
 
 /-! The high request queue includes exactly the in-range reached Main
 factor occurrences. Its stock upper cap is the auxiliary source cap. -/

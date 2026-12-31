@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorRationalGates
-import Wave3GMainFloorParams
+module
+
+public import Wave3GMainFloorRationalGates
+public import Wave3GMainFloorParams
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorAddressBudget

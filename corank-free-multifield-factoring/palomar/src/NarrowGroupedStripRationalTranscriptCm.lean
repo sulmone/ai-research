@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripRankRejectCm
-import NarrowGroupedStripClipCm
+module
+
+public import NarrowGroupedStripRankRejectCm
+public import NarrowGroupedStripClipCm
+
+@[expose] public section
 
 /-! Project the actual rank decisions into both the executable
 transcript and the typed accepted rational reports. Padded and

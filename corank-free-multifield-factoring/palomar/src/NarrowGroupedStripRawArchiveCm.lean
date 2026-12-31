@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripCountCm
-import GroupedAuxReachedLawCm
-import AcceptedFieldArchiveCm
+module
+
+public import NarrowGroupedStripCountCm
+public import GroupedAuxReachedLawCm
+public import AcceptedFieldArchiveCm
+
+@[expose] public section
 
 /-! Decode an accepted chronological group by its actual fair read.
 Every accepted field keeps the address used for that group's draw. -/

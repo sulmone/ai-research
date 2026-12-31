@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalActualPrivateHalfBoundsCm
-import CofinalSplitPrivateColumnPlanCm
-import CofinalWideFirstPaidPrivateCm
+module
+
+public import CofinalActualPrivateHalfBoundsCm
+public import CofinalSplitPrivateColumnPlanCm
+public import CofinalWideFirstPaidPrivateCm
+
+@[expose] public section
 
 /-! Both accepted finite guard branches pay the actual private bill on
 the literal selected native core. -/

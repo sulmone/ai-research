@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CorrectedPrivateSurveyCm
+module
+
+public import CorrectedPrivateSurveyCm
+
+public section
 
 /-! Compute sparse flags from the actual expanded relation. Its
 retained-column codes are already positive. Code zero is reserved
@@ -20,11 +24,11 @@ structure Row where
   terms : List (Entry ℕ)
   positive : ∀ e ∈ terms, 0 < e.1
 
-def input (r : Row) := T.pair (.bit r.retained) (.pair r.original (BitYFlag.pack id r.terms))
+@[expose] def input (r : Row) := T.pair (.bit r.retained) (.pair r.original (BitYFlag.pack id r.terms))
 
-def keys (r : Row) := flags id r.terms
+@[expose] def keys (r : Row) := flags id r.terms
 
-def codes (r : Row) := if r.retained then 0 :: keys r else keys r
+@[expose] def codes (r : Row) := if r.retained then 0 :: keys r else keys r
 
 private theorem flag_pos (r : Row) {k : ℕ} (included : k ∈ keys r) : 0 < k := by
   rw [keys, SparseParityRuns.mem_flags _ Function.injective_id] at included
@@ -75,7 +79,7 @@ private def body : T := .branch T.arg.fst base (.mk (.literal (num 0)) base)
 
 def program : T := .pair body .nil
 
-def price (r : Row) (limit : ℕ) := BitYFlag.reduceCost r.terms.length limit + 25
+@[expose] def price (r : Row) (limit : ℕ) := BitYFlag.reduceCost r.terms.length limit + 25
 
 theorem counted (r : Row) (limit : ℕ) (fit : ∀ e ∈ r.terms, e.1.size ≤ limit) :
     Call program (input r) (listTree num (codes r)) (price r limit) := by

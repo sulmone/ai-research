@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage2PhysicalScales
-import Wave3GShiftedEndpoint
-import Wave3GMainTerminalRoom
+module
+
+public import Stage2PhysicalScales
+public import Wave3GShiftedEndpoint
+public import Wave3GMainTerminalRoom
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainTerminalBox

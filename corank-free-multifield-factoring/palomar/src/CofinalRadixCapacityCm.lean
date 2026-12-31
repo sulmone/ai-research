@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import DescendantInstalledRadixMaskCm
-import PrivateRadixQueriesCm
-import CofinalMeasuredRadixWidthCm
-import WideMainDemandCm
+module
+
+public import DescendantInstalledRadixMaskCm
+public import PrivateRadixQueriesCm
+public import CofinalMeasuredRadixWidthCm
+public import WideMainDemandCm
+
+@[expose] public section
 
 /-! State the exact numerical capacity at the radix reader. Prime
 magnitudes and ticket population do not substitute for a bound on

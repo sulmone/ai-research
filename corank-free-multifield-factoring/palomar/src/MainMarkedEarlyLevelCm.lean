@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveLevelCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedOctaveLevelCm
+public import Batteries.Tactic.OpenPrivate
+import all MainRoutedSchedule
+import all BitAuxiliaryNumberSchedule
+import all MainRetimedPlanRateCm
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The six printed early Main levels keep their actual cutoff.
 Record the numerical range for their marked tests independently

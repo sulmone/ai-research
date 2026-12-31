@@ -1,8 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ConfigurablePrivateScreensCm
-import BitYScreenThreshold
-import BitTapeTreeStep
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ConfigurablePrivateScreensCm
+public import BitYScreenThreshold
+public import BitTapeTreeStep
+public import Batteries.Tactic.OpenPrivate
+import all BitYScreenThreshold
+import all BitTapeTreeStep
+public import BitSeedSelection
+import all BitSeedSelection
+
+public section
 
 /-! Compute the exact centred ten-window records with binary arithmetic.
 The class norm scale and executable top bits are the ones used by the
@@ -24,23 +32,23 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-def bitCut (N : ℕ) (j : Fin 10) : ℕ := (j.val + 1)^2 * 8975 * mainTop N / 1150000
+@[expose] def bitCut (N : ℕ) (j : Fin 10) : ℕ := (j.val + 1)^2 * 8975 * mainTop N / 1150000
 
-def mass (j : Fin 10) : ℚ := ((j.val : ℚ) + 1)^2 / 385
+@[expose] def mass (j : Fin 10) : ℚ := ((j.val : ℚ) + 1)^2 / 385
 
-def quota (N : ℕ) (j : Fin 10) : ℕ :=
+@[expose] def quota (N : ℕ) (j : Fin 10) : ℕ :=
   ⌈(1 + 1 / (N.size.size : ℚ)) * mass j * (normTargetBits N : ℚ) / bitCut N j⌉₊
 
-def centre (N : ℕ) (j : Fin 10) : ℕ :=
+@[expose] def centre (N : ℕ) (j : Fin 10) : ℕ :=
   ⌊mass j * (normTargetBits N : ℚ) / quota N j⌋₊
 
-def radius (N : ℕ) (j : Fin 10) : ℕ := bitCut N j / (N.size.size)^2
+@[expose] def radius (N : ℕ) (j : Fin 10) : ℕ := bitCut N j / (N.size.size)^2
 
-def bottom (N : ℕ) (j : Fin 10) : ℕ := centre N j - radius N j
+@[expose] def bottom (N : ℕ) (j : Fin 10) : ℕ := centre N j - radius N j
 
-def top (N : ℕ) (j : Fin 10) : ℕ := centre N j + radius N j
+@[expose] def top (N : ℕ) (j : Fin 10) : ℕ := centre N j + radius N j
 
-def window (N : ℕ) (j : Fin 10) : Window :=
+@[expose] def window (N : ℕ) (j : Fin 10) : Window :=
   ⟨2 ^ min (mainBase N) (bitCut N j), 2 ^ bitCut N j,
     2 ^ (bottom N j - 1), 2 ^ top N j, quota N j⟩
 
@@ -102,7 +110,7 @@ private theorem listFast (js : List (Fin 10)) :
   | nil => exact .const .nil
   | cons j js ih => exact (windowFast j).pair ih
 
-def schedule (N : ℕ) : T := windowsTree (List.ofFn (window N))
+@[expose] def schedule (N : ℕ) : T := windowsTree (List.ofFn (window N))
 
 private theorem scheduleFast : Fast num Weight schedule := by
   have eq (N : ℕ) : (List.ofFn (fun j : Fin 10 => j)).map (window N) = List.ofFn (window N) := by

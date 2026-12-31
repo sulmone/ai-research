@@ -1,9 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RelaxedReturnedColumnsCm
-import WideDirectContextBlockCm
-import WideReachedQueueArchiveCm
-import Batteries.Tactic.OpenPrivate
-import AuxiliaryReturnedIdealParity
+module
+
+public import RelaxedReturnedColumnsCm
+public import WideDirectContextBlockCm
+public import WideReachedQueueArchiveCm
+public import Batteries.Tactic.OpenPrivate
+public import AuxiliaryReturnedIdealParity
+import all AuxiliaryReturnedIdealParity
+import all RelaxedTerminalParityCm
+
+@[expose] public section
 
 /-! The reached auxiliary tree cancels the algebraic slope columns above
 its mounted floor. The rational report cutoff does not enter the cancellation. -/

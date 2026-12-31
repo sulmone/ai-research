@@ -1,9 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage2RelaxedCarrier
-import PhysicalAuxiliaryLatticeTail
-import PhysicalAuxiliaryBaseCenter
-import FifthOwnProxyLaw
-import AuxiliaryFiniteTransfer
+module
+
+public import Stage2RelaxedCarrier
+public import PhysicalAuxiliaryLatticeTail
+public import PhysicalAuxiliaryBaseCenter
+public import FifthOwnProxyLaw
+public import AuxiliaryFiniteTransfer
+import all PhysicalAuxiliaryLatticeTail
+import all PhysicalAuxiliaryBaseCenter
+import all FifthOwnProxyLaw
+import all AuxiliaryFiniteTransfer
+
+@[expose] public section
 
 noncomputable section
 namespace Stage2PhysicalScales

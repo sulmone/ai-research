@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalNativeCommitOrdinalCm
-import CofinalTypedTerminalAtomCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalNativeCommitOrdinalCm
+public import CofinalTypedTerminalAtomCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalNativeCommitOrdinalCm
+import all ReachedNarrowCRTCommitRulesCm
+import all CofinalTypedTerminalAtomCm
+
+@[expose] public section
 
 /-! Recover the exact construction of every corrected public archive
 from the same deterministic native dense commit. -/

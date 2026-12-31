@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedPublicTargetCm
-import PairedBandKeyCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PairedPublicTargetCm
+public import PairedBandKeyCm
+public import Batteries.Tactic.OpenPrivate
+import all PairedPublicTargetCm
+
+public section
 
 /-! Keep a success certificate only after the same indexed attempt
 has returned both the source and the matched bulk archive. -/
@@ -23,7 +28,7 @@ set_option maxRecDepth 32000
 abbrev Local := PairedPublicTargetCm.Port
 abbrev Port := Local ⊕ Unit
 
-def bank (scan : Store Local Cell) (certs : List Cell) : Store Port Cell :=
+@[expose] def bank (scan : Store Local Cell) (certs : List Cell) : Store Port Cell :=
   Sum.elim scan (fun _ => certs)
 
 /-- Both raw archives belong to the reached target. Descendant

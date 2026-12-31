@@ -1,6 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenStockGap
-import Wave3GPrivateTenMainInputs
+module
+
+public import Wave3GPrivateTenStockGap
+public import Wave3GPrivateTenMainInputs
+import all Wave3GPrivateTenStockGap
+import all Wave3GPrivateTenCutoffs
+import all Wave3GPrivateTenEntropy
+import all MainRoutedSchedule
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainRoute10

@@ -1,11 +1,17 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideResidualBudgetCm
-import RetimedWideProxyMomentsCm
-import RetimedWideOctaveLoadCm
-import RetimedWideGridEnergyCm
-import RetimedWideRationalSecondCm
-import RetimedWideResidualRateCm
-import AuxiliaryObservedHalfTail
+module
+
+public import RetimedWideResidualBudgetCm
+public import RetimedWideProxyMomentsCm
+public import RetimedWideOctaveLoadCm
+public import RetimedWideGridEnergyCm
+public import RetimedWideRationalSecondCm
+public import RetimedWideResidualRateCm
+public import AuxiliaryObservedHalfTail
+import all AuxiliaryObservedHalfTail
+import all LateAuxiliaryMarkNormalization
+
+@[expose] public section
 
 /-! The full ordinary source-child second moment on the actual
 wide root-mark law. -/

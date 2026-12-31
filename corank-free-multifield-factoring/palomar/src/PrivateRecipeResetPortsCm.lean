@@ -1,6 +1,16 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedRecoveryQueueCm
-import ResidentRecipeReadCm
+module
+
+public import PrivateMixedRecoveryQueueCm
+public import ResidentRecipeReadCm
+import all SignedFieldWordRouteCm
+import all PrivateRadixCompletionCm
+import all QualifiedRetainedMainCm
+import all PostPeelSignedArchiveCm
+import all CappedPrivateFirstBandCm
+import all PairedSubstitutionPeelCm
+
+@[expose] public section
 
 /-! The native recipe reader uses the view and field scratch already
 on the recovery queue. Its source is the live unread job tape. -/
@@ -140,7 +150,7 @@ theorem read_store (c : Context) (s : Scratch) (i : ResidentRecipeReadCm.Tape) :
   · rfl
 
 theorem cfg_store (c : Context) (s : Scratch) (i : Lift.Slot) :
-    store c s (cfgAt i)=s.cfg i := rfl
+    store c s (cfgAt i)=s.cfg i := by rfl
 
 theorem descriptor_changes (c : Context) (s : Scratch) (next : Store ResidentRecipeReadCm.Tape Cell)
     (p : Tape) (h : ∀ i, p=readPort i → s.descriptor i=next i) :

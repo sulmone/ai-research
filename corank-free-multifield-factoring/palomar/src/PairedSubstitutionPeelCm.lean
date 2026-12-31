@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PairedBandSubstitutionCm
-import PrivateSeededPairedBandsCm
-import PrivateRowChronologyCm
+module
+
+public import PairedBandSubstitutionCm
+public import PrivateSeededPairedBandsCm
+public import PrivateRowChronologyCm
+
+public section
 
 /-! Copy and orient the two live paired receipt tapes. The emitted
 ordered substitution stream is reusable for other retained rows. -/
@@ -27,7 +31,7 @@ def bank (band : Store Band Cell) (compiler peel : Store Walk.Port Cell) (work :
   | .inr (.inr (.inl i)) => peel i
   | .inr (.inr (.inr ())) => work
 
-def compiled : Port := .inr (.inl .src)
+@[expose] def compiled : Port := .inr (.inl .src)
 private def peelSource : Port := .inr (.inr (.inl .src))
 private def workPort : Port := .inr (.inr (.inr ()))
 
@@ -115,7 +119,7 @@ private theorem pushed (band : Store Band Cell) (peel : Store Walk.Port Cell)
     · cases u
       cases h
 
-def prepFee (M : ℕ) (first later : List PairReceipt) :=
+@[expose] def prepFee (M : ℕ) (first later : List PairReceipt) :=
   (3*(certificates later).length+4 + 1 + ((certificates later).length+1)) + 1 +
   (3*(certificates first).length+4 + 1 + ((certificates first).length+1)) + 1 +
   Walk.price packer.code (packer.fee M) (first++later).length
@@ -147,7 +151,7 @@ theorem prepared {M i : ℕ} (band : Store Band Cell) (row : Store Walk.Port Cel
     (fun _ => rfl) (fun _ => rfl) (by rintro (_|(_|(_|_))) h <;> first | rfl | cases h)
   exact ((a.seq b).seq (c.seq d)).seq finish
 
-def fee (M limit i : ℕ) (first later : List PairReceipt) :=
+@[expose] def fee (M limit i : ℕ) (first later : List PairReceipt) :=
   prepFee M first later + 1 + (3*(OrderedPhysicalPeelCm.frames atomTree (rules i (first++later))).length+4 + 1 +
     Walk.price OrderedPhysicalPeelCm.program limit (rules i (first++later)).length)
 

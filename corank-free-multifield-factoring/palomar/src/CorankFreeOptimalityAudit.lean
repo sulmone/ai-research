@@ -1,7 +1,11 @@
-import Mathlib
-import CorankFreeConstant
-import RelaxedAuxiliaryTree
-import MultiFieldRationalLadder
+module
+
+public import Mathlib
+public import CorankFreeConstant
+public import RelaxedAuxiliaryTree
+public import MultiFieldRationalLadder
+
+@[expose] public section
 
 /-!
 # Complete Optimality Audit & Arbitrary-`ε` Single-Pool Achievability of `C_tri`
@@ -162,6 +166,7 @@ def poolA (B : ℝ) : ℝ := B * (1 - z_star / 6)
 
 def poolKappa (B : ℝ) : ℝ := 1 / (z_star * B ^ 2 * G_fun z_star)
 
+set_option maxHeartbeats 800000 in
 /-- Exact Stage-3 single-pool parent-progress identity across `u = pLo / B ∈ [1, G(z_*)]`. -/
 lemma single_pool_progress_identity {B u dP : ℝ} (hB : 0 < B) (hu : 0 < u) :
     (6 * poolA B / poolKappa B) *
@@ -184,6 +189,7 @@ lemma single_pool_progress_identity {B u dP : ℝ} (hB : 0 < B) (hu : 0 < u) :
   field_simp [hz_ne]
   ring
 
+set_option maxHeartbeats 800000 in
 /-- Standalone step-feasibility lemma for the single-pool ladder (avoiding let-unfolding). -/
 lemma single_pool_step_valid {B dP margin cur : ℝ}
     (hBt : B_tri < B) (hB3_ub : B ^ 3 < 9 / 10)

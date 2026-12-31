@@ -1,5 +1,9 @@
-import FreshAddressTapeCm
-import SharedRootPoolCodeCm
+module
+
+public import FreshAddressTapeCm
+public import SharedRootPoolCodeCm
+
+public section
 
 /-! A uniform online reader for one coefficient slot. The rational
 address, Brown width and numeric base closure are read from tape. -/
@@ -13,7 +17,7 @@ open BitYSetup.Field (InitR OutcomeR Strong allBits baseForm base_bound charge f
 open SharedRootDrawCm (noise slotBits slotReader slotRun)
 open BitTape.ScanReader (state waiting)
 
-def header (N n Q r : ℕ) (u : T) :=
+@[expose] def header (N n Q r : ℕ) (u : T) :=
   T.pair (BitYGaussian.settings (noise N) N.size)
     (.pair (num (n + 2)) (.pair (num N) (.pair (num n) (.pair u (headValue Q r)))))
 
@@ -31,7 +35,7 @@ private def finishBody : T :=
 def body : T := .app (.lam finishBody) drawBody
 def program : T := .pair body .nil
 
-def visit (N n Q r A D K : ℕ) :=
+@[expose] def visit (N n Q r A D K : ℕ) :=
   BitYGaussian.vectorFee (noise N) N.size (n + 2) +
     charge N n Q r A D K (allBits N n Q r (noise N)) + 100
 

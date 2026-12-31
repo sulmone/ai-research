@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalMainPoolAdmissionCm
-import CofinalRetimedFieldMissCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalMainPoolAdmissionCm
+public import CofinalRetimedFieldMissCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalMainPoolLawCm
+import all CofinalLastAcceptedFieldLawCm
+
+@[expose] public section
 
 /-! Price the lack of a selected field on the actual address and
 coefficient word. Every slot at the same checked address is paid. -/

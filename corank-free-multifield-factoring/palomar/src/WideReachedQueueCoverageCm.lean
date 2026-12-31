@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueArchiveCm
+module
+
+public import WideReachedQueueArchiveCm
+
+@[expose] public section
 
 /-! A successful reached queue covers every actual target. A missing
 certificate without a discovered divisor is charged to a book miss. -/

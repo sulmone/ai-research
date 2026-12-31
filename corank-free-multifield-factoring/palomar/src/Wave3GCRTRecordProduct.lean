@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCRTRecoveredSquare
+module
+
+public import Wave3GCRTRecoveredSquare
+
+@[expose] public section
 
 noncomputable section
 

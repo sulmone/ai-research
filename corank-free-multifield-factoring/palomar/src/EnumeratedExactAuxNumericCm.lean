@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import EnumeratedFreshNumericCm
-import ExactAuxDegreeMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import EnumeratedFreshNumericCm
+public import ExactAuxDegreeMountCm
+public import Batteries.Tactic.OpenPrivate
+import all EnumeratedFreshNumericCm
+public import FreshSetupBootCm
+import all FreshSetupBootCm
+
+public section
 
 /-! Replace the rational geometry by the exact auxiliary degree and
 height on the live numerical tape, retaining the plan and field count. -/

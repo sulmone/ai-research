@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedWideCroppedAxisCm
-import RetimedWideOrdinaryCroppedSizeCm
-import RetimedWidePairAxisCm
-import FifthChildPairAtSearch
+module
+
+public import RetimedWideCroppedAxisCm
+public import RetimedWideOrdinaryCroppedSizeCm
+public import RetimedWidePairAxisCm
+public import FifthChildPairAtSearch
+import all FifthChildPairAtSearch
+
+@[expose] public section
 
 /-! Deterministic scalar axis data at each tagged retimed wide point. -/
 noncomputable section
@@ -54,7 +59,7 @@ theorem point (rh : RiemannHypothesis) {B W Yc dc K : ℝ}
   have one : (1:ℝ)≤8*(V:ℝ)^2 := by
     have t := one_le_pow₀ (n:=2) V1
     linarith only [t]
-  have pcap : log (1:ℝ)≤K*H N := by rw [log_one]; exact mul_nonneg cap H0
+  have pcap : log ((1:ℕ):ℝ)≤K*H N := by rw [Nat.cast_one, log_one]; exact mul_nonneg cap H0
   have spectral := pay q h v.2 1 ((v.1:ℝ)/v.2) 1 qp hp (by decide) zero_lt_one hL hU bL bU t0 tU qcap pcap one
   simp only [Nat.cast_one,mul_one,log_one,mul_zero,sub_zero] at spectral
   change (workScale N+rootScale N*Y)/10≤15*log X-33*log (h:ℝ) at spectral

@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWinningSurveyHeadersCm
-import CofinalWidePortsMountCm
-import TreeTapePairCm
-import ResidentTreeProjectionCm
+module
+
+public import CofinalWinningSurveyHeadersCm
+public import CofinalWidePortsMountCm
+public import TreeTapePairCm
+public import ResidentTreeProjectionCm
+
+public section
 
 /-! Install the wide and stock survey headers on their first reader
 registers. The source plan and first-band limits are preserved. -/
@@ -26,13 +30,13 @@ abbrev Full := Tape ⊕ Scratch
 
 local instance : DecidableEq Full := Classical.decEq _
 
-def wideLocal : WideReachedMainErasureCm.Port := .inl (.inl (.inr (.inl (.inl .x))))
-def wideAt : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.wideAt wideLocal))))
+@[expose] def wideLocal : WideReachedMainErasureCm.Port := .inl (.inl (.inr (.inl (.inl .x))))
+@[expose] def wideAt : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.wideAt wideLocal))))
 
-def maskLocal : WideQualifiedMaskCm.Port := .inr (.inl (.inr (.inl (.inl .x))))
-def maskAt : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.tailAt (.inr (.inl maskLocal))))))
+@[expose] def maskLocal : WideQualifiedMaskCm.Port := .inr (.inl (.inr (.inl (.inl .x))))
+@[expose] def maskAt : Tape := .inr (.inr (.inr (.inl (NarrowWideFactorMountCm.tailAt (.inr (.inl maskLocal))))))
 
-def firstBoundsAt : Tape := .inr (.inl CofinalMainSignedContextCm.boundsPort)
+@[expose] def firstBoundsAt : Tape := .inr (.inl CofinalMainSignedContextCm.boundsPort)
 
 private def codecAt (p : Pair.Port) : Full := .inr (.inl p)
 private def selectAt (p : Pair.Port) : Full := .inr (.inr p)
@@ -65,7 +69,7 @@ private def inside := ((((((clonePlan.seq cloneBounds).seq pair).seq arm).seq co
 
 def block : Block Tape := BitTape.Mod.Mount.hide inside
 
-def installed (m : Store Tape Cell) (x : CofinalWinningSurveyHeadersCm.Input) : Store Tape Cell :=
+@[expose] def installed (m : Store Tape Cell) (x : CofinalWinningSurveyHeadersCm.Input) : Store Tape Cell :=
   write (write m wideAt (tape (wide x))) maskAt (tape (mask x))
 
 private def store (m : Store Tape Cell) (codec : Store Pair.Port Cell) : Store Full Cell :=

@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPairRates
-import OriginalMainProxyRadial
+module
+
+public import Wave3GPairRates
+public import OriginalMainProxyRadial
+import all OriginalMainProxyRadial
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GProjectedEndpoint
@@ -76,12 +81,12 @@ theorem endpoint (rh : RiemannHypothesis) {κ W a ε K : ℝ}
   rw [zero_mul,sub_mul,div_mul_cancel₀ _ wp.ne',eq₁] at lo'
   rw [zero_mul,sub_mul,div_mul_cancel₀ _ wp.ne',eq₂] at hi'
   have uLow : rootScale N≤10*u := by
-    change rootScale N≤10*(log ((x:ℝ)/1)/levelY (bits κ a N))
-    rw [div_one,←mul_div_assoc,le_div_iff₀ Yp]
+    change rootScale N≤10*(log ((x:ℝ)/((1:ℕ):ℝ))/levelY (bits κ a N))
+    rw [Nat.cast_one,div_one,←mul_div_assoc,le_div_iff₀ Yp]
     linarith only [lo',bottom]
   have uHigh : u≤3*rootScale N := by
-    change log ((x:ℝ)/1)/levelY (bits κ a N)≤3*rootScale N
-    rw [div_one,div_le_iff₀ Yp]
+    change log ((x:ℝ)/((1:ℕ):ℝ))/levelY (bits κ a N)≤3*rootScale N
+    rw [Nat.cast_one,div_one,div_le_iff₀ Yp]
     linarith only [hi',top]
   obtain ⟨dL,dU⟩ := den _ (Nat.cast_pos.mpr xp) bottom top
   exact ⟨uLow,uHigh,by

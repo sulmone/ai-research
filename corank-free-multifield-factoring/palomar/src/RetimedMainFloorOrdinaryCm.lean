@@ -1,6 +1,11 @@
-import RetimedMainFloorOverrideCm
-import MainTerminalPortCm
-import BitTapePrivateSourceEngine
+module
+
+public import RetimedMainFloorOverrideCm
+public import MainTerminalPortCm
+public import BitTapePrivateSourceEngine
+import all BitTapePrivateSourceEngine
+
+public section
 
 /-! The Lane 3 ordinary floor parameters in Brown's physical request:
 a widened box, separate rational width, the algebraic floor, zero child
@@ -32,23 +37,23 @@ set_option maxHeartbeats 3000000
 
 variable {N k q : ℕ}
 
-def quota (B : ℚ) (N : ℕ) : ℕ := LatePrivateCutoffs.units (B-1/100000) N
+@[expose] def quota (B : ℚ) (N : ℕ) : ℕ := LatePrivateCutoffs.units (B-1/100000) N
 
-def request (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : Request N :=
+@[expose] def request (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : Request N :=
   let r := widened (c.later a q s h j) (search N c.floor) (rational N)
   {r with params := {r.params with room := 0, fast := false, live := true}}
 
-def resident (a : Setting k N) (h j : ℕ) : T := (a.ctx true h j).right
+@[expose] def resident (a : Setting k N) (h j : ℕ) : T := (a.ctx true h j).right
 
-def floorContext (a : Setting k N) (s : ZMod q) (h j : ℕ) : T :=
+@[expose] def floorContext (a : Setting k N) (s : ZMod q) (h j : ℕ) : T :=
   context (.internal q s) (resident a h j)
 
-def key (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : T :=
+@[expose] def key (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : T :=
   .pair (.pair .nil .nil) (.pair
     (mountInput (floorContext a s h j) (c.later a q s h j) (search N c.floor) (rational N))
     (num (quota c.floor N)))
 
-def issued (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : Dispatched N :=
+@[expose] def issued (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : Dispatched N :=
   let Q := quota c.floor N
   .frame (floorContext a s h j) (request c a s h j) Q Q Q
 
@@ -100,7 +105,7 @@ theorem stop_call (a : Setting k N) (s : ZMod q) (h j p : ℕ) (t : ZMod p) :
   have x : Within .arg ρ (childRequest (floorContext a s h j) p t) 2 := .arg
   exact (x.left.left.yes Within.literal).mono (by decide)
 
-def reader (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) :
+@[expose] def reader (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) :
     Reader (FifthRecursiveSourceTransaction.Result N Unit) :=
   let r := request c a s h j
   Wave3GTerminalTrial.trial a.rh a.grh q r.s.M r.s.V r.s.Q r.s.r r.params.y
@@ -151,10 +156,10 @@ theorem reader_eq (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ)
     · simp only [Option.isSome_some, Bool.true_and, ite_true]
       rfl
 
-def restored (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) :=
+@[expose] def restored (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) :=
   mapped (reader c a s h j) (raised (.internal q s))
 
-def completed (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : Reader (Outcome N Word) :=
+@[expose] def completed (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) : Reader (Outcome N Word) :=
   let n := quota c.floor N
   mapped (ReachedFloorCounterDraft.drive (restored c a s h j) n n n) Prod.snd
 
@@ -164,20 +169,20 @@ theorem completed_eq (c : Plan N) (a : Setting k N) (s : ZMod q) (h j : ℕ) :
   rw [completed, read_map, ←BitPrivateFrameInput.drive_eq]
   rfl
 
-def localRunner (entry : T) := runner entry ScreenReport.block
+@[expose] def localRunner (entry : T) := runner entry ScreenReport.block
 def engine (entry : T) := BitTape.Private.Source.program dispatch (localRunner entry)
 
 def fixed (entry : T) (W : ℕ) :=
   (W+1+2)^(BitTape.Private.Source.realize dispatch (localRunner entry)).choose
 
-def unit (entry : T) (N U : ℕ) := (N.size+U+2)^exponent entry ScreenReport.exponent
+@[expose] def unit (entry : T) (N U : ℕ) := (N.size+U+2)^exponent entry ScreenReport.exponent
 
-def trialSpace (entry : T) (N U : ℕ) := space (exponent entry ScreenReport.exponent) N U
+@[expose] def trialSpace (entry : T) (N U : ℕ) := space (exponent entry ScreenReport.exponent) N U
 
-def rawFare (entry : T) (N U y : ℕ) :=
+@[expose] def rawFare (entry : T) (N U y : ℕ) :=
   work (exponent entry ScreenReport.exponent) N U + unit entry N U * genus y
 
-def reportFare (entry : T) (N U Y : ℕ) :=
+@[expose] def reportFare (entry : T) (N U Y : ℕ) :=
   unit entry N U * genus Y
 
 def price (entry : T) (N U W y Y : ℕ) (B : ℚ) :=

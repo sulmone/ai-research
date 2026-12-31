@@ -1,4 +1,8 @@
-import RetimedMainEmitCm
+module
+
+public import RetimedMainEmitCm
+
+@[expose] public section
 
 /-! Enter an actual rational prime from the unchanged private factor-list
 port. The mounted ten-tag selector returns the corresponding root frame. -/

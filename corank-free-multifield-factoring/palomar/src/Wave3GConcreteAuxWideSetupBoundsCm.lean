@@ -1,17 +1,59 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideSetupCm
-import WideEnumeratedSetupReceiptCm
-import CofinalGroupedAuxCm
-import WideCanonicalSetupFromGeometryCm
-import WideCanonicalFreshOpenCm
-import WideProbeSavedRowCm
-import Wave3GFixedProbeMountCm
-import FixedCompactProbeBudgetCm
-import BitTapePairCost
-import BitTapeTreeCubic
-import BitYBinaryRate
-import BitYParameters
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideSetupCm
+public import WideEnumeratedSetupReceiptCm
+public import CofinalGroupedAuxCm
+public import WideCanonicalSetupFromGeometryCm
+public import WideCanonicalFreshOpenCm
+public import WideProbeSavedRowCm
+public import Wave3GFixedProbeMountCm
+public import FixedCompactProbeBudgetCm
+public import BitTapePairCost
+public import BitTapeTreeCubic
+public import BitYBinaryRate
+public import BitYParameters
+public import Batteries.Tactic.OpenPrivate
+import all CofinalGroupedAuxCm
+import all BitTapePairCost
+import all BitTapeTreeCubic
+import all BitYBinaryRate
+import all BitYParameters
+public import CofinalFreshAuxCm
+import all CofinalFreshAuxCm
+public import GroupedAuxSetupFromGeometryCm
+import all GroupedAuxSetupFromGeometryCm
+public import GroupedAuxProbeMountCm
+import all GroupedAuxProbeMountCm
+public import FreshAuxProbeMountCm
+import all FreshAuxProbeMountCm
+public import AcceptedFieldArchiveCm
+import all AcceptedFieldArchiveCm
+public import ProbeBookEntryCm
+import all ProbeBookEntryCm
+public import CompactProbeArchiveCm
+import all CompactProbeArchiveCm
+public import AuxiliaryFromPlanCm
+import all AuxiliaryFromPlanCm
+public import ProbePreparationPortsCm
+import all ProbePreparationPortsCm
+public import ExactAuxProbeInputCm
+import all ExactAuxProbeInputCm
+public import CofinalWideNumericCm
+import all CofinalWideNumericCm
+public import CofinalAuxInputCm
+public import GroupedAuxNumeralsCm
+import all GroupedAuxNumeralsCm
+public import GroupedAuxGeometryPortsCm
+import all GroupedAuxGeometryPortsCm
+import all CofinalWideSetupCm
+import all WideFromSavedPlanCm
+import all WideActualFreshSetupGeometryCm
+import all SetupPacketSplitCm
+import all FreshAuxPoolCm
+import all FreshAuxSetupFromGeometryCm
+
+public section
 
 /-! Explicit work-bounded `.Exec` theorems and `BitYBackend.Rate (15 / 8)` bounds
 for:
@@ -438,10 +480,11 @@ theorem planWidth_of_fixed_schedulePlan {X : ℕ → Type}
 
 /-! ### 2. Explicit-work executions and rate bounds for deterministic setup blocks -/
 
-def decodeWithPrice (input : T) (work : ℕ) : ℕ :=
+@[expose] def decodeWithPrice (input : T) (work : ℕ) : ℕ :=
   (((3 * TreeIO.width input + 4) + 1 + 1) + 1 + work) + 1 + 3
 
-open private empty copy clean stamp evalLink from AuxiliaryFromPlanCm in
+open AuxiliaryFromPlanCm (empty) in
+open private copy clean stamp evalLink from AuxiliaryFromPlanCm in
 theorem decodeWith_exec (program input output : T) {work : ℕ}
     (run : (TreeIO.body program).Exec (TreeIO.state input true) (TreeIO.state output true) work) :
     (AuxiliaryFromPlanCm.decodeWith program).Exec
@@ -571,12 +614,13 @@ theorem probePrep_rate {X : ℕ → Type} {a : ℝ} {n A clock : Cost X}
   have eRate := expand_price_rate hclock
   exact ((pRate.widen hclock.sign).add ((Rate.c 1).widen hclock.sign)).add eRate
 
-def wideFromSavedPlanPrice (q : ProbePlanNumbersCm.Query) : ℕ :=
+@[expose] def wideFromSavedPlanPrice (q : ProbePlanNumbersCm.Query) : ℕ :=
   ((decodeWithPrice (CofinalWideNumericCm.input q) (CofinalWideNumericCm.work q) + 1 +
     ResidentTreeProjectionCm.fee [false] (CofinalWideNumericCm.output q)) + 1 +
     ResidentTreeProjectionCm.fee [true] (CofinalWideNumericCm.output q))
 
-open private empty geometry probe from AuxiliaryFromPlanCm in
+open AuxiliaryFromPlanCm (empty) in
+open private geometry probe from AuxiliaryFromPlanCm in
 theorem wideFromSavedPlan_exec (q : ProbePlanNumbersCm.Query) :
     WideFromSavedPlanCm.block.Exec (WideFromSavedPlanCm.start q) (WideFromSavedPlanCm.finished q)
       (wideFromSavedPlanPrice q) := by
@@ -718,7 +762,7 @@ theorem widePrepare_rate {X : ℕ → Type}
 
 /-! ### 2b. GroupedAux prepare and geometry ports explicit work & rates -/
 
-open private fast from CofinalAuxInputCm in
+open CofinalAuxInputCm (fast) in
 def auxFromPlanPrice (p : CofinalAuxInputCm.Plan) : ℕ :=
   let work := TreeIO.bill CofinalAuxInputCm.program (CofinalAuxInputCm.input p)
     (CofinalAuxInputCm.output p) true
@@ -728,7 +772,8 @@ def auxFromPlanPrice (p : CofinalAuxInputCm.Plan) : ℕ :=
     ResidentTreeProjectionCm.fee [false] (CofinalAuxInputCm.output p)) + 1 +
     ResidentTreeProjectionCm.fee [true] (CofinalAuxInputCm.output p))
 
-open private empty geometry bands probe from AuxiliaryFromPlanCm in
+open AuxiliaryFromPlanCm (empty) in
+open private geometry bands probe from AuxiliaryFromPlanCm in
 theorem auxFromPlan_exec (p : CofinalAuxInputCm.Plan) :
     AuxiliaryFromPlanCm.block.Exec (AuxiliaryFromPlanCm.start p) (AuxiliaryFromPlanCm.finished p)
       (auxFromPlanPrice p) := by
@@ -919,7 +964,7 @@ def groupedPreparePrice (p : CofinalGroupedAuxCm.Plan) : ℕ :=
     groupedGeometryPortsPrice p.N (CofinalGroupedAuxCm.n p) (CofinalGroupedAuxCm.height p)
       (CofinalGroupedAuxCm.fields p)
 
-theorem groupedPrepare_exec (p : CofinalGroupedAuxCm.Plan) (j f : ℕ) :
+private theorem groupedPrepare_exec (p : CofinalGroupedAuxCm.Plan) (j f : ℕ) :
     ((pre.subcall CofinalFreshAuxCm.prepare).seq
       (count.subcall GroupedAuxGeometryPortsCm.block)).Exec
       (CofinalGroupedAuxCm.start p j f) (CofinalGroupedAuxCm.prepared p j f)
@@ -958,7 +1003,7 @@ theorem groupedPrepare_exec (p : CofinalGroupedAuxCm.Plan) (j f : ℕ) :
       · rfl)
   exact first.seq second
 
-open private fast from CofinalAuxInputCm in
+open CofinalAuxInputCm (fast) in
 theorem groupedPrepare_rate {X : ℕ → Type}
     (p : ∀ N, X N → CofinalGroupedAuxCm.Plan) (sameN : ∀ N x, (p N x).N = N)
     (planWidth : Rate 0 (fun N x => TreeIO.width (CofinalAuxInputCm.input (p N x))))

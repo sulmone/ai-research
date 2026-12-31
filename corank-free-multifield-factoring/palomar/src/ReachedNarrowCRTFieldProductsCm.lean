@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateMixedDriverTailCm
-import SelectedPeeledRecoveryCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivateMixedDriverTailCm
+public import SelectedPeeledRecoveryCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedSignedEndpointCm
+
+@[expose] public section
 
 /-! Identify the signed field products of the actual resident recipe
 queue and canonical reply, in the physical packet order. -/

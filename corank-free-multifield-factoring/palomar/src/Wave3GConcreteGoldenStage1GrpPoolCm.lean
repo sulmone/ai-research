@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage1GrpRecCm
+module
+
+public import Wave3GConcreteGoldenStage1GrpRecCm
+import all WideActualFreshSetupGeometryCm
+import all WideLiteralFreshSeedCm
+
+@[expose] public section
 
 /-! Golden Witness Part 1 — GroupedAux Pool Trace & Work Rate (`Rate (15 / 8)`). -/
 noncomputable section
@@ -39,7 +45,7 @@ open scoped Classical
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 set_option linter.style.haveILetI false
 

@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenSplit
-import MainPrivateEntropyCost
+module
+
+public import Wave3GPrivateTenSplit
+public import MainPrivateEntropyCost
+import all MainPrivateEntropyCost
+import all MainPrivateScreenPrice
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenCost
@@ -80,7 +86,7 @@ theorem sizes :
     (Nat.cast_nonneg (count N j)))
   change (centre N j:ℝ)≤_ at lo
   have ck := (le_div_iff₀ (Nat.cast_pos.mpr kp)).mp lo
-  have c1 : (1:ℝ)≤centre N j := Nat.cast_le.mpr ((by decide : 1≤4).trans four)
+  have c1 : (1:ℝ)≤centre N j := by exact_mod_cast ((by decide : 1≤4).trans four)
   have low := mul_le_mul_of_nonneg_right c1 (Nat.cast_nonneg (count N j) : (0:ℝ)≤count N j)
   have high := mul_le_mul_of_nonneg_right m.2 (Nat.cast_nonneg (normTargetBits N))
   have qc : count N j≤normTargetBits N := by

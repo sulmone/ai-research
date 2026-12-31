@@ -1,4 +1,8 @@
-import PhysicalSignedPeelingCm
+module
+
+public import PhysicalSignedPeelingCm
+
+public section
 
 /-! Split an actual expanded signed row into the existing rational
 entry word and its exact stamped, signed field atoms. -/
@@ -15,25 +19,25 @@ set_option maxHeartbeats 650000
 
 abbrev SignedAtom := StampedAtom × ℤ
 
-def rationalPart (es : List (Entry StampedAtom)) : List LiteralPublicRational.Entry :=
+@[expose] def rationalPart (es : List (Entry StampedAtom)) : List LiteralPublicRational.Entry :=
   es.filterMap fun e => match e.1 with
     | .inl k => some (k,e.2)
     | .inr _ => none
 
-def atomPart (es : List (Entry StampedAtom)) : List SignedAtom :=
+@[expose] def atomPart (es : List (Entry StampedAtom)) : List SignedAtom :=
   es.filterMap fun e => match e.1 with
     | .inl _ => none
     | .inr a => some (a,e.2)
 
-def signedAtomTree (e : SignedAtom) : T := .pair (atomTree e.1) (integer e.2)
+@[expose] def signedAtomTree (e : SignedAtom) : T := .pair (atomTree e.1) (integer e.2)
 
-def rationalTree (es : List (Entry StampedAtom)) :=
+@[expose] def rationalTree (es : List (Entry StampedAtom)) :=
   listTree BitYReconstruct.entryTree (rationalPart es)
 
-def atomsTree (es : List (Entry StampedAtom)) :=
+@[expose] def atomsTree (es : List (Entry StampedAtom)) :=
   listTree signedAtomTree (atomPart es)
 
-def output (r : Row StampedAtom) :=
+@[expose] def output (r : Row StampedAtom) :=
   T.pair r.identity (.pair (rationalTree r.entries) (atomsTree r.entries))
 
 private def pushSplit : T :=
@@ -49,7 +53,7 @@ private def pushSplit : T :=
 private def splitBody : T :=
   .branch .arg (.literal (.pair .nil .nil)) (.app (.lam pushSplit) (.app .self T.arg.snd))
 
-def fee (es : List (Entry StampedAtom)) := 70*es.length+8
+@[expose] def fee (es : List (Entry StampedAtom)) := 70*es.length+8
 
 private theorem split_counted (es : List (Entry StampedAtom)) (ctx : T) :
     Within splitBody (TreeIO.frame splitBody (PhysicalSignedPeelingCm.wordTree atomTree es) ctx)

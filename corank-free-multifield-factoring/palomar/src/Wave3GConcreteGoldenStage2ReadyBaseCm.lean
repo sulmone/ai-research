@@ -1,14 +1,43 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcreteGoldenStage2InstCm
-import CofinalMainCallbackOutputRateCm
-import MainMarkedPlanRateCm
-import MainMarkedLevelTapeCm
-import MainMarkedRootTagSelectorCm
-import MainActualFloorDispatchCm
-import CofinalMainCorrectedKeyCm
-import MainHybridRunCm
-import MainPaidSignedLedgerCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GConcreteGoldenStage2InstCm
+public import CofinalMainCallbackOutputRateCm
+public import MainMarkedPlanRateCm
+public import MainMarkedLevelTapeCm
+public import MainMarkedRootTagSelectorCm
+public import MainActualFloorDispatchCm
+public import CofinalMainCorrectedKeyCm
+public import MainHybridRunCm
+public import MainPaidSignedLedgerCm
+public import Batteries.Tactic.OpenPrivate
+import all MainMarkedLevelTapeCm
+public import MainLevelTapeNumbersCm
+import all MainLevelTapeNumbersCm
+public import MainRetimedPlanRateCm
+import all MainRetimedPlanRateCm
+public import BitAuxiliaryNumberSchedule
+import all BitAuxiliaryNumberSchedule
+public import CappedPrivateDescendantWalkCm
+import all CappedPrivateDescendantWalkCm
+public import BandLowerDependenciesCm
+import all BandLowerDependenciesCm
+public import InitialMainSignedLedgerCm
+import all InitialMainSignedLedgerCm
+public import CappedPrivateDescendantSlotCm
+import all CappedPrivateDescendantSlotCm
+public import InitialMainSignedReachedCm
+import all InitialMainSignedReachedCm
+import all MainHybridRunCm
+import all MainMarkedRootTagSelectorCm
+import all MainActualTagTapeCm
+import all MainFloorHybridTrialCm
+import all TenScreenNumericCm
+import all ExactAuxJobCodecCm
+import all MainPaidSignedLedgerCm
+import all MainPaidSignedRowCm
+
+public section
 
 /-! Concrete Stage-1 -> Stage-2 Ready/Paid & Full Work-Rate Bridge (Part 1 & 2).
 
@@ -61,24 +90,25 @@ open scoped Classical
 
 namespace LapPriv
 open private prepare from InitialMainSignedLedgerCm
-abbrev ledgerPrepare := prepare
+private abbrev ledgerPrepare := prepare
 end LapPriv
 
 namespace SlotPriv
-open private prepare commit from CappedPrivateDescendantSlotCm
-abbrev slotPrepare := prepare
-abbrev slotCommit := commit
+open CappedPrivateDescendantSlotCm (commit)
+open private prepare from CappedPrivateDescendantSlotCm
+private abbrev slotPrepare := prepare
+private abbrev slotCommit := commit
 end SlotPriv
 
 namespace RowPriv
 open private prepare commit from InitialMainSignedReachedCm
-abbrev rowPrepare := prepare
-abbrev rowCommit := commit
+private abbrev rowPrepare := prepare
+private abbrev rowCommit := commit
 end RowPriv
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 3000000
 set_option synthInstance.maxSize 178000
 
 /-! ### Section 1. Concrete `MainHybridRunCm.{Ready, Paid}` + Stack Widths & Rates -/
@@ -115,7 +145,7 @@ private theorem span_mono {N M₁ M₂ : ℕ} (h : M₁ ≤ M₂) : span N M₁ 
 
 /-- Width bound for `MainRetimedMarkedReserveCm.plan` parameters, floor override
 parameters, and the paid level table fee. -/
-def planParamCap (s : MainLevelTapeNumbersCm.Input) : ℕ :=
+@[expose] def planParamCap (s : MainLevelTapeNumbersCm.Input) : ℕ :=
   (Wave3GPrivateTenMainInputs.fieldHeight s.N).size +
   (2 * cap s.N + 5) +
   (FifthOwnRationalPopulation.rationalCutoff s.N).size +
@@ -132,7 +162,7 @@ def planParamCap (s : MainLevelTapeNumbersCm.Input) : ℕ :=
   10 * s.N.size + 100
 
 /-- Uniform `Rate 0` bound on `MainMarkedRootTagSelectorCm.fare s p` over all `p ≤ s.N`. -/
-def maxTagFare (s : MainLevelTapeNumbersCm.Input) : ℕ :=
+@[expose] def maxTagFare (s : MainLevelTapeNumbersCm.Input) : ℕ :=
   TenScreenNumericCm.valuePrice s.N + 10 * (152 * s.N.size + 350) + 100 +
   MainMarkedRootTagSelectorCm.routeFare +
   MainMarkedLevelTapeCm.tableFee s +
@@ -202,17 +232,17 @@ private theorem fare_le_maxTagFare (s : MainLevelTapeNumbersCm.Input) {p : ℕ} 
   omega
 
 /-- Concrete `S` parameter for `MainHybridRunCm.Ready` / `Paid`. -/
-def stage2S (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
+@[expose] def stage2S (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
   planParamCap s + fieldM + keyW + 50
 
 /-- Concrete floor-request width parameter `U` for `MainHybridRunCm.Ready` / `Paid`. -/
-def stage2U (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
+@[expose] def stage2U (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
   Setting.space accessor ScreenReport.exponent s.N (stage2S s fieldM keyW) +
   span s.N (stage2S s fieldM keyW + 16 * s.N.size + 200) + 100
 
 /-- Concrete stack width `W` for `MainHybridRunCm.Ready` / `Paid`, accommodating
 all dispatch keys/trees, floor children, `N.size + 1`, and `output N (desk N U) (fuel N)`. -/
-def stage2W (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
+@[expose] def stage2W (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
   span s.N (stage2S s fieldM keyW + 16 * s.N.size + 200) +
   (MainResidentDispatchCm.rootFee s.N (stage2S s fieldM keyW) (maxTagFare s) + 70) +
   (MainResidentDispatchCm.childFee s.N (stage2S s fieldM keyW) +
@@ -221,7 +251,7 @@ def stage2W (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
   BitTape.Private.Source.output s.N (desk s.N (stage2U s fieldM keyW)) (fuel s.N) + 100
 
 /-- Uniform `Rate 0` bound on `MainFloorHybridTrialCm.overhead req terminal` when `width req ≤ M`. -/
-def hybridOvCap (M : ℕ) : ℕ :=
+@[expose] def hybridOvCap (M : ℕ) : ℕ :=
   TreeIO.fee MainFloorHybridTrialCm.select (2 * M + 20) + 5
 
 private theorem hybrid_overhead_le {req : T} {terminal : Bool} {M : ℕ} (h : width req ≤ M) :
@@ -231,7 +261,7 @@ private theorem hybrid_overhead_le {req : T} {terminal : Bool} {M : ℕ} (h : wi
   cases terminal <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> omega
 
 /-- Uniform floor-trial fare upper bound depending only on `(N, B, U, W)`. -/
-def maxFloorFare (N : ℕ) (Bf : ℚ) (U W : ℕ) : ℕ :=
+@[expose] def maxFloorFare (N : ℕ) (Bf : ℚ) (U W : ℕ) : ℕ :=
   bill (fixed W (fuel N))
     (hybridOvCap U + rawFare (form accessor) N U (RetimedMainFloorOverrideCm.rational N))
     (reportFare (form accessor) N U (LatePrivateCutoffs.units Bf N))
@@ -269,7 +299,7 @@ private theorem floor_fare_le_of_width {k q : ℕ} (s : MainLevelTapeNumbersCm.I
   omega
 
 /-- Floor-aware internal recurrence for the reachable region `h + j ≤ N.size.size + 5`. -/
-def hybridInternal {N : ℕ} (c : Plan N) (fl : ℕ) : ℕ → ℕ → ℕ
+@[expose] def hybridInternal {N : ℕ} (c : Plan N) (fl : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => max 1 fl
   | h + 1, j =>
     let level := c.cut (j + 1)
@@ -277,11 +307,11 @@ def hybridInternal {N : ℕ} (c : Plan N) (fl : ℕ) : ℕ → ℕ → ℕ
     max next (MainRecursiveFareCm.line N (FifthOwnRationalPopulation.rationalCutoff N)
       (reportScale level.fast (2 ^ c.schedule.terminal) (2 ^ level.next)) next level.limits)
 
-def hybridRoot {N : ℕ} (c : Plan N) (fl : ℕ) (i : Fin 10) : ℕ :=
+@[expose] def hybridRoot {N : ℕ} (c : Plan N) (fl : ℕ) (i : Fin 10) : ℕ :=
   MainRecursiveFareCm.line N (c.top i).rational (reportScale true (c.top i).base (c.top i).target)
     (hybridInternal c fl N.size.size (routes i)) (c.root i)
 
-def hybridLargest {N : ℕ} (c : Plan N) (fl : ℕ) : ℕ :=
+@[expose] def hybridLargest {N : ℕ} (c : Plan N) (fl : ℕ) : ℕ :=
   Finset.univ.sup (hybridRoot c fl)
 
 private theorem hybridInternal_ge_max {N : ℕ} (c : Plan N) (fl h j : ℕ) :
@@ -292,7 +322,7 @@ private theorem hybridInternal_ge_max {N : ℕ} (c : Plan N) (fl h j : ℕ) :
 
 /-- Fallback cost recurrence for the unreachable region `h + j > N.size.size + 5`
 (note `h + (j + 1) = (h + 1) + j`, so the two regions never interact). -/
-def stage2CostBig (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ → ℕ → ℕ
+@[expose] def stage2CostBig (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => fixed (stage2W s fieldM keyW) (fuel s.N)
   | h + 1, j =>
     let N := s.N
@@ -327,7 +357,7 @@ private theorem stage2CostBig_ge_fixed (s : MainLevelTapeNumbersCm.Input) (field
 
 /-- Concrete `cost` table for `MainHybridRunCm.Paid`. On the reachable region
 `h + j ≤ N.size.size + 5` it equals `mul F' Z' V' h * hybridInternal c fl h j`. -/
-def stage2Cost (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) (h j : ℕ) : ℕ :=
+@[expose] def stage2Cost (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) (h j : ℕ) : ℕ :=
   if h + j ≤ s.N.size.size + 5 then
     mul (fixed (stage2W s fieldM keyW) (fuel s.N))
       (hybridOvCap (span s.N (stage2S s fieldM keyW)) + Setting.routeTime s.N (stage2S s fieldM keyW))
@@ -338,7 +368,7 @@ def stage2Cost (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) (h j : ℕ
     stage2CostBig s fieldM keyW h j
 
 /-- Concrete `top` launch bound for `MainHybridRunCm.Paid`. -/
-def stage2Top (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
+@[expose] def stage2Top (s : MainLevelTapeNumbersCm.Input) (fieldM keyW : ℕ) : ℕ :=
   mul (fixed (stage2W s fieldM keyW) (fuel s.N))
     (hybridOvCap (span s.N (stage2S s fieldM keyW)) + Setting.routeTime s.N (stage2S s fieldM keyW))
     (Setting.space accessor ScreenReport.exponent s.N (stage2S s fieldM keyW)) (s.N.size.size + 1) *
@@ -930,8 +960,8 @@ private theorem spread_rate0 {X : ℕ → Type} {f : ℕ → ℕ}
 
 private theorem timeBits_rate0 {X : ℕ → Type} :
     Rate (X := X) 0 (fun N _ => FifthWindowCase.timeBits N) := by
-  have h1 : Rate (X := X) 1 (fun N _ => LatePrivateCutoffs.units 1 N) :=
-    RetimedMainFloorSharpRateCm.units_rate (by norm_num)
+  have h1 : Rate (X := X) ((1 : ℚ) : ℝ) (fun N _ => LatePrivateCutoffs.units 1 N) :=
+    RetimedMainFloorSharpRateCm.units_rate (b := 1) (by norm_num)
   refine h1.size.mono (Eventually.of_forall fun N _ => ?_)
   unfold LatePrivateCutoffs.units
   rw [Nat.size_pow]
@@ -1621,7 +1651,7 @@ private theorem width_signed_entries (i R : ℕ) (rs : PrivateWordProduct.Record
 
 /-- Uniform quadratic bound on `width (InitialMainSignedRowCm.signed 0 i o)` in terms of
 `R ≥ width (FactorScan.tree o)` and `i.size`. -/
-def signedWidthCap (R idxBits : ℕ) : ℕ :=
+@[expose] def signedWidthCap (R idxBits : ℕ) : ℕ :=
   R * (16 * R + 4 * idxBits + 260) + 8 * idxBits + 20
 
 theorem signed_width_le {N : ℕ} (i R idxBits : ℕ) (o : MainInternalChildLoop.Outcome N PrivateWordProduct.Records)

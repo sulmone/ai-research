@@ -1,4 +1,8 @@
-import RelaxedDescentCm
+module
+
+public import RelaxedDescentCm
+
+@[expose] public section
 
 /-! An accepted auxiliary word records the reached point and both checked
 ordinary cofactors. The incoming marked factor is added to its own side. -/

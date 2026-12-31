@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryFiniteTransfer
-import AuxiliarySquareExpansion
-import NativeProbeActualMetadata
+module
+
+public import AuxiliaryFiniteTransfer
+public import AuxiliarySquareExpansion
+public import NativeProbeActualMetadata
+import all AuxiliaryFiniteTransfer
+import all AuxiliarySquareExpansion
+import all NativeProbeActualMetadata
+
+@[expose] public section
 
 /-! The original dyadic coefficient experiment has the same root
 transfer bounds at every fixed retimed degree and request exponent. -/

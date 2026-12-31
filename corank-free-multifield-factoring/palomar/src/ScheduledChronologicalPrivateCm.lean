@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenScheduledSlotCm
-import ChronologicalPrivateSlotCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import TenScreenScheduledSlotCm
+public import ChronologicalPrivateSlotCm
+public import Batteries.Tactic.OpenPrivate
+import all TenScreenScheduledSlotCm
+
+public section
 
 /-! Run the mounted centered windows and record the reached private
 row in chronological sparse order. -/
@@ -17,7 +22,7 @@ open private numericLink scratch install from TenScreenScheduledSlotCm
 
 abbrev Tape := TenScreenScheduledSlotCm.Tape ⊕ Unit
 
-def bank (m : Store TenScreenScheduledSlotCm.Tape Cell) (ledger : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store TenScreenScheduledSlotCm.Tape Cell) (ledger : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr _ => ledger
 
@@ -39,7 +44,7 @@ def block :=
 
 variable {N k : ℕ}
 
-def initialBank (ctx : T) (I : Reduced N) (caps : Caps) (h b : ℕ) (counts : Counts)
+@[expose] def initialBank (ctx : T) (I : Reduced N) (caps : Caps) (h b : ℕ) (counts : Counts)
     (rs : List TenScreenPrivateParityCm.Row) : Store Tape Cell :=
   bank (TenScreenScheduledSlotCm.input ctx I caps h b counts) (ChronologicalPrivateSlotCm.privateStream rs).reverse
 

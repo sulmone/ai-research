@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSparseQuotaInstCm
-import Wave3GConcretePhaseChronologyCm
-import Wave3GSparseFiniteLossCm
+module
+
+public import Wave3GSparseQuotaInstCm
+public import Wave3GConcretePhaseChronologyCm
+public import Wave3GSparseFiniteLossCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteSparseStageCm

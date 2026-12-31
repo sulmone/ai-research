@@ -1,10 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalOddTwoPassRationalReceiptCm
-import CofinalLiveRationalFrontierCm
-import CofinalReachedColumnOriginsCm
-import WideDirectReturnedColumnsCm
-import WideAuxHandoffCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalOddTwoPassRationalReceiptCm
+public import CofinalLiveRationalFrontierCm
+public import CofinalReachedColumnOriginsCm
+public import WideDirectReturnedColumnsCm
+public import WideAuxHandoffCm
+public import Batteries.Tactic.OpenPrivate
+import all WideNarrowPeelingCm
+
+@[expose] public section
 
 /-! The physical Wide book contributes its own exact rational requests
 to Narrow. The accepted original Main mask and the reached two-pass
@@ -43,7 +48,7 @@ set_option synthInstance.maxSize 180000
 def receipt {N : ℕ} (x : Item N) : WideNarrowReceiptCm.Receipt N :=
   ⟨x.occurrence,x.ordinal,x.prime,x.reply,x.raw.right⟩
 
-theorem signed {N : ℕ} (x : Item N) : (receipt x).signed=x.raw := rfl
+theorem signed {N : ℕ} (x : Item N) : (receipt x).signed=x.raw := by rfl
 
 def augmented {N : ℕ} (main : List (Record N)) (xs : List (Item N)) :=
   main++xs.map (fun x=>(receipt x).record)

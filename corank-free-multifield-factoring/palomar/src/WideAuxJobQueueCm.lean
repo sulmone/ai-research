@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideAuxJobInputCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideAuxJobInputCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateRowChronologyCm
+import all PrivateRowChronologyCm
+
+public section
 
 /-! Traverse the ordered physical wide keys. Retain every callback
 reply and increment its ordinal without altering the resident field. -/

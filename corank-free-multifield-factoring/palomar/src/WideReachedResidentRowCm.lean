@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideDirectCoefficientCm
-import WideAuxNumericScheduleCm
-import BitYMetadata
-import SharedProbeTablesCm
-import CofinalWideNumericCm
+module
+
+public import WideDirectCoefficientCm
+public import WideAuxNumericScheduleCm
+public import BitYMetadata
+public import SharedProbeTablesCm
+public import CofinalWideNumericCm
+import all BitYMetadata
+
+public section
 
 /-! Read the literal accepted fresh wide row. Preserve its coefficient
 closure and recompute the bad integer for that same form. -/
@@ -35,20 +40,20 @@ structure Input where
   B : ℕ
   bound : ∀ j, (leaf.field j).natAbs.size≤B
 
-def geometry (x : Input) := SetupFromGeometryCm.packet x.N x.n x.height 1
-def entry (x : Input) := T.pair x.raw .nil
-def stamps (x : Input) := T.pair (num x.occurrence) (num x.ordinal)
-def input (x : Input) := T.pair (geometry x) (.pair (entry x) (stamps x))
+@[expose] def geometry (x : Input) := SetupFromGeometryCm.packet x.N x.n x.height 1
+@[expose] def entry (x : Input) := T.pair x.raw .nil
+@[expose] def stamps (x : Input) := T.pair (num x.occurrence) (num x.ordinal)
+@[expose] def input (x : Input) := T.pair (geometry x) (.pair (entry x) (stamps x))
 
-def closure (x : Input) := x.raw.right.left.right.right.right.left
-def bad (x : Input) := (BitIntegerProbeCursor.numbers x.N x.n x.leaf.field (width x.N)).bad
-def access (x : Input) := BitYProbeCount.access (x.n+3)+20
+@[expose] def closure (x : Input) := x.raw.right.left.right.right.right.left
+@[expose] def bad (x : Input) := (BitIntegerProbeCursor.numbers x.N x.n x.leaf.field (width x.N)).bad
+@[expose] def access (x : Input) := BitYProbeCount.access (x.n+3)+20
 
-def resident (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (x : Input) : Field x.N :=
+@[expose] def resident (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (x : Input) : Field x.N :=
   ⟨rh,grh,⟨x.height,0,0,⟨0,0,0⟩,[]⟩,x.leaf.Q,x.leaf.r,x.n+2,
     x.leaf.field,bad x,closure x,closure x,x.B,access x,x.saved.2.1.2,x.bound⟩
 
-def output (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (x : Input) :=
+@[expose] def output (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (x : Input) :=
   T.pair (num x.ordinal) (.pair (num x.occurrence) (.pair (resident rh grh x).payload (num x.height)))
 
 private def body : T :=
@@ -68,7 +73,7 @@ private def body : T :=
 def program := T.pair body .nil
 def block := TreeIO.body program
 
-def fee (x : Input) :=
+@[expose] def fee (x : Input) :=
   (x.N.size+2)^BitYSeed.exp widthFast+
   (x.N.size+x.n+(width x.N).size+x.B+access x+2)^BitYMetadata.exponent+
   70*x.n.size+250

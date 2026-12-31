@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GExactTilt
-import Wave3GPhysicalPairLaw
-import OriginalMainProxyRadial
+module
+
+public import Wave3GExactTilt
+public import Wave3GPhysicalPairLaw
+public import OriginalMainProxyRadial
+import all OriginalMainProxyRadial
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkPrecision

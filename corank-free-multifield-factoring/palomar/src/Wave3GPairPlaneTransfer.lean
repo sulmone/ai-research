@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPairProgression
-import Wave3GOrientedGrid
+module
+
+public import Wave3GPairProgression
+public import Wave3GOrientedGrid
+import all Wave3GAncestorPairDensity
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPairPlaneTransfer

@@ -1,9 +1,13 @@
-import Mathlib
-import CoppersmithConstants
-import TenScreenSchedule
-import CorankFreeConstant
-import RelaxedAuxiliaryTree
-import CorankFreeOptimalityAudit
+module
+
+public import Mathlib
+public import CoppersmithConstants
+public import TenScreenSchedule
+public import CorankFreeConstant
+public import RelaxedAuxiliaryTree
+public import CorankFreeOptimalityAudit
+
+@[expose] public section
 
 /-!
 # Achieving Coppersmith's Constant `C_m = ((92 + 26 √13) / 27)^(1/3) ≈ 1.901883612` Corank-Free via One-Pass Bulk Unary Anchor Peeling

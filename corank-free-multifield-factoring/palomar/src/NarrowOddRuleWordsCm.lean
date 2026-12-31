@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddSignedRuleCm
-import PairedBandRuleSemanticsCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddSignedRuleCm
+public import PairedBandRuleSemanticsCm
+public import Batteries.Tactic.OpenPrivate
+import all PairedBandRuleSemanticsCm
+
+@[expose] public section
 
 /-! The multi-archive rule uses the original source target and assigns
 consecutive archive ordinals to the source and its bulk attachments.

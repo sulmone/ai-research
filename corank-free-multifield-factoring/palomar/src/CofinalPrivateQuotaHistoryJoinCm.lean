@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalBoundedPrivateHitCm
-import CofinalPrivateHistoryExtractionCm
-import NumericPrivateVisitNormCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalBoundedPrivateHitCm
+public import CofinalPrivateHistoryExtractionCm
+public import NumericPrivateVisitNormCm
+public import Batteries.Tactic.OpenPrivate
+import all CofinalQuotaPathHistoryCm
+
+@[expose] public section
 
 /-! A credited guarded word pays for the actual ten-window visits.
 The early-factor path also pays its final ask, without adding a screen. -/

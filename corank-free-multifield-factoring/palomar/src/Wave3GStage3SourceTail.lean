@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GStage3Bulk
-import Wave3GSourceRepresentative
-import Wave3GSourcePointDebit
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GStage3Bulk
+public import Wave3GSourceRepresentative
+public import Wave3GSourcePointDebit
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GSourcePointDebit
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GStage3SourceTail

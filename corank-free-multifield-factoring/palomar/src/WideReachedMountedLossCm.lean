@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedLocalFailureCm
-import RetimedWideChildExchangeCm
+module
+
+public import WideReachedLocalFailureCm
+public import RetimedWideChildExchangeCm
+
+@[expose] public section
 
 /-! Identify the mounted clean loss with the incidence charge on
 the same decoded physical word. -/

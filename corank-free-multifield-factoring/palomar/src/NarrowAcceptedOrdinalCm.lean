@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowArchiveOrdinalCm
-import AcceptedFieldArchiveCm
+module
+
+public import NarrowArchiveOrdinalCm
+public import AcceptedFieldArchiveCm
+
+public section
 
 /-! Assign compact ordinals only to accepted raw coefficient rows. -/
 noncomputable section
@@ -21,10 +25,10 @@ private def body := T.branch T.arg.fst.fst.fst skip
 
 def program : T := .pair body .nil
 def block := Walk.block program
-def visits (i : ℕ) := NarrowArchiveOrdinalCm.visits i+32
-def raw (y : T) := T.pair y .nil
+@[expose] def visits (i : ℕ) := NarrowArchiveOrdinalCm.visits i+32
+@[expose] def raw (y : T) := T.pair y .nil
 
-def keep {N n : ℕ} : Outcome N (Accepted n) → Bool
+@[expose] def keep {N n : ℕ} : Outcome N (Accepted n) → Bool
   | .row _=>true
   | _=>false
 
@@ -54,7 +58,7 @@ theorem counted {N n : ℕ} {o : Outcome N (Accepted n)} {y : T}
     simpa only [e,TreeIO.frame,body,next,skip,keep,ite_true,Bool.toNat_true] using
       (tag.yes (tag.right.no yes)).mono (j:=visits i) (by unfold visits; omega)
 
-def numeric (M i : ℕ) := visits i≤M ∧ TreeIO.width (num i)≤M ∧
+@[expose] def numeric (M i : ℕ) := visits i≤M ∧ TreeIO.width (num i)≤M ∧
   TreeIO.width (num (i+1))≤M ∧ (segment (num i)).length≤M
 
 theorem numbered {N n : ℕ} {outs : List (Outcome N (Accepted n))} {rows : List T}

@@ -1,8 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GConcretePhaseDefsCm
-import Wave3GConcreteRoomBoundsCm
-import Wave3GConcretePrivCapCm
-import Wave3GConcreteSpillReductionCm
+module
+
+public import Wave3GConcretePhaseDefsCm
+public import Wave3GConcreteRoomBoundsCm
+public import Wave3GConcretePrivCapCm
+public import Wave3GConcreteSpillReductionCm
+
+@[expose] public section
 
 /-! Concrete admission setup preserving the exact definitional equalities of
 `before`, `fresh`, and `mask`, together with the geometric/scale witnesses and

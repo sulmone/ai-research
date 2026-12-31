@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenDescendantCheckCm
+module
+
+public import TenScreenDescendantCheckCm
+
+public section
 
 /-! Run the reached ten-screen factor scan and the descendant
 acceptance test as one same-field Stage 1 slot. -/
@@ -21,7 +25,7 @@ set_option maxHeartbeats 2100000
 
 variable {N : ℕ}
 
-def number (reader : T) : T :=
+@[expose] def number (reader : T) : T :=
   .pair ((T.app (.literal reader) T.arg).fst) .nil
 
 theorem read_number {k C : ℕ} {reader : T} (a : Entry.Setting k N) (get : Call reader a.key a.data C) :

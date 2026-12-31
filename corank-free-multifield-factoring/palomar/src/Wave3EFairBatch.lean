@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3DBatchLaws
-import BitTapeFairStop
-import BitTapeDFSReverse
-import BitTapeCompact
+module
+
+public import Wave3DBatchLaws
+public import BitTapeFairStop
+public import BitTapeDFSReverse
+public import BitTapeCompact
+import all BitTapeFairStop
+import all BitTapeDFSReverse
+import all BitTapeCompact
+
+@[expose] public section
 
 namespace Wave3EFairBatch
 

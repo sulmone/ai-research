@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalCRTPeeledAtomSupportCm
+module
+
+public import CofinalCRTPeeledAtomSupportCm
+import all ReachedSignedEndpointCm
+
+@[expose] public section
 
 /-! The selected rational evaluation sees only signed rational keys
 of rows picked by the exact solver reply. -/

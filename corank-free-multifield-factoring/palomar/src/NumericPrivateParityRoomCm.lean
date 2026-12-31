@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenPrivateParityCm
-import BitYFlagToggle
-import Batteries.Tactic.OpenPrivate
+module
+
+public import TenScreenPrivateParityCm
+public import BitYFlagToggle
+public import Batteries.Tactic.OpenPrivate
+import all TenScreenPrivateParityCm
+import all BitYFlagToggle
+
+@[expose] public section
 
 /-! Give a uniform binary width and list length for the actual rational
 parity codes and final private-row append. -/

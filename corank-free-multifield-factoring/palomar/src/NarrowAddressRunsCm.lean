@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupFramesCm
-import NarrowGroupSliceCm
+module
+
+public import NarrowGroupFramesCm
+public import NarrowGroupSliceCm
+
+@[expose] public section
 
 /-! Consecutive requests at the same address share one census header.
 The executable frame writer decides when to print the separator. -/

@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedCRTCompactCm
-import TenScreenArrayRateCm
-import ScheduledPrivateTraceCm
+module
+
+public import ReachedCRTCompactCm
+public import TenScreenArrayRateCm
+public import ScheduledPrivateTraceCm
+
+@[expose] public section
 
 /-! The actual numerical endpoint carries the canonical square-product
 class used by the ten-window quota counts. -/
@@ -66,7 +70,7 @@ theorem quota_count {n : ℕ} {I : Reduced (u*v)} (visits : Fin n → Visit I) (
     MainPrivateQuotaRun.count (fun z => z ∈ quotaForms (u*v) (before j)) (fun t => norm I (visits t).draw) =
       MainPrivateQuotaRun.count
         (fun T : Classes u v => classEquiv.symm (classEquiv I * T^2) ∈ quotaForms (u*v) (before j))
-        (fun t => classEquiv (visits t).draw) := rfl
+        (fun t => classEquiv (visits t).draw) := by rfl
 
 theorem count_mono {α : Type*} {n m : ℕ} (test : α → Prop) (short : Fin n → α) (long : Fin m → α)
     (embed : Fin n ↪ Fin m) (same : ∀ t, short t = long (embed t)) :

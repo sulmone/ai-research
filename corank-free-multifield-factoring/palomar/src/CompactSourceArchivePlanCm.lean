@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactSourceTemplateCm
-import AcceptedFieldArchiveCm
-import SharedSlotTapeCm
-import Wave3GCompactProbeMount
+module
+
+public import CompactSourceTemplateCm
+public import AcceptedFieldArchiveCm
+public import SharedSlotTapeCm
+public import Wave3GCompactProbeMount
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
+
+public section
 
 /-! Use the stored opening and decoded field archive to build the
 first field's source and bulk templates. A missing book or exhausted
@@ -21,15 +27,15 @@ open CompactSourceTemplateCm (Window Field)
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 27000
 
-def input (w : Window) (header book rows : T) :=
+@[expose] def input (w : Window) (header book rows : T) :=
   T.pair w.tree (.pair header (.pair book rows))
 
-def savedHeader (N n Q r : ℕ) (seed : T) :=
+@[expose] def savedHeader (N n Q r : ℕ) (seed : T) :=
   ScanReader.buffer (SharedSlotTapeCm.header N n Q r seed) []
 
-def usable (book : T) : Prop := book.right = .nil ∧ book.left.right = .nil ∧ book.left.left ≠ .nil
+@[expose] def usable (book : T) : Prop := book.right = .nil ∧ book.left.right = .nil ∧ book.left.left ≠ .nil
 
-noncomputable def field (w : Window) (N n Q r : ℕ) (selected : T) : Field :=
+@[expose] noncomputable def field (w : Window) (N n Q r : ℕ) (selected : T) : Field :=
   ⟨w, N, n, Q, r, selected.right.right.right.left⟩
 
 private def stop : T := .literal (.pair .nil (.bit false))
@@ -103,7 +109,7 @@ theorem missing_book (w : Window) (h book rows : T) (bad : ¬usable book) :
 
 open AcceptedFieldArchiveCm (accepted cells lapFee)
 
-def scanFee (size cap : ℕ) := size * lapFee cap + 180
+@[expose] def scanFee (size cap : ℕ) := size * lapFee cap + 180
 
 theorem exhausted {N n cap : ℕ} (w : Window) (header book : T)
     {outs : List (Outcome N (Accepted n))} {rows : List T}

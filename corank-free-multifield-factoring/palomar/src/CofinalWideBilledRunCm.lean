@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideSharpPrefixRateCm
+module
+
+public import CofinalWideSharpPrefixRateCm
+
+@[expose] public section
 
 /-! The subexponential preparation and sharp Wide charge are the exact
 bill of a physical run on the reached field and the original demand tape. -/

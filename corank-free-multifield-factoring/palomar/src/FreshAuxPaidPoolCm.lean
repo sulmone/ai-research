@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import FreshAuxPaidSlotCm
+module
+
+public import FreshAuxPaidSlotCm
+
+@[expose] public section
 
 /-! Bound the missed-target event for the actual repeated fresh reader.
 Early exits from one slot leave a fresh suffix for the next slot. -/

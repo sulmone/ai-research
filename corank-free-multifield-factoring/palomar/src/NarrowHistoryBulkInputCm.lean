@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBulkJoinInputCm
-import BitTapeModMount
+module
+
+public import NarrowBulkJoinInputCm
+public import BitTapeModMount
+import all BitTapeModMount
+import all NarrowBulkJoinInputCm
+import all BulkMarkedBatchJoinCm
+
+public section
 
 /-! Use the history callback's actual bulk slots and original numerical
 width. All temporary ticket tapes are empty at entry and return. -/
@@ -20,11 +27,11 @@ set_option synthInstance.maxSize 130000
 abbrev Bulk := BulkMatchedOrdinaryCm.Tape
 abbrev Wide := Tape ⊕ (Walk.Port ⊕ Tickets.Stack)
 
-def bulkAt (p : Bulk) : Tape := .inr (.inl (.inl (.inl (.inl (.inl p)))))
-def sourceAt : Tape := bulkAt (.inr (.inl .src))
-def ordinaryAt : Tape := bulkAt (.inl (.inl .src))
-def requestsAt : Tape := bulkAt (.inl BulkMarkedBatchJoinCm.requestPort)
-def numericAt : Tape := bulkAt NarrowBulkJoinInputCm.widthSlot
+@[expose] def bulkAt (p : Bulk) : Tape := .inr (.inl (.inl (.inl (.inl (.inl p)))))
+@[expose] def sourceAt : Tape := bulkAt (.inr (.inl .src))
+@[expose] def ordinaryAt : Tape := bulkAt (.inl (.inl .src))
+@[expose] def requestsAt : Tape := bulkAt (.inl BulkMarkedBatchJoinCm.requestPort)
+@[expose] def numericAt : Tape := bulkAt NarrowBulkJoinInputCm.widthSlot
 
 private def mountedPort : NarrowBulkJoinInputCm.Tape→Wide
   | .inl i=>.inl (.inl i)
@@ -39,11 +46,11 @@ def block := BitTape.Mod.Mount.hide inside
 
 theorem bulk_wire (h : Store History Cell) (s : Store FreshSetupEntryCm.Tape Cell) (bulk : Store Bulk Cell)
     (w : ℕ) (ps : List ℕ) (old ks : List Cell) (bad : Bool) (p : Bulk) :
-    armed h s bulk w ps old ks bad (bulkAt p)=bulk p := rfl
+    armed h s bulk w ps old ks bad (bulkAt p)=bulk p := by rfl
 
 theorem width_wire (h : Store History Cell) (s : Store FreshSetupEntryCm.Tape Cell) (bulk : Store Bulk Cell)
     (w : ℕ) (ps : List ℕ) (old ks : List Cell) (bad : Bool) :
-    armed h s bulk w ps old ks bad numericAt=bulk NarrowBulkJoinInputCm.widthSlot := rfl
+    armed h s bulk w ps old ks bad numericAt=bulk NarrowBulkJoinInputCm.widthSlot := by rfl
 
 private theorem aside (h : Store History Cell) (s : Store FreshSetupEntryCm.Tape Cell)
     (before after : Store Bulk Cell) (w : ℕ) (ps : List ℕ) (old ks : List Cell) (bad : Bool)

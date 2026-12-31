@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedLoadDebit
-import MainTenSourceErasureCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GMainRetimedLoadDebit
+public import MainTenSourceErasureCm
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
 
 /-! The source load square is measured under the same retimed marked
 law consumed by the erasure charge. The rational square, gated
@@ -12,7 +16,7 @@ namespace MainTenSourceLoadMomentCm
 open Finset Real FifthIncoming FifthIncomingPublic
 open Wave3GPrivateTenMainInputs (law fieldHeight degree)
 open Wave3GMainRetimedIncidence (load)
-open private sampler from Wave3GMainRetimedLoadDebit
+open Wave3GMainRetimedLoadDebit (sampler)
 open scoped Classical BigOperators
 
 set_option autoImplicit false
@@ -22,8 +26,8 @@ set_option maxHeartbeats 6700000
 theorem reached {N n q y z V P : ℕ} [Fact q.Prime] {B : ℚ}
     (large : 64≤N.size) (env : 0<envSize (fieldHeight N)) (deg : degree N=n+2)
     (f : ℕ→ℕ→FieldIncidences.Form (n+2)) (τ : ℕ→ℝ)
-    (a c m K L : ℝ) (a0 : 0≤a) (c0 : 0≤c) (mp : 0<m) (K0 : 0≤K)
-    (norm : a*(m*c)≤L/q) (diagonal : (q:ℝ)≤m*c^2)
+    (a c m K L : ℝ) (a0 : 0 ≤ a) (c0 : 0 ≤ c) (mp : 0 < m) (K0 : 0 ≤ K)
+    (norm : a*(m*c)≤L/q) (diagonal : (q:ℝ) ≤ m*c^2)
     (rationalSquare : sourceSquareMean q y (fieldHeight N) V P≤52*m^2)
     (cap : ∀ Q∈fieldPrimes (fieldHeight N),∀ r∈offsets (fieldHeight N),∀ s : ZMod q,
       ∀ v∈sourcePoints q y (fieldHeight N) V P Q r s,∀ xs,
@@ -62,7 +66,7 @@ theorem reached {N n q y z V P : ℕ} [Fact q.Prime] {B : ℚ}
   have join := energy.trans (mul_le_mul_of_nonneg_left square (sq_nonneg a))
   have paid := pow_le_pow_left₀ (mul_nonneg a0 (mul_nonneg mp.le c0)) norm 2
   rw [show a^2*((14+52*K)*(m*c)^2)=(14+52*K)*(a*(m*c))^2 by ring] at join
-  have exactCount := Wave3GMainRetimedLoadDebit.mark_eq large env deg f
+  have exactCount := Wave3GMainRetimedLoadDebit.mark_eq (q:=q) (B:=B) large env deg f
     (fun Q r s xs=>(load y z M V P τ f Q r s xs)^2)
   rw [exactCount]
   change markedMean u M f (fun Q r s xs=>(sourceLoad y z M V P f W Q r s xs)^2)≤_

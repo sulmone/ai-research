@@ -1,9 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import RetimedMainExactSetupCm
-import Wave3GResidentMainPoint
-import Wave3GMainTerminalGuard
-import PhysicalUnmarkedMainGuard
-import CofinalIdealWinningFloorCm
+module
+
+public import RetimedMainExactSetupCm
+public import Wave3GResidentMainPoint
+public import Wave3GMainTerminalGuard
+public import PhysicalUnmarkedMainGuard
+public import CofinalIdealWinningFloorCm
+import all PhysicalUnmarkedMainGuard
+
+@[expose] public section
 
 /-! Debit the actual retimed coefficient reader at a reached unit
 address. Charge the empty-root conditioning loss and retain proper

@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalProductionPrivateNonwinnerCm
-import CofinalOversampleCompletionCutCm
+module
+
+public import CofinalProductionPrivateNonwinnerCm
+public import CofinalOversampleCompletionCutCm
+
+public section
 
 /-! Exact reached phase observation for nonwinners of the oversampled
 Wide-first production core on their own public word. -/
@@ -61,7 +65,7 @@ structure Terminal (narrow trim : Draw.Block Tape) (start : Store Compact.Stack 
   chronology : used = openBits ++ resumedBits ++ epilogueBits
   paid : openWork + 1 + resumedWork ≤ bodyWork ∧ bodyWork ≤ work
 
-def Terminal.phase {narrow trim : Draw.Block Tape} {start : Store Compact.Stack Cell}
+@[expose] def Terminal.phase {narrow trim : Draw.Block Tape} {start : Store Compact.Stack Cell}
     {privateOut : Store PlannedPrivateEntryCm.Tape Cell} {budget : ℕ} {bits : List Bool}
     (terminal : Terminal narrow trim start privateOut budget bits) : Option Phase :=
   terminalPhase (fun i => terminal.opened (.inl i)) (fun i => terminal.final (.inl i))
@@ -123,13 +127,13 @@ theorem PublicFailure.read {narrow trim : Draw.Block Tape} {start : Store Compac
 
 variable {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]
 
-def stagedFinish (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell) (budget : ℕ)
+@[expose] def stagedFinish (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell) (budget : ℕ)
     (privateOut : Reduced (u*v) → History → Store PlannedPrivateEntryCm.Tape Cell)
     (seed : Reduced (u*v)) (history : History) : Reader Bool :=
   finish (CofinalOversampledWideFirstCoreCm.checked narrow trim)
     (CofinalOversampledWideFirstCoreCm.landing narrow trim start (privateOut seed history)) budget
 
-def failed (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell) (budget : ℕ)
+@[expose] def failed (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell) (budget : ℕ)
     (privateOut : Reduced (u*v) → History → Store PlannedPrivateEntryCm.Tape Cell)
     (rh : RiemannHypothesis) (grh : CharacterAbel.GRH)
     {n fuel : ℕ} (phase : Phase) (x : Seeded (Classes u v) n fuel) : Prop :=

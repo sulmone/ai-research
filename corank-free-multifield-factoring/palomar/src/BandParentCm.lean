@@ -1,5 +1,10 @@
-import BandScreenCm
-import BitYArithmeticDiv
+module
+
+public import BandScreenCm
+public import BitYArithmeticDiv
+import all BitYArithmeticDiv
+
+public section
 
 /-! Check divisibility and divide out a marked parent before screening.
 An invalid parent leaves the screen inactive. -/
@@ -16,17 +21,17 @@ structure Job where
   raw : BandScreenCm.Request
   parent : ℕ
 
-noncomputable def Job.input (j : Job) : T := .pair (num j.parent) j.raw.input
+@[expose] noncomputable def Job.input (j : Job) : T := .pair (num j.parent) j.raw.input
 
-noncomputable def Job.quotient (j : Job) : BandScreenCm.Request :=
+@[expose] noncomputable def Job.quotient (j : Job) : BandScreenCm.Request :=
   { j.raw with cofactor := j.raw.cofactor / j.parent }
 
-noncomputable def Job.valid (j : Job) : Bool := decide (0 < j.parent) && decide (j.raw.cofactor % j.parent = 0)
+@[expose] noncomputable def Job.valid (j : Job) : Bool := decide (0 < j.parent) && decide (j.raw.cofactor % j.parent = 0)
 
 theorem Job.valid_iff (j : Job) : j.valid = true ↔ 0 < j.parent ∧ j.parent ∣ j.raw.cofactor := by
   simp only [valid, Bool.and_eq_true, decide_eq_true_eq, Nat.dvd_iff_mod_eq_zero]
 
-noncomputable def Job.ready (j : Job) : T := if j.valid then j.quotient.input else .nil
+@[expose] noncomputable def Job.ready (j : Job) : T := if j.valid then j.quotient.input else .nil
 
 private noncomputable def normCode := T.arg.snd.snd.snd.snd.snd
 private noncomputable def parentCode := T.arg.fst
@@ -41,9 +46,9 @@ private noncomputable def openBody : T :=
   .branch (.app (.app YPrograms.code.Bool.and parentPositive) divisible)
     (.literal (.pair .nil (.bit false))) (.mk job (.literal (.bit true)))
 
-private noncomputable def openProgram : T := .pair openBody .nil
+noncomputable def openProgram : T := .pair openBody .nil
 
-noncomputable def Job.parseCost (j : Job) : ℕ :=
+@[expose] noncomputable def Job.parseCost (j : Job) : ℕ :=
   2 * divCost j.raw.cofactor j.parent + 400
 
 private theorem open_run (j : Job) :

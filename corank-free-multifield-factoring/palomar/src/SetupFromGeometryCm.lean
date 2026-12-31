@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AfterNumericSetupCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import AfterNumericSetupCm
+public import Batteries.Tactic.OpenPrivate
+import all FreshSetupEntryCm
+import all AfterNumericSetupCm
+import all FreshSetupPacketCm
+
+@[expose] public section
 
 /-! The prepared setup reads numeric geometry. Its code is shared by
 the exact and rational degree decoders. -/

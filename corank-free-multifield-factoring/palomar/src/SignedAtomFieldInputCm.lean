@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SignedFieldOccurrenceExpandCm
-import TreeNumericPortCm
+module
+
+public import SignedFieldOccurrenceExpandCm
+public import TreeNumericPortCm
+
+public section
 
 /-! A selected signed atom supplies its reached magnitude counter
 and one physical occurrence to the ordered field word producer. -/
@@ -15,15 +19,15 @@ open SignedFieldOccurrenceExpandCm (tree)
 set_option maxHeartbeats 930000
 set_option maxRecDepth 29000
 
-def occurrence (e : SignedAtom) : ExpandedSignedFieldPacketCm.Occurrence :=
+@[expose] def occurrence (e : SignedAtom) : ExpandedSignedFieldPacketCm.Occurrence :=
   (e.1, decide (e.2 < 0))
 
-def tagged (e : SignedAtom) := SignedAtomMultiplicityCm.output (atomTree e.1) e.2
+@[expose] def tagged (e : SignedAtom) := SignedAtomMultiplicityCm.output (atomTree e.1) e.2
 
 private def parsed : T := .fst (.app (.literal (.pair TreeIO.parse .nil)) (.fst .env))
 private def takeCount : T := .mk T.arg.snd.fst (.literal (num 0))
 def countCode : T := .app (.lam takeCount) parsed
-def countVisits (e : SignedAtom) := 40 * TreeIO.width (tagged e) + 40
+@[expose] def countVisits (e : SignedAtom) := 40 * TreeIO.width (tagged e) + 40
 
 private theorem count_counted (e : SignedAtom) :
     Within countCode (BitXCursor.Heap.inputCode (TreeIO.token (tagged e)) 0 [])
@@ -50,10 +54,10 @@ private theorem occurrence_counted (e : SignedAtom) :
 
 abbrev Tape := Pair.Port ⊕ Unit
 
-def countAt : Tape := .inr ()
-def treeAt : Tape := .inl .x
+@[expose] def countAt : Tape := .inr ()
+@[expose] def treeAt : Tape := .inl .x
 
-def bank (pair : Store Pair.Port Cell) (count : List Cell) : Store Tape Cell
+@[expose] def bank (pair : Store Pair.Port Cell) (count : List Cell) : Store Tape Cell
   | .inl i => pair i
   | .inr _ => count
 

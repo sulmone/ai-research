@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GRationalNearCells
+module
+
+public import Wave3GRationalNearCells
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkRationalReference

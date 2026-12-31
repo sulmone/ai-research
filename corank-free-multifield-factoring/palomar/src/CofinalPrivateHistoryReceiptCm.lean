@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateHistoryExtractionCm
-import CofinalPrivateHistoryTraceCm
-import CofinalPrivateEarlyPreludeCm
+module
+
+public import CofinalPrivateHistoryExtractionCm
+public import CofinalPrivateHistoryTraceCm
+public import CofinalPrivateEarlyPreludeCm
+import all PrivateStationMountCm
+import all PlannedPrivateEntryCm
+import all PrivateAcquisitionCm
+
+@[expose] public section
 
 /-! Produce a reached private receipt on the literal Compact source for
 both outcomes of an accepted history-aware numerical plan word. -/

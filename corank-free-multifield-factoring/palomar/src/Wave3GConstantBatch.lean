@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3FPhaseLedger
+module
+
+public import Wave3FPhaseLedger
+import all BatchFailureCoverageCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConstantBatch

@@ -1,6 +1,13 @@
-import FifthSharpDensity
-import AuxiliaryTaggedPopulation
-import BitYBackendRate
+module
+
+public import FifthSharpDensity
+public import AuxiliaryTaggedPopulation
+public import BitYBackendRate
+import all FifthSharpDensity
+import all AuxiliaryTaggedPopulation
+import all BitYBackendRate
+
+@[expose] public section
 
 /-! The source rational carrier pays the padded raw rank relative to the
 actual retained tag, not a common upper endpoint. -/

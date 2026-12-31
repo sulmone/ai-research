@@ -1,14 +1,21 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAuxiliaryLossCm
-import Wave3GClosedAnalyticWitnessesCm
-import WideReachedOriginalRetentionCm
-import WideReachedStockLiveCm
-import WideRetimedThresholdCm
-import WideDirectReportGeometryCm
-import RetimedWideOrdinaryTwoTailCm
-import AuxiliaryPhysicalTapeSupport
-import BitOrderedBaseSeed
-import BitYSetupSave
+module
+
+public import Wave3GAuxiliaryLossCm
+public import Wave3GClosedAnalyticWitnessesCm
+public import WideReachedOriginalRetentionCm
+public import WideReachedStockLiveCm
+public import WideRetimedThresholdCm
+public import WideDirectReportGeometryCm
+public import RetimedWideOrdinaryTwoTailCm
+public import AuxiliaryPhysicalTapeSupport
+public import BitOrderedBaseSeed
+public import BitYSetupSave
+import all AuxiliaryPhysicalTapeSupport
+import all BitOrderedBaseSeed
+import all BitYSetupSave
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GWideScheduleBaseCm

@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalPrivateFullQuotaOversampleCm
-import CofinalChronologicalCleanAdmissionCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalPrivateFullQuotaOversampleCm
+public import CofinalChronologicalCleanAdmissionCm
+public import Batteries.Tactic.OpenPrivate
+import all MainPrivateJointSign
+
+@[expose] public section
 
 /-! Keep the original chronological admission floor while adding the
 upper tail on the same private array and the same future Main mask. -/

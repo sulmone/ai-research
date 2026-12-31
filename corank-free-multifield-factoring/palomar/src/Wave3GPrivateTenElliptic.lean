@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenPaidProbability
-import BitArithmeticReducedSources
-import Link1AcceptedClosure
+module
+
+public import Wave3GPrivateTenPaidProbability
+public import BitArithmeticReducedSources
+public import Link1AcceptedClosure
+import all BitArithmeticReducedSources
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenElliptic

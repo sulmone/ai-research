@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedQueueMarginalCm
-import WideReachedErasureRetentionCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import WideReachedQueueMarginalCm
+public import WideReachedErasureRetentionCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivateRadixTableCm
+
+@[expose] public section
 
 /-! Transfer root marginals to the exact qualified wide+narrow table.
 A certificate supplied by the narrow tape has zero completion debit. -/

@@ -1,7 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowRationalReadStepCm
-import NarrowUniformCarrierRateCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowRationalReadStepCm
+public import NarrowUniformCarrierRateCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowUniformCarrierRateCm
+public import BandParentCm
+public import BandScreenCm
+import all BandScreenCm
+
+public section
 
 /-! Bound the original parent division and its actually reached
 ordinary rational screen with a uniform local room. -/
@@ -17,7 +25,7 @@ open FifthPrintedGateWiring (Report)
 open FifthOwnRationalPopulation (rationalCutoff)
 open LateInternalGatePrices (genus)
 open BitTape.Private.Source (width_left width_right)
-open private openProgram from BandParentCm
+open BandParentCm (openProgram)
 open private prepare commit from BandScreenCm
 open private fs_rate job_rate suspend_rate from NarrowUniformCarrierRateCm
 
@@ -25,16 +33,16 @@ set_option autoImplicit false
 set_option maxRecDepth 35500
 set_option maxHeartbeats 6900000
 
-def area (N L : ℕ) :=
+@[expose] def area (N L : ℕ) :=
   8*(N.size+L+Request.pointCap true L+BandCandidateCm.jobWidth N L+
     Trial.fs (3*N.size+1)+BitYFlagAccept.limit (3*N.size+1)+100)
 
-def parseRoom (L : ℕ) := 2*(Request.pointCap true L*(159*(L+1)+192))+400
+@[expose] def parseRoom (L : ℕ) := 2*(Request.pointCap true L*(159*(L+1)+192))+400
 
-def parseBound (N L : ℕ) :=
+@[expose] def parseBound (N L : ℕ) :=
   TreeIO.cubic openProgram (80*area N L+parseRoom L+40)
 
-def reportBound (N L : ℕ) :=
+@[expose] def reportBound (N L : ℕ) :=
   (N.size+L+L+Request.pointCap true L+2)^ScreenReport.exponent*(genus (rationalCutoff N)+1)
 
 def parentBound (N L : ℕ) :=

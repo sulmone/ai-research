@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandCandidateCm
+module
+
+public import BandCandidateCm
+import all BandPointCm
+
+@[expose] public section
 
 /-! The emitted job trees are fed to the actual Brown report readers.
 Only the report reads and their already established mathematical guards

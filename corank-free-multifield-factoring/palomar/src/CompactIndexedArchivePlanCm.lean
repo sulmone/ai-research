@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CompactSourceArchivePlanCm
-import CompactProbeSlotGuardCm
-import BitYSetupRecords
+module
+
+public import CompactSourceArchivePlanCm
+public import CompactProbeSlotGuardCm
+public import BitYSetupRecords
+import all BitYSetupRecords
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
+
+public section
 
 /-! Check one runtime ordinal in both the accepted archive and the
 compact book before writing its source and bulk templates. -/
@@ -22,26 +29,26 @@ open TreeIO (state)
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 26000
 
-def indexWindow (i : ℕ) (w : Window) : T := .pair (num i) w.tree
+@[expose] def indexWindow (i : ℕ) (w : Window) : T := .pair (num i) w.tree
 
-def input (i : ℕ) (w : Window) (header book raw : T) : T :=
+@[expose] def input (i : ℕ) (w : Window) (header book raw : T) : T :=
   .pair (indexWindow i w) (.pair header (.pair book raw))
 
-noncomputable def frame (i : ℕ) (bulk : Bool) (f : Field) : T :=
+@[expose] noncomputable def frame (i : ℕ) (bulk : Bool) (f : Field) : T :=
   .pair (.pair (num i) f.code) (CompactSourceTemplateCm.frame bulk f).right
 
-noncomputable def packet (i : ℕ) (f : Field) : T :=
+@[expose] noncomputable def packet (i : ℕ) (f : Field) : T :=
   .pair (frame i false f) (.pair (BandLowerDependenciesCm.bounds f.window.lower f.window.upper)
     (frame i true f))
 
-noncomputable def result (i : ℕ) (f : Field) : T :=
+@[expose] noncomputable def result (i : ℕ) (f : Field) : T :=
   if CompactSourceTemplateCm.allowed f then .pair (packet i f) (.bit true) else .pair .nil (.bit false)
 
 theorem frame_eq (i : ℕ) (bulk : Bool) (f : Field) (F : FieldIncidences.Form (f.n+2))
     (W K : ℕ) (coeff : ∀ j, Call f.code (num j.val) (integer (F j)) K)
     (lim : ∀ j, (F j).natAbs.size ≤ W) :
     frame i bulk f = Trial.request (.pair (num i) f.code)
-      (CompactSourceTemplateCm.request bulk f F W K coeff lim) := rfl
+      (CompactSourceTemplateCm.request bulk f F W K coeff lim) := by rfl
 
 theorem entry_call (i : ℕ) (f : Field) :
     Call CompactSourceTemplateCm.entry (.pair (num i) f.code) f.code 3 :=
@@ -79,7 +86,7 @@ private noncomputable def body : T :=
 noncomputable def program : T := .pair body .nil
 noncomputable def block := TreeIO.body program
 
-def scanPrice (rows cap i : ℕ) :=
+@[expose] def scanPrice (rows cap i : ℕ) :=
   rows * AcceptedFieldArchiveCm.lapFee cap + access i + CompactProbeSlotGuardCm.fee i +
     38 * i.size + 700
 

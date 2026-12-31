@@ -1,6 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateTenEntropy
-import MainPrivateWindowReciprocal
+module
+
+public import Wave3GPrivateTenEntropy
+public import MainPrivateWindowReciprocal
+import all Wave3GPrivateTenEntropy
+import all MainPrivateWindowReciprocal
+import all Wave3GPrivateTenCutoffs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateTenWindows

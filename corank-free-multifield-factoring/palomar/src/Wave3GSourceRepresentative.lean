@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCentralFibreGuard
-import Wave3GPhysicalSourceObs
+module
+
+public import Wave3GCentralFibreGuard
+public import Wave3GPhysicalSourceObs
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceRepresentative

@@ -1,13 +1,20 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstFieldLawCm
-import CofinalWideFirstErasureLawCm
-import CofinalWideFirstErasureRelativeCm
-import IntegerInputScales
-import OriginalWeightedExcess
-import BitYSparseRate
-import CofinalMainCascadeDebitCm
-import Wave3GConstantBatch
-import CofinalIdealWinningFloorCm
+module
+
+public import CofinalWideFirstFieldLawCm
+public import CofinalWideFirstErasureLawCm
+public import CofinalWideFirstErasureRelativeCm
+public import IntegerInputScales
+public import OriginalWeightedExcess
+public import BitYSparseRate
+public import CofinalMainCascadeDebitCm
+public import Wave3GConstantBatch
+public import CofinalIdealWinningFloorCm
+import all IntegerInputScales
+import all OriginalWeightedExcess
+import all BitYSparseRate
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAuxiliaryLossCm

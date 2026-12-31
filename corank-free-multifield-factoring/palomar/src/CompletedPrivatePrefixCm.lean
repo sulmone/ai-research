@@ -1,7 +1,14 @@
-import ChronologicalPrivateSlotCm
-import BitTapeCountdown
-import BitTapeDFSLoop
-import BitTapeRationalBranch
+module
+
+public import ChronologicalPrivateSlotCm
+public import BitTapeCountdown
+public import BitTapeDFSLoop
+public import BitTapeRationalBranch
+import all BitTapeCountdown
+import all BitTapeDFSLoop
+import all BitTapeRationalBranch
+
+public section
 
 /-! Apply reached completion decisions to the actual private ledger.
 The output uses its original chronological framing and a physical
@@ -21,20 +28,20 @@ inductive Tape where
   | resident | archive | completion | count | carry
   deriving DecidableEq
 
-instance : Fintype Tape :=
+@[expose] instance : Fintype Tape :=
   ⟨{.resident, .archive, .completion, .count, .carry}, by intro i; cases i <;> simp⟩
 
-def bank (resident archive completion : List Cell) (count : ℕ) (carry : List Cell := []) : Store Tape Cell
+@[expose] def bank (resident archive completion : List Cell) (count : ℕ) (carry : List Cell := []) : Store Tape Cell
   | .resident => resident
   | .archive => archive
   | .completion => completion
   | .count => Compact.bin count
   | .carry => carry
 
-def decisionBits (entries : List Entry) : List Cell := bits (entries.map Prod.snd)
+@[expose] def decisionBits (entries : List Entry) : List Cell := bits (entries.map Prod.snd)
 
-def allRows (entries : List Entry) := entries.map Prod.fst
-def retained (entries : List Entry) := (entries.filter Prod.snd).map Prod.fst
+@[expose] def allRows (entries : List Entry) := entries.map Prod.fst
+@[expose] def retained (entries : List Entry) := (entries.filter Prod.snd).map Prod.fst
 
 private def flushLink : Link Bool Tape where
   toSlot | false => some .resident | true => some .archive
@@ -177,10 +184,10 @@ private theorem travel (entries : List Entry) (out : List Cell) (n : ℕ) :
 
 def block := flush.draw.seq (lap.again .archive)
 
-def input (entries : List Entry) :=
+@[expose] def input (entries : List Entry) :=
   bank (ChronologicalPrivateSlotCm.privateStream (allRows entries)).reverse [] (decisionBits entries) 0
 
-def output (entries : List Entry) :=
+@[expose] def output (entries : List Entry) :=
   bank (ChronologicalPrivateSlotCm.privateStream (retained entries)).reverse [] [] (retained entries).length
 
 def price (entries : List Entry) :=

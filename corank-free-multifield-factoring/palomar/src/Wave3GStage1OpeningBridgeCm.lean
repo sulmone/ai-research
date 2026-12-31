@@ -1,6 +1,23 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GGoldenOpeningCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Wave3GGoldenOpeningCm
+public import Batteries.Tactic.OpenPrivate
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+import all CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all CofinalNativePrivateLandingCm
+import all PrivateThenSetupCm
+import all CofinalGroupedAndWideCm
+import all CofinalGroupedAuxCm
+import all CofinalMainResidentFeedCm
+import all CofinalMainSignedContextCm
+
+public section
 
 /-! Package the five-stage opening execution of
 `CofinalOversampleNativeOpeningCm.scheduled` into one structure, plus the four
@@ -12,12 +29,13 @@ open BitTape
 open ExpandedRadixRecoveryCm (overlay drawSub)
 open CofinalWinningDriverCm (Tape Aux)
 open CofinalOversampleNativeOpeningCm (scheduled)
-open private privateLink setupLink from PrivateThenSetupCm
-open private front aux stopped from GroupedAuxAfterMainCm
-open private oldLink wide from CofinalGroupedAndWideCm
-open private link idle from CofinalMainSignedSchedulerCm
-open private searchStart mainStart preludeStart groupedStart firstStart privateStart
-  firstRest groupedRest preludeRest mainRest from CofinalNativePrivateLandingCm
+open PrivateThenSetupCm (privateLink setupLink)
+open GroupedAuxAfterMainCm (front aux)
+open private stopped from GroupedAuxAfterMainCm
+open CofinalGroupedAndWideCm (oldLink wide)
+open CofinalMainSignedSchedulerCm (link)
+open private idle from CofinalMainSignedSchedulerCm
+open CofinalNativePrivateLandingCm (searchStart mainStart preludeStart groupedStart firstStart privateStart firstRest groupedRest preludeRest mainRest)
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
@@ -55,14 +73,14 @@ structure OpeningTrace (start : Store Compact.Stack Cell) where
   cont : CofinalWinningDriverCm.canContinue
     (peek (overlay CofinalWinningDriverCm.main (searchStart start) outMain)) = true
 
-def OpeningTrace.outStore {start : Store Compact.Stack Cell} (tr : OpeningTrace start) :
+@[expose] def OpeningTrace.outStore {start : Store Compact.Stack Cell} (tr : OpeningTrace start) :
     Store Tape Cell :=
   overlay CofinalWinningDriverCm.main (searchStart start) tr.outMain
 
-def OpeningTrace.bits {start : Store Compact.Stack Cell} (tr : OpeningTrace start) : List Bool :=
+@[expose] def OpeningTrace.bits {start : Store Compact.Stack Cell} (tr : OpeningTrace start) : List Bool :=
   tr.cPriv ++ tr.cFirst ++ tr.cGrouped ++ tr.cPrelude ++ tr.cMain
 
-def OpeningTrace.work {start : Store Compact.Stack Cell} (tr : OpeningTrace start) : ℕ :=
+@[expose] def OpeningTrace.work {start : Store Compact.Stack Cell} (tr : OpeningTrace start) : ℕ :=
   ((((tr.wPriv + 1 + tr.wFirst) + 1 + tr.wGrouped) + 1 + tr.wPrelude) + 1 + tr.wMain)
 
 theorem OpeningTrace.exec {start : Store Compact.Stack Cell} (tr : OpeningTrace start) :

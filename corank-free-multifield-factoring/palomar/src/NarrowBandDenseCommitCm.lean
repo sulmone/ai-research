@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowBandPairSupplyReadyCm
-import NarrowBandCommitQueueCm
+module
+
+public import NarrowBandPairSupplyReadyCm
+public import NarrowBandCommitQueueCm
+
+public section
 
 /-! After one physical join for the band, copy its dense target
 reply tape to the ordered commit queue. Preserve the reached reply log. -/
@@ -19,7 +23,7 @@ abbrev Dense := NarrowBandPairSupplyReadyCm.Tape
 abbrev Queue := NarrowBandCommitQueueCm.Tape
 abbrev Tape := Dense ⊕ Queue
 
-def bank (d : Store Dense Cell) (q : Store Queue Cell) : Store Tape Cell := Sum.elim d q
+@[expose] def bank (d : Store Dense Cell) (q : Store Queue Cell) : Store Tape Cell := Sum.elim d q
 
 private def dense := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def queue := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)

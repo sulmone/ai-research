@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedSignedViewRowCm
-import ReachedSignedEvaluatorCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedSignedViewRowCm
+public import ReachedSignedEvaluatorCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedSignedViewRowCm
+
+public section
 
 /-! Read the rational word of the actual signed row and write one
 native picker record in the same ordinal position. -/
@@ -17,17 +22,17 @@ open private reader read_exec treeLink from ReachedSignedViewRowCm
 set_option maxRecDepth 28500
 set_option maxHeartbeats 4500000
 
-def source (r : SignedRow) := ReachedSignedEvaluatorCm.Source.signed (ExpandedSignedSplitCm.rationalPart r.entries)
-def view (r : SignedRow) := ReachedSignedEvaluatorCm.fragment (source r)
-def encoded (r : SignedRow) := SignedViewPayloadCm.frame (view r)
+@[expose] def source (r : SignedRow) := ReachedSignedEvaluatorCm.Source.signed (ExpandedSignedSplitCm.rationalPart r.entries)
+@[expose] def view (r : SignedRow) := ReachedSignedEvaluatorCm.fragment (source r)
+@[expose] def encoded (r : SignedRow) := SignedViewPayloadCm.frame (view r)
 
 private def projection : T :=
   let split := T.app (.literal ExpandedSignedSplitCm.program) T.arg
   let rational := split.fst.snd.fst
   ((T.literal (.bit false)).mk ((T.literal (.bit false)).mk rational)).mk (.literal (.bit true))
 
-private def code : T := T.pair projection .nil
-def projectFee (r : SignedRow) := ExpandedSignedSplitCm.fee r.entries+40
+def code : T := T.pair projection .nil
+@[expose] def projectFee (r : SignedRow) := ExpandedSignedSplitCm.fee r.entries+40
 
 theorem projects (r : SignedRow) :
     Call code (PostPeelSignedArchiveCm.frame r) (.pair (ReachedSignedEvaluatorCm.tree (source r)) (.bit true))

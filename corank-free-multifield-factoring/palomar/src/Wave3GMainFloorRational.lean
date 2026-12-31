@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainFloorAddress
-import FifthChildRationalGrid
+module
+
+public import Wave3GMainFloorAddress
+public import FifthChildRationalGrid
+import all FifthChildRationalGrid
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GMainFloorRational

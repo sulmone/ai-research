@@ -1,13 +1,21 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalRetimedFieldMissCm
-import CofinalRetimedCoefficientLossCm
-import FreshAuxReachedLawCm
-import CofinalIdealProbeLossCm
-import GroupedAuxFairCm
-import Wave3GMainTerminalGuard
-import FreshAuxUnitDebitCm
-import FreshAuxPaidPoolCm
-import CofinalIdealWinningFloorCm
+module
+
+public import CofinalRetimedFieldMissCm
+public import CofinalRetimedCoefficientLossCm
+public import FreshAuxReachedLawCm
+public import CofinalIdealProbeLossCm
+public import GroupedAuxFairCm
+public import Wave3GMainTerminalGuard
+public import FreshAuxUnitDebitCm
+public import FreshAuxPaidPoolCm
+public import CofinalIdealWinningFloorCm
+import all Wave3GAuxSourcePopulation
+import all FreshAuxReachedLawCm
+import all CofinalRetimedFieldLawCm
+import all ReachedPublicBlockReaderCm
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAuxOneSlotAndProbeCm

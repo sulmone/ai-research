@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GAncestorGrid
-import SignedPhysicalPlane
+module
+
+public import Wave3GAncestorGrid
+public import SignedPhysicalPlane
+import all SignedPhysicalPlane
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GAncestorWindows

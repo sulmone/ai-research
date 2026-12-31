@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalAuxInputCm
-import ResidentTreeProjectionCm
-import ExpandedRadixRecoveryCm
+module
+
+public import CofinalAuxInputCm
+public import ResidentTreeProjectionCm
+public import ExpandedRadixRecoveryCm
+
+public section
 
 /-! Read the reached saved plan once. Publish the auxiliary geometry,
 band compiler input, and probe header on separate physical tapes. -/
@@ -32,7 +36,7 @@ def bank (src decoded geometry bands probe : List Cell) (scratch : Store Pair.Po
   | .inl .probe => probe
   | .inr i => scratch i
 
-private def empty := RunBandPlanCm.emptyPair
+@[expose] def empty := RunBandPlanCm.emptyPair
 private def copy := Block.copy (.inl Port.saved : Tape) (.inl .decoded) (by nofun)
 private def clean := Block.clear (.inr Pair.Port.second : Tape)
 private def stamp := Order.Control.one (fun (_ : View Tape Cell) i => match i with

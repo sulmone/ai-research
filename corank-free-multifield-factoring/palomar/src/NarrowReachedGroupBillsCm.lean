@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowActualCensusChargesCm
-import NarrowGroupedStripCleanupCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowActualCensusChargesCm
+public import NarrowGroupedStripCleanupCm
+public import Batteries.Tactic.OpenPrivate
+public import NarrowGroupQueueCm
+
+@[expose] public section
 
 /-! Preserve the exact rational and algebraic charge of each physically
 reentered address group. Keep the actual retained census and screen trace
@@ -14,7 +19,7 @@ open TreeIO (tape)
 open NarrowAddressRunsCm (Group)
 open NarrowCarrierRankWalkCm (fuel rawBudget)
 open NarrowCensusFieldMountCm (entries)
-open private workStore preserve from NarrowGroupQueueCm
+open NarrowGroupQueueCm (workStore preserve)
 open BitYSource.Rank (Request)
 
 set_option autoImplicit false

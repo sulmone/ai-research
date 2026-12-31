@@ -1,7 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedOctaveDebitCm
-import MainMarkedOctaveSummationCm
-import Wave3GMainRetimedMarkMass
+module
+
+public import MainMarkedOctaveDebitCm
+public import MainMarkedOctaveSummationCm
+public import Wave3GMainRetimedMarkMass
+
+@[expose] public section
 
 /-! The measured total incoming load of the complete parent octaves
 is charged to the exact retained child mark and its bad mask. -/

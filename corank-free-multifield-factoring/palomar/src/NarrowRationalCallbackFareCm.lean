@@ -1,6 +1,21 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowRationalLapEnvelopeCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowRationalLapEnvelopeCm
+public import Batteries.Tactic.OpenPrivate
+public import BandCandidateCm
+import all BandCandidateCm
+public import BandRationalCarrierCm
+import all BandRationalCarrierCm
+public import BandParentCm
+public import NarrowUniformCarrierRateCm
+import all NarrowUniformCarrierRateCm
+import all NarrowRationalParentFareCm
+import all NarrowGroupedStripRankRejectCm
+import all NarrowGroupedStripRankReplayCm
+import all BandScreenCm
+
+public section
 
 /-! Pay the deterministic rank producer in all branches. The valid
 branch adds its actual rational parent receipt. Padding and malformed
@@ -23,7 +38,7 @@ open BandCandidateCm (retainedValue splitJobs jobWidth)
 open FifthOwnRationalPopulation (rationalCutoff)
 open private visitsCeiling archiveProducer from BandCandidateCm
 open private extract finish from BandRationalCarrierCm
-open private openProgram from BandParentCm
+open BandParentCm (openProgram)
 open private fs_rate job_rate suspend_rate drawn_rate visits_rate from NarrowUniformCarrierRateCm
 
 set_option autoImplicit false

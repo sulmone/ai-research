@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GBulkPairGeometry
-import Wave3GPhysicalSingleLaw
-import Wave3GAncestorFiniteDebit
-import OriginalMainProxyConcentration
+module
+
+public import Wave3GBulkPairGeometry
+public import Wave3GPhysicalSingleLaw
+public import Wave3GAncestorFiniteDebit
+public import OriginalMainProxyConcentration
+import all OriginalMainProxyConcentration
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GBulkSingleMoment

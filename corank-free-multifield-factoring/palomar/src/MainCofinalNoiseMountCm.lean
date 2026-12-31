@@ -1,6 +1,10 @@
-import RetimedMainNoiseComputedCm
-import PlannedCompactSetupCm
-import RetimedMainSigmaFrameCm
+module
+
+public import RetimedMainNoiseComputedCm
+public import PlannedCompactSetupCm
+public import RetimedMainSigmaFrameCm
+
+public section
 
 /-! Read the binary Main width parameters in the saved cofinal plan,
 compute σ, and install it on the original Main setup register. -/
@@ -30,16 +34,16 @@ local instance tapeEq : DecidableEq Tape :=
   inferInstanceAs (DecidableEq (((Compact.Stack ⊕ ((Pair.Port ⊕ Option Bool) ⊕ Option Bool)) ⊕ Bool) ⊕
     (Unit ⊕ ProbeSourceMountCm.Port)))
 
-def planPort : Tape := .inr (.inl ())
-def phasePort (i : FreshSetupPhaseCm.Tape) : Tape := .inl (.inl (.inr i))
-def numberPort : Tape := .inr (.inr .geometry)
-private def scratch : Tape := .inr (.inr .prep)
-private def flag : Tape := .inr (.inr .flag)
+@[expose] def planPort : Tape := .inr (.inl ())
+@[expose] def phasePort (i : FreshSetupPhaseCm.Tape) : Tape := .inl (.inl (.inr i))
+@[expose] def numberPort : Tape := .inr (.inr .geometry)
+@[expose] def scratch : Tape := .inr (.inr .prep)
+@[expose] def flag : Tape := .inr (.inr .flag)
 
-def replace (m : Store Tape Cell) (slot : Tape) (cells : List Cell) : Store Tape Cell :=
+@[expose] def replace (m : Store Tape Cell) (slot : Tape) (cells : List Cell) : Store Tape Cell :=
   fun i => if i=slot then cells else m i
 
-def seedReplace (m : Store Tape Cell) (σ N n : ℕ) (u : T) :=
+@[expose] def seedReplace (m : Store Tape Cell) (σ N n : ℕ) (u : T) :=
   replace m (phasePort seedPort) (tape (RetimedMainNoiseAddressCm.seed σ N n u))
 
 private def selectedBody : T :=
@@ -47,7 +51,7 @@ private def selectedBody : T :=
   let knobs := T.arg.fst.mk (rates.fst.mk rates.snd.fst)
   .app (.literal RetimedMainSigmaFrameCm.program) knobs
 
-private def selected : T := .pair selectedBody .nil
+def selected : T := .pair selectedBody .nil
 
 theorem selected_call (q : Query) (B : ℚ) (a b : ℕ) (positive : 0 < b)
     (floor : B=ScheduledThresholdCm.coefficient a b) (rest : T)

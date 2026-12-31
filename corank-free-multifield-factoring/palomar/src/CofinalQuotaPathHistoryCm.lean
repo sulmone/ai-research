@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalQuotaGuardPlanCm
-import CofinalPrivateHistoryPlanCm
+module
+
+public import CofinalQuotaGuardPlanCm
+public import CofinalPrivateHistoryPlanCm
+
+@[expose] public section
 
 /-! Match the credited plan's class asks to actual screened visits,
 including a prefix stopped at a proper factor. -/

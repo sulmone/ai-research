@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import SelectedSignedFieldSequenceCm
-import SignedFieldItinerarySquareCm
+module
+
+public import SelectedSignedFieldSequenceCm
+public import SignedFieldItinerarySquareCm
+
+public section
 
 /-! The selected signed field packet sequence feeds the actual
 Hensel/GCD fold. A successful fold has the signed square of precisely
@@ -25,13 +29,13 @@ abbrev Itinerary := SelectedSignedFieldSequenceCm.Tape
 abbrev Factor := MultiFieldFactorCm.Tape
 abbrev Tape := Itinerary ⊕ Factor
 
-def bank (i : Store Itinerary Cell) (f : Store Factor Cell) : Store Tape Cell := Sum.elim i f
+@[expose] def bank (i : Store Itinerary Cell) (f : Store Factor Cell) : Store Tape Cell := Sum.elim i f
 
 private def itineraryLink := injection (J := Tape) Sum.inl (fun _ _ => Sum.inl.inj)
 
-def source : Factor := .inl (.inl .src)
-def factorAt : Tape := .inr MultiFieldFactorCm.factorSlot
-def statusAt : Tape := .inr (.inr .status)
+@[expose] def source : Factor := .inl (.inl .src)
+@[expose] def factorAt : Tape := .inr MultiFieldFactorCm.factorSlot
+@[expose] def statusAt : Tape := .inr (.inr .status)
 
 private def factorPort (i : Factor) : Tape :=
   if i = source then .inl SelectedSignedFieldSequenceCm.packetAt else .inr i
@@ -43,7 +47,7 @@ private def factorLink := injection factorPort (by
 def block (loader : Block Itinerary) := (itineraryLink.subcall (SelectedSignedFieldSequenceCm.block loader)).seq
   (factorLink.subcall MultiFieldFactorCm.block)
 
-def parked {N : ℕ} (rational a : ZMod N) : Store Factor Cell :=
+@[expose] def parked {N : ℕ} (rational a : ZMod N) : Store Factor Cell :=
   MultiFieldFactorCm.bank (MultiFieldFoldCm.start [] a) (num N.size rational.val) [] []
 
 theorem reached_square {N : ℕ} [NeZero N] (A : ℕ) (recipes : List (Recipe N))

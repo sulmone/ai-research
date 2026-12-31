@@ -1,6 +1,12 @@
-import EngineCm
-import BitTapePanelPlay
-import BitTapePanelSample
+module
+
+public import EngineCm
+public import BitTapePanelPlay
+public import BitTapePanelSample
+import all BitTapePanelPlay
+import all BitTapePanelSample
+
+@[expose] public section
 
 /-! Budget-dependent portions of Brown's OneNorm panel, adapted from
 the MIT-licensed BitTapePanel, Trial, Play and Sample sources. -/

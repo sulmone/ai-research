@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenArrayClockCm
+module
+
+public import TenScreenArrayClockCm
+
+@[expose] public section
 
 /-! Convert the finite private-screen clock at the Lane 3 numerical
 array size into the saved exponential budget. -/

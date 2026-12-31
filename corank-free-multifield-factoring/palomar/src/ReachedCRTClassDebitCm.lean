@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GReachedCRTSwitch
+module
+
+public import Wave3GReachedCRTSwitch
+
+@[expose] public section
 
 /-! Average the verified half-rate through the actual endpoint-class
 projection, then charge discrepancies of the reached factor event. -/

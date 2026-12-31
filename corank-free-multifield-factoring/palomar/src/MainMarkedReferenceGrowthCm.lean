@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainMarkedRationalScaleCm
-import MainMarkedReferenceCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainMarkedRationalScaleCm
+public import MainMarkedReferenceCm
+public import Batteries.Tactic.OpenPrivate
+import all MainHybridLevelGapCm
+
+@[expose] public section
 
 /-! The actual rational carrier and ordinary smooth reference grow
 together on the corrected regular Main levels. -/

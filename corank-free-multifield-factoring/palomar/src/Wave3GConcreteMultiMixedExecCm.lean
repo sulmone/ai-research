@@ -1,11 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalWideFirstMixedCm
-import CofinalNativeMixedReachedCm
-import CofinalPostNarrowMultiRulesCm
-import CofinalPostNarrowRecipeSlotsCm
-import CofinalWinningMixedCm
-import CofinalMixedCoreLiveCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import CofinalWideFirstMixedCm
+public import CofinalNativeMixedReachedCm
+public import CofinalPostNarrowMultiRulesCm
+public import CofinalPostNarrowRecipeSlotsCm
+public import CofinalWinningMixedCm
+public import CofinalMixedCoreLiveCm
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
 
 /-! Compose the reached multi-rule compiler, the grouped recipe-slot
 producer, the wide mirror, and the mixed initializer into the exact
@@ -37,7 +41,7 @@ abbrev multiRulesAndRecipes : BitTape.Block CofinalWinningDriverCm.Tape :=
 /-- Definitional equality with the wide-first mixed block. -/
 theorem multiRulesAndRecipes_mixed_eq :
     ((multiRulesAndRecipes.seq CofinalPostNarrowRulesCm.mirrorWide).seq
-      CofinalWinningMixedCm.block) = CofinalWideFirstMixedCm.mixed := rfl
+      CofinalWinningMixedCm.block) = CofinalWideFirstMixedCm.mixed := by rfl
 
 /-- The copied Main store used by the multi-rule compiler. -/
 def copiedMain (m : Store Tape Cell) :=

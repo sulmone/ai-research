@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GMainRetimedLoadDebit
+module
+
+public import Wave3GMainRetimedLoadDebit
+
+@[expose] public section
 
 /-! Charge the exact retained Main child mask after summing the
 measured complete-band excesses and the failed-address debit. -/

@@ -1,8 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryExecutedFrame
-import RetimedWidePointLowerCm
-import AuxiliaryActualIncidence
-import AuxiliaryCompletedLaw
+module
+
+public import AuxiliaryExecutedFrame
+public import RetimedWidePointLowerCm
+public import AuxiliaryActualIncidence
+public import AuxiliaryCompletedLaw
+import all AuxiliaryExecutedFrame
+import all AuxiliaryActualIncidence
+import all AuxiliaryCompletedLaw
+
+@[expose] public section
 
 /-! The real wide gate counts the ordinary indicators on the same
 tagged rational population as the finite point lower bound. -/

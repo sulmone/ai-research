@@ -1,6 +1,11 @@
-import RetimedMainNoisePoolCm
-import AddressPoolCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import RetimedMainNoisePoolCm
+public import AddressPoolCm
+public import Batteries.Tactic.OpenPrivate
+import all AddressPoolCm
+
+@[expose] public section
 
 /-! The address controller keeps its original program. The saved
 numerical seed supplies the exact width at the reached address. -/

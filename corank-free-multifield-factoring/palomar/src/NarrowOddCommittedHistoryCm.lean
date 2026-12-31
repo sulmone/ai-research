@@ -1,8 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddHistoryEvidenceCm
-import ReachedNarrowMultiRuleFramesCm
-import PairedBandOrdinalCm
-import BitYLocalAccess
+module
+
+public import NarrowOddHistoryEvidenceCm
+public import ReachedNarrowMultiRuleFramesCm
+public import PairedBandOrdinalCm
+public import BitYLocalAccess
+import all BitYLocalAccess
+import all NarrowOddCertificateCommitCm
+
+@[expose] public section
 
 /-! The actual dense commit trace emits the matched multiarchive list in
 the same order to the certificate and corrected history tapes. -/

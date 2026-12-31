@@ -1,5 +1,9 @@
-import BitYCutoffCm
-import PeelingAggregateMargin
+module
+
+public import BitYCutoffCm
+public import PeelingAggregateMargin
+
+@[expose] public section
 
 noncomputable section
 namespace BatchScheduleCm

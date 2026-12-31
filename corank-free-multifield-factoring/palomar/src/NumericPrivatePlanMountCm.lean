@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivatePlanMountCm
-import NumericPrivatePlanInputCm
-import NumericFullPrivateAcquisitionCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import PrivatePlanMountCm
+public import NumericPrivatePlanInputCm
+public import NumericFullPrivateAcquisitionCm
+public import Batteries.Tactic.OpenPrivate
+import all PrivatePlanMountCm
+
+public section
 
 /-! Mount the actual raw-horizon frames on the same chronological
 private tapes. No separate class precision input is supplied. -/
@@ -16,7 +21,7 @@ open private decode arm collector from PrivatePlanMountCm
 
 def block := (decode.subcall NumericPrivatePlanInputCm.block).seq (Order.Control.one arm)
 
-def literal (q : Query) (knobs probe rest : T) :=
+@[expose] def literal (q : Query) (knobs probe rest : T) :=
   bank (pre q [] [] false)
     (Pair.setup (TreeIO.tape (PrivatePlanInputCm.saved q knobs probe rest))
       [] [] [])

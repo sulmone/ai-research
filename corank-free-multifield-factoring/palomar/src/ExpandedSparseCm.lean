@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExpandedLedgerSurveyCm
-import SparseDimensionMountCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ExpandedLedgerSurveyCm
+public import SparseDimensionMountCm
+public import Batteries.Tactic.OpenPrivate
+public import CorrectedPrefixSolveCm
+import all CorrectedPrefixSolveCm
+
+public section
 
 /-! Read the actual materialized dimensions of the expanded rows and
 mark only the retained private prefix. -/
@@ -31,15 +37,15 @@ def block :=
   ((baseLink.subcall (archives.subcall ExpandedLedgerSurveyCm.block)).seq
     SparseDimensionMountCm.block).draw.seq (baseLink.drawSub (solver.drawSub PreparedPrefixSolverCm.block))
 
-def inputBase (rs : List Record) (retained : ℕ) : Store Base Cell :=
+@[expose] def inputBase (rs : List Record) (retained : ℕ) : Store Base Cell :=
   CorrectedPrefixSolveCm.bank
     (ExpandedLedgerSurveyCm.bank (TreeIO.tape (Survey.state .nil 0 0))
       (MaterializedRecordEncoder.bank [] (batch frame rs) [] []))
     (Mark.raw 0 0 0 0 []) (Compact.bin retained) []
 
-def start (rs : List Record) (retained : ℕ) := bank (inputBase rs retained) []
+@[expose] def start (rs : List Record) (retained : ℕ) := bank (inputBase rs retained) []
 
-def price (rs : List Record) (retained : ℕ) (limit : ℕ) :=
+@[expose] def price (rs : List Record) (retained : ℕ) (limit : ℕ) :=
   let matrix := rows rs
   let w := MaterializedRecordEncoder.width matrix
   let n := Fintype.card (Fin matrix.length)

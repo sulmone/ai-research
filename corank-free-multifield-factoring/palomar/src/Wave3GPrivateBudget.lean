@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GPrivateSurplus
+module
+
+public import Wave3GPrivateSurplus
+import all FastEllipticSchedule
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPrivateBudget

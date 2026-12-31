@@ -1,9 +1,15 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalIdealWinningFloorCm
-import Wave3GConcretePhaseChronologyCm
-import PrivateVirtualUniform
-import CofinalRelativeLossCm
-import IntegerInputScales
+module
+
+public import CofinalIdealWinningFloorCm
+public import Wave3GConcretePhaseChronologyCm
+public import PrivateVirtualUniform
+public import CofinalRelativeLossCm
+public import IntegerInputScales
+import all PrivateVirtualUniform
+import all IntegerInputScales
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GConcreteReaderFubiniCm

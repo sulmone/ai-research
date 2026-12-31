@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowGroupedStripPaidCm
-import NarrowGroupQueueCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowGroupedStripPaidCm
+public import NarrowGroupQueueCm
+public import Batteries.Tactic.OpenPrivate
+import all NarrowGroupQueueCm
+
+public section
 
 /-! Execute the same grouped queue with exact bounded cleanup. The
 cost never depends on previously retained rows. -/
@@ -14,9 +19,9 @@ open BitYSource.Rank (Request)
 open NarrowCarrierRankWalkCm (fuel header storage)
 open NarrowCensusFieldMountCm (entries)
 open NarrowCensusFieldsCm (idle archives)
-open NarrowGroupQueueCm (Tape bank start lap fee)
+open NarrowGroupQueueCm (Tape bank start lap fee preserve workStore)
 open NarrowAddressRunsCm (Group requests)
-open private slice seed jobs activate seedFlag paid preserve clean workStore from NarrowGroupQueueCm
+open private slice seed jobs activate seedFlag paid clean from NarrowGroupQueueCm
 
 set_option maxRecDepth 39000
 set_option maxHeartbeats 7200000

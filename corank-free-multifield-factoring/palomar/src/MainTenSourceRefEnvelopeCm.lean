@@ -1,8 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTenSourcePairGeometryCm
-import MainTenSourcePointBridgeCm
-import Wave3GMainRetimedRefCompare
-import Batteries.Tactic.OpenPrivate
+module
+
+public import MainTenSourcePairGeometryCm
+public import MainTenSourcePointBridgeCm
+public import Wave3GMainRetimedRefCompare
+public import Batteries.Tactic.OpenPrivate
+import all Wave3GMainRetimedPairAt
+
+@[expose] public section
 
 /-! Compare literal scalar references on one unmarked routed
 source strip, with its retimed field and its printed cutoff. -/
@@ -73,7 +78,7 @@ theorem compare (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletG
       rw [hEq,deg]
     have den : 0<u.2 := (Nat.zero_le _).trans_lt pu.below
     have V1 : (1:ℝ) ≤ V := Nat.one_le_cast.mpr (den.trans_le pt.right)
-    have volume : (1:ℝ)/1 ≤ 8*(V:ℝ)^2 := by nlinarith only [one_le_pow₀ (n:=2) V1]
+    have volume : ((1:ℕ):ℝ)/1 ≤ 8*(V:ℝ)^2 := by rw [Nat.cast_one]; nlinarith only [one_le_pow₀ (n:=2) V1]
     have reached := phys j (by omega : j < 6) p pt.h 1 1 u
       (eq.symm ▸ elo) above (eq.symm ▸ pcap) (by decide) (by norm_num) le_rfl (eq.symm ▸ volume)
       pt.pos (eq.symm ▸ pt.low) (eq.symm ▸ pt.high) den pu.below.le (eq.symm ▸ pt.left) (eq.symm ▸ pt.right)
@@ -90,7 +95,7 @@ theorem compare (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletG
   have r2 : 2 ≤ X w := (Nat.le_floor_iff r0.le).mp (by omega : 2 ≤ ⌊X w⌋₊)
   have M0 : 0<M := (fieldPrimeData hQ).1.pos.trans_le (fieldPrimeData hQ).2.2
   have V0 : 0<V := Nat.pow_pos (by decide)
-  let c := 8*(N.size:ℝ)^11*(sigma N B:ℝ)/(1:ℝ)
+  let c := 8*(N.size:ℝ)^11*(sigma N B:ℝ)/((1:ℕ):ℝ)
   have c0 : 0<c := by
     have j0 : 0<(N.size:ℝ) := Nat.cast_pos.mpr ((by decide : 0<64).trans_le big)
     have σ0 : 0<(sigma N B:ℝ) := Nat.cast_pos.mpr (sigma_pos B big)
@@ -102,8 +107,9 @@ theorem compare (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletG
     have a := ((div_lt_iff₀ R0).mp dim).le
     change (degree N:ℝ) ≤ 1*rootScale N at a
     linarith only [a,R0.le]
-  exact ⟨scalarRef l0 l13 lAxis H0,compare (n+2) e e' c right left o M0 V0 (by omega) du c0 rN
-    YL YH r2 l2 rAxis lAxis⟩
+  have h1 := scalarRef l0 l13 lAxis H0
+  have h2 := compare (n+2) e e' c right left o M0 V0 (by omega) du c0 rN YL YH r2 l2 rAxis lAxis
+  exact ⟨h1, h2⟩
 
 end MainTenSourceRefEnvelopeCm
 

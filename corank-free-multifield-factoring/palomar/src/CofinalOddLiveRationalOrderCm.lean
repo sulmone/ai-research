@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import NarrowOddCommittedHistoryCm
-import WideNarrowPeelingCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import NarrowOddCommittedHistoryCm
+public import WideNarrowPeelingCm
+public import Batteries.Tactic.OpenPrivate
+import all WideNarrowPeelingCm
+
+@[expose] public section
 
 /-! The reached multiarchive history and augmented Wide survey give
 ordered rational coverage for the actual Wide-then-Narrow peel. -/

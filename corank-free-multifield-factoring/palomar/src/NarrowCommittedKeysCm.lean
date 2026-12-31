@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ReachedNarrowCRTCommitRulesCm
-import WideReachedQueueCoverageCm
-import Batteries.Tactic.OpenPrivate
+module
+
+public import ReachedNarrowCRTCommitRulesCm
+public import WideReachedQueueCoverageCm
+public import Batteries.Tactic.OpenPrivate
+import all ReachedNarrowCRTCommitRulesCm
+
+@[expose] public section
 
 /-! Each successful native target ticket contributes its own key to
 the exact physically appended narrow certificate stream. -/

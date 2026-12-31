@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ConfigurablePrivateScreensCm
-import BitTapeFairPrefix
+module
+
+public import ConfigurablePrivateScreensCm
+public import BitTapeFairPrefix
+import all BitTapeFairPrefix
+
+@[expose] public section
 
 /-! The ten-screen controller follows one finite fair reader. Each
 reached composite report consumes a prefix before the next residual is

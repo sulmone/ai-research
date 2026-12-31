@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandArchiveRationalParityCm
-import FifthSignedSourceWord
+module
+
+public import BandArchiveRationalParityCm
+public import FifthSignedSourceWord
+import all FifthSignedSourceWord
+
+@[expose] public section
 
 noncomputable section
 

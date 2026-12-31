@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ChronologicalSparseCm
-import BitTapePipelineRate
-import BitTapeFieldSearchRate
+module
+
+public import ChronologicalSparseCm
+public import BitTapePipelineRate
+public import BitTapeFieldSearchRate
+import all BitTapePipelineRate
+import all BitTapeFieldSearchRate
+
+@[expose] public section
 
 noncomputable section
 

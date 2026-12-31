@@ -1,6 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import ExactAuxBandFramesCm
-import ExactAuxAlphabetMountCm
+module
+
+public import ExactAuxBandFramesCm
+public import ExactAuxAlphabetMountCm
+import all RuntimeBandJobFramesCm
+import all CompactSourceTemplateCm
+
+public section
 
 /-! Encode auxiliary targets, spans and smoothness thresholds with the
 exact κ alphabet. Retain the separate common rational base. -/
@@ -16,7 +22,7 @@ open TreeIO (width)
 set_option maxRecDepth 31500
 set_option maxHeartbeats 4600000
 
-def alphabet (q : Query) (x : Coefficient) :=
+@[expose] def alphabet (q : Query) (x : Coefficient) :=
   Wave3GExactAuxAlphabet.alphabetWord q.N x.numerator x.denominator
 
 def job (q : Query) (x : Spec) : Job :=
@@ -27,9 +33,9 @@ def job (q : Query) (x : Spec) : Job :=
 
 abbrev Input := Query × Spec
 
-def input (x : Input) : T := .pair (ExactAuxDegreeMountCm.packet x.1) x.2.tree
+@[expose] def input (x : Input) : T := .pair (ExactAuxDegreeMountCm.packet x.1) x.2.tree
 def output (x : Input) := RuntimeBandJobFramesCm.Job.tree (job x.1 x.2)
-def room (x : Input) := width (input x)
+@[expose] def room (x : Input) := width (input x)
 
 private theorem exactNum (N : Num input room (fun x => x.1.N)) (f : Input → Coefficient)
     (source : Fast input room (fun x => (f x).tree)) (space : Small room (fun x => width (f x).tree)) :

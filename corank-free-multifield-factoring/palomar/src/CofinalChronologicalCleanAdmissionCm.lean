@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import CofinalCleanUniformArrayCm
-import CofinalIdealPrivatePrefixCm
+module
+
+public import CofinalCleanUniformArrayCm
+public import CofinalIdealPrivatePrefixCm
+
+@[expose] public section
 
 /-! Admission observes the Main field on the same fair suffix left by the
 actual private screens, on the chronological word used by the plan. -/

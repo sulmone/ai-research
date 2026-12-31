@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Stage2PhysicalCarrier
-import AuxiliaryRawRank
-import BitPrivateRankInput
+module
+
+public import Stage2PhysicalCarrier
+public import AuxiliaryRawRank
+public import BitPrivateRankInput
+import all AuxiliaryRawRank
+import all BitPrivateRankInput
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GTerminalRank
@@ -86,7 +92,8 @@ theorem relative_reference (rh : RiemannHypothesis) {d W A Q ε : ℝ}
   have spend : exp (-(η*H N))≤1/(8192*log (v:ℝ)) := by
     rw [exp_neg, ←one_div]
     exact one_div_le_one_div_of_le (by positivity) price
-  change _ ≤ (v:ℝ)^2*exp (-(loss*H N))/(8192*(1:ℝ)*(q:ℝ)*log (v:ℝ))
+  change _ ≤ (v:ℝ)^2*exp (-(loss*H N))/(8192*((1:ℕ):ℝ)*(q:ℝ)*log (v:ℝ))
+  rw [Nat.cast_one]
   calc
     _ ≤ ((v:ℝ)^2/q)*exp (-((loss+η)*H N)) := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)

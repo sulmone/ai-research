@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandLowerDependenciesCm
+module
+
+public import BandLowerDependenciesCm
+
+public section
 
 /-! Preserve each materialized archive boundary as a Survey delimiter.
 The band merge emits length-free coded records. Before the existing
@@ -27,10 +31,10 @@ private theorem delimit_bits (bs : List Bool) : delimit (bits bs) = bits bs := b
     rw [ih]
     rfl
 
-def archives (entries : List (ℕ × Archived)) : List (ℕ × List Cell) :=
+@[expose] def archives (entries : List (ℕ × Archived)) : List (ℕ × List Cell) :=
   entries.map fun (k, a) => (k, tape a.tree)
 
-def segments (entries : List (ℕ × Archived)) : List (ℕ × List Cell) :=
+@[expose] def segments (entries : List (ℕ × Archived)) : List (ℕ × List Cell) :=
   entries.map fun (k, a) => (k, segment a.tree)
 
 private theorem frame_cons (w k : ℕ) (a : List Cell) (rest : List (ℕ × List Cell)) :
@@ -61,7 +65,7 @@ inductive PC where
 instance : Fintype PC :=
   ⟨{.scan, .zero1, .zero2, .boundary, .rewind, .done}, by intro q; cases q <;> simp⟩
 
-private def mem (src rev : List Cell) : Store Bool Cell
+@[expose] def mem (src rev : List Cell) : Store Bool Cell
   | false => src
   | true => rev
 
@@ -168,7 +172,7 @@ private def decodeLink : Link MaterializedLedgerDecode.Tape Tape where
     · cases h; rfl
     · cases h
 
-private def putLower (band : Store AnchorBandBody.Tape Cell) (lower : List Cell) :
+@[expose] def putLower (band : Store AnchorBandBody.Tape Cell) (lower : List Cell) :
     Store AnchorBandBody.Tape Cell
   | .lower => lower
   | i => band i
@@ -241,7 +245,7 @@ theorem release_from_archive (band : Store AnchorBandBody.Tape Cell)
       exact localFits entry found)
   exact a.seq b
 
-def selected (requests : List (List ℕ)) (archive : ℕ → Archived) : List (ℕ × Archived) :=
+@[expose] def selected (requests : List (List ℕ)) (archive : ℕ → Archived) : List (ℕ × Archived) :=
   (AnchorBandBody.keys requests).map fun key => (key, archive key)
 
 theorem selected_frame (requests : List (List ℕ)) (table : List BitTape.Row) (archive : ℕ → Archived)

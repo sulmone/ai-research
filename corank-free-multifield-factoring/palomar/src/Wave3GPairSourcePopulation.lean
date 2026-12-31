@@ -1,7 +1,12 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import AuxiliaryRationalReference
-import Wave3GSourceGuardPrice
-import Wave3GSourcePointDebit
+module
+
+public import AuxiliaryRationalReference
+public import Wave3GSourceGuardPrice
+public import Wave3GSourcePointDebit
+import all AuxiliaryRationalReference
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GPairSourcePopulation

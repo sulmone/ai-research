@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import PrivateArrayQuotaMountCm
-import BitTapeOrderControl
+module
+
+public import PrivateArrayQuotaMountCm
+public import BitTapeOrderControl
+import all BitTapeOrderControl
+
+public section
 
 /-! Publish the scheduled 64-fold collection ceiling and the 32-fold
 minimum retained count as two canonical binary ports. -/
@@ -10,16 +15,16 @@ namespace PrivateQuotaPortsCm
 open BitTape BitXCode BitYCost BitYFeasible
 open PrivateArrayQuotaMountCm (Query raw target output)
 
-def room (q : Query) := (raw q).size + (target q).size + 1
+@[expose] def room (q : Query) := (raw q).size + (target q).size + 1
 
-def retained (q : Query) := target q / 2
+@[expose] def retained (q : Query) := target q / 2
 
 theorem retained_eq (q : Query) :
     retained q = Wave3GPrivateTenRows32.target q.N (PrivateArrayQuotaMountCm.B q) := by
   rw [retained, PrivateArrayQuotaMountCm.target_eq]
   omega
 
-def quotas (q : Query) := T.pair (num (target q)) (num (retained q))
+@[expose] def quotas (q : Query) := T.pair (num (target q)) (num (retained q))
 
 private theorem fast : Fast output room quotas := by
   have number : Num output room target :=

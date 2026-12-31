@@ -1,6 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GSourceGuardPrice
-import Wave3GGuardedFieldSelection
+module
+
+public import Wave3GSourceGuardPrice
+public import Wave3GGuardedFieldSelection
+
+@[expose] public section
 
 noncomputable section
 namespace Wave3GSourceAddressSelection

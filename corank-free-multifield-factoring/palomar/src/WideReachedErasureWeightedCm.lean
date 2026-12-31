@@ -1,5 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import WideReachedErasureLawCm
+module
+
+public import WideReachedErasureLawCm
+
+@[expose] public section
 
 /-! Multiple requested keys can share one resident wide field. Charge
 lost rows by the actual rational-key occurrences. This gives a

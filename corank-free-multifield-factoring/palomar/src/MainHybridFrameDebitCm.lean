@@ -1,6 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainHybridFairReaderCm
-import RoutedSourceTransactionBounds
+module
+
+public import MainHybridFairReaderCm
+public import RoutedSourceTransactionBounds
+import all RoutedSourceTransactionBounds
+
+@[expose] public section
 
 /-! The same live marked Main frame pays the separate raw, algebraic
 and candidate quotas once its finite clean carriers and gate laws hold. -/

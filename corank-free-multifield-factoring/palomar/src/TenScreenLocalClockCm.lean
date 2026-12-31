@@ -1,5 +1,10 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import TenScreenScanOverheadCm
+module
+
+public import TenScreenScanOverheadCm
+import all ConfigurablePrivateScreensCm
+
+@[expose] public section
 
 /-! Recover the visited prefix from a charged physical scan and bound
 its exact work by the visited report budgets and local tape work. -/

@@ -1,7 +1,13 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import BandCandidateCm
-import BitTapeDFSLoop
-import BitTapeFairPrefix
+module
+
+public import BandCandidateCm
+public import BitTapeDFSLoop
+public import BitTapeFairPrefix
+import all BitTapeDFSLoop
+import all BitTapeFairPrefix
+
+public section
 
 /-! The countdown drives online rank trials or rank-and-screen trials.
 Each output is copied once into a separate reversed tape. A single
@@ -32,7 +38,7 @@ private def localLink : Link Pair.Port Tape where
       rfl
     · cases h
 
-private def defaultState : Store Pair.Port Cell :=
+@[expose] def defaultState : Store Pair.Port Cell :=
   Pair.setup [] [] [] []
 
 def bank (origin : T) (n : ℕ) (rev out : List Cell) (workspace : Store Pair.Port Cell) :
@@ -146,7 +152,7 @@ private theorem collect_exec (x y : T) (n : ℕ) (active : Bool) (rev out : List
 def lap (P : Draw.Block Pair.Port) : Draw.Block Tape :=
   (prepare.draw.seq (localLink.drawSub P)).seq collect.draw
 
-def lapFee (x y : T) (active : Bool) (work : ℕ) :=
+@[expose] def lapFee (x y : T) (active : Bool) (work : ℕ) :=
   3 * (tape x).length + 6 + 1 + work + 1 +
     (tape y).length + (BitTape.Compact.bin active.toNat).length + 6
 
@@ -165,7 +171,7 @@ theorem lap_exec (P : Draw.Block Pair.Port) {x y : T} {active : Bool}
     (collect_exec x y n active rev out).draw
   simpa only [lap, lapFee, List.nil_append, List.append_nil, Nat.add_assoc] using r
 
-def frames (rows : List T) : List Cell := rows.flatMap tape
+@[expose] def frames (rows : List T) : List Cell := rows.flatMap tape
 
 inductive Rounds (P : Draw.Block Pair.Port) (x : T) :
     ℕ → Stream → List T → List Bool → ℕ → Prop where
@@ -231,7 +237,7 @@ private theorem rank_prefix {N : ℕ} (R : BitYSource.Rank.Request N) (w : Strea
     (BitZFair.readPrefix (BitYSource.Rank.width R.s) w) = some (word, []) from read]
   rfl
 
-noncomputable def trialFee {N : ℕ} (entry ctx : T) (bulk : Bool) (R : BitYSource.Rank.Request N)
+@[expose] noncomputable def trialFee {N : ℕ} (entry ctx : T) (bulk : Bool) (R : BitYSource.Rank.Request N)
     (limit : ℕ) : ℕ :=
   3 * (tape (Trial.request ctx R)).length + 6 + 1 +
     BandCandidateCm.feeCeiling entry ctx bulk R limit + 1 +

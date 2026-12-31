@@ -1,5 +1,11 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import Wave3GCompactProbeMount
+module
+
+public import Wave3GCompactProbeMount
+import all Wave3GCompactProbeMount
+import all FreshProbeTapeCm
+
+@[expose] public section
 
 noncomputable section
 

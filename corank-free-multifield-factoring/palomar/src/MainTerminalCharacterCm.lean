@@ -1,7 +1,14 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import MainTerminalSurveyFormatCm
-import Wave3GCompactProbeBook
-import BitYFlagPower
+module
+
+public import MainTerminalSurveyFormatCm
+public import Wave3GCompactProbeBook
+public import BitYFlagPower
+import all BitYFlagPower
+import all MainTerminalSurveyFormatCm
+import all LedgerSelectedRowsCm
+
+public section
 
 /-! Select the compact probe vector for the resident field once and
 sum each probe's Euler-test bit over the actual returned word. -/
@@ -36,27 +43,27 @@ structure Source where
   field : FieldSlot slots
   sameField : key.occurrence = slotID field
 
-def Source.count (s : Source) := NativeProbeIdealField.count (s.fields s.field)
-def Source.book (s : Source) := Wave3GCompactProbeBook.packed s.fields s.probes
-def Source.vector (s : Source) := vec (fun j => item (s.probes s.field j))
+@[expose] def Source.count (s : Source) := NativeProbeIdealField.count (s.fields s.field)
+@[expose] def Source.book (s : Source) := Wave3GCompactProbeBook.packed s.fields s.probes
+@[expose] def Source.vector (s : Source) := vec (fun j => item (s.probes s.field j))
 
 structure Input where
   source : Source
   word : Word
 
-def prime (r : Input) (j : Fin r.source.count) : ℕ := (r.source.probes r.source.field j).val.p
+@[expose] def prime (r : Input) (j : Fin r.source.count) : ℕ := (r.source.probes r.source.field j).val.p
 
-def root (r : Input) (j : Fin r.source.count) : ZMod (prime r j) :=
+@[expose] def root (r : Input) (j : Fin r.source.count) : ZMod (prime r j) :=
   (r.source.probes r.source.field j).val.r
 
-def atomBit (r : Input) (j : Fin r.source.count) (a : Atom) : ZMod 2 :=
+@[expose] def atomBit (r : Input) (j : Fin r.source.count) (a : Atom) : ZMod 2 :=
   if LiteralPublicFlags.probeBit ((a.point.1 : ZMod (prime r j)) - (a.point.2 : ZMod (prime r j)) * root r j)
   then 1 else 0
 
-def characters (r : Input) : List (Entry Column) :=
+@[expose] def characters (r : Input) : List (Entry Column) :=
   List.ofFn fun j => (.character r.source.key.occurrence j.val, (r.word.map (atomBit r j)).sum)
 
-def formatted (r : Input) : MainTerminalSurveyFormatCm.Row := ⟨r.source.key, r.word, characters r⟩
+@[expose] def formatted (r : Input) : MainTerminalSurveyFormatCm.Row := ⟨r.source.key, r.word, characters r⟩
 
 theorem same_occurrence (r : Input) {e : Entry Column} (mem : e ∈ characters r) :
     ∃ j, e.1 = .character (slotID r.source.field) j := by
@@ -74,18 +81,18 @@ theorem other_only (r : Input) {e : Entry Column}
     rw [hit]
     trivial
 
-def binary (r : Input) : T :=
+@[expose] def binary (r : Input) : T :=
   .pair r.source.key.tree (.pair (wordTree r.word) (.pair r.source.book (num r.source.count)))
 
-def selected (r : Input) : T :=
+@[expose] def selected (r : Input) : T :=
   .pair r.source.key.tree (.pair (wordTree r.word) (.pair r.source.vector (num r.source.count)))
 
-def weight (r : Input) : ℕ :=
+@[expose] def weight (r : Input) : ℕ :=
   r.source.key.occurrence.size + (BitFlagScan.walk BitFlagScan.atom r.word).bits +
     r.source.slots + r.source.count + (List.ofFn fun j => (prime r j).size).sum + 1
 
 /-- Slot-free post-selection weight (zero `r.source.slots`). -/
-def selectedWeight (r : Input) : ℕ :=
+@[expose] def selectedWeight (r : Input) : ℕ :=
   r.source.key.occurrence.size + (BitFlagScan.walk BitFlagScan.atom r.word).bits +
     r.source.count + (List.ofFn fun j => (prime r j).size).sum + 1
 
@@ -211,11 +218,11 @@ theorem selectedOutputFast :
   (Fast.input (e := selected) (w := selectedWeight)).left.pair
     ((Fast.input (e := selected) (w := selectedWeight)).right.left.pair charFast)
 
-def selectedOutExp : ℕ := BitYSeed.exp selectedOutputFast
+@[expose] def selectedOutExp : ℕ := BitYSeed.exp selectedOutputFast
 
 def program : T := .pair (.app (.lam (BitYSeed.body selectedOutputFast)) selectExplicit) .nil
 
-def visits (r : Input) : ℕ :=
+@[expose] def visits (r : Input) : ℕ :=
   BitYProbeCount.access r.source.slots + 15 * r.source.key.occurrence.size +
     (selectedWeight r + 2) ^ selectedOutExp + 80
 
