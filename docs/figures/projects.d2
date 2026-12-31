@@ -1,34 +1,57 @@
 # How the projects in this repository relate. Render: d2 --theme 0 --pad 20 projects.d2 projects.svg
-direction: down
+direction: right
 
-sources: "Starting points (third-party, unrefereed)" {
-  engines: "Counting engines\nOpenAI App. D (D.1)\nAnthropic (E)"
-  ecdl: "Randomized ECDLP\nBochum v0.2\nKaarelson v2"
-  eprint: "ePrint 2026/3020\ndeterministic ECDLP\n(prime order)"
-  grh: "grh-lean\nLean proof of GRH\n(Dirichlet L)"
+sources: "Starting points & upstream Lean libraries (third-party, unrefereed)" {
+  engines: "Counting engines\nOpenAI D.1 · Anthropic (E)"
+  ecdl: "Randomized ECDLP\nBochum v0.2 · Kaarelson v2"
+  eprint: "ePrint 2026/3020\ndeterministic ECDLP"
+  eth: "Anthropic ETH\n597-module Lean 4"
+  grh: "grh-lean\nLean proof of GRH"
+  nfs: "Single-field NFS\nBrown (64/9)^(1/3)\nCureton–Thorner"
   engines -> ecdl: "premise"
   engines -> eprint: "premise"
 }
 
-B: "ecdlp-every-curve\nevery curve, every cofactor\n(reviewed)" {style.fill: "#e3f0e3"}
-C: "ecdlp-barriers\nlimits of the D.1 route\n(reviewed)" {style.fill: "#e3f0e3"}
-A: "grh-lean-consequences\nconditional reductions with\nexplicit analytic hypotheses\n(primitive roots, Miller)\n(reviewed)" {style.fill: "#e3f0e3"}
-bridge: "grh-lean-bach-bridge (GPL-3.0, published)\nin ai-research-gpl, outside this repository\nsubgroup bound at C = 21/5\nkernel-checked certificates\nC = 1100 theorems retained" {style.stroke-dash: 4}
-D: "lean4lean-tilttheory\nkernel-check memory fix\n(reviewed)" {style.fill: "#e3f0e3"}
-F: "rigorous-factoring\nfixed-input factoring\nL_N[1/3, 2.510]\n(AI audited)" {style.fill: "#e3ecf7"}
-E: "deterministic-discrete-log\nprime fields, conditional\n2^O(b/(log b)^(1/6)), poly space\n(AI audit, committee reviewed)" {style.fill: "#e3f0e3"}
+B: "ecdlp-every-curve\nevery curve, every cofactor\n(committee reviewed)" {style.fill: "#e3f0e3"}
+C: "ecdlp-barriers\nlimits of the D.1 route\n(committee reviewed)" {style.fill: "#e3f0e3"}
+I: "elliptic-interval-sums\nunconditional short EC intervals\n67-file Lean 4.35.0\n(committee reviewed)" {
+  style.fill: "#d4f2e1"
+  style.stroke: "#2d8659"
+  style.stroke-width: 2
+}
+E: "deterministic-discrete-log\nevery finite field, unconditional\n2^O(b/√log b), poly space\n97-module Lean 4.33.1\n(committee reviewed)" {
+  style.fill: "#d4f2e1"
+  style.stroke: "#2d8659"
+  style.stroke-width: 2
+}
+A: "grh-lean-consequences\nconditional reductions\n(primitive roots, Miller)\n(committee reviewed)" {style.fill: "#e3f0e3"}
+H: "frobenius-lean-grh\nlocal Frobenius commentary\n+ Lean 4.35.0 F1 library\n(committee reviewed)" {style.fill: "#e3f0e3"}
+D: "lean4lean-tilttheory\nkernel-check memory fix\n(committee reviewed)" {style.fill: "#e3f0e3"}
+F: "rigorous-factoring\nfixed-input factoring\nL_N[1/3, 1.943] T3 / 2.495\n(AI audited)" {style.fill: "#e3ecf7"}
+G: "corank-free-multifield-factoring\nunconditional L_N[1/3, C_m + o(1)]\nC_m = 1.9018836 (zero corank)\nLean 4.36.0 · 3-kernel Palomar pass\n(multi-agent reviewed)" {
+  style.fill: "#d4f2e1"
+  style.stroke: "#2d8659"
+  style.stroke-width: 2
+}
+bridge: "grh-lean-bach-bridge (GPL-3.0)\nin ai-research-gpl (outside repo)\nC = 21/5 & C = 1100" {style.stroke-dash: 4}
 R: "independent-replays\nfour Lean replays\n(no committee verdict)"
 
 sources.ecdl -> B: "extends"
 sources.eprint -> B: "extends"
 sources.engines -> C: "barriers"
+sources.ecdl -> I: "Kaarelson (u=1)"
+sources.eth -> E: "Path B base"
+sources.eprint -> E: "conditional" {style.stroke-dash: 4}
 sources.eprint -> A: "Lean steps"
 sources.grh -> A: "imports"
-bridge -> A: "subgroup and\nsmoothed bounds" {style.stroke-dash: 4}
+sources.grh -> H: "commentary"
 sources.grh -> D: "kernel check"
-sources.grh -> F: "RH and GRH"
-sources.eprint -> E: "conditional\ntheorem"
-R -> sources.eprint: "replays the\nLean theorem" {style.stroke-dash: 4}
-R -> bridge: "second-machine\nreplay" {style.stroke-dash: 4}
-A <-> B: "GRH remarks;\nLean cores" {style.stroke-dash: 4}
+sources.grh -> F: "RH & GRH"
+sources.grh -> G: "RH & GRH\n(4.36 module)"
+sources.nfs -> G: "machine &\nzero-free strip"
+F -> G: "single-field\nprecedent" {style.stroke-dash: 4}
+A <- bridge: "subgroup &\nsmoothed bounds" {style.stroke-dash: 4}
 B -> C: "parity\nreduction" {style.stroke-dash: 4}
+A <-> B: "GRH remarks;\nLean cores" {style.stroke-dash: 4}
+bridge <- R: "2nd-machine\nreplay" {style.stroke-dash: 4}
+E <- R: "DetDLP\nreplay" {style.stroke-dash: 4}
